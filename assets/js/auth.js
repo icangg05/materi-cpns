@@ -141,7 +141,10 @@
   function tampilkanGerbang() {
     var el = document.createElement('div');
     el.id = 'gerbang';
-    el.className = 'bg-batik fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto p-4';
+    // Bukan lapisan fixed: dokumen yang menggulir, jadi tarik-untuk-refresh di HP tetap berfungsi
+    el.className = 'bg-batik flex items-center justify-center px-4 py-8';
+    el.style.minHeight = '100vh';
+    el.style.minHeight = '100dvh';
     el.innerHTML =
       '<main class="w-full max-w-sm">' +
         '<div class="mb-6 flex flex-col items-center text-center text-white">' +
@@ -159,7 +162,7 @@
             '<span><span class="font-semibold text-slate-800">Ingat saya</span> di perangkat ini</span>' +
           '</label>' +
           '<p id="gerbang-pesan" class="mt-4 hidden rounded px-3 py-2 text-sm" role="alert" aria-live="assertive"></p>' +
-          '<button id="gerbang-tombol" type="submit" class="mt-5 inline-flex min-h-[48px] w-full items-center justify-center rounded bg-korpri-700 px-4 py-3 text-base font-bold text-white shadow-sm transition hover:bg-korpri-800 focus:outline-none focus-visible:ring-4 focus-visible:ring-korpri-300 disabled:cursor-not-allowed disabled:bg-slate-400">Masuk</button>' +
+          '<button id="gerbang-tombol" type="submit" class="mt-5 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded bg-korpri-700 px-4 py-3 text-base font-bold text-white shadow-sm transition enabled:hover:bg-korpri-800 focus:outline-none focus-visible:ring-4 focus-visible:ring-korpri-300 disabled:cursor-not-allowed disabled:opacity-60">Masuk</button>' +
         '</form>' +
         '<p class="mt-6 text-center text-xs text-korpri-100">Tanpa ceklis "Ingat saya", nama perlu dimasukkan lagi setiap kali situs dibuka.</p>' +
       '</main>';
@@ -171,6 +174,27 @@
     var tombol = el.querySelector('#gerbang-tombol');
     var pesan = el.querySelector('#gerbang-pesan');
     var timer = null;
+    var sedangCek = false;
+    var JEDA_CEK_MS = 700;
+    var SPINNER = '<svg class="h-5 w-5 shrink-0 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+      '<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity="0.3" stroke-width="3"></circle>' +
+      '<path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path></svg>';
+
+    // Status memeriksa: tombol nonaktif & redup dengan spinner, isian dikunci sementara
+    function setMemeriksa(aktif) {
+      sedangCek = aktif;
+      input.readOnly = aktif;
+      ingat.disabled = aktif;
+      tombol.disabled = aktif;
+      tombol.style.cursor = aktif ? 'progress' : '';
+      if (aktif) {
+        tombol.setAttribute('aria-busy', 'true');
+        tombol.innerHTML = SPINNER + '<span>Memeriksa…</span>';
+      } else {
+        tombol.removeAttribute('aria-busy');
+        tombol.textContent = 'Masuk';
+      }
+    }
 
     function tampilPesan(teks, jenis) {
       pesan.textContent = teks;
@@ -213,13 +237,22 @@
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (cekKunci()) return;
+      if (sedangCek || cekKunci()) return;
       var nama = normal(input.value);
       if (!nama) {
         tampilPesan('Nama pengguna wajib diisi.', 'error');
         input.focus();
         return;
       }
+      pesan.className = 'mt-4 hidden rounded px-3 py-2 text-sm';
+      setMemeriksa(true);
+      setTimeout(function () {
+        setMemeriksa(false);
+        periksa(nama);
+      }, JEDA_CEK_MS);
+    });
+
+    function periksa(nama) {
       if (TERDAFTAR.indexOf(hashNama(nama)) !== -1) {
         hapus(localStorage, KEY_GAGAL);
         var s = simpanSesi(nama, ingat.checked);
@@ -242,7 +275,7 @@
       var sisa = MAKS_PERCOBAAN - g.n;
       tampilPesan('Nama belum dikenali. Cek ejaan lalu coba lagi (sisa ' + sisa + ' percobaan).', 'error');
       input.select();
-    });
+    }
 
     if (!cekKunci()) input.focus();
   }

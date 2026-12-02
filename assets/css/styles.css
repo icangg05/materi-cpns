@@ -150,8 +150,12 @@ html.terkunci body > :not(#gerbang) {
   display: none !important;
 }
 
+/* Gerbang ikut alur halaman biasa (bukan lapisan fixed, guliran tidak dikunci) supaya
+   tarik-untuk-refresh di HP tetap jalan. Warna latar = warna dasar batik, agar area
+   pantulan saat ditarik tidak tampak putih. */
+html.terkunci,
 html.terkunci body {
-  overflow: hidden;
+  background-color: #183a67;
 }
 
 /* Motif batik (kawung sederhana) untuk latar hero */
@@ -183,6 +187,41 @@ dialog.drawer[open] {
 @keyframes drawer-in {
   from { transform: translateX(-100%); }
   to { transform: none; }
+}
+
+/* Latar gelap ikut muncul/hilang perlahan */
+dialog[open]::backdrop {
+  animation: latar-in 0.18s ease-out;
+}
+
+/* Animasi tutup: kelas .menutup dipasang dialogBerriwayat() di core.js sebelum dialog ditutup.
+   Keluar sedikit lebih cepat daripada masuk. */
+dialog.menutup {
+  animation: dialog-out 0.15s ease-in forwards;
+}
+
+dialog.drawer.menutup {
+  animation: drawer-out 0.18s ease-in forwards;
+}
+
+dialog.menutup::backdrop {
+  animation: latar-out 0.15s ease-in forwards;
+}
+
+@keyframes dialog-out {
+  to { opacity: 0; transform: translateY(8px) scale(0.98); }
+}
+
+@keyframes drawer-out {
+  to { transform: translateX(-100%); }
+}
+
+@keyframes latar-in {
+  from { opacity: 0; }
+}
+
+@keyframes latar-out {
+  to { opacity: 0; }
 }
 
 body:has(dialog[open]) {

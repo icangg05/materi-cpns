@@ -47,9 +47,9 @@ Bukan platform bimbel umum. Situs ini dibuat khusus untuk dua orang, dan isinya 
 Status per 2026-12-02:
 
 - `materi/kisi-kisi.json`: 3 subtes, daftar topik, perkiraan jumlah soal, dan bentuk soal per topik. Jumlah soal ditandai sebagai perkiraan.
-- `materi/twk.json`: bab Pancasila (Sila ke-1 sampai ke-5). Yang sudah terisi: Sila ke-1 (16 blok, 7 soal, dari `materi/sumber/sila-1.pdf`), Sila ke-2 (17 blok, 6 soal, dari `materi/sumber/sila-2.pdf`), Sila ke-3 (16 blok, 6 soal, dari `materi/sumber/sila-3.pdf`), dan Sila ke-5 (16 blok, 5 soal). Keempatnya punya referensi video YouTube dari pengguna. Tombol referensi mengikuti gaya sumbernya: YouTube (merah + thumbnail video), Google Drive (putih + logo Drive), lainnya netral.
+- `materi/twk.json`: bab Pancasila (Sila ke-1 sampai ke-5). Yang sudah terisi: Sila ke-1 (16 blok, 7 soal, dari `materi/sumber/sila-1.pdf`), Sila ke-2 (17 blok, 6 soal, dari `materi/sumber/sila-2.pdf`), Sila ke-3 (16 blok, 6 soal, dari `materi/sumber/sila-3.pdf`), Sila ke-4 (16 blok, 6 soal, dari `materi/sumber/sila-4.pdf`), dan Sila ke-5 (16 blok, 5 soal). Bab Pancasila lengkap; semuanya punya referensi video YouTube dari pengguna. Tombol referensi mengikuti gaya sumbernya: YouTube (merah + thumbnail video), Google Drive (putih + logo Drive), lainnya netral.
 - `materi/tiu.json`, `materi/tkp.json`: belum ada bab.
-- `materi/gambar/pancasila/sila-1-bintang.webp`, `sila-2-rantai.webp`, `sila-3-beringin.webp`, `sila-5-padi-kapas.webp` (semua gambar situs WebP; hanya ikon/pratinjau tautan PNG/ICO); `materi/sumber/materi-cpns-2026.pdf`, `sila-1.pdf`, `sila-2.pdf`, `sila-3.pdf`.
+- `materi/gambar/pancasila/sila-1-bintang.webp`, `sila-2-rantai.webp`, `sila-3-beringin.webp`, `sila-4-banteng.webp`, `sila-5-padi-kapas.webp` (semua gambar situs WebP; hanya ikon/pratinjau tautan PNG/ICO); `materi/sumber/materi-cpns-2026.pdf`, `sila-1.pdf`, `sila-2.pdf`, `sila-3.pdf`, `sila-4.pdf`.
 - `materi/jadwal.json`: 27 kegiatan seleksi CPNS 2026 (25 November 2026 s.d. 22 Mei 2027), diketik dari tangkapan layar jadwal yang dikirim pengguna. Pelaksanaan SKD: 02 s.d. 21 Februari 2027.
 - Jumlah soal per subtes (TWK 30, TIU 35, TKP 45) pasti; jumlah per topik kisi-kisi hanya perkiraan dan ditampilkan dengan tanda ±.
 - Sumber isi: selain dari PDF kiriman, Claude boleh menulis materi dan soal sendiri sesuai kisi-kisi (dikonfirmasi 2026-12-02).

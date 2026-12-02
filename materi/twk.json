@@ -665,8 +665,215 @@
           "judul": "Sila ke-4",
           "subjudul": "Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan",
           "lambang": "Kepala Banteng",
-          "konten": [],
-          "soal": []
+          "referensi": [
+            { "judul": "Video pembahasan Sila ke-4", "url": "https://www.youtube.com/watch?v=idrLFUxjjkY&t=32s" }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Makna Filosofis Sila Keempat" },
+            { "type": "quote", "text": "Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan" },
+            {
+              "type": "media",
+              "image": { "src": "materi/gambar/pancasila/sila-4-banteng.webp", "width": 351, "height": 297, "alt": "Lambang sila keempat: kepala banteng berlatar merah", "caption": "Lambang kepala banteng" },
+              "content": [
+                { "type": "paragraph", "text": "Sila keempat dilambangkan dengan **Kepala Banteng** dengan latar belakang berwarna **merah**. Lambang ini memiliki makna sebagai berikut:" },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Kepala Banteng", "text": "Banteng merupakan hewan sosial yang suka berkumpul. Hal ini melambangkan bahwa pengambilan keputusan harus dilakukan melalui musyawarah, yaitu berkumpul untuk mendiskusikan sesuatu." },
+                    { "label": "Warna Merah (Latar Belakang)", "text": "Melambangkan keberanian dan ketegasan bangsa Indonesia dalam menjalankan prinsip demokrasi dan kedaulatan rakyat." },
+                    { "label": "Hikmat Kebijaksanaan", "text": "Melambangkan penggunaan akal sehat dan hati nurani yang luhur dalam setiap proses pengambilan keputusan, bukan berdasarkan kekuatan mayoritas semata." },
+                    { "label": "Permusyawaratan/Perwakilan", "text": "Mencerminkan sistem demokrasi Indonesia yang mengedepankan mufakat melalui lembaga-lembaga perwakilan rakyat." }
+                  ]
+                }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Hubungan Sila 4 dan UUD 1945" },
+            { "type": "heading", "level": 3, "text": "Hubungan Secara Formal" },
+            { "type": "paragraph", "text": "Secara hukum, Sila Keempat tercantum dalam **Alinea Keempat Pembukaan UUD 1945**. Hal ini menempatkan kedaulatan rakyat sebagai sistem pemerintahan yang sah di Negara Kesatuan Republik Indonesia." },
+            { "type": "heading", "level": 3, "text": "Hubungan Secara Material" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Alinea Keempat Pembukaan", "text": "\"…Negara Republik Indonesia yang berkedaulatan rakyat dengan berdasar kepada… **kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan**.\"" },
+                { "label": "Prinsip Demokrasi", "text": "Penegasan bahwa kekuasaan tertinggi berada di tangan rakyat yang dijalankan menurut Undang-Undang Dasar." }
+              ]
+            },
+            { "type": "heading", "level": 3, "text": "Penjabaran dalam Batang Tubuh" },
+            { "type": "paragraph", "text": "Nilai kerakyatan dan demokrasi dijabarkan dalam pasal-pasal yang mengatur lembaga negara dan kedaulatan, antara lain:" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Pasal 1 Ayat (2)", "text": "\"Kedaulatan berada di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar.\"" },
+                { "label": "Pasal 2 dan 3", "text": "Mengatur Majelis Permusyawaratan Rakyat (MPR) sebagai wujud kedaulatan rakyat." },
+                { "label": "Pasal 18", "text": "Mengatur pemerintahan daerah yang dijalankan secara demokratis." },
+                { "label": "Pasal 19 dan 22C", "text": "Mengatur DPR dan DPD sebagai lembaga perwakilan." },
+                { "label": "Pasal 22E", "text": "Mengatur Pemilihan Umum (Pemilu) sebagai sarana perwujudan kedaulatan rakyat." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Butir Pengamalan Sila Keempat" },
+            {
+              "type": "table",
+              "columns": ["No", "Butir Pengamalan", "Contoh Implementasi (Bermasyarakat)", "Contoh Implementasi (Bernegara)"],
+              "rows": [
+                ["1", "Sebagai warga negara dan warga masyarakat, setiap manusia Indonesia mempunyai kedudukan, hak, dan kewajiban yang sama.", "Menghargai hak setiap warga RT/RW untuk menyuarakan pendapat dalam rapat warga tanpa membedakan latar belakang sosial-ekonomi.", "Menjamin persamaan hak memilih dan dipilih (*one man, one vote*) dalam Pemilu tanpa diskriminasi suku, agama, ras, dan gender."],
+                ["2", "Tidak boleh memaksakan kehendak kepada orang lain.", "Tidak mendikte atau memaksa tetangga untuk menyetujui usulan pribadi dalam forum musyawarah tingkat desa/kelurahan.", "Partai atau fraksi mayoritas di parlemen tidak memaksakan kehendak secara sepihak tanpa mendengarkan aspirasi fraksi minoritas dan publik."],
+                ["3", "Mengutamakan musyawarah dalam mengambil keputusan untuk kepentingan bersama.", "Mengadakan musyawarah warga untuk menentukan jadwal ronda malam (poskamling) atau kegiatan kerja bakti.", "DPR dan Pemerintah melakukan musyawarah dan pembahasan bersama sebelum merumuskan dan mengesahkan RUU menjadi undang-undang."],
+                ["4", "Musyawarah untuk mencapai mufakat diliputi oleh semangat kekeluargaan.", "Menyelesaikan perselisihan batas lahan atau kebersihan lingkungan antartetangga dengan mengedepankan dialog damai dan rasa persaudaraan.", "Mengutamakan penyelesaian sengketa tata negara atau kebijakan publik melalui jalur mediasi konstitusional yang terbuka dan kondusif."],
+                ["5", "Menghormati dan menjunjung tinggi setiap keputusan yang dicapai sebagai hasil musyawarah.", "Menerima dan menghormati keputusan penunjukan panitia HUT RI di lingkungan tempat tinggal meskipun pilihan pribadi tidak terpilih.", "Seluruh elemen bangsa dan lembaga negara menghormati serta mematuhi norma/kebijakan hukum yang telah disahkan secara konstitusional."],
+                ["6", "Dengan iktikad baik dan rasa tanggung jawab menerima dan melaksanakan hasil keputusan musyawarah.", "Menjalankan tugas siskamling sesuai jadwal dan aturan yang telah disepakati bersama dalam forum rapat RT secara disiplin.", "Kementerian dan lembaga melaksanakan program kerja nasional hasil keputusan sidang kabinet dengan akuntabel."],
+                ["7", "Di dalam musyawarah diutamakan kepentingan bersama di atas kepentingan pribadi dan golongan.", "Menyetujui pengalihan penggunaan lahan umum untuk fasilitas posyandu warga, meskipun lahan tersebut berada dekat pekarangan rumah pribadi.", "Anggota parlemen memprioritaskan alokasi APBN untuk sektor publik yang mendesak (pendidikan/kesehatan) ketimbang kepentingan kelompok politiknya."],
+                ["8", "Musyawarah dilakukan dengan akal sehat dan sesuai dengan hati nurani yang luhur.", "Bermusyawarah secara tertib dan santun saat menyelesaikan masalah lingkungan tanpa mengandalkan emosi, provokasi, atau intrik.", "Merumuskan regulasi publik berdasarkan data rasional, riset mendalam, serta pertimbangan etika publik yang jernih."],
+                ["9", "Keputusan yang diambil harus dapat dipertanggungjawabkan secara moral kepada Tuhan Yang Maha Esa, menjunjung tinggi harkat dan martabat manusia, nilai-nilai kebenaran dan keadilan, serta mengutamakan persatuan dan kesatuan demi kepentingan bersama.", "Menyusun tata tertib warga yang adil, tidak melanggar HAM, serta menjaga kerukunan antarumat beragama di lingkungan perumahan.", "Pemerintah merumuskan kebijakan publik yang transparan, berkeadilan sosial, serta dapat dipertanggungjawabkan secara hukum dan moral demi keutuhan NKRI."],
+                ["10", "Memberikan kepercayaan kepada wakil-wakil yang dipercayai untuk melaksanakan pemusyawaratan.", "Mempercayakan tata kelola dan penyusunan agenda kegiatan warga kepada pengurus RT/RW yang telah dipilih secara sah.", "Rakyat memberikan mandat politik kepada anggota DPR/DPRD hasil Pemilu untuk menjalankan fungsi legislasi, anggaran, dan pengawasan."]
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Hubungan Kausalitas Sila 4 dan Sila Lain" },
+            {
+              "type": "table",
+              "columns": ["Sila Terkait", "Bentuk Hubungan & Prinsip Utama", "Contoh Konkret (Bermasyarakat)", "Contoh Konkret (Bernegara)"],
+              "rows": [
+                ["Sila 1 (*Ketuhanan Yang Maha Esa*)", "**Demokrasi Beretika Moral-Religius.** Musyawarah dan proses politik dijiwai oleh nilai-nilai Ketuhanan. Keputusan yang diambil wajib dipertanggungjawabkan secara moral kepada Tuhan YME.", "Mengawali dan mengakhiri rapat RT/RW dengan doa bersama, serta tidak menjadwalkan musyawarah warga pada jam-jam ibadah.", "Penyelenggara Pemilu (KPU/Bawaslu) dan peserta Pemilu menjalankan proses demokrasi secara jujur, adil, dan transparan sebagai bentuk amanah moral kepada Tuhan dan rakyat."],
+                ["Sila 2 (*Kemanusiaan yang Adil dan Beradab*)", "**Demokrasi yang Menghormati HAM.** Musyawarah dilakukan dengan menjunjung tinggi harkat, martabat, dan kebebasan berpendapat setiap individu tanpa ada intimidasi atau pemaksaan.", "Menyampaikan pandangan dalam forum desa dengan tutur kata yang santun, serta menghargai hak bicara tetangga tanpa memotong pembicaraan atau merendahkan.", "DPR/Pemerintah melibatkan partisipasi publik yang bermakna (*meaningful participation*) dan menolak pasal-pasal regulasi yang berpotensi melanggar hak-hak asasi warga negara."],
+                ["Sila 3 (*Persatuan Indonesia*)", "**Musyawarah demi Keutuhan Bangsa.** Pengambilan keputusan mengutamakan kepentingan nasional, kebersamaan, dan keutuhan NKRI di atas kepentingan pribadi, kelompok, atau golongan.", "Menyelesaikan perselisihan antarwarga perumahan melalui mediasi musyawarah agar tidak meluas menjadi konflik antarsuku atau agama.", "Anggota DPR/DPD memprioritaskan kepentingan keutuhan bangsa di atas kepentingan partai politik, fraksi, atau daerah pemilihan saat merumuskan kebijakan nasional."],
+                ["Sila 5 (*Keadilan Sosial bagi Seluruh Rakyat Indonesia*)", "**Demokrasi untuk Kesejahteraan Bersama.** Musyawarah dan tata kelola pemerintahan merupakan sarana (alat) untuk mencapai tujuan akhir, yaitu keadilan dan pemerataan ekonomi bagi seluruh rakyat.", "Rapat warga menyepakati alokasi dana kas RT/desa diprioritaskan untuk membantu warga berpenghasilan rendah dan pembenahan fasilitas umum bersama.", "Pembahasan APBN antara DPR dan Pemerintah ditujukan secara berkeadilan untuk pembangunan infrastruktur daerah tertinggal, subsidi tepat sasaran, dan pengentasan kemiskinan."]
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Catatan Penting",
+              "content": [
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Sila ke-4 dijiwai oleh Sila 1, 2, dan 3", "text": "Artinya, pelaksanaan demokrasi/musyawarah di Indonesia **tidak boleh sembarangan** atau sekadar menang-menangan suara terbanyak. Demokrasi kita wajib dilandasi etika agama dan moral ketuhanan (dijiwai Sila 1), menghormati hak asasi dan adab manusia (dijiwai Sila 2), serta menjaga keutuhan dan persatuan bangsa, bukan memecah belah (dijiwai Sila 3)." },
+                    { "label": "Sila ke-4 menjiwai Sila 5", "text": "Artinya, proses demokrasi dan musyawarah yang kita lakukan (Sila 4) dijadikan **sarana/alat penggerak** untuk mewujudkan tujuan akhir bangsa, yaitu keadilan sosial dan kesejahteraan seluruh rakyat (Sila 5)." }
+                  ]
+                }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-sila4-01",
+              "pertanyaan": "Hubungan material Pancasila sila keempat dengan UUD 1945 salah satunya terdapat dalam Pasal 2 ayat (1) yang menegaskan bahwa Majelis Permusyawaratan Rakyat terdiri atas anggota Dewan Perwakilan Rakyat dan anggota Dewan Perwakilan Daerah yang dipilih melalui pemilihan umum. Hubungan sila keempat dengan pasal tersebut bermakna bahwa….",
+              "opsi": {
+                "A": "MPR bukan lagi sebagai lembaga tertinggi negara",
+                "B": "MPR adalah lembaga tertinggi negara yang memegang kedaulatan rakyat",
+                "C": "Kedaulatan rakyat sepenuhnya berada di MPR",
+                "D": "MPR sebagai lembaga perwujudan kedaulatan rakyat",
+                "E": "MPR menjadi satu-satunya lembaga kedaulatan rakyat"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Sila keempat menekankan **\"Permusyawaratan/Perwakilan\"**. Artinya, kekuasaan rakyat tidak dijalankan secara langsung untuk setiap kebijakan, melainkan melalui wakil-wakil yang duduk di lembaga formal. Pasal 2 ayat (1) mengatur secara teknis siapa wakil rakyat tersebut, yaitu anggota DPR dan DPD yang dipilih melalui Pemilu. Dengan bergabungnya kedua unsur ini dalam MPR, MPR menjadi forum besar (lembaga) yang mewujudkan kedaulatan yang dimiliki rakyat." },
+                { "type": "paragraph", "text": "Sebelum amandemen, MPR adalah \"lembaga tertinggi negara\" dan pemegang kedaulatan rakyat sepenuhnya. Setelah amandemen, kedaulatan berada di tangan rakyat dan dilaksanakan menurut UUD (Pasal 1 ayat 2). Karena itu, MPR kini berkedudukan sebagai lembaga negara yang mewujudkan kedaulatan tersebut dalam wewenang tertentu (seperti mengubah UUD atau melantik Presiden), bukan lagi pemegang kekuasaan yang tidak terbatas." },
+                { "type": "paragraph", "text": "Analisis opsi yang salah:" },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Opsi A", "text": "MPR memang bukan lagi lembaga tertinggi negara, tetapi opsi ini tidak berkaitan langsung dengan sila keempat." },
+                    { "label": "Opsi B", "text": "Setelah amandemen, MPR tidak lagi menjadi lembaga tertinggi negara." },
+                    { "label": "Opsi C", "text": "Kedaulatan kini dilaksanakan menurut Undang-Undang Dasar, bukan oleh MPR." },
+                    { "label": "Opsi E", "text": "Lembaga lain seperti Presiden, DPR, DPD, dan DPRD juga menjalankan kedaulatan rakyat sesuai mandat konstitusi." }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-sila4-02",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Perhatikan sikap berikut ini:" },
+                { "type": "list", "ordered": true, "items": ["Menyampaikan aspirasi melalui aksi demo secara damai.", "Menggunakan hak pilih berdasarkan asas kekeluargaan.", "Menerima dan melaksanakan keputusan musyawarah secara bertanggung jawab.", "Menghindari konflik saat demonstrasi.", "Tidak memaksakan kehendak."] },
+                { "type": "paragraph", "text": "Pengamalan sila keempat yang merupakan implementasi demokrasi kerakyatan terdapat pada nomor…." }
+              ],
+              "opsi": {
+                "A": "1, 2, dan 3",
+                "B": "1, 3, dan 4",
+                "C": "1, 3, dan 5",
+                "D": "2, 3, dan 4",
+                "E": "3, 4, dan 5"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Poin 1 (benar)", "text": "Menyampaikan aspirasi melalui aksi demo secara damai merupakan wujud kebebasan berpendapat dan partisipasi politik warga negara yang sah dalam sistem demokrasi." },
+                    { "label": "Poin 2 (salah)", "text": "Menggunakan hak pilih berdasarkan asas kekeluargaan bertentangan dengan prinsip demokrasi yang objektif, jujur, adil, dan rasional (merupakan bentuk nepotisme/primordialisme)." },
+                    { "label": "Poin 3 (benar)", "text": "Menerima dan melaksanakan keputusan musyawarah secara bertanggung jawab adalah butir pengamalan utama Sila ke-4 (butir 6)." },
+                    { "label": "Poin 4 (kurang tepat/pengecoh)", "text": "Menghindari konflik saat demonstrasi lebih berorientasi pada ketertiban umum dan menjaga persatuan (**Sila ke-3**), bukan inti dari mekanisme/nilai esensial demokrasi kerakyatan." },
+                    { "label": "Poin 5 (benar)", "text": "Tidak memaksakan kehendak adalah prinsip dasar musyawarah mufakat dan penghormatan terhadap hak orang lain dalam Sila ke-4 (butir 2)." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Jadi, jawabannya nomor **1, 3, dan 5**." }
+              ]
+            },
+            {
+              "id": "twk-sila4-03",
+              "pertanyaan": "Di sebuah desa dilaksanakan musyawarah membahas pelaksanaan kegiatan peringatan kemerdekaan Republik Indonesia. Terjadi perdebatan dan perbedaan pendapat yang tajam antarpeserta musyawarah sehingga keputusan belum bisa diambil. Sebagai kepala desa, sikap yang sesuai dengan sila keempat dalam menyelesaikan masalah tersebut adalah….",
+              "opsi": {
+                "A": "Meminta peserta rapat untuk tetap tenang dan menurunkan egonya masing-masing",
+                "B": "Meminta peserta melakukan voting untuk mengambil keputusan",
+                "C": "Meminta pihak ketiga untuk mengambil keputusan yang adil",
+                "D": "Menunda rapat sampai peserta tenang, setelah itu baru mengambil keputusan",
+                "E": "Melaksanakan musyawarah ulang sampai tercapai kesepakatan mufakat"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Inti dari Sila Keempat adalah mencapai kesepakatan bersama yang diliputi semangat kekeluargaan. Selama mufakat masih mungkin diupayakan, proses musyawarah harus tetap dikedepankan. Sebagai kepala desa, \"Hikmat Kebijaksanaan\" diwujudkan dengan tidak mengambil keputusan secara otoriter atau terburu-buru, melainkan memfasilitasi kembali dialog agar ego masing-masing peserta dapat luruh demi kepentingan bersama." },
+                { "type": "paragraph", "text": "Dalam nilai murni Pancasila, voting adalah **jalan terakhir** apabila musyawarah benar-benar menemui jalan buntu setelah diupayakan berkali-kali. Memilih voting terlalu dini dianggap kurang mencerminkan \"semangat kekeluargaan\" yang menjadi jiwa Sila Keempat." }
+              ]
+            },
+            {
+              "id": "twk-sila4-04",
+              "pertanyaan": "Setelah Komisi Pemilihan Umum (KPU) mengumumkan hasil resmi Pemilihan Umum, salah satu pasangan calon menyatakan keberatan dan menolak hasil tersebut dengan tuduhan kecurangan sistematis di beberapa daerah pemilihan. Simpatisan dari pihak yang kalah mulai melakukan aksi massa yang provokatif sehingga muncul ancaman kerusuhan horizontal yang dapat mengganggu integrasi bangsa. Solusi yang tepat dalam mengatasi masalah tersebut sesuai dengan sila keempat adalah….",
+              "opsi": {
+                "A": "Melakukan pemilu ulang agar tidak terjadi konflik",
+                "B": "Melakukan pemilu ulang di daerah yang terindikasi kecurangan",
+                "C": "Mengamankan provokator yang menimbulkan kerusuhan",
+                "D": "Menerima hasil pemilu meskipun dengan berat hati",
+                "E": "Mengajukan gugatan hasil pemilu ke Mahkamah Konstitusi"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Sila Keempat, *\"Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan\"*, mengandung esensi bahwa segala pertentangan atau perbedaan pendapat yang berkaitan dengan kedaulatan rakyat harus diselesaikan dengan cara yang beradab, konstitusional, dan melalui lembaga perwakilan atau hukum yang sah. Menempuh jalur hukum di Mahkamah Konstitusi (MK) adalah perwujudan sikap \"bijaksana\": daripada membiarkan massa melakukan aksi anarkis yang merusak persatuan, pihak yang keberatan menggunakan akal sehat dan prosedur yang telah disediakan negara." },
+                { "type": "paragraph", "text": "MK adalah lembaga yang diberi wewenang oleh konstitusi untuk memutus perselisihan hasil pemilu (Pasal 24C ayat 1 UUD 1945). Menyelesaikan masalah melalui MK berarti menghormati sistem demokrasi dan hukum di Indonesia. Salah satu butir sila keempat adalah **\"tidak boleh memaksakan kehendak kepada orang lain\"**. Aksi massa yang provokatif cenderung memaksakan kehendak melalui tekanan fisik/sosial, sedangkan jalur MK mengedepankan pembuktian dan data." }
+              ]
+            },
+            {
+              "id": "twk-sila4-05",
+              "pertanyaan": "Dalam sebuah rapat desa mengenai pembangunan jalan, Pak Budi bersikeras agar jalan dibangun melewati tanah miliknya, meskipun mayoritas warga sepakat melalui jalur lain. Tindakan Pak Budi tersebut bertentangan dengan Pancasila, khususnya sila ke-4, karena….",
+              "opsi": {
+                "A": "Mengutamakan kepentingan pribadi.",
+                "B": "Tidak menghormati pendapat orang lain.",
+                "C": "Memaksakan kehendak kepada orang lain.",
+                "D": "Menolak hasil pemungutan suara.",
+                "E": "Kurangnya semangat kekeluargaan."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Narasi menyebutkan bahwa Pak Budi **\"bersikeras\"**. Dalam konteks musyawarah, sikap bersikeras agar keinginan pribadi diikuti di tengah kesepakatan orang banyak merupakan bentuk nyata dari **memaksakan kehendak**, yang bertentangan dengan butir 2 Sila Keempat: \"Tidak boleh memaksakan kehendak kepada orang lain.\"" },
+                { "type": "paragraph", "text": "Mengutamakan kepentingan pribadi (opsi A) memang tersirat, tetapi kata kunci \"bersikeras\" lebih tepat menunjuk pada tindakan memaksakan kehendak." }
+              ]
+            },
+            {
+              "id": "twk-sila4-06",
+              "pertanyaan": "Dalam sidang paripurna lembaga legislatif, pengambilan keputusan mengenai RUU yang sangat krusial dan mendesak mengalami kebuntuan karena tidak tercapainya mufakat meski telah diupayakan melalui lobi-lobi politik. Sesuai dengan mekanisme demokrasi yang diatur dalam konstitusi dan selaras dengan Sila Keempat, langkah selanjutnya yang diambil adalah….",
+              "opsi": {
+                "A": "Mengambil keputusan berdasarkan suara terbanyak (voting).",
+                "B": "Meminta Presiden untuk segera mengeluarkan Perpu untuk mengatasi kebuntuan.",
+                "C": "Membatalkan RUU tersebut.",
+                "D": "Menjadwalkan sidang ulang untuk mengambil keputusan.",
+                "E": "Melakukan referendum seluruh rakyat untuk mengambil suara."
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Dalam sidang paripurna lembaga legislatif, mekanisme pengambilan keputusan yang sesuai dengan **Sila Keempat Pancasila** adalah musyawarah untuk mufakat. Namun, jika mufakat tidak tercapai meski sudah diupayakan, jalan keluar terakhirnya adalah **pengambilan keputusan berdasarkan suara terbanyak (voting)**. Prinsip ini juga tertulis dalam Pasal 2 ayat (3) UUD 1945 untuk MPR: \"Segala putusan Majelis Permusyawaratan Rakyat ditetapkan dengan suara yang terbanyak.\"" },
+                { "type": "paragraph", "text": "Bandingkan dengan soal rapat desa (soal 3): di sana musyawarah belum benar-benar buntu, sehingga yang tepat adalah musyawarah ulang. Di soal ini, mufakat sudah diupayakan lewat lobi dan tetap buntu, sementara RUU-nya mendesak, sehingga voting menjadi jalan terakhir." }
+              ]
+            }
+          ]
         },
         {
           "id": "sila-5",

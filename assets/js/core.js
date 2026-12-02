@@ -276,9 +276,8 @@ export function renderFooter() {
   const el = document.getElementById('site-footer');
   if (!el) return;
   el.innerHTML = `
-    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-slate-600 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-      <p><span class="font-bold text-korpri-800">Materi SKD CPNS 2026</span> · Catatan belajar mandiri untuk persiapan SKD.</p>
-      <p>Dikembangkan oleh <span class="font-semibold text-slate-800">Ilmi Faizan</span></p>
+    <div class="mx-auto max-w-6xl px-4 py-8 text-center text-sm text-slate-600 sm:px-6">
+      <p><span class="font-bold text-korpri-800">Materi SKD CPNS 2026</span> · Dikembangkan oleh <span class="font-semibold text-slate-800">Ilmi Faizan</span></p>
     </div>`;
 }
 
@@ -403,12 +402,57 @@ export function dialogBerriwayat(dlg) {
 
   dlg.addEventListener('close', () => aktif && buang());
 
+  // ---- Animasi tutup ----
+  // Semua jalan menutup (tombol Tutup, Esc, klik latar, tombol Kembali, tautan) memanggil
+  // dlg.close(); versi ini memberi kelas .menutup dulu (lihat styles.css), lalu benar-benar
+  // menutup dialog setelah animasinya selesai.
+  const tutupAsli = HTMLDialogElement.prototype.close;
+  const kurangiGerak = matchMedia('(prefers-reduced-motion: reduce)');
+  let menutup = null; // Promise selama animasi tutup berjalan
+
+  function tutupBeranimasi(nilai) {
+    if (!dlg.open) return Promise.resolve();
+    if (menutup) return menutup;
+    if (kurangiGerak.matches) {
+      tutupAsli.call(dlg, nilai);
+      return Promise.resolve();
+    }
+    menutup = new Promise((selesai) => {
+      let beres = false;
+      const akhiri = () => {
+        if (beres) return;
+        beres = true;
+        dlg.removeEventListener('animationend', saatAkhir);
+        dlg.classList.remove('menutup');
+        menutup = null;
+        if (dlg.open) tutupAsli.call(dlg, nilai);
+        selesai();
+      };
+      // Hanya animasi dialog itu sendiri (bukan ::backdrop atau elemen di dalamnya)
+      const saatAkhir = (e) => e.target === dlg && !e.pseudoElement && akhiri();
+      dlg.addEventListener('animationend', saatAkhir);
+      setTimeout(akhiri, 400); // cadangan bila animationend tidak datang
+      dlg.classList.add('menutup');
+    });
+    return menutup;
+  }
+
+  dlg.close = (nilai) => {
+    tutupBeranimasi(nilai);
+  };
+  // Esc: tahan penutupan bawaan agar ikut beranimasi
+  dlg.addEventListener('cancel', (e) => {
+    e.preventDefault();
+    tutupBeranimasi();
+  });
+
   function tutup() {
-    return new Promise((resolve) => {
+    // Buang entri riwayat dulu (aktif = false), baru animasikan; selesai setelah keduanya beres
+    const riwayat = new Promise((resolve) => {
       if (aktif) buang(resolve);
       else resolve();
-      if (dlg.open) dlg.close();
     });
+    return Promise.all([riwayat, tutupBeranimasi()]).then(() => {});
   }
 
   dlg.addEventListener('click', (e) => {
@@ -421,6 +465,11 @@ export function dialogBerriwayat(dlg) {
 
   return {
     buka() {
+      // Dibuka lagi saat animasi tutup belum selesai: tunggu dulu
+      if (menutup) {
+        menutup.then(() => this.buka());
+        return;
+      }
       if (dlg.open) return;
       // Entri halaman di bawah dialog tidak perlu dipulihkan posisi gulirnya saat kembali:
       // halaman tidak bergerak selama dialog terbuka, dan pemulihan bisa membatalkan gulir
