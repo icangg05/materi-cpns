@@ -1,0 +1,523 @@
+// Utilitas bersama: fetch data, format teks, ikon, header/footer, kisi-kisi, modal.
+
+// ---------- Teks ----------
+const ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+
+export function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, (c) => ESC_MAP[c]);
+}
+
+/** Escape HTML lalu terapkan format inline: **tebal**, *miring*, baris baru. */
+export function fmt(s) {
+  return esc(s)
+    .replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-slate-900">$1</strong>')
+    .replace(/\*([^*\s][^*]*?)\*/g, '<em>$1</em>')
+    .replace(/\n/g, '<br>');
+}
+
+export function slugify(s) {
+  return String(s)
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+// ---------- Data ----------
+export async function fetchJSON(path) {
+  let res;
+  try {
+    res = await fetch(path, { cache: 'no-cache' });
+  } catch (e) {
+    throw new Error(`Tidak bisa memuat ${path}. Jalankan situs lewat server lokal (lihat README).`);
+  }
+  if (!res.ok) throw new Error(`Gagal memuat ${path} (HTTP ${res.status}).`);
+  try {
+    return await res.json();
+  } catch (e) {
+    throw new Error(`Format JSON di ${path} tidak valid: ${e.message}`);
+  }
+}
+
+export const totalSoal = (subtes) => subtes.topik.reduce((n, t) => n + (Number(t.jumlah) || 0), 0);
+
+export const adaIsi = (sub) => (sub.konten?.length || 0) > 0 || (sub.soal?.length || 0) > 0;
+
+/** Ringkasan materi: jumlah subbab, yang sudah berisi, dan total latihan soal. */
+export function statsMateri(materi) {
+  const subs = (materi?.bab || []).flatMap((b) => b.subbab || []);
+  return {
+    subbab: subs.length,
+    tersedia: subs.filter(adaIsi).length,
+    soal: subs.reduce((n, s) => n + (s.soal?.length || 0), 0),
+  };
+}
+
+/** Map id topik kisi-kisi → URL bab materi pertama yang terkait. */
+export function tautanTopik(subtesId, materi) {
+  const map = {};
+  for (const bab of materi?.bab || []) {
+    if (bab.topik && !map[bab.topik] && (bab.subbab || []).some(adaIsi)) {
+      map[bab.topik] = `subtes.html?id=${subtesId}#${bab.id}`;
+    }
+  }
+  return map;
+}
+
+// ---------- Aksen warna per subtes (nama kelas ditulis lengkap) ----------
+export const AKSEN = {
+  twk: {
+    badge: 'bg-korpri-700 text-white',
+    soft: 'bg-korpri-50 text-korpri-800 ring-korpri-200',
+    bar: 'bg-korpri-500',
+    garis: 'border-t-korpri-600',
+    teks: 'text-korpri-700',
+    tombol: 'bg-korpri-700 text-white hover:bg-korpri-800',
+  },
+  tiu: {
+    badge: 'bg-emas-500 text-korpri-950',
+    soft: 'bg-emas-50 text-emas-800 ring-emas-200',
+    bar: 'bg-emas-500',
+    garis: 'border-t-emas-500',
+    teks: 'text-emas-800',
+    tombol: 'bg-emas-500 text-korpri-950 hover:bg-emas-400',
+  },
+  tkp: {
+    badge: 'bg-khaki-500 text-korpri-950',
+    soft: 'bg-khaki-50 text-khaki-800 ring-khaki-300',
+    bar: 'bg-khaki-500',
+    garis: 'border-t-khaki-500',
+    teks: 'text-khaki-800',
+    tombol: 'bg-khaki-500 text-korpri-950 hover:bg-khaki-400',
+  },
+};
+export const aksen = (id) => AKSEN[id] || AKSEN.twk;
+
+// ---------- Ikon (inline SVG) ----------
+const svg = (d, cls = 'h-5 w-5') =>
+  `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+
+export const ICON = {
+  panahKanan: (c) => svg('<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>', c),
+  panahKiri: (c) => svg('<path d="M19 12H5"/><path d="m11 6-6 6 6 6"/>', c),
+  chevron: (c) => svg('<path d="m9 6 6 6-6 6"/>', c),
+  chevronBawah: (c) => svg('<path d="m6 9 6 6 6-6"/>', c),
+  tabel: (c) => svg('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M9 4v16"/>', c),
+  buku: (c) => svg('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M8 7h7"/>', c),
+  daftar: (c) => svg('<path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/>', c),
+  tutup: (c) => svg('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', c),
+  cek: (c) => svg('<path d="m5 12 5 5 9-10"/>', c),
+  silang: (c) => svg('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', c),
+  mata: (c) => svg('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', c),
+  mataTutup: (c) => svg('<path d="M3 3l18 18"/><path d="M10.6 5.1A10.6 10.6 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1"/><path d="M6.6 6.6A17.6 17.6 0 0 0 2 12s3.5 7 10 7a9.8 9.8 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>', c),
+  info: (c) => svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/>', c),
+  penting: (c) => svg('<path d="M12 3 2 20h20z"/><path d="M12 10v4"/><path d="M12 17h.01"/>', c),
+  jam: (c) => svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', c),
+  keluar: (c) => svg('<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/>', c),
+  rumah: (c) => svg('<path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10"/>', c),
+  soal: (c) => svg('<path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 .9-1 1.7v.5"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="9"/>', c),
+  video: (c) => svg('<rect x="2" y="5" width="20" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>', c),
+  luar: (c) => svg('<path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M19 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"/>', c),
+  kalender: (c) => svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/>', c),
+};
+
+// ---------- Ikon merek untuk tautan referensi (warna asli, bukan currentColor) ----------
+/** Ikon YouTube. `putih`: badan putih + segitiga merah, untuk di atas tombol merah. */
+export function ikonYouTube(cls = 'h-5 w-7', { putih = false } = {}) {
+  const badan = 'M27.4 3.1A3.5 3.5 0 0 0 24.9.6C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9Z';
+  const segitiga = 'M11.2 14.3 18.5 10 11.2 5.7Z';
+  // Versi putih: segitiga dilubangi agar warna tombol (termasuk saat hover) tembus.
+  const isi = putih
+    ? `<path fill="#fff" fill-rule="evenodd" d="${badan}${segitiga}"/>`
+    : `<path fill="#FF0000" d="${badan}"/><path fill="#fff" d="${segitiga}"/>`;
+  return `<svg class="${cls}" viewBox="0 0 28 20" aria-hidden="true" focusable="false">${isi}</svg>`;
+}
+
+/** Ikon Google Drive (segitiga tiga warna). */
+export function ikonDrive(cls = 'h-5 w-5') {
+  return `<svg class="${cls}" viewBox="0 0 87.3 78" aria-hidden="true" focusable="false"><path fill="#0066da" d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8H0c0 1.55.4 3.1 1.2 4.5z"/><path fill="#00ac47" d="M43.65 25 29.9 1.2c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44A9.06 9.06 0 0 0 0 53h27.5z"/><path fill="#ea4335" d="M73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5H59.8l5.85 11.5z"/><path fill="#00832d" d="M43.65 25 57.4 1.2C56.05.4 54.5 0 52.9 0H34.4c-1.6 0-3.15.45-4.5 1.2z"/><path fill="#2684fc" d="M59.8 53H27.5L13.75 76.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z"/><path fill="#ffba00" d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3L43.65 25 59.8 53h27.45c0-1.55-.4-3.1-1.2-4.5z"/></svg>`;
+}
+
+/**
+ * Kenali sumber tautan referensi agar tombolnya bisa memakai gaya sumbernya.
+ * @returns {{jenis:'youtube'|'drive'|'lain', sumber:string, ket:string, aksi:string, idVideo?:string}}
+ */
+export function infoTautan(url) {
+  let u;
+  try {
+    u = new URL(url);
+  } catch {
+    return { jenis: 'lain', sumber: '', ket: 'Tautan', aksi: 'Buka tautan' };
+  }
+  const host = u.hostname.replace(/^(www|m)\./, '');
+  if (/(^|\.)youtube\.com$|^youtu\.be$|^youtube-nocookie\.com$/.test(host)) {
+    const jalur = u.pathname.split('/').filter(Boolean);
+    const kandidat = host === 'youtu.be' ? jalur[0] : u.searchParams.get('v') || (['shorts', 'embed', 'live'].includes(jalur[0]) ? jalur[1] : '');
+    const idVideo = /^[\w-]{11}$/.test(kandidat || '') ? kandidat : undefined;
+    return { jenis: 'youtube', sumber: 'YouTube', ket: idVideo ? 'Video YouTube' : 'YouTube', aksi: 'Tonton di YouTube', idVideo };
+  }
+  if (host === 'drive.google.com' || host === 'docs.google.com') {
+    const p = u.pathname;
+    const ket = /\/folders\//.test(p) ? 'Folder Google Drive'
+      : /^\/document\//.test(p) ? 'Google Dokumen'
+      : /^\/spreadsheets\//.test(p) ? 'Google Spreadsheet'
+      : /^\/presentation\//.test(p) ? 'Google Slide'
+      : /^\/forms\//.test(p) ? 'Google Formulir'
+      : 'File Google Drive';
+    return { jenis: 'drive', sumber: 'Google Drive', ket, aksi: 'Buka di Google Drive' };
+  }
+  return { jenis: 'lain', sumber: host, ket: host, aksi: 'Buka tautan' };
+}
+
+// ---------- Header & footer ----------
+const NAV = [
+  { id: 'twk', label: 'TWK' },
+  { id: 'tiu', label: 'TIU' },
+  { id: 'tkp', label: 'TKP' },
+];
+
+function navLink(item, aktif) {
+  const href = item.id === 'beranda' ? 'index.html' : `subtes.html?id=${item.id}`;
+  const on = item.id === aktif;
+  const base = 'rounded px-3 py-2 text-sm font-bold transition';
+  const state = on
+    ? 'bg-korpri-700 text-white shadow-sm'
+    : 'text-slate-700 hover:bg-korpri-50 hover:text-korpri-800';
+  return `<a href="${href}" class="${base} ${state}"${on ? ' aria-current="page"' : ''}>${item.label}</a>`;
+}
+
+function menuPengguna() {
+  const u = window.cpnsAuth?.user;
+  if (!u) return '';
+  const info = u.ingat ? 'Perangkat ini diingat' : 'Hanya untuk sesi tab ini';
+  return `
+    <details class="relative" id="menu-pengguna">
+      <summary class="flex min-h-[44px] cursor-pointer list-none items-center gap-2 rounded px-1.5 py-1 hover:bg-slate-100 [&::-webkit-details-marker]:hidden" aria-label="Menu akun ${esc(u.nama)}">
+        <span class="grid h-9 w-9 place-items-center rounded bg-emas-100 text-sm font-extrabold text-emas-800 ring-1 ring-emas-300">${esc(u.nama.charAt(0))}</span>
+        <span class="hidden text-sm font-semibold text-slate-700 lg:block">${esc(u.nama)}</span>
+        ${ICON.chevronBawah('hidden h-4 w-4 text-slate-400 lg:block')}
+      </summary>
+      <div class="absolute right-0 top-full z-50 mt-2 w-64 rounded border border-slate-200 bg-white p-4 shadow-xl">
+        <p class="text-xs font-semibold uppercase tracking-wide text-slate-600">Masuk sebagai</p>
+        <p class="mt-0.5 text-base font-bold text-slate-900">${esc(u.nama)}</p>
+        <p class="mt-2 flex items-center gap-1.5 text-xs text-slate-600">${ICON.jam('h-3.5 w-3.5')} ${esc(info)}</p>
+        <button type="button" data-aksi="keluar" class="mt-4 inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded border border-red-200 bg-red-50 px-3 py-2 text-sm font-bold text-red-700 hover:bg-red-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-300">
+          ${ICON.keluar('h-4 w-4')} Keluar
+        </button>
+      </div>
+    </details>`;
+}
+
+/**
+ * @param {object} o
+ * @param {string} o.aktif  'beranda' | 'twk' | 'tiu' | 'tkp'
+ * @param {Function} [o.onKisi]  jika ada, tombol Kisi-Kisi membuka modal; jika tidak, menuju #kisi-kisi
+ * @param {Function} [o.onDaftar]  jika ada, tombol "Daftar Materi" (di bawah lg) membuka drawer;
+ *   tombol Kisi-Kisi lalu hanya tampil mulai md agar header HP tetap lega
+ * @param {boolean} [o.kisi=true]  false = tanpa tombol Kisi-Kisi (beranda punya kartunya sendiri)
+ */
+export function renderHeader({ aktif = 'beranda', onKisi, onDaftar, kisi: tampilKisi = true } = {}) {
+  const el = document.getElementById('site-header');
+  if (!el) return;
+  const kisiCls = `${onDaftar ? 'hidden md:inline-flex' : 'inline-flex'} min-h-[44px] items-center gap-2 rounded border border-emas-300 bg-emas-50 px-3 py-2 text-sm font-bold text-emas-800 transition hover:bg-emas-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-emas-400`;
+  const kisiInner = `${ICON.tabel('h-4 w-4')}<span>Kisi-Kisi</span>`;
+  const kisi = !tampilKisi
+    ? ''
+    : onKisi
+      ? `<button type="button" data-aksi="kisi" class="${kisiCls}" aria-haspopup="dialog">${kisiInner}</button>`
+      : `<a href="index.html#kisi-kisi" class="${kisiCls}">${kisiInner}</a>`;
+  const daftar = onDaftar
+    ? `<button type="button" data-aksi="daftar" class="inline-flex min-h-[44px] items-center gap-2 rounded border border-korpri-200 bg-korpri-50 px-3 py-2 text-sm font-bold text-korpri-800 transition hover:bg-korpri-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-korpri-400 lg:hidden" aria-haspopup="dialog">${ICON.daftar('h-4 w-4')}<span>Daftar Materi</span></button>`
+    : '';
+
+  el.innerHTML = `
+    <div class="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:gap-3 sm:px-6">
+      <a href="index.html" class="mr-auto flex items-center gap-2.5 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-korpri-400" aria-label="Materi CPNS 2026 — Beranda">
+        <img src="assets/img/logo-pns.svg" alt="" width="44" height="44" class="h-11 w-11 shrink-0">
+        <span class="leading-tight">
+          <span class="block text-base font-extrabold text-korpri-900">Materi CPNS</span>
+          <span class="block text-xs font-bold tracking-wide text-emas-800">SKD 2026</span>
+        </span>
+      </a>
+      <nav aria-label="Subtes" class="hidden items-center gap-1 md:flex">
+        ${navLink({ id: 'beranda', label: 'Beranda' }, aktif)}
+        ${NAV.map((n) => navLink(n, aktif)).join('')}
+      </nav>
+      <span class="mx-1 hidden h-6 w-px bg-slate-200 md:block" aria-hidden="true"></span>
+      ${daftar}
+      ${kisi}
+      ${menuPengguna()}
+    </div>`;
+
+  // Di HP tidak ada baris nav subtes terpisah: beranda sudah berupa pilihan subtes, dan di
+  // halaman materi ruang layar dipakai untuk membaca. Pindah subtes lewat logo / breadcrumb.
+
+  el.querySelector('[data-aksi="kisi"]')?.addEventListener('click', () => onKisi());
+  el.querySelector('[data-aksi="daftar"]')?.addEventListener('click', () => onDaftar());
+  el.querySelector('[data-aksi="keluar"]')?.addEventListener('click', () => window.cpnsAuth?.keluar());
+
+  // Tutup menu akun saat klik di luar / tekan Esc
+  const menu = el.querySelector('#menu-pengguna');
+  if (menu) {
+    document.addEventListener('click', (e) => {
+      if (menu.open && !menu.contains(e.target)) menu.open = false;
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary').focus();
+      }
+    });
+  }
+}
+
+export function renderFooter() {
+  const el = document.getElementById('site-footer');
+  if (!el) return;
+  el.innerHTML = `
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-slate-600 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p><span class="font-bold text-korpri-800">Materi CPNS 2026</span> · Catatan belajar mandiri untuk persiapan SKD.</p>
+      <p>Dikembangkan oleh <span class="font-semibold text-slate-800">Ilmi Faizan</span></p>
+    </div>`;
+}
+
+/**
+ * Pesan gagal memuat, dalam bahasa pengguna, dengan tombol Coba lagi.
+ * (Petunjuk server lokal untuk file:// sudah tampil di banner #peringatan-file.)
+ */
+export function renderError(el, err, { judul = 'Materi gagal dimuat' } = {}) {
+  el.innerHTML = `
+    <div class="mx-auto max-w-xl rounded border border-red-200 bg-red-50 p-5 text-red-900 sm:p-6" role="alert">
+      <p class="flex items-center gap-2 text-lg font-bold">${ICON.penting('h-5 w-5 shrink-0')} ${esc(judul)}</p>
+      <p class="mt-1">Periksa koneksi internet, lalu coba lagi.</p>
+      <button type="button" data-aksi="coba-lagi" class="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded bg-red-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-red-800 focus:outline-none focus-visible:ring-4 focus-visible:ring-red-300">Coba lagi</button>
+      <details class="mt-4 text-sm text-red-800">
+        <summary class="cursor-pointer font-semibold">Detail teknis</summary>
+        <p class="mt-1 break-words">${esc(err?.message || err)}</p>
+      </details>
+    </div>`;
+  el.querySelector('[data-aksi="coba-lagi"]').addEventListener('click', () => location.reload());
+}
+
+// ---------- Kisi-kisi ----------
+/**
+ * Render kisi-kisi satu subtes sebagai tabel ringkas.
+ * HP: Topik (bentuk soal di bawah nama) | Soal. ≥ md: Topik | Bentuk soal | Soal.
+ * @param {object} subtes  entri dari kisi-kisi.json
+ * @param {object} [o]
+ * @param {object} [o.tautan]  map id topik → URL materi
+ */
+export function renderKisiSubtes(subtes, { tautan = {} } = {}) {
+  const a = aksen(subtes.id);
+  const total = totalSoal(subtes);
+
+  const linkMateri = (t) =>
+    tautan[t.id]
+      ? ` <a href="${tautan[t.id]}" class="ml-1 inline-flex items-center gap-1 whitespace-nowrap rounded bg-emerald-50 px-1.5 py-0.5 align-[1px] text-sm font-semibold text-emerald-800 ring-1 ring-emerald-200 hover:bg-emerald-100">${ICON.buku('h-3.5 w-3.5')} Materi</a>`
+      : '';
+
+  const baris = subtes.topik
+    .map((t) => {
+      const bentuk = t.bentuk.map(esc).join('; ');
+      return `
+      <tr class="align-baseline">
+        <td class="py-2.5 pl-3 pr-2 sm:pl-4">
+          <span class="font-semibold text-slate-900">${esc(t.nama)}</span>${linkMateri(t)}
+          <span class="mt-0.5 block text-sm leading-snug text-slate-600 md:hidden">${bentuk}</span>
+        </td>
+        <td class="hidden py-2.5 pr-2 text-sm leading-snug text-slate-700 md:table-cell">${bentuk}</td>
+        <td class="py-2.5 pl-2 pr-3 text-right font-bold tabular-nums sm:pr-4 ${a.teks}"><span aria-hidden="true">±</span><span class="sr-only">sekitar </span>${t.jumlah}</td>
+      </tr>`;
+    })
+    .join('');
+
+  return `
+    <div class="overflow-hidden rounded border border-slate-200 bg-white">
+      <table class="w-full text-left">
+        <caption class="sr-only">Kisi-kisi ${esc(subtes.kode)}: ${total} soal; jumlah per topik adalah perkiraan</caption>
+        <thead class="border-b border-slate-200 bg-slate-50 text-sm text-slate-600">
+          <tr>
+            <th scope="col" class="py-2 pl-3 pr-2 font-semibold sm:pl-4 md:w-[38%]">Topik</th>
+            <th scope="col" class="hidden py-2 pr-2 font-semibold md:table-cell">Bentuk soal</th>
+            <th scope="col" class="w-px whitespace-nowrap py-2 pl-2 pr-3 text-right font-semibold sm:pr-4">Perkiraan</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">${baris}</tbody>
+        <tfoot class="border-t border-slate-200 bg-slate-50 font-bold text-slate-900">
+          <tr>
+            <th scope="row" class="py-2.5 pl-3 pr-2 text-left sm:pl-4">Jumlah</th>
+            <td class="hidden md:table-cell"></td>
+            <td class="py-2.5 pl-2 pr-3 text-right tabular-nums sm:pr-4">${total}</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>`;
+}
+
+// ---------- Dialog + riwayat browser ----------
+let nomorDialog = 0;
+
+/**
+ * Hubungkan <dialog> dengan riwayat browser. Membuka dialog menambah satu entri riwayat,
+ * sehingga tombol/gestur Kembali (HP maupun browser) menutup dialog, bukan meninggalkan halaman.
+ * Menutup dari dalam (tombol Tutup, Esc, klik latar) membuang entri itu lagi.
+ * Tautan di dalam dialog menunggu entri dialog dibuang dulu baru berpindah, jadi Kembali dari
+ * halaman tujuan langsung ke halaman semula tanpa mampir ke "dialog yang sudah tertutup".
+ * @returns {{ buka: () => void, tutup: () => Promise<void> }}
+ *   `tutup` selesai setelah entri riwayat dibuang (tunggu dulu sebelum menggulir halaman).
+ */
+export function dialogBerriwayat(dlg) {
+  const token = `dialog-${++nomorDialog}`;
+  let aktif = false; // entri riwayat milik dialog ini masih ada
+  let menunggu = null; // dipanggil setelah history.back() dari kita sendiri selesai
+  let modeGulir = 'auto';
+
+  function selesaikan() {
+    // Kembalikan mode gulir entri halaman (dimatikan saat dialog dibuka, lihat buka())
+    history.scrollRestoration = modeGulir;
+    const lalu = menunggu;
+    menunggu = null;
+    lalu?.();
+  }
+
+  // Mundur satu langkah untuk membuang entri dialog
+  function buang(lalu = () => {}) {
+    aktif = false;
+    menunggu = lalu;
+    setTimeout(() => menunggu === lalu && selesaikan(), 1000); // cadangan bila popstate tak datang
+    history.back();
+  }
+
+  window.addEventListener('popstate', (e) => {
+    if (e.state?.dialog === token) return;
+    if (menunggu) {
+      selesaikan();
+    } else if (aktif) {
+      // Pengguna menekan Kembali saat dialog terbuka
+      aktif = false;
+      history.scrollRestoration = modeGulir;
+      if (dlg.open) dlg.close();
+    }
+  });
+
+  dlg.addEventListener('close', () => aktif && buang());
+
+  function tutup() {
+    return new Promise((resolve) => {
+      if (aktif) buang(resolve);
+      else resolve();
+      if (dlg.open) dlg.close();
+    });
+  }
+
+  dlg.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === '_blank') return;
+    e.preventDefault();
+    const tujuan = a.href;
+    tutup().then(() => location.assign(tujuan));
+  });
+
+  return {
+    buka() {
+      if (dlg.open) return;
+      // Entri halaman di bawah dialog tidak perlu dipulihkan posisi gulirnya saat kembali:
+      // halaman tidak bergerak selama dialog terbuka, dan pemulihan bisa membatalkan gulir
+      // yang baru dimulai (mis. lompat ke bagian dari drawer).
+      modeGulir = history.scrollRestoration;
+      history.scrollRestoration = 'manual';
+      dlg.showModal();
+      history.pushState({ ...(history.state || {}), dialog: token }, '');
+      aktif = true;
+    },
+    tutup,
+  };
+}
+
+// ---------- Modal kisi-kisi (layar penuh) ----------
+/**
+ * Membuat <dialog> kisi-kisi layar penuh dengan tab per subtes.
+ * @returns {(id?: string) => void} fungsi untuk membuka modal pada tab tertentu
+ */
+export function setupKisiModal(kisi, tautanPerSubtes = {}) {
+  const total = kisi.subtes.reduce((n, s) => n + totalSoal(s), 0);
+  const dlg = document.createElement('dialog');
+  dlg.id = 'kisi-dialog';
+  dlg.setAttribute('aria-labelledby', 'kisi-dialog-judul');
+  dlg.className = 'm-0 h-[100dvh] max-h-none w-screen max-w-none overflow-hidden bg-slate-50 p-0 text-slate-800';
+  dlg.innerHTML = `
+    <div class="flex h-full flex-col">
+      <header class="shrink-0 border-b border-slate-200 bg-white pt-[env(safe-area-inset-top)]">
+        <div class="mx-auto flex max-w-3xl items-center gap-3 px-4 pt-3 sm:px-6">
+          <div class="min-w-0 flex-1">
+            <h2 id="kisi-dialog-judul" class="text-lg font-extrabold leading-tight text-korpri-900 sm:text-xl">${esc(kisi.judul)}</h2>
+            <p class="mt-0.5 text-sm text-slate-600">${total} soal${kisi.catatan ? ` · ${esc(kisi.catatan)}` : ''}</p>
+          </div>
+          <button type="button" data-tutup class="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-2 rounded border border-slate-200 bg-white px-3 text-sm font-bold text-slate-700 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-korpri-400" aria-label="Tutup kisi-kisi">
+            ${ICON.tutup('h-5 w-5')}<span class="hidden sm:inline">Tutup</span>
+          </button>
+        </div>
+        <div role="tablist" aria-label="Pilih subtes" class="mx-auto grid max-w-3xl grid-cols-3 gap-2 px-4 py-3 sm:px-6">
+          ${kisi.subtes
+            .map(
+              (s) => `<button type="button" role="tab" id="kisi-tab-${s.id}" aria-controls="kisi-panel" data-tab="${s.id}"
+                class="kisi-tab inline-flex min-h-[44px] items-center justify-center gap-2 rounded border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-korpri-400 aria-selected:border-korpri-700 aria-selected:bg-korpri-700 aria-selected:text-white">
+                ${esc(s.kode)} <span class="rounded bg-black/5 px-2 py-0.5 text-xs tabular-nums">${totalSoal(s)}</span></button>`,
+            )
+            .join('')}
+        </div>
+      </header>
+      <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+        <div id="kisi-panel" role="tabpanel" tabindex="0" class="mx-auto max-w-3xl px-4 py-4 pb-[max(2rem,env(safe-area-inset-bottom))] focus:outline-none sm:px-6 sm:py-6"></div>
+      </div>
+    </div>`;
+  document.body.appendChild(dlg);
+
+  const panel = dlg.querySelector('#kisi-panel');
+  const tabs = [...dlg.querySelectorAll('.kisi-tab')];
+
+  function pilih(id, fokus = false) {
+    const s = kisi.subtes.find((x) => x.id === id) || kisi.subtes[0];
+    const a = aksen(s.id);
+    tabs.forEach((t) => {
+      const on = t.dataset.tab === s.id;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      if (on && fokus) t.focus();
+    });
+    panel.setAttribute('aria-labelledby', `kisi-tab-${s.id}`);
+    panel.innerHTML = `
+      <div class="flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h3 class="text-base font-extrabold leading-snug text-korpri-900 sm:text-lg">${esc(s.nama)}</h3>
+          <p class="text-sm text-slate-600">${s.topik.length} topik · ${totalSoal(s)} soal</p>
+        </div>
+        <a href="subtes.html?id=${s.id}" class="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded px-3 py-2 text-sm font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-korpri-200 ${a.tombol}">
+          Pelajari ${esc(s.kode)} ${ICON.panahKanan('h-4 w-4')}
+        </a>
+      </div>
+      ${s.deskripsi ? `<p class="mt-2 text-sm leading-relaxed text-slate-700">${esc(s.deskripsi)}</p>` : ''}
+      <div class="mt-3">
+      ${renderKisiSubtes(s, { tautan: tautanPerSubtes[s.id] })}</div>`;
+    panel.parentElement.scrollTop = 0;
+  }
+
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pilih(t.dataset.tab));
+    t.addEventListener('keydown', (e) => {
+      const arah = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!arah) return;
+      e.preventDefault();
+      pilih(tabs[(i + arah + tabs.length) % tabs.length].dataset.tab, true);
+    });
+  });
+  dlg.querySelectorAll('[data-tutup]').forEach((b) => b.addEventListener('click', () => dlg.close()));
+  // Tombol Kembali menutup modal; tautan di dalamnya ditangani dialogBerriwayat
+  const riwayat = dialogBerriwayat(dlg);
+
+  return (id) => {
+    pilih(id);
+    riwayat.buka();
+  };
+}

@@ -1,0 +1,63 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Users
+
+Dua orang, icang dan imam, yang sedang bersiap menghadapi SKD CPNS 2026. Mereka belajar mandiri dan **utamanya lewat HP**, di sela waktu (perjalanan, jeda, sebelum tidur); laptop hanya sesekali. Tugas mereka: memahami materi tiap subtes sesuai kisi-kisi, lalu menguji diri lewat latihan soal.
+
+## Product Purpose
+
+Situs belajar privat yang berisi kisi-kisi SKD CPNS 2026 (TWK, TIU, TKP), rangkuman materi per bab dan subbab, serta latihan soal yang jawaban dan pembahasannya tersembunyi sampai dibuka.
+
+Berhasil artinya: keduanya bisa membaca materi dan mengerjakan latihan dengan nyaman di HP, dan cakupan materi terus bertambah sampai semua topik kisi-kisi terisi.
+
+## Positioning
+
+Bukan platform bimbel umum. Situs ini dibuat khusus untuk dua orang, dan isinya disusun dari materi yang mereka kumpulkan sendiri, dilengkapi materi dan soal yang ditulis mengikuti kisi-kisi. Strukturnya mengikuti kisi-kisi CPNS 2026 persis, tanpa iklan, pendaftaran akun, atau paywall.
+
+## Operating Context
+
+- Dibuka di browser HP; laptop sesekali.
+- Masuk dengan nama terdaftar (gerbang sisi klien di `assets/js/auth.js`). "Ingat saya" menyimpan sesi 3 hari, dan salah 3 kali mengunci 60 detik.
+- Alur: Beranda (hitung mundur menuju SKD + modal jadwal CPNS, kartu subtes TWK/TIU/TKP, tombol kisi-kisi; kisi-kisi tampil di modal layar penuh) → `subtes.html?id=twk|tiu|tkp` → bab → subbab → baca konten → kerjakan soal satu per satu (deret nomor gaya CAT + Sebelumnya/Berikutnya) → buka jawaban dan pembahasan. Warna nomor (dijawab/benar/kurang tepat/kunci dilihat) hanya berlaku selama halaman terbuka, tidak disimpan.
+- Materi baru datang sebagai PDF, sebagian besar tangkapan layar video kelas, yang diketik ulang menjadi blok JSON di `materi/<subtes>.json`. PDF sumber disimpan di `materi/sumber/` dan tidak ditampilkan di situs.
+- Di lokal dijalankan lewat server statis (`python3 -m http.server`) karena data dimuat dengan `fetch()`. Target hosting belum dicatat di repo.
+
+## Capabilities and Constraints
+
+- Situs statis tanpa backend dan tanpa langkah build: HTML, Tailwind Play CDN, modul JS vanilla, data JSON.
+- Model isi: subtes → bab → subbab → `konten` (blok `heading`, `paragraph`, `list`, `table`, `callout`, `quote`, `image`, `media`) + `soal`. Soal TWK/TIU memakai `jawaban` (A–E); soal TKP memakai `skor` per opsi. Subbab tanpa konten dan soal otomatis berlabel "Segera hadir".
+- Lingkup fitur sengaja tetap: baca materi + latihan soal per subbab. Tryout berwaktu, pelacak progres, dan catatan pribadi **tidak direncanakan**. Pekerjaan diarahkan ke menambah dan merapikan isi.
+- Privasi: `noindex, nofollow`. Gerbang masuk hanya penghalang ringan, bukan keamanan sungguhan, karena file JSON tetap bisa dibuka lewat URL-nya.
+- Istilah tetap: SKD, TWK, TIU, TKP, kisi-kisi, subtes, bab, subbab, soal, pembahasan, "Segera hadir".
+
+## Brand Commitments
+
+- Nama: "Materi CPNS 2026".
+- Semua teks antarmuka dan isi berbahasa Indonesia.
+
+## Evidence on Hand
+
+Status per 2026-12-02:
+
+- `materi/kisi-kisi.json`: 3 subtes, daftar topik, perkiraan jumlah soal, dan bentuk soal per topik. Jumlah soal ditandai sebagai perkiraan.
+- `materi/twk.json`: bab Pancasila (Sila ke-1 sampai ke-5). Yang sudah terisi: Sila ke-1 (16 blok, 7 soal, dari `materi/sumber/sila-1.pdf`) dan Sila ke-5 (16 blok, 5 soal). Keduanya punya referensi video YouTube dari pengguna. Tombol referensi mengikuti gaya sumbernya: YouTube (merah + thumbnail video), Google Drive (putih + logo Drive), lainnya netral.
+- `materi/tiu.json`, `materi/tkp.json`: belum ada bab.
+- `materi/gambar/pancasila/sila-1-bintang.png`, `sila-5-padi-kapas.png`; `materi/sumber/materi-cpns-2026.pdf`, `sila-1.pdf`.
+- `materi/jadwal.json`: 27 kegiatan seleksi CPNS 2026 (25 November 2026 s.d. 22 Mei 2027), diketik dari tangkapan layar jadwal yang dikirim pengguna. Pelaksanaan SKD: 02 s.d. 21 Februari 2027.
+- Jumlah soal per subtes (TWK 30, TIU 35, TKP 45) pasti; jumlah per topik kisi-kisi hanya perkiraan dan ditampilkan dengan tanda ±.
+- Sumber isi: selain dari PDF kiriman, Claude boleh menulis materi dan soal sendiri sesuai kisi-kisi (dikonfirmasi 2026-12-02).
+- Tidak ada soal resmi BKN, data nilai ambang batas, atau hasil tryout di repo. Soal buatan sendiri tidak boleh disebut soal asli atau bocoran.
+
+## Product Principles
+
+1. **HP dulu.** Setiap halaman harus nyaman dibaca dan dikerjakan di layar kecil dengan satu tangan; layar laptop adalah tambahan.
+2. **Kisi-kisi adalah tulang punggung.** Setiap materi dan soal terpetakan ke topik kisi-kisi CPNS 2026, dan urutan bab mengikutinya.
+3. **Isi di atas fitur.** Waktu dipakai untuk menambah dan merapikan materi, bukan membuat fitur baru, kecuali diminta.
+4. **Akurat di atas banyak.** Materi boleh ditulis sendiri, tetapi fakta (Pancasila, UUD 1945, lembaga negara, dan sebagainya), kunci jawaban, dan skor TKP harus benar, dan pembahasan menjelaskan alasannya.
+5. **Coba dulu, baru lihat jawaban.** Kunci dan pembahasan tetap tersembunyi sampai dibuka sendiri.

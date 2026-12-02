@@ -1,0 +1,328 @@
+/* Gaya tambahan di luar utility Tailwind. */
+
+/* ---------- Font (di-host sendiri, variable font: satu file per subset untuk semua ketebalan) ---------- */
+/* Public Sans: antarmuka & judul */
+@font-face {
+  font-family: "Public Sans";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../fonts/public-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Public Sans";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../fonts/public-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Public Sans";
+  font-style: italic;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../fonts/public-sans-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Public Sans";
+  font-style: italic;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../fonts/public-sans-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Atkinson Hyperlegible Next: teks yang dibaca (materi, soal, pembahasan).
+   Dirancang agar huruf mirip (I l 1, O 0, b d p q) mudah dibedakan. */
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/atkinson-next-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/atkinson-next-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/atkinson-next-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/atkinson-next-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+[id] {
+  scroll-margin-top: 5.5rem; /* tinggi header sticky + jarak */
+}
+
+/* Pemenggalan baris: judul seimbang, paragraf tanpa kata yatim di baris terakhir */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p, li, dd, td, figcaption, blockquote {
+  text-wrap: pretty;
+}
+
+/* ---------- Scrollbar: tipis (thumb terlihat 4px), track transparan ---------- */
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #e2e8f0; /* slate-200 */
+  background-clip: content-box;
+  border: 1px solid transparent;
+  border-radius: 2px;
+}
+
+/* Saat area atau thumb diarahkan: sedikit lebih jelas, tetap terang */
+*:hover::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-thumb:hover {
+  background-color: #cbd5e1; /* slate-300 */
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+}
+
+/* Firefox (tidak mendukung ::-webkit-scrollbar) */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #e2e8f0 transparent;
+  }
+}
+
+/* Area berlatar gelap (gerbang masuk) */
+.bg-batik::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.bg-batik::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.4);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .bg-batik {
+    scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+  }
+}
+
+/* Gerbang masuk: sembunyikan seluruh halaman sampai pengguna terverifikasi */
+html.terkunci body > :not(#gerbang) {
+  display: none !important;
+}
+
+html.terkunci body {
+  overflow: hidden;
+}
+
+/* Motif batik (kawung sederhana) untuk latar hero */
+.bg-batik {
+  background-color: #183a67;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23B3CDEC' stroke-opacity='0.13' stroke-width='1.2'%3E%3Cellipse cx='24' cy='12' rx='6' ry='10'/%3E%3Cellipse cx='24' cy='36' rx='6' ry='10'/%3E%3Cellipse cx='12' cy='24' rx='10' ry='6'/%3E%3Cellipse cx='36' cy='24' rx='10' ry='6'/%3E%3Ccircle cx='24' cy='24' r='2'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='48' cy='0' r='3'/%3E%3Ccircle cx='0' cy='48' r='3'/%3E%3Ccircle cx='48' cy='48' r='3'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---------- Dialog (modal kisi-kisi & drawer daftar materi) ---------- */
+dialog::backdrop {
+  background: rgba(14, 30, 54, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+dialog[open] {
+  animation: dialog-in 0.18s ease-out;
+}
+
+dialog.drawer[open] {
+  animation: drawer-in 0.2s ease-out;
+}
+
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes drawer-in {
+  from { transform: translateX(-100%); }
+  to { transform: none; }
+}
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* ---------- Pilihan jawaban ---------- */
+.opsi {
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+}
+
+.opsi[aria-checked="true"] {
+  border-color: #2d67b3;
+  background-color: #eef4fb;
+  box-shadow: 0 0 0 1px #2d67b3;
+}
+
+.opsi[aria-checked="true"] .opsi-key {
+  background-color: #1a437d;
+  border-color: #1a437d;
+  color: #fff;
+}
+
+.opsi[data-hasil="benar"] {
+  border-color: #15803d;
+  background-color: #f0fdf4;
+  box-shadow: 0 0 0 1px #15803d;
+}
+
+.opsi[data-hasil="benar"] .opsi-key {
+  background-color: #15803d;
+  border-color: #15803d;
+  color: #fff;
+}
+
+.opsi[data-hasil="salah"] {
+  border-color: #b91c1c;
+  background-color: #fef2f2;
+  box-shadow: 0 0 0 1px #b91c1c;
+}
+
+.opsi[data-hasil="salah"] .opsi-key {
+  background-color: #b91c1c;
+  border-color: #b91c1c;
+  color: #fff;
+}
+
+/* Setelah jawaban dicek, pilihan dikunci */
+.opsi[aria-disabled="true"] {
+  cursor: default;
+}
+
+/* ---------- Navigasi nomor soal (gaya CAT) ---------- */
+.nomor-soal {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid #cbd5e1; /* slate-300 */
+  border-radius: 2px;
+  background-color: #fff;
+  color: #334155; /* slate-700 */
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+}
+
+.nomor-soal:hover {
+  border-color: #82acdd; /* korpri-300 */
+  background-color: #eef4fb; /* korpri-50 */
+}
+
+.nomor-soal:focus {
+  outline: none;
+}
+
+.nomor-soal:focus-visible {
+  outline: 2px solid #4f86ca; /* korpri-400 */
+  outline-offset: 4px;
+}
+
+/* Soal yang sedang tampil: cincin gelap di luar, warna keadaan tetap terlihat */
+.nomor-soal[aria-current] {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #1a437d; /* korpri-700 */
+  font-weight: 800;
+}
+
+.nomor-soal[data-status="dijawab"],
+.nomor-contoh[data-status="dijawab"] {
+  border-color: #82acdd;
+  background-color: #d8e6f6; /* korpri-100 */
+  color: #183a67; /* korpri-800 */
+}
+
+.nomor-soal[data-status="benar"],
+.nomor-contoh[data-status="benar"] {
+  border-color: #4ade80; /* green-400 */
+  background-color: #dcfce7; /* green-100 */
+  color: #166534; /* green-800 */
+}
+
+.nomor-soal[data-status="salah"],
+.nomor-contoh[data-status="salah"] {
+  border-color: #f87171; /* red-400 */
+  background-color: #fee2e2; /* red-100 */
+  color: #991b1b; /* red-800 */
+}
+
+.nomor-soal[data-status="intip"],
+.nomor-soal[data-status="dicek"],
+.nomor-contoh[data-status="intip"] {
+  border-color: #cbd5e1;
+  background-color: #f1f5f9; /* slate-100 */
+  color: #475569; /* slate-600 */
+}
+
+/* Contoh warna di keterangan */
+.nomor-contoh {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 1px solid;
+  border-radius: 2px;
+}
+
+/* ---------- Aksesibilitas & cetak ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  #site-header, #site-footer, .no-print { display: none !important; }
+  .pembahasan[hidden],
+  .paket-kartu > .soal[hidden] { display: block !important; }
+  .paket-kartu > .soal { margin-bottom: 1rem; break-inside: avoid-page; }
+  body { background: #fff !important; }
+}

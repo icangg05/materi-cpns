@@ -1,0 +1,74 @@
+# Materi CPNS 2026
+
+Website statis berisi kisi-kisi dan rangkuman materi SKD CPNS 2026 (TWK, TIU, TKP) beserta latihan soal. Stack: HTML + Tailwind CDN + vanilla JS, data di JSON.
+
+## Menjalankan
+
+Data dimuat lewat `fetch()`, jadi situs harus dibuka lewat server lokal (bukan `file://`):
+
+```bash
+python3 -m http.server 8000
+# buka http://localhost:8000
+```
+
+Bisa juga memakai ekstensi **Live Server** di VS Code.
+
+## Akses masuk
+
+Hanya nama terdaftar yang bisa masuk. Salah 3x → dikunci 60 detik. Centang **Ingat saya** agar tidak perlu masuk lagi selama 3 hari.
+Menambah nama: jalankan `cpnsAuth.hash('nama')` di console browser, lalu tempel hasilnya ke `TERDAFTAR` di `assets/js/auth.js`.
+
+> Ini pengaman sisi klien (penghalang ringan), bukan keamanan sungguhan: file JSON tetap bisa dibuka langsung lewat URL-nya.
+
+## Struktur
+
+Kode situs dan isi materi dipisah: semua materi ada di folder `materi/`.
+
+```
+index.html               Beranda: kisi-kisi + pilih subtes
+subtes.html              Halaman materi (?id=twk|tiu|tkp)
+assets/                  Kode situs: css/ dan js/ (auth, core, blocks, home, subtes, tailwind.config)
+materi/
+├── kisi-kisi.json       Daftar subtes & topik kisi-kisi
+├── jadwal.json          Jadwal seleksi CPNS (modal + hitung mundur SKD di beranda)
+├── twk.json, tiu.json, tkp.json   Materi per subtes: bab → subbab → konten + soal
+├── gambar/              Gambar yang dipakai di materi
+└── sumber/              File sumber asli (PDF), tidak ditampilkan di situs
+```
+
+## Menambah materi
+
+Tambahkan subbab di `materi/<subtes>.json`. Gambar taruh di `materi/gambar/` (path `src`: `materi/gambar/...`). Jika `konten` dan `soal` kosong, subbab otomatis diberi label "Segera hadir".
+
+```json
+{
+  "id": "sila-1", "judul": "Sila ke-1", "subjudul": "Ketuhanan Yang Maha Esa",
+  "referensi": [{ "judul": "Video pembahasan Sila ke-1", "url": "https://www.youtube.com/watch?v=…" }],
+  "konten": [
+    { "type": "heading", "level": 2, "text": "Makna Sila Pertama" },
+    { "type": "paragraph", "text": "Teks biasa, **tebal**, dan *miring*." },
+    { "type": "list", "ordered": true, "items": [{ "label": "Poin", "text": "Penjelasan" }] },
+    { "type": "table", "columns": ["No", "Butir"], "rows": [["1", "…"]] },
+    { "type": "callout", "variant": "penting", "title": "Catatan", "content": [] }
+  ],
+  "soal": [
+    {
+      "id": "twk-sila1-01",
+      "pertanyaan": "Teks soal…",
+      "opsi": { "A": "…", "B": "…", "C": "…", "D": "…", "E": "…" },
+      "jawaban": "B",
+      "pembahasan": [{ "type": "paragraph", "text": "Penjelasan…" }]
+    }
+  ]
+}
+```
+
+Tipe blok lain: `quote`, `image` (`src`, `alt`, `caption`), `media` (gambar + `content` di sampingnya). Untuk soal TKP, ganti `jawaban` dengan `"skor": { "A": 5, "B": 4, … }`.
+
+`referensi` (opsional) tampil sebagai bagian **Referensi Materi** di akhir materi. Sumbernya dikenali otomatis dari URL: tautan YouTube tampil dengan thumbnail video dan tombol merah **Tonton di YouTube**, tautan Google Drive/Docs dengan logo Drive dan tombol **Buka di Google Drive** (jenisnya, misalnya folder atau file, ikut terbaca). Tautan lain tampil netral. Tombol cepat di bawah judul subbab dibuat untuk tautan YouTube dan Drive pertama.
+
+Latihan soal ditampilkan satu per satu dengan deret nomor soal dan tombol Sebelumnya/Berikutnya. Saat dicetak, semua soal tampil berurutan.
+
+## Jadwal CPNS
+
+`materi/jadwal.json` berisi daftar kegiatan (`no`, `nama`, `mulai`, `selesai` dalam format `YYYY-MM-DD`) dan `skd` = nomor kegiatan pelaksanaan SKD. Beranda menghitung mundur ke tanggal `mulai` kegiatan itu, dan status "Berlangsung" dihitung otomatis dari tanggal hari ini. Jika jadwal resmi berubah, cukup ubah tanggalnya di file ini.

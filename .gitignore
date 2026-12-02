@@ -1,0 +1,23 @@
+# Perkakas Claude Code & Impeccable (skill, hook, pengaturan lokal, cache).
+# Bukan bagian situs; bisa dipasang ulang kapan saja.
+.claude/
+.impeccable/
+
+# File sistem operasi
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Log, cache, dan dependensi sementara
+*.log
+node_modules/
+.cache/
+__pycache__/

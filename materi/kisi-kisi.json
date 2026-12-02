@@ -1,0 +1,54 @@
+{
+  "judul": "Kisi-Kisi CPNS 2026",
+  "catatan": "Jumlah soal per topik merupakan perkiraan.",
+  "subtes": [
+    {
+      "id": "twk",
+      "kode": "TWK",
+      "nama": "Tes Wawasan Kebangsaan",
+      "deskripsi": "Mengukur pemahaman nasionalisme, bela negara, integritas, empat konsensus kebangsaan, dan Bahasa Indonesia.",
+      "materi": "materi/twk.json",
+      "topik": [
+        { "id": "nasionalisme", "nama": "Nasionalisme", "jumlah": 6, "bentuk": ["Studi kasus implementasi tantangan era digital"] },
+        { "id": "bela-negara", "nama": "Bela negara", "jumlah": 5, "bentuk": ["Sikap dasar bela negara"] },
+        { "id": "integritas", "nama": "Integritas", "jumlah": 6, "bentuk": ["9 nilai antikorupsi, sikap teladan pahlawan"] },
+        { "id": "4-konsensus", "nama": "4 konsensus kebangsaan", "jumlah": 8, "bentuk": ["Implementasi Pancasila & UUD, lembaga negara, NKRI, Bhinneka Tunggal Ika"] },
+        { "id": "bahasa-indonesia", "nama": "Bahasa Indonesia", "jumlah": 5, "bentuk": ["Ide pokok, kesimpulan, kalimat efektif"] }
+      ]
+    },
+    {
+      "id": "tiu",
+      "kode": "TIU",
+      "nama": "Tes Intelegensia Umum",
+      "deskripsi": "Mengukur kemampuan verbal, numerik, dan figural: silogisme, berhitung, deret, hingga penalaran gambar.",
+      "materi": "materi/tiu.json",
+      "topik": [
+        { "id": "silogisme", "nama": "Silogisme", "jumlah": 3, "bentuk": ["2–3 premis"] },
+        { "id": "penalaran-induktif", "nama": "Penalaran induktif", "jumlah": 3, "bentuk": ["Kemungkinan kesimpulan"] },
+        { "id": "analitis", "nama": "Analitis", "jumlah": 3, "bentuk": ["Urutan, analisa tabel, tempat duduk"] },
+        { "id": "berhitung", "nama": "Berhitung", "jumlah": 4, "bentuk": ["Operasi setara"] },
+        { "id": "deret-angka", "nama": "Deret angka", "jumlah": 4, "bentuk": ["Pola tabel, deret suku ke-n"] },
+        { "id": "perbandingan-kuantitatif", "nama": "Perbandingan kuantitatif", "jumlah": 4, "bentuk": ["Kecukupan data"] },
+        { "id": "soal-cerita", "nama": "Soal cerita", "jumlah": 3, "bentuk": ["Analisa optimasi biaya, soal tabel"] },
+        { "id": "analogi-gambar", "nama": "Analogi gambar", "jumlah": 4, "bentuk": ["Hubungan gambar"] },
+        { "id": "serial-gambar", "nama": "Serial gambar", "jumlah": 4, "bentuk": ["Melanjutkan gambar"] },
+        { "id": "penalaran-matriks", "nama": "Penalaran matriks", "jumlah": 3, "bentuk": ["Pola dan bentuk gambar (4, 7, 9 kotak)"] }
+      ]
+    },
+    {
+      "id": "tkp",
+      "kode": "TKP",
+      "nama": "Tes Karakteristik Pribadi",
+      "deskripsi": "Mengukur sikap kerja: pelayanan publik, profesionalisme, jejaring kerja, sosial budaya, adaptasi TIK, dan anti radikalisme.",
+      "materi": "materi/tkp.json",
+      "topik": [
+        { "id": "pelayanan-publik", "nama": "Pelayanan publik", "jumlah": 8, "bentuk": ["Studi kasus sebagai pemimpin, karyawan, empati, solutif"] },
+        { "id": "profesional", "nama": "Profesional", "jumlah": 8, "bentuk": ["Tanggung jawab, disiplin sesuai SOP"] },
+        { "id": "jejaring-kerja", "nama": "Jejaring kerja", "jumlah": 8, "bentuk": ["Bekerja sama, paham menempatkan posisi"] },
+        { "id": "sosial-budaya", "nama": "Sosial budaya", "jumlah": 7, "bentuk": ["Menghargai budaya, mudah adaptasi"] },
+        { "id": "adaptasi-tik", "nama": "Adaptasi TIK", "jumlah": 7, "bentuk": ["Kreatif menggunakan teknologi"] },
+        { "id": "anti-radikalisme", "nama": "Anti radikalisme", "jumlah": 7, "bentuk": ["Menghindari bentuk radikal apa pun"] }
+      ]
+    }
+  ]
+}

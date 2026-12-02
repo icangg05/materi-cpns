@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Materi Subtes | Materi CPNS 2026</title>
+  <meta name="description" content="Rangkuman materi dan latihan soal per subtes SKD CPNS 2026.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#183A67">
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo-pns.svg">
+
+  <link rel="preload" href="assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind.config.js"></script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <!-- Gerbang masuk: harus dimuat sinkron sebelum konten tampil -->
+  <script src="assets/js/auth.js"></script>
+  <script type="module" src="assets/js/subtes.js"></script>
+</head>
+<body class="min-h-screen bg-slate-50 font-sans text-[15.3px] text-slate-800 antialiased">
+  <a href="#isi" class="sr-only z-50 rounded bg-korpri-700 px-4 py-2 font-bold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Lewati ke konten</a>
+
+  <header id="site-header" class="sticky top-0 z-40 min-h-[64px] border-b border-slate-200 bg-white"></header>
+
+  <main>
+    <div id="peringatan-file" class="mx-auto mt-4 max-w-6xl px-4 sm:px-6" hidden>
+      <div class="rounded border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900" role="alert">
+        <strong>Halaman dibuka langsung dari file.</strong> Data JSON tidak bisa dimuat lewat <code>file://</code>.
+        Jalankan <code class="rounded bg-white px-1 font-mono">python3 -m http.server 8000</code> di folder proyek, lalu buka
+        <code class="rounded bg-white px-1 font-mono">http://localhost:8000</code>.
+      </div>
+    </div>
+
+    <!-- Pita subtes: breadcrumb, identitas subtes, tombol kisi-kisi & daftar materi -->
+    <section id="pita" class="bg-batik text-white">
+      <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+        <div class="h-4 w-48 animate-pulse rounded bg-white/15"></div>
+        <div class="mt-4 h-10 w-72 max-w-full animate-pulse rounded bg-white/15"></div>
+      </div>
+    </section>
+
+    <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:py-10">
+      <div id="tata-letak" class="lg:grid lg:grid-cols-[15.5rem_minmax(0,1fr)] lg:gap-10">
+        <aside id="sidebar" class="hidden lg:block" aria-label="Daftar materi"></aside>
+        <div id="isi" class="min-w-0" tabindex="-1">
+          <div class="space-y-4">
+            <div class="h-8 w-2/3 animate-pulse rounded bg-slate-200"></div>
+            <div class="h-4 w-full animate-pulse rounded bg-slate-200"></div>
+            <div class="h-4 w-5/6 animate-pulse rounded bg-slate-200"></div>
+            <div class="h-40 w-full animate-pulse rounded bg-slate-200"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="border-t border-slate-200 bg-white"></footer>
+
+  <script>
+    if (location.protocol === 'file:') document.getElementById('peringatan-file').hidden = false;
+  </script>
+</body>
+</html>

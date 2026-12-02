@@ -1,0 +1,481 @@
+{
+  "subtes": "twk",
+  "judul": "Rangkuman Materi TWK",
+  "bab": [
+    {
+      "id": "pancasila",
+      "kode": "A",
+      "judul": "Pancasila",
+      "deskripsi": "Makna, pengamalan, dan hubungan antarsila Pancasila beserta latihan soalnya.",
+      "topik": "4-konsensus",
+      "subbab": [
+        {
+          "id": "sila-1",
+          "judul": "Sila ke-1",
+          "subjudul": "Ketuhanan Yang Maha Esa",
+          "lambang": "Bintang",
+          "referensi": [
+            { "judul": "Video pembahasan Sila ke-1", "url": "https://www.youtube.com/watch?v=Fj7z66_qPh4" }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Makna Filosofis Sila Pertama" },
+            { "type": "quote", "text": "Ketuhanan Yang Maha Esa" },
+            {
+              "type": "media",
+              "image": { "src": "materi/gambar/pancasila/sila-1-bintang.png", "alt": "Lambang sila pertama: bintang emas pada perisai berlatar hitam", "caption": "Lambang bintang emas" },
+              "content": [
+                { "type": "paragraph", "text": "Sila pertama dilambangkan dengan **Bintang Emas** dengan latar belakang hitam. Lambang ini bukan sekadar hiasan, melainkan memiliki makna mendalam sebagai berikut:" },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Cahaya Kerohanian", "text": "Bintang menggambarkan cahaya Tuhan yang menyinari setiap manusia." },
+                    { "label": "Fondasi Moral", "text": "Keyakinan kepada Tuhan menjadi dasar bagi bangsa Indonesia untuk bertindak jujur, etis, dan beradab." },
+                    { "label": "Negara Beragama, Bukan Negara Agama", "text": "Indonesia bukan negara sekuler (memisahkan agama dari negara), namun juga bukan negara teokrasi (berdasarkan satu agama tertentu). Indonesia adalah negara yang memfasilitasi dan menjamin kehidupan beragama bagi seluruh rakyatnya." }
+                  ]
+                }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Hubungan Sila 1 dan UUD 1945" },
+            { "type": "heading", "level": 3, "text": "Hubungan Secara Formal" },
+            { "type": "paragraph", "text": "Secara hukum/formal, Sila Pertama (bersama sila lainnya) memperoleh kedudukan konstitusional karena dicantumkan dalam **Alinea Keempat Pembukaan UUD 1945**." },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Sebagai Dasar Negara", "text": "Penempatan Sila Pertama di Alinea ke-4 menegaskan bahwa Indonesia adalah negara yang berdasar atas Ketuhanan." },
+                { "label": "Sumber Hukum Tertinggi", "text": "Karena Pembukaan UUD 1945 adalah *Staatsfundamentalnorm* (Norma Dasar Negara), maka nilai Ketuhanan menjadi sumber dari segala sumber hukum dalam mengatur kehidupan bernegara." }
+              ]
+            },
+            { "type": "heading", "level": 3, "text": "Hubungan Secara Material" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Alinea Ketiga (Pengakuan Religius)", "text": "Di sini tertulis: *\"Atas berkat rahmat Allah Yang Maha Kuasa…\"*. Kalimat ini adalah bukti nyata hubungan Sila Pertama dengan Pembukaan. Bangsa Indonesia mengakui bahwa kemerdekaan bukan sekadar hasil perjuangan fisik, melainkan anugerah Tuhan." },
+                { "label": "Motivasi Spiritual", "text": "Sila Pertama memberikan landasan moral bagi tujuan negara yang tertulis di Pembukaan. Upaya memajukan kesejahteraan umum dan mencerdaskan kehidupan bangsa dipandang sebagai amanah ibadah kepada Tuhan." }
+              ]
+            },
+            { "type": "heading", "level": 3, "text": "Penjabaran dalam Batang Tubuh" },
+            { "type": "paragraph", "text": "Hubungan ini kemudian dipertegas dalam pasal-pasal UUD 1945 yang merupakan derivasi (turunan) langsung dari Pembukaan, terutama:" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Pasal 29 Ayat (1)", "text": "\"Negara berdasar atas Ketuhanan Yang Maha Esa.\"" },
+                { "label": "Pasal 29 Ayat (2)", "text": "Menjamin kemerdekaan tiap-tiap penduduk untuk memeluk agamanya masing-masing." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Butir Pengamalan Sila Pertama" },
+            {
+              "type": "table",
+              "columns": ["No", "Butir Pengamalan", "Contoh Implementasi (Aksi Nyata)"],
+              "rows": [
+                ["1", "Bangsa Indonesia menyatakan kepercayaannya dan ketakwaannya terhadap Tuhan Yang Maha Esa.", "Memiliki identitas agama/kepercayaan dan menjalankan ibadah secara rutin. Dilarang menganut ateisme (tidak beragama)."],
+                ["2", "Manusia Indonesia percaya dan takwa terhadap Tuhan Yang Maha Esa, sesuai dengan agama dan kepercayaannya masing-masing menurut dasar kemanusiaan yang adil dan beradab.", "Menjalankan agama tanpa melanggar Hak Asasi Manusia (HAM), misalkan tidak membuat kebisingan saat melakukan ritual/ibadah keagamaan. Menjaga sopan santun saat bergaul dengan orang yang berbeda agama."],
+                ["3", "Mengembangkan sikap hormat menghormati dan bekerja sama antara pemeluk agama dengan penganut kepercayaan yang berbeda-beda terhadap Tuhan Yang Maha Esa.", "Melaksanakan gotong royong antarumat beragama tanpa membedakan agama yang dianut."],
+                ["4", "Membina kerukunan hidup di antara sesama umat beragama dan kepercayaan terhadap Tuhan Yang Maha Esa.", "Menjaga kerukunan antarumat beragama, tidak menebar ujaran kebencian yang menyangkut agama."],
+                ["5", "Agama dan kepercayaan terhadap Tuhan Yang Maha Esa adalah masalah yang menyangkut hubungan pribadi manusia dengan Tuhan Yang Maha Esa.", "Tidak menjelek-jelekkan ibadah/ritual agama lain sebab setiap agama memiliki cara tersendiri dalam beribadah."],
+                ["6", "Mengembangkan sikap saling menghormati kebebasan menjalankan ibadah sesuai dengan agama dan kepercayaannya masing-masing.", "Tidak berisik atau membuat kegaduhan saat tetangga sedang melaksanakan ibadah di rumahnya."],
+                ["7", "Tidak memaksakan suatu agama dan kepercayaan terhadap Tuhan Yang Maha Esa kepada orang lain.", "Tidak memaksa teman untuk pindah agama atau mengikuti ritual agama kita."]
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Hubungan Kausalitas Sila 1 dan Sila Lain" },
+            {
+              "type": "table",
+              "columns": ["Hubungan Sila", "Makna Hubungan (Kausalitas)", "Contoh Implementasi"],
+              "rows": [
+                ["Sila 1 & Sila 2", "Kemanusiaan yang adil dan beradab adalah perwujudan dari makhluk ciptaan Tuhan. Nilai ketuhanan harus menjunjung tinggi harkat dan martabat manusia.", "Menghargai hak asasi manusia dan tidak melakukan diskriminasi karena meyakini bahwa semua manusia adalah ciptaan Tuhan yang setara."],
+                ["Sila 1 & Sila 3", "Persatuan Indonesia didasari oleh semangat religiusitas untuk menjaga keutuhan ciptaan Tuhan dan tanah air sebagai anugerah-Nya.", "Menjaga kerukunan antarumat beragama demi keutuhan NKRI dan tidak membiarkan isu agama memecah belah persatuan bangsa."],
+                ["Sila 1 & Sila 4", "Kerakyatan dan musyawarah dipimpin oleh hikmat kebijaksanaan yang didasari rasa tanggung jawab moral kepada Tuhan Yang Maha Esa.", "Melakukan musyawarah dengan jujur, transparan, dan tidak curang karena menyadari bahwa setiap perbuatan diawasi oleh Tuhan."],
+                ["Sila 1 & Sila 5", "Keadilan sosial merupakan muara dari nilai religius, di mana setiap manusia berkewajiban berbagi dan adil sebagai bentuk ibadah.", "Mengembangkan sikap kedermawanan dan tidak melanggar hak umum orang lain sebagai bentuk pengamalan perintah agama dalam kehidupan sosial."]
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-sila1-01",
+              "pertanyaan": "Indonesia bukan merupakan negara agama (teokrasi), namun bukan pula negara sekuler yang memisahkan urusan negara dengan agama. Prinsip dasar ini tercantum dalam UUD 1945 Pasal 29. Dengan demikian, makna prinsip dasar sila pertama Pancasila adalah….",
+              "opsi": {
+                "A": "Kebebasan dalam memilih agama",
+                "B": "Kebebasan dalam beribadah sesuai keyakinannya",
+                "C": "Perlindungan terhadap umat beragama",
+                "D": "Pengakuan terhadap Tuhan Yang Maha Esa",
+                "E": "Toleransi antarumat beragama"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Sila Pertama menegaskan bahwa negara Indonesia berdiri atas dasar pengakuan adanya Tuhan Yang Maha Esa. Artinya, negara tidak memaksakan satu agama tertentu, tetapi juga tidak meniadakan peran agama dalam kehidupan berbangsa dan bernegara." },
+                { "type": "paragraph", "text": "Dari pengakuan ini lahirlah konsekuensi berupa kebebasan beragama, kebebasan beribadah, perlindungan terhadap umat beragama, serta toleransi antarumat beragama. Namun, semua itu merupakan turunan dari prinsip fundamental: **pengakuan terhadap Tuhan Yang Maha Esa** sebagai landasan moral negara." }
+              ]
+            },
+            {
+              "id": "twk-sila1-02",
+              "pertanyaan": "Dalam Pasal 29 Ayat (2) UUD 1945, negara menjamin kemerdekaan tiap-tiap penduduk untuk memeluk agamanya masing-masing. Namun, dalam praktiknya sering terjadi provokasi yang memicu konflik terkait pendirian rumah ibadah. Sikap yang mencerminkan sila pertama dalam penyelesaian konflik tersebut adalah….",
+              "opsi": {
+                "A": "Menutup rumah ibadah yang belum memiliki izin sah dari pemerintah demi menjaga ketertiban umum di lingkungan.",
+                "B": "Tidak terpancing provokasi pembangunan tempat ibadah agar konflik tidak meluas.",
+                "C": "Melakukan dialog lintas agama untuk menemukan solusi dalam menyelesaikan konflik.",
+                "D": "Melaporkan provokator konflik pendirian rumah ibadah kepada pihak berwajib.",
+                "E": "Menyerahkan sepenuhnya konflik pendirian rumah ibadah kepada aparat yang bertanggung jawab/pemerintah."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Sila Pertama menekankan pengakuan terhadap Tuhan Yang Maha Esa, yang mengandung konsekuensi penghormatan terhadap kebebasan beragama dan beribadah. Konflik terkait rumah ibadah tidak bisa diselesaikan hanya dengan pendekatan administratif (izin, voting, atau menyerahkan ke pemerintah), karena berpotensi mengabaikan nilai-nilai ketuhanan dan kemanusiaan." },
+                { "type": "paragraph", "text": "**Dialog lintas agama** mencerminkan semangat musyawarah untuk mufakat yang selaras dengan Pancasila, sekaligus menjunjung tinggi toleransi, penghormatan, dan keadilan antarumat beragama. Dengan dialog, semua pihak dapat mencari solusi yang adil, menjaga kerukunan, dan tetap menghormati hak konstitusional warga untuk beribadah." }
+              ]
+            },
+            {
+              "id": "twk-sila1-03",
+              "pertanyaan": "Dalam melaksanakan musyawarah mufakat perlu memperhatikan nilai-nilai Ketuhanan. Hal tersebut membuktikan bahwa sila keempat tidak bisa dipisahkan dari sila pertama Pancasila. Hubungan kausalitas antara sila pertama dan sila keempat yang tepat adalah….",
+              "opsi": {
+                "A": "Membuka setiap musyawarah dengan ucapan syukur terhadap Tuhan Yang Maha Esa.",
+                "B": "Dalam bermusyawarah harus menjunjung tinggi etika dan moral yang beradab.",
+                "C": "Setiap keputusan yang diambil harus berdasarkan mufakat seluruh peserta musyawarah.",
+                "D": "Dalam musyawarah harus menjaga kerukunan antarumat beragama.",
+                "E": "Setiap keputusan yang diambil harus dapat dipertanggungjawabkan kepada Tuhan Yang Maha Esa."
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Sila pertama adalah fondasi bagi sila-sila lainnya. Segala tindakan manusia Indonesia, termasuk dalam berpolitik dan berdemokrasi, harus memiliki landasan moral ketuhanan." },
+                { "type": "paragraph", "text": "Dalam Sila Keempat, frasa **\"Hikmat Kebijaksanaan\"** mengandung arti bahwa pengambilan keputusan tidak boleh hanya berdasarkan menang-kalah atau suara terbanyak (demokrasi liberal), melainkan harus didasari akal sehat yang selaras dengan hati nurani dan tanggung jawab kepada Sang Pencipta. Mufakat bukan sekadar kesepakatan antarmanusia, tetapi harus menghasilkan sesuatu yang adil, jujur, dan benar di mata Tuhan." }
+              ]
+            },
+            {
+              "id": "twk-sila1-04",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Perhatikan sikap berikut ini:" },
+                {
+                  "type": "list",
+                  "ordered": true,
+                  "items": ["Beribadah dengan taat sesuai dengan agama masing-masing", "Mengundang saudara berbeda agama ke acara pernikahan", "Menggalang dana untuk pendirian rumah ibadah", "Saling menghormati antarumat beragama yang berbeda", "Tidak menyebarkan kebencian yang menyangkut agama"]
+                },
+                { "type": "paragraph", "text": "Implementasi sila pertama dalam kehidupan bermasyarakat ditunjukkan oleh nomor…." }
+              ],
+              "opsi": {
+                "A": "1, 2 dan 3",
+                "B": "1, 4 dan 5",
+                "C": "2, 3 dan 4",
+                "D": "3, 4 dan 5",
+                "E": "1, 3 dan 4"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Pertanyaan menekankan nilai sila pertama dalam **kehidupan bermasyarakat**. Maka carilah sikap yang bersifat sosial kemasyarakatan, bukan sikap individu." },
+                {
+                  "type": "table",
+                  "columns": ["No", "Sikap", "Analisis Sila", "Alasan"],
+                  "rows": [
+                    ["1", "Beribadah dengan taat", "Sila 1 (pribadi)", "Hubungan vertikal antara manusia dengan Tuhannya (bersifat privat, bukan interaksi sosial)."],
+                    ["2", "Mengundang saudara berbeda agama ke acara pernikahan", "Sila 2 / 3", "Lebih condong ke arah kemanusiaan atau persatuan (hubungan kekeluargaan), bukan spesifik pengamalan nilai ketuhanan."],
+                    ["3", "**Menggalang dana untuk rumah ibadah**", "Sila 1 (sosial)", "Menunjukkan sikap **bekerja sama** antarpemeluk agama (sesuai butir 3 Sila 1)."],
+                    ["4", "**Saling menghormati antarumat beragama**", "Sila 1 (sosial)", "Inti dari **toleransi** dalam masyarakat yang majemuk (sesuai butir 6 Sila 1)."],
+                    ["5", "**Tidak menyebarkan kebencian terkait agama**", "Sila 1 (sosial)", "Upaya **membina kerukunan hidup** di masyarakat agar tidak terjadi konflik SARA (sesuai butir 4 Sila 1)."]
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-sila1-05",
+              "pertanyaan": "Sila pertama awalnya berbunyi \"Ketuhanan dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya\", kemudian diubah menjadi \"Ketuhanan Yang Maha Esa\". Alasan mendasar sila pertama diubah adalah….",
+              "opsi": {
+                "A": "Karena usulan dari tokoh agama lain selain Islam",
+                "B": "Karena tidak sesuai dengan semboyan Bhinneka Tunggal Ika",
+                "C": "Menghargai dan menghormati pemeluk agama selain Islam",
+                "D": "Menyamakan persepsi agama di tengah masyarakat yang majemuk",
+                "E": "Untuk menjaga persatuan dan kesatuan bangsa"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Perubahan rumusan sila pertama dari \"Ketuhanan dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya\" menjadi \"Ketuhanan Yang Maha Esa\" dilakukan dengan alasan mendasar untuk **menjaga persatuan dan kesatuan bangsa**." },
+                { "type": "paragraph", "text": "Indonesia terdiri dari masyarakat yang sangat majemuk, dengan berbagai agama, budaya, dan kepercayaan. Jika sila pertama hanya menekankan satu agama, maka berpotensi menimbulkan perpecahan. Dengan rumusan \"Ketuhanan Yang Maha Esa\", semua pemeluk agama merasa dihargai dan diakui, sehingga tercipta dasar yang kuat bagi persatuan nasional." }
+              ]
+            },
+            {
+              "id": "twk-sila1-06",
+              "pertanyaan": "Tahun ini, Hari Raya Nyepi umat Hindu jatuh tepat pada hari yang sama dengan Hari Raya Iduladha. Umat Hindu merayakan Nyepi dengan *Catur Brata Penyepian* (tidak bekerja, tidak menyalakan api/lampu, tidak bepergian, tidak bersenang-senang) untuk menciptakan suasana hening. Umat Islam di Bali yang mayoritas penduduknya beragama Hindu memutuskan untuk tidak melaksanakan takbir keliling dan menggantinya dengan takbir di dalam masjid tanpa pengeras suara. Mengapa hal tersebut mencerminkan semangat Pancasila sila pertama?",
+              "opsi": {
+                "A": "Menjaga persatuan di tengah perbedaan",
+                "B": "Saling menghargai dan menghormati antarumat beragama",
+                "C": "Melindungi kebebasan dalam beribadah",
+                "D": "Agar tidak terjadi konflik antarumat yang berbeda agama",
+                "E": "Penyelarasan tradisi mayoritas oleh kelompok minoritas"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Sila pertama memiliki butir yang berbunyi: **\"Mengembangkan sikap saling menghormati kebebasan menjalankan ibadah sesuai dengan agama dan kepercayaannya masing-masing.\"** Dalam kasus ini, umat Islam di Bali yang sedang merayakan Iduladha menghormati umat Hindu yang sedang menjalankan Catur Brata Penyepian." },
+                { "type": "paragraph", "text": "Keputusan untuk tidak menggunakan pengeras suara adalah bentuk nyata upaya menjaga kerukunan agar kedua ibadah tetap bisa berjalan dengan khidmat tanpa saling mengganggu. Sila pertama bukan hanya tentang hubungan manusia dengan Tuhan, tetapi juga tentang bagaimana keyakinan kita mewujud dalam sikap menghargai keyakinan orang lain di ruang publik." }
+              ]
+            },
+            {
+              "id": "twk-sila1-07",
+              "pertanyaan": "Nilai Ketuhanan menjiwai pembentukan UU oleh Presiden dan DPR sehingga UU yang dihasilkan memperhatikan aspek-aspek spiritualitas. Bukti bahwa Pancasila merupakan dasar negara adalah….",
+              "opsi": {
+                "A": "Setiap UU dimulai dengan rahmat Tuhan Yang Maha Esa",
+                "B": "Setiap UU yang dibentuk dimulai dengan konsiderans Ketuhanan",
+                "C": "Nilai Ketuhanan disertakan dalam proses pembahasan RUU",
+                "D": "Pembahasan RUU mengedepankan asas musyawarah mufakat",
+                "E": "UU yang dihasilkan untuk kepentingan semua lapisan masyarakat"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Nilai Ketuhanan dalam Pancasila tercermin dalam setiap undang-undang yang dihasilkan oleh Presiden dan DPR, yang menghargai dan mengakui adanya Tuhan dalam proses legislasi. Bukti bahwa Pancasila merupakan dasar negara adalah bahwa setiap undang-undang di Indonesia selalu diawali dengan frasa **\"Dengan Rahmat Tuhan Yang Maha Esa\"**. Frasa ini menunjukkan bahwa semua peraturan perundang-undangan di Indonesia dilandasi nilai Ketuhanan sesuai sila pertama Pancasila." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A. Setiap UU dimulai dengan rahmat Tuhan Yang Maha Esa (benar)", "text": "Frasa ini mencerminkan pengakuan terhadap Tuhan dan menunjukkan bahwa setiap peraturan di Indonesia didasarkan pada nilai-nilai Ketuhanan dalam Pancasila. Ini bukti konkret bahwa Pancasila, khususnya sila pertama, menjiwai pembentukan undang-undang." },
+                    { "label": "B. Konsiderans Ketuhanan", "text": "Konsiderans mencakup dasar pemikiran atau pertimbangan hukum mengapa undang-undang tersebut diperlukan. Meskipun dapat mencerminkan nilai Ketuhanan, ini bukan bukti langsung bahwa Pancasila adalah dasar negara dalam pembentukan UU." },
+                    { "label": "C. Nilai Ketuhanan dalam pembahasan RUU", "text": "Benar bahwa nilai Ketuhanan dapat diikutsertakan dalam pembahasan RUU, tetapi ini bersifat proses internal. Bukti konkretnya adalah frasa yang tercantum langsung dalam setiap UU." },
+                    { "label": "D. Asas musyawarah mufakat", "text": "Musyawarah mufakat mencerminkan nilai demokrasi dan kebersamaan (sila keempat), bukan nilai Ketuhanan sebagai dasar pembentukan UU." },
+                    { "label": "E. Untuk kepentingan semua lapisan masyarakat", "text": "Tujuan ini lebih mencerminkan prinsip keadilan sosial, dan tidak secara langsung menunjukkan nilai Ketuhanan sebagai dasar negara dalam pembentukan undang-undang." }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sila-2",
+          "judul": "Sila ke-2",
+          "subjudul": "Kemanusiaan yang Adil dan Beradab",
+          "lambang": "Rantai",
+          "konten": [],
+          "soal": []
+        },
+        {
+          "id": "sila-3",
+          "judul": "Sila ke-3",
+          "subjudul": "Persatuan Indonesia",
+          "lambang": "Pohon Beringin",
+          "konten": [],
+          "soal": []
+        },
+        {
+          "id": "sila-4",
+          "judul": "Sila ke-4",
+          "subjudul": "Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan",
+          "lambang": "Kepala Banteng",
+          "konten": [],
+          "soal": []
+        },
+        {
+          "id": "sila-5",
+          "judul": "Sila ke-5",
+          "subjudul": "Keadilan Sosial bagi Seluruh Rakyat Indonesia",
+          "lambang": "Padi & Kapas",
+          "referensi": [
+            { "judul": "Video pembahasan Sila ke-5", "url": "https://www.youtube.com/watch?v=r2m2VYUCzF0" }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Makna Filosofis Sila Kelima" },
+            { "type": "quote", "text": "Keadilan Sosial bagi Seluruh Rakyat Indonesia" },
+            {
+              "type": "media",
+              "image": {
+                "src": "materi/gambar/pancasila/sila-5-padi-kapas.png",
+                "alt": "Lambang sila kelima: setangkai padi dan kapas",
+                "caption": "Lambang padi & kapas"
+              },
+              "content": [
+                {
+                  "type": "list",
+                  "ordered": true,
+                  "items": [
+                    { "label": "Makna Umum", "text": "Menekankan pada keseimbangan antara hak dan kewajiban serta perwujudan keadilan yang tidak hanya bersifat legal (hukum), tetapi juga ekonomi dan sosial." },
+                    { "label": "Filosofi Kesejahteraan (Padi dan Kapas)", "text": "Negara dianggap berhasil mewujudkan keadilan sosial jika rakyatnya tidak lagi kesulitan memenuhi kebutuhan primer. Tujuan utamanya adalah menghilangkan kesenjangan sosial yang mencolok antara si kaya dan si miskin." },
+                    { "label": "Prinsip Keseimbangan Hak dan Kewajiban", "text": "Keadilan dalam Pancasila bukanlah keadilan yang menuntut hak secara buta. Kita berhak mendapatkan fasilitas dan perlindungan negara, namun di sisi lain wajib berkontribusi melalui pajak, mematuhi hukum, dan menjaga fasilitas umum. Menghargai hak orang lain adalah fondasi agar keadilan tidak menjadi egoisme kelompok." },
+                    { "label": "Fungsi Sosial Hak Milik", "text": "Harta atau kekayaan pribadi tidak boleh digunakan untuk memeras orang lain atau merugikan kepentingan umum." },
+                    { "label": "Etos Kerja dan Kemandirian", "text": "Keadilan sosial tidak dicapai dengan sekadar menunggu bantuan pemerintah, melainkan melalui produktivitas. Fokusnya adalah memberikan bantuan yang membuat orang lain **\"dapat berdiri sendiri\"** (kemandirian ekonomi), bukan menciptakan ketergantungan." }
+                  ]
+                }
+              ]
+            },
+
+            { "type": "heading", "level": 2, "text": "Hubungan Sila 5 dan UUD 1945" },
+            { "type": "heading", "level": 3, "text": "Hubungan Secara Formal" },
+            { "type": "paragraph", "text": "Sila Kelima tercantum dalam **Alinea Keempat Pembukaan UUD 1945**. Hal ini menempatkan keadilan sosial sebagai salah satu tujuan akhir dari dibentuknya Pemerintah Negara Indonesia." },
+            { "type": "heading", "level": 3, "text": "Hubungan Secara Material" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Alinea Keempat Pembukaan", "text": "\"…serta dengan mewujudkan suatu keadilan sosial bagi seluruh rakyat Indonesia.\"" },
+                { "label": "Prinsip Kesejahteraan", "text": "Penegasan bahwa negara bertanggung jawab atas kesejahteraan umum dan perlindungan sosial bagi warga negara yang lemah." }
+              ]
+            },
+            { "type": "heading", "level": 3, "text": "Penjabaran dalam Batang Tubuh" },
+            { "type": "paragraph", "text": "Nilai keadilan sosial dijabarkan dalam pasal-pasal yang mengatur ekonomi dan kesejahteraan sosial, antara lain:" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Pasal 23", "text": "Mengatur tentang pengelolaan keuangan negara (APBN) yang harus digunakan untuk kemakmuran rakyat." },
+                { "label": "Pasal 27 Ayat (2)", "text": "\"Tiap-tiap warga negara berhak atas pekerjaan dan penghidupan yang layak bagi kemanusiaan.\"" },
+                { "label": "Pasal 31", "text": "Hak setiap warga negara untuk mendapatkan pendidikan." },
+                { "label": "Pasal 33", "text": "Prinsip ekonomi kekeluargaan dan kedaulatan sumber daya alam untuk kemakmuran rakyat." },
+                { "label": "Pasal 34", "text": "Kewajiban negara memelihara fakir miskin dan anak-anak terlantar serta mengembangkan sistem jaminan sosial." }
+              ]
+            },
+
+            { "type": "heading", "level": 2, "text": "Butir Pengamalan Sila Kelima" },
+            {
+              "type": "table",
+              "columns": ["No", "Butir Pengamalan", "Contoh Implementasi (Aksi Nyata)"],
+              "rows": [
+                ["1", "Mengembangkan perbuatan yang luhur, yang mencerminkan sikap dan suasana kekeluargaan dan kegotongroyongan.", "Aktif dalam kegiatan kerja bakti membersihkan lingkungan desa atau gotong royong memperbaiki rumah tetangga yang rusak akibat bencana."],
+                ["2", "Mengembangkan sikap adil terhadap sesama.", "Seorang guru memberikan nilai objektif kepada semua siswa tanpa melihat latar belakang orang tuanya. ASN memberikan pelayanan yang adil tanpa diskriminasi."],
+                ["3", "Menjaga keseimbangan antara hak dan kewajiban.", "Menuntut hak sebagai karyawan (gaji) namun tetap menjalankan kewajiban (kerja) dengan disiplin. Menggunakan fasilitas umum dengan baik dan taat membayar pajak."],
+                ["4", "Menghormati hak orang lain.", "Tidak menggunakan trotoar untuk berjualan karena merupakan hak bagi pejalan kaki."],
+                ["5", "Suka memberi pertolongan kepada orang lain agar dapat berdiri sendiri.", "Memberikan pelatihan keterampilan atau modal usaha kecil, bukan sekadar memberi sumbangan uang terus-menerus."],
+                ["6", "Tidak menggunakan hak milik untuk usaha-usaha yang bersifat pemerasan terhadap orang lain.", "Tidak membebankan bunga pinjaman yang sangat tinggi kepada orang yang sedang kesulitan (rentenir). Tidak menggunakan jabatan untuk korupsi."],
+                ["7", "Tidak menggunakan hak milik untuk hal-hal yang bersifat pemborosan dan gaya hidup mewah.", "Membeli barang berdasarkan fungsi dan kebutuhan, bukan sekadar pamer kekayaan (*flexing*) di media sosial."],
+                ["8", "Tidak menggunakan hak milik untuk bertentangan dengan atau merugikan kepentingan umum.", "Tidak memarkir kendaraan pribadi di jalan umum yang sempit sehingga mengganggu akses kendaraan lain."],
+                ["9", "Suka bekerja keras.", "Belajar atau bekerja dengan tekun untuk mencapai prestasi dan meningkatkan taraf hidup."],
+                ["10", "Suka menghargai hasil karya orang lain yang bermanfaat bagi kemajuan dan kesejahteraan bersama.", "Membeli produk asli (bukan bajakan) dan memberikan apresiasi terhadap inovasi anak bangsa."],
+                ["11", "Suka melakukan kegiatan dalam rangka mewujudkan kemajuan yang merata dan keadilan sosial.", "Mendukung program pemerintah dalam pembangunan infrastruktur di daerah pelosok (3T). Pemerintah membuat program Bansos, BPJS, dan program bantuan sosial lainnya."]
+              ]
+            },
+
+            { "type": "heading", "level": 2, "text": "Hubungan Kausalitas Sila 5 dan Sila Lain" },
+            {
+              "type": "table",
+              "columns": ["Sila", "Makna Hubungan (Kausalitas)", "Contoh Implementasi"],
+              "rows": [
+                ["Sila 5 & Sila 1", "Keadilan sosial harus dipertanggungjawabkan secara moral kepada Tuhan Yang Maha Esa dan berlandaskan nilai-nilai keagamaan.", "Mengelola bantuan sosial secara **jujur** dan transparan karena menyadari bahwa amanah kekuasaan akan dimintai pertanggungjawaban oleh Tuhan."],
+                ["Sila 5 & Sila 2", "Keadilan sosial hanya dapat terwujud jika setiap manusia diperlakukan secara adil dan beradab sesuai dengan harkat dan martabatnya (HAM).", "Pemberian jaminan kesehatan nasional (BPJS) tanpa membedakan status sosial atau latar belakang pasien, sebagai wujud penghormatan atas hak hidup manusia."],
+                ["Sila 5 & Sila 3", "Kemerataan ekonomi dan keadilan sosial merupakan prasyarat mutlak untuk menjaga keutuhan dan persatuan bangsa.", "Pembangunan infrastruktur di wilayah terluar dan tertinggal (3T) untuk meminimalisir kesenjangan ekonomi yang berpotensi memicu benih perpecahan atau separatisme."],
+                ["Sila 5 & Sila 4", "Demokrasi politik (Sila 4) harus mampu menghasilkan kebijakan yang berujung pada kesejahteraan dan keadilan ekonomi rakyat (Sila 5).", "Anggota DPR menyusun undang-undang mengenai jaminan hari tua atau perlindungan tenaga kerja sebagai hasil dari proses aspirasi rakyat dalam sistem demokrasi."]
+              ]
+            },
+
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Catatan Penting",
+              "content": [
+                {
+                  "type": "list",
+                  "ordered": true,
+                  "items": [
+                    { "label": "Sila 5 sebagai Muara", "text": "Sila ke-1 sampai ke-4 adalah landasan, cara, dan proses, sedangkan Sila ke-5 adalah hasil yang ingin dicapai oleh negara Indonesia." },
+                    { "label": "Kaitan dengan Sila 3", "text": "Soal HOTS sering menanyakan tentang konflik horizontal atau gerakan separatisme. Jika penyebabnya adalah ketimpangan ekonomi, maka solusinya adalah penguatan Sila 5 untuk mendukung Sila 3." },
+                    { "label": "Kaitan dengan Sila 2", "text": "Sila 2 fokus pada pemberian hak asasi manusia, sedangkan Sila 5 fokus pada distribusi kesejahteraan yang merata. Keduanya saling mengunci; tidak ada keadilan sosial tanpa kemanusiaan, dan tidak ada kemanusiaan tanpa keadilan sosial." }
+                  ]
+                }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-sila5-01",
+              "pertanyaan": "Andi dikenal sebagai sosok yang memiliki empati tinggi. Dia suka menolong temannya yang mengalami kesulitan dan gemar menyantuni anak-anak fakir miskin dan anak terlantar. Dia juga dikenal sebagai sosok yang pekerja keras dalam mengelola usahanya hingga bisa berkembang pesat. Sikap Andi yang merupakan pengamalan sila kelima adalah….",
+              "opsi": {
+                "A": "Memiliki empati yang tinggi",
+                "B": "Sosok yang bekerja keras",
+                "C": "Memberikan bantuan kepada korban bencana alam",
+                "D": "Suka menolong teman yang kesulitan",
+                "E": "Gemar melakukan kegiatan kemanusiaan"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Butir ke-9 dari Sila Kelima secara eksplisit berbunyi: **\"Suka bekerja keras.\"** Nilai ini dimasukkan ke dalam Sila Kelima karena kerja keras dianggap sebagai modal utama untuk mencapai kemajuan yang merata dan keadilan sosial bagi diri sendiri maupun masyarakat." },
+                { "type": "paragraph", "text": "Pilihan lainnya:" },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Memiliki empati tinggi", "text": "Berkaitan dengan nilai kemanusiaan (Sila 2)." },
+                    { "label": "Gemar melakukan kegiatan kemanusiaan", "text": "Merupakan butir ke-7 Sila Kedua." },
+                    { "label": "Memberikan bantuan kepada korban bencana alam", "text": "Bentuk nyata dari nilai kemanusiaan dan tenggang rasa (Sila 2)." },
+                    { "label": "Suka menolong teman yang kesulitan", "text": "Masuk ke dalam butir \"Mengembangkan sikap saling mencintai sesama manusia\" (Sila 2)." }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-sila5-02",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Perhatikan sikap berikut ini:" },
+                {
+                  "type": "list",
+                  "ordered": true,
+                  "items": [
+                    "Mentaati peraturan lalu-lintas",
+                    "Melakukan donor darah di PMI",
+                    "Memberikan bantuan modal usaha",
+                    "Berperilaku adil kepada orang lain",
+                    "Tidak main hakim sendiri"
+                  ]
+                },
+                { "type": "paragraph", "text": "Pengamalan sila kelima terdapat pada nomor:" }
+              ],
+              "opsi": {
+                "A": "1, 2 dan 3",
+                "B": "1, 3 dan 4",
+                "C": "1, 3 dan 5",
+                "D": "2, 3 dan 4",
+                "E": "3, 4 dan 5"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                {
+                  "type": "list",
+                  "ordered": true,
+                  "items": [
+                    { "label": "Mentaati peraturan lalu-lintas (Sila Kelima)", "text": "Masuk ke dalam butir *\"Tidak menggunakan hak milik untuk hal-hal yang bertentangan dengan atau merugikan kepentingan umum.\"* Mengikuti aturan lalu lintas adalah bentuk penghormatan terhadap hak orang lain di jalan raya dan demi ketertiban sosial (kepentingan umum)." },
+                    { "label": "Melakukan donor darah di PMI (Sila Kedua)", "text": "Masuk ke dalam pengamalan **Sila Kedua** (*Kemanusiaan yang Adil dan Beradab*), khususnya pada butir *\"Gemar melakukan kegiatan kemanusiaan.\"* Donor darah didorong oleh rasa empati dan kemanusiaan." },
+                    { "label": "Memberikan bantuan modal usaha (Sila Kelima)", "text": "Sesuai dengan butir *\"Suka memberi pertolongan kepada orang lain agar dapat berdiri sendiri.\"* Ciri khas Sila Kelima adalah bantuan yang bersifat pemberdayaan ekonomi atau kemandirian, bukan sekadar belas kasihan." },
+                    { "label": "Berperilaku adil kepada orang lain (Sila Kelima)", "text": "Merupakan inti dari Sila Kelima, sesuai dengan butir *\"Mengembangkan sikap adil terhadap sesama.\"*" },
+                    { "label": "Tidak main hakim sendiri (Sila Kedua)", "text": "Meskipun berkaitan dengan hukum, sikap ini lebih ditekankan pada pengamalan **Sila Kedua** karena berkaitan dengan menjunjung tinggi hak asasi manusia dan memperlakukan manusia sesuai dengan harkat dan martabatnya (tidak bertindak semena-mena)." }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-sila5-03",
+              "pertanyaan": "Pasal 27 ayat (2) UUD 1945 menegaskan bahwa tiap-tiap warga negara berhak atas pekerjaan dan penghidupan yang layak bagi kemanusiaan. Ketentuan tersebut memiliki keterkaitan erat dengan Sila Kelima Pancasila. Apa hubungan pasal tersebut dengan sila kelima?",
+              "opsi": {
+                "A": "Setiap warga negara berhak menentukan pekerjaannya sendiri untuk memenuhi kebutuhan hidup yang layak",
+                "B": "Negara memberikan perlindungan hukum bagi para pekerja yang tinggal di Indonesia dalam memenuhi kebutuhan hidup yang layak",
+                "C": "Negara memastikan setiap warga negara berhak atas kesempatan dan kesejahteraan yang merata dalam memenuhi kebutuhan hidup yang layak",
+                "D": "Negara memastikan setiap orang yang tinggal di Indonesia berhak atas kesempatan dan kesejahteraan yang merata dalam memenuhi kebutuhan hidup yang layak",
+                "E": "Setiap warga negara berhak memperoleh pekerjaan yang layak sesuai dengan kompetensinya guna memenuhi kebutuhan hidup yang layak"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Pasal 27 ayat (2) secara spesifik menyebutkan \"tiap-tiap **warga negara**\". Maka, pilihan yang menyebutkan \"setiap orang yang tinggal\" (seperti pada opsi D) menjadi kurang akurat secara tekstual konstitusi." },
+                { "type": "paragraph", "text": "Sila kelima, *\"Keadilan Sosial bagi Seluruh Rakyat Indonesia\"*, memiliki muara pada terwujudnya kesejahteraan yang merata, perlindungan sosial, dan penghapusan kesenjangan ekonomi. Fokus utama sila ini adalah bagaimana negara mendistribusikan kemakmuran kepada rakyatnya." },
+                { "type": "paragraph", "text": "Pasal ini merupakan salah satu pilar \"Demokrasi Ekonomi\". Negara tidak hanya menjamin kebebasan warga untuk bekerja, tetapi secara aktif harus mengusahakan agar pekerjaan tersebut tersedia dan mampu memberikan penghidupan yang **layak**. Kata \"layak\" di sini bukan sekadar bertahan hidup, melainkan hidup secara bermartabat sesuai standar kemanusiaan." }
+              ]
+            },
+            {
+              "id": "twk-sila5-04",
+              "pertanyaan": "Kesenjangan pembangunan yang ada di wilayah NKRI dapat memicu terjadinya gerakan separatisme di daerah. Berikut ini yang merupakan salah satu upaya untuk menyelesaikan masalah gerakan separatisme yang terjadi di Indonesia sesuai dengan Pancasila, khususnya sila kelima, adalah….",
+              "opsi": {
+                "A": "Menjalankan pembangunan secara sentralisasi agar tercipta keadilan sosial di seluruh wilayah Indonesia",
+                "B": "Melaksanakan pembangunan yang merata di seluruh wilayah Indonesia",
+                "C": "Melaksanakan pembangunan secara bertahap di daerah terpencil dan tertinggal",
+                "D": "Memprioritaskan pembangunan di daerah terpencil yang rawan konflik dan gerakan separatis",
+                "E": "Menumpas segala bentuk gerakan separatis yang mengancam kehidupan masyarakat, bangsa, dan negara"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Sila kelima, \"Keadilan Sosial bagi Seluruh Rakyat Indonesia\", menuntut adanya pemerataan kesejahteraan dan penghapusan kesenjangan ekonomi antarwilayah. Kata kunci **\"seluruh\"** dalam sila kelima menegaskan bahwa setiap warga negara, dari Sabang sampai Merauke, berhak merasakan hasil kemerdekaan berupa pembangunan yang adil." },
+                { "type": "paragraph", "text": "Gerakan separatisme yang dipicu oleh faktor ekonomi biasanya muncul karena perasaan dianaktirikan (marginalisasi). Solusi yang bersifat Keadilan Sosial adalah dengan menghilangkan perasaan tersebut melalui pemerataan pembangunan." }
+              ]
+            },
+            {
+              "id": "twk-sila5-05",
+              "pertanyaan": "Pemerintah secara resmi menginisiasi program Makan Bergizi Gratis (MBG) yang ditargetkan bagi anak-anak sekolah, balita, dan ibu hamil di seluruh pelosok Indonesia. Program ini bertujuan untuk mengatasi masalah *stunting* dan meningkatkan kecerdasan bangsa. Program Makan Bergizi Gratis (MBG) merupakan implementasi nilai keadilan di Pancasila karena….",
+              "opsi": {
+                "A": "Mengatasi masalah stunting bagi anak sekolah, balita dan ibu hamil",
+                "B": "Memberikan jaminan atas hak asasi manusia bagi kelompok rentan",
+                "C": "Memberikan jaminan kebutuhan dasar bagi kelompok rentan",
+                "D": "Memberikan jaminan sosial secara adil dan merata bagi masyarakat kurang mampu",
+                "E": "Memastikan pemerataan pembangunan di seluruh wilayah Indonesia"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Program Makan Bergizi Gratis (MBG) merupakan wujud nyata dari sila kelima Keadilan Sosial bagi Seluruh Rakyat Indonesia, karena memastikan setiap warga negara, khususnya kelompok rentan (anak sekolah, balita, ibu hamil), memperoleh hak atas **kebutuhan dasar** berupa makanan bergizi." },
+                { "type": "paragraph", "text": "Keadilan sosial tidak hanya berarti perlakuan hukum yang sama, tetapi juga pemerataan akses terhadap kebutuhan hidup yang layak. Dengan menjamin kebutuhan dasar, pemerintah berusaha mengatasi ketimpangan sosial, mencegah stunting, dan meningkatkan kualitas sumber daya manusia secara merata di seluruh wilayah Indonesia." }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

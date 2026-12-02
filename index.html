@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Materi CPNS 2026 | Kisi-Kisi & Latihan SKD</title>
+  <meta name="description" content="Rangkuman materi dan latihan soal SKD CPNS 2026: TWK, TIU, dan TKP sesuai kisi-kisi.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#183A67">
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo-pns.svg">
+
+  <link rel="preload" href="assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind.config.js"></script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <!-- Gerbang masuk: harus dimuat sinkron sebelum konten tampil -->
+  <script src="assets/js/auth.js"></script>
+  <script type="module" src="assets/js/home.js"></script>
+</head>
+<body class="flex min-h-screen flex-col bg-slate-50 font-sans text-[15.3px] text-slate-800 antialiased">
+  <a href="#konten" class="sr-only z-50 rounded bg-korpri-700 px-4 py-2 font-bold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Lewati ke konten</a>
+
+  <header id="site-header" class="sticky top-0 z-40 min-h-[64px] border-b border-slate-200 bg-white"></header>
+
+  <main id="konten" class="flex-1">
+    <div id="peringatan-file" class="mx-auto mt-4 max-w-5xl px-4 sm:px-6" hidden>
+      <div class="rounded border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900" role="alert">
+        <strong>Halaman dibuka langsung dari file.</strong> Data JSON tidak bisa dimuat lewat <code>file://</code>.
+        Jalankan <code class="rounded bg-white px-1 font-mono">python3 -m http.server 8000</code> di folder proyek, lalu buka
+        <code class="rounded bg-white px-1 font-mono">http://localhost:8000</code>.
+      </div>
+    </div>
+
+    <section class="bg-batik text-white">
+      <div class="mx-auto max-w-5xl px-4 pb-20 pt-10 text-center sm:px-6 sm:pb-24 sm:pt-14">
+        <h1 class="text-[1.8rem] font-extrabold leading-tight tracking-tight sm:text-4xl">
+          Materi Persiapan <span class="text-emas-300">CPNS 2026</span>
+        </h1>
+        <p class="mt-3 text-base text-korpri-100 sm:text-lg">Pilih subtes untuk mulai belajar.</p>
+        <!-- Hitung mundur menuju SKD + tombol jadwal CPNS (diisi home.js dari materi/jadwal.json) -->
+        <div id="hitung-mundur" class="mt-5 empty:hidden"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="judul-pilih" class="relative mx-auto -mt-12 max-w-5xl px-4 pb-14 sm:px-6">
+      <h2 id="judul-pilih" class="sr-only">Pilih subtes</h2>
+      <div id="kartu-subtes" class="grid gap-3 sm:gap-4 md:grid-cols-3">
+        <div class="h-24 animate-pulse rounded bg-white shadow-sm md:h-44"></div>
+        <div class="h-24 animate-pulse rounded bg-white shadow-sm md:h-44"></div>
+        <div class="h-24 animate-pulse rounded bg-white shadow-sm md:h-44"></div>
+      </div>
+      <div id="kisi-cta" class="mt-3 sm:mt-4">
+        <div class="h-20 animate-pulse rounded bg-white shadow-sm"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="border-t border-slate-200 bg-white"></footer>
+
+  <script>
+    if (location.protocol === 'file:') document.getElementById('peringatan-file').hidden = false;
+  </script>
+</body>
+</html>
