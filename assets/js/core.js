@@ -54,15 +54,29 @@ export function statsMateri(materi) {
   };
 }
 
-/** Map id topik kisi-kisi → URL bab materi pertama yang terkait. */
-export function tautanTopik(subtesId, materi) {
-  const map = {};
-  for (const bab of materi?.bab || []) {
-    if (bab.topik && !map[bab.topik] && (bab.subbab || []).some(adaIsi)) {
-      map[bab.topik] = `subtes.html?id=${subtesId}#${bab.id}`;
-    }
+/**
+ * Susun materi mengikuti kisi-kisi. Tiap poin kisi-kisi (urutan di kisi-kisi.json) membawa bab
+ * yang `topik`-nya sama, dan bab diberi nomor "<poin>.<urutan>": Pancasila = 4.1, materi pertama
+ * poin 4 (4 konsensus kebangsaan). Bab yang topiknya tidak ada di kisi-kisi masuk `lain`.
+ * @returns {{
+ *   poin: Array<{topik: object, no: number, bab: Array<{bab, kode, poin}>}>,
+ *   lain: Array<{bab, kode, poin}>,
+ *   urutan: Array<{bab, kode, poin}>,
+ *   info: (bab: object) => ({bab, kode, poin}|undefined),
+ * }}
+ */
+export function strukturKisi(subtes, materi) {
+  const semua = materi?.bab || [];
+  const poin = subtes.topik.map((topik, i) => ({ topik, no: i + 1, bab: [] }));
+  for (const p of poin) {
+    p.bab = semua.filter((b) => b.topik === p.topik.id).map((bab, j) => ({ bab, kode: `${p.no}.${j + 1}`, poin: p }));
   }
-  return map;
+  const lain = semua
+    .filter((b) => !poin.some((p) => p.topik.id === b.topik))
+    .map((bab) => ({ bab, kode: '', poin: null }));
+  const urutan = [...poin.flatMap((p) => p.bab), ...lain];
+  const peta = new Map(urutan.map((e) => [e.bab, e]));
+  return { poin, lain, urutan, info: (bab) => peta.get(bab) };
 }
 
 // ---------- Aksen warna per subtes (nama kelas ditulis lengkap) ----------
@@ -301,57 +315,144 @@ export function renderError(el, err, { judul = 'Materi gagal dimuat' } = {}) {
 
 // ---------- Kisi-kisi ----------
 /**
- * Render kisi-kisi satu subtes sebagai tabel ringkas.
- * HP: Topik (bentuk soal di bawah nama) | Soal. ≥ md: Topik | Bentuk soal | Soal.
+ * Render kisi-kisi satu subtes sebagai daftar poin bernomor. Poin yang sudah punya materi bisa
+ * dibuka-tutup (<details>) untuk melihat daftar isinya: bab bernomor (mis. 4.1 Pancasila) beserta
+ * subbab dan jumlah latihan soalnya. Poin tanpa materi tampil sebagai baris biasa.
  * @param {object} subtes  entri dari kisi-kisi.json
  * @param {object} [o]
- * @param {object} [o.tautan]  map id topik → URL materi
+ * @param {object} [o.materi]  isi materi/<subtes>.json; kosong = belum dimuat (tanpa daftar isi)
+ * @param {string} [o.aktif]   "<bab>/<subbab>" yang sedang dibaca, ditandai di daftar isi
  */
-export function renderKisiSubtes(subtes, { tautan = {} } = {}) {
+export function renderKisiSubtes(subtes, { materi = null, aktif = '' } = {}) {
   const a = aksen(subtes.id);
   const total = totalSoal(subtes);
+  const st = strukturKisi(subtes, materi);
+  // Label "Segera hadir" per poin baru berarti bila subtes ini sudah mulai punya materi
+  const sudahMulai = st.urutan.length > 0;
+  const href = (h) => `subtes.html?id=${subtes.id}#${h}`;
+  const nBuka = st.poin.filter((p) => p.bab.length).length;
 
-  const linkMateri = (t) =>
-    tautan[t.id]
-      ? ` <a href="${tautan[t.id]}" class="ml-1 inline-flex items-center gap-1 whitespace-nowrap rounded bg-emerald-50 px-1.5 py-0.5 align-[1px] text-sm font-semibold text-emerald-800 ring-1 ring-emerald-200 hover:bg-emerald-100">${ICON.buku('h-3.5 w-3.5')} Materi</a>`
-      : '';
+  const jumlah = (t) =>
+    `<span class="shrink-0 pt-px font-bold tabular-nums ${a.teks}"><span aria-hidden="true">±</span><span class="sr-only">sekitar </span>${t.jumlah}<span class="sr-only"> soal</span></span>`;
+  const nomor = (p, ada) =>
+    `<span class="grid h-7 w-7 shrink-0 place-items-center rounded text-sm font-extrabold tabular-nums ${ada ? 'bg-korpri-700 text-emas-300' : 'bg-slate-100 text-slate-600'}" aria-hidden="true">${p.no}</span>`;
+  const keterangan = (p) => `
+    <span class="block font-semibold leading-snug text-slate-900"><span class="sr-only">Poin ${p.no}: </span>${esc(p.topik.nama)}</span>
+    <span class="mt-0.5 block text-sm leading-snug text-slate-600">${p.topik.bentuk.map(esc).join('; ')}</span>`;
 
-  const baris = subtes.topik
-    .map((t) => {
-      const bentuk = t.bentuk.map(esc).join('; ');
+  const barisSub = (bab, s) => {
+    const kunci = `${bab.id}/${s.id}`;
+    const on = kunci === aktif;
+    const isi = adaIsi(s);
+    const n = s.soal?.length || 0;
+    const lencana = !isi
+      ? '<span class="shrink-0 rounded bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">Segera hadir</span>'
+      : n
+        ? `<span class="shrink-0 rounded bg-emas-100 px-2 py-0.5 text-xs font-bold text-emas-800">${n} soal</span>`
+        : '';
+    return `
+      <li>
+        <a href="${href(kunci)}" class="flex min-h-[48px] items-center gap-2 rounded px-2.5 py-1.5 transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-korpri-400 ${on ? 'bg-white ring-1 ring-korpri-200' : ''}" ${on ? 'aria-current="page"' : ''}>
+          <span class="min-w-0 flex-1">
+            <span class="block text-sm font-semibold leading-snug ${on ? 'text-korpri-800' : isi ? 'text-slate-900' : 'text-slate-600'}">${esc(s.judul)}${on ? '<span class="sr-only"> (sedang dibaca)</span>' : ''}</span>
+            ${s.subjudul ? `<span class="block truncate text-xs leading-snug text-slate-600">${esc(s.subjudul)}</span>` : ''}
+          </span>
+          ${lencana}
+        </a>
+      </li>`;
+  };
+
+  const daftarIsi = (p) =>
+    p.bab
+      .map(
+        ({ bab, kode }) => `
+        <div>
+          <a href="${href(bab.id)}" class="inline-flex min-h-[44px] items-center gap-2 rounded px-2.5 font-bold text-korpri-900 underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-korpri-400">
+            <span class="tabular-nums text-korpri-600">${kode}</span> ${esc(bab.judul)}
+          </a>
+          <ul role="list" class="ml-2.5 space-y-0.5 border-l border-slate-200 pl-1.5">
+            ${(bab.subbab || []).map((s) => barisSub(bab, s)).join('')}
+          </ul>
+        </div>`,
+      )
+      .join('');
+
+  const baris = st.poin
+    .map((p) => {
+      if (!p.bab.length) {
+        return `
+        <li class="flex items-start gap-3 px-3 py-3 sm:px-4">
+          ${nomor(p, false)}
+          <span class="min-w-0 flex-1">
+            ${keterangan(p)}
+            ${sudahMulai ? '<span class="mt-1.5 inline-block rounded bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">Materi segera hadir</span>' : ''}
+          </span>
+          ${jumlah(p.topik)}
+          <span class="w-5 shrink-0" aria-hidden="true"></span>
+        </li>`;
+      }
+      const s = statsMateri({ bab: p.bab.map((e) => e.bab) });
+      const status = s.tersedia
+        ? `${s.tersedia === s.subbab ? `${s.subbab} subbab` : `${s.tersedia} dari ${s.subbab} subbab`}${s.soal ? ` · ${s.soal} latihan soal` : ''}`
+        : 'Materi segera hadir';
       return `
-      <tr class="align-baseline">
-        <td class="py-2.5 pl-3 pr-2 sm:pl-4">
-          <span class="font-semibold text-slate-900">${esc(t.nama)}</span>${linkMateri(t)}
-          <span class="mt-0.5 block text-sm leading-snug text-slate-600 md:hidden">${bentuk}</span>
-        </td>
-        <td class="hidden py-2.5 pr-2 text-sm leading-snug text-slate-700 md:table-cell">${bentuk}</td>
-        <td class="py-2.5 pl-2 pr-3 text-right font-bold tabular-nums sm:pr-4 ${a.teks}"><span aria-hidden="true">±</span><span class="sr-only">sekitar </span>${t.jumlah}</td>
-      </tr>`;
+        <li class="scroll-mt-3" data-topik="${esc(p.topik.id)}">
+          <details class="kisi-poin group">
+            <summary class="flex cursor-pointer items-start gap-3 px-3 py-3 transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-korpri-400 sm:px-4">
+              ${nomor(p, true)}
+              <span class="min-w-0 flex-1">
+                ${keterangan(p)}
+                <span class="mt-1.5 flex items-center gap-1.5 text-xs font-semibold ${s.tersedia ? 'text-emerald-800' : 'text-slate-600'}">${ICON.buku('h-3.5 w-3.5 shrink-0')} ${status}</span>
+              </span>
+              ${jumlah(p.topik)}
+              ${ICON.chevronBawah('h-5 w-5 shrink-0 text-slate-500 transition-transform duration-200 group-open:rotate-180')}
+            </summary>
+            <div class="space-y-2 border-t border-slate-100 bg-slate-50 px-2 py-2 sm:pl-12 sm:pr-3">${daftarIsi(p)}</div>
+          </details>
+        </li>`;
     })
     .join('');
 
-  return `
+  const petunjuk = nBuka
+    ? `
+    <div class="mb-2 flex items-center justify-between gap-3">
+      <p class="text-sm text-slate-600">Ketuk poin untuk melihat daftar materinya.</p>
+      ${nBuka > 1 ? '<button type="button" data-aksi="kisi-semua" class="inline-flex min-h-[44px] shrink-0 items-center rounded px-2 text-sm font-bold text-korpri-700 transition hover:bg-korpri-50 hover:text-korpri-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-korpri-400">Buka semua</button>' : ''}
+    </div>`
+    : '';
+
+  return `${petunjuk}
     <div class="overflow-hidden rounded border border-slate-200 bg-white">
-      <table class="w-full text-left">
-        <caption class="sr-only">Kisi-kisi ${esc(subtes.kode)}: ${total} soal; jumlah per topik adalah perkiraan</caption>
-        <thead class="border-b border-slate-200 bg-slate-50 text-sm text-slate-600">
-          <tr>
-            <th scope="col" class="py-2 pl-3 pr-2 font-semibold sm:pl-4 md:w-[38%]">Topik</th>
-            <th scope="col" class="hidden py-2 pr-2 font-semibold md:table-cell">Bentuk soal</th>
-            <th scope="col" class="w-px whitespace-nowrap py-2 pl-2 pr-3 text-right font-semibold sm:pr-4">Perkiraan</th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-slate-100">${baris}</tbody>
-        <tfoot class="border-t border-slate-200 bg-slate-50 font-bold text-slate-900">
-          <tr>
-            <th scope="row" class="py-2.5 pl-3 pr-2 text-left sm:pl-4">Jumlah</th>
-            <td class="hidden md:table-cell"></td>
-            <td class="py-2.5 pl-2 pr-3 text-right tabular-nums sm:pr-4">${total}</td>
-          </tr>
-        </tfoot>
-      </table>
+      <div class="flex items-center gap-3 border-b border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-600 sm:px-4" aria-hidden="true">
+        <span class="flex-1">Poin kisi-kisi ${esc(subtes.kode)}</span><span>Perkiraan</span><span class="w-5 shrink-0"></span>
+      </div>
+      <ol role="list" class="divide-y divide-slate-100" aria-label="Kisi-kisi ${esc(subtes.kode)}: ${total} soal; jumlah per poin adalah perkiraan">${baris}</ol>
+      <div class="flex items-center gap-3 border-t border-slate-200 bg-slate-50 px-3 py-2.5 font-bold text-slate-900 sm:px-4">
+        <span class="flex-1">Jumlah</span><span class="tabular-nums">${total}</span><span class="w-5 shrink-0" aria-hidden="true"></span>
+      </div>
     </div>`;
+}
+
+/** Samakan label tombol "Buka semua / Tutup semua" dengan keadaan poin kisi-kisi di `root`. */
+function sinkronTombolKisi(root) {
+  const btn = root.querySelector('[data-aksi="kisi-semua"]');
+  if (!btn) return;
+  const semua = [...root.querySelectorAll('details.kisi-poin')];
+  btn.textContent = semua.length && semua.every((d) => d.open) ? 'Tutup semua' : 'Buka semua';
+}
+
+/** Pasang perilaku tombol "Buka semua" dan sinkron labelnya, untuk wadah hasil renderKisiSubtes(). */
+export function bindKisi(root) {
+  root.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-aksi="kisi-semua"]');
+    if (!btn) return;
+    const semua = [...root.querySelectorAll('details.kisi-poin')];
+    const buka = !semua.every((d) => d.open);
+    semua.forEach((d) => (d.open = buka));
+    sinkronTombolKisi(root);
+  });
+  // Event toggle tidak menggelembung; tangkap di fase capture
+  root.addEventListener('toggle', () => sinkronTombolKisi(root), true);
 }
 
 // ---------- Dialog + riwayat browser ----------
@@ -486,10 +587,15 @@ export function dialogBerriwayat(dlg) {
 
 // ---------- Modal kisi-kisi (layar penuh) ----------
 /**
- * Membuat <dialog> kisi-kisi layar penuh dengan tab per subtes.
- * @returns {(id?: string) => void} fungsi untuk membuka modal pada tab tertentu
+ * Membuat <dialog> kisi-kisi layar penuh dengan tab per subtes. Tiap poin kisi-kisi yang sudah
+ * punya materi bisa dibuka untuk melihat daftar isinya.
+ * @param {object} kisi  isi kisi-kisi.json
+ * @param {object} [materiPer]  id subtes → isi materi yang sudah dimuat; subtes lain dimuat saat
+ *   tabnya dipilih
+ * @returns {(id?: string, o?: {topik?: string, aktif?: string}) => void} membuka modal pada tab
+ *   `id`; `topik` = poin yang langsung dibuka, `aktif` = "<bab>/<subbab>" yang ditandai
  */
-export function setupKisiModal(kisi, tautanPerSubtes = {}) {
+export function setupKisiModal(kisi, materiPer = {}) {
   const total = kisi.subtes.reduce((n, s) => n + totalSoal(s), 0);
   const dlg = document.createElement('dialog');
   dlg.id = 'kisi-dialog';
@@ -525,22 +631,35 @@ export function setupKisiModal(kisi, tautanPerSubtes = {}) {
 
   const panel = dlg.querySelector('#kisi-panel');
   const tabs = [...dlg.querySelectorAll('.kisi-tab')];
+  const materi = { ...materiPer };
+  const dimuat = {};
+  let terpilih = '';
+  let aktif = '';
+  bindKisi(panel);
 
-  function pilih(id, fokus = false) {
-    const s = kisi.subtes.find((x) => x.id === id) || kisi.subtes[0];
+  // Materi subtes lain belum dimuat (mis. dari halaman TWK membuka tab TIU): muat sekali,
+  // lalu gambar ulang tab itu dengan daftar isinya. Gagal = tetap tampil tanpa daftar isi.
+  function muat(s) {
+    if (s.id in materi || dimuat[s.id]) return;
+    dimuat[s.id] = fetchJSON(s.materi)
+      .catch((err) => {
+        console.warn(err);
+        return null;
+      })
+      .then((m) => {
+        materi[s.id] = m;
+        if (terpilih === s.id) isiPanel(s, { pertahankan: true });
+      });
+  }
+
+  function isiPanel(s, { pertahankan = false } = {}) {
     const a = aksen(s.id);
-    tabs.forEach((t) => {
-      const on = t.dataset.tab === s.id;
-      t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
-      if (on && fokus) t.focus();
-    });
-    panel.setAttribute('aria-labelledby', `kisi-tab-${s.id}`);
+    const terbuka = pertahankan ? [...panel.querySelectorAll('details[open]')].map((d) => d.closest('[data-topik]')?.dataset.topik) : [];
     panel.innerHTML = `
       <div class="flex items-center justify-between gap-3">
         <div class="min-w-0">
           <h3 class="text-base font-extrabold leading-snug text-korpri-900 sm:text-lg">${esc(s.nama)}</h3>
-          <p class="text-sm text-slate-600">${s.topik.length} topik · ${totalSoal(s)} soal</p>
+          <p class="text-sm text-slate-600">${s.topik.length} poin kisi-kisi · ${totalSoal(s)} soal</p>
         </div>
         <a href="subtes.html?id=${s.id}" class="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded px-3 py-2 text-sm font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-korpri-200 ${a.tombol}">
           Pelajari ${esc(s.kode)} ${ICON.panahKanan('h-4 w-4')}
@@ -548,8 +667,27 @@ export function setupKisiModal(kisi, tautanPerSubtes = {}) {
       </div>
       ${s.deskripsi ? `<p class="mt-2 text-sm leading-relaxed text-slate-700">${esc(s.deskripsi)}</p>` : ''}
       <div class="mt-3">
-      ${renderKisiSubtes(s, { tautan: tautanPerSubtes[s.id] })}</div>`;
+      ${renderKisiSubtes(s, { materi: materi[s.id], aktif })}</div>`;
+    terbuka.forEach((id) => {
+      const d = panel.querySelector(`[data-topik="${CSS.escape(id)}"] details`);
+      if (d) d.open = true;
+    });
+    sinkronTombolKisi(panel);
+  }
+
+  function pilih(id, fokus = false) {
+    const s = kisi.subtes.find((x) => x.id === id) || kisi.subtes[0];
+    terpilih = s.id;
+    tabs.forEach((t) => {
+      const on = t.dataset.tab === s.id;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      if (on && fokus) t.focus();
+    });
+    panel.setAttribute('aria-labelledby', `kisi-tab-${s.id}`);
+    isiPanel(s);
     panel.parentElement.scrollTop = 0;
+    muat(s);
   }
 
   tabs.forEach((t, i) => {
@@ -565,9 +703,23 @@ export function setupKisiModal(kisi, tautanPerSubtes = {}) {
   // Tombol Kembali menutup modal; tautan di dalamnya ditangani dialogBerriwayat
   const riwayat = dialogBerriwayat(dlg);
 
-  return (id) => {
+  return (id, { topik = '', aktif: kunci = '' } = {}) => {
+    aktif = kunci;
     pilih(id);
     riwayat.buka();
+    // Poin tertentu: buka daftar isinya dan gulir ke sana setelah dialog tampil
+    const li = topik && panel.querySelector(`[data-topik="${CSS.escape(topik)}"]`);
+    if (!li) return;
+    // Dibuka tanpa animasi tinggi (.langsung) agar tingginya sudah penuh saat digulir
+    const d = li.querySelector('details');
+    d.classList.add('langsung');
+    d.open = true;
+    requestAnimationFrame(() => {
+      // Gulir wadah isinya saja: scrollIntoView ikut menggulir <dialog> dan menyembunyikan header
+      const wadah = panel.parentElement;
+      wadah.scrollTop += li.getBoundingClientRect().top - wadah.getBoundingClientRect().top - 12;
+      d.classList.remove('langsung');
+    });
   };
 }
 
@@ -576,6 +728,8 @@ export function setupKisiModal(kisi, tautanPerSubtes = {}) {
 // teks dibungkus balok abu-abu, warna dinetralkan. assets/js/kerangka.js memasangnya saat
 // halaman yang sama dibuka lagi, jadi tata letak kerangka = tata letak tampilan akhir.
 export const KUNCI_KERANGKA = 'cpns2026.kerangka';
+// Naikkan bila markup tampilan berubah besar: salinan versi lama diabaikan dan dibuang
+export const VERSI_KERANGKA = 3;
 const MAKS_KERANGKA = 12;
 const GIF_KOSONG = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 
@@ -667,7 +821,7 @@ export function simpanKerangka(kunci, bagian, x = {}) {
         } catch {
           data = {};
         }
-        data.v = 1;
+        if (data.v !== VERSI_KERANGKA) data = { v: VERSI_KERANGKA };
         data.item = data.item || {};
         data.item[kunci] = { t: Date.now(), isi, x };
         // Simpan beberapa tampilan terakhir saja

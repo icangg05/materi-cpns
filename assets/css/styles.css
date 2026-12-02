@@ -1,37 +1,22 @@
 /* Gaya tambahan di luar utility Tailwind. */
 
 /* ---------- Font (di-host sendiri, variable font: satu file per subset untuk semua ketebalan) ---------- */
-/* Public Sans: antarmuka & judul */
+/* Urbanist: antarmuka & judul. Hanya versi tegak: teks miring hanya ada di teks bacaan (Atkinson).
+   Sedikit lebih sempit dari font sebelumnya (Exo 2/Sora) dengan tinggi-x 0,51 em, jadi tanpa size-adjust. */
 @font-face {
-  font-family: "Public Sans";
+  font-family: "Urbanist";
   font-style: normal;
-  font-weight: 400 800;
+  font-weight: 100 900;
   font-display: swap;
-  src: url("../fonts/public-sans-latin.woff2") format("woff2");
+  src: url("../fonts/urbanist-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Public Sans";
+  font-family: "Urbanist";
   font-style: normal;
-  font-weight: 400 800;
+  font-weight: 100 900;
   font-display: swap;
-  src: url("../fonts/public-sans-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "Public Sans";
-  font-style: italic;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url("../fonts/public-sans-italic-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Public Sans";
-  font-style: italic;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url("../fonts/public-sans-italic-latin-ext.woff2") format("woff2");
+  src: url("../fonts/urbanist-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
@@ -84,13 +69,26 @@ body {
   scroll-margin-top: 5.5rem; /* tinggi header sticky + jarak */
 }
 
-/* Pemenggalan baris: judul seimbang, paragraf tanpa kata yatim di baris terakhir */
+/* Pemenggalan baris: judul seimbang antarbaris; teks lain tanpa kata yatim di baris terakhir.
+   `pretty` diwariskan dari body, jadi ikut berlaku untuk label & keterangan berupa <span>.
+   Browser lama mengabaikannya dan memenggal seperti biasa. */
+body {
+  text-wrap: pretty;
+}
+
 h1, h2, h3 {
   text-wrap: balance;
 }
 
-p, li, dd, td, figcaption, blockquote {
-  text-wrap: pretty;
+/* Ketebalan: Urbanist reguler (400) tipis di layar HP, jadi teks antarmuka biasa memakai 500 (medium).
+   Teks bacaan (Atkinson, .font-baca) tetap 400. :where() = tanpa spesifisitas, jadi kelas ketebalan
+   Tailwind (font-semibold, font-bold, ...) tetap menang. */
+body {
+  font-weight: 500;
+}
+
+:where(.font-baca) {
+  font-weight: 400;
 }
 
 /* ---------- Scrollbar: tipis (thumb terlihat 4px), track transparan ---------- */
@@ -232,6 +230,39 @@ dialog.menutup::backdrop {
 
 body:has(dialog[open]) {
   overflow: hidden;
+}
+
+/* ---------- Daftar yang bisa dibuka-tutup: poin kisi-kisi (renderKisiSubtes di core.js)
+   dan bab di Daftar Materi (tocHTML di subtes.js) ---------- */
+:is(details.kisi-poin, details.toc-bab) > summary {
+  list-style: none;
+}
+
+:is(details.kisi-poin, details.toc-bab) > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Isinya membuka/menutup dengan tinggi beranimasi di browser yang mendukung
+   ::details-content + interpolate-size; browser lain langsung tampil tanpa animasi. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(details.kisi-poin, details.toc-bab) {
+    interpolate-size: allow-keywords;
+  }
+
+  :is(details.kisi-poin, details.toc-bab)::details-content {
+    block-size: 0;
+    overflow-y: clip;
+    transition: block-size 0.24s cubic-bezier(0.16, 1, 0.3, 1), content-visibility 0.24s allow-discrete;
+  }
+
+  :is(details.kisi-poin, details.toc-bab)[open]::details-content {
+    block-size: auto;
+  }
+
+  /* Dibuka otomatis bersama modal (mis. dari chip "Kisi-kisi poin" di subbab): tanpa animasi */
+  details.kisi-poin.langsung::details-content {
+    transition: none;
+  }
 }
 
 /* ---------- Pilihan jawaban ---------- */

@@ -10,12 +10,12 @@ tailwind.config = {
       full: '9999px',
     },
     extend: {
-      // Dua peran: `sans` (Public Sans) untuk antarmuka & judul, `baca` (Atkinson Hyperlegible Next) untuk teks
+      // Dua peran: `sans` (Urbanist) untuk antarmuka & judul, `baca` (Atkinson Hyperlegible Next) untuk teks
       // yang dibaca: paragraf materi, isi daftar/tabel, kutipan, soal, opsi, pembahasan.
       // File font di-host sendiri: assets/fonts (lihat @font-face di assets/css/styles.css).
       fontFamily: {
-        sans: ['"Public Sans"', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
-        baca: ['"Atkinson Hyperlegible Next"', '"Public Sans"', 'system-ui', 'sans-serif'],
+        sans: ['Urbanist', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        baca: ['"Atkinson Hyperlegible Next"', 'Urbanist', 'system-ui', 'sans-serif'],
       },
       // Skala font = 0,9 × ukuran bawaan Tailwind (tampilan lebih lega),
       // kecuali xs/sm yang dinaikkan agar teks fungsional tidak di bawah 12px di HP.

@@ -1,7 +1,7 @@
 // Beranda (minimal): pilihan subtes TWK/TIU/TKP + tombol kisi-kisi (modal layar penuh).
 import {
   fetchJSON, renderHeader, renderFooter, renderError, setupKisiModal,
-  totalSoal, statsMateri, tautanTopik, aksen, esc, ICON, simpanKerangka,
+  totalSoal, statsMateri, aksen, esc, ICON, simpanKerangka,
 } from './core.js';
 import { setupJadwalModal, infoSKD, teksHitungMundur } from './jadwal.js';
 
@@ -30,10 +30,10 @@ try {
     ),
   );
   const materiOf = Object.fromEntries(kisi.subtes.map((s, i) => [s.id, materi[i]]));
-  const tautanPerSubtes = Object.fromEntries(kisi.subtes.map((s) => [s.id, tautanTopik(s.id, materiOf[s.id])]));
   const total = kisi.subtes.reduce((n, s) => n + totalSoal(s), 0);
 
-  const bukaKisi = setupKisiModal(kisi, tautanPerSubtes);
+  // Materi yang gagal dimuat tidak diteruskan: modal mencoba memuatnya lagi saat tabnya dibuka
+  const bukaKisi = setupKisiModal(kisi, Object.fromEntries(Object.entries(materiOf).filter(([, m]) => !m.gagal)));
 
   // Materi yang gagal dimuat dibedakan dari materi yang memang belum ada
   const adaGagal = kisi.subtes.some((s) => materiOf[s.id].gagal);
@@ -82,7 +82,7 @@ try {
       <span class="grid h-12 w-12 shrink-0 place-items-center rounded bg-emas-500 text-korpri-950">${ICON.tabel('h-6 w-6')}</span>
       <span class="min-w-0 flex-1">
         <span class="block text-lg font-bold leading-snug text-slate-900">${esc(kisi.judul)}</span>
-        <span class="mt-0.5 block text-sm text-slate-700">${total} soal · sebaran topik & bentuk soal tiap subtes</span>
+        <span class="mt-0.5 block text-sm text-slate-700">${total} soal · poin, bentuk soal, dan daftar materinya</span>
       </span>
       <span class="inline-flex shrink-0 items-center gap-1 text-sm font-bold text-emas-800 transition-all group-hover:gap-2">
         <span class="hidden sm:inline">Lihat</span>${ICON.panahKanan('h-5 w-5 sm:h-4 sm:w-4')}

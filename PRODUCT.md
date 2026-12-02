@@ -24,7 +24,7 @@ Bukan platform bimbel umum. Situs ini dibuat khusus untuk dua orang, dan isinya 
 
 - Dibuka di browser HP; laptop sesekali.
 - Masuk dengan nama terdaftar (gerbang sisi klien di `assets/js/auth.js`). "Ingat saya" menyimpan sesi 3 hari, dan salah 3 kali mengunci 60 detik.
-- Alur: Beranda (hitung mundur menuju SKD + modal jadwal CPNS, kartu subtes TWK/TIU/TKP, tombol kisi-kisi; kisi-kisi tampil di modal layar penuh) → `subtes.html?id=twk|tiu|tkp` → bab → subbab → baca konten → kerjakan soal satu per satu (deret nomor gaya CAT + Sebelumnya/Berikutnya) → buka jawaban dan pembahasan. Warna nomor (dijawab/benar/kurang tepat/kunci dilihat) hanya berlaku selama halaman terbuka, tidak disimpan.
+- Alur: Beranda (hitung mundur menuju SKD + modal jadwal CPNS, kartu subtes TWK/TIU/TKP, tombol kisi-kisi; kisi-kisi tampil di modal layar penuh, tiap poin bisa dibuka untuk melihat daftar materinya) → `subtes.html?id=twk|tiu|tkp` (ringkasan dikelompokkan per poin kisi-kisi) → bab → subbab → baca konten → kerjakan soal satu per satu (deret nomor gaya CAT + Sebelumnya/Berikutnya) → buka jawaban dan pembahasan. Warna nomor (dijawab/benar/kurang tepat/kunci dilihat) hanya berlaku selama halaman terbuka, tidak disimpan.
 - Materi baru datang sebagai PDF, sebagian besar tangkapan layar video kelas, yang diketik ulang menjadi blok JSON di `materi/<subtes>.json`. PDF sumber disimpan di `materi/sumber/` dan tidak ditampilkan di situs.
 - Di lokal dijalankan lewat server statis (`python3 -m http.server`) karena data dimuat dengan `fetch()`. Live di Vercel: https://materi-skd.vercel.app/ (dari repo GitHub `icangg05/materi-cpns`).
 - Tautan sering dibagikan lewat WhatsApp, jadi pratinjau tautan (Open Graph: judul, deskripsi, `assets/img/og-image.png` dengan logo header) harus selalu ada. Situs tetap `noindex` karena privat; mesin pencari hanya akan melihat layar masuk.
@@ -32,6 +32,8 @@ Bukan platform bimbel umum. Situs ini dibuat khusus untuk dua orang, dan isinya 
 ## Capabilities and Constraints
 
 - Situs statis tanpa backend dan tanpa langkah build: HTML, Tailwind Play CDN, modul JS vanilla, data JSON.
+- Struktur mengikuti kisi-kisi: tiap bab punya `topik` = id poin kisi-kisi, dan nomornya dihitung otomatis `<poin>.<urutan>` (Pancasila = 4.1, materi pertama poin 4 "4 konsensus kebangsaan"). Ringkasan subtes, daftar materi, dan modal kisi-kisi menampilkan semua poin, termasuk yang masih "Segera hadir"; halaman subbab menampilkan chip poin kisi-kisinya.
+- Tipografi: Urbanist (antarmuka & judul, di-host sendiri di `assets/fonts/`; dipilih pengguna 2026-12-03 setelah mencoba Exo 2 dan Sora); teks bacaan materi memakai Atkinson Hyperlegible Next.
 - Model isi: subtes → bab → subbab → `konten` (blok `heading`, `paragraph`, `list`, `table`, `callout`, `quote`, `image`, `media`) + `soal`. Soal TWK/TIU memakai `jawaban` (A–E); soal TKP memakai `skor` per opsi. Subbab tanpa konten dan soal otomatis berlabel "Segera hadir".
 - Lingkup fitur sengaja tetap: baca materi + latihan soal per subbab. Tryout berwaktu, pelacak progres, dan catatan pribadi **tidak direncanakan**. Pekerjaan diarahkan ke menambah dan merapikan isi.
 - Privasi: `noindex, nofollow`. Gerbang masuk hanya penghalang ringan, bukan keamanan sungguhan, karena file JSON tetap bisa dibuka lewat URL-nya.
@@ -44,12 +46,13 @@ Bukan platform bimbel umum. Situs ini dibuat khusus untuk dua orang, dan isinya 
 
 ## Evidence on Hand
 
-Status per 2026-12-02:
+Status per 2026-12-03:
 
 - `materi/kisi-kisi.json`: 3 subtes, daftar topik, perkiraan jumlah soal, dan bentuk soal per topik. Jumlah soal ditandai sebagai perkiraan.
-- `materi/twk.json`: bab Pancasila (Sila ke-1 sampai ke-5). Yang sudah terisi: Sila ke-1 (16 blok, 7 soal, dari `materi/sumber/sila-1.pdf`), Sila ke-2 (17 blok, 6 soal, dari `materi/sumber/sila-2.pdf`), Sila ke-3 (16 blok, 6 soal, dari `materi/sumber/sila-3.pdf`), Sila ke-4 (16 blok, 6 soal, dari `materi/sumber/sila-4.pdf`), dan Sila ke-5 (16 blok, 5 soal). Bab Pancasila lengkap; semuanya punya referensi video YouTube dari pengguna. Tombol referensi mengikuti gaya sumbernya: YouTube (merah + thumbnail video), Google Drive (putih + logo Drive), lainnya netral.
+- `materi/twk.json`: bab 1.1 Nasionalisme (poin 1 kisi-kisi, `nasionalisme`) dari `materi/sumber/nasionalisme.pdf`: 6 subbab (Masa Pergerakan, Kemerdekaan hingga Reformasi, Arti Nasionalisme, Bentuk dan Pilar Nasionalisme, Identitas Nasional, Sikap Nasionalisme) dengan total 15 soal, masing-masing berreferensi PDF Google Drive dari pengguna. Fakta keliru di PDF sumber dikoreksi (Gerakan 3A buatan Jepang, pendiri SDI Haji Samanhudi, kemenangan Jepang atas Rusia, teks Sumpah Pemuda, Pasal 35–36C), dan kunci soal 13 mengikuti pembahasannya (A, bukan B seperti tertulis di PDF).
+- `materi/twk.json`: bab 4.1 Pancasila (poin 4 kisi-kisi, `4-konsensus`; Sila ke-1 sampai ke-5). Yang sudah terisi: Sila ke-1 (16 blok, 7 soal, dari `materi/sumber/sila-1.pdf`), Sila ke-2 (17 blok, 6 soal, dari `materi/sumber/sila-2.pdf`), Sila ke-3 (16 blok, 6 soal, dari `materi/sumber/sila-3.pdf`), Sila ke-4 (16 blok, 6 soal, dari `materi/sumber/sila-4.pdf`), dan Sila ke-5 (16 blok, 5 soal). Bab Pancasila lengkap; semuanya punya referensi video YouTube dari pengguna. Tombol referensi mengikuti gaya sumbernya: YouTube (merah + thumbnail video), Google Drive (putih + logo Drive), lainnya netral.
 - `materi/tiu.json`, `materi/tkp.json`: belum ada bab.
-- `materi/gambar/pancasila/sila-1-bintang.webp`, `sila-2-rantai.webp`, `sila-3-beringin.webp`, `sila-4-banteng.webp`, `sila-5-padi-kapas.webp` (semua gambar situs WebP; hanya ikon/pratinjau tautan PNG/ICO); `materi/sumber/materi-cpns-2026.pdf`, `sila-1.pdf`, `sila-2.pdf`, `sila-3.pdf`, `sila-4.pdf`.
+- `materi/gambar/pancasila/sila-1-bintang.webp`, `sila-2-rantai.webp`, `sila-3-beringin.webp`, `sila-4-banteng.webp`, `sila-5-padi-kapas.webp` (semua gambar situs WebP; hanya ikon/pratinjau tautan PNG/ICO); `materi/sumber/materi-cpns-2026.pdf`, `sila-1.pdf`, `sila-2.pdf`, `sila-3.pdf`, `sila-4.pdf`, `nasionalisme.pdf`.
 - `materi/jadwal.json`: 27 kegiatan seleksi CPNS 2026 (25 November 2026 s.d. 22 Mei 2027), diketik dari tangkapan layar jadwal yang dikirim pengguna. Pelaksanaan SKD: 02 s.d. 21 Februari 2027.
 - Jumlah soal per subtes (TWK 30, TIU 35, TKP 45) pasti; jumlah per topik kisi-kisi hanya perkiraan dan ditampilkan dengan tanda ±.
 - Sumber isi: selain dari PDF kiriman, Claude boleh menulis materi dan soal sendiri sesuai kisi-kisi (dikonfirmasi 2026-12-02).

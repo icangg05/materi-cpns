@@ -9,7 +9,7 @@
   var item = {};
   try {
     var data = JSON.parse(localStorage.getItem('cpns2026.kerangka'));
-    if (data && data.v === 1 && data.item) item = data.item;
+    if (data && data.v === 3 && data.item) item = data.item; // = VERSI_KERANGKA di core.js
   } catch (e) {}
 
   function pasang(snap) {
@@ -111,6 +111,7 @@
           '<h1 class="text-[1.575rem] font-extrabold leading-tight tracking-tight sm:text-4xl">' + sk(label(bagian[1])) + '</h1>' +
           '<p class="mt-2 text-lg leading-snug">' + sk('Ketuhanan Yang Maha Esa') + '</p>' +
           '<div class="mt-4 flex flex-wrap gap-2">' +
+            '<span class="inline-flex min-h-[44px] items-center gap-1.5 rounded bg-white px-3 py-1 text-sm font-semibold ring-1 ring-slate-200">' + ikon('h-4 w-4') + sk('Kisi-kisi poin 4: 4 konsensus kebangsaan') + '</span>' +
             chipPutih('Lambang: Bintang') + chip('Tonton di YouTube', ikon('h-4 w-[1.4rem]'), 'gap-2 px-3.5') + chip('7 latihan soal', ikon('h-4 w-4'), 'gap-1.5 px-3') +
           '</div>' +
         '</header>' +
@@ -133,7 +134,7 @@
         '<div class="mt-3 flex items-center justify-between gap-3">' +
           '<div class="flex min-w-0 items-center gap-3">' +
             '<span class="sk-kotak grid h-12 w-12 shrink-0 rounded"></span>' +
-            '<div class="min-w-0"><p class="text-lg font-extrabold leading-tight sm:text-xl">' + sk(NAMA) + '</p><p class="text-sm">' + sk(TOTAL + ' soal di ujian · ' + TOPIK + ' topik') + '</p></div>' +
+            '<div class="min-w-0"><p class="text-lg font-extrabold leading-tight sm:text-xl">' + sk(NAMA) + '</p><p class="text-sm">' + sk(TOTAL + ' soal di ujian · ' + TOPIK + ' poin kisi-kisi') + '</p></div>' +
           '</div>' + kisiTombol('hidden sm:inline-flex') +
         '</div>' + kisiTombol('mt-4 flex w-full sm:hidden') +
       '</div>';
@@ -143,49 +144,93 @@
         (soal ? '<span class="sk-kotak shrink-0 rounded px-2.5 py-1 text-xs font-bold">' + soal + ' soal</span>' + ikon('h-4 w-4') : '<span class="sk-kotak shrink-0 rounded px-2.5 py-1 text-xs font-semibold">Segera hadir</span>') +
         '</div></li>';
     };
+    // Kartu bab bernomor (mis. 4.1) di bawah bagian poin kisi-kisinya
+    var babSk = function (judul, desk, isiBaris) {
+      return '<section class="overflow-hidden rounded border border-slate-200 bg-white shadow-sm">' +
+        '<div class="flex items-start gap-4 border-b border-slate-100 p-4 sm:p-5"><span class="sk-kotak grid h-10 min-w-10 shrink-0 rounded"></span><div class="min-w-0"><h3 class="text-lg font-bold leading-snug">' + sk(judul) + '</h3><p class="mt-0.5 text-[13.5px]">' + sk(desk) + '</p></div></div>' +
+        '<ul class="divide-y divide-slate-100">' + isiBaris + '</ul>' +
+      '</section>';
+    };
+    // Bagian satu poin kisi-kisi: nomor, nama, perkiraan soal + bentuk soal; tanpa kartu = Segera hadir
+    var poinSk = function (nama, meta, kartu) {
+      return '<section><div class="flex items-start gap-3"><span class="sk-kotak grid h-8 w-8 shrink-0 rounded"></span>' +
+        '<div class="min-w-0 flex-1"><h2 class="text-xl font-extrabold leading-8 tracking-tight">' + sk(nama) + '</h2><p class="text-sm leading-snug">' + sk(meta) + '</p></div>' +
+        (kartu ? '' : '<span class="sk-kotak mt-1 shrink-0 rounded px-2.5 py-1 text-xs font-semibold">Segera hadir</span>') + '</div>' +
+        (kartu ? '<div class="mt-4 space-y-4 sm:ml-11">' + kartu + '</div>' : '') +
+      '</section>';
+    };
+    // Subtes tanpa materi: kisi-kisi berupa daftar poin bernomor (renderKisiSubtes)
     var barisKisi = '';
     for (var j = 0; j < TOPIK; j++) {
-      barisKisi += '<tr class="align-baseline"><td class="py-2.5 pl-3 pr-2 sm:pl-4"><span class="font-semibold">' + sk('Topik kisi-kisi ' + (j + 1)) + '</span><span class="mt-0.5 block text-sm leading-snug md:hidden">' + sk('Bentuk soal topik ini') + '</span></td><td class="hidden py-2.5 pr-2 text-sm leading-snug md:table-cell">' + sk('Bentuk soal topik ini') + '</td><td class="py-2.5 pl-2 pr-3 text-right font-bold tabular-nums sm:pr-4">' + sk('±4') + '</td></tr>';
+      barisKisi += '<li class="flex items-start gap-3 px-3 py-3 sm:px-4"><span class="sk-kotak grid h-7 w-7 shrink-0 rounded"></span><span class="min-w-0 flex-1"><span class="block font-semibold leading-snug">' + sk('Topik kisi-kisi ' + (j + 1)) + '</span><span class="mt-0.5 block text-sm leading-snug">' + sk('Bentuk soal topik ini') + '</span></span><span class="shrink-0 pt-px font-bold tabular-nums">' + sk('±4') + '</span><span class="w-5 shrink-0"></span></li>';
     }
     var tanpaBab =
       '<section>' +
         '<div class="rounded border border-slate-200 bg-white px-4 py-4 sm:px-5"><h2 class="flex items-center gap-2 text-lg font-bold">' + ikon('h-5 w-5') + sk('Materi ' + KODE + ' sedang disiapkan') + '</h2><p class="mt-1">' + sk('Rangkuman dan latihan soal ditambahkan bertahap. Sementara itu, ini cakupan kisi-kisinya:') + '</p></div>' +
-        '<div class="mt-4 overflow-hidden rounded border border-slate-200 bg-white"><table class="w-full text-left">' +
-          '<thead class="border-b border-slate-200 bg-slate-50 text-sm"><tr><th class="py-2 pl-3 pr-2 font-semibold sm:pl-4 md:w-[38%]">' + sk('Topik') + '</th><th class="hidden py-2 pr-2 font-semibold md:table-cell">' + sk('Bentuk soal') + '</th><th class="w-px whitespace-nowrap py-2 pl-2 pr-3 text-right font-semibold sm:pr-4">' + sk('Perkiraan') + '</th></tr></thead>' +
-          '<tbody class="divide-y divide-slate-100">' + barisKisi + '</tbody>' +
-          '<tfoot class="border-t border-slate-200 bg-slate-50 font-bold"><tr><th class="py-2.5 pl-3 pr-2 text-left sm:pl-4">' + sk('Jumlah') + '</th><td class="hidden md:table-cell"></td><td class="py-2.5 pl-2 pr-3 text-right tabular-nums sm:pr-4">' + sk(String(TOTAL)) + '</td></tr></tfoot>' +
-        '</table></div>' +
+        '<div class="mt-4 overflow-hidden rounded border border-slate-200 bg-white">' +
+          '<div class="flex items-center gap-3 border-b border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold sm:px-4"><span class="flex-1">' + sk('Poin kisi-kisi ' + KODE) + '</span>' + sk('Perkiraan') + '<span class="w-5 shrink-0"></span></div>' +
+          '<ol class="divide-y divide-slate-100">' + barisKisi + '</ol>' +
+          '<div class="flex items-center gap-3 border-t border-slate-200 bg-slate-50 px-3 py-2.5 font-bold sm:px-4"><span class="flex-1">' + sk('Jumlah') + '</span>' + sk(String(TOTAL)) + '<span class="w-5 shrink-0"></span></div>' +
+        '</div>' +
       '</section>';
+    var denganBab =
+      '<p class="mb-8 max-w-baca text-sm leading-relaxed">' + sk('Materi disusun mengikuti 5 poin kisi-kisi TWK. Nomor materi menunjukkan poinnya: 4.1 Pancasila adalah materi pertama poin 4 (4 konsensus kebangsaan).') + '</p>' +
+      '<div class="space-y-10">' +
+        poinSk('Nasionalisme', '±6 soal · Studi kasus implementasi tantangan era digital',
+          babSk('Nasionalisme', 'Sejarah perkembangan nasionalisme Indonesia, makna dan prinsipnya, identitas nasional, serta sikap nasionalisme beserta latihan soalnya.',
+            baris('Masa Pergerakan', 'Lahirnya nasionalisme Indonesia, organisasi pergerakan, dan Sumpah Pemuda', 2) + baris('Kemerdekaan hingga Reformasi', 'Corak nasionalisme pada awal kemerdekaan, Orde Lama, Orde Baru, dan Reformasi', 3) +
+            baris('Arti Nasionalisme', 'Makna, faktor pendorong, tujuan, dan nasionalisme Pancasila', 2) + baris('Bentuk dan Pilar Nasionalisme', 'Jenis-jenis dan prinsip-prinsip nasionalisme', 2) +
+            baris('Identitas Nasional', 'Pengertian, jenis, fungsi, dan unsur identitas nasional', 2) + baris('Sikap Nasionalisme', 'Perilaku nasionalisme dan sikap yang bertentangan dengannya', 4))) +
+        poinSk('Bela negara', '±5 soal · Sikap dasar bela negara') +
+        poinSk('Integritas', '±6 soal · 9 nilai antikorupsi, sikap teladan pahlawan') +
+        poinSk('4 konsensus kebangsaan', '±8 soal · Implementasi Pancasila & UUD, lembaga negara, NKRI, Bhinneka Tunggal Ika',
+          babSk('Pancasila', 'Makna, pengamalan, dan hubungan antarsila Pancasila beserta latihan soalnya.',
+            baris('Sila ke-1', 'Ketuhanan Yang Maha Esa', 7) + baris('Sila ke-2', 'Kemanusiaan yang Adil dan Beradab', 6) + baris('Sila ke-3', 'Persatuan Indonesia', 6) +
+            baris('Sila ke-4', 'Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan', 6) + baris('Sila ke-5', 'Keadilan Sosial bagi Seluruh Rakyat Indonesia', 5))) +
+        poinSk('Bahasa Indonesia', '±5 soal · Ide pokok, kesimpulan, kalimat efektif') +
+      '</div>';
     isi =
       '<div class="kerangka kerangka-abu"' + A + '>' +
         '<header class="mb-8">' +
           '<h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">' + sk('Materi ' + KODE) + '</h1>' +
           '<p class="mt-2 max-w-baca leading-relaxed">' + sk((info && info.desk) || 'Mengukur pemahaman nasionalisme, bela negara, integritas, empat konsensus kebangsaan, dan Bahasa Indonesia.') + '</p>' +
-          '<div class="mt-4 flex flex-wrap gap-2">' + (adaBab ? chipR('5 dari 5 materi tersedia') + chipR('30 latihan soal') : '') + chipR(TOTAL + ' soal di ujian') + '</div>' +
-          (adaBab ? '<span class="sk-kotak mt-5 inline-flex min-h-[44px] items-center gap-2 rounded px-4 py-2 text-sm font-bold">Mulai: Sila ke-1 ' + ikon('h-4 w-4') + '</span>' : '') +
+          '<div class="mt-4 flex flex-wrap gap-2">' + (adaBab ? chipR('11 dari 11 materi tersedia') + chipR('45 latihan soal') : '') + chipR(TOTAL + ' soal di ujian') + '</div>' +
+          (adaBab ? '<span class="sk-kotak mt-5 inline-flex min-h-[44px] items-center gap-2 rounded px-4 py-2 text-sm font-bold">Mulai: Masa Pergerakan ' + ikon('h-4 w-4') + '</span>' : '') +
         '</header>' +
-        '<div class="space-y-6">' + (adaBab ? '' : tanpaBab + '</div></div>') + (!adaBab ? '' : '<section class="overflow-hidden rounded border border-slate-200 bg-white shadow-sm">' +
-          '<div class="flex items-start gap-4 border-b border-slate-100 p-4 sm:p-5"><span class="sk-kotak grid h-10 w-10 shrink-0 rounded"></span><div class="min-w-0"><h2 class="text-lg font-bold">' + sk('Pancasila') + '</h2><p class="mt-0.5 text-[13.5px]">' + sk('Makna, pengamalan, dan hubungan antarsila Pancasila beserta latihan soalnya.') + '</p><p class="mt-2 text-xs font-semibold">' + sk('Kisi-kisi: ') + '<span class="rounded px-2 py-0.5 ring-1 ring-slate-200">' + sk('4 konsensus kebangsaan · ±8 soal') + '</span></p></div></div>' +
-          '<ul class="divide-y divide-slate-100">' +
-            baris('Sila ke-1', 'Ketuhanan Yang Maha Esa', 7) + baris('Sila ke-2', 'Kemanusiaan yang Adil dan Beradab', 6) + baris('Sila ke-3', 'Persatuan Indonesia', 6) +
-            baris('Sila ke-4', 'Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan', 6) + baris('Sila ke-5', 'Keadilan Sosial bagi Seluruh Rakyat Indonesia', 5) +
-          '</ul>' +
-        '</section></div>' +
-      '</div>');
+        (adaBab ? denganBab : '<div class="space-y-6">' + tanpaBab + '</div>') +
+      '</div>';
   }
 
-  // Daftar materi (sidebar, mulai lg)
-  var aktif = subbab ? 0 : -1;
-  var tocBaris = '';
-  var lencana = ['7 soal', '6 soal', '6 soal', '6 soal', '5 soal'];
-  for (var i = 0; i < 5; i++) {
-    tocBaris += '<li><div class="' + (i === aktif ? 'sk-kotak ' : '') + 'flex min-h-[44px] items-center justify-between gap-2 rounded px-3 py-2">' + sk('Sila ke-' + (i + 1)) + '<span class="sk-kotak shrink-0 rounded px-2 py-0.5 text-xs font-semibold">' + lencana[i] + '</span></div></li>';
-  }
+  // Daftar materi (sidebar, mulai lg): dikelompokkan per poin kisi-kisi. Bab tertutup (hanya
+  // judulnya), kecuali bab yang sedang dibaca: terbuka dengan subbab aktifnya disorot.
+  var labelPoin = function (nama, ada) {
+    return '<p class="flex items-center gap-2 px-3 text-xs font-bold uppercase tracking-[0.12em]"><span class="sk-kotak grid h-5 w-5 shrink-0 rounded"></span><span class="min-w-0 flex-1">' + sk(nama) + '</span>' +
+      (ada ? '' : '<span class="sk-kotak shrink-0 rounded px-2 py-0.5 text-[11px] font-semibold normal-case tracking-normal">Segera hadir</span>') + '</p>';
+  };
+  var grupToc = function (poin, babId, judul, daftar) {
+    var buka = subbab && bagian[0] === babId;
+    var baris = '';
+    if (buka) {
+      daftar.forEach(function (d) {
+        baris += '<li><div class="' + (d[0] === bagian[1] ? 'sk-kotak ' : '') + 'flex min-h-[44px] items-center justify-between gap-2 rounded px-3 py-2"><span class="min-w-0 truncate">' + sk(d[1]) + '</span><span class="sk-kotak shrink-0 rounded px-2 py-0.5 text-xs font-semibold">' + d[2] + ' soal</span></div></li>';
+      });
+    }
+    return '<div>' + labelPoin(poin, true) + '<div class="mt-1.5 space-y-1"><div>' +
+      '<div class="' + (buka ? 'sk-kotak ' : '') + 'flex min-h-[44px] items-center gap-2 rounded px-3 py-2 font-bold leading-snug"><span class="min-w-0 flex-1">' + sk(judul) + '</span><span class="shrink-0 text-xs font-semibold">' + sk(daftar.length + ' subbab') + '</span>' + ikon('h-4 w-4') + '</div>' +
+      (buka ? '<ul class="mt-1 space-y-0.5 border-l border-slate-200 pl-2">' + baris + '</ul>' : '') +
+    '</div></div></div>';
+  };
+  var poinKosong = function (nama) { return '<div>' + labelPoin(nama, false) + '</div>'; };
+  var tocBab =
+    grupToc('Nasionalisme', 'nasionalisme', '1.1 Nasionalisme', [['masa-pergerakan', 'Masa Pergerakan', 2], ['kemerdekaan-hingga-reformasi', 'Kemerdekaan hingga Reformasi', 3], ['arti-nasionalisme', 'Arti Nasionalisme', 2], ['bentuk-dan-pilar', 'Bentuk dan Pilar Nasionalisme', 2], ['identitas-nasional', 'Identitas Nasional', 2], ['sikap-nasionalisme', 'Sikap Nasionalisme', 4]]) +
+    poinKosong('Bela negara') + poinKosong('Integritas') +
+    grupToc('4 konsensus kebangsaan', 'pancasila', '4.1 Pancasila', [['sila-1', 'Sila ke-1', 7], ['sila-2', 'Sila ke-2', 6], ['sila-3', 'Sila ke-3', 6], ['sila-4', 'Sila ke-4', 6], ['sila-5', 'Sila ke-5', 5]]) +
+    poinKosong('Bahasa Indonesia');
   var sidebar =
     '<div class="kerangka kerangka-abu sticky top-24 pb-6 pr-1"' + A + '>' +
-      '<div class="space-y-6 text-[13.5px]">' +
+      '<div class="space-y-5 text-[13.5px]">' +
         '<div class="' + (subbab ? '' : 'sk-kotak ') + 'flex min-h-[44px] items-center gap-2 rounded px-3 py-2 font-semibold">' + ikon('h-4 w-4') + sk('Ringkasan ' + KODE) + '</div>' +
-        '<div><p class="mb-1.5 px-3 text-xs font-bold uppercase tracking-[0.12em]">' + sk('A. Pancasila') + '</p><ul class="space-y-0.5 border-l border-slate-200 pl-2">' + tocBaris + '</ul></div>' +
+        tocBab +
       '</div>' +
     '</div>';
 

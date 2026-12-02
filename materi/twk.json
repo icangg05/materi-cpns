@@ -3,8 +3,749 @@
   "judul": "Rangkuman Materi TWK",
   "bab": [
     {
+      "id": "nasionalisme",
+      "judul": "Nasionalisme",
+      "deskripsi": "Sejarah perkembangan nasionalisme Indonesia, makna dan prinsipnya, identitas nasional, serta sikap nasionalisme beserta latihan soalnya.",
+      "topik": "nasionalisme",
+      "subbab": [
+        {
+          "id": "masa-pergerakan",
+          "judul": "Masa Pergerakan",
+          "subjudul": "Lahirnya nasionalisme Indonesia, organisasi pergerakan, dan Sumpah Pemuda",
+          "referensi": [
+            { "judul": "Materi TWK Nasionalisme (PDF)", "url": "https://drive.google.com/file/d/1t4jHF7coY2nS8W35sYO_Bc7XR_9p7Ysm/view?usp=sharing" }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Nasionalisme Masa Pergerakan" },
+            { "type": "paragraph", "text": "Rasa nasionalisme di Indonesia yang muncul pada masa penjajahan sangat dipengaruhi oleh **politik etis**. Politik etis melahirkan pendidikan bagi kaum pribumi sehingga muncul golongan intelektual (terpelajar) yang melawan penjajah dengan cara **politik dan organisasi**, bukan lagi perlawanan fisik yang bersifat kedaerahan." },
+            { "type": "paragraph", "text": "Pada masa penjajahan, rakyat mengalami tekanan fisik maupun mental yang mengakibatkan penderitaan berkepanjangan. **Keinginan lepas dari penjajahan** menjadi pendorong utama. Tahapan munculnya nasionalisme bangsa Indonesia diwarnai organisasi pergerakan berikut:" },
+            {
+              "type": "table",
+              "columns": ["Periode", "Corak Perjuangan", "Organisasi"],
+              "rows": [
+                ["Periode Awal Perkembangan", "Perjuangan untuk **memperbaiki situasi sosial dan budaya**.", "Budi Utomo, Sarekat Dagang Islam (SDI), Muhammadiyah"],
+                ["Periode Nasionalisme Politik", "Lebih menekankan **bidang politik** untuk mencapai kemerdekaan.", "Indische Partij, gerakan pemuda"],
+                ["Periode Radikal", "Ditujukan untuk **mencapai kemerdekaan**, baik secara kooperatif maupun nonkooperatif (tidak mau bekerja sama dengan pemerintah kolonial).", "Sarekat Islam, PKI, PNI"],
+                ["Periode Bertahan", "Lebih **moderat** dan penuh pertimbangan; sikapnya reaktif agar organisasi tidak dibubarkan pemerintah Belanda.", "Parindra, GAPI, Gerindo"]
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Organisasi Pergerakan Nasional" },
+            { "type": "heading", "level": 3, "text": "Budi Utomo (1908)" },
+            { "type": "paragraph", "text": "Didirikan pada **20 Mei 1908** oleh mahasiswa STOVIA (sekolah dokter pribumi) di Batavia, dipelopori dr. Sutomo atas gagasan dr. Wahidin Sudirohusodo. Budi Utomo dianggap sebagai **organisasi pergerakan nasional pertama**, dan tanggal berdirinya diperingati sebagai **Hari Kebangkitan Nasional**. Tujuannya:" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Meningkatkan pendidikan dan kebudayaan", "text": "Mengembangkan pendidikan di kalangan masyarakat Jawa dan Madura serta memajukan kebudayaan lokal sebagai penguatan identitas." },
+                { "label": "Mempersiapkan kemandirian", "text": "Mempersiapkan masyarakat menghadapi tantangan sosial dan politik melalui pendidikan dan keterampilan." },
+                { "label": "Memperjuangkan kepentingan lokal", "text": "Memperjuangkan perbaikan kondisi sosial dan ekonomi masyarakat dalam sistem pemerintahan kolonial." },
+                { "label": "Membangun kesadaran nasional", "text": "Menumbuhkan kesadaran akan pentingnya persatuan dan nasionalisme." }
+              ]
+            },
+            { "type": "heading", "level": 3, "text": "Sarekat Dagang Islam (1905)" },
+            { "type": "paragraph", "text": "Didirikan oleh **Haji Samanhudi** di Surakarta pada **16 Oktober 1905** (sebagian sumber menyebut 1911). Awalnya SDI menghimpun pedagang batik muslim pribumi agar mampu bersaing dengan pedagang asing, terutama pedagang Tionghoa. Tujuannya:" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Meningkatkan kesejahteraan ekonomi", "text": "Mengembangkan dan memperkuat perdagangan di kalangan masyarakat muslim." },
+                { "label": "Mengembangkan solidaritas", "text": "Membentuk jaringan saling bantu di antara pedagang muslim untuk memperkuat posisi mereka di pasar." },
+                { "label": "Mengadvokasi kepentingan pedagang", "text": "Memperjuangkan hak pedagang muslim dalam sistem ekonomi yang sering tidak adil." },
+                { "label": "Identitas Islam dalam perdagangan", "text": "Menerapkan prinsip-prinsip Islam dalam praktik perdagangan dan kegiatan ekonomi." }
+              ]
+            },
+            { "type": "heading", "level": 3, "text": "Sarekat Islam (1912)" },
+            { "type": "paragraph", "text": "Pada **1912**, SDI berubah nama menjadi **Sarekat Islam (SI)** atas usul **H.O.S. Tjokroaminoto**, yang kemudian memimpinnya. Fokusnya meluas dari urusan dagang menjadi gerakan nasionalis, sehingga SI menjadi organisasi massa terbesar pada masanya. Tujuannya:" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Memperjuangkan kemerdekaan nasional", "text": "Menghapus dominasi kolonial Belanda dalam kehidupan politik dan sosial." },
+                { "label": "Mengembangkan kesadaran nasionalisme", "text": "Menyadarkan rakyat tentang pentingnya persatuan dan kemerdekaan bangsa." },
+                { "label": "Memperbaiki kesejahteraan sosial dan ekonomi", "text": "Terutama bagi rakyat yang miskin atau tertinggal." },
+                { "label": "Memperjuangkan hak rakyat", "text": "Mengadvokasi hak dan kepentingan rakyat dalam sistem kolonial yang tidak adil." },
+                { "label": "Mendorong persatuan antarkomunitas", "text": "Menyatukan berbagai komunitas etnis, agama, dan sosial untuk menghadapi kolonialisme bersama." }
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Sering tertukar",
+              "content": [
+                { "type": "paragraph", "text": "Pendiri SDI adalah **Haji Samanhudi**, bukan H.O.S. Tjokroaminoto. Tjokroaminoto berperan saat SDI berubah menjadi **Sarekat Islam** (1912) dan memimpin SI. Beberapa ringkasan, termasuk PDF referensi, menyebut Tjokroaminoto sebagai pendiri SDI." }
+              ]
+            },
+            { "type": "heading", "level": 3, "text": "Muhammadiyah (1912)" },
+            { "type": "paragraph", "text": "Didirikan oleh **K.H. Ahmad Dahlan** di Yogyakarta pada **18 November 1912**. Muhammadiyah berperan besar dalam pendidikan, layanan sosial, dan pembaruan (reformasi) pemahaman Islam. Tujuannya dalam perkembangan nasionalisme:" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Pendidikan dan kesejahteraan sosial", "text": "Mengembangkan sekolah dan layanan sosial untuk meningkatkan kualitas hidup masyarakat sesuai perkembangan zaman." },
+                { "label": "Memperkuat identitas dan kesadaran Islam", "text": "Mengajarkan ajaran Islam yang murni sesuai prinsip pembaruan." },
+                { "label": "Berkontribusi dalam perjuangan kemerdekaan", "text": "Berpartisipasi dengan cara yang sesuai prinsip Islam." },
+                { "label": "Reformasi sosial dan kultural", "text": "Memperbarui praktik sosial dan budaya yang dianggap tidak sesuai ajaran Islam dan nilai modern." },
+                { "label": "Mendorong persatuan nasional", "text": "Menggalang persatuan dan solidaritas antarkelompok etnis, agama, dan sosial." }
+              ]
+            },
+            { "type": "heading", "level": 3, "text": "Indische Partij (1912)" },
+            { "type": "paragraph", "text": "Didirikan pada **25 Desember 1912** oleh **Tiga Serangkai**: E.F.E. Douwes Dekker (Danudirja Setiabudi), dr. Cipto Mangunkusumo, dan Ki Hajar Dewantara (Suwardi Suryaningrat). Indische Partij adalah partai politik pertama yang terang-terangan menuntut kemerdekaan dan menyatukan semua golongan di Hindia Belanda. Pemerintah kolonial menolak mengesahkannya (1913), dan ketiga pendirinya kemudian diasingkan ke Belanda. Tujuannya:" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Memperjuangkan kemerdekaan", "text": "Menghapus penjajahan Belanda dan mewujudkan negara yang merdeka dan berdaulat." },
+                { "label": "Meningkatkan kesadaran nasional", "text": "Menumbuhkan kesadaran persatuan di kalangan rakyat dari berbagai etnis dan agama." },
+                { "label": "Menegakkan keadilan sosial dan politik", "text": "Memperjuangkan hak-hak rakyat yang diabaikan pemerintah kolonial." },
+                { "label": "Membentuk identitas nasional", "text": "Menyatukan berbagai kelompok etnis dan sosial untuk bersatu melawan penjajahan." },
+                { "label": "Membangun kesadaran politik dan pendidikan", "text": "Mempersiapkan rakyat menghadapi tantangan kemerdekaan." }
+              ]
+            },
+            { "type": "heading", "level": 3, "text": "Partai Nasional Indonesia (1927)" },
+            { "type": "paragraph", "text": "Didirikan pada **4 Juli 1927** di Bandung oleh **Ir. Soekarno** bersama tokoh-tokoh Algemeene Studieclub (awalnya bernama Perserikatan Nasional Indonesia). PNI bersikap **nonkooperatif** dan bertujuan mencapai Indonesia merdeka. Tujuannya:" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Menggagas kemerdekaan Indonesia", "text": "Mencapai kemerdekaan dari penjajahan Belanda dan mendirikan negara yang merdeka dan berdaulat." },
+                { "label": "Membangun kesadaran dan identitas nasional", "text": "Menyatukan berbagai kelompok etnis, agama, dan sosial dalam satu identitas nasional." },
+                { "label": "Mendorong reformasi sosial dan politik", "text": "Memperbaiki kondisi rakyat dan menghapus sistem kolonial yang diskriminatif." },
+                { "label": "Meningkatkan pendidikan dan kesadaran politik", "text": "Mempersiapkan rakyat untuk berpartisipasi dalam pemerintahan." },
+                { "label": "Menggalang persatuan nasional", "text": "Menghadapi penjajahan dan membangun negara yang bersatu." },
+                { "label": "Menetapkan ideologi nasionalis yang kuat", "text": "Sebagai dasar perjuangan kemerdekaan dan identitas nasional." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Sumpah Pemuda (1928)" },
+            { "type": "paragraph", "text": "Sumpah Pemuda diikrarkan pada **28 Oktober 1928** sebagai hasil **Kongres Pemuda II** (27–28 Oktober 1928) di Batavia. Kongres ini diprakarsai Perhimpunan Pelajar-Pelajar Indonesia (PPPI) dan dihadiri organisasi pemuda dari berbagai daerah, seperti Jong Java, Jong Sumatranen Bond, Jong Islamieten Bond, Jong Bataks Bond, Jong Celebes, Jong Ambon, dan Pemuda Kaum Betawi. Pada kongres ini pula lagu **Indonesia Raya** karya W.R. Supratman pertama kali diperdengarkan." },
+            { "type": "heading", "level": 3, "text": "Tujuan Sumpah Pemuda" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Menyatukan kelompok etnis dan daerah", "text": "Menciptakan rasa persatuan di tengah keberagaman etnis, bahasa, dan daerah di Indonesia." },
+                { "label": "Membangun identitas nasional yang kuat", "text": "Identitas yang melampaui batas etnis, agama, dan daerah." },
+                { "label": "Menggalang dukungan untuk kemerdekaan", "text": "Menanamkan semangat perjuangan dan kesadaran politik di kalangan pemuda dan masyarakat." },
+                { "label": "Mengurangi perpecahan antardaerah", "text": "Mengatasi perpecahan daerah dan suku yang menghambat perjuangan bersama." },
+                { "label": "Mendorong kesadaran politik pemuda", "text": "Menyadarkan pemuda akan peran mereka dalam perjuangan kemerdekaan." },
+                { "label": "Mengembangkan nasionalisme yang konstruktif", "text": "Sentimen kebangsaan yang positif dan mendorong kerja sama." }
+              ]
+            },
+            { "type": "heading", "level": 3, "text": "Isi dan Makna Sumpah Pemuda" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                { "label": "Kami putra dan putri Indonesia mengaku bertumpah darah yang satu, tanah Indonesia", "text": "Semua rakyat dari berbagai daerah, ras, suku, dan agama memiliki satu tanah air yang sama, yaitu Indonesia." },
+                { "label": "Kami putra dan putri Indonesia mengaku berbangsa yang satu, bangsa Indonesia", "text": "Perbedaan bukanlah halangan untuk menjadikan rakyat Indonesia satu bangsa, yaitu bangsa Indonesia." },
+                { "label": "Kami putra dan putri Indonesia menjunjung bahasa persatuan, bahasa Indonesia", "text": "Bahasa Indonesia menjadi sarana pemersatu bangsa." }
+              ]
+            },
+            { "type": "paragraph", "text": "Selain tiga ikrar tersebut, kongres menyatakan keyakinan bahwa persatuan Indonesia diperkuat dengan memperhatikan **dasar persatuannya: kemauan, sejarah, bahasa, hukum adat, serta pendidikan dan kepanduan**. Kongres juga berharap putusan ini disiarkan di semua surat kabar dan dibacakan di depan rapat perkumpulan-perkumpulan." },
+            { "type": "heading", "level": 2, "text": "Gerakan 3A (Masa Pendudukan Jepang)" },
+            { "type": "paragraph", "text": "Gerakan 3A dibentuk oleh **pemerintah pendudukan Jepang** pada 1942 (umumnya disebut 29 April 1942) dan diketuai **Mr. Syamsuddin**. Semboyannya: **Nippon Pemimpin Asia, Nippon Pelindung Asia, dan Nippon Cahaya Asia**." },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Tujuan", "text": "Menarik simpati dan dukungan rakyat Indonesia bagi Jepang dalam Perang Asia Timur Raya, termasuk menghimpun tenaga dan bahan untuk perang." },
+                { "label": "Hasil", "text": "Kurang mendapat sambutan rakyat karena tidak melibatkan tokoh pergerakan nasional, sehingga dibubarkan pada 1943." },
+                { "label": "Pengganti", "text": "Jepang membentuk **Putera (Pusat Tenaga Rakyat)** pada 1943 yang dipimpin **Empat Serangkai**: Ir. Soekarno, Drs. Moh. Hatta, Ki Hajar Dewantara, dan K.H. Mas Mansyur. Para tokoh nasional memanfaatkan Putera untuk menanamkan semangat kebangsaan kepada rakyat." }
+              ]
+            },
+            {
+              "type": "callout",
+              "title": "Koreksi dari PDF referensi",
+              "content": [
+                { "type": "paragraph", "text": "PDF referensi menyebut \"Program 3A\" dicanangkan pemerintah kolonial **Belanda** dengan kepanjangan \"Asimilasi, Akomodasi, dan Adaptasi\". Itu keliru: 3A adalah gerakan propaganda **Jepang** dengan tiga semboyan di atas." }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-nas-01",
+              "pertanyaan": "Awal perkembangan nasionalisme di Indonesia diawali dengan kemunculan para kaum pelajar yang mendirikan berbagai organisasi pergerakan seperti Budi Utomo dan Sarekat Dagang Islam. Adapun nasionalisme saat itu bertujuan untuk….",
+              "opsi": {
+                "A": "Perjuangan memperbaiki situasi sosial dan budaya",
+                "B": "Melepaskan diri dari penjajahan",
+                "C": "Melawan kolonialisme dan imperialisme Barat",
+                "D": "Perjuangan fisik merebut kemerdekaan",
+                "E": "Perjuangan kemerdekaan melalui pendekatan politik"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Pada **periode awal perkembangan**, gerakan nasionalisme bangsa Indonesia diwarnai perjuangan untuk **memperbaiki situasi sosial dan budaya**, misalnya lewat pendidikan dan penguatan ekonomi rakyat. Organisasi yang muncul pada periode ini adalah Budi Utomo, Sarekat Dagang Islam (SDI), dan Muhammadiyah." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Opsi B dan C", "text": "Keinginan lepas dari penjajahan adalah pendorong umum seluruh masa pergerakan. Organisasi periode awal belum terang-terangan menuntut kemerdekaan." },
+                    { "label": "Opsi D", "text": "Perjuangan fisik menonjol pada masa Revolusi (1945–1949), bukan masa pergerakan." },
+                    { "label": "Opsi E", "text": "Pendekatan politik adalah ciri **periode nasionalisme politik**, misalnya Indische Partij." }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-nas-02",
+              "pertanyaan": "Indische Partij (1912) mempromosikan persatuan semua kelompok etnis di Hindia Belanda untuk kemerdekaan. Mengacu pada semangat Indische Partij, aspek nasionalisme yang perlu diperkuat dalam menghadapi tantangan keberagaman saat ini adalah….",
+              "opsi": {
+                "A": "Pengembangan kurikulum pendidikan multikultural di semua jenjang pendidikan",
+                "B": "Penyelenggaraan festival budaya nasional yang merayakan keunikan setiap daerah",
+                "C": "Pembentukan tim olahraga nasional yang mewakili keberagaman etnis Indonesia",
+                "D": "Pelaksanaan program pertukaran pemuda antardaerah untuk membangun empati",
+                "E": "Penciptaan karya seni kolaboratif yang menggabungkan unsur budaya berbagai daerah"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Indische Partij didirikan pada 25 Desember 1912 oleh E.F.E. Douwes Dekker, Cipto Mangunkusumo, dan Ki Hajar Dewantara. Partai ini menjadi pelopor perjuangan melawan kolonialisme Belanda dengan menyatukan semua golongan di Hindia Belanda." },
+                { "type": "paragraph", "text": "**Kurikulum pendidikan multikultural di semua jenjang** menanamkan nilai toleransi, penghargaan terhadap keberagaman, dan pemahaman tentang berbagai budaya dan kelompok etnis di Indonesia. Ini sejalan dengan semangat Indische Partij yang menyatukan berbagai kelompok etnis dan sosial. Pendidikan multikultural membangun rasa persatuan secara sistematis pada generasi muda dan mempersiapkan mereka menghadapi tantangan keberagaman." },
+                { "type": "paragraph", "text": "Opsi B–E juga baik, tetapi berupa kegiatan yang bersifat sesaat dan jangkauannya terbatas. Kurikulum menjangkau seluruh peserta didik dari generasi ke generasi." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kemerdekaan-hingga-reformasi",
+          "judul": "Kemerdekaan hingga Reformasi",
+          "subjudul": "Corak nasionalisme pada awal kemerdekaan, Orde Lama, Orde Baru, dan Reformasi",
+          "referensi": [
+            { "judul": "Materi TWK Nasionalisme (PDF)", "url": "https://drive.google.com/file/d/1t4jHF7coY2nS8W35sYO_Bc7XR_9p7Ysm/view?usp=sharing" }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Masa Awal Kemerdekaan (1945–1950)" },
+            { "type": "paragraph", "text": "Proklamasi Kemerdekaan 17 Agustus 1945 bukanlah titik akhir perjuangan. Periode 1945–1950 dikenal sebagai masa **Revolusi Fisik**, ketika Indonesia masih menghadapi kekuatan asing yang ingin menjajah kembali, khususnya Belanda." },
+            { "type": "quote", "text": "Corak nasionalisme pada masa awal kemerdekaan: memperkuat kedaulatan dan identitas nasional, sebagai ideologi pergerakan nasional untuk mencapai kemerdekaan yang antikolonialisme, yakni mengusir penjajahan Belanda dari Indonesia." },
+            { "type": "paragraph", "text": "Hak atas kemerdekaan ditunjukkan dengan pengorbanan atas nama revolusi. Kedatangan Sekutu pada awalnya disambut dengan sikap netral, tetapi setelah diketahui pasukan Sekutu **diboncengi NICA**, muncul sikap curiga dan permusuhan yang memicu perlawanan di berbagai daerah." },
+            { "type": "paragraph", "text": "**Tantangan paling kompleks:** integrasi dan persatuan nasional, mencakup keberagaman etnis dan budaya, keterbatasan infrastruktur, perpecahan politik, ketidakadilan sosial, dan ancaman militer." },
+            { "type": "heading", "level": 2, "text": "Masa Orde Lama (1950–1966)" },
+            { "type": "paragraph", "text": "Istilah Orde Lama umumnya merujuk pada seluruh masa pemerintahan Presiden Soekarno hingga 1966. Di sini masa 1945–1950 dibahas terpisah sebagai awal kemerdekaan. Nasionalisme Orde Lama dipengaruhi **karisma Presiden Soekarno** yang mampu memotivasi rakyat. Soekarno menginginkan karakter politik nasionalisme Indonesia (*nation and character building*) yang **anti-imperialisme, anti-kolonialisme, sekaligus pro-perdamaian**." },
+            { "type": "quote", "text": "Tujuan nasionalisme Soekarno adalah membangkitkan rasa percaya diri sebagai bangsa yang besar dan sanggup menyelesaikan masalahnya sendiri." },
+            { "type": "paragraph", "text": "Soekarno juga menggelorakan sentimen nasionalisme dengan hal-hal yang mengangkat martabat bangsa. Pada awal Orde Lama, bangsa Indonesia memahami bahwa **revolusi belum selesai**, sehingga fokusnya melenyapkan kolonialisme dan imperialisme asing (Amerika dan Eropa), dan kebijakan pemerintah cenderung memusuhi kedua kekuatan tersebut." },
+            { "type": "paragraph", "text": "Pada masa ini lahir **NASAKOM (Nasionalis, Agama, dan Komunis)**, tiga pilar kekuatan yang diharapkan menyatukan bangsa dan menangkal pengaruh imperialisme Barat." },
+            { "type": "paragraph", "text": "Konsep nasionalisme \"revolusi belum selesai\" kemudian bergeser makna karena kondisi ekonomi dan politik dalam negeri tidak terkendali. Tantangan bertambah dengan masalah ideologi komunisme yang dianggap merongrong kewibawaan pemerintah. Ekonomi yang makin buruk dan pertentangan ideologi berujung pada tragedi **Gerakan 30 September 1965**, yang mengakhiri Orde Lama dan melahirkan Orde Baru." },
+            { "type": "paragraph", "text": "**Tantangan paling kompleks:** stabilitas politik dan konsolidasi kekuasaan, mencakup keseimbangan kekuasaan, ketegangan internasional, krisis ekonomi, gerakan separatis, pengaruh PKI, dan kelemahan administrasi." },
+            { "type": "heading", "level": 2, "text": "Masa Orde Baru (1966–1998)" },
+            { "type": "quote", "text": "Pada masa Orde Baru, nasionalisme memiliki corak sentralisme birokratik dan nasionalisme militeristik." },
+            { "type": "paragraph", "text": "Pemerintah menanamkan nasionalisme pada siswa dengan memasukkan **Pendidikan Sejarah Perjuangan Bangsa (PSPB)** ke kurikulum sekolah. Presiden Soeharto ingin pelajaran sejarah tidak sekadar mengajarkan pengetahuan, tetapi juga menanamkan nilai-nilai perjuangan." },
+            { "type": "paragraph", "text": "Hegemoni pemerintah terhadap kehidupan politik sangat kuat, sehingga nasionalisme yang terbentuk menjadi **berorientasi negara (*state-oriented*), bukan berorientasi bangsa (*nation-oriented*)**. Ruang kebebasan berpendapat dibatasi karena negara memegang kontrol utama, dan nasionalisme diarahkan pada kepatuhan kepada pejabat, birokrat, dan atasan dengan alasan menjaga persatuan dan kesatuan." },
+            { "type": "paragraph", "text": "Selama sekitar 30 tahun, tumbuh subur **korupsi, nepotisme, belenggu kebebasan berpendapat, dan kesenjangan sosial**. Hal ini menumbuhkan ketidakpuasan, terutama di kalangan generasi muda, karena ruang demokrasi terbatas dan eksplorasi rasa kebangsaan sangat berkurang." },
+            { "type": "paragraph", "text": "**Tantangan paling kompleks:** stabilitas politik dan pengendalian sosial, mencakup pembatasan kebebasan politik, korupsi, ketimpangan sosial, pelanggaran HAM, pergolakan politik, dan pengendalian media." },
+            { "type": "heading", "level": 2, "text": "Masa Reformasi (1998–sekarang)" },
+            { "type": "paragraph", "text": "Di era Reformasi, kesadaran nasionalisme memerlukan pembenahan serius karena berpotensi menimbulkan disintegrasi bangsa." },
+            { "type": "quote", "text": "Paham nasionalisme diperlukan di era Reformasi karena masyarakat Indonesia memiliki tugas untuk mewujudkan cita-cita nasional bangsa Indonesia." },
+            { "type": "paragraph", "text": "Tantangannya berbeda dengan masa sebelumnya. Teknologi gawai \"menciutkan\" dunia menjadi dunia maya: berita mudah diakses dan ekonomi daring makin membumi, sehingga masyarakat harus melek teknologi. **Kemajuan teknologi harus diimbangi nasionalisme agar tidak terjadi kelunturan nasionalisme.**" },
+            { "type": "paragraph", "text": "Tantangan demokrasi ke depan adalah mewujudkan pengakuan politik dan politik pengakuan yang menjamin hak individu maupun kesetaraan hak berbagai kelompok budaya, sehingga semuanya dapat hidup berdampingan secara damai dan produktif." },
+            { "type": "heading", "level": 2, "text": "Masa Pasca-Reformasi" },
+            { "type": "paragraph", "text": "Setelah jatuhnya Orde Baru, nasionalisme menjadi lebih kompleks dan multidimensional, dengan fokus pada:" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                { "label": "Pembangunan demokrasi", "text": "Pemilu yang lebih bebas dan transparan serta pembentukan lembaga-lembaga negara yang demokratis." },
+                { "label": "Desentralisasi", "text": "Otonomi yang lebih besar bagi daerah, memperkuat pemerintahan lokal, dan mengakomodasi keragaman lokal." },
+                { "label": "Reformasi sosial dan ekonomi", "text": "Pembenahan pendidikan, kesehatan, dan ekonomi untuk meningkatkan kesejahteraan dan mengatasi ketimpangan." }
+              ]
+            },
+            { "type": "heading", "level": 3, "text": "Tantangan Nasionalisme Pasca-Reformasi" },
+            {
+              "type": "list",
+              "items": ["Politisasi etnis dan agama", "Ketimpangan ekonomi dan sosial", "Kualitas demokrasi dan stabilitas politik", "Separatisme, ekstremisme, radikalisme, dan ketegangan daerah", "Globalisasi dan identitas nasional"]
+            },
+            { "type": "paragraph", "text": "Di sisi lain, periode ini membuka peluang untuk penguatan identitas nasional, pemberdayaan daerah, reformasi pemerintahan, dan keterlibatan sosial. Semua itu perlu dikelola dengan pendekatan yang inklusif dan strategis untuk memperkuat persatuan, keadilan, dan kesejahteraan nasional." },
+            { "type": "heading", "level": 2, "text": "Ringkasan Corak Nasionalisme per Periode" },
+            {
+              "type": "table",
+              "columns": ["Periode", "Kurun", "Corak / Kata Kunci"],
+              "rows": [
+                ["Masa Pergerakan", "1908–1945", "Tumbuh karena **politik etis**; keinginan lepas dari penjajahan menjadi pendorong utama."],
+                ["Awal Kemerdekaan", "1945–1950", "Memperkuat **kedaulatan dan identitas nasional**; antikolonialisme, mempertahankan kemerdekaan (Revolusi Fisik)."],
+                ["Orde Lama", "1950–1966", "Membangkitkan **rasa percaya diri** sebagai bangsa besar; anti-imperialisme, anti-kolonialisme, pro-perdamaian; NASAKOM."],
+                ["Orde Baru", "1966–1998", "**Sentralisme birokratik** dan **militeristik**; *state-oriented*; PSPB di kurikulum."],
+                ["Reformasi", "1998–sekarang", "Diperlukan untuk **mewujudkan cita-cita nasional**; tantangan disintegrasi dan kemajuan teknologi."],
+                ["Pasca-Reformasi", "Setelah Orde Baru", "Lebih **kompleks dan multidimensional**: demokratisasi, desentralisasi, reformasi sosial-ekonomi."]
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-nas-03",
+              "pertanyaan": "Nasionalisme turut melatarbelakangi terjadinya Revolusi Indonesia. Sikap nasionalisme pada masa revolusi tersebut ditunjukkan rakyat Indonesia dengan cara….",
+              "opsi": {
+                "A": "Mengadakan diskusi dan kongres pemuda nasional",
+                "B": "Melakukan perjuangan mempertahankan kemerdekaan",
+                "C": "Membentuk partai politik untuk memperjuangkan kemerdekaan",
+                "D": "Mendirikan dan menggerakkan organisasi-organisasi nasional",
+                "E": "Meminta bantuan bangsa asing untuk menegakkan kedaulatan bangsa"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Revolusi Indonesia (1945–1949) terjadi **setelah** Proklamasi 17 Agustus 1945. Nasionalisme pada masa ini ditunjukkan melalui perjuangan gigih **mempertahankan kemerdekaan** dari upaya Belanda menjajah kembali, meliputi perlawanan bersenjata, diplomasi internasional, dan mobilisasi rakyat agar kemerdekaan dapat dipertahankan dan diakui secara internasional." },
+                { "type": "paragraph", "text": "Opsi A, C, dan D adalah ciri **masa pergerakan** (sebelum 1945), ketika kemerdekaan masih diperjuangkan. Opsi E bertentangan dengan semangat kemandirian: diplomasi Indonesia memperjuangkan pengakuan kedaulatan, bukan menyerahkan penegakan kedaulatan kepada bangsa asing." }
+              ]
+            },
+            {
+              "id": "twk-nas-06",
+              "pertanyaan": "Nasionalisme Indonesia begitu kuat pada masa lalu karena konsepsi bangsa lebih banyak merujuk pada beragam suku di tanah air yang menyatukan tekad dan semangat melawan penjajahan. Tujuan nasionalisme Soekarno pada masa Orde Lama adalah….",
+              "opsi": {
+                "A": "Membangkitkan rasa percaya diri bangsa Indonesia",
+                "B": "Meningkatkan pembangunan Indonesia di berbagai bidang",
+                "C": "Meningkatkan persatuan dan pembangunan di daerah",
+                "D": "Meningkatkan harkat dan martabat bangsa Indonesia",
+                "E": "Mengajak rakyat meningkatkan rasa cinta tanah air"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Soekarno menginginkan karakter politik nasionalisme Indonesia yang anti-imperialisme, anti-kolonialisme, sekaligus pro-perdamaian. **Tujuan nasionalisme Soekarno adalah membangkitkan rasa percaya diri sebagai bangsa yang besar dan sanggup menyelesaikan masalahnya sendiri.**" },
+                { "type": "paragraph", "text": "Opsi D adalah pengecoh: Soekarno memang menggelorakan sentimen nasionalisme dengan hal-hal yang mengangkat martabat bangsa, tetapi itu adalah **cara** untuk mencapai tujuan, bukan tujuannya. Opsi B dan C lebih dekat dengan corak pembangunan masa Orde Baru." }
+              ]
+            },
+            {
+              "id": "twk-nas-07",
+              "pertanyaan": "Fenomena generasi muda yang mengalami kepudaran jiwa nasionalisme di tengah tantangan arus globalisasi disebabkan karena….",
+              "opsi": {
+                "A": "Orientasi nasionalisme adalah sikap dan perbuatan",
+                "B": "Labeling nasionalisme menjadi stigma bagi generasi muda",
+                "C": "Ukuran nasionalisme dipahami hanya sebatas perjuangan secara fisik",
+                "D": "Kurangnya daya juang terhadap tantangan perubahan zaman",
+                "E": "Kurangnya sosok heroisme bagi kaum muda"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Kurangnya daya juang atau motivasi dalam menghadapi tantangan perubahan zaman dapat membuat generasi muda kehilangan rasa nasionalisme. Perubahan sosial, teknologi, dan budaya yang cepat dapat mengurangi rasa keterhubungan dan komitmen terhadap nilai-nilai nasional. Generasi muda bisa merasa nilai nasionalisme tidak relevan dengan dinamika kehidupan modern, sehingga semangat nasionalismenya menurun." },
+                { "type": "paragraph", "text": "Ini sejalan dengan tantangan nasionalisme era Reformasi: **kemajuan teknologi harus diimbangi nasionalisme agar tidak terjadi kelunturan nasionalisme**. Opsi A justru cara pandang yang benar (nasionalisme diwujudkan dalam sikap dan perbuatan), sehingga bukan penyebab kepudaran." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "arti-nasionalisme",
+          "judul": "Arti Nasionalisme",
+          "subjudul": "Makna, faktor pendorong, tujuan, dan nasionalisme Pancasila",
+          "referensi": [
+            { "judul": "Materi TWK Nasionalisme (PDF)", "url": "https://drive.google.com/file/d/1t4jHF7coY2nS8W35sYO_Bc7XR_9p7Ysm/view?usp=sharing" }
+          ],
+          "konten": [
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Tujuan tes materi Nasionalisme",
+              "content": [
+                { "type": "paragraph", "text": "Peserta diharapkan **mampu mewujudkan kepentingan nasional melalui cita-cita dan tujuan yang sama dengan tetap mempertahankan identitas nasional**." },
+                { "type": "paragraph", "text": "Karena itu, membahas nasionalisme juga berarti membahas identitas nasional. Soal nasionalisme sering berupa **soal implementasi** dalam kehidupan bermasyarakat, berbangsa, dan bernegara." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Makna Nasionalisme" },
+            { "type": "paragraph", "text": "Secara bahasa, nasionalisme berasal dari kata *nation* yang berarti bangsa. Menurut **Kamus Besar Bahasa Indonesia (KBBI)**, nasionalisme adalah paham atau ajaran untuk mencintai bangsa dan negara sendiri." },
+            { "type": "paragraph", "text": "Nasionalisme juga berarti kesadaran keanggotaan dalam suatu bangsa yang secara potensial atau aktual bersama-sama mencapai, mempertahankan, dan mengabadikan identitas, integritas, kemakmuran, dan kekuatan bangsa itu." },
+            { "type": "paragraph", "text": "Dengan demikian, nasionalisme adalah konsep atau ideologi yang mementingkan identitas, kesatuan, dan kepentingan nasional suatu bangsa atau negara." },
+            { "type": "quote", "text": "Nasionalisme secara garis besar menekankan loyalitas dan kesetiaan anggota suatu bangsa terhadap negaranya, serta perasaan bangga terhadap identitas nasionalnya." },
+            { "type": "heading", "level": 2, "text": "Faktor Pendorong Nasionalisme Indonesia" },
+            { "type": "heading", "level": 3, "text": "Faktor Intern (dari dalam)" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": ["Kesamaan nasib akibat penjajahan", "Keinginan untuk lepas dari penjajahan", "Kenangan akan kejayaan masa lalu (misalnya Sriwijaya dan Majapahit)", "Munculnya kaum terpelajar dan golongan peranakan", "Kemajuan di bidang politik, ekonomi, sosial, dan budaya"]
+            },
+            { "type": "heading", "level": 3, "text": "Faktor Ekstern (dari luar)" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                { "label": "Paham-paham modern dari Eropa", "text": "Seperti liberalisme, demokrasi, dan nasionalisme." },
+                { "label": "Gerakan Pan-Islamisme", "text": "Gerakan persatuan umat Islam sedunia melawan penjajahan." },
+                { "label": "Pergerakan bangsa terjajah di Asia", "text": "Seperti India, Filipina, dan Tiongkok." },
+                { "label": "Kemenangan Jepang atas Rusia (1905)", "text": "Membuktikan bangsa Asia mampu mengalahkan bangsa Eropa. Sering tertukar: yang menang adalah **Jepang**, bukan Rusia." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Tujuan Nasionalisme" },
+            { "type": "paragraph", "text": "Tujuan nasionalisme pada dasarnya adalah **persatuan dan kesatuan di tengah kemajemukan** yang ada di Indonesia. Tujuan berikut sekaligus menjadi sikap yang menumbuhkan nasionalisme:" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": ["Menumbuhkan semangat rela berkorban bagi tanah air dan bangsa.", "Membangun dan mempererat tali persaudaraan antarsesama anggota masyarakat.", "Menumbuhkan dan meningkatkan rasa cinta terhadap tanah air dan bangsa.", "Menjaga tanah air dan bangsa dari serangan musuh, baik dari luar maupun dari dalam negeri.", "Berupaya menghilangkan ekstremisme atau tuntutan berlebihan dari warga negara kepada pemerintah.", "Membangun hubungan yang rukun dan harmonis antarindividu dan masyarakat."]
+            },
+            { "type": "heading", "level": 2, "text": "Nasionalisme Pancasila" },
+            { "type": "paragraph", "text": "Nasionalisme Indonesia berbeda dengan nasionalisme negara lain karena berlandaskan Pancasila. Karena itu, nasionalisme Indonesia disebut **nasionalisme Pancasila**:" },
+            { "type": "quote", "text": "Paham kecintaan manusia Indonesia terhadap bangsa dan tanah airnya yang didasarkan pada nilai-nilai Pancasila, tanpa memandang rendah bangsa lain." },
+            { "type": "heading", "level": 3, "text": "Ciri-Ciri Nasionalisme Pancasila" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": ["Dilandasi nilai-nilai Pancasila.", "Menempatkan persatuan kesatuan, kepentingan, dan keselamatan bangsa dan negara di atas kepentingan pribadi atau golongan.", "Menunjukkan sikap rela berkorban demi kepentingan bangsa dan negara.", "Bangga sebagai bangsa Indonesia dan bertanah air Indonesia tanpa merendahkan bangsa lain.", "Mengakui persamaan derajat, persamaan hak, dan kewajiban antara sesama manusia dan sesama bangsa.", "Menumbuhkan sikap saling mencintai sesama manusia dan mengembangkan sikap tenggang rasa."]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-nas-10",
+              "pertanyaan": "Persatuan sangat penting dalam terciptanya lingkungan yang kondusif. Wujud persatuan dapat berupa….",
+              "opsi": {
+                "A": "Menjunjung tinggi nasionalisme",
+                "B": "Tidak membeda-bedakan suku, agama, dan ras",
+                "C": "Mendorong terbentuknya integrasi nasional dan menghindari konflik",
+                "D": "Menghormati simbol negara Indonesia",
+                "E": "Menghargai keberagaman yang ada"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Mendorong integrasi nasional berarti memperkuat persatuan antara berbagai kelompok masyarakat, suku, agama, dan ras. Dengan menghindari konflik, tercipta lingkungan yang harmonis dan kondusif." },
+                { "type": "paragraph", "text": "Opsi lain adalah sikap yang **mendukung** persatuan, tetapi opsi C paling lengkap: integrasi nasional adalah wujud persatuan itu sendiri, dan menghindari konflik langsung menciptakan lingkungan kondusif seperti yang disebut dalam soal." }
+              ]
+            },
+            {
+              "id": "twk-nas-14",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Perhatikan sikap-sikap berikut ini:" },
+                {
+                  "type": "list",
+                  "ordered": true,
+                  "items": ["Mengikuti upacara bendera", "Membangun dan mempererat tali persaudaraan antarsesama anggota masyarakat", "Rela berkorban demi kepentingan bangsa dan negara", "Menjaga toleransi di tengah masyarakat", "Menaati hukum dan peraturan yang berlaku", "Membangun hubungan yang rukun dan harmonis antarindividu dan masyarakat"]
+                },
+                { "type": "paragraph", "text": "Sikap nasionalisme dalam konteks Bhinneka Tunggal Ika ditunjukkan oleh nomor…." }
+              ],
+              "opsi": {
+                "A": "1, 2, dan 4",
+                "B": "1, 4, dan 6",
+                "C": "3, 4, dan 5",
+                "D": "2, 4, dan 6",
+                "E": "3, 5, dan 6"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Sikap nasionalisme dalam konteks Bhinneka Tunggal Ika adalah sikap yang menjaga **persatuan dalam keragaman**, yaitu nomor 2 (mempererat persaudaraan), 4 (menjaga toleransi), dan 6 (hubungan rukun dan harmonis)." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Nomor 1", "text": "Mengikuti upacara bendera adalah bentuk menghormati simbol negara (nasionalisme dalam kehidupan bernegara)." },
+                    { "label": "Nomor 3", "text": "Rela berkorban menyangkut kepentingan bangsa dan negara secara umum, bukan khusus keberagaman." },
+                    { "label": "Nomor 5", "text": "Menaati hukum adalah nasionalisme dalam kehidupan bernegara." }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bentuk-dan-pilar",
+          "judul": "Bentuk dan Pilar Nasionalisme",
+          "subjudul": "Jenis-jenis dan prinsip-prinsip nasionalisme",
+          "referensi": [
+            { "judul": "Materi TWK Nasionalisme (PDF)", "url": "https://drive.google.com/file/d/1t4jHF7coY2nS8W35sYO_Bc7XR_9p7Ysm/view?usp=sharing" }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Jenis-Jenis Nasionalisme" },
+            { "type": "paragraph", "text": "Jenis nasionalisme dibedakan dari sumber yang membuat negara memperoleh kebenaran (legitimasi) politiknya:" },
+            {
+              "type": "table",
+              "columns": ["Jenis", "Sumber Kebenaran Politik Negara"],
+              "rows": [
+                ["Nasionalisme Kewarganegaraan (Sipil)", "Penyertaan aktif rakyatnya: \"kehendak rakyat\" dan \"perwakilan politik\"."],
+                ["Nasionalisme Etnis", "Budaya asal atau etnis suatu masyarakat."],
+                ["Nasionalisme Romantik (Organik/Identitas)", "Lanjutan nasionalisme etnis: negara memperoleh kebenaran politik secara alamiah (organik) sebagai hasil dari suatu bangsa atau ras, menurut semangat romantisme."],
+                ["Nasionalisme Budaya", "Budaya bersama, **bukan** \"sifat keturunan\" seperti ras atau warna kulit."],
+                ["Nasionalisme Kenegaraan", "Variasi nasionalisme kewarganegaraan yang sering bercampur dengan nasionalisme etnis. Perasaan nasionalistiknya begitu kuat sehingga diutamakan di atas hak universal dan kebebasan."],
+                ["Nasionalisme Agama", "Persamaan agama. Lazimnya bercampur dengan nasionalisme etnis."]
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Prinsip-Prinsip (Pilar) Nasionalisme" },
+            { "type": "paragraph", "text": "Prinsip nasionalisme Indonesia didasarkan pada perkembangan sejarah bangsa dan realitas budayanya, serta pernyataan politik para pemimpin sebelum kemerdekaan, seperti Manifesto Perhimpunan Indonesia dan Sumpah Pemuda 1928. Unsur-unsurnya:" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                { "label": "Kesatuan (*unity*)", "text": "Mentransformasikan hal-hal yang bhineka menjadi satu sebagai konsekuensi proses integrasi. Namun, **persatuan dan kesatuan tidak boleh disamakan dengan penyeragaman**." },
+                { "label": "Kebebasan (*liberty*)", "text": "Bebas dari dominasi asing secara politik dan eksploitasi ekonomi, serta dari kebijakan yang menghancurkan kebudayaan yang berkepribadian. Kebebasan juga berarti warga negara bebas berserikat, berkumpul, dan mengeluarkan pendapat (demokrasi)." },
+                { "label": "Kesamaan (*equality*)", "text": "Bagian dari masyarakat demokratis dan lawan dari politik kolonial yang diskriminatif dan otoriter. Setiap warga negara memiliki **kedudukan yang sama dalam hak, kewajiban, dan hukum**." },
+                { "label": "Kepribadian (*identity*)", "text": "Identitas yang dulu ditiadakan dan dipinggirkan secara sistematis oleh pemerintah kolonial Belanda. Bermakna memiliki harga diri, rasa bangga, dan rasa sayang terhadap kepribadian dan identitas bangsa yang tumbuh dari sejarah dan kebudayaannya." },
+                { "label": "Prestasi (*performance*)", "text": "Ditambahkan oleh sebagian sumber (misalnya Sartono Kartodirdjo): cita-cita mewujudkan kesejahteraan, kemakmuran, dan kemuliaan bangsa." }
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Kunci membaca soal",
+              "content": [
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Diskriminasi (hukum, hak, pemilu)", "text": "Melanggar prinsip **kesamaan**." },
+                    { "label": "Penyeragaman paksa", "text": "Bertentangan dengan makna **kesatuan** yang benar." },
+                    { "label": "Pembungkaman pendapat atau dominasi asing", "text": "Melanggar prinsip **kebebasan**." },
+                    { "label": "Lunturnya jati diri bangsa", "text": "Menyangkut prinsip **kepribadian**." }
+                  ]
+                }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-nas-04",
+              "pertanyaan": "Pasal 22E ayat (1) UUD 1945 menegaskan bahwa pemilihan umum dilaksanakan secara langsung, umum, bebas, rahasia, jujur, dan adil setiap lima tahun sekali. Perilaku yang mencerminkan nasionalisme sesuai pasal tersebut adalah….",
+              "opsi": {
+                "A": "Rakyat berhak memberikan suara secara langsung sesuai kehendak hati nurani tanpa perantara",
+                "B": "Setiap orang yang sudah memenuhi syarat dijamin berhak untuk dipilih dan memilih tanpa diskriminasi",
+                "C": "Setiap warga negara punya hak kebebasan dalam menentukan pilihan tanpa tekanan dan paksaan siapa pun",
+                "D": "Setiap pemilih dan peserta pemilu diperlakukan secara sama, bebas dari kecurangan pihak mana pun dalam penyelenggaraan pemilu",
+                "E": "Setiap pemilih yang memberikan suara dipastikan tidak akan diketahui pilihannya oleh pihak mana pun dan dengan cara apa pun"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Setiap opsi menggambarkan salah satu asas pemilu:" },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Opsi A", "text": "Asas **langsung**." },
+                    { "label": "Opsi B", "text": "Asas **umum**." },
+                    { "label": "Opsi C", "text": "Asas **bebas**." },
+                    { "label": "Opsi D", "text": "Asas **adil**." },
+                    { "label": "Opsi E", "text": "Asas **rahasia**." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Perilaku nasionalisme ditunjukkan pada asas **umum** (opsi B). Asas umum menjamin kesempatan yang berlaku menyeluruh bagi semua warga negara yang memenuhi syarat, **tanpa diskriminasi** berdasarkan suku, agama, ras, golongan, jenis kelamin, kedaerahan, pekerjaan, dan status sosial. Ini sesuai prinsip nasionalisme **kesamaan (*equality*)**." }
+              ]
+            },
+            {
+              "id": "twk-nas-11",
+              "pertanyaan": "Penegakan supremasi hukum menjadi salah satu tuntutan reformasi. Hal tersebut akibat hukum di masa Orde Baru jauh dari keadilan dan cenderung mempertontonkan diskriminasi dalam penegakan hukum. Penegakan hukum yang diskriminatif berakibat pada kurangnya kepercayaan kepada pemerintah yang berimplikasi pada turunnya kebanggaan menjadi bagian bangsa Indonesia, sekaligus bertentangan dengan prinsip dasar nasionalisme, yaitu….",
+              "opsi": {
+                "A": "Demokrasi",
+                "B": "Kebebasan",
+                "C": "Persatuan dan kesatuan",
+                "D": "Keadilan",
+                "E": "Kesamaan"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Salah satu pilar nasionalisme adalah **kesamaan (*equality*)**: setiap orang memiliki kedudukan yang sama di hadapan hukum, hak, dan kewajiban. Diskriminasi dalam penegakan hukum bertentangan dengan prinsip ini." },
+                { "type": "paragraph", "text": "Kata kunci soal adalah **diskriminasi**. Keadilan (opsi D) memang terkait, tetapi tidak termasuk dalam daftar prinsip nasionalisme. Kebebasan serta persatuan dan kesatuan memang prinsip nasionalisme, tetapi yang dilanggar oleh hukum yang diskriminatif adalah kesamaan." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "identitas-nasional",
+          "judul": "Identitas Nasional",
+          "subjudul": "Pengertian, jenis, fungsi, dan unsur identitas nasional",
+          "referensi": [
+            { "judul": "Materi TWK Nasionalisme (PDF)", "url": "https://drive.google.com/file/d/1t4jHF7coY2nS8W35sYO_Bc7XR_9p7Ysm/view?usp=sharing" }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Pengertian Identitas Nasional" },
+            { "type": "paragraph", "text": "Secara harfiah, identitas adalah ciri-ciri, jati diri, atau tanda yang melekat pada seseorang atau sesuatu yang membedakannya dari yang lain." },
+            { "type": "quote", "text": "Identitas nasional adalah kepribadian nasional atau jati diri nasional yang dimiliki suatu bangsa yang membedakan bangsa satu dengan bangsa yang lainnya." },
+            { "type": "paragraph", "text": "Identitas nasional dapat diartikan sebagai kesatuan yang dikaitkan dengan nilai-nilai yang ada di tanah air. Nilai tersebut memperlihatkan ciri khas yang berbeda dengan bangsa-bangsa lain. **Hakikat identitas nasional Indonesia adalah Pancasila**, yang aktualisasinya tercermin dalam kehidupan berbangsa dan bernegara." },
+            { "type": "heading", "level": 2, "text": "Jenis Identitas Nasional" },
+            {
+              "type": "table",
+              "columns": ["Jenis", "Pengertian", "Contoh"],
+              "rows": [
+                ["Identitas Fundamental", "Hal yang **pokok**: dasar negara, falsafah, dan ideologi.", "Pancasila"],
+                ["Identitas Instrumental", "**Alat atau media** untuk mewujudkan identitas nasional, diatur dalam UUD 1945.", "UUD 1945 dan tata perundangannya, bahasa Indonesia, bendera Merah Putih, lambang Garuda Pancasila, lagu Indonesia Raya, semboyan Bhinneka Tunggal Ika"],
+                ["Identitas Alamiah", "Bersifat **alami**, tercipta atas kuasa Tuhan Yang Maha Esa.", "Negara kepulauan dengan ribuan pulau, serta keragaman suku, adat, dan budaya di dalamnya"]
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Fungsi Identitas Nasional" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                { "label": "Alat pemersatu bangsa", "text": "Kehidupan sosial dapat berjalan aman dan damai. Tanpa identitas nasional, suatu bangsa sulit dipersatukan." },
+                { "label": "Landasan negara", "text": "Membuat negara terus berkembang dan cita-cita bangsa dan negara dapat terwujud." },
+                { "label": "Karakteristik bangsa dan pembeda dari bangsa lain", "text": "Negara tidak kehilangan jati diri dan tetap mempertahankan nilai-nilai kebudayaannya." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Unsur Identitas Nasional Indonesia" },
+            { "type": "paragraph", "text": "Para pendiri negara telah menyepakati unsur-unsur identitas nasional Indonesia berikut:" },
+            {
+              "type": "table",
+              "columns": ["Unsur", "Wujud", "Dasar Hukum"],
+              "rows": [
+                ["Bendera negara", "Sang Merah Putih", "Pasal 35 UUD 1945"],
+                ["Bahasa negara", "Bahasa Indonesia", "Pasal 36 UUD 1945"],
+                ["Lambang negara", "Garuda Pancasila", "Pasal 36A UUD 1945"],
+                ["Semboyan", "Bhinneka Tunggal Ika", "Pasal 36A UUD 1945"],
+                ["Lagu kebangsaan", "Indonesia Raya", "Pasal 36B UUD 1945"],
+                ["Dasar falsafah negara", "Pancasila", "Pembukaan UUD 1945 alinea keempat"],
+                ["Konstitusi negara", "UUD NRI Tahun 1945", "—"],
+                ["Bentuk negara", "Negara kesatuan yang berbentuk republik", "Pasal 1 ayat (1) UUD 1945"]
+              ]
+            },
+            {
+              "type": "callout",
+              "title": "Catatan",
+              "content": [
+                { "type": "paragraph", "text": "PDF referensi menyebut semua unsur di atas tercantum dalam Pasal 35–36. Tepatnya, Pasal 35–36C hanya mengatur bendera, bahasa, lambang, semboyan, dan lagu kebangsaan; rinciannya ada di **UU Nomor 24 Tahun 2009** tentang Bendera, Bahasa, dan Lambang Negara, serta Lagu Kebangsaan." }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-nas-12",
+              "pertanyaan": "Susan merupakan mahasiswa asli Indonesia yang kuliah di Australia. Susan selalu memakai baju batik setiap hari Rabu untuk pergi ke kampus. Meskipun berada di luar negeri, Susan selalu ingin menunjukkan salah satu ciri khas Indonesia, yaitu kain batik, kepada teman-temannya di kampus. Sikap yang ditunjukkan oleh Susan merupakan wujud dari sikap….",
+              "opsi": {
+                "A": "Patriotisme",
+                "B": "Cinta tanah air",
+                "C": "Nasionalisme",
+                "D": "Etnosentrisme",
+                "E": "Sukuisme"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Susan bangga terhadap identitas dan budaya Indonesia serta berusaha memperkenalkan dan mempertahankannya di luar negeri. Nasionalisme melibatkan rasa bangga dan cinta terhadap negara serta budayanya, dan Susan menunjukkannya dengan mengenakan batik sebagai **simbol identitas nasional**. Mengenalkan Indonesia kepada dunia internasional dan mempromosikan identitas nasional termasuk sikap nasionalisme." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Patriotisme", "text": "Semangat rela berkorban membela negara, terutama dari ancaman. Tidak tampak pada kasus Susan." },
+                    { "label": "Cinta tanah air", "text": "Sejalan, tetapi tindakan Susan menonjolkan identitas nasional di hadapan bangsa lain, yang menjadi inti nasionalisme." },
+                    { "label": "Etnosentrisme dan sukuisme", "text": "Sikap negatif yang menganggap budaya atau suku sendiri paling baik. Susan tidak merendahkan budaya lain." }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-nas-15",
+              "pertanyaan": "Kebudayaan adalah salah satu hal penting yang dijadikan sebagai identitas alamiah bagi Indonesia. Pada era globalisasi, budaya Barat mulai mendominasi budaya asli Indonesia. Bagaimana agar budaya Indonesia tetap terjaga?",
+              "opsi": {
+                "A": "Memasukkan muatan lokal dan pelajaran tentang budaya daerah dalam kurikulum sekolah",
+                "B": "Mempelajari sejarah, seni, dan tradisi kebudayaan Indonesia",
+                "C": "Menggunakan berbagai platform media untuk menampilkan budaya dan tradisi Indonesia",
+                "D": "Merawat budaya Indonesia dengan menolak seluruh budaya asing",
+                "E": "Menolak budaya asing yang tidak sesuai dengan budaya Indonesia"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Memasukkan muatan lokal dan pelajaran tentang budaya daerah dalam kurikulum sekolah adalah pendekatan **sistematis dan menyeluruh** agar generasi muda memahami, menghargai, dan melestarikan budaya Indonesia. Dengan mengintegrasikan budaya lokal ke dalam pendidikan formal, budaya akan terjaga karena setiap generasi berusaha menjaganya sesuai pemahaman yang diberikan." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Opsi B dan C", "text": "Baik, tetapi bersifat perorangan dan jangkauannya terbatas." },
+                    { "label": "Opsi D", "text": "Menolak seluruh budaya asing adalah sikap tertutup dan tidak realistis di era globalisasi." },
+                    { "label": "Opsi E", "text": "Menyaring budaya asing memang perlu, tetapi hanya mencegah, belum melestarikan budaya sendiri secara aktif." }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sikap-nasionalisme",
+          "judul": "Sikap Nasionalisme",
+          "subjudul": "Perilaku nasionalisme dan sikap yang bertentangan dengannya",
+          "referensi": [
+            { "judul": "Materi TWK Nasionalisme (PDF)", "url": "https://drive.google.com/file/d/1t4jHF7coY2nS8W35sYO_Bc7XR_9p7Ysm/view?usp=sharing" }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Tantangan Internal dan Eksternal" },
+            { "type": "paragraph", "text": "Sikap nasionalisme yang diharapkan bergantung pada jenis tantangan yang dihadapi:" },
+            {
+              "type": "table",
+              "columns": ["Tantangan", "Sumber Tantangan", "Peran Nasionalisme", "Contoh Sikap"],
+              "rows": [
+                ["Internal", "Sentimen agama, sentimen etnis, keadilan yang tidak merata, demokrasi yang tidak baik, dan dampak salah urus negara.", "Menjaga **persatuan dan kesatuan** di tengah keragaman (multikultural, Bhinneka Tunggal Ika).", "Menjaga toleransi, saling menghargai dan menghormati perbedaan, menghindari konflik, menjaga keharmonisan, mengembangkan demokrasi."],
+                ["Eksternal", "Arus globalisasi yang berdampak pada bidang sosial, budaya, ekonomi, dan politik.", "Menekankan **identitas nasional** dan semangat rela berkorban demi kepentingan nasional.", "Menggunakan produk dalam negeri, mengenalkan Indonesia kepada dunia internasional, menjaga bangsa dari berbagai serangan, ikut memajukan bangsa, menjunjung tinggi dan mempromosikan identitas nasional, mematuhi aturan dan hukum, setia kepada Pancasila."]
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Kunci membaca soal",
+              "content": [
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Soal tentang konflik atau keberagaman (SARA)", "text": "Pilih sikap yang menjaga **persatuan**: toleransi, dialog, menghindari konflik." },
+                    { "label": "Soal tentang globalisasi, budaya asing, atau produk luar", "text": "Pilih sikap yang menjaga **identitas nasional**: melestarikan dan mempromosikan budaya, menyaring pengaruh asing, mencintai produk dalam negeri." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Intinya, tujuan tes nasionalisme adalah **mewujudkan kepentingan nasional melalui cita-cita dan tujuan yang sama dengan tetap mempertahankan identitas nasional**." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Nasionalisme dalam Bermasyarakat dan Bernegara" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Kehidupan bermasyarakat", "text": "Hubungan antarwarga: menghormati dan menerima keberagaman, menjaga toleransi, mempererat persaudaraan, dan hidup rukun." },
+                { "label": "Kehidupan bernegara", "text": "Hubungan warga dengan negara: mendukung kebijakan pemerintah, menaati peraturan dan hukum, menghormati putusan peradilan, serta ikut serta dalam pertahanan dan keamanan negara." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Sikap yang Bertentangan dengan Nasionalisme" },
+            {
+              "type": "table",
+              "columns": ["Sikap", "Pengertian"],
+              "rows": [
+                ["Egoisme", "Sikap mementingkan diri sendiri."],
+                ["Chauvinisme", "Paham cinta tanah air yang berlebihan: memandang remeh bangsa lain dan mengunggulkan bangsa sendiri."],
+                ["Ekstremisme", "Sikap keras mempertahankan pendirian dengan menghalalkan segala cara untuk mencapai tujuannya."],
+                ["Terorisme", "Tindakan sistematis yang bertujuan menciptakan kepanikan, keresahan, dan suasana tidak aman dalam masyarakat."],
+                ["Primordialisme", "Sikap mementingkan daerah, suku, agama, ras, dan golongan sendiri (termasuk sukuisme)."],
+                ["Etnosentrisme", "Menjadikan budaya sendiri sebagai standar untuk menilai budaya lain; sering menganggap budayanya sebagai yang terbaik."],
+                ["Separatisme", "Gerakan orang, kelompok, atau golongan untuk memisahkan diri dan membentuk negara sendiri demi mendapatkan kedaulatan atas suatu wilayah."]
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-nas-05",
+              "pertanyaan": "Berikut ini contoh perilaku nasionalisme dalam kehidupan bernegara, kecuali….",
+              "opsi": {
+                "A": "Menaati peraturan yang sudah ditetapkan",
+                "B": "Taat terhadap hukum yang berlaku",
+                "C": "Menghormati putusan peradilan",
+                "D": "Menghormati dan menerima keanekaragaman yang ada",
+                "E": "Ikut serta dalam upaya pertahanan dan keamanan negara"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Nasionalisme dalam **kehidupan bernegara** menyangkut hubungan warga negara dengan negara: mendukung kebijakan pemerintah, menaati peraturan dan hukum, menghormati putusan peradilan, serta ikut serta dalam pertahanan dan keamanan negara (opsi A, B, C, dan E)." },
+                { "type": "paragraph", "text": "Menghormati dan menerima keanekaragaman (opsi D) adalah perilaku nasionalisme dalam **kehidupan bermasyarakat**, yaitu hubungan antarwarga yang berbeda suku, agama, ras, dan golongan. Karena itu, D bukan contoh nasionalisme dalam kehidupan bernegara." }
+              ]
+            },
+            {
+              "id": "twk-nas-08",
+              "pertanyaan": "Pengakuan terhadap keberagaman agama dan keyakinan di Indonesia adalah hal yang wajib dilakukan oleh warga negara karena merupakan pengamalan sila pertama Pancasila. Selain itu, pengakuan terhadap keberagaman juga merupakan wujud semangat nasionalisme dalam mempersatukan keberagaman nasional. Semangat ini harus dilandasi oleh….",
+              "opsi": {
+                "A": "Agama adalah nilai positif bagi seluruh warga negara dan keberadaannya sah",
+                "B": "Agama dan kepercayaan adalah dua hal yang sama dan tertera di sila pertama",
+                "C": "Setiap orang wajib dan berhak memilih agamanya dan kita harus menghargainya",
+                "D": "Warga negara yang memiliki keberagaman agama menjadi keindahan tersendiri",
+                "E": "Agama merupakan identitas yang menyangkut dengan Tuhan yang perlu dijamin"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Semangat nasionalisme di Indonesia mencakup penghormatan terhadap keberagaman sebagai fondasi persatuan. **Menghargai hak setiap individu untuk memilih dan memeluk agamanya** adalah wujud semangat persatuan dan toleransi. Dengan menghargai hak tersebut, integrasi sosial menguat dan tercipta lingkungan yang harmonis dalam negara yang majemuk." },
+                { "type": "paragraph", "text": "Opsi A, D, dan E adalah pernyataan tentang agama, bukan landasan sikap menghargai keberagaman. Opsi B keliru karena agama dan kepercayaan bukan hal yang sama." }
+              ]
+            },
+            {
+              "id": "twk-nas-09",
+              "pertanyaan": "Persaingan produk dalam negeri dan luar negeri menjadi tantangan bagi Indonesia. Apa yang terjadi jika kita tidak membeli produk dalam negeri?",
+              "opsi": {
+                "A": "Rasa cinta tanah air berkurang",
+                "B": "Berkurangnya pendapatan negara",
+                "C": "Berkurangnya produksi produk dalam negeri",
+                "D": "Produk dalam negeri akan kalah bersaing dengan produk luar",
+                "E": "Melemahnya perekonomian negara"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Fokus pertanyaan adalah tantangan **persaingan** produk dalam negeri dan luar negeri. Jika kita tidak membeli produk dalam negeri, yang terjadi adalah **produk dalam negeri kalah bersaing** dengan produk luar negeri." },
+                { "type": "paragraph", "text": "Opsi C dan E adalah dampak lanjutan: setelah kalah bersaing, produksi lokal menurun dan perekonomian negara terdampak. Opsi A dan B tidak langsung menjawab fokus soal." }
+              ]
+            },
+            {
+              "id": "twk-nas-13",
+              "pertanyaan": "Pada masa sekarang ini, maraknya pakaian bergaya kebarat-baratan yang merusak identitas nasional dan berbagai gerakan radikalisme pada generasi muda perlu diatasi dengan cepat dengan cara….",
+              "opsi": {
+                "A": "Menerapkan pendidikan Pancasila dan rasa nasionalisme ke dalam kurikulum",
+                "B": "Memfilter budaya asing yang masuk ke Indonesia dan berbagai ideologi yang menimbulkan radikalisme",
+                "C": "Meningkatkan semangat nasionalisme untuk menjaga identitas nasional dan ideologi negara",
+                "D": "Meningkatkan kampanye kesadaran tentang cinta tanah air serta pengamalan nilai Pancasila",
+                "E": "Melibatkan peran orang tua pada generasi muda untuk mengingat pentingnya menjaga identitas nasional dan menjauhi gerakan yang berbau radikal"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Menerapkan pendidikan Pancasila merupakan upaya sistematis untuk menanamkan nilai-nilai Pancasila dan nasionalisme sejak dini melalui pendidikan formal. Pemahaman terhadap nilai-nilai Pancasila sebagai ideologi negara mampu menangkal paham radikal dan budaya yang tidak selaras dengan budaya bangsa. Nasionalisme menumbuhkan rasa bangga serta mengutamakan kepentingan bangsa dan negara." },
+                { "type": "paragraph", "text": "Dengan memasukkan pendidikan Pancasila dan rasa nasionalisme ke dalam kurikulum, generasi muda dapat lebih memahami, menghargai, dan memelihara identitas nasional serta nilai-nilai ideologi negara. Hal ini membantu melawan pengaruh budaya asing yang mengikis identitas nasional sekaligus mencegah radikalisasi." },
+                { "type": "paragraph", "text": "Opsi B (menyaring budaya asing dan ideologi radikal) juga penting, tetapi hanya menahan dari luar. Pendidikan membangun daya tangkal dari dalam diri generasi muda dan menjangkau keduanya sekaligus." },
+                { "type": "paragraph", "text": "*Catatan: di PDF referensi tertulis \"Jawaban: B\", tetapi seluruh pembahasannya menjelaskan opsi A. Kunci di sini mengikuti pembahasan tersebut.*" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "pancasila",
-      "kode": "A",
       "judul": "Pancasila",
       "deskripsi": "Makna, pengamalan, dan hubungan antarsila Pancasila beserta latihan soalnya.",
       "topik": "4-konsensus",

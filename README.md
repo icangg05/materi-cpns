@@ -38,6 +38,14 @@ materi/
 
 ## Menambah materi
 
+Materi disusun mengikuti kisi-kisi. Setiap bab di `materi/<subtes>.json` wajib punya `topik` berisi `id` poin kisi-kisi di `materi/kisi-kisi.json`. Nomor bab dihitung otomatis menjadi `<nomor poin>.<urutan bab di poin itu>`, misalnya Pancasila (`"topik": "4-konsensus"`) menjadi **4.1**. Jangan menulis nomor bab sendiri. Untuk menambah bab UUD 1945, cukup tulis `"topik": "4-konsensus"` dan letakkan setelah Pancasila; nomornya otomatis 4.2. Bab yang `topik`-nya tidak cocok tampil di "Materi lainnya".
+
+```json
+{ "id": "pancasila", "judul": "Pancasila", "deskripsi": "…", "topik": "4-konsensus", "subbab": [ … ] }
+```
+
+Ringkasan subtes, daftar materi, dan modal kisi-kisi dikelompokkan per poin kisi-kisi. Poin yang belum punya bab tampil "Segera hadir". Di modal kisi-kisi, setiap poin yang sudah punya materi bisa dibuka untuk melihat daftar isinya. Tautan `subtes.html?id=twk#poin-4-konsensus` langsung menuju bagian poin itu di ringkasan.
+
 Tambahkan subbab di `materi/<subtes>.json`. Gambar taruh di `materi/gambar/` (path `src`: `materi/gambar/...`). Jika `konten` dan `soal` kosong, subbab otomatis diberi label "Segera hadir".
 
 ```json
@@ -80,6 +88,11 @@ Selama data dimuat, halaman menampilkan kerangka dengan tata letak yang sama den
 - Setiap kali sebuah tampilan selesai dirender, salinannya disimpan sebagai kerangka (`simpanKerangka()` di `assets/js/core.js`, maksimal 12 tampilan di `localStorage`). Teks diganti balok abu-abu, warna dinetralkan, dan tidak bisa disentuh.
 - `assets/js/kerangka.js` memasang salinan itu saat tampilan yang sama dibuka lagi. Bila belum ada salinan (kunjungan pertama), dipakai kerangka bawaan: beranda di `index.html`, halaman subtes di `kerangka.js`. Kerangka bawaan meniru markup `home.js`/`subtes.js` dan data saat ini; sesuaikan bila tampilannya berubah.
 - Kerangka dihapus saat pengguna keluar (berisi nama pengguna di header).
+- Bila markup tampilan berubah besar, naikkan `VERSI_KERANGKA` di `core.js` dan angka yang sama di `kerangka.js`, supaya salinan lama tidak dipakai.
+
+## Font
+
+Urbanist untuk antarmuka dan judul, Atkinson Hyperlegible Next untuk teks bacaan materi. Keduanya variable font yang di-host sendiri di `assets/fonts/` (`@font-face` di `assets/css/styles.css`, nama keluarga di `assets/js/tailwind.config.js`).
 
 ## Jadwal CPNS
 
