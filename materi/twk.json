@@ -453,8 +453,212 @@
           "judul": "Sila ke-3",
           "subjudul": "Persatuan Indonesia",
           "lambang": "Pohon Beringin",
-          "konten": [],
-          "soal": []
+          "referensi": [
+            { "judul": "Video pembahasan Sila ke-3", "url": "https://www.youtube.com/watch?v=-gKrX4EdlFk" }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Makna Filosofis Sila Ketiga" },
+            { "type": "quote", "text": "Persatuan Indonesia" },
+            {
+              "type": "media",
+              "image": { "src": "materi/gambar/pancasila/sila-3-beringin.webp", "width": 309, "height": 262, "alt": "Lambang sila ketiga: pohon beringin berlatar putih", "caption": "Lambang pohon beringin" },
+              "content": [
+                { "type": "paragraph", "text": "Sila ketiga dilambangkan dengan **Pohon Beringin** dengan latar belakang berwarna putih. Lambang ini memiliki makna sebagai berikut:" },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Pohon yang Besar dan Rimbun", "text": "Melambangkan bahwa Negara Indonesia adalah tempat berteduh dan berlindung bagi seluruh rakyat Indonesia yang beragam." },
+                    { "label": "Akar Tunggang yang Kuat", "text": "Mencerminkan persatuan Indonesia yang berakar kuat pada nilai-nilai tradisi dan sejarah bangsa." },
+                    { "label": "Sulur-Sulur yang Menggantung", "text": "Melambangkan keberagaman suku, budaya, ras, dan agama di Indonesia yang tetap menyatu dalam satu naungan (Negara Kesatuan Republik Indonesia)." },
+                    { "label": "Latar Belakang Putih", "text": "Melambangkan kesucian dan kejujuran dalam menjaga persatuan bangsa." }
+                  ]
+                }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Hubungan Sila 3 dan UUD 1945" },
+            { "type": "heading", "level": 3, "text": "Hubungan Secara Formal" },
+            { "type": "paragraph", "text": "Secara hukum, Sila Ketiga tercantum dalam **Alinea Keempat Pembukaan UUD 1945**. Hal ini menempatkan persatuan sebagai tujuan sekaligus dasar bagi berdirinya Negara Kesatuan Republik Indonesia (NKRI)." },
+            { "type": "heading", "level": 3, "text": "Hubungan Secara Material" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Alinea Keempat Pembukaan", "text": "\"…Negara Republik Indonesia yang berkedaulatan rakyat dengan berdasar kepada… **persatuan Indonesia**.\"" },
+                { "label": "Prinsip Negara Kesatuan", "text": "Penegasan bahwa Indonesia adalah negara kesatuan yang tidak dapat terbagi-bagi (unitarisme)." }
+              ]
+            },
+            { "type": "heading", "level": 3, "text": "Penjabaran dalam Batang Tubuh" },
+            { "type": "paragraph", "text": "Nilai persatuan dijabarkan dalam pasal-pasal yang mengatur kedaulatan wilayah dan identitas nasional, antara lain:" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Pasal 1 Ayat (1)", "text": "\"Negara Indonesia ialah Negara Kesatuan, yang berbentuk Republik.\"" },
+                { "label": "Pasal 27 Ayat (3)", "text": "\"Setiap warga negara berhak dan wajib ikut serta dalam upaya **pembelaan negara**.\"" },
+                { "label": "Pasal 30 Ayat (1)", "text": "Hak dan kewajiban warga negara untuk ikut serta dalam usaha pertahanan dan keamanan negara, yang dilaksanakan melalui sistem pertahanan dan keamanan rakyat semesta (Sishankamrata) sesuai ayat (2)." },
+                { "label": "Pasal 32", "text": "Pengembangan kebudayaan nasional sebagai perekat persatuan." },
+                { "label": "Pasal 35, 36, 36A, 36B", "text": "Identitas nasional (Bendera Merah Putih, Bahasa Indonesia, Lambang Garuda Pancasila, dan Lagu Indonesia Raya)." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Butir Pengamalan Sila Ketiga" },
+            {
+              "type": "table",
+              "columns": ["No", "Butir Pengamalan", "Contoh Implementasi (Aksi Nyata)"],
+              "rows": [
+                ["1", "Mampu menempatkan persatuan, kesatuan, serta kepentingan dan keselamatan bangsa dan negara sebagai kepentingan bersama di atas kepentingan pribadi dan golongan.", "Tidak terlibat konflik yang memecah belah persatuan, menghindari paham-paham radikalisme, separatisme, komunisme, dan terorisme."],
+                ["2", "Sanggup dan rela berkorban untuk kepentingan negara dan bangsa apabila diperlukan.", "Petugas kesehatan yang bersedia ditempatkan di daerah pelosok (3T) demi melayani warga negara."],
+                ["3", "Mengembangkan rasa cinta kepada tanah air dan bangsa.", "Menjaga nama baik Indonesia saat berada di luar negeri atau di media sosial internasional."],
+                ["4", "Mengembangkan rasa kebanggaan berkebangsaan dan bertanah air Indonesia.", "Menggunakan bahasa Indonesia yang baik dan benar sebagai identitas bangsa."],
+                ["5", "Memelihara ketertiban dunia yang berdasarkan kemerdekaan, perdamaian abadi, dan keadilan sosial.", "Mendukung upaya perdamaian di wilayah konflik tanpa memicu perpecahan di dalam negeri, sesuai politik luar negeri bebas aktif."],
+                ["6", "Mengembangkan persatuan Indonesia atas dasar Bhinneka Tunggal Ika.", "Tidak membeda-bedakan teman berdasarkan suku atau ras dalam pergaulan sehari-hari, serta menghindari paham etnosentrisme, chauvinisme, sukuisme, dan primordialisme."],
+                ["7", "Memajukan pergaulan demi persatuan dan kesatuan bangsa yang ber-Bhinneka Tunggal Ika.", "Mengikuti kegiatan bersama warga yang melibatkan latar belakang agama, suku, ras, adat, dan daerah yang berbeda."]
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Hubungan Kausalitas Sila 3 dan Sila Lain" },
+            {
+              "type": "table",
+              "columns": ["Hubungan Sila", "Makna Hubungan (Kausalitas)", "Contoh Implementasi"],
+              "rows": [
+                ["Sila 3 & Sila 1", "Persatuan bangsa diperkuat oleh nilai religiusitas. Kerukunan antarumat beragama adalah fondasi utama agar tidak terjadi perpecahan berbasis keyakinan.", "Saling bertoleransi antarumat beragama dan tidak berkonflik dengan umat beragama yang berbeda."],
+                ["Sila 3 & Sila 2", "Persatuan hanya bisa terwujud jika setiap individu saling memanusiakan, menghargai HAM, dan menghapus diskriminasi. Implementasi ini menekankan hubungan sesama manusia sebagai makhluk ciptaan Tuhan yang setara.", "Tidak melakukan perundungan (*bullying*) terhadap teman yang berbeda suku atau ras agar kerukunan tetap terjaga."],
+                ["Sila 3 & Sila 4", "Keputusan dalam musyawarah harus mengutamakan integrasi nasional. Demokrasi dilakukan untuk mempererat persatuan, bukan untuk memecah belah bangsa.", "Menerima hasil keputusan rapat atau pemilu dengan lapang dada demi menjaga stabilitas dan kedamaian nasional, serta meredakan konflik dengan jalan musyawarah damai."],
+                ["Sila 3 & Sila 5", "Keadilan sosial adalah perekat persatuan. Kesenjangan yang terlalu lebar dapat mengancam keutuhan bangsa, sehingga keadilan bagi seluruh rakyat mutlak diperlukan.", "Mendukung program pemerataan pembangunan di seluruh wilayah Indonesia, termasuk daerah pelosok, untuk mencegah kecemburuan sosial."]
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Catatan Penting",
+              "content": [
+                { "type": "paragraph", "text": "Sila ke-3 berfungsi sebagai wadah atau \"rumah bersama\" yang memastikan keberagaman bangsa tetap terjaga dalam satu kesatuan saat menjalankan sila-sila lainnya. Tanpa persatuan, implementasi sila lain dapat memicu perpecahan karena hilangnya rasa persaudaraan sebagai satu bangsa." }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-sila3-01",
+              "pertanyaan": "Pancasila dan Pembukaan UUD 1945 memiliki hubungan yang tidak dapat dipisahkan. Nilai-nilai dalam Pancasila menjadi dasar filosofis yang tertuang dalam Pembukaan UUD 1945. Jika dikaitkan dengan sila ketiga Pancasila, yaitu Persatuan Indonesia, maka hubungan material yang paling tepat antara Pembukaan UUD 1945 dan nilai persatuan adalah….",
+              "opsi": {
+                "A": "Penegasan bahwa Indonesia merupakan negara hukum",
+                "B": "Pernyataan bahwa kemerdekaan adalah hak segala bangsa",
+                "C": "Bangsa Indonesia menjunjung tinggi keadilan dan kesetaraan",
+                "D": "Tekad bangsa Indonesia untuk melindungi seluruh tumpah darah Indonesia",
+                "E": "Penegasan bahwa Indonesia adalah negara yang menolak segala bentuk penjajahan"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Hubungan material merujuk pada bagaimana nilai-nilai Pancasila diwujudkan secara nyata dalam isi atau muatan Pembukaan UUD 1945. Di dalam Alinea Keempat terdapat pernyataan mengenai tujuan negara, yaitu \"…melindungi segenap bangsa Indonesia dan **seluruh tumpah darah Indonesia**…\"." },
+                { "type": "paragraph", "text": "Frasa \"seluruh tumpah darah\" secara material menunjukkan integritas wilayah dan kesatuan rakyat sebagai satu kesatuan yang tidak terbagi. Hal ini merupakan manifestasi nyata dari nilai Persatuan Indonesia dalam tugas konstitusional negara." }
+              ]
+            },
+            {
+              "id": "twk-sila3-02",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Perhatikan poin-poin berikut ini:" },
+                { "type": "list", "ordered": true, "items": ["Mendahulukan kepentingan bersama di atas kepentingan pribadi dan golongan", "Mendahulukan kepentingan bangsa dan negara di atas kepentingan pribadi dan golongan", "Menciptakan suasana kekeluargaan dan kegotongroyongan", "Rela berkorban untuk kepentingan bangsa dan negara", "Menjaga dan memelihara ketertiban dunia"] },
+                { "type": "paragraph", "text": "Yang merupakan implementasi sila ketiga adalah nomor…." }
+              ],
+              "opsi": {
+                "A": "1, 2, dan 3",
+                "B": "1, 2, dan 4",
+                "C": "2, 3, dan 4",
+                "D": "1, 2, dan 5",
+                "E": "2, 4, dan 5"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Cocokkan setiap poin dengan butir pengamalan Pancasila:" },
+                { "type": "list", "ordered": true, "items": ["Mendahulukan kepentingan bersama di atas kepentingan pribadi dan golongan: butir pengamalan **sila keempat** (dalam musyawarah).", "Mendahulukan kepentingan bangsa dan negara di atas kepentingan pribadi dan golongan: **Sila ke-3, butir 1**.", "Menciptakan suasana kekeluargaan dan kegotongroyongan: **Sila ke-5, butir 1**.", "Rela berkorban untuk kepentingan bangsa dan negara: **Sila ke-3, butir 2**.", "Menjaga dan memelihara ketertiban dunia: **Sila ke-3, butir 5**."] },
+                { "type": "paragraph", "text": "Jadi, implementasi sila ketiga adalah nomor **2, 4, dan 5**. Perhatikan beda kata kunci nomor 1 (\"kepentingan **bersama**\", sila keempat) dan nomor 2 (\"kepentingan **bangsa dan negara**\", sila ketiga)." }
+              ]
+            },
+            {
+              "id": "twk-sila3-03",
+              "pertanyaan": "Pemilihan umum yang dilaksanakan di Indonesia sering diwarnai perpecahan akibat perbedaan politik sehingga memicu disintegrasi bangsa. Implementasi sila ketiga dalam pelaksanaan pemilihan umum agar berjalan kondusif adalah….",
+              "opsi": {
+                "A": "Menjamin setiap warga negara mendapatkan hak pilih yang setara tanpa adanya intervensi",
+                "B": "Mendorong masyarakat untuk menghormati hasil pemilihan umum",
+                "C": "Menjamin hak pilih tanpa membeda-bedakan suku, agama, ras, dan antargolongan (SARA)",
+                "D": "Menolak politik uang",
+                "E": "Tidak menggunakan isu suku, agama, ras, dan antargolongan (SARA) dalam pemilihan umum"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Masalah dalam soal:** \"perpecahan akibat perbedaan politik\" dan \"disintegrasi bangsa\". **Esensi Sila Ketiga:** menjaga persatuan, kesatuan, dan mendahulukan kepentingan bangsa di atas kepentingan golongan/kelompok." },
+                { "type": "paragraph", "text": "Sila Ketiga (Persatuan Indonesia) memiliki butir pengamalan yang menekankan pengembangan persatuan atas dasar **Bhinneka Tunggal Ika**. Penggunaan isu SARA dalam politik adalah ancaman langsung terhadap keberagaman dan integrasi nasional. Dengan tidak menggunakan isu SARA, kita mencegah polarisasi ekstrem yang dapat memicu disintegrasi bangsa." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Opsi A dan C", "text": "Lebih condong ke implementasi **Sila Kedua** (persamaan derajat/hak asasi) dan **Sila Keempat** (hak kedaulatan rakyat)." },
+                    { "label": "Opsi B", "text": "Lebih tepat sebagai implementasi **Sila Keempat**, yaitu sikap hikmat kebijaksanaan dalam menerima hasil musyawarah/keputusan bersama." },
+                    { "label": "Opsi D", "text": "Terkait integritas dan kejujuran, lebih dekat ke nilai **Sila Kedua** (moralitas) atau **Sila Kelima** (keadilan sosial)." }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-sila3-04",
+              "pertanyaan": "Seorang guru menyisihkan sebagian gajinya untuk membuat perpustakaan umum di daerah tertinggal. Hal tersebut ia lakukan agar anak-anak generasi bangsa bisa mendapatkan ilmu dari membaca buku di perpustakaan tersebut tanpa biaya. Ia merasa bangga bisa memberikan sumbangsih nyata bagi bangsa dan negaranya. Sikap guru tersebut mencerminkan butir Sila Ketiga, yaitu….",
+              "opsi": {
+                "A": "Rasa bangga sebagai bagian dari bangsa Indonesia.",
+                "B": "Kerelaan berkorban untuk kepentingan bangsa dan negara.",
+                "C": "Menempatkan persatuan di atas kepentingan pribadi.",
+                "D": "Berperan aktif dalam memajukan bangsa dan negara.",
+                "E": "Menjaga nama baik bangsa dan negara."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Inti narasi pada soal adalah **aksi nyata (tindakan)** sang guru yang memotong kesejahteraan finansial pribadinya (gaji) demi masa depan pendidikan nasional. Karena itu, jawaban B paling tepat: tindakan tersebut menunjukkan kerelaan berkorban yang tinggi, sesuai butir 2 Sila Ketiga. Sikap ini merupakan wujud patriotisme, yaitu rela berkorban demi kemajuan bangsa dan negara." },
+                { "type": "paragraph", "text": "Rasa bangga (opsi A) memang disebut dalam narasi, tetapi itu perasaan sang guru, bukan tindakan yang menjadi inti soal." }
+              ]
+            },
+            {
+              "id": "twk-sila3-05",
+              "pertanyaan": "Berikut ini yang merupakan dimensi realitas nilai persatuan sekaligus kemanusiaan di dalam Pancasila adalah….",
+              "opsi": {
+                "A": "Menumbuhkan rasa cinta tanah air",
+                "B": "Menumbuhkan rasa tenggang rasa dan tepa selira",
+                "C": "Menjaga moral dan etika dalam pergaulan di masyarakat",
+                "D": "Tidak melakukan diskriminasi terhadap sesama warga negara",
+                "E": "Menghindarkan diri dari sikap primordialisme dan etnosentrisme"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Sikap tidak melakukan diskriminasi didasarkan pada kesadaran bahwa semua manusia memiliki harkat, derajat, dan martabat yang sama di hadapan Tuhan dan hukum. Menolak diskriminasi berarti memperlakukan orang lain secara adil dan beradab tanpa memandang latar belakangnya (**nilai kemanusiaan**)." },
+                { "type": "paragraph", "text": "Frasa **\"terhadap sesama warga negara\"** menunjukkan nilai persatuan di dalam bangsa, bukan secara universal sebagai manusia (**nilai persatuan**). Ketika kita tidak membeda-bedakan kelompok lain dalam kehidupan bernegara, gesekan horizontal dapat dihindari. Hal ini menjadi fondasi utama dalam menjaga integrasi nasional dan keutuhan NKRI." },
+                { "type": "paragraph", "text": "Opsi A dan E hanya memuat nilai persatuan, sedangkan opsi B hanya nilai kemanusiaan (butir 4 Sila Kedua)." }
+              ]
+            },
+            {
+              "id": "twk-sila3-06",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Perhatikan sikap-sikap berikut ini:" },
+                { "type": "list", "ordered": true, "items": ["Menumbuhkan rasa cinta tanah air", "Menjaga toleransi di tengah perbedaan", "Menghargai dan menghormati keberagaman", "Rela berkorban demi bangsa dan negara", "Mendahulukan kepentingan bangsa di atas kepentingan golongan"] },
+                { "type": "paragraph", "text": "Yang merupakan implementasi sila ketiga dalam menjaga keharmonisan masyarakat adalah nomor…." }
+              ],
+              "opsi": {
+                "A": "1, 2, dan 5",
+                "B": "1, 3, dan 4",
+                "C": "2, 3, dan 5",
+                "D": "2, 3, dan 4",
+                "E": "2, 4, dan 5"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Kata kunci soal adalah **keharmonisan masyarakat**, yaitu hubungan antarwarga, bukan hubungan individu dengan negara." },
+                {
+                  "type": "list",
+                  "ordered": true,
+                  "items": [
+                    { "label": "Menumbuhkan rasa cinta tanah air", "text": "Aspek nasionalisme yang lebih menitikberatkan hubungan individu dengan negara." },
+                    { "label": "Menjaga toleransi di tengah perbedaan (sesuai)", "text": "Toleransi adalah kunci utama mencegah konflik horizontal dan menjaga kedamaian di masyarakat yang majemuk." },
+                    { "label": "Menghargai dan menghormati keberagaman (sesuai)", "text": "Pengakuan terhadap keberagaman menjadi dasar integrasi sosial agar masyarakat tetap harmonis meskipun berbeda suku, ras, atau agama." },
+                    { "label": "Rela berkorban demi bangsa dan negara", "text": "Aspek patriotisme yang biasanya dikaitkan dengan pembelaan negara atau pengabdian luar biasa kepada tanah air." },
+                    { "label": "Mendahulukan kepentingan bangsa di atas kepentingan golongan (sesuai)", "text": "Dalam konteks masyarakat, sikap ini mencegah egoisme kelompok (primordialisme) yang sering menjadi pemicu perpecahan atau disharmoni sosial." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Jadi, jawabannya nomor **2, 3, dan 5**." }
+              ]
+            }
+          ]
         },
         {
           "id": "sila-4",
