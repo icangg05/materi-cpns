@@ -158,6 +158,12 @@ html.terkunci body {
   background-color: #183a67;
 }
 
+/* min-h-screen (100vh) di body lebih tinggi dari layar HP saat bilah alamat tampil, sehingga
+   halaman masuk bisa digulir sedikit. Tinggi dokumen cukup mengikuti gerbang (100svh). */
+html.terkunci body {
+  min-height: 0;
+}
+
 /* Motif batik (kawung sederhana) untuk latar hero */
 .bg-batik {
   background-color: #183a67;

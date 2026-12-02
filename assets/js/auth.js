@@ -141,10 +141,12 @@
   function tampilkanGerbang() {
     var el = document.createElement('div');
     el.id = 'gerbang';
-    // Bukan lapisan fixed: dokumen yang menggulir, jadi tarik-untuk-refresh di HP tetap berfungsi
+    // Bukan lapisan fixed dan guliran tidak dikunci (overflow:hidden mematikan tarik-untuk-refresh
+    // di Chrome HP). Tingginya pas satu layar saat bilah alamat tampil (svh), jadi halaman tidak
+    // bisa digulir; hanya menggulir bila isinya memang tidak muat (mis. HP mendatar).
     el.className = 'bg-batik flex items-center justify-center px-4 py-8';
     el.style.minHeight = '100vh';
-    el.style.minHeight = '100dvh';
+    el.style.minHeight = '100svh';
     el.innerHTML =
       '<main class="w-full max-w-sm">' +
         '<div class="mb-6 flex flex-col items-center text-center text-white">' +
