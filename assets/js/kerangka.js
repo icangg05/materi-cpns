@@ -181,7 +181,11 @@
             baris('Masa Pergerakan', 'Lahirnya nasionalisme Indonesia, organisasi pergerakan, dan Sumpah Pemuda', 2) + baris('Kemerdekaan hingga Reformasi', 'Corak nasionalisme pada awal kemerdekaan, Orde Lama, Orde Baru, dan Reformasi', 3) +
             baris('Arti Nasionalisme', 'Makna, faktor pendorong, tujuan, dan nasionalisme Pancasila', 2) + baris('Bentuk dan Pilar Nasionalisme', 'Jenis-jenis dan prinsip-prinsip nasionalisme', 2) +
             baris('Identitas Nasional', 'Pengertian, jenis, fungsi, dan unsur identitas nasional', 2) + baris('Sikap Nasionalisme', 'Perilaku nasionalisme dan sikap yang bertentangan dengannya', 4))) +
-        poinSk('Bela negara', '±5 soal · Sikap dasar bela negara') +
+        poinSk('Bela negara', '±5 soal · Sikap dasar bela negara',
+          babSk('Bela Negara', 'Makna dan landasan hukum bela negara, lima nilai dasarnya, spektrum bela negara, pertahanan negara, serta ketahanan nasional dan ATHG beserta latihan soalnya.',
+            baris('Makna dan Landasan Hukum', 'Pengertian bela negara, dasar hukumnya, serta tujuan, fungsi, dan jalur keikutsertaan warga negara', 2) + baris('Nilai Dasar Bela Negara', 'Lima nilai dasar menurut UU No. 23 Tahun 2019 beserta indikator sikap dan perilakunya', 3) +
+            baris('Spektrum dan Wujud Bela Negara', 'Bela negara lunak dan keras, bedanya dengan nasionalisme, cinta tanah air, dan patriotisme, serta contoh sehari-hari', 4) + baris('Pertahanan Negara', 'Pasal 30 UUD 1945, sistem pertahanan semesta, tujuan, fungsi, ciri, dan komponennya', 3) +
+            baris('Ketahanan Nasional dan ATHG', 'Kewaspadaan nasional, Astagatra, serta ancaman, tantangan, hambatan, dan gangguan di setiap bidang', 3))) +
         poinSk('Integritas', '±6 soal · 9 nilai antikorupsi, sikap teladan pahlawan') +
         poinSk('4 konsensus kebangsaan', '±8 soal · Implementasi Pancasila & UUD, lembaga negara, NKRI, Bhinneka Tunggal Ika',
           babSk('Pancasila', 'Makna, pengamalan, dan hubungan antarsila Pancasila beserta latihan soalnya.',
@@ -194,7 +198,7 @@
         '<header class="mb-8">' +
           '<h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">' + sk('Materi ' + KODE) + '</h1>' +
           '<p class="mt-2 max-w-baca leading-relaxed">' + sk((info && info.desk) || 'Mengukur pemahaman nasionalisme, bela negara, integritas, empat konsensus kebangsaan, dan Bahasa Indonesia.') + '</p>' +
-          '<div class="mt-4 flex flex-wrap gap-2">' + (adaBab ? chipR('11 dari 11 materi tersedia') + chipR('45 latihan soal') : '') + chipR(TOTAL + ' soal di ujian') + '</div>' +
+          '<div class="mt-4 flex flex-wrap gap-2">' + (adaBab ? chipR('16 dari 16 materi tersedia') + chipR('60 latihan soal') : '') + chipR(TOTAL + ' soal di ujian') + '</div>' +
           (adaBab ? '<span class="sk-kotak mt-5 inline-flex min-h-[44px] items-center gap-2 rounded px-4 py-2 text-sm font-bold">Mulai: Masa Pergerakan ' + ikon('h-4 w-4') + '</span>' : '') +
         '</header>' +
         (adaBab ? denganBab : '<div class="space-y-6">' + tanpaBab + '</div>') +
@@ -223,7 +227,8 @@
   var poinKosong = function (nama) { return '<div>' + labelPoin(nama, false) + '</div>'; };
   var tocBab =
     grupToc('Nasionalisme', 'nasionalisme', '1.1 Nasionalisme', [['masa-pergerakan', 'Masa Pergerakan', 2], ['kemerdekaan-hingga-reformasi', 'Kemerdekaan hingga Reformasi', 3], ['arti-nasionalisme', 'Arti Nasionalisme', 2], ['bentuk-dan-pilar', 'Bentuk dan Pilar Nasionalisme', 2], ['identitas-nasional', 'Identitas Nasional', 2], ['sikap-nasionalisme', 'Sikap Nasionalisme', 4]]) +
-    poinKosong('Bela negara') + poinKosong('Integritas') +
+    grupToc('Bela negara', 'bela-negara', '2.1 Bela Negara', [['makna-dan-landasan', 'Makna dan Landasan Hukum', 2], ['nilai-dasar', 'Nilai Dasar Bela Negara', 3], ['spektrum-bela-negara', 'Spektrum dan Wujud Bela Negara', 4], ['pertahanan-negara', 'Pertahanan Negara', 3], ['ketahanan-nasional', 'Ketahanan Nasional dan ATHG', 3]]) +
+    poinKosong('Integritas') +
     grupToc('4 konsensus kebangsaan', 'pancasila', '4.1 Pancasila', [['sila-1', 'Sila ke-1', 7], ['sila-2', 'Sila ke-2', 6], ['sila-3', 'Sila ke-3', 6], ['sila-4', 'Sila ke-4', 6], ['sila-5', 'Sila ke-5', 5]]) +
     poinKosong('Bahasa Indonesia');
   var sidebar =

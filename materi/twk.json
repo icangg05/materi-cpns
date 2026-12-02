@@ -745,6 +745,719 @@
       ]
     },
     {
+      "id": "bela-negara",
+      "judul": "Bela Negara",
+      "deskripsi": "Makna dan landasan hukum bela negara, lima nilai dasarnya, spektrum bela negara, pertahanan negara, serta ketahanan nasional dan ATHG beserta latihan soalnya.",
+      "topik": "bela-negara",
+      "subbab": [
+        {
+          "id": "makna-dan-landasan",
+          "judul": "Makna dan Landasan Hukum",
+          "subjudul": "Pengertian bela negara, dasar hukumnya, serta tujuan, fungsi, dan jalur keikutsertaan warga negara",
+          "referensi": [
+            { "judul": "Materi TWK Bela Negara (PDF)", "url": "https://drive.google.com/file/d/1tuIFDkbjQGoH5rFPUhRMUcAO2jxAFHU9/view?usp=sharing" }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Pengertian Bela Negara" },
+            { "type": "paragraph", "text": "Menurut **Penjelasan Pasal 9 ayat (1) UU No. 3 Tahun 2002 tentang Pertahanan Negara**, upaya bela negara adalah:" },
+            { "type": "quote", "text": "Sikap dan perilaku warga negara yang dijiwai oleh kecintaannya kepada Negara Kesatuan Republik Indonesia yang berdasarkan Pancasila dan Undang-Undang Dasar 1945 dalam menjamin kelangsungan hidup bangsa dan negara." },
+            { "type": "paragraph", "text": "Ada tiga kata kunci: bela negara adalah **sikap dan perilaku**, dijiwai **kecintaan kepada NKRI**, dan bertujuan **menjamin kelangsungan hidup bangsa dan negara**. Jadi bela negara tidak identik dengan perang atau kegiatan militer." },
+            { "type": "heading", "level": 2, "text": "Landasan Hukum" },
+            {
+              "type": "table",
+              "columns": ["Dasar hukum", "Bunyi"],
+              "rows": [
+                ["Pasal 27 ayat (3) UUD 1945", "\"Setiap warga negara berhak dan wajib ikut serta dalam upaya **pembelaan negara**.\""],
+                ["Pasal 30 ayat (1) UUD 1945", "\"Tiap-tiap warga negara berhak dan wajib ikut serta dalam **usaha pertahanan dan keamanan negara**.\""],
+                ["Pasal 30 ayat (2) UUD 1945", "\"Usaha pertahanan dan keamanan negara dilaksanakan melalui sistem pertahanan dan keamanan rakyat semesta oleh Tentara Nasional Indonesia dan Kepolisian Negara Republik Indonesia, sebagai kekuatan utama, dan rakyat, sebagai kekuatan pendukung.\""],
+                ["Pasal 9 ayat (1) UU No. 3 Tahun 2002", "\"Setiap warga negara berhak dan wajib ikut serta dalam upaya bela negara yang diwujudkan dalam penyelenggaraan pertahanan negara.\""],
+                ["Pasal 7 ayat (3) UU No. 23 Tahun 2019", "Menetapkan lima **nilai dasar bela negara** (dibahas di subbab berikutnya)."]
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Sering tertukar",
+              "content": [
+                { "type": "paragraph", "text": "Pasal 27 ayat (3) memakai frasa **\"upaya pembelaan negara\"**, sedangkan Pasal 30 ayat (1) memakai **\"usaha pertahanan dan keamanan negara\"**. Keduanya sama-sama menyebut **hak dan wajib**. Soal sering menukar bunyi kedua pasal ini." }
+              ]
+            },
+            {
+              "type": "callout",
+              "title": "Catatan koreksi",
+              "content": [
+                { "type": "paragraph", "text": "Di slide *Makna Bela Negara* pada PDF referensi, bunyi Pasal 30 ayat (1) dan (2) tertulis keliru (\"…usaha pertahanan negara dan usaha pertahanan dan keamanan negara\" dan \"Usaha pertahanan negara dilaksanakan…\"). Bunyi yang benar ada pada tabel di atas, sama dengan slide *Aturan Pertahanan Negara* di PDF yang sama." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Hak, Kewajiban, dan Kehormatan" },
+            { "type": "paragraph", "text": "Karena diatur dalam UUD dan undang-undang, secara konstitusi bela negara adalah **hak sekaligus kewajiban** yang mengikat bagi warga negara." },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Hak", "text": "Negara wajib memberikan ruang, perlindungan, serta sarana dan prasarana bagi warga negara untuk melakukan upaya bela negara." },
+                { "label": "Wajib", "text": "Setiap warga negara wajib ikut serta dalam upaya bela negara. Dalam keadaan tertentu, kewajiban ini dapat dipaksakan oleh negara." },
+                { "label": "Kehormatan", "text": "Selain kewajiban dasar manusia, upaya bela negara juga **kehormatan** bagi setiap warga negara, yang dilaksanakan dengan **penuh kesadaran, tanggung jawab, dan rela berkorban** dalam pengabdian kepada negara dan bangsa." }
+              ]
+            },
+            { "type": "paragraph", "text": "Wujud bela negara berbeda-beda pada setiap tataran, **sesuai profesi dan kedudukan** warga negara." },
+            { "type": "heading", "level": 2, "text": "Jalur Keikutsertaan Warga Negara" },
+            { "type": "paragraph", "text": "**Pasal 9 ayat (2) UU No. 3 Tahun 2002** menyebut empat jalur keikutsertaan warga negara dalam upaya bela negara:" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": ["Pendidikan kewarganegaraan.", "Pelatihan dasar kemiliteran secara wajib.", "Pengabdian sebagai prajurit TNI secara sukarela atau secara wajib.", "Pengabdian sesuai dengan profesi."]
+            },
+            { "type": "paragraph", "text": "UU No. 23 Tahun 2019 tentang Pengelolaan Sumber Daya Nasional untuk Pertahanan Negara menegaskan bahwa pelatihan dasar kemiliteran secara wajib diberlakukan bagi **calon komponen cadangan** yang memenuhi persyaratan, bukan wajib militer bagi seluruh warga negara." },
+            { "type": "heading", "level": 2, "text": "Tujuan dan Fungsi" },
+            {
+              "type": "table",
+              "columns": ["Aspek", "Penekanan"],
+              "rows": [
+                ["Esensi atau tujuan utama", "**Mempertahankan kelangsungan hidup bangsa dan negara.** Karena spektrumnya luas, bela negara mengaktifkan warga negara untuk berperan **mengisi kemerdekaan** demi kemajuan bangsa dan negara."],
+                ["Fungsi utama", "Menitikberatkan aspek **kedaulatan bangsa dan negara**. Bela negara menjadi sarana warga negara ikut serta dalam **sistem pertahanan dan keamanan rakyat semesta**."],
+                ["Pelaku", "**Seluruh warga negara**, sesuai profesi dan kemampuan masing-masing. Bagi generasi muda, upaya bela negara diarahkan pada pendidikan kewarganegaraan dan pendidikan kemampuan awal bela negara."]
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Empat Konsep yang Saling Terkait" },
+            { "type": "paragraph", "text": "Bela negara, pertahanan negara, kewaspadaan nasional, dan ketahanan nasional tidak bisa dipisahkan satu sama lain:" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Bela negara", "text": "Sikap dan perilaku warga negara yang dijiwai cinta kepada NKRI untuk menjamin kelangsungan hidup bangsa dan negara." },
+                { "label": "Pertahanan negara", "text": "Segala usaha mempertahankan kedaulatan negara, keutuhan wilayah NKRI, dan keselamatan segenap bangsa dari ancaman dan gangguan." },
+                { "label": "Kewaspadaan nasional", "text": "Upaya menangkal potensi ancaman, tantangan, hambatan, dan gangguan (ATHG) dengan meningkatkan kewaspadaan dan pencegahan dini." },
+                { "label": "Ketahanan nasional", "text": "Kondisi dinamis bangsa yang berisi keuletan dan ketangguhan dalam menghadapi dan mengatasi ATHG." }
+              ]
+            },
+            { "type": "paragraph", "text": "Sederhananya, warga negara yang memiliki **kesadaran bela negara** ikut serta dalam **pertahanan negara** dan selalu **waspada** terhadap ATHG, sehingga **ketahanan nasional** menjadi kuat." }
+          ],
+          "soal": [
+            {
+              "id": "twk-bn-02",
+              "pertanyaan": "Upaya bela negara bukan hanya sekadar hak dan kewajiban bagi warga negara, tetapi juga kehormatan bagi warga negara, yang berarti….",
+              "opsi": {
+                "A": "Bela negara merupakan hal yang diatur dalam konstitusi sehingga setiap warga negara bertanggung jawab dalam upaya bela negara sesuai dengan kemampuannya masing-masing",
+                "B": "Bela negara merupakan kewajiban yang memiliki landasan hukum sehingga bersifat mengikat bagi seluruh warga negara dalam menjaga kehormatan bangsa dan negara",
+                "C": "Bela negara hendaknya memiliki esensi utama untuk menjaga kehormatan bangsa dan negara terutama dari ancaman luar negeri yang ingin merusak kedaulatan bangsa Indonesia",
+                "D": "Bela negara dilaksanakan dengan penuh kesadaran, tanggung jawab, dan rela berkorban dalam pengabdian kepada negara dan bangsa",
+                "E": "Bela negara dilaksanakan sesuai dengan peraturan perundang-undangan yang telah ditetapkan oleh pemerintah yang sah"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Menurut Penjelasan Pasal 9 ayat (1) UU No. 3 Tahun 2002, upaya bela negara, selain sebagai kewajiban dasar manusia, juga merupakan **kehormatan** bagi setiap warga negara yang dilaksanakan dengan **penuh kesadaran, tanggung jawab, dan rela berkorban** dalam pengabdian kepada negara dan bangsa. Rumusan ini sama dengan opsi D." },
+                { "type": "paragraph", "text": "Bela negara bisa dipahami dari tiga sisi: **jiwa** kecintaan kepada NKRI yang berdasarkan Pancasila dan UUD 1945, **kewajiban** dasar warga negara, dan **kehormatan**. Ketika diwujudkan dalam sikap dan perilaku, ketiganya menjadi *upaya bela negara*." },
+                { "type": "paragraph", "text": "Opsi A dan B menjelaskan sisi **kewajiban** (diatur konstitusi dan mengikat), bukan kehormatan. Opsi C keliru karena esensi bela negara adalah kelangsungan hidup bangsa dan negara dari ancaman dalam maupun luar negeri. Opsi E hanya menyebut dasar pelaksanaannya." }
+              ]
+            },
+            {
+              "id": "twk-bn-03",
+              "pertanyaan": "Pentingnya membangun kesadaran bela negara bagi bangsa Indonesia adalah dalam rangka….",
+              "opsi": {
+                "A": "Menjadikan bangsa Indonesia sebagai bangsa yang kuat dan disegani",
+                "B": "Mempertahankan keberadaan dan kelangsungan hidup bangsa Indonesia",
+                "C": "Menjaga bangsa dan negara dari berbagai ancaman baik dari dalam maupun luar negeri",
+                "D": "Menciptakan suasana hidup rukun, damai, dan tenteram antarpemeluk agama",
+                "E": "Membantu pemerintah dalam menciptakan sistem politik yang stabil dan kuat"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Esensi utama kesadaran bela negara adalah **menjaga kelangsungan hidup bangsa dan negara**. Ini sesuai pengertian upaya bela negara dalam Penjelasan Pasal 9 ayat (1) UU No. 3 Tahun 2002: sikap dan perilaku warga negara yang dijiwai kecintaan kepada NKRI \"dalam **menjamin kelangsungan hidup bangsa dan negara**\"." },
+                { "type": "paragraph", "text": "Opsi C (menjaga dari ancaman) adalah cara untuk mencapai tujuan itu, bukan tujuannya. Opsi A, D, dan E adalah dampak yang lebih sempit." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nilai-dasar",
+          "judul": "Nilai Dasar Bela Negara",
+          "subjudul": "Lima nilai dasar menurut UU No. 23 Tahun 2019 beserta indikator sikap dan perilakunya",
+          "referensi": [
+            { "judul": "Materi TWK Bela Negara (PDF)", "url": "https://drive.google.com/file/d/1tuIFDkbjQGoH5rFPUhRMUcAO2jxAFHU9/view?usp=sharing" }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Lima Nilai Dasar" },
+            { "type": "paragraph", "text": "Membangun kesadaran bela negara berarti membangun **watak bangsa**, yaitu perilaku dan jati diri bangsa yang dilandasi **cinta tanah air** dan **siap bela negara**. Kecintaan kepada tanah air adalah **unsur pembuka** bela negara yang berujung pada **kesadaran berbangsa dan bernegara**." },
+            { "type": "paragraph", "text": "Dalam ranah kejiwaan, yang digugah adalah rasa kebangsaan dan cinta tanah air, yang kemudian terwujud dalam perilaku **rela berkorban**. Dari sikap cinta tanah air dan rela berkorban lahirlah **jiwa juang** untuk berbuat yang terbaik bagi bangsa dan negara." },
+            { "type": "paragraph", "text": "**Pasal 7 ayat (3) UU No. 23 Tahun 2019** tentang Pengelolaan Sumber Daya Nasional untuk Pertahanan Negara menetapkan lima nilai dasar bela negara:" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": ["**Cinta tanah air**", "**Sadar berbangsa dan bernegara**", "**Setia pada Pancasila sebagai ideologi negara**", "**Rela berkorban untuk bangsa dan negara**", "**Kemampuan awal bela negara**"]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Tips soal",
+              "content": [
+                { "type": "paragraph", "text": "Soal biasanya memberi satu perilaku lalu menanyakan nilai mana yang tercermin. Cari kata kuncinya:" },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Wilayah, lingkungan hidup, produk dalam negeri", "text": "cinta tanah air." },
+                    { "label": "Keberagaman, kepentingan umum, taat aturan", "text": "sadar berbangsa dan bernegara." },
+                    { "label": "Pancasila, ibadah, musyawarah, HAM", "text": "setia pada Pancasila." },
+                    { "label": "Menolong, tanpa pamrih, sesuai profesi", "text": "rela berkorban." },
+                    { "label": "Kesehatan, kecerdasan, kearifan lokal, sumber daya alam", "text": "kemampuan awal bela negara." }
+                  ]
+                }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "1. Cinta Tanah Air" },
+            { "type": "paragraph", "text": "Cinta tanah air adalah **perasaan yang tumbuh dari hati yang paling dalam** tiap warga negara terhadap tanah airnya, yaitu NKRI berdasarkan Pancasila dan UUD NRI Tahun 1945. Untuk menumbuhkannya, warga negara perlu memahami Indonesia secara utuh: **sejarah perjuangan kemerdekaan**, potensi **sumber daya alam** dan **sumber daya manusia**, serta **posisi geografi** yang strategis dan terkenal dengan keindahan alamnya sebagai *zamrud khatulistiwa*." },
+            { "type": "paragraph", "text": "Pemahaman itu menumbuhkan rasa bangga sebagai bangsa pejuang, rasa memiliki sebagai generasi penerus, dan rasa tanggung jawab sebagai ungkapan syukur kepada Tuhan Yang Maha Esa." },
+            { "type": "heading", "level": 3, "text": "Indikator" },
+            {
+              "type": "list",
+              "items": ["Mencintai, menjaga, dan melestarikan lingkungan hidup.", "Menghargai dan menggunakan karya anak bangsa.", "Menggunakan produk dalam negeri.", "Menjaga dan memahami seluruh ruang wilayah NKRI.", "Menjaga nama baik bangsa dan negara.", "Mengenal wilayah tanah air tanpa rasa fanatisme kedaerahan."]
+            },
+            { "type": "paragraph", "text": "**Kata kunci:** mengenal dan mencintai wilayah nasional sehingga selalu waspada dan siap membela tanah air terhadap segala bentuk ancaman, baik militer maupun nonmiliter." },
+            { "type": "heading", "level": 2, "text": "2. Sadar Berbangsa dan Bernegara" },
+            { "type": "paragraph", "text": "Menumbuhkan sadar berbangsa dan bernegara berarti membangun **karakter bangsa** yang bersemangat kebangsaan, dilandasi tekad dalam persatuan dan kesatuan untuk mewujudkan cita-cita bersama tanpa membedakan suku, ras, agama, dan antargolongan." },
+            { "type": "paragraph", "text": "Rasa cinta tanah air perlu ditopang **kesadaran berbangsa**, yang menciptakan kerukunan, persatuan, dan kesatuan dalam keberagaman, dan **kesadaran bernegara**, yang menjunjung tinggi prinsip dasar NKRI sebagai negara hukum berdasarkan Pancasila dan UUD NRI Tahun 1945. Untuk itu warga negara perlu memahami nilai-nilai dalam **konsepsi kebangsaan**: Wawasan Nusantara, Ketahanan Nasional, Kewaspadaan Nasional, dan Politik Luar Negeri Bebas Aktif." },
+            { "type": "heading", "level": 3, "text": "Indikator" },
+            {
+              "type": "list",
+              "items": ["Disiplin dan bertanggung jawab terhadap tugas yang dibebankan.", "Menghargai dan menghormati keanekaragaman suku, agama, ras, dan antargolongan.", "Mendahulukan kepentingan umum di atas kepentingan pribadi dan golongan.", "Bangga terhadap bangsa dan negara sendiri.", "Rukun dan berjiwa gotong royong dalam masyarakat.", "Menjalankan hak dan kewajiban sesuai dengan peraturan dan undang-undang."]
+            },
+            { "type": "paragraph", "text": "**Kata kunci:** selalu membina kerukunan, persatuan, dan kesatuan; mengutamakan kepentingan bangsa di atas kepentingan pribadi atau golongan; memahami lambang dan lagu kebangsaan; serta menaati seluruh peraturan perundang-undangan." },
+            { "type": "heading", "level": 2, "text": "3. Setia pada Pancasila sebagai Ideologi Negara" },
+            { "type": "paragraph", "text": "Kekuatan bangsa dalam mengawal, melindungi, mempertahankan, dan membangun NKRI hanya terwujud jika seluruh komponen bangsa **konsisten dan konsekuen** mengamalkan nilai-nilai Pancasila. Pancasila sebagai ideologi berarti nilai-nilai luhurnya menjadi **pedoman sikap dan tingkah laku** (aturan moral)." },
+            { "type": "paragraph", "text": "Kesetiaan ini dipengaruhi oleh **penegakan disiplin**, **pengembangan etika politik dan sistem demokrasi**, serta **tumbuhnya ketaatan hukum**." },
+            { "type": "heading", "level": 3, "text": "Indikator" },
+            {
+              "type": "list",
+              "items": ["Menjalankan kewajiban agama dan kepercayaan secara baik dan benar.", "Memahami dan mengamalkan nilai-nilai Pancasila dalam kehidupan sehari-hari.", "Meyakini Pancasila sebagai dasar negara.", "Menjadikan Pancasila sebagai pemersatu bangsa dan negara.", "Menerapkan prinsip dan nilai musyawarah mufakat.", "Menghormati serta menjunjung tinggi hak asasi manusia.", "Saling membantu dan tolong-menolong antarsesama sesuai nilai-nilai luhur Pancasila."]
+            },
+            { "type": "paragraph", "text": "**Kata kunci:** yakin bahwa Pancasila adalah landasan kehidupan bangsa yang dapat membawa pada kehidupan yang dicita-citakan, dengan menjadikannya **dasar, pedoman, dan ideologi** dalam berbangsa dan bernegara." },
+            { "type": "heading", "level": 2, "text": "4. Rela Berkorban untuk Bangsa dan Negara" },
+            { "type": "paragraph", "text": "Rela berkorban berperan penting menumbuhkan **kemandirian** serta daya saing yang kreatif, inovatif, dan kompetitif. Strategi menumbuhkannya pada generasi bangsa adalah menumbuhkan **cinta karya anak bangsa**, sikap **saling memiliki**, dan sikap **kemandirian**." },
+            { "type": "paragraph", "text": "Warga negara perlu memahami **konsepsi jiwa, semangat, dan nilai juang 45 (JSN 45)**; tanggung jawab etik, moral, dan konstitusi; serta sikap mendahulukan kepentingan nasional di atas kepentingan pribadi atau golongan. Sikap ini membangun ketahanan nasional yang kuat dan menyukseskan pembangunan nasional secara mandiri." },
+            { "type": "heading", "level": 3, "text": "Indikator" },
+            {
+              "type": "list",
+              "items": ["Rela menolong sesama warga masyarakat yang mengalami kesulitan tanpa melihat latar belakang sosio-kulturalnya.", "Mendahulukan kepentingan bangsa dan negara daripada kepentingan pribadi dan golongan.", "Menyumbangkan tenaga, pikiran, dan kemampuan untuk kepentingan masyarakat serta kemajuan bangsa dan negara.", "Membela bangsa dan negara sesuai dengan profesi dan kemampuan masing-masing.", "Berpartisipasi aktif dan peduli dalam pembangunan masyarakat, bangsa, dan negara.", "Rela berkorban untuk kepentingan bangsa dan negara tanpa pamrih."]
+            },
+            { "type": "paragraph", "text": "**Kata kunci:** setiap langkah dan tindakan tidak hanya mementingkan diri sendiri; **kemaslahatan umum** yang utama; dan mampu melihat kepentingan jauh ke depan bagi negara dan bangsa." },
+            { "type": "heading", "level": 2, "text": "5. Kemampuan Awal Bela Negara" },
+            { "type": "paragraph", "text": "Kemampuan awal bela negara adalah **potensi dan kesiapan** tiap warga negara untuk melakukan aksi bela negara sesuai profesi dan kemampuannya, di lingkungan masing-masing atau di lingkungan publik. Kesiapan ini mencakup sisi **psikis maupun fisik**." },
+            { "type": "paragraph", "text": "Pada dasarnya tiap warga negara mempunyai kemampuan awal bela negara dari aspek kemampuan diri, seperti rasa percaya diri dan nilai-nilai profesi, untuk mengantisipasi dan mengatasi berbagai bentuk ATHG melalui tindakan sederhana hingga besar." },
+            { "type": "heading", "level": 3, "text": "Indikator" },
+            {
+              "type": "list",
+              "items": ["Memiliki kemampuan, integritas, dan kepercayaan diri yang tinggi dalam membela bangsa dan negara.", "Mempunyai kemampuan memahami dan mengidentifikasi bentuk-bentuk ancaman di lingkungan masing-masing, sehingga selalu siap tanggap dan lapor dini bila ada kegiatan yang mengganggu keamanan dan ketertiban.", "Senantiasa menjaga kesehatan sehingga memiliki kesehatan fisik dan mental yang baik.", "Memiliki kecerdasan emosional dan spiritual serta inteligensi yang tinggi.", "Memiliki pengetahuan tentang kearifan lokal dalam menyikapi setiap ancaman.", "Memiliki kemampuan dalam memberdayakan kekayaan sumber daya alam dan keragaman hayati."]
+            },
+            { "type": "paragraph", "text": "**Kata kunci:** dengan kualitas di atas, warga negara mampu menampilkan sifat **terampil, disiplin, ulet, tanggap, tanggon, trengginas**, serta percaya pada kemampuan diri." }
+          ],
+          "soal": [
+            {
+              "id": "twk-bn-01",
+              "pertanyaan": "Sadar berbangsa dan bernegara merupakan nilai dasar bela negara. Berikut ini yang mencerminkan sikap sadar berbangsa dan bernegara adalah….",
+              "opsi": {
+                "A": "Kesadaran untuk mengabdi dengan ikhlas, tanpa pamrih, dan sekuat tenaga untuk kepentingan bangsa dan negara",
+                "B": "Kesadaran diri untuk senantiasa menjaga fisik dan mental, berpikiran positif, serta dengan hati yang riang",
+                "C": "Kesadaran akan pentingnya menjaga keutuhan wilayah serta kelestarian lingkungan hidup, yaitu tanah air Indonesia",
+                "D": "Kesadaran atas tanggung jawab sebagai warga negara Indonesia yang hidup dalam keberagaman dalam bingkai Bhinneka Tunggal Ika",
+                "E": "Kesadaran diri untuk senantiasa mengembangkan aspek spiritual, emosional, dan intelektual demi memajukan bangsa dan negara"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Sadar berbangsa dan bernegara tercermin dari **menumbuhkan rasa persatuan dan kesatuan dalam keberagaman**, mulai dari lingkungan sekitar. Wujudnya antara lain:" },
+                {
+                  "type": "list",
+                  "items": ["Kesadaran atas tanggung jawab sebagai warga negara Indonesia yang hidup dalam keberagaman dalam bingkai Bhinneka Tunggal Ika.", "Kesadaran untuk berjiwa besar yang menjunjung tinggi prinsip dasar NKRI.", "Kesadaran untuk mematuhi segala peraturan dan ketentuan yang berlaku."]
+                },
+                { "type": "paragraph", "text": "Opsi lain mencerminkan nilai dasar yang berbeda: A = **rela berkorban** (tanpa pamrih), B dan E = **kemampuan awal bela negara** (kesehatan fisik dan mental, kecerdasan emosional dan spiritual), C = **cinta tanah air** (wilayah dan lingkungan hidup)." }
+              ]
+            },
+            {
+              "id": "twk-bn-04",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Perhatikan pernyataan berikut ini!" },
+                {
+                  "type": "list",
+                  "ordered": true,
+                  "items": ["Memiliki kecerdasan emosional dan spiritual serta inteligensi yang tinggi.", "Senantiasa menjaga kesehatan sehingga memiliki kesehatan fisik dan mental yang baik.", "Menjaga persatuan dan kesatuan di tengah keberagaman.", "Memiliki kemampuan dalam memberdayakan kekayaan sumber daya alam dan keragaman hayati.", "Meyakini Pancasila sebagai dasar negara.", "Memiliki pengetahuan tentang kearifan lokal dalam menyikapi setiap ancaman."]
+                },
+                { "type": "paragraph", "text": "Indikator kemampuan awal bela negara ditunjukkan oleh nomor…." }
+              ],
+              "opsi": {
+                "A": "1, 2, dan 3",
+                "B": "1, 4, dan 5",
+                "C": "3, 4, dan 5",
+                "D": "1, 3, dan 6",
+                "E": "1, 4, dan 6"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Kemampuan awal bela negara adalah potensi dan kesiapan warga negara untuk melakukan aksi bela negara sesuai profesi dan kemampuannya, **baik secara psikis maupun fisik**. Indikatornya:" },
+                {
+                  "type": "list",
+                  "items": ["Memiliki kemampuan, integritas, dan kepercayaan diri yang tinggi dalam membela bangsa dan negara.", "Mempunyai kemampuan memahami dan mengidentifikasi bentuk-bentuk ancaman di lingkungan masing-masing, sehingga selalu siap tanggap dan lapor dini bila ada kegiatan yang mengganggu keamanan dan ketertiban.", "Senantiasa menjaga kesehatan sehingga memiliki kesehatan fisik dan mental yang baik.", "Memiliki kecerdasan emosional dan spiritual serta inteligensi yang tinggi.", "Memiliki pengetahuan tentang kearifan lokal dalam menyikapi setiap ancaman.", "Memiliki kemampuan dalam memberdayakan kekayaan sumber daya alam dan keragaman hayati."]
+                },
+                { "type": "paragraph", "text": "Pernyataan **1, 4, dan 6** sesuai indikator di atas. Pernyataan 3 adalah indikator **sadar berbangsa dan bernegara**, dan pernyataan 5 adalah indikator **setia pada Pancasila**." },
+                { "type": "paragraph", "text": "*Catatan: pernyataan 2 (menjaga kesehatan fisik dan mental) sebenarnya juga indikator kemampuan awal bela negara, tetapi satu-satunya opsi yang memuatnya (A) juga memuat pernyataan 3 yang salah. Opsi E adalah satu-satunya opsi yang semua nomornya benar.*" }
+              ]
+            },
+            {
+              "id": "twk-bn-12",
+              "pertanyaan": "Meneladani pendahulu bangsa yang telah berjuang dalam menjaga dan mempertahankan wilayah Negara Kesatuan Republik Indonesia, kedaulatan negara, maupun keselamatan bangsa merupakan salah satu cara untuk menumbuhkan sikap….",
+              "opsi": {
+                "A": "Nasionalisme",
+                "B": "Cinta tanah air",
+                "C": "Patriotisme",
+                "D": "Rela berkorban",
+                "E": "Sadar berbangsa dan bernegara"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Kunci jawabannya adalah frasa **\"menjaga dan mempertahankan wilayah NKRI\"**. Meneladani perjuangan itu berarti ikut menjaga dan melestarikan seluruh ruang dan wilayah NKRI. Ini indikator **cinta tanah air**: menjaga dan memahami seluruh ruang wilayah NKRI." },
+                { "type": "paragraph", "text": "Jangan terkecoh kata \"meneladani\". Patriotisme menekankan keberanian mengambil risiko dan pengorbanan yang melebihi tanggung jawab, sedangkan nasionalisme menekankan identitas nasional serta persatuan dan kesatuan. Yang diteladani dalam soal ini adalah **menjaga wilayah**, sehingga sikap yang tumbuh adalah cinta tanah air." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "spektrum-bela-negara",
+          "judul": "Spektrum dan Wujud Bela Negara",
+          "subjudul": "Bela negara lunak dan keras, bedanya dengan nasionalisme, cinta tanah air, dan patriotisme, serta contoh sehari-hari",
+          "referensi": [
+            { "judul": "Materi TWK Bela Negara (PDF)", "url": "https://drive.google.com/file/d/1tuIFDkbjQGoH5rFPUhRMUcAO2jxAFHU9/view?usp=sharing" }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Spektrum Bela Negara" },
+            { "type": "paragraph", "text": "Bela negara memiliki **spektrum yang luas**, dari yang paling halus (sikap dan pemahaman) sampai yang paling keras (militer). Karena itu setiap warga negara bisa membela negara sesuai profesi dan kemampuannya." },
+            {
+              "type": "table",
+              "columns": ["Spektrum", "Wujud"],
+              "rows": [
+                ["Lunak (psikologis)", "Memahami ideologi Pancasila serta UUD NRI 1945; menghayati nilai-nilai luhur bangsa Indonesia; memiliki wawasan kebangsaan; menjaga rasa persatuan dan kesatuan bangsa dalam kehidupan sehari-hari; memiliki kesadaran bela negara."],
+                ["Lunak (fisik)", "Melaksanakan tugas sehari-hari dalam rangka **mengisi kemerdekaan**; **pengabdian sesuai profesi**; menjunjung tinggi nama Indonesia di dunia internasional (kesenian, olahraga, penelitian, dan sebagainya); menangani bencana dan ancaman nonmiliter lainnya (meluasnya narkoba, hoaks, perang dagang, dan sebagainya)."],
+                ["Keras (militer)", "Melawan ancaman militer dengan menjadi **komponen utama**, **komponen cadangan**, atau **komponen pendukung**."]
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Perbedaan Nasionalisme, Cinta Tanah Air, Bela Negara, dan Patriotisme" },
+            { "type": "paragraph", "text": "Keempat sikap ini sering muncul bersama di opsi jawaban. Bedakan dari **unsur pembeda**-nya:" },
+            {
+              "type": "table",
+              "columns": ["Sikap", "Unsur pembeda", "Contoh perilaku"],
+              "rows": [
+                ["Nasionalisme", "Mengenalkan Indonesia ke dunia internasional; selalu berhubungan dengan **identitas nasional**; selalu berhubungan dengan keragaman dalam **persatuan dan kesatuan**; kewajiban sebagai warga negara dalam peraturan, kebijakan, dan hukum.", "Atlet mewakili Indonesia di kejuaraan internasional; mahasiswa mengenalkan batik ke dunia internasional sebagai ciri khas Indonesia; warga bergotong royong membersihkan lingkungan; menjadikan pahlawan bangsa teladan dalam kehidupan sehari-hari."],
+                ["Cinta tanah air", "**Perasaan** cinta kepada tanah air; berkaitan dengan **kelestarian lingkungan**; mengenal sejarah dan **ruang wilayah NKRI**; menghargai dan tidak menjelekkan **produk karya bangsa**, seni, dan budaya.", "Atlet memakai sepatu produksi dalam negeri; gemar mengenakan batik sehari-hari; peduli lingkungan (menjaga kebersihan, tidak membuang sampah sembarangan, menanam pohon); menghormati dan mempelajari sejarah para pahlawan."],
+                ["Bela negara", "Melaksanakan tugas sehari-hari untuk **mengisi kemerdekaan**; **pengabdian sesuai profesi**; menjunjung tinggi nama Indonesia di dunia internasional; menangani bencana dan ancaman nonmiliter; menjadi komponen utama, cadangan, dan pendukung.", "Atlet berhasil mengharumkan nama Indonesia di dunia internasional; perajin batik membuka UMKM yang menyerap tenaga kerja; menjadi anggota tim tanggap bencana atau membentuk organisasi penanggulangan pencemaran; mengikuti pendidikan kewarganegaraan, wawasan kebangsaan, dan kemampuan bela negara."],
+                ["Patriotisme", "**Jiwa pembaharu**; berani melakukan perubahan dengan mengambil keputusan dan tindakan yang **berisiko** bagi dirinya; **pantang menyerah**; pengorbanan yang **melebihi peran dan tanggung jawabnya**.", "Atlet pantang menyerah dalam kejuaraan, misalnya tetap bertanding meski cedera; merintis UMKM batik meski harus diawali utang dan risiko bangkrut; menjadi relawan bencana dengan sukarela dan terjun langsung ke lokasi; meneladani jiwa kepahlawanan dan rela berkorban para pahlawan."]
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Cara membedakan dengan cepat",
+              "content": [
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Identitas, persatuan, mengenalkan Indonesia", "text": "nasionalisme." },
+                    { "label": "Perasaan, produk dalam negeri, lingkungan, wilayah", "text": "cinta tanah air." },
+                    { "label": "Mengisi kemerdekaan, sesuai profesi, tindakan nyata menjaga keamanan", "text": "bela negara." },
+                    { "label": "Pembaruan, berani ambil risiko, pengorbanan melebihi tugas", "text": "patriotisme." }
+                  ]
+                }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Bela Negara dalam Kehidupan Sehari-hari" },
+            { "type": "paragraph", "text": "Dari pembahasan soal di PDF referensi, berikut contoh bela negara sesuai lingkungannya:" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Keluarga", "text": "Kepala keluarga membentuk keluarga yang sadar dan taat hukum, mendidik anggota keluarga agar ikut mengisi kemerdekaan, mendidik anak dengan pendidikan kewarganegaraan dan kesadaran bela negara, serta membentuk keluarga yang cinta tanah air." },
+                { "label": "Masyarakat", "text": "Menjaga keamanan dan ketertiban lingkungan, misalnya ikut siskamling, jaga warga, dan melaporkan kegiatan mencurigakan." },
+                { "label": "Pelajar", "text": "Mempelajari pendidikan kewarganegaraan sehingga tumbuh rasa bangga, cinta tanah air, dan kesadaran bela negara." },
+                { "label": "Profesi", "text": "Mengabdi sesuai profesi, terutama profesi yang terkait pertahanan dan keselamatan seperti tim SAR, petugas PMI, dan petugas bantuan sosial." },
+                { "label": "Ekonomi", "text": "Membeli dan menggunakan produk dalam negeri." }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-bn-05",
+              "pertanyaan": "Ayah memiliki peranan penting dalam keluarga karena bertugas sebagai kepala keluarga yang menjadi nakhoda dalam mengarungi bahtera rumah tangga. Tugas seorang ayah yang berhubungan dengan bela negara adalah….",
+              "opsi": {
+                "A": "Mematuhi peraturan hukum yang berlaku",
+                "B": "Semangat bekerja untuk menafkahi keluarga",
+                "C": "Menciptakan suasana rukun, damai, dan harmonis dalam masyarakat",
+                "D": "Membayar pajak atau tagihan lainnya tepat pada waktunya",
+                "E": "Membentuk keluarga yang sadar hukum"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Kata kunci soal adalah **ayah sebagai nakhoda rumah tangga**. Jadi yang ditanyakan adalah bela negara ayah **dalam perannya sebagai kepala keluarga**, yaitu membentuk dan mendidik keluarganya. Wujudnya antara lain:" },
+                {
+                  "type": "list",
+                  "items": ["Membentuk keluarga yang sadar hukum sehingga taat kepada hukum.", "Membentuk keluarga yang taat pada kebijakan dan peraturan.", "Mendidik keluarga untuk ikut mengisi kemerdekaan demi kemajuan bangsa dan negara.", "Mendidik anak dengan pendidikan kewarganegaraan dan kesadaran bela negara.", "Membentuk keluarga yang cinta tanah air, bangsa, dan negara."]
+                },
+                { "type": "paragraph", "text": "Opsi A dan D adalah kewajiban ayah sebagai **warga negara pribadi**, bukan sebagai kepala keluarga. Opsi B adalah tanggung jawab ekonomi keluarga, dan opsi C berada di lingkup masyarakat." }
+              ]
+            },
+            {
+              "id": "twk-bn-06",
+              "pertanyaan": "Produk dalam negeri adalah sesuatu hal yang penting untuk kemajuan perekonomian negara. Langkah bela negara yang dapat dilakukan adalah….",
+              "opsi": {
+                "A": "Membeli produk dalam negeri",
+                "B": "Meningkatkan produk dalam negeri",
+                "C": "Memberikan insentif kepada produk dalam negeri untuk mendukung UMKM",
+                "D": "Mengurangi konsumsi produk luar negeri",
+                "E": "Lebih mengutamakan produk dalam negeri daripada produk luar negeri"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Jika semua opsi mirip dan sama-sama terkait produk dalam negeri, pilih tindakan yang **bisa dilakukan siapa pun dalam kehidupan sehari-hari** dan **langsung berdampak**. Membeli produk dalam negeri langsung menggerakkan perekonomian negara." },
+                { "type": "paragraph", "text": "Opsi B dan C adalah kewenangan produsen atau pemerintah, bukan langkah setiap warga. Opsi D dan E masih berupa sikap atau preferensi; dampaknya baru terasa ketika diwujudkan dalam tindakan membeli." }
+              ]
+            },
+            {
+              "id": "twk-bn-07",
+              "pertanyaan": "Bela negara merupakan suatu kewajiban bagi setiap warga negara. Berikut bela negara yang dapat dilakukan di lingkungan masyarakat adalah….",
+              "opsi": {
+                "A": "Membayar pajak tepat waktu",
+                "B": "Melaporkan segala tindakan yang mencurigakan",
+                "C": "Berpartisipasi dalam kegiatan sosial seperti gotong royong",
+                "D": "Menjaga keamanan dan ketertiban lingkungan",
+                "E": "Berpartisipasi menjadi seorang satpam di lingkungan masyarakat"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A. Membayar pajak", "text": "Bela negara dan nasionalisme sebagai kewajiban warga negara, bukan dalam lingkup lingkungan masyarakat." },
+                    { "label": "B. Melaporkan tindakan mencurigakan", "text": "Bagian dari menjaga keamanan dan ketertiban lingkungan, jadi lebih sempit daripada D." },
+                    { "label": "C. Gotong royong", "text": "Lebih condong ke nasionalisme karena memuat unsur persatuan dan kesatuan." },
+                    { "label": "D. Menjaga keamanan dan ketertiban lingkungan", "text": "**Paling tepat.** Tindakan nyata bela negara yang bisa dilakukan siapa pun di masyarakat, misalnya ikut siskamling, jaga warga, dan melaporkan kegiatan mencurigakan." },
+                    { "label": "E. Menjadi satpam", "text": "Bela negara melalui pengabdian sesuai profesi, bukan sesuatu yang bisa dilakukan setiap warga." }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-bn-10",
+              "pertanyaan": "Andi adalah mahasiswa jurusan pertanian di salah satu universitas ternama di luar negeri. Atas prestasinya, Andi mendapat tawaran bekerja di sebuah perusahaan asing di negara tempat ia kuliah. Pada akhirnya, Andi memilih kembali ke kampung halaman dan membuka lahan pertanian sendiri bersama warga kampungnya yang sebagian besar adalah petani. Andi menerapkan ilmu pertanian modern yang ia dapat selama kuliah dan akhirnya berhasil meningkatkan produksi pertanian warga kampungnya. Sikap Andi menunjukkan sikap….",
+              "opsi": {
+                "A": "Cinta tanah air",
+                "B": "Bela negara",
+                "C": "Nasionalisme",
+                "D": "Patriotisme",
+                "E": "Setia kepada bangsa dan negara"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Sikap Andi mencerminkan **patriotisme**:" },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Berani mengambil keputusan berisiko", "text": "Andi menolak pekerjaan di perusahaan asing yang sudah jelas pekerjaan dan gajinya." },
+                    { "label": "Jiwa pembaharu", "text": "Andi mengajarkan pertanian modern kepada warga kampungnya." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Keduanya adalah **unsur pembeda patriotisme** (lihat tabel perbedaan di atas). Bela negara (opsi B) menekankan pengabdian sesuai profesi dan tugas sehari-hari, sedangkan cinta tanah air (opsi A) menekankan perasaan, produk dalam negeri, dan lingkungan." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pertahanan-negara",
+          "judul": "Pertahanan Negara",
+          "subjudul": "Pasal 30 UUD 1945, sistem pertahanan semesta, tujuan, fungsi, ciri, dan komponennya",
+          "referensi": [
+            { "judul": "Materi TWK Bela Negara (PDF)", "url": "https://drive.google.com/file/d/1tuIFDkbjQGoH5rFPUhRMUcAO2jxAFHU9/view?usp=sharing" }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Pasal 30 UUD 1945" },
+            { "type": "paragraph", "text": "Bab XII UUD 1945 mengatur **pertahanan dan keamanan negara**. Isi Pasal 30:" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Ayat (1)", "text": "Tiap-tiap warga negara **berhak dan wajib** ikut serta dalam usaha pertahanan dan keamanan negara." },
+                { "label": "Ayat (2)", "text": "Usaha pertahanan dan keamanan negara dilaksanakan melalui **sistem pertahanan dan keamanan rakyat semesta** oleh Tentara Nasional Indonesia dan Kepolisian Negara Republik Indonesia, sebagai **kekuatan utama**, dan rakyat, sebagai **kekuatan pendukung**." },
+                { "label": "Ayat (3)", "text": "Tentara Nasional Indonesia terdiri atas Angkatan Darat, Angkatan Laut, dan Angkatan Udara sebagai alat negara bertugas **mempertahankan, melindungi, dan memelihara keutuhan dan kedaulatan negara**." },
+                { "label": "Ayat (4)", "text": "Kepolisian Negara Republik Indonesia sebagai alat negara yang menjaga keamanan dan ketertiban masyarakat bertugas **melindungi, mengayomi, melayani masyarakat, serta menegakkan hukum**." },
+                { "label": "Ayat (5)", "text": "Susunan dan kedudukan TNI dan Polri, hubungan kewenangan keduanya dalam menjalankan tugas, syarat keikutsertaan warga negara dalam usaha pertahanan dan keamanan negara, serta hal lain yang terkait diatur dengan undang-undang." }
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Ingat",
+              "content": [
+                { "type": "paragraph", "text": "TNI dan Polri adalah **kekuatan utama**, rakyat adalah **kekuatan pendukung**. Tugas TNI: mempertahankan, melindungi, dan memelihara keutuhan dan kedaulatan negara. Tugas Polri: melindungi, mengayomi, melayani masyarakat, serta menegakkan hukum." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Sistem Pertahanan Semesta" },
+            { "type": "paragraph", "text": "Pertahanan negara pada hakikatnya bersifat **semesta**. Penyelenggaraannya didasarkan pada kesadaran akan hak dan kewajiban seluruh warga negara serta keyakinan akan kekuatan sendiri. **Kesemestaan** berarti melibatkan seluruh rakyat, segenap sumber daya nasional, sarana dan prasarana nasional, serta seluruh wilayah negara sebagai satu kesatuan pertahanan yang utuh dan menyeluruh." },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Pertahanan negara", "text": "Segala usaha untuk mempertahankan kedaulatan negara, keutuhan wilayah NKRI, dan keselamatan segenap bangsa dari ancaman dan gangguan terhadap keutuhan bangsa dan negara (Pasal 1 angka 1 UU No. 3 Tahun 2002)." },
+                { "label": "Sistem pertahanan negara", "text": "Sistem pertahanan yang bersifat semesta yang melibatkan seluruh warga negara, wilayah, dan sumber daya nasional lainnya, serta dipersiapkan secara dini oleh pemerintah dan diselenggarakan secara **total, terpadu, terarah, dan berlanjut** untuk menegakkan kedaulatan negara, keutuhan wilayah, dan keselamatan segenap bangsa dari segala ancaman (Pasal 1 angka 2)." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Tujuan dan Fungsi" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Tujuan (Pasal 4)", "text": "Menjaga dan melindungi kedaulatan negara, keutuhan wilayah NKRI, dan keselamatan segenap bangsa dari segala bentuk ancaman, baik dari luar maupun dari dalam negeri." },
+                { "label": "Fungsi (Pasal 5)", "text": "Mewujudkan dan mempertahankan seluruh wilayah NKRI sebagai **satu kesatuan pertahanan** yang mampu melindungi kedaulatan negara, keutuhan wilayah, dan keselamatan segenap bangsa dari setiap ancaman." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Ciri Sistem Pertahanan Semesta" },
+            {
+              "type": "table",
+              "columns": ["Ciri", "Makna"],
+              "rows": [
+                ["Kerakyatan", "Orientasi pertahanan diabdikan **oleh dan untuk** kepentingan seluruh rakyat."],
+                ["Kesemestaan", "Seluruh **sumber daya nasional** didayagunakan bagi upaya pertahanan."],
+                ["Kewilayahan", "Gelar kekuatan pertahanan dilaksanakan **secara menyebar di seluruh wilayah NKRI**, sesuai kondisi geografis sebagai negara kepulauan."]
+              ]
+            },
+            { "type": "paragraph", "text": "Menjaga keutuhan wilayah (*territorial integrity*) sangat erat hubungannya dengan hak keberadaan suatu negara (*the right of national or state existence*) yang dijamin hukum internasional." },
+            { "type": "heading", "level": 2, "text": "Komponen Pertahanan" },
+            { "type": "paragraph", "text": "**Pasal 7 UU No. 3 Tahun 2002** membedakan cara menghadapi dua jenis ancaman:" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Ancaman militer", "text": "**TNI sebagai komponen utama**, didukung oleh **komponen cadangan** dan **komponen pendukung**." },
+                { "label": "Ancaman nonmiliter", "text": "**Lembaga pemerintah di luar bidang pertahanan** menjadi unsur utama sesuai bentuk dan sifat ancaman, didukung unsur-unsur lain dari kekuatan bangsa." }
+              ]
+            },
+            { "type": "paragraph", "text": "Komponen cadangan dan komponen pendukung diatur lebih rinci dalam UU No. 23 Tahun 2019. Warga negara dapat mendaftar **secara sukarela** menjadi calon komponen cadangan, lalu wajib mengikuti pelatihan dasar kemiliteran." }
+          ],
+          "soal": [
+            {
+              "id": "twk-bn-08",
+              "pertanyaan": "Pasal 30 ayat (1) UUD 1945 menyatakan: \"Tiap-tiap warga negara berhak dan wajib ikut serta dalam usaha pertahanan dan keamanan negara.\" Upaya bela negara yang bisa dilakukan masyarakat sesuai pasal tersebut adalah….",
+              "opsi": {
+                "A": "Melaporkan segala tindakan yang meresahkan keamanan masyarakat kepada pihak berwajib",
+                "B": "Menjaga lingkungan dengan berperan aktif dalam kegiatan siskamling",
+                "C": "Menolak tegas kegiatan-kegiatan radikalisme dan ekstremisme",
+                "D": "Menjadi anggota TNI",
+                "E": "Menjadi komponen cadangan"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Pasal 30 ayat (1) menyangkut keikutsertaan **setiap warga** dalam usaha **pertahanan dan keamanan**. Dalam kehidupan sehari-hari, wujud paling nyata yang bisa dilakukan semua anggota masyarakat adalah menjaga keamanan lingkungan tempat tinggal melalui **sistem keamanan lingkungan (siskamling)**." },
+                { "type": "paragraph", "text": "Bagi pelajar, wujudnya dapat diawali dengan mempelajari pendidikan kewarganegaraan. Bagi profesi tertentu, wujudnya adalah pengabdian sesuai profesi, seperti tim SAR, petugas PMI, dan petugas bantuan sosial." },
+                { "type": "paragraph", "text": "Opsi A dan C baik, tetapi bersifat reaktif atau berupa sikap. Opsi D dan E adalah peran dalam pertahanan **militer**, yang lebih dekat dengan Pasal 30 ayat (2) dan tidak bisa dilakukan semua warga." }
+              ]
+            },
+            {
+              "id": "twk-bn-09",
+              "pertanyaan": "Pasal 30 ayat (2) UUD 1945 menegaskan bahwa usaha pertahanan dan keamanan negara dilaksanakan melalui sistem pertahanan dan keamanan rakyat semesta. Upaya bela negara yang bisa dilakukan sesuai dengan pasal tersebut adalah….",
+              "opsi": {
+                "A": "Menaati segala peraturan hukum",
+                "B": "Menjaga keamanan dan ketertiban lingkungan",
+                "C": "Mengikuti pelatihan dasar kemiliteran secara wajib",
+                "D": "Aktif dalam kegiatan pencegahan separatisme",
+                "E": "Memberikan pendidikan kewarganegaraan sejak dini"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Bunyi lengkap Pasal 30 ayat (2): \"Usaha pertahanan dan keamanan negara dilaksanakan melalui sistem pertahanan dan keamanan rakyat semesta oleh Tentara Nasional Indonesia dan Kepolisian Negara Republik Indonesia, sebagai kekuatan utama, dan rakyat, sebagai kekuatan pendukung.\"" },
+                { "type": "paragraph", "text": "Pasal ini menegaskan pertahanan dan keamanan **dalam bidang militer**, dengan rakyat sebagai kekuatan pendukung. Peran warga negara dalam pasal ini dapat berupa:" },
+                {
+                  "type": "list",
+                  "items": ["Menjadi prajurit TNI secara sukarela ataupun wajib.", "Mengikuti pelatihan dasar kemiliteran secara wajib.", "Menjadi komponen cadangan.", "Menjadi komponen pendukung."]
+                },
+                { "type": "paragraph", "text": "Opsi A, B, D, dan E adalah bela negara nonmiliter. Perlu diingat, menurut UU No. 23 Tahun 2019 pelatihan dasar kemiliteran secara wajib berlaku bagi **calon komponen cadangan** yang memenuhi persyaratan, bukan wajib militer bagi seluruh warga." }
+              ]
+            },
+            {
+              "id": "twk-bn-13",
+              "pertanyaan": "Sistem pertahanan negara yang bersifat semesta salah satunya bercirikan kerakyatan, yang memiliki makna….",
+              "opsi": {
+                "A": "Orientasi pertahanan negara diselenggarakan dan diabdikan oleh dan untuk rakyat",
+                "B": "Orientasi pertahanan negara semata-mata untuk melindungi rakyat",
+                "C": "Rakyat menjadi kekuatan cadangan dan pendukung dalam pertahanan negara",
+                "D": "Pertahanan negara tidak bisa dilakukan tanpa adanya dukungan rakyat",
+                "E": "Rakyat dan TNI secara bersama-sama melaksanakan pertahanan negara"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Sistem pertahanan dan keamanan negara yang bersifat semesta memiliki tiga ciri:" },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Kerakyatan", "text": "orientasi pertahanan dan keamanan negara diabdikan **oleh dan untuk** kepentingan seluruh rakyat." },
+                    { "label": "Kesemestaan", "text": "seluruh sumber daya nasional didayagunakan bagi upaya pertahanan." },
+                    { "label": "Kewilayahan", "text": "gelar kekuatan pertahanan dilaksanakan secara menyebar di seluruh wilayah NKRI sesuai kondisi geografis sebagai negara kepulauan." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Kata kunci kerakyatan adalah **oleh dan untuk rakyat**, sesuai opsi A. Opsi B hanya menyebut \"untuk\", sedangkan opsi C, D, dan E menggambarkan peran rakyat sebagai pendukung, bukan makna ciri kerakyatan." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ketahanan-nasional",
+          "judul": "Ketahanan Nasional dan ATHG",
+          "subjudul": "Kewaspadaan nasional, Astagatra, serta ancaman, tantangan, hambatan, dan gangguan di setiap bidang",
+          "referensi": [
+            { "judul": "Materi TWK Bela Negara (PDF)", "url": "https://drive.google.com/file/d/1tuIFDkbjQGoH5rFPUhRMUcAO2jxAFHU9/view?usp=sharing" }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Kewaspadaan dan Ketahanan Nasional" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Kewaspadaan nasional", "text": "Serangkaian upaya atau tindakan untuk menangkal segala potensi **ancaman, tantangan, hambatan, dan gangguan (ATHG)** dengan meningkatkan kewaspadaan dan pencegahan dini." },
+                { "label": "Ketahanan nasional", "text": "Menurut Lemhannas, **kondisi dinamis** bangsa Indonesia yang berisi **keuletan dan ketangguhan** dalam menghadapi dan mengatasi segala ancaman, gangguan, hambatan, dan tantangan, baik dari luar maupun dari dalam negeri, langsung maupun tidak langsung, yang dapat membahayakan integritas, identitas, serta kelangsungan hidup bangsa dan negara." }
+              ]
+            },
+            { "type": "paragraph", "text": "ATHG sendiri adalah upaya, pekerjaan, kegiatan, dan tindakan, baik dari dalam maupun luar negeri, yang dinilai dan/atau dibuktikan dapat membahayakan keselamatan bangsa, keamanan, kedaulatan, keutuhan wilayah NKRI, dan kepentingan nasional di berbagai aspek: ideologi, politik, ekonomi, sosial budaya, serta pertahanan dan keamanan." },
+            { "type": "heading", "level": 2, "text": "Astagatra: Landasan Konsepsional" },
+            { "type": "paragraph", "text": "Sebagai konsepsi, ketahanan nasional adalah **pisau analisis** untuk memecahkan masalah kehidupan bangsa melalui pendekatan **delapan aspek kehidupan nasional** yang disebut **Astagatra**. Astagatra terdiri dari Trigatra dan Pancagatra." },
+            {
+              "type": "table",
+              "columns": ["Gatra", "Sifat", "Aspek"],
+              "rows": [
+                ["Trigatra (3 aspek)", "Aspek **alamiah** yang bersifat **statis**: posisi dan lokasi geografis negara, keadaan dan kekayaan alam, serta keadaan dan kemampuan penduduk.", "Geografi; kekayaan alam; demografi (kependudukan)"],
+                ["Pancagatra (5 aspek)", "Aspek **sosial** yang bersifat **dinamis**: kehidupan dan pergaulan manusia dalam bermasyarakat dan bernegara dengan ikatan, aturan, dan norma tertentu.", "Ideologi; politik; ekonomi; sosial budaya; pertahanan dan keamanan"]
+              ]
+            },
+            { "type": "paragraph", "text": "Ancaman terhadap bangsa Indonesia selalu ditujukan kepada aspek **Pancagatra** yang senantiasa dinamis. Karena itu ketahanan Pancagatra perlu ditingkatkan secara utuh dan menyeluruh." },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Jembatan keledai",
+              "content": [
+                { "type": "paragraph", "text": "**IPOLEKSOSBUD HANKAM** = lima aspek Pancagatra: ideologi, politik, ekonomi, sosial budaya, serta pertahanan dan keamanan." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Pengertian ATHG" },
+            {
+              "type": "table",
+              "columns": ["Unsur", "Pengertian", "Contoh"],
+              "rows": [
+                ["Ancaman", "Setiap usaha dan kegiatan, dari dalam maupun luar negeri, yang dinilai membahayakan kedaulatan negara, keutuhan wilayah negara, dan keselamatan bangsa. Bersifat **konsepsional** (terarah) dan menyasar aspek Pancagatra.", "Ideologi yang bertentangan dengan Pancasila, separatisme, agresi militer"],
+                ["Tantangan", "Hal atau usaha yang bersifat **menggugah kemampuan**: menuntut keuletan, ketangguhan, dan daya tahan, misalnya dengan sikap mandiri, kreatif, inovatif, dan berdaya juang.", "Globalisasi dan persaingan antarbangsa"],
+                ["Hambatan", "Hal atau usaha yang **berasal dari dalam (diri sendiri)** dan bersifat melemahkan atau menghalangi secara **tidak konsepsional**.", "Korupsi, kolusi, dan nepotisme; pengangguran dan kemiskinan; penegakan hukum yang lemah; kesenjangan dan keterbelakangan"],
+                ["Gangguan", "Hal atau usaha yang **berasal dari luar** dan bersifat melemahkan atau menghalangi secara **tidak konsepsional**; sesuatu yang menimbulkan ketidaklancaran fungsi normal suatu proses.", "Bencana alam, perubahan lingkungan global, perubahan iklim dan cuaca"]
+              ]
+            },
+            {
+              "type": "callout",
+              "title": "Catatan koreksi",
+              "content": [
+                { "type": "paragraph", "text": "Definisi hambatan dan gangguan di atas mengikuti rumusan Lemhannas yang umum dipakai di buku PPKn: **hambatan dari dalam, gangguan dari luar**, keduanya *tidak konsepsional*. PDF referensi hanya mendefinisikan gangguan sebagai \"peristiwa yang menimbulkan ketidaklancaran fungsi normal suatu proses\", tanpa menyebut asalnya. Padahal pembeda dalam dan luar inilah yang biasanya diuji." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Ancaman di Setiap Bidang" },
+            { "type": "heading", "level": 3, "text": "Ideologi" },
+            { "type": "paragraph", "text": "Ideologi adalah kumpulan pandangan, keyakinan, dan nilai yang membentuk kerangka pemikiran seseorang atau kelompok tentang dunia. Bentuk ancamannya:" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Pengaruh asing atau globalisasi", "text": "Masuknya ide, nilai, dan budaya luar yang bertentangan dengan ideologi nasional dan dapat mengubah pandangan masyarakat secara tajam." },
+                { "label": "Persaingan ideologis", "text": "Persaingan antarideologi di tingkat nasional maupun internasional yang menggeser dinamika sosial dan politik." },
+                { "label": "Gerakan radikal atau ekstrem", "text": "Kelompok ekstrem yang mengambil alih narasi dan memperluas pengaruhnya." },
+                { "label": "Ideologi yang bertentangan dengan Pancasila", "text": "Misalnya komunisme, marxisme, dan leninisme." }
+              ]
+            },
+            { "type": "heading", "level": 3, "text": "Politik" },
+            { "type": "paragraph", "text": "Dari dalam negeri, ancaman politik tampak pada gerakan separatis. Dari luar negeri, ancaman politik berupa tekanan politik suatu negara terhadap Indonesia." },
+            {
+              "type": "list",
+              "items": ["**Intimidasi, provokasi, atau blokade politik** oleh pihak lain untuk menekan negara (ancaman nonmiliter berdimensi politik).", "**Separatisme**: kegiatan sekelompok masyarakat yang ingin memisahkan diri dari Indonesia.", "**Ketidakstabilan politik**, misalnya konflik dalam pemilihan umum presiden maupun legislatif.", "**Demokrasi yang tidak berjalan baik**, misalnya politik uang dan politik dinasti.", "Contoh dari masa lalu: pemberontakan Andi Aziz dan Republik Maluku Selatan (RMS) pada 1950."]
+            },
+            { "type": "heading", "level": 3, "text": "Ekonomi" },
+            {
+              "type": "table",
+              "columns": ["Asal", "Bentuk ancaman"],
+              "rows": [
+                ["Internal", "**Inflasi**, yaitu merosotnya nilai uang karena banyak dan cepatnya uang beredar sehingga harga barang naik; **pengangguran**; **infrastruktur** yang tidak memadai; **kebijakan ekonomi** yang merugikan rakyat."],
+                ["Eksternal", "**Ketergantungan terhadap asing**, yaitu ekonomi suatu negara dipengaruhi perkembangan dan ekspansi ekonomi negara lain, sementara negara itu hanya menerima akibatnya; **daya saing rendah** karena produk belum mampu bersaing dengan produk negara lain; **kinerja ekonomi yang buruk**, yaitu hasil yang tidak sesuai standar, target, atau sasaran."]
+              ]
+            },
+            { "type": "heading", "level": 3, "text": "Sosial budaya" },
+            { "type": "paragraph", "text": "Ancaman **dari dalam** didorong isu kemiskinan, kebodohan, keterbelakangan, dan ketidakadilan, yang menjadi pangkal masalah seperti separatisme, terorisme, kekerasan, dan bencana akibat perbuatan manusia. Ancaman **dari luar** timbul dari pengaruh negatif globalisasi:" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Konsumtif", "text": "gaya hidup yang selalu mengonsumsi barang-barang luar negeri." },
+                { "label": "Hedonisme", "text": "kenikmatan pribadi dianggap nilai hidup tertinggi, misalnya mabuk-mabukan, pergaulan bebas, dan foya-foya." },
+                { "label": "Individualisme", "text": "selalu mementingkan diri sendiri sehingga tidak peduli pada orang lain." },
+                { "label": "Westernisasi", "text": "gaya hidup yang berorientasi pada budaya Barat tanpa diseleksi, misalnya meniru cara berpakaian yang bertentangan dengan norma yang berlaku." },
+                { "label": "Memudarnya gotong royong", "text": "berkurangnya solidaritas, kepedulian, dan kesetiakawanan sosial." },
+                { "label": "Lunturnya nilai keagamaan", "text": "dalam kehidupan bermasyarakat." }
+              ]
+            },
+            { "type": "heading", "level": 3, "text": "Pertahanan dan keamanan" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Agresi", "text": "Penggunaan kekuatan militer oleh negara lain yang mengancam kedaulatan, keutuhan wilayah, dan keselamatan bangsa. Bentuk terbesarnya adalah **invasi**, yaitu menyerang dan menduduki wilayah Indonesia." },
+                { "label": "Pelanggaran wilayah", "text": "Pelanggaran wilayah laut, ruang udara, dan daratan Indonesia oleh negara lain; peluang terjadinya cukup tinggi." },
+                { "label": "Pemberontakan bersenjata", "text": "Perlawanan terhadap pemerintah yang sah yang merongrong kewibawaan negara dan jalannya pemerintahan." },
+                { "label": "Sabotase dan spionase", "text": "Sabotase terhadap objek vital nasional dan instalasi strategis; spionase oleh agen rahasia untuk mencari rahasia pertahanan negara." },
+                { "label": "Terorisme", "text": "Menebarkan rasa takut yang mendalam dan menimbulkan korban tanpa mengenal perikemanusiaan." },
+                { "label": "Ancaman keamanan laut dan udara", "text": "Wilayah perairan dan udara Indonesia terbentang di jalur transportasi dunia yang padat, sehingga potensi gangguannya tinggi." },
+                { "label": "Konflik komunal", "text": "Gangguan keamanan dalam negeri antarkelompok masyarakat." }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-bn-11",
+              "pertanyaan": "Presiden Jokowi menegaskan bahwa wilayah Kepulauan Natuna merupakan teritorial Negara Kesatuan Republik Indonesia. Kepulauan tersebut beserta perairannya secara administratif termasuk dalam Kabupaten Natuna, Kepulauan Riau, yang menjadi kabupaten terluar di sebelah utara. Hal itu disampaikan Presiden saat bertemu dengan ratusan nelayan di Sentra Kelautan dan Perikanan Terpadu Selat Lampa, Natuna, Rabu, 8 Januari 2020. Oleh karena itu, tidak ada tawar-menawar terhadap kedaulatan Indonesia atas wilayahnya, termasuk wilayah Kepulauan Natuna. Berdasarkan informasi tersebut, tantangan internal yang menjadi tugas semua pihak untuk menjaga keutuhan NKRI adalah….",
+              "opsi": {
+                "A": "Meredam isu hangat konflik internal sesama masyarakat sekitar",
+                "B": "Menciptakan suasana rukun, damai, dan aman dalam masyarakat sekitar",
+                "C": "Melakukan pengawalan dan penjagaan pulau-pulau terkecil dan terluar",
+                "D": "Menjaga keamanan dan kestabilan ekonomi di lingkungan kepulauan tersebut",
+                "E": "Melakukan penguatan nilai-nilai moral dan hak asasi manusia"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Ini soal **penalaran berdasarkan narasi**, ditandai frasa \"berdasarkan informasi tersebut\". Jawaban paling tepat adalah yang didukung langsung oleh narasi." },
+                { "type": "paragraph", "text": "Narasi menekankan bahwa Natuna adalah **kabupaten terluar di sebelah utara** dan kedaulatannya tidak bisa ditawar. Jadi tugas yang relevan adalah **pengawalan dan penjagaan pulau-pulau terkecil dan terluar**." },
+                { "type": "paragraph", "text": "Opsi A, B, D, dan E adalah upaya umum yang tidak berkaitan langsung dengan kedaulatan wilayah terluar dalam narasi." }
+              ]
+            },
+            {
+              "id": "twk-bn-14",
+              "pertanyaan": "Ancaman terhadap keutuhan NKRI tidak hanya bersifat militer, tetapi juga mencakup aspek nonmiliter seperti perubahan iklim. Bagaimana peran pemerintah dalam menghadapi tantangan perubahan iklim sebagai ancaman terhadap keutuhan negara?",
+              "opsi": {
+                "A": "Dengan meningkatkan investasi dalam industri pertahanan",
+                "B": "Dengan membangun infrastruktur tanggul untuk melawan banjir",
+                "C": "Dengan meningkatkan kerja sama internasional dalam mengurangi emisi karbon",
+                "D": "Dengan memperketat regulasi terhadap penggunaan lahan",
+                "E": "Dengan menggalakkan kampanye penghijauan nasional"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Perubahan iklim adalah **isu global** yang tidak bisa diselesaikan oleh satu negara saja. Karena itu peran pemerintah yang paling tepat adalah **meningkatkan kerja sama internasional** untuk mengurangi emisi karbon, yaitu akar penyebab perubahan iklim." },
+                { "type": "paragraph", "text": "Opsi B, D, dan E adalah langkah dalam negeri yang bermanfaat, tetapi hanya menangani dampak atau sebagian kecil penyebab. Opsi A tidak berkaitan dengan perubahan iklim." },
+                { "type": "paragraph", "text": "Dalam kerangka ATHG, perubahan iklim dan cuaca termasuk **gangguan**: datang dari luar dan tidak konsepsional." }
+              ]
+            },
+            {
+              "id": "twk-bn-15",
+              "pertanyaan": "Pengaruh ideologi asing dapat menjadi hambatan terhadap ideologi Pancasila karena….",
+              "opsi": {
+                "A": "Mengancam kedaulatan dan keutuhan NKRI",
+                "B": "Meningkatkan ketidakharmonisan dalam masyarakat",
+                "C": "Memengaruhi cara pandang masyarakat",
+                "D": "Memicu ketegangan sosial",
+                "E": "Membuat Pancasila tidak relevan"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Pengaruh ideologi asing di tengah masyarakat, terutama di era globalisasi, berbahaya bagi ideologi bangsa karena dapat **memengaruhi cara pandang masyarakat**, sehingga masyarakat bisa meninggalkan Pancasila sebagai ideologi bangsa." },
+                { "type": "paragraph", "text": "Ideologi adalah kumpulan pandangan, keyakinan, dan nilai yang membentuk kerangka pemikiran, jadi yang pertama kali terdampak adalah **cara pandang**. Opsi A, B, dan D adalah dampak lanjutan, sedangkan opsi E keliru karena Pancasila tetap relevan sebagai dasar negara." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "pancasila",
       "judul": "Pancasila",
       "deskripsi": "Makna, pengamalan, dan hubungan antarsila Pancasila beserta latihan soalnya.",
