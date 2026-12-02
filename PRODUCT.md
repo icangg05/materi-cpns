@@ -26,7 +26,8 @@ Bukan platform bimbel umum. Situs ini dibuat khusus untuk dua orang, dan isinya 
 - Masuk dengan nama terdaftar (gerbang sisi klien di `assets/js/auth.js`). "Ingat saya" menyimpan sesi 3 hari, dan salah 3 kali mengunci 60 detik.
 - Alur: Beranda (hitung mundur menuju SKD + modal jadwal CPNS, kartu subtes TWK/TIU/TKP, tombol kisi-kisi; kisi-kisi tampil di modal layar penuh) → `subtes.html?id=twk|tiu|tkp` → bab → subbab → baca konten → kerjakan soal satu per satu (deret nomor gaya CAT + Sebelumnya/Berikutnya) → buka jawaban dan pembahasan. Warna nomor (dijawab/benar/kurang tepat/kunci dilihat) hanya berlaku selama halaman terbuka, tidak disimpan.
 - Materi baru datang sebagai PDF, sebagian besar tangkapan layar video kelas, yang diketik ulang menjadi blok JSON di `materi/<subtes>.json`. PDF sumber disimpan di `materi/sumber/` dan tidak ditampilkan di situs.
-- Di lokal dijalankan lewat server statis (`python3 -m http.server`) karena data dimuat dengan `fetch()`. Target hosting belum dicatat di repo.
+- Di lokal dijalankan lewat server statis (`python3 -m http.server`) karena data dimuat dengan `fetch()`. Live di Vercel: https://materi-skd.vercel.app/ (dari repo GitHub `icangg05/materi-cpns`).
+- Tautan sering dibagikan lewat WhatsApp, jadi pratinjau tautan (Open Graph: judul, deskripsi, `assets/img/og-image.png` dengan logo header) harus selalu ada. Situs tetap `noindex` karena privat; mesin pencari hanya akan melihat layar masuk.
 
 ## Capabilities and Constraints
 

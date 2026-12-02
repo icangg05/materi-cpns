@@ -72,3 +72,14 @@ Latihan soal ditampilkan satu per satu dengan deret nomor soal dan tombol Sebelu
 ## Jadwal CPNS
 
 `materi/jadwal.json` berisi daftar kegiatan (`no`, `nama`, `mulai`, `selesai` dalam format `YYYY-MM-DD`) dan `skd` = nomor kegiatan pelaksanaan SKD. Beranda menghitung mundur ke tanggal `mulai` kegiatan itu, dan status "Berlangsung" dihitung otomatis dari tanggal hari ini. Jika jadwal resmi berubah, cukup ubah tanggalnya di file ini.
+
+## Pratinjau tautan & ikon
+
+Saat tautan dibagikan (WhatsApp, Telegram, dll.), pratinjaunya diambil dari tag Open Graph di `<head>` `index.html` dan `subtes.html`:
+
+- `assets/img/og-image.png` (1200×630): logo header di atas latar biru batik. Bisa diganti PNG lain berukuran sama.
+- URL gambar dan halaman ditulis absolut ke `https://materi-skd.vercel.app/`. Jika domain berubah, ganti di kedua file HTML.
+- Ikon: `favicon.ico` dan `assets/img/logo-pns.svg` (tab browser), `apple-touch-icon.png` (layar utama iPhone), `site.webmanifest` + `assets/img/ikon-*.png` (layar utama Android).
+
+WhatsApp menyimpan pratinjau lama cukup lama. Untuk memaksa pratinjau baru, bagikan tautan dengan tambahan seperti `https://materi-skd.vercel.app/?v=2`.
+
