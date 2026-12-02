@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Materi CPNS 2026 | Kisi-Kisi & Latihan SKD</title>
+  <title>Materi SKD CPNS 2026 | Kisi-Kisi & Latihan Soal</title>
   <meta name="description" content="Rangkuman materi, latihan soal dengan pembahasan, dan jadwal SKD CPNS 2026 untuk TWK, TIU, dan TKP sesuai kisi-kisi.">
   <meta name="author" content="Ilmi Faizan">
   <!-- Situs privat untuk dua pengguna: tidak diindeks mesin pencari. Pratinjau tautan (WhatsApp, Telegram) tetap jalan. -->
@@ -13,16 +13,16 @@
 
   <!-- Pratinjau tautan saat dibagikan (Open Graph); gambar wajib URL absolut -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Materi CPNS 2026">
+  <meta property="og:site_name" content="Materi SKD CPNS 2026">
   <meta property="og:locale" content="id_ID">
-  <meta property="og:title" content="Materi CPNS 2026 | Kisi-Kisi & Latihan SKD">
+  <meta property="og:title" content="Materi SKD CPNS 2026 | Kisi-Kisi & Latihan Soal">
   <meta property="og:description" content="Rangkuman materi, latihan soal dengan pembahasan, dan jadwal SKD CPNS 2026 untuk TWK, TIU, dan TKP sesuai kisi-kisi.">
   <meta property="og:url" content="https://materi-skd.vercel.app/">
   <meta property="og:image" content="https://materi-skd.vercel.app/assets/img/og-image.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Logo Materi CPNS SKD 2026 di atas latar biru bermotif batik">
+  <meta property="og:image:alt" content="Logo dan tulisan Materi SKD CPNS 2026 di atas latar biru bermotif batik">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Ikon: tab browser, layar utama HP -->
@@ -30,7 +30,7 @@
   <link rel="icon" type="image/svg+xml" href="/assets/img/logo-pns.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="apple-mobile-web-app-title" content="Materi CPNS">
+  <meta name="apple-mobile-web-app-title" content="Materi SKD">
 
   <link rel="preload" href="assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 
@@ -42,7 +42,7 @@
   <script src="assets/js/auth.js"></script>
   <script type="module" src="assets/js/home.js"></script>
 </head>
-<body class="flex min-h-screen flex-col bg-slate-50 font-sans text-[15.3px] text-slate-800 antialiased">
+<body data-halaman="beranda" class="flex min-h-screen flex-col bg-slate-50 font-sans text-[15.3px] text-slate-800 antialiased">
   <a href="#konten" class="sr-only z-50 rounded bg-korpri-700 px-4 py-2 font-bold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Lewati ke konten</a>
 
   <header id="site-header" class="sticky top-0 z-40 min-h-[64px] border-b border-slate-200 bg-white"></header>
@@ -63,25 +63,67 @@
         </h1>
         <p class="mt-3 text-base text-korpri-100 sm:text-lg">Pilih subtes untuk mulai belajar.</p>
         <!-- Hitung mundur menuju SKD + tombol jadwal CPNS (diisi home.js dari materi/jadwal.json) -->
-        <div id="hitung-mundur" class="mt-5 empty:hidden"></div>
+        <div id="hitung-mundur" class="mt-5 empty:hidden">
+          <div class="kerangka kerangka-abu kerangka-gelap mx-auto flex w-full max-w-sm items-center gap-4 rounded border border-white/25 bg-white/10 px-4 py-3 text-left" aria-hidden="true">
+            <span class="text-4xl font-extrabold tabular-nums leading-none"><span class="sk">62</span></span>
+            <span class="min-w-0 flex-1">
+              <span class="block font-bold"><span class="sk">hari menuju SKD</span></span>
+              <span class="block text-sm"><span class="sk">Pelaksanaan SKD mulai 02 Februari 2027</span></span>
+            </span>
+            <span class="inline-flex shrink-0 items-center gap-1 text-sm font-bold"><span class="sk">Jadwal</span><span class="block h-4 w-4"></span></span>
+          </div>
+        </div>
       </div>
     </section>
 
     <section aria-labelledby="judul-pilih" class="relative mx-auto -mt-12 max-w-5xl px-4 pb-14 sm:px-6">
       <h2 id="judul-pilih" class="sr-only">Pilih subtes</h2>
+      <!-- Kerangka muat bawaan (kunjungan pertama), meniru kartu di home.js.
+           Kunjungan berikutnya memakai salinan tampilan asli: lihat assets/js/kerangka.js -->
       <div id="kartu-subtes" class="grid gap-3 sm:gap-4 md:grid-cols-3">
-        <div class="h-24 animate-pulse rounded bg-white shadow-sm md:h-44"></div>
-        <div class="h-24 animate-pulse rounded bg-white shadow-sm md:h-44"></div>
-        <div class="h-24 animate-pulse rounded bg-white shadow-sm md:h-44"></div>
+        <div class="kerangka kerangka-abu flex items-center gap-4 rounded border border-slate-200 bg-white p-4 shadow-sm sm:p-5 md:flex-col md:items-start" aria-hidden="true">
+          <span class="sk-kotak grid h-12 w-12 shrink-0 rounded"></span>
+          <span class="min-w-0 flex-1">
+            <span class="block text-lg font-bold leading-snug"><span class="sk">Tes Wawasan Kebangsaan</span></span>
+            <span class="mt-0.5 block text-sm"><span class="sk">30 soal di ujian · 2 materi · 12 latihan</span></span>
+          </span>
+          <span class="inline-flex shrink-0 items-center gap-1 text-sm font-bold md:mt-1"><span class="hidden md:inline"><span class="sk">Pelajari</span></span><span class="block h-5 w-5 md:h-4 md:w-4"></span></span>
+        </div>
+        <div class="kerangka kerangka-abu flex items-center gap-4 rounded border border-slate-200 bg-white p-4 shadow-sm sm:p-5 md:flex-col md:items-start" aria-hidden="true">
+          <span class="sk-kotak grid h-12 w-12 shrink-0 rounded"></span>
+          <span class="min-w-0 flex-1">
+            <span class="block text-lg font-bold leading-snug"><span class="sk">Tes Intelegensia Umum</span></span>
+            <span class="mt-0.5 block text-sm"><span class="sk">35 soal di ujian</span></span>
+            <span class="sk-kotak mt-1.5 inline-block rounded px-2 py-0.5 text-xs font-semibold">Segera hadir</span>
+          </span>
+          <span class="inline-flex shrink-0 items-center gap-1 text-sm font-bold md:mt-1"><span class="hidden md:inline"><span class="sk">Lihat</span></span><span class="block h-5 w-5 md:h-4 md:w-4"></span></span>
+        </div>
+        <div class="kerangka kerangka-abu flex items-center gap-4 rounded border border-slate-200 bg-white p-4 shadow-sm sm:p-5 md:flex-col md:items-start" aria-hidden="true">
+          <span class="sk-kotak grid h-12 w-12 shrink-0 rounded"></span>
+          <span class="min-w-0 flex-1">
+            <span class="block text-lg font-bold leading-snug"><span class="sk">Tes Karakteristik Pribadi</span></span>
+            <span class="mt-0.5 block text-sm"><span class="sk">45 soal di ujian</span></span>
+            <span class="sk-kotak mt-1.5 inline-block rounded px-2 py-0.5 text-xs font-semibold">Segera hadir</span>
+          </span>
+          <span class="inline-flex shrink-0 items-center gap-1 text-sm font-bold md:mt-1"><span class="hidden md:inline"><span class="sk">Lihat</span></span><span class="block h-5 w-5 md:h-4 md:w-4"></span></span>
+        </div>
       </div>
       <div id="kisi-cta" class="mt-3 sm:mt-4">
-        <div class="h-20 animate-pulse rounded bg-white shadow-sm"></div>
+        <div class="kerangka kerangka-abu flex w-full items-center gap-4 rounded border border-slate-200 bg-white p-4 text-left shadow-sm sm:p-5" aria-hidden="true">
+          <span class="sk-kotak grid h-12 w-12 shrink-0 rounded"></span>
+          <span class="min-w-0 flex-1">
+            <span class="block text-lg font-bold leading-snug"><span class="sk">Kisi-Kisi CPNS 2026</span></span>
+            <span class="mt-0.5 block text-sm"><span class="sk">110 soal · sebaran topik &amp; bentuk soal tiap subtes</span></span>
+          </span>
+          <span class="inline-flex shrink-0 items-center gap-1 text-sm font-bold"><span class="hidden sm:inline"><span class="sk">Lihat</span></span><span class="block h-5 w-5 sm:h-4 sm:w-4"></span></span>
+        </div>
       </div>
     </section>
   </main>
 
   <footer id="site-footer" class="border-t border-slate-200 bg-white"></footer>
 
+  <script src="assets/js/kerangka.js"></script>
   <script>
     if (location.protocol === 'file:') document.getElementById('peringatan-file').hidden = false;
   </script>

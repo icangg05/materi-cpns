@@ -233,11 +233,11 @@ export function renderHeader({ aktif = 'beranda', onKisi, onDaftar, kisi: tampil
 
   el.innerHTML = `
     <div class="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:gap-3 sm:px-6">
-      <a href="index.html" class="mr-auto flex items-center gap-2.5 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-korpri-400" aria-label="Materi CPNS 2026 — Beranda">
-        <img src="assets/img/logo-pns.svg" alt="" width="44" height="44" class="h-11 w-11 shrink-0">
+      <a href="index.html" class="mr-auto flex items-center gap-2.5 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-korpri-400" aria-label="Materi SKD CPNS 2026 — Beranda">
+        <img src="assets/img/logo-pns.webp" alt="" width="44" height="44" class="h-11 w-11 shrink-0">
         <span class="leading-tight">
-          <span class="block text-base font-extrabold text-korpri-900">Materi CPNS</span>
-          <span class="block text-xs font-bold tracking-wide text-emas-800">SKD 2026</span>
+          <span class="block text-base font-extrabold text-korpri-900">Materi SKD</span>
+          <span class="block text-xs font-bold tracking-wide text-emas-800">CPNS 2026</span>
         </span>
       </a>
       <nav aria-label="Subtes" class="hidden items-center gap-1 md:flex">
@@ -277,7 +277,7 @@ export function renderFooter() {
   if (!el) return;
   el.innerHTML = `
     <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-slate-600 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-      <p><span class="font-bold text-korpri-800">Materi CPNS 2026</span> · Catatan belajar mandiri untuk persiapan SKD.</p>
+      <p><span class="font-bold text-korpri-800">Materi SKD CPNS 2026</span> · Catatan belajar mandiri untuk persiapan SKD.</p>
       <p>Dikembangkan oleh <span class="font-semibold text-slate-800">Ilmi Faizan</span></p>
     </div>`;
 }
@@ -520,4 +520,115 @@ export function setupKisiModal(kisi, tautanPerSubtes = {}) {
     pilih(id);
     riwayat.buka();
   };
+}
+
+// ---------- Kerangka muat (skeleton) ----------
+// Setelah tampilan selesai dirender, simpan salinannya sebagai kerangka: markup yang sama,
+// teks dibungkus balok abu-abu, warna dinetralkan. assets/js/kerangka.js memasangnya saat
+// halaman yang sama dibuka lagi, jadi tata letak kerangka = tata letak tampilan akhir.
+export const KUNCI_KERANGKA = 'cpns2026.kerangka';
+const MAKS_KERANGKA = 12;
+const GIF_KOSONG = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+
+function warnaLatar(gaya) {
+  const m = gaya.backgroundColor.match(/[\d.]+/g);
+  if (!m) return null;
+  const [r, g, b, a = 1] = m.map(Number);
+  if (a < 0.05) return null;
+  return { r, g, b, a };
+}
+
+function salinKerangka(asal, { abu, gelap }) {
+  const salin = asal.cloneNode(true);
+  const A = [...asal.querySelectorAll('*')];
+  const B = [...salin.querySelectorAll('*')];
+  // Cukup ±1,5 layar pertama: hanya bagian itu yang terlihat selama memuat
+  const batas = asal.getBoundingClientRect().top + scrollY + innerHeight * 1.5;
+  const buang = [];
+
+  A.forEach((el, i) => {
+    const s = B[i];
+    if (el.hasAttribute('hidden')) return buang.push(s);
+    const r = el.getBoundingClientRect();
+    const tampil = r.width > 0 || r.height > 0;
+    if (tampil && r.top + scrollY > batas) return buang.push(s);
+    if (!abu) return;
+    if (el.tagName === 'IMG') {
+      // Rasio gambar asli dikunci: GIF pengganti 1×1 tidak boleh mengubah tinggi kotaknya
+      if (tampil) s.style.aspectRatio = `${r.width} / ${r.height}`;
+      s.setAttribute('src', GIF_KOSONG);
+      s.removeAttribute('srcset');
+      s.removeAttribute('loading');
+      s.classList.add('sk-kotak');
+      return;
+    }
+    const w = warnaLatar(getComputedStyle(el));
+    if (!w) return;
+    if (w.r > 245 && w.g > 245 && w.b > 245) return; // putih / nyaris putih: biarkan
+    // Elemen yang tersembunyi di lebar layar ini (mis. sidebar di HP) dianggap kecil
+    s.classList.add(!tampil || (r.height <= 64 && r.width <= 420) ? 'sk-kotak' : 'sk-latar');
+  });
+  buang.forEach((s) => s.remove());
+
+  if (abu) {
+    const jalan = document.createTreeWalker(salin, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => (n.nodeValue.trim() && !n.parentElement.closest('.sk-kotak') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
+    });
+    const teks = [];
+    while (jalan.nextNode()) teks.push(jalan.currentNode);
+    teks.forEach((n) => {
+      const sp = document.createElement('span');
+      sp.className = 'sk';
+      n.replaceWith(sp);
+      sp.appendChild(n);
+    });
+  }
+
+  // Bersihkan: tanpa id/atribut aksi (hindari bentrok), tidak bisa difokus, tersembunyi dari pembaca layar
+  salin.querySelectorAll('[id],[data-aksi],[aria-controls],[aria-labelledby],[for]').forEach((el) => {
+    ['id', 'data-aksi', 'aria-controls', 'aria-labelledby', 'for'].forEach((a) => el.removeAttribute(a));
+  });
+  [...salin.children].forEach((el) => {
+    if (abu) el.classList.add('kerangka', 'kerangka-abu');
+    if (gelap) el.classList.add('kerangka-gelap');
+    el.setAttribute('inert', '');
+    el.setAttribute('aria-hidden', 'true');
+  });
+  return salin.innerHTML;
+}
+
+/**
+ * @param {string} kunci  'beranda' | 'subtes:twk#pancasila/sila-1' | ...
+ * @param {Array<{id:string, abu?:boolean, gelap?:boolean}>} bagian  wadah yang disalin
+ *   (abu:false = salin apa adanya, mis. header & footer yang tidak bergantung data)
+ * @param {{tanpaSidebar?:boolean}} [x]  pengaturan tata letak tambahan
+ */
+export function simpanKerangka(kunci, bagian, x = {}) {
+  requestAnimationFrame(() =>
+    setTimeout(() => {
+      try {
+        const isi = {};
+        for (const { id, abu = true, gelap = false } of bagian) {
+          const el = document.getElementById(id);
+          if (el?.children.length) isi[id] = salinKerangka(el, { abu, gelap });
+        }
+        let data;
+        try {
+          data = JSON.parse(localStorage.getItem(KUNCI_KERANGKA)) || {};
+        } catch {
+          data = {};
+        }
+        data.v = 1;
+        data.item = data.item || {};
+        data.item[kunci] = { t: Date.now(), isi, x };
+        // Simpan beberapa tampilan terakhir saja
+        const urut = Object.keys(data.item).sort((a, b) => data.item[b].t - data.item[a].t);
+        urut.slice(MAKS_KERANGKA).forEach((k) => delete data.item[k]);
+        localStorage.setItem(KUNCI_KERANGKA, JSON.stringify(data));
+      } catch (e) {
+        // Kuota penuh / mode privat: kerangka bawaan tetap dipakai
+        console.warn('Kerangka tidak tersimpan', e);
+      }
+    }, 0),
+  );
 }

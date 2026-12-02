@@ -2,6 +2,7 @@
 import {
   fetchJSON, renderHeader, renderFooter, renderError, setupKisiModal, dialogBerriwayat, renderKisiSubtes,
   totalSoal, statsMateri, tautanTopik, adaIsi, aksen, esc, fmt, ICON, infoTautan, ikonYouTube, ikonDrive,
+  simpanKerangka,
 } from './core.js';
 import { renderBlocks, renderPaketSoal, bindSoal, setSemuaSoal } from './blocks.js';
 
@@ -50,7 +51,7 @@ if (!subtes) {
 
 function tampilTidakDitemukan() {
   elPita.remove();
-  document.title = 'Subtes tidak ditemukan | Materi CPNS 2026';
+  document.title = 'Subtes tidak ditemukan | Materi SKD CPNS 2026';
   elIsi.innerHTML = `
     <div class="mx-auto max-w-xl rounded border border-slate-200 bg-white p-8 text-center shadow-sm">
       <h1 class="text-2xl font-extrabold text-korpri-900">Subtes tidak ditemukan</h1>
@@ -85,6 +86,9 @@ function mulai(subtes, materi) {
   if (!adaBab) {
     elSidebar.remove();
     $('tata-letak').classList.remove('lg:grid');
+  } else {
+    // Kerangka muat lama bisa saja tanpa sidebar; kembalikan grid dua kolom
+    $('tata-letak').classList.add('lg:grid');
   }
   bindSoal(elIsi);
 
@@ -214,7 +218,7 @@ function mulai(subtes, materi) {
     const st = statsMateri(materi);
     renderPita([]);
     renderToc('ringkasan');
-    document.title = `${subtes.kode} | ${subtes.nama} · Materi CPNS 2026`;
+    document.title = `${subtes.kode} | ${subtes.nama} · Materi SKD CPNS 2026`;
 
     const chip = (teks) => `<span class="inline-flex items-center rounded bg-white px-3 py-1 text-sm font-semibold text-slate-700 ring-1 ring-slate-200">${teks}</span>`;
 
@@ -305,7 +309,7 @@ function mulai(subtes, materi) {
 
     renderPita([{ label: b.judul, href: `#${b.id}` }, { label: s.judul }]);
     renderToc(`${b.id}/${s.id}`, judulBagian);
-    document.title = `${s.judul}${s.subjudul ? ` | ${s.subjudul}` : ''} · ${subtes.kode} · Materi CPNS 2026`;
+    document.title = `${s.judul}${s.subjudul ? ` | ${s.subjudul}` : ''} · ${subtes.kode} · Materi SKD CPNS 2026`;
 
     const chip = (teks, ikon = '') => `<span class="inline-flex items-center gap-1.5 rounded bg-white px-3 py-1 text-sm font-semibold text-slate-700 ring-1 ring-slate-200">${ikon}${teks}</span>`;
 
@@ -342,7 +346,7 @@ function mulai(subtes, materi) {
         return `
           <a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" class="${kartu} items-start gap-3 p-2.5">
             <span class="relative aspect-video w-36 shrink-0 overflow-hidden rounded bg-[#0f0f0f] sm:w-44">
-              <img data-thumb src="https://i.ytimg.com/vi/${esc(idVideo)}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="absolute inset-0 h-full w-full object-cover">
+              <img data-thumb src="https://i.ytimg.com/vi_webp/${esc(idVideo)}/mqdefault.webp" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="absolute inset-0 h-full w-full object-cover">
               <span class="absolute inset-0 grid place-items-center">${ikonYouTube('h-6 w-[2.1rem] opacity-90 transition group-hover:opacity-100')}</span>
             </span>
             <span class="min-w-0 flex-1 py-0.5">
@@ -468,6 +472,21 @@ function mulai(subtes, materi) {
     }
     if (!pertama) elIsi.querySelector('h1')?.focus({ preventScroll: true });
     pertama = false;
+
+    // Simpan kerangka muat dari tampilan ini, untuk dibuka lagi nanti (assets/js/kerangka.js)
+    if (!salah) {
+      simpanKerangka(
+        `subtes:${subtes.id}#${b && s ? `${b.id}/${s.id}` : 'ringkasan'}`,
+        [
+          { id: 'site-header', abu: false },
+          { id: 'pita', gelap: true },
+          ...(adaBab ? [{ id: 'sidebar' }] : []),
+          { id: 'isi' },
+          { id: 'site-footer', abu: false },
+        ],
+        { tanpaSidebar: !adaBab },
+      );
+    }
   }
 
   window.addEventListener('hashchange', route);

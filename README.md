@@ -1,4 +1,4 @@
-# Materi CPNS 2026
+# Materi SKD CPNS 2026
 
 Website statis berisi kisi-kisi dan rangkuman materi SKD CPNS 2026 (TWK, TIU, TKP) beserta latihan soal. Stack: HTML + Tailwind CDN + vanilla JS, data di JSON.
 
@@ -63,11 +63,23 @@ Tambahkan subbab di `materi/<subtes>.json`. Gambar taruh di `materi/gambar/` (pa
 }
 ```
 
-Tipe blok lain: `quote`, `image` (`src`, `alt`, `caption`), `media` (gambar + `content` di sampingnya). Untuk soal TKP, ganti `jawaban` dengan `"skor": { "A": 5, "B": 4, … }`.
+Tipe blok lain: `quote`, `image` (`src`, `alt`, `caption`, `width`, `height`), `media` (gambar + `content` di sampingnya). Untuk soal TKP, ganti `jawaban` dengan `"skor": { "A": 5, "B": 4, … }`.
+
+**Gambar materi pakai WebP** di `materi/gambar/<bab>/`. Isi `width` dan `height` dengan ukuran asli gambar (piksel), supaya ruangnya sudah disiapkan sebelum gambar termuat dan teks di bawahnya tidak melompat. Konversi dari PNG/JPG, misalnya: `python3 -c "from PIL import Image; Image.open('a.png').convert('RGB').save('a.webp', quality=90, method=6)"`.
+
+Pengecualian format: `og-image.png`, `apple-touch-icon.png`, ikon `site.webmanifest`, dan `favicon.ico` tetap PNG/ICO karena WhatsApp, iPhone, dan Android memerlukannya.
 
 `referensi` (opsional) tampil sebagai bagian **Referensi Materi** di akhir materi. Sumbernya dikenali otomatis dari URL: tautan YouTube tampil dengan thumbnail video dan tombol merah **Tonton di YouTube**, tautan Google Drive/Docs dengan logo Drive dan tombol **Buka di Google Drive** (jenisnya, misalnya folder atau file, ikut terbaca). Tautan lain tampil netral. Tombol cepat di bawah judul subbab dibuat untuk tautan YouTube dan Drive pertama.
 
 Latihan soal ditampilkan satu per satu dengan deret nomor soal dan tombol Sebelumnya/Berikutnya. Saat dicetak, semua soal tampil berurutan.
+
+## Kerangka muat (skeleton)
+
+Selama data dimuat, halaman menampilkan kerangka dengan tata letak yang sama dengan tampilan akhir:
+
+- Setiap kali sebuah tampilan selesai dirender, salinannya disimpan sebagai kerangka (`simpanKerangka()` di `assets/js/core.js`, maksimal 12 tampilan di `localStorage`). Teks diganti balok abu-abu, warna dinetralkan, dan tidak bisa disentuh.
+- `assets/js/kerangka.js` memasang salinan itu saat tampilan yang sama dibuka lagi. Bila belum ada salinan (kunjungan pertama), dipakai kerangka bawaan: beranda di `index.html`, halaman subtes di `kerangka.js`. Kerangka bawaan meniru markup `home.js`/`subtes.js` dan data saat ini; sesuaikan bila tampilannya berubah.
+- Kerangka dihapus saat pengguna keluar (berisi nama pengguna di header).
 
 ## Jadwal CPNS
 

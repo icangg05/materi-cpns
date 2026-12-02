@@ -113,10 +113,12 @@ function renderTable(b) {
 
 function renderImage(img, { kecil = false } = {}) {
   if (!img?.src) return '';
+  // width/height (ukuran asli) menyisakan ruang sebelum gambar termuat, jadi teks di bawahnya tidak melompat
+  const ukuran = img.width && img.height ? ` width="${Number(img.width)}" height="${Number(img.height)}"` : '';
   return `
     <figure class="${kecil ? 'mx-auto w-36 sm:w-full' : 'my-6'}">
       <div class="${kecil ? 'rounded border border-slate-200 bg-white p-3 shadow-sm' : ''}">
-        <img src="${esc(img.src)}" alt="${esc(img.alt || '')}" loading="lazy" decoding="async" class="h-auto w-full ${kecil ? '' : 'rounded border border-slate-200'}">
+        <img src="${esc(img.src)}" alt="${esc(img.alt || '')}"${ukuran} loading="lazy" decoding="async" class="h-auto w-full ${kecil ? '' : 'rounded border border-slate-200'}">
       </div>
       ${img.caption ? `<figcaption class="mt-2 text-center text-xs font-medium text-slate-600">${fmt(img.caption)}</figcaption>` : ''}
     </figure>`;

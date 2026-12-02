@@ -22,7 +22,7 @@
             { "type": "quote", "text": "Ketuhanan Yang Maha Esa" },
             {
               "type": "media",
-              "image": { "src": "materi/gambar/pancasila/sila-1-bintang.png", "alt": "Lambang sila pertama: bintang emas pada perisai berlatar hitam", "caption": "Lambang bintang emas" },
+              "image": { "src": "materi/gambar/pancasila/sila-1-bintang.webp", "width": 273, "height": 300, "alt": "Lambang sila pertama: bintang emas pada perisai berlatar hitam", "caption": "Lambang bintang emas" },
               "content": [
                 { "type": "paragraph", "text": "Sila pertama dilambangkan dengan **Bintang Emas** dengan latar belakang hitam. Lambang ini bukan sekadar hiasan, melainkan memiliki makna mendalam sebagai berikut:" },
                 {
@@ -268,7 +268,7 @@
             {
               "type": "media",
               "image": {
-                "src": "materi/gambar/pancasila/sila-5-padi-kapas.png",
+                "src": "materi/gambar/pancasila/sila-5-padi-kapas.webp", "width": 200, "height": 178,
                 "alt": "Lambang sila kelima: setangkai padi dan kapas",
                 "caption": "Lambang padi & kapas"
               },

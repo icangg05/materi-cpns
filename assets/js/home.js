@@ -1,13 +1,15 @@
 // Beranda (minimal): pilihan subtes TWK/TIU/TKP + tombol kisi-kisi (modal layar penuh).
 import {
   fetchJSON, renderHeader, renderFooter, renderError, setupKisiModal,
-  totalSoal, statsMateri, tautanTopik, aksen, esc, ICON,
+  totalSoal, statsMateri, tautanTopik, aksen, esc, ICON, simpanKerangka,
 } from './core.js';
 import { setupJadwalModal, infoSKD, teksHitungMundur } from './jadwal.js';
 
 await window.cpnsAuth.ready;
 
 renderFooter();
+// Tanpa tombol Kisi-Kisi di header: beranda sudah punya kartu Kisi-Kisi sendiri
+renderHeader({ aktif: 'beranda', kisi: false });
 
 const $ = (id) => document.getElementById(id);
 
@@ -32,8 +34,6 @@ try {
   const total = kisi.subtes.reduce((n, s) => n + totalSoal(s), 0);
 
   const bukaKisi = setupKisiModal(kisi, tautanPerSubtes);
-  // Tanpa tombol Kisi-Kisi di header: beranda sudah punya kartu Kisi-Kisi sendiri
-  renderHeader({ aktif: 'beranda', kisi: false });
 
   // Materi yang gagal dimuat dibedakan dari materi yang memang belum ada
   const adaGagal = kisi.subtes.some((s) => materiOf[s.id].gagal);
@@ -107,6 +107,28 @@ try {
         <span class="inline-flex shrink-0 items-center gap-1 text-sm font-bold text-emas-300">Jadwal ${ICON.panahKanan('h-4 w-4')}</span>
       </button>`;
     $('hitung-mundur').querySelector('[data-aksi="jadwal"]').addEventListener('click', bukaJadwal);
+  } else {
+    $('hitung-mundur').innerHTML = '';
+  }
+
+  // Simpan kerangka muat dari tampilan ini (bukan keadaan gagal)
+  if (!adaGagal) {
+    simpanKerangka('beranda', [
+      { id: 'site-header', abu: false },
+      { id: 'hitung-mundur', gelap: true },
+      { id: 'kartu-subtes' },
+      { id: 'kisi-cta' },
+      { id: 'site-footer', abu: false },
+    ], {
+      // Ringkasan data per subtes untuk kerangka halaman subtes yang belum pernah dibuka
+      subtes: Object.fromEntries(kisi.subtes.map((s) => [s.id, {
+        bab: (materiOf[s.id].bab || []).length > 0,
+        nama: s.nama,
+        desk: s.deskripsi || '',
+        total: totalSoal(s),
+        topik: s.topik.length,
+      }])),
+    });
   }
 
   // Tautan lama ke index.html#kisi-kisi → buang hash-nya, lalu buka modal
@@ -117,7 +139,7 @@ try {
   }
 } catch (err) {
   console.error(err);
-  renderHeader({ aktif: 'beranda', kisi: false });
+  $('hitung-mundur').innerHTML = '';
   $('kartu-subtes').innerHTML = '';
   $('kisi-cta').innerHTML = '';
   renderError($('kartu-subtes'), err);

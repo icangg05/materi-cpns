@@ -309,6 +309,71 @@ body:has(dialog[open]) {
   border-radius: 2px;
 }
 
+/* ---------- Kerangka muat (skeleton) ---------- */
+/* Salinan tata letak tampilan akhir (lihat assets/js/kerangka.js & simpanKerangka di core.js):
+   ukuran & posisi sama persis, teks jadi balok abu-abu, warna dinetralkan, tidak bisa disentuh. */
+.kerangka {
+  animation: kerangka-denyut 1.6s ease-in-out infinite;
+  pointer-events: none;
+  user-select: none;
+}
+
+.kerangka-abu,
+.kerangka-abu * {
+  color: transparent !important;
+  text-decoration-color: transparent !important;
+}
+
+.kerangka-abu svg {
+  visibility: hidden;
+}
+
+.kerangka-abu .sk {
+  background-color: #e2e8f0; /* slate-200 */
+  border-radius: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Elemen kecil berwarna (chip, lencana, tombol, gambar): jadi kotak abu-abu utuh */
+.kerangka-abu.sk-kotak,
+.kerangka-abu .sk-kotak {
+  background-color: #e2e8f0 !important;
+  background-image: none !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: none !important;
+}
+
+.kerangka-abu.sk-kotak *,
+.kerangka-abu .sk-kotak * {
+  visibility: hidden;
+}
+
+/* Wadah besar berwarna: jadi putih bergaris tipis */
+.kerangka-abu.sk-latar,
+.kerangka-abu .sk-latar {
+  background-color: #fff !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Di atas latar biru batik (pita subtes, hitung mundur) */
+.kerangka-gelap .sk,
+.kerangka-gelap.sk-kotak,
+.kerangka-gelap .sk-kotak {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+  border-color: transparent !important;
+}
+
+.kerangka-gelap.sk-latar,
+.kerangka-gelap .sk-latar {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+@keyframes kerangka-denyut {
+  50% { opacity: 0.6; }
+}
+
 /* ---------- Aksesibilitas & cetak ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

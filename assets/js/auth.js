@@ -122,6 +122,7 @@
     keluar: function () {
       hapus(localStorage, KEY_SESI);
       hapus(sessionStorage, KEY_SESI);
+      hapus(localStorage, 'cpns2026.kerangka'); // kerangka muat memuat nama pengguna di header
       location.reload();
     },
   };
@@ -144,8 +145,8 @@
     el.innerHTML =
       '<main class="w-full max-w-sm">' +
         '<div class="mb-6 flex flex-col items-center text-center text-white">' +
-          '<img src="assets/img/logo-pns.svg" alt="Logo PNS" width="88" height="88" class="mb-4 h-[88px] w-[88px] drop-shadow">' +
-          '<h1 class="text-2xl font-extrabold">Materi CPNS 2026</h1>' +
+          '<img src="assets/img/logo-pns.webp" alt="Logo PNS" width="88" height="88" class="mb-4 h-[88px] w-[88px] drop-shadow">' +
+          '<h1 class="text-2xl font-extrabold">Materi SKD CPNS 2026</h1>' +
           '<p class="mt-2 text-sm text-korpri-100">Masukkan nama pengguna yang terdaftar untuk melanjutkan.</p>' +
         '</div>' +
         '<form id="gerbang-form" class="rounded bg-white p-6 shadow-2xl ring-1 ring-black/5" novalidate>' +
