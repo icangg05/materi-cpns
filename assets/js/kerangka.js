@@ -161,13 +161,13 @@
         '<header class="mb-8">' +
           '<h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">' + sk('Materi ' + KODE) + '</h1>' +
           '<p class="mt-2 max-w-baca leading-relaxed">' + sk((info && info.desk) || 'Mengukur pemahaman nasionalisme, bela negara, integritas, empat konsensus kebangsaan, dan Bahasa Indonesia.') + '</p>' +
-          '<div class="mt-4 flex flex-wrap gap-2">' + (adaBab ? chipR('2 dari 5 materi tersedia') + chipR('12 latihan soal') : '') + chipR(TOTAL + ' soal di ujian') + '</div>' +
+          '<div class="mt-4 flex flex-wrap gap-2">' + (adaBab ? chipR('3 dari 5 materi tersedia') + chipR('18 latihan soal') : '') + chipR(TOTAL + ' soal di ujian') + '</div>' +
           (adaBab ? '<span class="sk-kotak mt-5 inline-flex min-h-[44px] items-center gap-2 rounded px-4 py-2 text-sm font-bold">Mulai: Sila ke-1 ' + ikon('h-4 w-4') + '</span>' : '') +
         '</header>' +
         '<div class="space-y-6">' + (adaBab ? '' : tanpaBab + '</div></div>') + (!adaBab ? '' : '<section class="overflow-hidden rounded border border-slate-200 bg-white shadow-sm">' +
           '<div class="flex items-start gap-4 border-b border-slate-100 p-4 sm:p-5"><span class="sk-kotak grid h-10 w-10 shrink-0 rounded"></span><div class="min-w-0"><h2 class="text-lg font-bold">' + sk('Pancasila') + '</h2><p class="mt-0.5 text-[13.5px]">' + sk('Makna, pengamalan, dan hubungan antarsila Pancasila beserta latihan soalnya.') + '</p><p class="mt-2 text-xs font-semibold">' + sk('Kisi-kisi: ') + '<span class="rounded px-2 py-0.5 ring-1 ring-slate-200">' + sk('4 konsensus kebangsaan · ±8 soal') + '</span></p></div></div>' +
           '<ul class="divide-y divide-slate-100">' +
-            baris('Sila ke-1', 'Ketuhanan Yang Maha Esa', 7) + baris('Sila ke-2', 'Kemanusiaan yang Adil dan Beradab') + baris('Sila ke-3', 'Persatuan Indonesia') +
+            baris('Sila ke-1', 'Ketuhanan Yang Maha Esa', 7) + baris('Sila ke-2', 'Kemanusiaan yang Adil dan Beradab', 6) + baris('Sila ke-3', 'Persatuan Indonesia') +
             baris('Sila ke-4', 'Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan') + baris('Sila ke-5', 'Keadilan Sosial bagi Seluruh Rakyat Indonesia', 5) +
           '</ul>' +
         '</section></div>' +
@@ -177,7 +177,7 @@
   // Daftar materi (sidebar, mulai lg)
   var aktif = subbab ? 0 : -1;
   var tocBaris = '';
-  var lencana = ['7 soal', 'Segera hadir', 'Segera hadir', 'Segera hadir', '5 soal'];
+  var lencana = ['7 soal', '6 soal', 'Segera hadir', 'Segera hadir', '5 soal'];
   for (var i = 0; i < 5; i++) {
     tocBaris += '<li><div class="' + (i === aktif ? 'sk-kotak ' : '') + 'flex min-h-[44px] items-center justify-between gap-2 rounded px-3 py-2">' + sk('Sila ke-' + (i + 1)) + '<span class="sk-kotak shrink-0 rounded px-2 py-0.5 text-xs font-semibold">' + lencana[i] + '</span></div></li>';
   }

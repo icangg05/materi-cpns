@@ -235,8 +235,218 @@
           "judul": "Sila ke-2",
           "subjudul": "Kemanusiaan yang Adil dan Beradab",
           "lambang": "Rantai",
-          "konten": [],
-          "soal": []
+          "referensi": [
+            { "judul": "Video pembahasan Sila ke-2", "url": "https://www.youtube.com/watch?v=z29t9kFI3zA" }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Makna Filosofis Sila Kedua" },
+            { "type": "quote", "text": "Kemanusiaan yang Adil dan Beradab" },
+            {
+              "type": "media",
+              "image": { "src": "materi/gambar/pancasila/sila-2-rantai.webp", "width": 219, "height": 198, "alt": "Lambang sila kedua: rantai emas berlatar merah", "caption": "Lambang rantai emas" },
+              "content": [
+                { "type": "paragraph", "text": "Sila kedua dilambangkan dengan **Rantai Emas** dengan latar belakang merah. Lambang ini memiliki makna mendalam sebagai berikut:" },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Mata Rantai Berbentuk Persegi", "text": "Melambangkan laki-laki." },
+                    { "label": "Mata Rantai Berbentuk Lingkaran", "text": "Melambangkan perempuan." },
+                    { "label": "Keterkaitan Antarrantai", "text": "Menunjukkan bahwa setiap manusia, baik laki-laki maupun perempuan, membutuhkan satu sama lain dan harus bersatu agar menjadi kuat seperti rantai." },
+                    { "label": "Kesetaraan Martabat", "text": "Menegaskan bahwa bangsa Indonesia mengakui persamaan derajat, hak, dan kewajiban asasi setiap manusia tanpa membeda-bedakan suku, keturunan, agama, maupun status sosial." },
+                    { "label": "Nilai Universal", "text": "Sila ini menempatkan bangsa Indonesia sebagai bagian dari seluruh umat manusia di dunia (kosmopolitanisme)." }
+                  ]
+                }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Hubungan Sila 2 dan UUD 1945" },
+            { "type": "heading", "level": 3, "text": "Hubungan Secara Formal" },
+            { "type": "paragraph", "text": "Secara hukum, Sila Kedua memperoleh kedudukan konstitusional melalui **Alinea Keempat Pembukaan UUD 1945**. Sila ini menjadi landasan moral bagi negara untuk melindungi segenap bangsa Indonesia atas dasar kemanusiaan." },
+            { "type": "heading", "level": 3, "text": "Hubungan Secara Material" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Alinea Pertama Pembukaan", "text": "\"Bahwa sesungguhnya kemerdekaan itu ialah hak segala bangsa dan oleh sebab itu, maka penjajahan di atas dunia harus dihapuskan, karena tidak sesuai dengan **perikemanusiaan dan perikeadilan**.\"" },
+                { "label": "Pengakuan Hak Asasi", "text": "Kalimat ini adalah bukti nyata bahwa Indonesia menolak segala bentuk penindasan karena melanggar hakikat kemanusiaan." }
+              ]
+            },
+            { "type": "heading", "level": 3, "text": "Penjabaran dalam Batang Tubuh" },
+            { "type": "paragraph", "text": "Nilai kemanusiaan dipertegas dalam pasal-pasal yang mengatur Hak Asasi Manusia (HAM), terutama:" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Pasal 27 Ayat (1)", "text": "Kesamaan kedudukan di dalam hukum dan pemerintahan." },
+                { "label": "Pasal 28", "text": "Hak berserikat, berkumpul, dan berpendapat." },
+                { "label": "Pasal 28A", "text": "Hak untuk hidup." },
+                { "label": "Pasal 28B", "text": "Hak berkeluarga dan memiliki keturunan." },
+                { "label": "Pasal 28C", "text": "Hak mengembangkan diri dan mendapat pendidikan." },
+                { "label": "Pasal 28D", "text": "Hak atas perlindungan hukum." },
+                { "label": "Pasal 28E", "text": "Hak memeluk agama." },
+                { "label": "Pasal 28F", "text": "Hak untuk mendapatkan informasi." },
+                { "label": "Pasal 28G", "text": "Hak atas perlindungan diri dan keluarga." },
+                { "label": "Pasal 28H", "text": "Hak hidup sejahtera dan bertempat tinggal." },
+                { "label": "Pasal 28I", "text": "Hak untuk tidak disiksa dan kemerdekaan berpikir." },
+                { "label": "Pasal 28J", "text": "Wajib menghormati hak asasi manusia lain." },
+                { "label": "Pasal 34", "text": "Perlindungan terhadap fakir miskin dan anak terlantar sebagai bentuk kemanusiaan yang adil." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Butir Pengamalan Sila Kedua" },
+            {
+              "type": "table",
+              "columns": ["No", "Butir Pengamalan", "Contoh Implementasi dalam Kehidupan"],
+              "rows": [
+                ["1", "Mengakui dan memperlakukan manusia sesuai dengan harkat dan martabatnya sebagai makhluk Tuhan Yang Maha Esa.", "Tidak merendahkan orang lain karena status sosialnya dan menghargai hak asasi setiap individu tanpa terkecuali."],
+                ["2", "Mengakui persamaan derajat, persamaan hak, dan kewajiban asasi setiap manusia, tanpa membeda-bedakan suku, keturunan, agama, kepercayaan, jenis kelamin, kedudukan sosial, warna kulit, dan sebagainya.", "Memberikan pelayanan publik yang sama rata kepada semua warga negara tanpa praktik diskriminasi atau nepotisme."],
+                ["3", "Mengembangkan sikap saling mencintai sesama manusia.", "Membantu orang lain yang sedang dalam kesulitan atas dasar empati dan kasih sayang, bukan karena pamrih."],
+                ["4", "Mengembangkan sikap saling tenggang rasa dan tepa selira.", "Menjaga perasaan orang lain dengan tidak berbuat gaduh saat tetangga sedang beribadah atau sedang berduka."],
+                ["5", "Mengembangkan sikap tidak semena-mena terhadap orang lain.", "Seorang atasan yang tidak memberikan beban kerja di luar batas kemampuan atau menghukum bawahan secara kasar."],
+                ["6", "Menjunjung tinggi nilai-nilai kemanusiaan.", "Turut serta dalam aksi perlindungan hak asasi manusia dan menolak segala bentuk kekerasan fisik maupun verbal."],
+                ["7", "Gemar melakukan kegiatan kemanusiaan.", "Menjadi relawan dalam penanggulangan bencana alam, melakukan donor darah, atau menyantuni anak yatim."],
+                ["8", "Berani membela kebenaran dan keadilan.", "Menjadi saksi yang jujur dalam persidangan atau berani menegur tindakan perundungan (*bullying*) yang terjadi di lingkungan sekitar."],
+                ["9", "Bangsa Indonesia merasa dirinya sebagai bagian dari seluruh umat manusia.", "Memiliki rasa solidaritas terhadap penderitaan bangsa lain, misalnya membantu korban konflik kemanusiaan di luar negeri."],
+                ["10", "Mengembangkan sikap hormat-menghormati dan bekerja sama dengan bangsa lain.", "Menghargai budaya asing yang masuk ke Indonesia selama tidak bertentangan dengan norma, serta menjalin kerja sama internasional yang sehat."]
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Catatan Penting",
+              "content": [
+                { "type": "paragraph", "text": "Sila kedua berisi tentang hubungan personal antarmanusia. Dengan demikian, implementasi sila kedua lebih menekankan hubungan sesama manusia sebagai makhluk ciptaan Tuhan yang memiliki hak dasar (HAM) yang sama." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Hubungan Kausalitas Sila 2 dan Sila Lain" },
+            {
+              "type": "table",
+              "columns": ["Hubungan Sila", "Makna Hubungan (Kausalitas)", "Contoh Implementasi"],
+              "rows": [
+                ["Sila 2 & Sila 1", "Nilai kemanusiaan adalah bentuk nyata dari pengabdian kepada Tuhan. Manusia dihormati karena ia adalah makhluk ciptaan Tuhan Yang Maha Esa.", "Melakukan aksi kemanusiaan (donor darah atau santunan) sebagai bentuk ibadah dan syukur kepada Tuhan."],
+                ["Sila 2 & Sila 3", "Persatuan bangsa hanya bisa terwujud jika setiap individu saling memanusiakan dan menghargai perbedaan tanpa diskriminasi.", "Tidak melakukan perundungan (*bullying*) terhadap teman yang berbeda suku agar kerukunan dan persatuan tetap terjaga."],
+                ["Sila 2 & Sila 4", "Praktik demokrasi dan musyawarah harus dilakukan dengan cara yang beradab dan menjunjung tinggi martabat orang lain.", "Menghargai pendapat orang lain dalam rapat dan tidak menyerang secara pribadi (*ad hominem*) saat berbeda argumen."],
+                ["Sila 2 & Sila 5", "Keadilan sosial merupakan muara dari sikap kemanusiaan. Hak individu harus dipenuhi agar keadilan bagi seluruh rakyat tercipta.", "Memberikan upah yang layak dan perlakuan yang adil kepada karyawan/pekerja sesuai dengan beban kerjanya."]
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Catatan Penting",
+              "content": [
+                { "type": "paragraph", "text": "Sila ke-2 berfungsi sebagai jembatan moral yang memastikan setiap sila lain dijalankan dengan menghormati martabat manusia. Tanpa kemanusiaan yang adil dan beradab, sila-sila lain bisa kehilangan ruhnya karena tidak berpihak pada manusia sebagai subjek utama." }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-sila2-01",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Perhatikan pengamalan nilai-nilai Pancasila berikut ini:" },
+                { "type": "list", "ordered": true, "items": ["Mengakui dan memperlakukan manusia sesuai dengan harkat dan martabatnya sebagai makhluk Tuhan Yang Maha Esa", "Suka memberi pertolongan kepada orang lain agar dapat berdiri sendiri", "Mengembangkan sikap saling mencintai sesama manusia", "Menjaga keseimbangan antara hak dan kewajiban", "Mengembangkan sikap saling tenggang rasa dan tepa selira", "Menghormati hak orang lain", "Menjunjung tinggi nilai-nilai kemanusiaan", "Mengembangkan sikap tidak semena-mena terhadap orang lain"] },
+                { "type": "paragraph", "text": "Yang merupakan pengamalan sila kedua Pancasila adalah nomor…." }
+              ],
+              "opsi": {
+                "A": "1, 2, 5, 7, dan 8",
+                "B": "1, 2, 3, 7, dan 8",
+                "C": "1, 3, 5, 7, dan 8",
+                "D": "1, 3, 5, 6, dan 8",
+                "E": "2, 3, 5, 6, dan 8"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Cocokkan setiap pernyataan dengan butir pengamalan Pancasila:" },
+                { "type": "list", "ordered": true, "items": ["Mengakui dan memperlakukan manusia sesuai dengan harkat dan martabatnya… (**Sila ke-2, butir 1**)", "Suka memberi pertolongan kepada orang lain agar dapat berdiri sendiri (**Sila ke-5, butir 5**). *Sering terkecoh sebagai Sila 2, padahal termasuk keadilan sosial.*", "Mengembangkan sikap saling mencintai sesama manusia (**Sila ke-2, butir 3**)", "Menjaga keseimbangan antara hak dan kewajiban (**Sila ke-5, butir 3**)", "Mengembangkan sikap saling tenggang rasa dan tepa selira (**Sila ke-2, butir 4**)", "Menghormati hak orang lain (**Sila ke-5, butir 4**)", "Menjunjung tinggi nilai-nilai kemanusiaan (**Sila ke-2, butir 6**)", "Mengembangkan sikap tidak semena-mena terhadap orang lain (**Sila ke-2, butir 5**)"] },
+                { "type": "paragraph", "text": "Pernyataan yang termasuk Sila ke-2 adalah nomor **1, 3, 5, 7, dan 8**." }
+              ]
+            },
+            {
+              "id": "twk-sila2-02",
+              "pertanyaan": "Banyak korban musibah longsor yang terjadi di Indonesia mendorong kita untuk bersatu dan saling menolong. Jika dilihat dari nilai-nilai Pancasila, apa dampak utama jika kita tidak membantu korban bencana tersebut?",
+              "opsi": {
+                "A": "Menurunnya semangat gotong royong dalam masyarakat.",
+                "B": "Korban longsor akan kesulitan mendapatkan bantuan yang mereka butuhkan.",
+                "C": "Menurunnya rasa kemanusiaan dalam masyarakat.",
+                "D": "Meningkatkan ketegangan sosial di masyarakat.",
+                "E": "Menurunnya rasa kepedulian terhadap sesama."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Membantu korban bencana adalah aksi nyata dari nilai kemanusiaan. Jika masyarakat mulai abai terhadap penderitaan sesama, maka fondasi moral **\"kemanusiaan\"** dalam kehidupan berbangsa akan luntur atau menurun." }
+              ]
+            },
+            {
+              "id": "twk-sila2-03",
+              "pertanyaan": "Pasal 28 UUD 1945 memberikan jaminan kemerdekaan berserikat, berkumpul, dan mengeluarkan pendapat yang diatur dengan undang-undang. Makna sila kedua Pancasila dalam perlakuan terhadap warga negara di dalam mengeluarkan pendapat berdasarkan Pasal 28 UUD NRI Tahun 1945 adalah….",
+              "opsi": {
+                "A": "Siapa saja yang tinggal di Indonesia dapat mengeluarkan pendapat di mana dan kapan pun sesuai prosedur yang benar",
+                "B": "Setiap orang yang memiliki domisili di Indonesia dapat mengeluarkan pendapat di mana dan kapan pun sesuai prosedur yang berlaku",
+                "C": "Warga negara dapat menyampaikan pendapatnya di mana dan kapan pun sesuai prosedur yang benar",
+                "D": "Warga negara hanya boleh mengeluarkan pendapatnya di mana dan kapan pun jika sesuai dengan prosedur musyawarah",
+                "E": "Warga negara dapat menyampaikan pendapatnya di mana dan kapan pun sesuai dengan kehendaknya"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Pasal 28 UUD 1945 berbunyi: \"Kemerdekaan berserikat dan berkumpul, mengeluarkan pikiran dengan lisan dan tulisan dan sebagainya ditetapkan dengan undang-undang.\" Pasal ini adalah pasal asli (sebelum amandemen) di bawah Bab X tentang **Warga Negara**, sehingga merujuk pada hak warga negara. Berbeda dengan pasal-pasal HAM hasil amandemen (28A–28J) yang memakai frasa \"setiap orang\". Oleh karena itu, pilihan dengan subjek \"siapa saja\" atau \"setiap orang\" kurang tepat untuk memaknai Pasal 28." },
+                { "type": "paragraph", "text": "Nilai \"Kemanusiaan yang Adil dan Beradab\" mengakui bahwa manusia memiliki hak untuk berpendapat sebagai bentuk martabatnya. Namun, kata **\"Beradab\"** menekankan bahwa kebebasan tersebut tidak bersifat anarki. Kebebasan harus dilaksanakan dengan menghormati hak orang lain dan mengikuti tata cara atau prosedur yang benar sesuai regulasi yang berlaku." }
+              ]
+            },
+            {
+              "id": "twk-sila2-04",
+              "pertanyaan": "Indonesia adalah negara majemuk yang memiliki keberagaman. Kemajemukan ini bisa menimbulkan perpecahan sehingga rentan mengakibatkan tergerusnya nilai-nilai persatuan dalam Pancasila sila ketiga. Agar nilai persatuan tetap terjaga, sikap yang harus ditunjukkan sesuai dengan pengamalan Pancasila sila kedua adalah….",
+              "opsi": {
+                "A": "Menghargai dan menghormati keberagaman sesuai semboyan Bhinneka Tunggal Ika",
+                "B": "Mendahulukan kepentingan bangsa dan negara di atas kepentingan pribadi",
+                "C": "Mendahulukan kepentingan bersama di atas kepentingan pribadi dan golongan",
+                "D": "Mengakui persamaan derajat dan martabat",
+                "E": "Berperilaku adil terhadap orang lain"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Nilai kemanusiaan (Sila Kedua) menjadi fondasi bagi terciptanya persatuan (Sila Ketiga). Agar persatuan di tengah keberagaman tetap terjaga, sikap yang mencerminkan pengamalan Sila Kedua (Kemanusiaan yang Adil dan Beradab) antara lain:" },
+                {
+                  "type": "list",
+                  "ordered": true,
+                  "items": [
+                    { "label": "Mengakui Persamaan Derajat", "text": "Memperlakukan setiap orang sebagai sesama manusia yang memiliki martabat, hak, dan kewajiban yang sama, tanpa membeda-bedakan suku, keturunan, agama, kepercayaan, jenis kelamin, kedudukan sosial, atau warna kulit." },
+                    { "label": "Mengembangkan Sikap Tenggang Rasa", "text": "Melatih empati dan sikap tepa selira (menjaga perasaan orang lain) agar tidak melakukan tindakan yang dapat menyinggung atau menyakiti kelompok lain dalam masyarakat majemuk." },
+                    { "label": "Menjunjung Tinggi Nilai Kemanusiaan", "text": "Aktif dalam kegiatan kemanusiaan, seperti membantu korban bencana alam atau warga yang kesusahan tanpa melihat latar belakang identitas mereka." },
+                    { "label": "Berani Membela Kebenaran dan Keadilan", "text": "Mengedepankan objektivitas dan keadilan dalam menyikapi konflik, sehingga tidak terjadi diskriminasi yang dapat memicu perpecahan." },
+                    { "label": "Saling Mencintai Sesama Manusia", "text": "Menumbuhkan rasa kasih sayang antarwarga negara sehingga tercipta ikatan batin yang kuat meskipun berbeda latar belakang budaya." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Opsi A, B, dan C adalah pengamalan Sila Ketiga (persatuan), sedangkan E lebih dekat dengan Sila Kelima (sikap adil terhadap sesama)." }
+              ]
+            },
+            {
+              "id": "twk-sila2-05",
+              "pertanyaan": "Dalam geopolitik dunia, Indonesia menganut prinsip politik luar negeri bebas aktif. Misalnya, dalam konflik Rusia dan Ukraina, Indonesia tidak bergabung dengan blok mana pun, tetapi mendorong dialog damai (Presiden Joko Widodo mengunjungi Kyiv dan Moskow pada 2022) serta mengirim bantuan kemanusiaan bagi korban konflik. Politik bebas aktif yang dianut Indonesia sesuai dengan nilai dasar sila kedua karena….",
+              "opsi": {
+                "A": "Bangsa Indonesia mengakui bahwa setiap bangsa memiliki derajat yang sama untuk menentukan nasib negaranya sendiri",
+                "B": "Bangsa Indonesia adalah bangsa yang religius sehingga wajib membantu sesama manusia yang tertindas",
+                "C": "Bangsa Indonesia merasa dirinya sebagai bagian dari seluruh umat manusia",
+                "D": "Bangsa Indonesia ingin menjaga stabilitas keamanan internasional demi kepentingan nasional",
+                "E": "Bangsa Indonesia ingin menciptakan ketertiban dunia berdasarkan perdamaian abadi"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Sila kedua Pancasila berbunyi \"Kemanusiaan yang adil dan beradab\". Nilai dasar sila ini menekankan bahwa bangsa Indonesia memandang dirinya sebagai bagian dari umat manusia secara universal, sesuai butir 9: **\"Bangsa Indonesia merasa dirinya sebagai bagian dari seluruh umat manusia.\"**" },
+                { "type": "paragraph", "text": "Oleh karena itu, dalam politik bebas aktif, Indonesia tidak sekadar menjaga kepentingan nasional, tetapi juga berperan aktif menciptakan perdamaian dunia, menolak penindasan, dan memberikan bantuan kemanusiaan kepada korban konflik. Dengan tidak memihak blok mana pun dan memilih jalan diplomasi, Indonesia menunjukkan solidaritas kemanusiaan. Opsi E mengutip tujuan negara dalam Alinea Keempat Pembukaan UUD 1945, bukan nilai dasar sila kedua." }
+              ]
+            },
+            {
+              "id": "twk-sila2-06",
+              "pertanyaan": "Saat ini sering terjadi eksploitasi anak di bawah umur. Salah satu contohnya adalah meminta anak untuk mengemis atau mengamen agar dapat membantu perekonomian keluarga. Fenomena tersebut bertentangan dengan sila kedua karena….",
+              "opsi": {
+                "A": "Melanggar hukum dan aturan yang berlaku",
+                "B": "Tidak mencerminkan sikap kasih sayang kepada anak",
+                "C": "Tidak mencerminkan sikap mencintai anak",
+                "D": "Melanggar hak asasi anak",
+                "E": "Melanggar etika dan moral di masyarakat"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Eksploitasi anak untuk mengemis atau mengamen bertentangan dengan Sila Kedua karena inti sila ini adalah pengakuan terhadap **martabat manusia** dan **hak asasi manusia (HAM)**. Sila kedua menuntut kita memperlakukan manusia sesuai dengan harkat dan martabatnya sebagai makhluk Tuhan." },
+                { "type": "paragraph", "text": "Mengeksploitasi anak untuk kepentingan ekonomi berarti menjadikan anak sebagai \"alat\" atau \"objek\" produksi, bukan sebagai manusia yang harus dilindungi hak hidup dan hak tumbuh kembangnya. Setiap anak memiliki hak dasar untuk mendapatkan pendidikan, perlindungan, dan waktu bermain. Memaksa mereka bekerja di jalanan secara langsung merampas hak-hak tersebut. Kata \"Adil\" berarti memberikan apa yang menjadi haknya, dan \"Beradab\" berarti memperlakukan sesama dengan cara yang manusiawi. Eksploitasi tidak adil dan tidak beradab karena memanfaatkan kerentanan anak." }
+              ]
+            }
+          ]
         },
         {
           "id": "sila-3",
