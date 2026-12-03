@@ -21,6 +21,43 @@ const LABEL_SEMUA = {
   tutup: `${ICON.mataTutup('h-4 w-4 shrink-0')}<span>Sembunyikan semua pembahasan</span>`,
 };
 
+// ---------- Posisi gulir daftar materi ----------
+// Daftar materi digambar ulang tiap pindah bagian. Supaya tidak melompat ke atas, menu yang
+// diklik dijaga di posisi layar yang sama seperti saat diklik. Bila menu aktif tidak terlihat
+// (baru membuka halaman, atau pindah lewat tombol Berikutnya), daftar digulir sampai menu itu
+// berada di sepertiga atas wadahnya. Drawer yang tertutup diatur saat dibuka.
+const gulirToc = new WeakMap(); // wadah → { atas, jangkar: { href, t } | null }
+const keadaanToc = (w) => {
+  if (!gulirToc.has(w)) gulirToc.set(w, { atas: 0, jangkar: null });
+  return gulirToc.get(w);
+};
+const tampil = (el) => el.getClientRects().length > 0;
+
+function pantauGulirToc(w) {
+  w.addEventListener('scroll', () => tampil(w) && (keadaanToc(w).atas = w.scrollTop), { passive: true });
+}
+
+// Catat posisi menu yang diklik (fase capture: sebelum dialog/routing bereaksi)
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  const w = a?.closest('[data-toc-gulir]');
+  if (w) keadaanToc(w).jangkar = { href: a.getAttribute('href'), t: a.getBoundingClientRect().top - w.getBoundingClientRect().top };
+}, true);
+
+function posisikanToc(w) {
+  if (!tampil(w)) return;
+  const k = keadaanToc(w);
+  w.scrollTop = k.atas;
+  const aktif = w.querySelector('a[aria-current="page"]');
+  if (aktif) {
+    const t = aktif.getBoundingClientRect().top - w.getBoundingClientRect().top;
+    if (k.jangkar?.href === aktif.getAttribute('href')) w.scrollTop += t - k.jangkar.t;
+    else if (t < 0 || t + aktif.offsetHeight > w.clientHeight) w.scrollTop += t - w.clientHeight / 3;
+  }
+  k.jangkar = null;
+  k.atas = w.scrollTop;
+}
+
 renderFooter();
 
 let kisi;
@@ -101,7 +138,7 @@ function mulai(subtes, materi) {
   // Urutan datar semua subbab mengikuti kisi-kisi (untuk navigasi Sebelumnya/Berikutnya)
   const urutan = struktur.urutan.flatMap((e) => (e.bab.subbab || []).map((s) => ({ bab: e.bab, sub: s })));
 
-  // Subbab pertama yang sudah berisi (tujuan tombol "Mulai")
+  // Subbab pertama yang sudah berisi (tujuan tombol "Materi pertama")
   const pertamaIsi = urutan.find((u) => adaIsi(u.sub));
 
   const modalKisi = setupKisiModal(kisi, { [subtes.id]: materi });
@@ -178,9 +215,11 @@ function mulai(subtes, materi) {
   }
 
   // ---------- Daftar materi (sidebar & drawer) ----------
-  // Dikelompokkan per poin kisi-kisi; poin yang belum punya materi tetap tampil (Segera hadir)
-  // agar urutan belajarnya sama dengan kisi-kisi. Tiap bab bisa dibuka-tutup: awalnya tertutup
-  // (hanya judul bab yang tampil), kecuali bab yang sedang dibaca, yang terbuka dan disorot.
+  // Dikelompokkan per poin kisi-kisi, dipisah garis tipis horizontal; poin yang belum punya materi
+  // tetap tampil (Segera hadir) agar urutannya sama dengan kisi-kisi. Hierarki ditunjukkan lewat
+  // jorokan saja: subbab sejajar dengan nama poin/bab di atasnya. Tiap bab bisa dibuka-tutup:
+  // awalnya tertutup, kecuali bab yang sedang dibaca. Hanya subbab yang sedang dibaca yang disorot
+  // (blok biru), dengan daftar bagian halamannya menempel di bawahnya.
   // Bab yang dibuka/ditutup sendiri oleh pengguna diingat selama halaman terbuka.
   const tocBuka = new Map(); // id bab → terbuka?
   document.addEventListener('click', (e) => {
@@ -204,16 +243,17 @@ function mulai(subtes, materi) {
         : nSoal
           ? `<span class="shrink-0 text-xs tabular-nums ${on ? 'text-korpri-100' : 'text-slate-600'}">${nSoal} soal</span>`
           : '';
-      const sub = on && judulBagian.length
-        ? `<ul role="list" class="mb-2 ml-3 mt-1 space-y-0.5 border-l-2 border-emas-300 pl-3">
+      const bagian = on && judulBagian.length > 0;
+      const sub = bagian
+        ? `<ul role="list" class="rounded-b bg-korpri-50 p-1">
             ${judulBagian
-              .map((h) => `<li><button type="button" data-lompat="${esc(h.id)}" class="flex min-h-[44px] w-full items-center rounded px-2 py-2 text-left text-sm leading-snug text-slate-700 hover:bg-slate-100 hover:text-korpri-800">${esc(h.text)}</button></li>`)
+              .map((h) => `<li><button type="button" data-lompat="${esc(h.id)}" class="flex min-h-[44px] w-full items-start gap-2.5 rounded px-2.5 py-2.5 text-left text-[13px] leading-snug text-slate-700 transition hover:bg-white hover:text-korpri-900"><span class="mt-[0.45em] h-1.5 w-1.5 shrink-0 rounded-full bg-emas-500" aria-hidden="true"></span><span class="min-w-0">${esc(h.text)}</span></button></li>`)
               .join('')}
           </ul>`
         : '';
       return `
         <li>
-          <a href="#${key}" class="flex min-h-[44px] items-center justify-between gap-3 rounded px-3 py-2 leading-snug transition ${on ? 'bg-korpri-700 font-bold text-white' : isi ? 'text-slate-800 hover:bg-slate-100' : 'text-slate-600 hover:bg-slate-100'}" ${on ? 'aria-current="page"' : ''}>
+          <a href="#${key}" class="flex min-h-[44px] items-center justify-between gap-3 px-3 py-2 leading-snug transition ${bagian ? 'rounded-t' : 'rounded'} ${on ? 'bg-korpri-700 font-semibold text-white' : isi ? 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' : 'text-slate-600 hover:bg-slate-100'}" ${on ? 'aria-current="page"' : ''}>
             <span class="min-w-0">${esc(s.judul)}</span>${badge}
           </a>${sub}
         </li>`;
@@ -222,7 +262,8 @@ function mulai(subtes, materi) {
     // Ubin nomor poin kisi-kisi; abu-abu bila poinnya belum punya materi
     const ubinPoin = (no, ada) => `<span class="grid h-6 w-6 shrink-0 place-items-center rounded text-xs font-bold tabular-nums ${ada ? 'bg-korpri-700 text-emas-300' : 'bg-slate-200 text-slate-700'}" aria-hidden="true">${no}</span>`;
 
-    // Poin tunggal (lihat strukturKisi): baris bab memakai lencana nomor poin, bukan kode "1.1"
+    // Poin tunggal (lihat strukturKisi): baris bab memakai ubin nomor poin, bukan kode "1.1".
+    // Daftar subbab menjorok pl-8 sehingga teksnya sejajar dengan nama bab (setelah ubin/kode).
     const grupBab = ({ bab: b, kode, poin }) => {
       const tunggal = poin?.tunggal;
       const aktif = b.id === babAktif;
@@ -230,50 +271,60 @@ function mulai(subtes, materi) {
       const n = (b.subbab || []).length;
       return `
       <details class="toc-bab group" data-bab="${esc(b.id)}" ${buka ? 'open' : ''}>
-        <summary class="flex min-h-[44px] cursor-pointer items-center gap-2 rounded px-3 py-2 font-bold leading-snug transition focus:outline-none focus-visible:ring-2 focus-visible:ring-korpri-400 ${aktif ? 'bg-korpri-50 text-korpri-900 hover:bg-korpri-100' : 'text-slate-900 hover:bg-slate-100'}">
+        <summary class="flex min-h-[44px] cursor-pointer items-center gap-2 rounded px-3 py-2 font-bold leading-snug transition hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-korpri-400 ${aktif ? 'text-korpri-900' : 'text-slate-900'}">
           ${tunggal
             ? ubinPoin(poin.no, true)
-            : kode ? `<span class="tabular-nums text-korpri-600">${kode}</span>` : ''}
-          <span class="min-w-0 flex-1">${tunggal ? `<span class="sr-only">Poin ${poin.no} kisi-kisi: </span>` : ''}${esc(b.judul)}${aktif ? '<span class="sr-only"> (sedang dibaca)</span>' : ''}</span>
-          <span class="shrink-0 text-xs font-semibold text-slate-600">${n} subbab</span>
+            : kode ? `<span class="min-w-6 shrink-0 text-xs font-bold tabular-nums text-slate-500">${kode}</span>` : ''}
+          <span class="min-w-0 flex-1">${tunggal ? `<span class="sr-only">Poin ${poin.no} kisi-kisi: </span>` : kode ? `<span class="sr-only">Materi ${esc(kode)}: </span>` : ''}${esc(b.judul)}${aktif ? '<span class="sr-only"> (sedang dibaca)</span>' : ''}</span>
+          <span class="shrink-0 text-xs font-normal text-slate-600">${n} subbab</span>
           ${ICON.chevronBawah('h-4 w-4 shrink-0 text-slate-500 transition-transform duration-200 group-open:rotate-180')}
         </summary>
-        <ul role="list" class="mt-1 space-y-0.5 border-l border-slate-200 pl-2">
+        <ul role="list" class="mt-0.5 space-y-0.5 pb-1 pl-8">
           ${(b.subbab || []).map((s) => itemSub(b, s)).join('')}
         </ul>
       </details>`;
     };
 
     // Semua poin memakai baris yang sama (ubin nomor + nama tebal), apa pun jumlah babnya. Poin
-    // dengan beberapa bab menaruh baris babnya di bawah, menjorok dengan garis kiri.
+    // dengan beberapa bab (mis. 4 konsensus) menaruh baris babnya di bawah, menjorok sejajar nama poin.
     const labelPoin = (no, nama, ada) => `
       <p class="flex min-h-[44px] items-center gap-2 px-3 py-2 font-bold leading-snug ${ada ? 'text-slate-900' : 'text-slate-600'}">
         ${no ? ubinPoin(no, ada) : ''}
         <span class="min-w-0 flex-1">${no ? `<span class="sr-only">Poin ${no} kisi-kisi: </span>` : ''}${esc(nama)}</span>
         ${ada ? '' : '<span class="shrink-0 text-xs font-normal text-slate-600">Segera hadir</span>'}
       </p>`;
-    const anakPoin = (daftar) => `<div class="ml-6 space-y-1 border-l border-slate-200 pl-1.5">${daftar.map(grupBab).join('')}</div>`;
+    const anakPoin = (daftar) => `<div class="space-y-0.5 pl-8">${daftar.map(grupBab).join('')}</div>`;
 
     const grupPoin = (p) => p.tunggal
-      ? `<div>${grupBab(p.bab[0])}</div>`
+      ? `<div class="py-1.5">${grupBab(p.bab[0])}</div>`
       : p.bab.length
-      ? `<div>${labelPoin(p.no, p.topik.nama, true)}${anakPoin(p.bab)}</div>`
-      : `<div>${labelPoin(p.no, p.topik.nama, false)}</div>`;
+      ? `<div class="py-1.5">${labelPoin(p.no, p.topik.nama, true)}${anakPoin(p.bab)}</div>`
+      : `<div class="py-1.5">${labelPoin(p.no, p.topik.nama, false)}</div>`;
 
     return `
-      <nav aria-label="Daftar materi ${esc(subtes.kode)}" class="space-y-2 text-[13.5px]">
-        <a href="#ringkasan" class="flex min-h-[44px] items-center gap-2 rounded px-3 py-2 font-semibold transition ${ringkasanOn ? 'bg-korpri-700 text-white' : 'text-slate-700 hover:bg-slate-100'}" ${ringkasanOn ? 'aria-current="page"' : ''}>
-          ${ICON.rumah('h-4 w-4')} Ringkasan ${esc(subtes.kode)}
-        </a>
+      <nav aria-label="Daftar materi ${esc(subtes.kode)}" class="divide-y divide-slate-200 text-[13.5px]">
+        <div class="pb-1.5">
+          <a href="#ringkasan" class="flex min-h-[44px] items-center gap-2 rounded px-3 py-2 font-semibold transition ${ringkasanOn ? 'bg-korpri-700 text-white' : 'text-slate-700 hover:bg-slate-100'}" ${ringkasanOn ? 'aria-current="page"' : ''}>
+            <span class="grid w-6 shrink-0 place-items-center">${ICON.rumah('h-4 w-4')}</span>Ringkasan ${esc(subtes.kode)}
+          </a>
+        </div>
         ${struktur.poin.map(grupPoin).join('')}
-        ${struktur.lain.length ? `<div>${labelPoin(0, 'Materi lainnya', true)}${anakPoin(struktur.lain)}</div>` : ''}
+        ${struktur.lain.length ? `<div class="py-1.5">${labelPoin(0, 'Materi lainnya', true)}${anakPoin(struktur.lain)}</div>` : ''}
       </nav>`;
   }
 
+  // Wadah gulir sidebar dibuat sekali (bukan tiap render) supaya posisi gulirnya tidak hilang
+  let tocWadah = null;
   function renderToc(aktifKey, judulBagian) {
     if (!adaBab) return;
     const html = tocHTML(aktifKey, judulBagian);
-    elSidebar.innerHTML = `<div class="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pb-6 pr-1">${html}</div>`;
+    if (!tocWadah) {
+      elSidebar.innerHTML = '<div data-toc-gulir class="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto overscroll-contain pb-6 pr-1"></div>';
+      tocWadah = elSidebar.firstElementChild;
+      pantauGulirToc(tocWadah);
+    }
+    tocWadah.innerHTML = html;
+    posisikanToc(tocWadah);
     drawer.isi(html);
   }
 
@@ -394,7 +445,7 @@ function mulai(subtes, materi) {
         <h1 class="text-[1.575rem] font-extrabold leading-tight tracking-tight text-korpri-900 focus:outline-none sm:text-4xl" tabindex="-1">Materi ${esc(subtes.kode)}</h1>
         <p class="mt-2 max-w-baca leading-relaxed text-slate-700">${esc(subtes.deskripsi)}</p>
         ${adaBab ? `<p class="mt-3 text-sm leading-relaxed text-slate-600">${statistik}</p>` : ''}
-        ${pertamaIsi ? `<a href="#${esc(pertamaIsi.bab.id)}/${esc(pertamaIsi.sub.id)}" class="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded bg-korpri-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-korpri-800 focus:outline-none focus-visible:ring-4 focus-visible:ring-korpri-300">Mulai: ${esc(pertamaIsi.sub.judul)} ${ICON.panahKanan('h-4 w-4')}</a>` : ''}
+        ${pertamaIsi ? `<a href="#${esc(pertamaIsi.bab.id)}/${esc(pertamaIsi.sub.id)}" class="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded bg-korpri-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-korpri-800 focus:outline-none focus-visible:ring-4 focus-visible:ring-korpri-300">Materi pertama ${ICON.panahKanan('h-4 w-4')}</a>` : ''}
       </header>
       ${adaBab ? daftarPoin : `<div class="space-y-6">${kosong}</div>`}`;
 
@@ -641,7 +692,7 @@ function buatDrawer() {
         <p id="drawer-judul" class="text-base font-extrabold text-korpri-900">Daftar Materi</p>
         <button type="button" data-tutup class="grid h-11 w-11 place-items-center rounded text-slate-600 hover:bg-slate-100 hover:text-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-korpri-400" aria-label="Tutup daftar materi">${ICON.tutup()}</button>
       </div>
-      <div class="drawer-isi flex-1 overflow-y-auto overscroll-contain p-3 pb-[max(1rem,env(safe-area-inset-bottom))]"></div>
+      <div class="drawer-isi flex-1 overflow-y-auto overscroll-contain p-3 pb-[max(1rem,env(safe-area-inset-bottom))]" data-toc-gulir></div>
     </div>`;
   document.body.appendChild(dlg);
   dlg.querySelector('[data-tutup]').addEventListener('click', () => dlg.close());
@@ -652,10 +703,17 @@ function buatDrawer() {
   // Tutup otomatis jika layar melebar ke mode desktop
   matchMedia('(min-width: 1024px)').addEventListener('change', (e) => e.matches && dlg.open && dlg.close());
   const riwayat = dialogBerriwayat(dlg);
+  const isiEl = dlg.querySelector('.drawer-isi');
+  pantauGulirToc(isiEl);
+  // Tiap kali drawer terbuka (termasuk yang tertunda menunggu animasi tutup), arahkan ke menu aktif
+  new MutationObserver(() => dlg.open && posisikanToc(isiEl)).observe(dlg, { attributes: true, attributeFilter: ['open'] });
 
   return {
     buka: riwayat.buka,
     tutup: riwayat.tutup,
-    isi: (html) => (dlg.querySelector('.drawer-isi').innerHTML = html),
+    isi: (html) => {
+      isiEl.innerHTML = html;
+      posisikanToc(isiEl);
+    },
   };
 }

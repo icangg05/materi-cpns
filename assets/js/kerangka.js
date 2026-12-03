@@ -9,7 +9,7 @@
   var item = {};
   try {
     var data = JSON.parse(localStorage.getItem('cpns2026.kerangka'));
-    if (data && data.v === 5 && data.item) item = data.item; // = VERSI_KERANGKA di core.js
+    if (data && data.v === 6 && data.item) item = data.item; // = VERSI_KERANGKA di core.js
   } catch (e) {}
 
   function pasang(snap) {
@@ -214,20 +214,21 @@
           '<h1 class="text-[1.575rem] font-extrabold leading-tight tracking-tight sm:text-4xl">' + sk('Materi ' + KODE) + '</h1>' +
           '<p class="mt-2 max-w-baca leading-relaxed">' + sk((info && info.desk) || 'Mengukur pemahaman nasionalisme, bela negara, integritas, empat konsensus kebangsaan, dan Bahasa Indonesia.') + '</p>' +
           (adaBab ? '<p class="mt-3 text-sm leading-relaxed">' + sk('4 dari 5 poin kisi-kisi terisi · 22 subbab · 75 latihan soal') + '</p>' : '') +
-          (adaBab ? '<span class="sk-kotak mt-5 inline-flex min-h-[44px] items-center gap-2 rounded px-4 py-2 text-sm font-bold">Mulai: Masa Pergerakan ' + ikon('h-4 w-4') + '</span>' : '') +
+          (adaBab ? '<span class="sk-kotak mt-5 inline-flex min-h-[44px] items-center gap-2 rounded px-4 py-2 text-sm font-bold">Materi pertama ' + ikon('h-4 w-4') + '</span>' : '') +
         '</header>' +
         (adaBab ? denganBab : '<div class="space-y-6">' + tanpaBab + '</div>') +
       '</div>';
   }
 
-  // Daftar materi (sidebar, mulai lg): dikelompokkan per poin kisi-kisi. Bab tertutup (hanya
-  // judulnya), kecuali bab yang sedang dibaca: terbuka dengan subbab aktifnya disorot.
+  // Daftar materi (sidebar, mulai lg): dikelompokkan per poin kisi-kisi, dipisah garis horizontal,
+  // subbab menjorok sejajar nama bab. Bab tertutup, kecuali bab yang sedang dibaca.
+  var ubin = '<span class="sk-kotak grid h-6 w-6 shrink-0 rounded"></span>';
   var labelPoin = function (nama, ada) {
-    return '<p class="flex min-h-[44px] items-center gap-2 px-3 py-2 font-bold leading-snug"><span class="sk-kotak grid h-6 w-6 shrink-0 rounded"></span><span class="min-w-0 flex-1">' + sk(nama) + '</span>' +
+    return '<p class="flex min-h-[44px] items-center gap-2 px-3 py-2 font-bold leading-snug">' + ubin + '<span class="min-w-0 flex-1">' + sk(nama) + '</span>' +
       (ada ? '' : '<span class="shrink-0 text-xs font-normal">' + sk('Segera hadir') + '</span>') + '</p>';
   };
-  // poin null = poin tunggal: baris babnya memakai lencana nomor poin, tanpa label poin di atasnya
-  var grupToc = function (poin, babId, judul, daftar) {
+  // poin null = poin tunggal: baris babnya memakai ubin nomor poin; selain itu kode "4.1" di depan
+  var grupToc = function (poin, babId, kode, judul, daftar) {
     var buka = subbab && bagian[0] === babId;
     var baris = '';
     if (buka) {
@@ -237,21 +238,21 @@
       });
     }
     var bab =
-      '<div class="' + (buka ? 'sk-kotak ' : '') + 'flex min-h-[44px] items-center gap-2 rounded px-3 py-2 font-bold leading-snug">' + (poin ? '' : '<span class="sk-kotak grid h-6 w-6 shrink-0 rounded"></span>') + '<span class="min-w-0 flex-1">' + sk(judul) + '</span><span class="shrink-0 text-xs font-semibold">' + sk(daftar.length + ' subbab') + '</span>' + ikon('h-4 w-4') + '</div>' +
-      (buka ? '<ul class="mt-1 space-y-0.5 border-l border-slate-200 pl-2">' + baris + '</ul>' : '');
-    return poin ? '<div>' + labelPoin(poin, true) + '<div class="ml-6 space-y-1 border-l border-slate-200 pl-1.5"><div>' + bab + '</div></div></div>' : '<div><div>' + bab + '</div></div>';
+      '<div class="flex min-h-[44px] items-center gap-2 rounded px-3 py-2 font-bold leading-snug">' + (poin ? '<span class="min-w-6 shrink-0 text-xs">' + sk(kode) + '</span>' : ubin) + '<span class="min-w-0 flex-1">' + sk(judul) + '</span><span class="shrink-0 text-xs font-normal">' + sk(daftar.length + ' subbab') + '</span>' + ikon('h-4 w-4') + '</div>' +
+      (buka ? '<ul class="mt-0.5 space-y-0.5 pb-1 pl-8">' + baris + '</ul>' : '');
+    return poin ? '<div class="py-1.5">' + labelPoin(poin, true) + '<div class="space-y-0.5 pl-8">' + bab + '</div></div>' : '<div class="py-1.5">' + bab + '</div>';
   };
-  var poinKosong = function (nama) { return '<div>' + labelPoin(nama, false) + '</div>'; };
+  var poinKosong = function (nama) { return '<div class="py-1.5">' + labelPoin(nama, false) + '</div>'; };
   var tocBab =
-    grupToc(null, 'nasionalisme', 'Nasionalisme', [['masa-pergerakan', 'Masa Pergerakan', 2], ['kemerdekaan-hingga-reformasi', 'Kemerdekaan hingga Reformasi', 3], ['arti-nasionalisme', 'Arti Nasionalisme', 2], ['bentuk-dan-pilar', 'Bentuk dan Pilar Nasionalisme', 2], ['identitas-nasional', 'Identitas Nasional', 2], ['sikap-nasionalisme', 'Sikap Nasionalisme', 4]]) +
-    grupToc(null, 'bela-negara', 'Bela Negara', [['makna-dan-landasan', 'Makna dan Landasan Hukum', 2], ['nilai-dasar', 'Nilai Dasar Bela Negara', 3], ['spektrum-bela-negara', 'Spektrum dan Wujud Bela Negara', 4], ['pertahanan-negara', 'Pertahanan Negara', 3], ['ketahanan-nasional', 'Ketahanan Nasional dan ATHG', 3]]) +
-    grupToc(null, 'integritas', 'Integritas', [['makna-integritas', 'Makna Integritas', 2], ['aspek-inti', 'Aspek Inti: Jujur, Disiplin, Tanggung Jawab', 5], ['aspek-etos-kerja', 'Aspek Etos Kerja: Kerja Keras, Mandiri, Sederhana', 3], ['aspek-sikap', 'Aspek Sikap: Adil, Berani, Peduli', 3], ['integritas-asn', 'Integritas ASN: BerAKHLAK', 2], ['trisula-dan-norma', 'Trisula Antikorupsi dan Jenis Norma', 0]]) +
-    grupToc('4 konsensus kebangsaan', 'pancasila', '4.1 Pancasila', [['sila-1', 'Sila ke-1', 7], ['sila-2', 'Sila ke-2', 6], ['sila-3', 'Sila ke-3', 6], ['sila-4', 'Sila ke-4', 6], ['sila-5', 'Sila ke-5', 5]]) +
+    grupToc(null, 'nasionalisme', '', 'Nasionalisme', [['masa-pergerakan', 'Masa Pergerakan', 2], ['kemerdekaan-hingga-reformasi', 'Kemerdekaan hingga Reformasi', 3], ['arti-nasionalisme', 'Arti Nasionalisme', 2], ['bentuk-dan-pilar', 'Bentuk dan Pilar Nasionalisme', 2], ['identitas-nasional', 'Identitas Nasional', 2], ['sikap-nasionalisme', 'Sikap Nasionalisme', 4]]) +
+    grupToc(null, 'bela-negara', '', 'Bela Negara', [['makna-dan-landasan', 'Makna dan Landasan Hukum', 2], ['nilai-dasar', 'Nilai Dasar Bela Negara', 3], ['spektrum-bela-negara', 'Spektrum dan Wujud Bela Negara', 4], ['pertahanan-negara', 'Pertahanan Negara', 3], ['ketahanan-nasional', 'Ketahanan Nasional dan ATHG', 3]]) +
+    grupToc(null, 'integritas', '', 'Integritas', [['makna-integritas', 'Makna Integritas', 2], ['aspek-inti', 'Aspek Inti: Jujur, Disiplin, Tanggung Jawab', 5], ['aspek-etos-kerja', 'Aspek Etos Kerja: Kerja Keras, Mandiri, Sederhana', 3], ['aspek-sikap', 'Aspek Sikap: Adil, Berani, Peduli', 3], ['integritas-asn', 'Integritas ASN: BerAKHLAK', 2], ['trisula-dan-norma', 'Trisula Antikorupsi dan Jenis Norma', 0]]) +
+    grupToc('4 konsensus kebangsaan', 'pancasila', '4.1', 'Pancasila', [['sila-1', 'Sila ke-1', 7], ['sila-2', 'Sila ke-2', 6], ['sila-3', 'Sila ke-3', 6], ['sila-4', 'Sila ke-4', 6], ['sila-5', 'Sila ke-5', 5]]) +
     poinKosong('Bahasa Indonesia');
   var sidebar =
     '<div class="kerangka kerangka-abu sticky top-24 pb-6 pr-1"' + A + '>' +
-      '<div class="space-y-2 text-[13.5px]">' +
-        '<div class="' + (subbab ? '' : 'sk-kotak ') + 'flex min-h-[44px] items-center gap-2 rounded px-3 py-2 font-semibold">' + ikon('h-4 w-4') + sk('Ringkasan ' + KODE) + '</div>' +
+      '<div class="divide-y divide-slate-200 text-[13.5px]">' +
+        '<div class="pb-1.5"><div class="' + (subbab ? '' : 'sk-kotak ') + 'flex min-h-[44px] items-center gap-2 rounded px-3 py-2 font-semibold"><span class="grid w-6 shrink-0 place-items-center">' + ikon('h-4 w-4') + '</span>' + sk('Ringkasan ' + KODE) + '</div></div>' +
         tocBab +
       '</div>' +
     '</div>';

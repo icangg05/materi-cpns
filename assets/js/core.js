@@ -758,7 +758,7 @@ export function setupKisiModal(kisi, materiPer = {}) {
 // halaman yang sama dibuka lagi, jadi tata letak kerangka = tata letak tampilan akhir.
 export const KUNCI_KERANGKA = 'cpns2026.kerangka';
 // Naikkan bila markup tampilan berubah besar: salinan versi lama diabaikan dan dibuang
-export const VERSI_KERANGKA = 5;
+export const VERSI_KERANGKA = 6;
 const MAKS_KERANGKA = 12;
 const GIF_KOSONG = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 
