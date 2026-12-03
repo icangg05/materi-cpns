@@ -108,12 +108,16 @@ function halamanMasuk(res, { status = 200, ...isi } = {}) {
   }, status);
 }
 
-app.get('/masuk', (req, res) => {
+/** Pesan untuk perangkat yang keluar karena akunnya masuk di perangkat lain (maks. 2 baris di HP). */
+const PESAN_DIGANTIKAN = { jenis: 'peringatan', teks: 'Akunmu masuk di perangkat lain. Bukan kamu? Segera ganti kata sandi.' };
+
+app.get('/masuk', async (req, res) => {
   const lanjut = amanLanjut(req.query.lanjut);
-  if (auth.bacaSesi(req)) return res.redirect(303, lanjut);
+  if ((await auth.cekSesi(req)).pengguna) return res.redirect(303, lanjut);
   res.set('Cache-Control', 'no-store');
   const kunci = auth.statusKunci(req.ip);
-  halamanMasuk(res, { lanjut, sampai: kunci.sampai || 0 });
+  const pesan = req.query.alasan === 'digantikan' ? PESAN_DIGANTIKAN : undefined;
+  halamanMasuk(res, { lanjut, sampai: kunci.sampai || 0, pesan });
 });
 
 app.post('/masuk', asalSama, async (req, res) => {
@@ -143,19 +147,38 @@ app.post('/masuk', asalSama, async (req, res) => {
   }
 
   auth.bersihkanGagal(req.ip);
-  const { nilai, opsi } = auth.kukiSesi(hasil.id, hasil.token, ingat);
+  const { nilai, opsi } = await auth.mulaiSesi(hasil.id, hasil.token, ingat);
   res.cookie(auth.NAMA_KUKI, nilai, opsi);
   res.redirect(303, lanjut);
 });
 
-app.post('/keluar', asalSama, (req, res) => {
+app.post('/keluar', asalSama, async (req, res) => {
+  const { pengguna } = await auth.cekSesi(req);
+  if (pengguna) await auth.akhiriSesi(pengguna);
   res.clearCookie(auth.NAMA_KUKI, auth.opsiHapusKuki);
   res.redirect(303, '/masuk');
 });
 
+/** Alamat halaman masuk, membawa alasan keluar dan tujuan setelah masuk lagi. */
+function alamatMasuk(alasan, lanjut) {
+  const q = new URLSearchParams();
+  if (alasan) q.set('alasan', alasan);
+  if (lanjut && lanjut !== '/') q.set('lanjut', lanjut);
+  const s = q.toString();
+  return s ? `/masuk?${s}` : '/masuk';
+}
+
+// Dicek berkala oleh public/assets/js/app.js: halaman yang masih terbuka di perangkat yang
+// digantikan langsung pindah ke halaman masuk, tanpa menunggu pengguna berpindah halaman.
+app.get('/sesi', async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  const { pengguna, alasan } = await auth.cekSesi(req);
+  res.json(pengguna ? { ok: true } : { ok: false, ...(alasan ? { alasan } : {}) });
+});
+
 // ---------- Gerbang: semua halaman di bawah ini hanya untuk pengguna yang sudah masuk ----------
-app.use((req, res, next) => {
-  const pengguna = auth.bacaSesi(req);
+app.use(async (req, res, next) => {
+  const { pengguna, alasan } = await auth.cekSesi(req);
   if (pengguna) {
     res.locals.pengguna = pengguna;
     // Isi berbeda per pengguna & butuh sesi: jangan disimpan cache bersama, cek ulang ke server
@@ -163,8 +186,7 @@ app.use((req, res, next) => {
     return next();
   }
   if (req.method !== 'GET' && req.method !== 'HEAD') return res.status(401).send('Silakan masuk dulu.');
-  const tujuan = req.originalUrl === '/' ? '' : `?lanjut=${encodeURIComponent(req.originalUrl)}`;
-  res.redirect(302, `/masuk${tujuan}`);
+  res.redirect(302, alamatMasuk(alasan, req.originalUrl));
 });
 
 // ---------- Halaman ----------

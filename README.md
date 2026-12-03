@@ -35,9 +35,24 @@ npm run sandi -- icang --hapus    # hapus pengguna
 
 Setelah mengubah `pengguna.json`, commit dan push supaya berlaku di situs live. Mengganti kata sandi otomatis mengeluarkan sesi lama pengguna itu di semua perangkat.
 
+- **Satu akun, satu perangkat.** Masuk di perangkat baru otomatis mengeluarkan perangkat sebelumnya (tidak dikunci ke alamat IP, jadi pindah WiFi ↔ data seluler tetap aman). Perangkat lama diarahkan ke halaman masuk dengan pesan "Akunmu masuk di perangkat lain", saat berpindah halaman atau paling lama ±1 menit kalau halamannya sedang terbuka (`public/assets/js/app.js` mengecek `/sesi`). Detailnya di `server/sesi.js`.
 - Sesi disimpan di cookie `HttpOnly` yang tidak bisa dibaca JavaScript. Centang **Ingat saya** agar tetap masuk selama 3 hari. Tanpa ceklis, sesi berakhir saat browser ditutup atau paling lama 12 jam setelah masuk (`DURASI_SESI_MS` di `server/auth.js`). Batas 12 jam ini perlu karena Chrome dengan "Lanjutkan dari posisi terakhir" dan browser HP sering tetap menyimpan sesi walau browser ditutup.
 - Salah 3 kali dari alamat IP yang sama dikunci 60 detik. Penghitungnya disimpan di memori server, jadi di Vercel hanya berlaku per instance.
 - Permintaan masuk/keluar dari situs lain ditolak (cek `Origin`), dan halaman memakai Content Security Policy ketat (`helmet`).
+
+### Penyimpanan sesi aktif (Upstash Redis)
+
+Aturan satu perangkat butuh tempat simpan yang dipakai bersama semua instance Vercel. Situs ini memakai Upstash Redis versi gratis:
+
+1. Dashboard Vercel → proyek → **Storage** → **Upstash Redis** (Marketplace) → buat database, lalu **Connect** ke proyek ini.
+2. **Redeploy** supaya variabel lingkungannya terbaca. Yang dibaca: `KV_REST_API_URL` + `KV_REST_API_TOKEN`, atau `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN`.
+3. Setelah Redis tersambung, semua orang perlu masuk ulang sekali.
+
+Perilaku lain:
+
+- Di Vercel tanpa Redis, aturan satu perangkat **belum berlaku** (log mencatat peringatan). Masuk dan halaman lain tetap jalan seperti biasa.
+- Kalau Redis sedang bermasalah, situs tetap bisa dibuka (galat dicatat di log), jadi belajar tidak terhenti.
+- Di lokal tanpa Redis, sesi aktif disimpan di `.cache/sesi-lokal.json` (tidak di-commit), jadi restart server tidak membuat keluar.
 
 ## Alamat halaman
 
@@ -61,6 +76,7 @@ server/
 ├── helpers.js           Fungsi bersama template: format teks, struktur kisi-kisi, jadwal, ikon
 ├── data.js              Membaca & meng-cache file JSON materi
 ├── auth.js              Kata sandi (scrypt), cookie sesi, penguncian
+├── sesi.js              Sesi aktif per akun (satu perangkat), disimpan di Upstash Redis
 ├── views.js, config.js  Pengaturan Eta & konstanta situs
 ├── pengguna.json        Daftar pengguna (salt + sidik kunci)
 └── index.js             Menjalankan server lokal

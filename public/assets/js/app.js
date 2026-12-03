@@ -184,6 +184,34 @@ if (menu) {
 }
 
 // ---------------------------------------------------------------------------
+// Satu akun satu perangkat: bila akun ini masuk di perangkat lain, halaman yang masih terbuka di sini
+// pindah ke halaman masuk. Dicek saat tab dibuka lagi, saat kembali lewat tombol Kembali (bfcache),
+// dan tiap menit selama tab terlihat. Hanya di halaman yang sudah masuk (ada menu akun).
+// ---------------------------------------------------------------------------
+async function cekSesiServer() {
+  if (document.hidden) return;
+  try {
+    const res = await fetch('/sesi', { cache: 'no-store' });
+    if (!res.ok) return;
+    const { ok, alasan } = await res.json();
+    if (ok) return;
+    const q = new URLSearchParams();
+    if (alasan) q.set('alasan', alasan);
+    const lanjut = location.pathname + location.search + location.hash;
+    if (lanjut !== '/') q.set('lanjut', lanjut);
+    const s = q.toString();
+    location.replace(s ? `/masuk?${s}` : '/masuk');
+  } catch {
+    // Jaringan putus: biarkan, dicek lagi nanti
+  }
+}
+if (menu) {
+  document.addEventListener('visibilitychange', cekSesiServer);
+  addEventListener('pageshow', (e) => e.persisted && cekSesiServer());
+  setInterval(cekSesiServer, 60 * 1000);
+}
+
+// ---------------------------------------------------------------------------
 // Kisi-kisi: tombol "Buka semua" + modal layar penuh dengan tab per subtes
 // ---------------------------------------------------------------------------
 /** Samakan label "Buka semua / Tutup semua" dengan keadaan poin kisi-kisi di wadahnya. */

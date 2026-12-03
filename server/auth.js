@@ -4,14 +4,18 @@
 //   token = scrypt(sandi, salt)     (32 byte, lambat dihitung: tahan tebak-tebakan)
 //   kunci = sha256(token)
 // Saat masuk berhasil, token disimpan di cookie httpOnly (tidak bisa dibaca JavaScript halaman).
-// Tiap permintaan dicek dengan sha256(token) === kunci. Tidak perlu rahasia server atau database,
-// jadi tetap jalan di Vercel tanpa pengaturan tambahan. Mengganti kata sandi (npm run sandi)
+// Tiap permintaan dicek dengan sha256(token) === kunci, jadi mengganti kata sandi (npm run sandi)
 // otomatis mengeluarkan semua perangkat yang masih masuk dengan sandi lama.
+//
+// Satu akun hanya boleh masuk di satu perangkat: cookie juga membawa id sesi acak (sid) yang harus
+// sama dengan sesi aktif akun itu (server/sesi.js). Masuk di perangkat lain menimpa sesi aktif, jadi
+// perangkat sebelumnya keluar.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import { ROOT, PROD, HTTPS } from './config.js';
+import * as sesi from './sesi.js';
 
 const scrypt = promisify(crypto.scrypt);
 /** Parameter scrypt (±32 MB memori, ±50–100 ms per percobaan). */
@@ -68,17 +72,21 @@ export async function periksaSandi(nama, sandi) {
 }
 
 // ---------- Cookie sesi ----------
-/** Isi cookie: "<id>.<kedaluwarsa ms>.<1 = Ingat saya | 0>.<token>". */
-export function kukiSesi(id, token, ingat) {
-  const exp = Date.now() + (ingat ? DURASI_INGAT_MS : DURASI_SESI_MS);
+/** Mulai sesi baru di perangkat ini (perangkat lain akun ini keluar). Isi cookie:
+ *  "<id>.<kedaluwarsa ms>.<1 = Ingat saya | 0>.<sid>.<token>". */
+export async function mulaiSesi(id, token, ingat) {
+  const durasi = ingat ? DURASI_INGAT_MS : DURASI_SESI_MS;
+  const exp = Date.now() + durasi;
+  const sid = sesi.sidBaru();
+  await sesi.aktifkan(id, sid, durasi);
   return {
-    nilai: `${id}.${exp}.${ingat ? 1 : 0}.${token}`,
+    nilai: `${id}.${exp}.${ingat ? 1 : 0}.${sid}.${token}`,
     opsi: {
       httpOnly: true,
       secure: HTTPS,
       sameSite: 'lax',
       path: '/',
-      ...(ingat ? { maxAge: DURASI_INGAT_MS } : {}),
+      ...(ingat ? { maxAge: durasi } : {}),
     },
   };
 }
@@ -102,20 +110,36 @@ function bacaKuki(header = '') {
   return hasil;
 }
 
-/** Pengguna yang sedang masuk, atau null. */
-export function bacaSesi(req) {
+/** Isi cookie yang token & kedaluwarsanya valid (sesi aktif belum dicek), atau null. */
+function uraiKuki(req) {
   const nilai = bacaKuki(req.headers.cookie)[NAMA_KUKI];
   if (!nilai) return null;
-  // Format lama (tanpa penanda ingat, sesi tanpa batas waktu) tidak diterima lagi: masuk ulang sekali
-  const [id, expTeks, ingatTeks, token, ...sisa] = nilai.split('.');
-  if (!id || !token || sisa.length || (ingatTeks !== '0' && ingatTeks !== '1')) return null;
+  // Format lama (tanpa sid) tidak diterima lagi: masuk ulang sekali
+  const [id, expTeks, ingatTeks, sid, token, ...sisa] = nilai.split('.');
+  if (!id || !token || sisa.length || (ingatTeks !== '0' && ingatTeks !== '1') || !/^[\w-]{22}$/.test(sid || '')) return null;
   const u = Object.hasOwn(daftar(), id) ? daftar()[id] : null;
   if (!u) return null;
   if (!samaHex(sidik(Buffer.from(token, 'base64url')), u.kunci)) return null;
   const exp = Number(expTeks) || 0;
   if (!exp || Date.now() > exp) return null;
-  return { id, nama: u.nama || namaTampil(id), ingat: ingatTeks === '1', sampai: exp };
+  return { id, nama: u.nama || namaTampil(id), ingat: ingatTeks === '1', sampai: exp, sid };
 }
+
+/**
+ * Pengguna yang sedang masuk di perangkat ini.
+ * @returns {Promise<{pengguna: null | {id, nama, ingat, sampai, sid}, alasan?: 'digantikan'}>}
+ *   alasan 'digantikan' = cookie valid, tetapi akun ini sudah masuk di perangkat lain.
+ */
+export async function cekSesi(req) {
+  const p = uraiKuki(req);
+  if (!p) return { pengguna: null };
+  const status = await sesi.periksa(p.id, p.sid);
+  if (status === 'ok') return { pengguna: p };
+  return status === 'digantikan' ? { pengguna: null, alasan: 'digantikan' } : { pengguna: null };
+}
+
+/** Keluar: sesi aktif akun ini dihapus bila memang milik perangkat ini. */
+export const akhiriSesi = (p) => sesi.akhiri(p.id, p.sid);
 
 // ---------- Batas percobaan (per alamat IP) ----------
 // Salah 3 kali → dikunci 60 detik. Disimpan di memori instance server: cukup untuk menahan
