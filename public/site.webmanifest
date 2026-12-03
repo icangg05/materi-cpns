@@ -1,16 +1,23 @@
 {
+  "id": "/",
   "name": "Materi SKD CPNS 2026",
   "short_name": "Materi SKD",
   "description": "Kisi-kisi, rangkuman materi, dan latihan soal SKD CPNS 2026.",
   "lang": "id",
   "start_url": "/",
   "scope": "/",
-  "display": "minimal-ui",
-  "background_color": "#f8fafc",
+  "display": "standalone",
+  "background_color": "#183A67",
   "theme_color": "#183A67",
+  "categories": ["education"],
   "icons": [
     { "src": "/assets/img/ikon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "/assets/img/ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "/assets/img/ikon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "TWK — Tes Wawasan Kebangsaan", "short_name": "TWK", "url": "/subtes/twk", "icons": [{ "src": "/assets/img/ikon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "TIU — Tes Intelegensia Umum", "short_name": "TIU", "url": "/subtes/tiu", "icons": [{ "src": "/assets/img/ikon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "TKP — Tes Karakteristik Pribadi", "short_name": "TKP", "url": "/subtes/tkp", "icons": [{ "src": "/assets/img/ikon-192.png", "sizes": "192x192", "type": "image/png" }] }
   ]
 }

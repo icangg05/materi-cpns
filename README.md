@@ -163,6 +163,14 @@ Saat tautan dibagikan (WhatsApp, Telegram, dll.), semua alamat dialihkan ke hala
 
 WhatsApp menyimpan pratinjau lama cukup lama. Untuk memaksa pratinjau baru, bagikan tautan dengan tambahan seperti `https://materi-skd.vercel.app/?v=2`.
 
+## Aplikasi (PWA)
+
+Situs bisa dipasang sebagai aplikasi: di Chrome/Edge lewat tombol **Pasang aplikasi** di menu akun (atau menu browser → *Instal aplikasi*), di iPhone lewat Safari → Bagikan → *Tambahkan ke Layar Utama*.
+
+- `public/site.webmanifest`: nama, ikon, warna. `background_color` biru tua (`#183A67`) dipakai sebagai layar pembuka (splash) supaya tidak putih menyilaukan. Aplikasi yang sudah terpasang memperbarui warnanya sendiri dalam beberapa hari; pasang ulang untuk melihatnya langsung.
+- `views/sw.js`: service worker, disajikan di `/sw.js` dengan versi aset (commit) sehingga tiap deploy memasang cache baru. Halaman materi **tidak** disimpan (privat, butuh masuk); yang disimpan hanya CSS/JS/font/logo dan halaman `/offline` (`views/offline.eta`) yang tampil saat tanpa jaringan.
+- `public/assets/js/pwa.js`: mendaftarkan service worker dan menampilkan tombol pasang / petunjuk iPhone.
+
 ## Deploy (Vercel)
 
 Push ke `main` otomatis di-deploy ke https://materi-skd.vercel.app/. Pengaturannya di `vercel.json`: `npm run build` membuat CSS ke `public/`, file di `public/` dilayani langsung oleh CDN, dan semua alamat lain diteruskan ke fungsi `api/index.js` (Express). Template, JSON materi, gambar materi, dan `pengguna.json` ikut dibundel ke fungsi lewat `includeFiles`; `materi/sumber/` dikecualikan lewat `.vercelignore`.

@@ -46,6 +46,9 @@
         <p class="mt-0.5 text-base font-bold text-slate-900"><%= u.nama %></p>
         <p class="mt-2 flex items-center gap-1.5 text-xs text-slate-600"><%~ h.ICON.jam('h-3.5 w-3.5') %> <%= u.ingat ? 'Perangkat ini diingat' : 'Sampai browser ditutup, maks. 12 jam' %></p>
         <a href="/info-login" class="mt-3 inline-flex min-h-[32px] items-center gap-1 text-sm font-semibold text-korpri-700 underline-offset-4 hover:underline focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-300">Lihat riwayat masuk <%~ h.ICON.chevron('h-4 w-4') %></a>
+        <%/* Muncul lewat public/assets/js/pwa.js bila browser bisa memasang situs ini sebagai aplikasi */%>
+        <button type="button" data-aksi="pasang" class="mt-3 inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded border border-korpri-200 bg-korpri-50 px-3 py-2 text-sm font-bold text-korpri-800 hover:bg-korpri-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-300" hidden><%~ h.ICON.unduh('h-4 w-4') %> Pasang aplikasi</button>
+        <p data-petunjuk="pasang-ios" class="mt-3 rounded bg-korpri-50 px-3 py-2 text-xs leading-snug text-korpri-800 ring-1 ring-korpri-200" hidden>Pasang sebagai aplikasi: di Safari, ketuk <strong class="font-bold">Bagikan</strong> lalu <strong class="font-bold">Tambahkan ke Layar Utama</strong>.</p>
         <form method="post" action="/keluar">
           <button type="submit" class="mt-4 inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded border border-red-200 bg-red-50 px-3 py-2 text-sm font-bold text-red-700 hover:bg-red-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-red-300">
             <%~ h.ICON.keluar('h-4 w-4') %> Keluar

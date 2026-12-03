@@ -1,8 +1,9 @@
 // Aplikasi Express. Dipakai server lokal (server/index.js) dan Vercel (api/index.js).
+import fs from 'node:fs';
 import path from 'node:path';
 import express from 'express';
 import helmet from 'helmet';
-import { ROOT, HTTPS, SITUS } from './config.js';
+import { ROOT, HTTPS, SITUS, VERSI_ASET } from './config.js';
 import * as auth from './auth.js';
 import { kenali, MINTA_HINT } from './perangkat.js';
 import * as halaman from './halaman.js';
@@ -53,6 +54,18 @@ app.get('/subtes.html', (req, res) => {
   // Hash (#bab/subbab) ikut terbawa browser; public/assets/js/app.js memindahkannya ke alamat baru
   const id = String(req.query.id || '').toLowerCase();
   res.redirect(301, /^[a-z0-9-]+$/.test(id) ? url.subtes(id) : '/');
+});
+
+// ---------- PWA (tanpa sesi: dipakai browser sebelum/terlepas dari masuk) ----------
+// Service worker di akar situs agar mencakup semua halaman. Versi aset disisipkan supaya tiap deploy
+// memasang cache baru; no-cache agar browser selalu mengecek versi terbaru.
+const sumberSw = fs.readFileSync(path.join(ROOT, 'views', 'sw.js'), 'utf8').replaceAll('__VERSI__', VERSI_ASET);
+app.get('/sw.js', (req, res) => {
+  res.set('Cache-Control', 'no-cache').type('application/javascript').send(sumberSw);
+});
+// Halaman saat tanpa jaringan; disimpan service worker ketika dipasang
+app.get('/offline', (req, res) => {
+  render(res, 'offline', { judul: `Offline | ${SITUS.nama}`, deskripsi: 'Tidak ada koneksi internet.' });
 });
 
 // ---------- Masuk & keluar ----------

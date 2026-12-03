@@ -1,0 +1,14 @@
+<%
+  // Ditampilkan service worker (views/sw.js) saat membuka halaman tanpa jaringan. Disimpan di cache
+  // saat pemasangan, jadi tidak boleh bergantung pada sesi atau data materi. Tanpa skrip.
+  layout('./layout', { skrip: false, kelasBody: 'bg-batik font-sans text-[15.3px] text-slate-800 antialiased' });
+%>
+<main class="flex min-h-svh items-center justify-center px-4 py-8">
+  <div class="w-full max-w-sm text-center text-white">
+    <img src="/assets/img/logo-pns.webp" alt="" width="72" height="72" class="mx-auto mb-4 h-[72px] w-[72px] drop-shadow">
+    <h1 class="text-2xl font-extrabold">Sedang offline</h1>
+    <p class="mt-2 text-sm leading-relaxed text-korpri-100">Materi diambil langsung dari server, jadi perlu koneksi internet. Periksa sinyal atau Wi-Fi, lalu coba lagi.</p>
+    <%/* href kosong = muat ulang alamat yang tadi gagal dibuka */%>
+    <a href="" class="mt-6 inline-flex min-h-[48px] items-center justify-center gap-2 rounded bg-emas-500 px-5 py-3 text-base font-bold text-korpri-950 transition hover:bg-emas-400 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-emas-200"><%~ h.ICON.ulang('h-5 w-5') %> Coba lagi</a>
+  </div>
+</main>
