@@ -65,7 +65,7 @@
 <% } %>
             <div class="mt-4 flex flex-wrap gap-2">
 <% if (poin) { %>
-              <button type="button" data-aksi="kisi" data-subtes="<%= subtes.id %>" data-topik="<%= kisiTopik %>" aria-haspopup="dialog" class="inline-flex min-h-[44px] items-center gap-1.5 rounded bg-white px-3 py-1 text-left text-sm font-semibold text-slate-700 ring-1 ring-slate-200 transition hover:bg-slate-50 hover:ring-slate-300 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400"><%~ h.ICON.tabel('h-4 w-4 shrink-0 text-korpri-700') %><span>Kisi-kisi poin <%= poin.no %> · <%= poin.tunggal ? b.judul : poin.topik.nama %></span></button>
+              <button type="button" data-aksi="kisi" data-subtes="<%= subtes.id %>" data-topik="<%= kisiTopik %>" aria-haspopup="dialog" class="inline-flex min-h-[44px] items-center gap-1.5 rounded bg-white px-3 py-1 text-left text-sm font-semibold text-slate-700 ring-1 ring-slate-200 transition hover:bg-slate-50 hover:ring-slate-300 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400"><%~ h.ICON.tabel('h-4 w-4 shrink-0 text-korpri-700') %><span>Kisi-kisi <%= subtes.kode %>: <%= poin.tunggal ? b.judul : poin.topik.nama %></span></button>
 <% } %>
 <% for (const r of tombolCepat) tombolSumber(r) %>
 <% if (nSoal) { %>
