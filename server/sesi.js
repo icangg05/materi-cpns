@@ -175,7 +175,8 @@ export async function akhiri(id, sid) {
 }
 
 /**
- * Riwayat masuk akun `id`, terbaru dulu, masing-masing dengan status sesinya:
+ * Riwayat masuk akun `id`: `aktif` = akun ini sedang punya sesi berlaku (walau masuknya belum tercatat),
+ * `masuk` = login terbaru dulu, masing-masing dengan status sesinya:
  *   aktif      = sesi yang sedang berlaku sekarang
  *   keluar     = ditutup lewat tombol Keluar
  *   digantikan = akun ini masuk lagi (di perangkat mana pun) sebelum sesi ini habis
@@ -183,15 +184,16 @@ export async function akhiri(id, sid) {
  * `selesai` = kapan sesi itu berhenti berlaku (tidak ada untuk yang aktif).
  */
 export async function riwayatMasuk(id, maks = 20) {
-  if (!ditegakkan) return [];
+  if (!ditegakkan) return { aktif: false, masuk: [] };
   const [peristiwa, aktif] = await Promise.all([bacaRiwayat(id), baca(id)]);
   const keluar = new Map(peristiwa.filter((p) => p.jenis === 'keluar').map((p) => [p.sid, p.t]));
   const masuk = peristiwa.filter((p) => p.jenis === 'masuk');
-  return masuk.slice(0, maks).map((p, i) => {
+  const daftar = masuk.slice(0, maks).map((p, i) => {
     const berikutnya = masuk[i - 1]; // masuk yang lebih baru
     if (p.sid === aktif) return { ...p, status: 'aktif' };
     if (keluar.has(p.sid)) return { ...p, status: 'keluar', selesai: keluar.get(p.sid) };
     if (berikutnya && berikutnya.t < p.sampai) return { ...p, status: 'digantikan', selesai: berikutnya.t };
     return { ...p, status: 'berakhir', selesai: Math.min(p.sampai, Date.now()) };
   });
+  return { aktif: aktif != null, masuk: daftar };
 }

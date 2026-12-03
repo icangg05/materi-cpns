@@ -148,10 +148,10 @@ export async function riwayatSemua() {
     Object.entries(daftar()).map(async ([id, u]) => {
       const nama = u.nama || namaTampil(id);
       try {
-        return { id, nama, masuk: await sesi.riwayatMasuk(id) };
+        return { id, nama, ...(await sesi.riwayatMasuk(id)) };
       } catch (err) {
         console.error(`[sesi] Gagal membaca riwayat ${id}:`, err.message);
-        return { id, nama, masuk: [], galat: true };
+        return { id, nama, aktif: false, masuk: [], galat: true };
       }
     }),
   );

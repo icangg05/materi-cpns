@@ -1,76 +1,106 @@
 <%
   // Riwayat masuk semua akun (/info-login, server/halaman.js → infoLogin). Bisa dibuka tanpa masuk,
   // jadi isinya hanya waktu, nama perangkat, dan kota perkiraan (tanpa alamat IP).
-  layout('./layout', { kelasBody: 'flex min-h-screen flex-col bg-slate-50 font-sans text-[15.3px] text-slate-800 antialiased' });
+  // Tampilan "malam batik": seluruh halaman biru batik seperti halaman masuk, aksen emas, panel per akun
+  // berisi status sekarang + garis waktu login. Satu-satunya gerak: denyut titik hijau sesi aktif.
+  layout('./layout', { kelasBody: 'flex min-h-screen flex-col bg-batik font-sans text-[15.3px] text-white antialiased selection:bg-emas-300/35 selection:text-white' });
   const STATUS = {
-    aktif: { label: 'Sedang aktif', kelas: 'bg-green-50 text-green-800 ring-green-200', selesai: '' },
-    keluar: { label: 'Keluar', kelas: 'bg-slate-100 text-slate-700 ring-slate-200', selesai: 'Keluar' },
-    digantikan: { label: 'Digantikan', kelas: 'bg-amber-50 text-amber-900 ring-amber-200', selesai: 'Digantikan login baru' },
-    berakhir: { label: 'Berakhir', kelas: 'bg-slate-100 text-slate-600 ring-slate-200', selesai: 'Berakhir' },
+    aktif: { label: 'Sedang aktif', badge: 'bg-green-400/15 text-green-200 ring-green-300/35', titik: 'bg-green-400', selesai: 'Berlaku sampai' },
+    digantikan: { label: 'Digantikan', badge: 'bg-amber-300/15 text-amber-100 ring-amber-200/35', titik: 'bg-amber-300', selesai: 'Digantikan login baru' },
+    keluar: { label: 'Keluar', badge: 'bg-white/10 text-korpri-50 ring-white/25', titik: 'bg-korpri-200', selesai: 'Keluar' },
+    berakhir: { label: 'Berakhir', badge: 'bg-white/5 text-korpri-100 ring-white/15', titik: 'bg-korpri-400', selesai: 'Berakhir' },
   };
-  const waktu = (ms) => `<time datetime="${new Date(ms).toISOString()}" data-waktu="${ms}">${h.esc(h.formatWaktu(ms))}</time>`;
+  const TEKS = { jam: h.formatJam, tanggal: h.formatTanggal };
+  /** <time> yang diganti app.js dengan waktu lokal perangkat; teks di sini cadangan dalam WIB */
+  const waktu = (ms, format = 'waktu', kelas = '') =>
+    `<time datetime="${new Date(ms).toISOString()}" data-waktu="${ms}" data-format="${format}"${kelas ? ` class="${kelas}"` : ''}>${h.esc((TEKS[format] || h.formatWaktu)(ms))}</time>`;
+  // Titik status di garis waktu & kepala panel. Sesi aktif berdenyut (hanya bila gerak tidak dikurangi).
+  const titik = (kelas, denyut) =>
+    `<span class="relative inline-flex h-2.5 w-2.5 shrink-0">${denyut ? `<span class="absolute inset-0 rounded-full ${kelas} opacity-60 motion-safe:animate-ping"></span>` : ''}<span class="relative inline-flex h-2.5 w-2.5 rounded-full ${kelas}"></span></span>`;
 %>
 <% if (it.pengguna) { %>
 <%~ include('./partials/header', { aktif: '' }) %>
 <% } else { %>
-<header class="border-b border-slate-200 bg-white">
-  <div class="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-6">
-    <a href="/" class="mr-auto flex items-center gap-2.5 rounded focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400" aria-label="Materi SKD CPNS 2026">
-      <img src="/assets/img/logo-pns.webp" alt="" width="44" height="44" class="h-11 w-11 shrink-0">
+<header>
+  <div class="mx-auto flex h-16 max-w-5xl items-center gap-3 px-4 sm:px-6">
+    <a href="/" class="mr-auto flex items-center gap-2.5 rounded focus:outline-hidden focus-visible:ring-2 focus-visible:ring-emas-300" aria-label="Materi SKD CPNS 2026">
+      <img src="/assets/img/logo-pns.webp" alt="" width="44" height="44" class="h-11 w-11 shrink-0 drop-shadow">
       <span class="leading-tight">
-        <span class="block text-base font-extrabold text-korpri-900">Materi SKD</span>
-        <span class="block text-xs font-bold tracking-wide text-emas-800">CPNS 2026</span>
+        <span class="block text-base font-extrabold text-white">Materi SKD</span>
+        <span class="block text-xs font-bold tracking-wide text-emas-300">CPNS 2026</span>
       </span>
     </a>
-    <a href="/masuk" class="inline-flex min-h-[44px] items-center rounded bg-korpri-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-korpri-800 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-300">Masuk</a>
+    <a href="/masuk" class="inline-flex min-h-[44px] items-center rounded bg-emas-300 px-4 py-2 text-sm font-bold text-korpri-950 shadow-[0_6px_16px_-6px_rgb(0_0_0/0.5)] transition hover:bg-emas-200 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-emas-300/50">Masuk</a>
   </div>
 </header>
 <% } %>
-<main class="flex-1 px-4 py-8 sm:px-6 sm:py-12">
-  <div class="mx-auto max-w-3xl">
-    <h1 class="text-2xl font-extrabold text-korpri-900 sm:text-3xl">Riwayat Masuk</h1>
-    <p class="mt-2 text-slate-700">20 login terakhir tiap akun. Satu akun hanya bisa masuk di satu perangkat, jadi login baru mengeluarkan perangkat sebelumnya.</p>
-    <p class="mt-1 text-sm text-slate-600">Lokasi adalah perkiraan dari jaringan internet dan bisa meleset, terutama di data seluler.</p>
+<main class="flex-1 px-4 pb-14 pt-8 sm:px-6 sm:pb-20 sm:pt-12">
+  <div class="mx-auto max-w-5xl">
+    <h1 class="text-[1.8rem] font-extrabold leading-tight tracking-tight sm:text-4xl/10">Riwayat <span class="text-emas-300">Masuk</span></h1>
+    <p class="mt-2 max-w-xl text-base text-korpri-100 sm:text-lg">Siapa yang sedang masuk dan dari perangkat apa. Satu akun hanya bisa masuk di satu perangkat; login baru mengeluarkan perangkat sebelumnya.</p>
 <% if (!it.tersedia) { %>
-    <p class="mt-6 flex items-start gap-2 rounded bg-amber-50 px-4 py-3 text-sm text-amber-900 ring-1 ring-amber-200"><%~ h.ICON.penting('mt-0.5 h-4 w-4 shrink-0') %><span>Riwayat belum tercatat karena penyimpanan (Upstash Redis) belum disambungkan ke situs.</span></p>
+    <p class="mt-6 flex max-w-xl items-start gap-2 rounded bg-amber-300/15 px-4 py-3 text-sm text-amber-100 ring-1 ring-amber-200/35"><%~ h.ICON.penting('mt-0.5 h-4 w-4 shrink-0') %><span>Riwayat belum tercatat karena penyimpanan (Upstash Redis) belum disambungkan ke situs.</span></p>
 <% } %>
-<% for (const a of it.akun) { const kini = a.masuk[0]?.status === 'aktif' ? a.masuk[0] : null; %>
-    <section class="mt-8" aria-labelledby="akun-<%= a.id %>">
-      <div class="flex items-center gap-3">
-        <span class="grid h-10 w-10 shrink-0 place-items-center rounded bg-emas-100 text-base font-extrabold text-emas-800 ring-1 ring-emas-300" aria-hidden="true"><%= a.nama.charAt(0) %></span>
-        <div class="min-w-0">
-          <h2 id="akun-<%= a.id %>" class="text-lg font-bold text-slate-900"><%= a.nama %></h2>
-          <p class="text-sm text-slate-600"><% if (kini) { %>Sedang masuk di <span class="font-semibold text-slate-800"><%= kini.perangkat || 'perangkat tidak dikenal' %></span><% } else { %>Tidak sedang masuk<% } %></p>
-        </div>
-      </div>
-<% if (a.galat) { %>
-      <p class="mt-3 rounded bg-red-50 px-4 py-3 text-sm text-red-800 ring-1 ring-red-200">Riwayat akun ini gagal dimuat. Coba muat ulang halaman sebentar lagi.</p>
-<% } else if (!a.masuk.length) { %>
-      <p class="mt-3 rounded border border-dashed border-slate-300 bg-white px-4 py-6 text-center text-sm text-slate-600">Belum ada riwayat masuk.</p>
-<% } else { %>
-      <ol class="mt-3 divide-y divide-slate-200 rounded border border-slate-200 bg-white shadow-xs">
-<%   for (const p of a.masuk) { const s = STATUS[p.status] || STATUS.berakhir; %>
-        <li class="flex gap-3 p-4">
-          <span class="grid h-9 w-9 shrink-0 place-items-center rounded <%= p.status === 'aktif' ? 'bg-green-50 text-green-700' : 'bg-slate-100 text-slate-500' %>" aria-hidden="true"><%~ p.seluler ? h.ICON.hp('h-5 w-5') : h.ICON.laptop('h-5 w-5') %></span>
+
+    <%/* Kolom mengalir (bukan grid): panel akun yang riwayatnya pendek tidak meninggalkan ruang kosong */%>
+    <div class="mt-8 space-y-5 sm:mt-10 lg:columns-2 lg:gap-5 lg:space-y-0">
+<% for (const a of it.akun) {
+     const kini = a.masuk.find((p) => p.status === 'aktif');
+     const terakhir = a.masuk[0]; %>
+      <section class="break-inside-avoid rounded border border-white/15 bg-korpri-950/60 shadow-[0_24px_48px_-24px_rgb(0_0_0/0.7)] lg:mb-5" aria-labelledby="akun-<%= a.id %>">
+        <div class="flex items-center gap-3.5 border-b border-white/10 px-4 py-4 sm:px-5">
+          <span class="grid h-12 w-12 shrink-0 place-items-center rounded bg-emas-300 text-xl font-extrabold text-korpri-950" aria-hidden="true"><%= a.nama.charAt(0) %></span>
           <div class="min-w-0 flex-1">
-            <div class="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
-              <p class="min-w-0 break-words font-semibold text-slate-900"><%= p.perangkat || 'Perangkat tidak dikenal' %></p>
-              <span class="shrink-0 rounded px-2 py-0.5 text-xs font-bold ring-1 <%= s.kelas %>"><%= s.label %></span>
-            </div>
-            <p class="mt-1 text-sm text-slate-700">Masuk <%~ waktu(p.t) %></p>
-<%     if (p.status === 'aktif') { %>
-            <p class="text-sm text-slate-600">Berlaku sampai <%~ waktu(p.sampai) %></p>
-<%     } else { %>
-            <p class="text-sm text-slate-600"><%= s.selesai %> <%~ waktu(p.selesai) %></p>
-<%     } %>
-            <p class="mt-1 text-xs text-slate-500"><%= [p.lokasi, p.ingat ? 'Ingat saya' : 'Tanpa Ingat saya'].filter(Boolean).join(' · ') %></p>
-          </div>
-        </li>
+            <h2 id="akun-<%= a.id %>" class="text-xl font-extrabold leading-tight text-white"><%= a.nama %></h2>
+<% if (a.aktif) { %>
+            <p class="mt-1 flex items-center gap-2 text-sm font-bold text-green-200"><%~ titik('bg-green-400', true) %>Sedang masuk</p>
+            <p class="mt-0.5 break-words text-sm text-korpri-100"><% if (kini) { %><%= kini.perangkat || 'Perangkat tidak dikenal' %> · sejak <%~ waktu(kini.t, 'jam', 'tabular-nums') %><% } else { %>Perangkatnya belum tercatat (masuk sebelum riwayat dicatat)<% } %></p>
+<% } else { %>
+            <p class="mt-1 flex items-center gap-2 text-sm font-bold text-korpri-100"><%~ titik('bg-korpri-400', false) %>Tidak sedang masuk</p>
+<%   if (terakhir) { %>
+            <p class="mt-0.5 text-sm text-korpri-200">Terakhir masuk <%~ waktu(terakhir.t, 'relatif') %></p>
 <%   } %>
-      </ol>
 <% } %>
-    </section>
+          </div>
+        </div>
+
+        <div class="px-4 py-5 sm:px-5">
+<% if (a.galat) { %>
+          <p class="rounded bg-red-400/10 px-4 py-3 text-sm text-red-100 ring-1 ring-red-300/30">Riwayat akun ini gagal dimuat. Coba muat ulang halaman sebentar lagi.</p>
+<% } else if (!a.masuk.length) { %>
+          <div class="flex items-center gap-3 rounded border border-dashed border-white/20 px-4 py-5 text-sm text-korpri-100">
+            <%~ h.ICON.jam('h-5 w-5 shrink-0 text-emas-300') %>
+            <span>Belum ada login yang tercatat. Login berikutnya akan muncul di sini.</span>
+          </div>
+<% } else { %>
+          <ol class="space-y-6" aria-label="Login terakhir <%= a.nama %>">
+<%   for (const p of a.masuk) { const s = STATUS[p.status] || STATUS.berakhir; const redup = p.status !== 'aktif'; %>
+            <li class="group relative pl-7">
+              <%/* Garis waktu: ruas dari titik ini ke login berikutnya (tidak ada di login terakhir) */%>
+              <span class="absolute bottom-[-1.5rem] left-[4.5px] top-5 w-px bg-white/15 group-last:hidden" aria-hidden="true"></span>
+              <span class="absolute left-0 top-[0.55rem]" aria-hidden="true"><%~ titik(s.titik, p.status === 'aktif') %></span>
+              <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                <%~ waktu(p.t, 'jam', `text-xl font-extrabold tabular-nums leading-none ${redup ? 'text-korpri-50' : 'text-white'}`) %>
+                <%~ waktu(p.t, 'tanggal', 'text-sm text-korpri-200') %>
+                <span class="ml-auto shrink-0 self-center rounded px-2 py-0.5 text-xs font-bold ring-1 <%= s.badge %>"><%= s.label %></span>
+              </div>
+              <p class="mt-2 flex items-start gap-2 break-words font-semibold <%= redup ? 'text-korpri-50' : 'text-white' %>"><%~ p.seluler ? h.ICON.hp('mt-0.5 h-4 w-4 shrink-0 text-emas-300') : h.ICON.laptop('mt-0.5 h-4 w-4 shrink-0 text-emas-300') %><span class="min-w-0"><%= p.perangkat || 'Perangkat tidak dikenal' %></span></p>
+              <p class="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-sm text-korpri-200">
+<%     if (p.lokasi) { %>
+                <span class="inline-flex items-center gap-1.5"><%~ h.ICON.lokasi('h-3.5 w-3.5 shrink-0') %><%= p.lokasi %></span>
+<%     } %>
+                <span class="inline-flex items-center gap-1.5"><%~ h.ICON.jam('h-3.5 w-3.5 shrink-0') %><%= p.ingat ? 'Ingat saya (3 hari)' : 'Tanpa Ingat saya (maks. 12 jam)' %></span>
+              </p>
+              <p class="mt-1 text-sm text-korpri-200"><%= s.selesai %> <%~ waktu(p.status === 'aktif' ? p.sampai : p.selesai, 'waktu', 'tabular-nums') %></p>
+            </li>
+<%   } %>
+          </ol>
 <% } %>
+        </div>
+      </section>
+<% } %>
+    </div>
+
+    <p class="mt-8 max-w-2xl text-sm text-korpri-200">Lokasi adalah perkiraan dari jaringan internet dan bisa meleset, terutama di data seluler. Waktu ditampilkan sesuai jam di perangkatmu.</p>
   </div>
 </main>
-<% if (it.pengguna) { %><%~ include('./partials/footer') %><% } %>
