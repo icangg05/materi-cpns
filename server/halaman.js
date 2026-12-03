@@ -89,8 +89,6 @@ export function ringkasan(req, res, { tidakDitemukan = false } = {}) {
     judul: `${subtes.kode} | ${subtes.nama} · ${SITUS.nama}`,
     deskripsi: `Rangkuman materi dan latihan soal ${subtes.nama} (${subtes.kode}) SKD CPNS 2026.`,
     statistik,
-    // Contoh penomoran dari data: bab bernomor pertama (poin tunggal tidak bernomor)
-    contoh: struktur.poin.flatMap((p) => p.bab).find((e) => e.kode) || null,
     subtesLain,
     tidakDitemukan,
     kisiDialog: dataKisi(kisi, materiOf, subtes.id),

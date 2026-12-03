@@ -87,12 +87,13 @@ export function statsMateri(materi) {
 
 /**
  * Susun materi mengikuti kisi-kisi. Tiap poin kisi-kisi (urutan di kisi-kisi.json) membawa bab
- * yang `topik`-nya sama, dan bab diberi nomor "<poin>.<urutan>": Pancasila = 4.1, materi pertama
- * poin 4 (4 konsensus kebangsaan). Bab yang topiknya tidak ada di kisi-kisi masuk `lain`.
+ * yang `topik`-nya sama, mis. Pancasila → poin 4 (4 konsensus kebangsaan). Bab tidak bernomor:
+ * tampilan menunjukkan induknya lewat garis cabang/jorokan di bawah poin. Bab yang topiknya
+ * tidak ada di kisi-kisi masuk `lain`.
  *
  * Poin `tunggal`: materinya hanya satu bab yang judulnya sama dengan nama poin (mis. poin 1
- * Nasionalisme → bab Nasionalisme). Bab itu tidak diberi nomor "1.1"; tampilan menaruh
- * subbabnya langsung di bawah poin. Begitu poin punya bab kedua, nomor muncul lagi.
+ * Nasionalisme → bab Nasionalisme). Tampilan menaruh subbabnya langsung di bawah poin, tanpa
+ * baris bab yang mengulang nama poin. Begitu poin punya bab kedua, baris bab muncul lagi.
  */
 export function strukturKisi(subtes, materi) {
   const semua = materi?.bab || [];
@@ -101,11 +102,11 @@ export function strukturKisi(subtes, materi) {
   for (const p of poin) {
     const daftar = semua.filter((b) => b.topik === p.topik.id);
     p.tunggal = daftar.length === 1 && sama(daftar[0].judul, p.topik.nama);
-    p.bab = daftar.map((bab, j) => ({ bab, kode: p.tunggal ? '' : `${p.no}.${j + 1}`, poin: p }));
+    p.bab = daftar.map((bab) => ({ bab, poin: p }));
   }
   const lain = semua
     .filter((b) => !poin.some((p) => p.topik.id === b.topik))
-    .map((bab) => ({ bab, kode: '', poin: null }));
+    .map((bab) => ({ bab, poin: null }));
   const urutan = [...poin.flatMap((p) => p.bab), ...lain];
   const peta = new Map(urutan.map((e) => [e.bab, e]));
   return { poin, lain, urutan, info: (bab) => peta.get(bab) };

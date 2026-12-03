@@ -1,24 +1,23 @@
 <%
   // Ringkasan subtes: bagian per poin kisi-kisi (nomor, nama, perkiraan soal, bentuk soal), lalu kartu
-  // bab bernomor di bawahnya. Poin yang belum punya materi tampil ringkas dengan label "Segera hadir".
+  // bab di bawahnya. Bab tidak bernomor; bila satu poin berisi beberapa bab (4 konsensus → Pancasila,
+  // UUD 1945, ...), kartu-kartunya tergantung pada garis cabang dari ubin nomor poin.
+  // Poin yang belum punya materi tampil ringkas dengan label "Segera hadir".
   layout('./layout', { halaman: 'subtes', kelasBody: 'min-h-screen bg-slate-50 font-sans text-[15.3px] text-slate-800 antialiased' });
-  const { subtes, struktur, adaBab, pertamaIsi, contoh } = it;
+  const { subtes, struktur, adaBab, pertamaIsi } = it;
   const a = h.aksen(subtes.id);
 %>
-<% const kartuBab = ({ bab: b, kode, poin }) => { %>
+<% const kartuBab = ({ bab: b, poin }) => { %>
 <%/* Poin tunggal: judul poin sudah menjadi judul materinya, jadi kartu langsung dibuka deskripsi */%>
 <section id="bab-<%= b.id %>" class="kartu-bab scroll-mt-24 overflow-hidden rounded border border-slate-200 bg-white shadow-xs transition" aria-labelledby="<%= poin?.tunggal ? `judul-poin-${poin.topik.id}` : `judul-bab-${b.id}` %>">
 <% if (poin?.tunggal) { if (b.deskripsi) { %>
   <p class="border-b border-slate-100 px-4 py-3.5 text-[13.5px] text-slate-700 sm:px-5"><%~ h.fmt(b.deskripsi) %></p>
 <% } } else { %>
-  <div class="flex items-start gap-4 border-b border-slate-100 p-4 sm:p-5">
-    <span class="grid h-10 min-w-10 shrink-0 place-items-center rounded bg-korpri-700 px-1.5 font-extrabold tabular-nums text-emas-300" aria-hidden="true"><%= kode || '•' %></span>
-    <div class="min-w-0">
-      <h3 id="judul-bab-<%= b.id %>" class="text-lg font-bold leading-snug text-slate-900"><% if (kode) { %><span class="sr-only">Materi <%= kode %>: </span><% } %><%= b.judul %></h3>
+  <div class="border-b border-slate-100 px-4 py-3.5 sm:px-5">
+    <h3 id="judul-bab-<%= b.id %>" class="text-lg font-bold leading-7 text-slate-900"><%= b.judul %></h3>
 <% if (b.deskripsi) { %>
-      <p class="mt-0.5 text-[13.5px] text-slate-700"><%~ h.fmt(b.deskripsi) %></p>
+    <p class="mt-0.5 text-[13.5px] text-slate-700"><%~ h.fmt(b.deskripsi) %></p>
 <% } %>
-    </div>
   </div>
 <% } %>
   <ul role="list" class="divide-y divide-slate-100">
@@ -75,17 +74,19 @@
 <% } %>
         </header>
 <% if (adaBab) { %>
-<%   if (contoh) { %>
-        <p class="mb-8 max-w-baca text-sm leading-relaxed text-slate-600">Materi disusun mengikuti <%= struktur.poin.length %> poin kisi-kisi <%= subtes.kode %>. Nomor materi menunjukkan poinnya: <strong class="whitespace-nowrap font-semibold text-slate-800"><%= contoh.kode %> <%= contoh.bab.judul %></strong> adalah materi <%= contoh.kode.endsWith('.1') ? 'pertama' : `ke-${contoh.kode.split('.')[1]}` %> poin <%= contoh.poin.no %> (<%= contoh.poin.topik.nama %>).<%= struktur.poin.some((p) => p.tunggal) ? ' Poin yang materinya hanya satu bab langsung berisi subbab, tanpa nomor tambahan.' : '' %></p>
-<%   } %>
         <div class="space-y-10">
 <%   for (const p of struktur.poin) {
        const t = p.topik;
        const ada = p.bab.length > 0;
+       const cabang = ada && !p.tunggal;
        // Poin tunggal memakai ejaan judul babnya ("Bela Negara"), sama dengan daftar materi
        const nama = p.tunggal ? p.bab[0].bab.judul : t.nama; %>
           <section id="poin-<%= t.id %>" class="scroll-mt-24" aria-labelledby="judul-poin-<%= t.id %>">
-            <div class="flex items-start gap-3">
+            <div class="relative flex items-start gap-3">
+<%     if (cabang) { %>
+              <%/* Batang garis cabang: turun dari bawah ubin nomor ke kartu bab pertama */%>
+              <span class="absolute -bottom-4 left-[15px] top-8 w-0.5 bg-korpri-200" aria-hidden="true"></span>
+<%     } %>
               <span class="grid h-8 w-8 shrink-0 place-items-center rounded font-extrabold tabular-nums <%= ada ? 'bg-korpri-700 text-emas-300' : 'bg-slate-200 text-slate-600' %>" aria-hidden="true"><%= p.no %></span>
               <div class="min-w-0 flex-1">
                 <h2 id="judul-poin-<%= t.id %>" class="text-xl font-extrabold leading-8 tracking-tight <%= ada ? 'text-korpri-900' : 'text-slate-700' %>"><span class="sr-only">Poin <%= p.no %> kisi-kisi: </span><%= nama %></h2>
@@ -95,7 +96,18 @@
               <span class="mt-1 shrink-0 rounded bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">Segera hadir</span>
 <%     } %>
             </div>
-<%     if (ada) { %>
+<%     if (cabang) { %>
+            <div class="mt-4 space-y-4">
+<%       for (const e of p.bab) { %>
+              <%/* Tiap kartu: siku ke judul bab; batang lanjut ke kartu berikutnya kecuali kartu terakhir */%>
+              <div class="group/cabang relative pl-7 sm:pl-11">
+                <span class="absolute -bottom-4 left-[15px] top-0 w-0.5 bg-korpri-200 group-last/cabang:hidden" aria-hidden="true"></span>
+                <span class="absolute left-[15px] top-0 h-[29px] w-[14px] rounded-bl-md border-b-2 border-l-2 border-korpri-200 sm:w-[30px]" aria-hidden="true"></span>
+                <% kartuBab(e) %>
+              </div>
+<%       } %>
+            </div>
+<%     } else if (ada) { %>
             <div class="mt-4 space-y-4 sm:ml-11"><% for (const e of p.bab) kartuBab(e) %></div>
 <%     } %>
           </section>
