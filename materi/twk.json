@@ -1458,6 +1458,808 @@
       ]
     },
     {
+      "id": "integritas",
+      "judul": "Integritas",
+      "deskripsi": "Makna integritas, sembilan nilai antikorupsi KPK dalam aspek inti, etos kerja, dan sikap, nilai dasar ASN BerAKHLAK, serta trisula antikorupsi dan jenis norma beserta latihan soalnya.",
+      "topik": "integritas",
+      "subbab": [
+        {
+          "id": "makna-integritas",
+          "judul": "Makna Integritas",
+          "subjudul": "Tujuan tes integritas, pengertian menurut KPK, manfaat, dan sembilan nilai antikorupsi",
+          "referensi": [
+            { "judul": "Materi TWK Integritas (PDF)", "url": "https://drive.google.com/file/d/1Ryp49jNwjXx1RaKIFFEveDboNIhozBZC/view?usp=sharing" }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Tujuan Tes Integritas" },
+            { "type": "paragraph", "text": "Menurut ketentuan Kementerian PANRB tentang materi SKD, soal integritas di TWK menguji kemampuan peserta untuk:" },
+            { "type": "quote", "text": "Menjunjung tinggi kejujuran, ketangguhan, komitmen, dan konsistensi sebagai satu kesatuan sikap untuk mencapai tujuan nasional." },
+            { "type": "paragraph", "text": "Ada empat kata kunci: **kejujuran, ketangguhan, komitmen, dan konsistensi**. Keempatnya dinilai sebagai **satu kesatuan sikap**, bukan sifat yang berdiri sendiri-sendiri." },
+            {
+              "type": "callout",
+              "title": "Catatan koreksi",
+              "content": [
+                { "type": "paragraph", "text": "PDF referensi menulis \"ketanggihan\". Kata yang benar adalah **ketangguhan**." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Pengertian Integritas" },
+            { "type": "paragraph", "text": "Menurut **Komisi Pemberantasan Korupsi (KPK)**, integritas adalah **bertindak dengan cara yang konsisten dengan apa yang dikatakan**. Nilai integritas merupakan **kesatuan antara pola pikir, perasaan, ucapan, dan perilaku yang selaras dengan hati nurani dan norma yang berlaku**." },
+            { "type": "paragraph", "text": "Contohnya, orang yang mengaku jujur akan menunjukkan kejujuran itu dalam tindakan, perasaan, dan perilakunya. Integritas menjaganya tetap jujur **walau tidak ada orang lain yang melihat**." },
+            { "type": "paragraph", "text": "Integritas adalah salah satu nilai dasar pribadi yang harus dimiliki setiap anggota masyarakat. Nilainya dapat bersumber dari **kode etik di tempat kerja, nilai masyarakat, atau nilai moral pribadi**." },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Kata kunci soal",
+              "content": [
+                { "type": "paragraph", "text": "Hafalkan definisi KPK secara utuh: **pola pikir, perasaan, ucapan, dan perilaku** yang selaras dengan **hati nurani dan norma yang berlaku**. Pengecoh biasanya mengganti ujungnya (misalnya \"keinginan dan motivasi untuk sukses\" atau \"peraturan perundang-undangan\") atau menghilangkan salah satu unsurnya." }
+              ]
+            },
+            { "type": "quote", "text": "Selesaikan tugas dengan kejujuran, karena kita masih bisa makan dengan garam." },
+            { "type": "paragraph", "text": "Kalimat di atas populer dikaitkan dengan **Jenderal Hoegeng Iman Santoso**, Kapolri 1968–1971, yang dikenal sebagai teladan polisi jujur. Kisahnya muncul lagi di subbab Aspek Sikap." },
+            { "type": "heading", "level": 2, "text": "Manfaat Integritas" },
+            { "type": "paragraph", "text": "Integritas memberi manfaat bagi diri sendiri maupun lingkungan:" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Materi", "text": "orang berintegritas cenderung memperoleh keuntungan lahiriah, misalnya merasa lebih sehat dan bugar saat beraktivitas." },
+                { "label": "Intelektual", "text": "integritas membuat seseorang lebih mampu memaksimalkan kemampuan intelektualnya." },
+                { "label": "Emosional", "text": "orang berintegritas umumnya memiliki motivasi, disiplin diri, solidaritas yang besar, empati, simpati, dan kestabilan emosi." },
+                { "label": "Spiritual", "text": "integritas menjadikan seseorang lebih bijak dalam memaknai seluruh pengalaman hidupnya." },
+                { "label": "Sosial", "text": "integritas memudahkan terjalinnya hubungan baik dengan orang lain dan kerja sama dalam masyarakat." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Sembilan Nilai Antikorupsi" },
+            { "type": "paragraph", "text": "KPK merumuskan **sembilan nilai integritas** (disebut juga nilai antikorupsi) yang dikelompokkan dalam **tiga aspek**. Soal sering menanyakan anggota satu aspek, jadi hafalkan pengelompokannya." },
+            {
+              "type": "table",
+              "columns": ["Aspek", "Nilai", "Penekanan"],
+              "rows": [
+                ["Inti", "Jujur, disiplin, tanggung jawab", "Fondasi pribadi: lurus hati, taat aturan dan komitmen, amanah"],
+                ["Etos kerja", "Kerja keras, mandiri, sederhana", "Cara bekerja dan menjalani hidup"],
+                ["Sikap", "Adil, berani, peduli", "Cara bersikap terhadap orang lain dan keadaan sekitar"]
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Pengecoh umum",
+              "content": [
+                {
+                  "type": "list",
+                  "items": ["**Tanggung jawab** dan **disiplin** termasuk aspek **inti**, bukan etos kerja.", "**Komitmen, konsisten, transparan** bukan bagian dari sembilan nilai KPK (komitmen dan konsisten adalah indikator disiplin).", "Satu perilaku bisa menyentuh beberapa nilai. Pilih nilai yang **indikatornya paling cocok** dengan kata kerja di soal."]
+                }
+              ]
+            },
+            { "type": "paragraph", "text": "Setiap nilai dibahas lengkap dengan indikator, kata kunci, dan teladannya di tiga subbab berikutnya." }
+          ],
+          "soal": [
+            {
+              "id": "twk-int-01",
+              "pertanyaan": "Berikut ini pernyataan yang tepat tentang nilai integritas adalah….",
+              "opsi": {
+                "A": "Nilai integritas merupakan kekuatan hati dan pikiran untuk berlaku adil dan tidak membeda-bedakan dalam kehidupan sehari-hari",
+                "B": "Nilai integritas merupakan kesamaan antara pikiran dan perasaan tentang kejujuran serta kebijaksanaan dalam diri seseorang",
+                "C": "Nilai integritas merupakan kesatuan antara pola pikir, perasaan, ucapan, dan perilaku yang selaras dengan keinginan serta motivasi untuk meraih kesuksesan",
+                "D": "Nilai integritas merupakan kesatuan antara pola pikir, perasaan, ucapan, dan perilaku yang selaras dengan hati nurani dan norma yang berlaku",
+                "E": "Nilai integritas merupakan kesatuan antara pola pikir, perkataan, dan perbuatan yang selaras dengan hati dan segala peraturan perundang-undangan yang berlaku"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Menurut KPK, nilai integritas merupakan **kesatuan antara pola pikir, perasaan, ucapan, dan perilaku yang selaras dengan hati nurani dan norma yang berlaku**. Bunyi ini persis opsi D." },
+                {
+                  "type": "list",
+                  "items": ["A menggambarkan nilai **adil**, bukan integritas secara umum.", "B hanya menyebut pikiran dan perasaan, tanpa ucapan dan perilaku.", "C mengganti \"hati nurani dan norma\" dengan \"keinginan serta motivasi untuk meraih kesuksesan\".", "E menghilangkan unsur perasaan dan mempersempit norma menjadi peraturan perundang-undangan saja."]
+                }
+              ]
+            },
+            {
+              "id": "twk-int-02",
+              "pertanyaan": "Korupsi terjadi ketika tidak ada nilai-nilai antikorupsi yang kuat ditanamkan dalam diri. Melalui pembiasaan dan pengembangan nilai-nilai antikorupsi, diharapkan seseorang memiliki kendali diri terhadap pengaruh buruk lingkungan, salah satunya melalui aspek etos kerja yang terdiri dari….",
+              "opsi": {
+                "A": "Adil, berani, peduli",
+                "B": "Kerja keras, mandiri, sederhana",
+                "C": "Disiplin, tanggung jawab, dan kerja keras",
+                "D": "Komitmen, konsisten, dan transparan",
+                "E": "Kerja keras, mandiri, dan tanggung jawab"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Sembilan nilai antikorupsi KPK terbagi dalam tiga aspek:" },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Inti", "text": "jujur, disiplin, tanggung jawab." },
+                    { "label": "Etos kerja", "text": "**kerja keras, mandiri, sederhana**." },
+                    { "label": "Sikap", "text": "adil, berani, peduli." }
+                  ]
+                },
+                { "type": "paragraph", "text": "A adalah aspek sikap. C dan E mencampur nilai inti (disiplin, tanggung jawab) dengan etos kerja. D bukan bagian dari sembilan nilai antikorupsi." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "aspek-inti",
+          "judul": "Aspek Inti: Jujur, Disiplin, Tanggung Jawab",
+          "subjudul": "Tiga nilai dasar pribadi berintegritas: indikator, kata kunci, dan teladannya",
+          "referensi": [
+            { "judul": "Materi TWK Integritas (PDF)", "url": "https://drive.google.com/file/d/1Ryp49jNwjXx1RaKIFFEveDboNIhozBZC/view?usp=sharing" }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Aspek inti adalah fondasi integritas. Tanpa kejujuran, disiplin, dan tanggung jawab, nilai-nilai lain mudah goyah." },
+            { "type": "heading", "level": 2, "text": "Jujur" },
+            { "type": "paragraph", "text": "Jujur adalah sikap **lurus hati, tidak berbohong, tidak curang, dan tulus ikhlas**." },
+            { "type": "paragraph", "text": "Orang yang jujur tidak akan korupsi karena tahu korupsi adalah kebohongan dan kejahatan. Ia berpegang pada prinsip yang diyakininya benar. Ia juga harus **berani menolak ketidakjujuran** serta menegur atau melaporkannya. Pelaporan oleh masyarakat menjadi salah satu sarana efektif untuk memberantas korupsi." },
+            { "type": "paragraph", "text": "**Indikator:**" },
+            {
+              "type": "list",
+              "items": ["Lurus hati dan tidak berbohong.", "Tidak melakukan kecurangan.", "Berpegang pada prinsip yang diyakini benar.", "Berani menolak ketidakjujuran.", "Menegur atau melaporkan ketidakjujuran.", "Tidak mengambil yang bukan hak atau miliknya."]
+            },
+            { "type": "paragraph", "text": "**Kata kunci:** perkataan dan perbuatan selaras, berani menegur ketidakjujuran, dan tidak mengambil sesuatu yang bukan haknya." },
+            { "type": "heading", "level": 3, "text": "Teladan: Baharuddin Lopa dan bensin mobil dinas" },
+            { "type": "paragraph", "text": "\"Siapa yang mengisi bensin?\" tanya **Baharuddin Lopa** (kelak Jaksa Agung dan Menteri Kehakiman dan HAM) kepada sopirnya seusai kunjungan kerja di Sulawesi Selatan. Ia tahu bensin mobil dinasnya tinggal sedikit, tetapi saat hendak pulang jarum penunjuknya sudah di atas." },
+            { "type": "paragraph", "text": "\"Pak Jaksa, Pak,\" jawab sang sopir, menyebut seorang pejabat kejaksaan negeri yang baru saja mereka datangi. Lopa naik pitam. Ia menyuruh sopir kembali ke kantor itu dan meminta jaksa tersebut **menyedot kembali bensin yang dimasukkannya, persis sejumlah yang ia isi**. Bagi Lopa, uang jalan yang sudah ia terima harus dipakai sesuai peruntukannya." },
+            { "type": "heading", "level": 2, "text": "Disiplin" },
+            { "type": "paragraph", "text": "Disiplin adalah **sikap mental untuk melakukan hal-hal yang seharusnya pada saat yang tepat** dan benar-benar menghargai waktu. Sikap ini perlu dilatih agar setiap perbuatan sesuai aturan yang ada." },
+            { "type": "paragraph", "text": "Kunci terbentuknya disiplin adalah **komitmen**, yaitu sikap mental untuk melakukan segala sesuatu yang telah ditetapkan. Komitmen terbentuk lewat pembiasaan. Orang yang berkomitmen tinggi selalu melakukan apa yang sudah ia tetapkan." },
+            { "type": "paragraph", "text": "**Indikator:**" },
+            {
+              "type": "list",
+              "items": ["Menaati segala peraturan yang ada.", "Menghargai waktu dalam setiap pekerjaan.", "Menyelesaikan tugas dengan tepat waktu.", "Berkomitmen dengan apa yang sudah ditetapkan.", "Konsisten terhadap apa yang sudah ditetapkan.", "Membuat perencanaan sebelum melakukan pekerjaan."]
+            },
+            { "type": "paragraph", "text": "**Kata kunci:** menghargai waktu, taat pada peraturan, punya perencanaan yang matang, serta berkomitmen dan konsisten dengan apa yang sudah ditetapkan." },
+            { "type": "heading", "level": 3, "text": "Teladan: Lopa menolak hadiah gubernur" },
+            { "type": "paragraph", "text": "Lopa sangat \"alergi\" terhadap hadiah dalam bentuk apa pun. Kepada pemberi hadiah ia selalu berkata dirinya tidak perlu diberi hadiah; yang perlu diberi hadiah adalah rakyat yang susah." },
+            { "type": "paragraph", "text": "Suatu ketika Gubernur Sulawesi Tenggara saat itu, **H. Edi Sabara**, memberinya hadiah **Rp100.000**, jumlah yang sangat besar pada tahun 1970-an. Lopa tidak mengambil uang itu. Ia menyuruh ajudannya menyerahkannya ke **panti jompo di Lepo-Lepo, Kendari**." },
+            { "type": "paragraph", "text": "Kisah ini juga mencerminkan kejujuran. PDF referensi menempatkannya sebagai contoh disiplin karena Lopa **berkomitmen dan konsisten** pada prinsip yang telah ia tetapkan, siapa pun pemberinya." },
+            { "type": "heading", "level": 2, "text": "Tanggung Jawab" },
+            { "type": "paragraph", "text": "Orang yang bertanggung jawab **berani mengakui kesalahan**, **amanah**, dan dapat diandalkan. Tanggung jawab membuat seseorang memenuhi tuntutan pekerjaan yang dibebankan kepadanya. Ia tidak akan korupsi karena yakin setiap perbuatan buruk akan dibalas setimpal." },
+            { "type": "paragraph", "text": "Rasa tanggung jawab tumbuh melalui proses, dimulai dari hal kecil: mengembalikan barang ke tempatnya setelah dipakai dan menepati janji." },
+            { "type": "paragraph", "text": "**Indikator:**" },
+            {
+              "type": "list",
+              "items": ["Berani mengakui kesalahan dan memperbaikinya.", "Menyelesaikan pekerjaan dengan baik sesuai standar.", "Melaksanakan amanah dari orang lain.", "Yakin segala sesuatu ada konsekuensinya.", "Siap menanggung segala risiko atas apa yang dilakukan."]
+            },
+            { "type": "paragraph", "text": "**Kata kunci:** mengakui kesalahan, memegang amanah, menyelesaikan pekerjaan sebaik mungkin, dan menepati semua yang dijanjikan atau dibebankan kepadanya." },
+            { "type": "heading", "level": 3, "text": "Contoh: kepala rumah sakit yang mengakui kesalahan" },
+            { "type": "paragraph", "text": "dr. Endang adalah kepala rumah sakit di kota X. Seorang pasien di bangsal anak tidak sadarkan diri setelah disuntik oleh dr. Andika, dokter muda di rumah sakit itu. Orang tua pasien mengadu telah terjadi malapraktik. \"Tenang, Pak, akan saya tangani,\" kata dr. Endang." },
+            { "type": "paragraph", "text": "Setelah diselidiki, ternyata dr. Andika keliru memberikan dosis. dr. Endang **mengakui kesalahan, meminta maaf, dan berjanji menyembuhkan pasien**. Seminggu kemudian pasien sembuh dan boleh pulang. Sebagai pimpinan, ia menanggung kesalahan di unitnya dan memperbaikinya, bukan menyalahkan bawahan." },
+            { "type": "heading", "level": 2, "text": "Membedakan Tiga Nilai Inti" },
+            {
+              "type": "table",
+              "columns": ["Nilai", "Pertanyaan pemandu", "Contoh di soal"],
+              "rows": [
+                ["Jujur", "Apakah ia berkata dan bertindak benar, tanpa curang atau mengambil hak orang?", "Tidak memakai uang kas untuk diri sendiri, berani melaporkan kecurangan"],
+                ["Disiplin", "Apakah ia taat aturan, tepat waktu, dan konsisten pada yang sudah ditetapkan?", "Membuat rencana kerja, tetap fokus pada tujuan yang ditetapkan"],
+                ["Tanggung jawab", "Apakah ia memegang amanah dan siap menanggung akibat perbuatannya?", "Mengakui kesalahan lalu memperbaikinya, menuntaskan tugas sesuai standar"]
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-int-06",
+              "pertanyaan": "Mohammad Hatta dikenal dengan sikapnya yang sederhana, jauh dari kemewahan, dan minim pengalaman asmara. Kendati demikian, ada satu hal menarik dari bapak proklamator kelahiran 12 Agustus 1902 ini, yakni janji saktinya: pantang menikah sebelum Indonesia merdeka. Benar saja, Hatta baru menikah sekitar tiga bulan setelah kemerdekaan Indonesia. Sikap integritas Bung Hatta dapat diteladani dalam kehidupan sehari-hari dengan cara….",
+              "opsi": {
+                "A": "Menjaga amanah dengan sebaik mungkin",
+                "B": "Fokus dalam meraih apa yang dicita-citakan tanpa terpengaruh hal lain",
+                "C": "Mencurahkan seluruh waktu dan tenaga untuk mempertahankan kemerdekaan",
+                "D": "Kerja keras dan pantang menyerah meraih cita-cita",
+                "E": "Mengutamakan kemerdekaan di atas kepentingan pribadi"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Hatta memegang teguh janji yang ia tetapkan sendiri sampai cita-citanya tercapai. Itu wujud **komitmen dan konsistensi**, indikator nilai **disiplin**. Dalam kehidupan sehari-hari, sikap itu diteladani dengan **fokus meraih cita-cita tanpa terpengaruh hal lain**." },
+                {
+                  "type": "list",
+                  "items": ["A (amanah) adalah indikator tanggung jawab. Janji Hatta adalah tekad pribadi, bukan amanah dari orang lain.", "C dan E masih dalam konteks perjuangan kemerdekaan, padahal yang ditanya adalah teladan untuk kehidupan sehari-hari sekarang.", "D (kerja keras) tidak tergambar dalam narasi."]
+                },
+                { "type": "paragraph", "text": "*Catatan: Hatta menikah dengan Rahmi Rachim pada 18 November 1945, sekitar tiga bulan setelah proklamasi. PDF referensi menulis \"2 bulan\", jadi narasi soal sudah disesuaikan.*" }
+              ]
+            },
+            {
+              "id": "twk-int-08",
+              "pertanyaan": "Berita menyerahnya Jepang tanpa syarat kepada Sekutu pada 14 Agustus 1945 sangat mengejutkan bangsa Indonesia. Berita itu menimbulkan respons yang berbeda antara golongan tua dan golongan muda. Sutan Syahrir sebagai salah satu tokoh muda mendesak Soekarno untuk lekas memproklamasikan kemerdekaan. Soekarno menolak karena menganggap langkah tersebut terlalu berisiko. Meskipun mendapat penolakan, Sutan Syahrir terus mendesak agar kemerdekaan segera diproklamasikan. Akhirnya, proklamasi dibacakan pada 17 Agustus 1945. Sikap integritas yang ditunjukkan Sutan Syahrir adalah….",
+              "opsi": {
+                "A": "Memprakarsai proklamasi kemerdekaan meskipun berbeda pandangan dengan golongan tua",
+                "B": "Menggelorakan semangat perjuangan golongan muda untuk kemerdekaan Indonesia",
+                "C": "Berpegang pada prinsip dan keyakinan bahwa kemerdekaan Indonesia adalah hal yang sangat mendesak",
+                "D": "Mendahulukan kepentingan bangsa dan negara di atas kepentingan pribadi",
+                "E": "Menyatukan suara golongan muda dan tua dalam proklamasi kemerdekaan"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Syahrir tetap mendesak meski ditolak karena yakin kemerdekaan harus segera diproklamasikan, agar tidak dianggap pemberian Jepang. Itu sesuai indikator jujur **\"berpegang pada prinsip yang diyakini benar\"**, sekaligus menunjukkan keberanian mengambil risiko." },
+                {
+                  "type": "list",
+                  "items": ["A berlebihan: proklamasi dirumuskan bersama dan dibacakan Soekarno–Hatta, bukan diprakarsai Syahrir seorang.", "B dan E tidak disebut dalam narasi.", "D terlalu umum dan tidak menangkap inti tindakan Syahrir, yaitu terus mendesak karena keyakinannya."]
+                }
+              ]
+            },
+            {
+              "id": "twk-int-09",
+              "pertanyaan": "Anto orang yang rajin dalam belajar. Berkat usahanya, dia memperoleh prestasi berupa beasiswa untuk kuliah di PTN. Sikap integritas apa yang bisa kita pelajari?",
+              "opsi": {
+                "A": "Prestasi yang dicapai oleh Anto bukti dari usaha yang tidak mengkhianati hasil",
+                "B": "Sikap Anto yang apa adanya dalam belajar menjadikan Anto seorang yang cerdas",
+                "C": "Hidup Anto yang terorganisir membuat dia terarah dalam menentukan cita-cita dan prestasinya",
+                "D": "Sikap Anto yang berani dalam mengambil keputusan membuat dia berhasil",
+                "E": "Anto yang rajin belajar sehingga dia diterima di PTN"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Kata kunci narasi adalah **\"rajin dalam belajar\"** dan **\"berkat usahanya\"**. Sikap yang diteladani adalah kebiasaan rajin dan teratur belajar (disiplin), dan opsi E menyebut sikap itu sebagai penyebab keberhasilannya." },
+                {
+                  "type": "list",
+                  "items": ["A menarik, tetapi hanya berupa ungkapan tentang hasil. Sikap integritasnya tidak disebut.", "B (apa adanya), C (hidup terorganisir), dan D (berani mengambil keputusan) tidak ada dalam narasi."]
+                }
+              ]
+            },
+            {
+              "id": "twk-int-11",
+              "pertanyaan": "Suatu siang, Geri bertemu dengan temannya di kantin sekolah. Ia bersama beberapa temannya berniat membeli bakso. Setelah mereka menyantap bakso, Geri membayar dengan uang kas kelas yang ia pegang. Teman-temannya berterima kasih karena sudah ditraktir. Dalam hati kecilnya, Geri sebenarnya takut karena sudah beberapa kali menggunakan uang kas kelas untuk kepentingannya sendiri. Nilai integritas yang dicederai pada kasus di atas adalah….",
+              "opsi": {
+                "A": "Sederhana",
+                "B": "Tanggung jawab",
+                "C": "Disiplin",
+                "D": "Jujur",
+                "E": "Mandiri"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Geri **mengambil yang bukan haknya** (uang kas kelas) dan **menyembunyikan kebenaran** dari teman-temannya, yang mengira ia mentraktir dengan uangnya sendiri. Keduanya melanggar indikator **jujur**: tidak curang dan tidak mengambil yang bukan hak atau miliknya." },
+                { "type": "paragraph", "text": "Amanah sebagai pemegang kas memang ikut dilanggar (tanggung jawab), tetapi inti perbuatannya adalah kecurangan dan kebohongan. Opsi lain tidak berkaitan langsung dengan kasus." }
+              ]
+            },
+            {
+              "id": "twk-int-15",
+              "pertanyaan": "Dalam perjuangan merebut kemerdekaan, banyak pahlawan yang menunjukkan komitmen tinggi terhadap cita-cita bangsa. Komitmen ini adalah salah satu kunci sukses dalam mencapai kemerdekaan. Generasi penerus dapat meneladani komitmen tersebut dengan….",
+              "opsi": {
+                "A": "Menyelesaikan pendidikan dengan tekun dan disiplin",
+                "B": "Berfokus pada tujuan dan tidak mudah terpengaruh oleh hal-hal negatif",
+                "C": "Menghargai setiap usaha dan kerja keras yang dilakukan orang lain",
+                "D": "Mengedepankan kerja sama dalam mencapai tujuan bersama",
+                "E": "Menjaga semangat belajar dan berkembang sepanjang hayat"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Kata kunci soal adalah **komitmen terhadap cita-cita**. Komitmen berarti teguh melakukan apa yang sudah ditetapkan, jadi wujudnya adalah **berfokus pada tujuan dan tidak mudah terpengaruh**." },
+                {
+                  "type": "list",
+                  "items": ["A menekankan ketekunan menyelesaikan pendidikan, bukan keteguhan pada tujuan.", "C (menghargai orang lain) dan D (kerja sama) adalah nilai lain.", "E lebih dekat ke semangat belajar (kompeten)."]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "aspek-etos-kerja",
+          "judul": "Aspek Etos Kerja: Kerja Keras, Mandiri, Sederhana",
+          "subjudul": "Cara bekerja dan menjalani hidup yang menjauhkan diri dari korupsi",
+          "referensi": [
+            { "judul": "Materi TWK Integritas (PDF)", "url": "https://drive.google.com/file/d/1Ryp49jNwjXx1RaKIFFEveDboNIhozBZC/view?usp=sharing" }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Etos kerja adalah semangat dan cara seseorang bekerja. Tiga nilai di aspek ini menjelaskan bagaimana orang berintegritas bekerja dan menjalani hidupnya." },
+            { "type": "heading", "level": 2, "text": "Kerja Keras" },
+            { "type": "paragraph", "text": "Kerja keras adalah kegiatan yang dikerjakan **secara sungguh-sungguh tanpa mengenal lelah atau berhenti sebelum target tercapai**, dan selalu memperhatikan kepuasan hasil pada setiap kegiatan. Orang yang bekerja keras memanfaatkan waktu secara optimal, kadang sampai tidak mengenal waktu, jarak, dan kesulitan." },
+            { "type": "paragraph", "text": "Ia tidak malas dan tidak mengeluh terhadap pekerjaan karena hal itu merusak etos kerja yang sudah dibangun. Ia juga tidak suka menunda pekerjaan yang bisa diselesaikan dengan cepat dan tepat." },
+            { "type": "paragraph", "text": "**Indikator:**" },
+            {
+              "type": "list",
+              "items": ["Tidak bersifat malas dan mengeluh.", "Memiliki semangat dan etos kerja tinggi.", "Tidak suka menunda-nunda pekerjaan.", "Tidak cepat merasa puas.", "Berusaha mengerjakan segala sesuatu dengan gigih.", "Tetap optimis dan tidak mudah putus asa.", "Tidak mudah menyerah dan rela berkorban."]
+            },
+            { "type": "paragraph", "text": "**Kata kunci:** orang yang bekerja keras akan gigih dan tekun, bersemangat, tidak menunda pekerjaan, tidak cepat puas, dan tidak mudah menyerah sampai targetnya tercapai." },
+            {
+              "type": "callout",
+              "title": "Catatan koreksi",
+              "content": [
+                { "type": "paragraph", "text": "Di slide *Integritas Kerja Keras*, kata kunci yang tertulis ternyata salinan kata kunci nilai mandiri. Kata kunci di atas disusun ulang dari indikator kerja keras." }
+              ]
+            },
+            { "type": "heading", "level": 3, "text": "Teladan: Chairul Tanjung, \"Anak Singkong\"" },
+            { "type": "paragraph", "text": "**Chairul Tanjung**, pengusaha kelahiran 16 Juni 1962 yang dijuluki \"Anak Singkong\", lahir dari keluarga yang kurang mampu. Sejak kecil mentalnya kuat sehingga setiap cobaan ia lalui dengan baik." },
+            { "type": "paragraph", "text": "Saat kuliah di **Fakultas Kedokteran Gigi Universitas Indonesia**, keterbatasan ekonomi membuatnya mencari uang dengan berbagai cara: berjualan alat tulis, kaus, dan alat kedokteran, hingga membuka jasa fotokopi. Ia tetap lulus sebagai dokter gigi dan dikenal sebagai mahasiswa teladan, lalu tumbuh menjadi pengusaha sukses." },
+            { "type": "heading", "level": 2, "text": "Mandiri" },
+            { "type": "paragraph", "text": "Mandiri berarti **dapat berdiri sendiri tanpa bergantung pada orang lain**. Pribadi yang mandiri berani menata dan menjaga diri, serta terus berlatih menjadi pribadi yang terpuji." },
+            { "type": "paragraph", "text": "Ia berani menetapkan gambaran hidup yang ia inginkan dan mengarahkan kegiatannya untuk mencapai tujuan itu. Misalnya, orang yang bercita-cita menjadi ekonom mulai sekarang belajar ekonomi dengan sungguh-sungguh, tidak berleha-leha." },
+            { "type": "paragraph", "text": "**Indikator:**" },
+            {
+              "type": "list",
+              "items": ["Berdiri di atas kaki sendiri.", "Berusaha menyelesaikan pekerjaan dengan usaha sendiri.", "Tidak bergantung kepada orang lain.", "Mempersiapkan masa depan dengan mantap.", "Percaya diri, apa adanya (orisinal), dan tidak malu.", "Tidak mengharap bantuan orang lain."]
+            },
+            { "type": "paragraph", "text": "**Kata kunci:** orang yang mandiri berusaha menyelesaikan pekerjaan tanpa berharap bantuan, percaya diri, apa adanya, dan mempersiapkan masa depan dengan terarah." },
+            { "type": "heading", "level": 3, "text": "Teladan: kemeja bertambal M. Natsir" },
+            { "type": "paragraph", "text": "**George McTurnan Kahin**, guru besar Universitas Cornell, Amerika Serikat, terhenyak saat pertama kali bertemu **Mohammad Natsir**, yang ketika itu menjabat Menteri Penerangan RI. \"Ia memakai kemeja bertambalan, sesuatu yang belum pernah saya lihat di antara para pegawai pemerintah mana pun,\" kenang Kahin dalam buku *Natsir: 70 Tahun Kenang-kenangan Kehidupan dan Perjuangan*." },
+            { "type": "paragraph", "text": "Belakangan Kahin tahu Natsir hanya punya dua stel kemeja kerja yang sudah tidak begitu bagus, dan tidak malu menjahitnya sendiri bila robek. Para pegawai Kementerian Penerangan sampai patungan membelikannya baju agar terlihat seperti menteri sungguhan." },
+            { "type": "paragraph", "text": "Kisah ini sering juga dipakai sebagai contoh kesederhanaan. PDF referensi menempatkannya pada nilai mandiri karena sesuai indikator **percaya diri, apa adanya, dan tidak malu**." },
+            {
+              "type": "callout",
+              "title": "Catatan koreksi",
+              "content": [
+                { "type": "paragraph", "text": "PDF menyebut pertemuan itu terjadi pada 1946, padahal Kahin baru datang ke Indonesia sekitar 1948 untuk penelitiannya. Karena itu tahunnya tidak dicantumkan di sini." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Sederhana" },
+            { "type": "paragraph", "text": "Sederhana berarti **bersahaja, tidak berlebih-lebihan**, berada di pertengahan. Berbeda dengan kemiskinan, kesederhanaan adalah **pilihan**: keputusan untuk menjalani hidup yang berfokus pada hal yang benar-benar berarti dan membebaskan diri dari ikatan yang tidak diperlukan." },
+            { "type": "paragraph", "text": "Hidup sederhana berarti hidup wajar: memakai harta sesuai kebutuhan dan tidak menghamburkan uang untuk hal yang tidak penting. Salah satu pemicu korupsi adalah **gaya hidup mewah** yang tidak sesuai dengan besarnya gaji, jadi kesederhanaan menjauhkan seseorang dari korupsi." },
+            { "type": "paragraph", "text": "**Indikator:**" },
+            {
+              "type": "list",
+              "items": ["Tidak berlebihan, hidup wajar, dan bersahaja.", "Tidak menjadikan keinginan sebagai kebutuhan.", "Memiliki skala prioritas dalam memenuhi kebutuhan.", "Hidup sederhana, tidak boros, dan tidak berfoya-foya.", "Menggunakan harta sesuai kebutuhan."]
+            },
+            { "type": "paragraph", "text": "**Kata kunci:** orang sederhana hidup sewajarnya, bersahaja, tidak berfoya-foya, dan mendahulukan kebutuhan." },
+            { "type": "heading", "level": 3, "text": "Teladan: H. Agus Salim dan \"Leiden is lijden\"" },
+            { "type": "paragraph", "text": "\"Orang tua yang sangat pandai ini adalah seorang yang genius. Ia mampu berbicara dan menulis secara sempurna sedikitnya dalam sembilan bahasa. Kelemahannya hanya satu: ia hidup melarat.\" Begitu tulis pejabat Belanda **Willem Schermerhorn** dalam buku hariannya (*Het dagboek van Schermerhorn*) tentang **H. Agus Salim**." },
+            { "type": "paragraph", "text": "Kesahajaan yang disebut Schermerhorn sebagai kemelaratan itu oleh **Mohammad Roem** disebut wujud nyata prinsip **\"Leiden is lijden\"** (memimpin adalah menderita), ungkapan yang dipopulerkan **Mr. Kasman Singodimedjo**." },
+            { "type": "heading", "level": 2, "text": "Membedakan Tiga Nilai Etos Kerja" },
+            {
+              "type": "table",
+              "columns": ["Nilai", "Pertanyaan pemandu", "Contoh di soal"],
+              "rows": [
+                ["Kerja keras", "Apakah ia gigih dan tekun sampai target tercapai?", "Tekun bekerja demi target, tidak menunda pekerjaan"],
+                ["Mandiri", "Apakah ia mengandalkan usahanya sendiri dan percaya diri?", "Menyelesaikan pekerjaan tanpa bergantung pada orang lain"],
+                ["Sederhana", "Apakah gaya hidupnya wajar dan sesuai kebutuhan?", "Tidak boros, mendahulukan kebutuhan daripada keinginan"]
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-int-04",
+              "pertanyaan": "Seorang ASN yang selalu melaporkan harta kekayaannya secara jujur dan tepat waktu, serta menolak segala bentuk gratifikasi, menunjukkan sikap integritas yang mencerminkan nilai-nilai berikut, kecuali….",
+              "opsi": {
+                "A": "Melaporkan harta kekayaan secara jujur dan tepat waktu menunjukkan kejujuran yang tinggi dan komitmen terhadap transparansi",
+                "B": "Menolak segala bentuk gratifikasi menunjukkan keberanian dalam menghadapi godaan dan menjaga integritas pribadi serta profesional",
+                "C": "Melaporkan harta kekayaan secara tepat waktu menunjukkan disiplin dalam menjalankan tugas dan tanggung jawab sebagai ASN",
+                "D": "Menolak gratifikasi menunjukkan sikap sederhana dan tidak mementingkan keuntungan pribadi di atas kepentingan publik",
+                "E": "Melaporkan harta kekayaan dan menolak gratifikasi menunjukkan tanggung jawab yang besar terhadap tugas dan kewajiban sebagai ASN"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Cocokkan setiap opsi dengan nilai yang disebutnya:" },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "melaporkan harta secara jujur → **jujur**. Tepat." },
+                    { "label": "B", "text": "menolak gratifikasi meski tergoda → **berani**. Tepat." },
+                    { "label": "C", "text": "melapor tepat waktu → **disiplin**. Tepat." },
+                    { "label": "D", "text": "menolak gratifikasi disebut **sederhana**. Kurang tepat: sederhana berkaitan dengan gaya hidup yang wajar dan sesuai kebutuhan, sedangkan menolak gratifikasi lebih mencerminkan kejujuran, keberanian, dan tanggung jawab." },
+                    { "label": "E", "text": "melapor dan menolak gratifikasi sebagai kewajiban ASN → **tanggung jawab**. Tepat." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Pelaporan harta kekayaan penyelenggara negara (LHKPN) sendiri termasuk sula **pencegahan** dalam trisula antikorupsi KPK." }
+              ]
+            },
+            {
+              "id": "twk-int-05",
+              "pertanyaan": "Dalam dunia kerja, etos kerja sangat dibutuhkan oleh para pegawai dalam membangun sikap integritas. Dengan adanya etos kerja, pegawai akan memberikan kemampuan terbaiknya demi kemajuan tempatnya bekerja. Berikut ini perilaku yang mencerminkan aspek etos kerja integritas seseorang dalam lingkungan pekerjaan adalah….",
+              "opsi": {
+                "A": "Berusaha menyelesaikan pekerjaan tanpa bergantung dengan orang lain",
+                "B": "Bertanggung jawab dengan setiap pekerjaan yang diberikan atasan",
+                "C": "Bekerja sesuai dengan peraturan yang berlaku",
+                "D": "Membantu rekan kerja yang kesulitan menyelesaikan pekerjaannya",
+                "E": "Menyelesaikan pekerjaan dengan tepat waktu"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Kelompokkan setiap opsi ke aspeknya:" },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "tidak bergantung pada orang lain → **mandiri** (aspek etos kerja)." },
+                    { "label": "B", "text": "tanggung jawab (aspek inti)." },
+                    { "label": "C", "text": "taat peraturan → disiplin (aspek inti)." },
+                    { "label": "D", "text": "membantu rekan → peduli (aspek sikap)." },
+                    { "label": "E", "text": "tepat waktu → disiplin (aspek inti)." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Hanya A yang termasuk aspek etos kerja." }
+              ]
+            },
+            {
+              "id": "twk-int-10",
+              "pertanyaan": "Udin adalah orang yang berintegritas. Dalam hidupnya dia berprinsip bahwa semua yang dikerjakan harus berlandaskan nilai integritas. Di bawah ini, manakah implementasi etos kerja yang dapat kita pelajari dari sikap Udin?",
+              "opsi": {
+                "A": "Udin selalu membuat rencana kerja sebelum memulai kerja agar pekerjaannya terorganisir",
+                "B": "Udin selalu berteguh hati untuk tidak pernah melakukan tindakan korupsi walau sekecil apa pun",
+                "C": "Dalam bekerja, Udin selalu bersikap sama rata terhadap rekan kerjanya, baik rekan satu divisi maupun bawahannya",
+                "D": "Dalam pekerjaannya, Udin selalu tekun agar tercapai target perusahaan tempat dia bekerja",
+                "E": "Dalam bekerja, Udin selalu bertanggung jawab dalam hal tupoksi sesuai jabatan yang dia pegang"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Tekun demi mencapai target adalah indikator **kerja keras**, satu-satunya nilai etos kerja di antara opsi." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "membuat rencana kerja → disiplin (inti)." },
+                    { "label": "B", "text": "tidak pernah korupsi → jujur (inti)." },
+                    { "label": "C", "text": "bersikap sama rata → adil (sikap)." },
+                    { "label": "D", "text": "tekun mencapai target → **kerja keras (etos kerja)**." },
+                    { "label": "E", "text": "bertanggung jawab atas tupoksi → tanggung jawab (inti)." }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "aspek-sikap",
+          "judul": "Aspek Sikap: Adil, Berani, Peduli",
+          "subjudul": "Cara orang berintegritas bersikap terhadap orang lain dan keadaan sekitarnya",
+          "referensi": [
+            { "judul": "Materi TWK Integritas (PDF)", "url": "https://drive.google.com/file/d/1Ryp49jNwjXx1RaKIFFEveDboNIhozBZC/view?usp=sharing" }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Aspek sikap menunjukkan integritas seseorang saat berhadapan dengan orang lain: tidak memihak, berani membela kebenaran, dan tergerak membantu." },
+            { "type": "heading", "level": 2, "text": "Adil" },
+            { "type": "paragraph", "text": "Adil berarti **sama berat, tidak berat sebelah, dan tidak memihak**, atau berpihak kepada yang benar. Secara terminologis, adil adalah sikap yang **bebas dari diskriminasi dan ketidakjujuran**." },
+            { "type": "paragraph", "text": "Orang yang adil bersikap imparsial: tidak memihak kecuali kepada kebenaran, bukan karena pertemanan, kesamaan suku, bangsa, atau agama. Penilaian, kesaksian, dan keputusannya berdasar kebenaran, walaupun merugikan dirinya sendiri. Sikap ini mencegah **konflik kepentingan**, salah satu cikal bakal korupsi." },
+            { "type": "paragraph", "text": "**Indikator:**" },
+            {
+              "type": "list",
+              "items": ["Tidak diskriminatif.", "Meletakkan sesuatu pada tempatnya.", "Menerima hak tanpa lebih.", "Memberikan hak orang lain tanpa kurang.", "Tidak memihak selain kepada kebenaran."]
+            },
+            { "type": "paragraph", "text": "**Kata kunci:** orang yang adil tidak melakukan diskriminasi, tidak memihak selain kepada kebenaran, dan memutuskan sesuatu sesuai aturan, hukum, dan norma yang berlaku." },
+            { "type": "heading", "level": 3, "text": "Teladan: Hoegeng dan toko kembang" },
+            { "type": "paragraph", "text": "\"Apa hubungannya toko kembang dengan jabatan kepala jawatan imigrasi?\" protes **Merry Roeslani**, istri **Hoegeng Iman Santoso** yang kelak menjadi Kapolri. Sehari sebelum dilantik sebagai Kepala Jawatan Imigrasi, Hoegeng meminta istrinya menutup toko kembang milik mereka, padahal toko itu salah satu sumber penghasilan tambahan keluarga." },
+            { "type": "paragraph", "text": "Hoegeng menjawab tegas, \"Nanti semua orang yang berurusan dengan imigrasi akan memesan kembang pada toko kembang Ibu.\" Ia tidak ingin orang membeli bunga hanya karena melihat jabatannya. Itulah cara Hoegeng **menutup celah konflik kepentingan** sebelum muncul." },
+            { "type": "heading", "level": 2, "text": "Berani" },
+            { "type": "paragraph", "text": "Berani adalah **tidak takut menghadapi bahaya atau kesulitan**. Orang yang berani memiliki hati yang mantap, percaya diri, pantang mundur, dan tidak gentar. Keberanian dibutuhkan untuk mencegah korupsi dan melaporkannya kepada aparat." },
+            { "type": "paragraph", "text": "Keberanian harus dilandasi kebenaran: **berani karena benar**. Seseorang berani melaporkan korupsi karena yakin tindakannya benar dan korupsi adalah kejahatan." },
+            { "type": "paragraph", "text": "**Indikator:**" },
+            {
+              "type": "list",
+              "items": ["Tidak takut dan gentar menghadapi kesulitan atau musuh.", "Tidak takut dan gentar membela kebenaran dan keadilan.", "Tidak takut dan gentar menghadapi bahaya.", "Tetap percaya diri dan pantang mundur."]
+            },
+            { "type": "paragraph", "text": "**Kata kunci:** orang yang berani mantap dan tidak gentar menghadapi kesulitan, bahaya, ataupun musuh karena yakin akan kebenaran." },
+            { "type": "heading", "level": 3, "text": "Teladan: Brigadir Royadin menilang Sultan" },
+            { "type": "paragraph", "text": "\"Selamat pagi,\" sapa **Brigadir Royadin**, seorang polisi lalu lintas, sambil memberi hormat kepada pengemudi sedan yang ia hentikan. \"Boleh ditunjukkan *rebewes*?\" (*rebewes* = SIM, dari bahasa Belanda *rijbewijs*)." },
+            { "type": "paragraph", "text": "Pengemudi itu tersenyum dan menyerahkan SIM-nya. Saat itulah Royadin sadar bahwa yang ia hentikan adalah **Sri Sultan Hamengkubuwono IX**. Ia sempat gugup, tetapi segera menegakkan wibawanya sebagai polisi: \"Bapak melanggar *verboden*, tidak boleh lewat sini. Ini satu arah.\"" },
+            { "type": "paragraph", "text": "Royadin tetap menilang Sultan, dan Sultan menerimanya tanpa memakai kedudukannya untuk meminta keringanan. Keberanian Royadin menegakkan aturan kepada siapa pun dan sikap Sultan yang menghormati hukum sama-sama menunjukkan integritas." },
+            {
+              "type": "callout",
+              "title": "Catatan koreksi",
+              "content": [
+                { "type": "paragraph", "text": "PDF menulis nama polisi ini \"Royidn\" dan \"Royidin\"; yang benar **Royadin**. Kisah di PDF juga terpotong di tengah dialog, jadi akhir kisahnya dilengkapi secara ringkas." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Peduli" },
+            { "type": "paragraph", "text": "Menurut KBBI, peduli berarti **mengindahkan, memperhatikan, dan menghiraukan**. Kepedulian adalah sikap memperhatikan kondisi sekitar dan orang lain, atau keberpihakan untuk melibatkan diri dalam persoalan di sekitar kita." },
+            { "type": "paragraph", "text": "Orang yang peduli terpanggil melakukan sesuatu untuk memberi inspirasi, perubahan, dan kebaikan. Ia mengasihi dan memperlakukan orang lain sebagaimana ia ingin dikasihi dan diperlakukan." },
+            { "type": "paragraph", "text": "**Indikator:**" },
+            {
+              "type": "list",
+              "items": ["Memperhatikan kesulitan orang lain dan menolongnya.", "Mengasihi orang lain seperti mengasihi diri sendiri.", "Memperlakukan orang lain seperti ingin diperlakukan.", "Membuka pintu hati demi kebahagiaan dan kesejahteraan semua makhluk.", "Ringan hati, membantu dengan ikhlas dan sukarela tanpa berharap imbalan."]
+            },
+            { "type": "paragraph", "text": "**Kata kunci:** orang yang peduli mudah tergerak hati dan pikirannya untuk membantu orang lain dengan ikhlas dan sukarela." },
+            { "type": "heading", "level": 3, "text": "Contoh: Andi dan sungai desa" },
+            { "type": "paragraph", "text": "Andi, pemuda sebuah desa, melihat tumpukan sampah di sungai desanya. Ia tidak tinggal diam: ia mengajak para pemuda kampung membersihkan sampah yang menumpuk di sungai itu." },
+            { "type": "heading", "level": 2, "text": "Membedakan Tiga Nilai Sikap" },
+            {
+              "type": "table",
+              "columns": ["Nilai", "Pertanyaan pemandu", "Contoh di soal"],
+              "rows": [
+                ["Adil", "Apakah ia tidak memihak dan menghindari konflik kepentingan?", "Memperlakukan semua rekan sama rata, menolak titipan kerabat"],
+                ["Berani", "Apakah ia tetap membela kebenaran walau berisiko?", "Menyampaikan kebenaran di depan penguasa, menegakkan aturan kepada pejabat"],
+                ["Peduli", "Apakah ia tergerak membantu dengan ikhlas?", "Menolong orang yang kesulitan, menggerakkan kerja bakti"]
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-int-12",
+              "pertanyaan": "Cut Nyak Meutia adalah salah satu pahlawan perempuan yang berani mengangkat senjata dan bergabung dengan pasukan bersenjata untuk melawan Belanda. Keberaniannya menjadi inspirasi bagi kaum wanita saat ini. Nilai integritas yang harus dimiliki oleh wanita saat ini adalah….",
+              "opsi": {
+                "A": "Tetap teguh pada pendirian dalam menghadapi tantangan",
+                "B": "Selalu berani memperjuangkan kemerdekaan bangsanya",
+                "C": "Pantang menyerah dalam mempertahankan kemerdekaan",
+                "D": "Berusaha untuk selalu bangkit setelah mengalami kegagalan",
+                "E": "Berani mengambil keputusan secara mandiri dan percaya diri"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Ada dua kata kunci: nilai **berani** dari Cut Nyak Meutia, dan penerapannya oleh **wanita saat ini**. Keberanian Cut Nyak Meutia menunjukkan bahwa perempuan mampu mengambil keputusan penting dan bertindak dengan percaya diri, sikap yang relevan untuk menghadapi tantangan masa kini." },
+                {
+                  "type": "list",
+                  "items": ["A (teguh pada pendirian) tidak menggambarkan keberanian.", "B dan C masih dalam konteks memperjuangkan atau mempertahankan kemerdekaan secara fisik, bukan penerapan masa kini.", "D (bangkit dari kegagalan) lebih dekat ke kerja keras."]
+                }
+              ]
+            },
+            {
+              "id": "twk-int-13",
+              "pertanyaan": "Sejarah mencatat bahwa para pahlawan dan pendiri bangsa adalah orang-orang yang memiliki integritas tinggi. Sikap tersebut terlihat dari pahlawan dan pendiri bangsa yang bersama-sama dan bahu-membahu memperjuangkan sekaligus memproklamasikan kemerdekaan. Sikap integritas para pahlawan dan pendiri bangsa dalam narasi di atas dapat diteladani generasi muda dengan cara….",
+              "opsi": {
+                "A": "Meningkatkan rasa kepedulian kepada sesama",
+                "B": "Aktif dalam kegiatan gotong royong di lingkungan sekitar",
+                "C": "Menanamkan sikap berani dan tidak gentar dengan berbagai permasalahan",
+                "D": "Menanamkan sikap jujur dan tulus hati",
+                "E": "Aktif dalam kegiatan peringatan kemerdekaan HUT RI yang sudah diperjuangkan para pahlawan"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Kata kunci narasi adalah **bersama-sama dan bahu-membahu**, yaitu kerja sama demi tujuan bersama. Bentuk keteladanannya bagi generasi muda adalah **aktif bergotong royong** di lingkungan sekitar." },
+                {
+                  "type": "list",
+                  "items": ["A (peduli) terlalu umum dan tidak menangkap unsur kebersamaan.", "C (berani) dan D (jujur) tidak disebut dalam narasi.", "E hanya kegiatan seremonial, bukan meneladani sikapnya."]
+                }
+              ]
+            },
+            {
+              "id": "twk-int-14",
+              "pertanyaan": "Belanda memperlakukan buruh pribumi secara tidak manusiawi. Perlakuan itu dibeberkan secara gamblang oleh M. Husni Thamrin dalam sidang Volksraad. Nilai integritas yang dimiliki M. Husni Thamrin pada cerita tersebut adalah….",
+              "opsi": {
+                "A": "Ia tidak gentar dengan ancaman dari Belanda",
+                "B": "Ia tidak ragu dalam menyampaikan kebenaran",
+                "C": "Ia memiliki kepedulian terhadap rakyat pribumi",
+                "D": "Ia membela rakyat yang ditindas oleh Belanda",
+                "E": "Ia tidak takut dengan ancaman apa pun dari Belanda"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Kata kerja kuncinya **\"membeberkan secara gamblang\"**: Thamrin mengungkapkan perlakuan tidak manusiawi itu apa adanya di forum resmi pemerintah kolonial, meski berisiko. Itu wujud **berani karena benar** sekaligus jujur, yaitu **tidak ragu menyampaikan kebenaran**." },
+                {
+                  "type": "list",
+                  "items": ["A dan E: narasi tidak menyebut adanya ancaman.", "C dan D: kepedulian dan pembelaan mungkin menjadi motifnya, tetapi tindakan yang diceritakan adalah mengungkapkan kebenaran."]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "integritas-asn",
+          "judul": "Integritas ASN: BerAKHLAK",
+          "subjudul": "Tujuh nilai dasar ASN, panduan perilakunya, dan contoh kode perilaku",
+          "referensi": [
+            { "judul": "Materi TWK Integritas (PDF)", "url": "https://drive.google.com/file/d/1Ryp49jNwjXx1RaKIFFEveDboNIhozBZC/view?usp=sharing" },
+            { "judul": "UU No. 20 Tahun 2023 tentang ASN (JDIH Setkab)", "url": "https://jdih.setkab.go.id/PUUdoc/177069/Salinan_UU_Nomor_20_Tahun_2023.pdf" }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Bagi aparatur sipil negara, integritas dijabarkan dalam nilai dasar **BerAKHLAK**. Nilai ini diperkenalkan lewat **Surat Edaran Menteri PANRB No. 20 Tahun 2021** tentang Implementasi Core Values dan Employer Branding ASN, lalu ditetapkan sebagai **nilai dasar ASN dalam UU No. 20 Tahun 2023 tentang ASN**. Pasal 4 UU tersebut menjabarkannya ke dalam kode etik dan kode perilaku ASN." },
+            {
+              "type": "table",
+              "columns": ["Nilai", "Makna"],
+              "rows": [
+                ["Berorientasi Pelayanan (Ber)", "Komitmen memberikan pelayanan prima demi kepuasan masyarakat"],
+                ["Akuntabel (A)", "Bertanggung jawab atas kepercayaan yang diberikan"],
+                ["Kompeten (K)", "Terus belajar dan mengembangkan kapabilitas"],
+                ["Harmonis (H)", "Saling peduli dan menghargai perbedaan"],
+                ["Loyal (L)", "Berdedikasi dan mengutamakan kepentingan bangsa dan negara"],
+                ["Adaptif (A)", "Terus berinovasi dan antusias dalam menggerakkan serta menghadapi perubahan"],
+                ["Kolaboratif (K)", "Membangun kerja sama yang sinergis"]
+              ]
+            },
+            { "type": "paragraph", "text": "Bersama BerAKHLAK, SE yang sama menetapkan *employer branding* ASN: **\"Bangga Melayani Bangsa\"**." },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Kata kunci di soal",
+              "content": [
+                { "type": "paragraph", "text": "Cocokkan kata kerja di soal dengan nilainya:" },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Berorientasi Pelayanan", "text": "ramah, cekatan, solutif; menindaklanjuti keluhan, kritik, dan saran." },
+                    { "label": "Akuntabel", "text": "menolak gratifikasi; memakai barang milik negara sesuai peruntukannya; tidak menyalahgunakan kewenangan." },
+                    { "label": "Kompeten", "text": "meningkatkan kompetensi diri; membantu orang lain belajar." },
+                    { "label": "Harmonis", "text": "menghargai orang apa pun latar belakangnya; suka menolong." },
+                    { "label": "Loyal", "text": "setia pada Pancasila, UUD 1945, NKRI, dan pemerintahan yang sah; **menjaga rahasia jabatan dan negara**." },
+                    { "label": "Adaptif", "text": "cepat menyesuaikan diri; berinovasi; proaktif." },
+                    { "label": "Kolaboratif", "text": "memberi kesempatan semua pihak berkontribusi; terbuka bekerja sama." }
+                  ]
+                }
+              ]
+            },
+            { "type": "paragraph", "text": "Panduan perilaku di bawah berlaku untuk semua ASN. Kode perilakunya adalah **contoh turunan** yang disalin dari PDF referensi. Setiap instansi boleh menyusun kode perilaku sendiri sesuai tugas dan fungsinya, jadi rinciannya bisa berbeda antarinstansi." },
+            {
+              "type": "callout",
+              "title": "Catatan koreksi",
+              "content": [
+                { "type": "paragraph", "text": "PDF referensi memakai rumusan makna versi instansi (misalnya \"Kami mampu mengemban amanat dan kepercayaan…\"). Tabel di atas memakai rumusan resmi. Di slide Kolaboratif, PDF juga menulis \"membangun kerja sama yang **strategis**\", padahal rumusan resminya \"kerja sama yang **sinergis**\"." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Berorientasi Pelayanan" },
+            { "type": "paragraph", "text": "*Komitmen memberikan pelayanan prima demi kepuasan masyarakat.*" },
+            { "type": "paragraph", "text": "**Panduan perilaku:**" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": ["Memahami dan memenuhi kebutuhan masyarakat.", "Ramah, cekatan, solutif, dan dapat diandalkan.", "Melakukan perbaikan tiada henti."]
+            },
+            { "type": "paragraph", "text": "**Contoh kode perilaku:**" },
+            {
+              "type": "list",
+              "items": ["Mengidentifikasi kebutuhan masyarakat secara proaktif.", "Memenuhi kebutuhan masyarakat secara responsif.", "Melayani masyarakat sesuai tupoksi.", "Menyelesaikan keluhan masyarakat dengan pendekatan komunikasi yang persuasif.", "Menuntaskan semua pekerjaan.", "Mengucapkan salam dan sapa saat melayani.", "Menyediakan informasi yang aktual dan akurat.", "Melayani dengan standar yang sama kepada semua pihak, tanpa memandang kedudukan, jabatan, suku, agama, ras, dan jenis kelamin.", "Memperbaiki tata kelola layanan secara inovatif.", "Menindaklanjuti setiap kritik dan saran.", "Melakukan *benchmarking* untuk mendapatkan wawasan dalam rangka peningkatan kualitas pelayanan."]
+            },
+            { "type": "heading", "level": 2, "text": "Akuntabel" },
+            { "type": "paragraph", "text": "*Bertanggung jawab atas kepercayaan yang diberikan.*" },
+            { "type": "paragraph", "text": "**Panduan perilaku:**" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": ["Melaksanakan tugas dengan jujur, bertanggung jawab, cermat, disiplin, dan berintegritas tinggi.", "Menggunakan kekayaan dan barang milik negara secara bertanggung jawab, efektif, dan efisien.", "Tidak menyalahgunakan kewenangan jabatan."]
+            },
+            { "type": "paragraph", "text": "**Contoh kode perilaku:**" },
+            {
+              "type": "list",
+              "items": ["Memenuhi janji dan komitmen.", "Melaksanakan pekerjaan sesuai prosedur dan ketentuan yang berlaku.", "Bertanggung jawab atas hasil kerja dan bersedia dievaluasi.", "Menolak segala bentuk gratifikasi, korupsi, kolusi, dan nepotisme.", "Memanfaatkan fasilitas barang milik negara (BMN) sesuai peruntukannya.", "Mencari cara penggunaan sarana prasarana, bahan, dan alat kerja yang lebih hemat.", "Mengutamakan kepentingan masyarakat di atas kepentingan pribadi atau golongan.", "Mengambil keputusan secara objektif saat terjadi konflik kepentingan."]
+            },
+            { "type": "heading", "level": 2, "text": "Kompeten" },
+            { "type": "paragraph", "text": "*Terus belajar dan mengembangkan kapabilitas.*" },
+            { "type": "paragraph", "text": "**Panduan perilaku:**" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": ["Meningkatkan kompetensi diri untuk menjawab tantangan yang selalu berubah.", "Membantu orang lain belajar.", "Melaksanakan tugas dengan kualitas terbaik."]
+            },
+            { "type": "paragraph", "text": "**Contoh kode perilaku:**" },
+            {
+              "type": "list",
+              "items": ["Meningkatkan kapasitas dan kompetensi diri secara terus-menerus.", "Bertukar pikiran dan berdiskusi dengan rekan kerja, bawahan, dan atasan.", "Belajar secara mandiri maupun kolaboratif dengan antusias.", "Memberikan kesempatan kepada orang lain untuk menyampaikan pendapat.", "Membagikan pengetahuan dan pengalaman melalui diskusi dan dialog dengan rekan kerja, bawahan, dan atasan.", "Menyusun rencana kerja atau anggaran secara spesifik.", "Melaksanakan rencana kerja atau anggaran sesuai target yang ditetapkan.", "Menjalankan seluruh peraturan manajemen ASN yang berlaku.", "Mengevaluasi peningkatan kinerja diri.", "Menyelesaikan masalah secara komprehensif dan tuntas."]
+            },
+            { "type": "heading", "level": 2, "text": "Harmonis" },
+            { "type": "paragraph", "text": "*Saling peduli dan menghargai perbedaan.*" },
+            { "type": "paragraph", "text": "**Panduan perilaku:**" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": ["Menghargai setiap orang apa pun latar belakangnya.", "Suka menolong orang lain.", "Membangun lingkungan kerja yang kondusif."]
+            },
+            { "type": "paragraph", "text": "**Contoh kode perilaku:**" },
+            {
+              "type": "list",
+              "items": ["Berlaku adil kepada setiap orang tanpa memandang kedudukan, jabatan, latar belakang, suku, agama, ras, dan jenis kelamin.", "Menjaga hubungan baik dengan rekan kerja, atasan, bawahan, dan pemangku kepentingan.", "Menghormati gagasan yang disampaikan orang lain.", "Membantu orang lain secara responsif.", "Memberikan solusi dan/atau informasi sesuai kewenangan.", "Menyelesaikan konflik di antara rekan kerja, atasan, dan bawahan secara netral.", "Berinteraksi dengan rekan kerja, atasan, dan bawahan secara sopan dan menjunjung tinggi etika.", "Menghindari diskusi yang berfokus pada perbedaan SARA."]
+            },
+            { "type": "heading", "level": 2, "text": "Loyal" },
+            { "type": "paragraph", "text": "*Berdedikasi dan mengutamakan kepentingan bangsa dan negara.*" },
+            { "type": "paragraph", "text": "**Panduan perilaku:**" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": ["Memegang teguh ideologi Pancasila dan UUD 1945, setia kepada NKRI serta pemerintahan yang sah.", "Menjaga nama baik sesama ASN, pimpinan, instansi, dan negara.", "Menjaga rahasia jabatan dan negara."]
+            },
+            { "type": "paragraph", "text": "**Contoh kode perilaku:**" },
+            {
+              "type": "list",
+              "items": ["Menghindari tindakan, ucapan, dan perbuatan yang menjurus pada radikalisme yang bertentangan dengan ideologi Pancasila.", "Menyebarkan informasi yang mendukung keutuhan NKRI.", "Mencegah situasi yang mengancam keutuhan NKRI.", "Bersikap dan berperilaku yang melindungi nama baik serta citra instansi.", "Melaksanakan keputusan pimpinan yang sesuai dengan norma dan ketentuan yang berlaku.", "Menyebarkan informasi positif tentang ASN, pimpinan, instansi, dan negara.", "Menyimpan informasi rahasia dengan cara dan di tempat yang aman.", "Membagikan informasi rahasia hanya kepada pihak yang berwenang.", "Mencegah situasi yang mengancam rahasia jabatan dan negara."]
+            },
+            { "type": "heading", "level": 2, "text": "Adaptif" },
+            { "type": "paragraph", "text": "*Terus berinovasi dan antusias dalam menggerakkan serta menghadapi perubahan.*" },
+            { "type": "paragraph", "text": "**Panduan perilaku:**" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": ["Cepat menyesuaikan diri menghadapi perubahan.", "Terus berinovasi dan mengembangkan kreativitas.", "Bertindak proaktif."]
+            },
+            { "type": "paragraph", "text": "**Contoh kode perilaku:**" },
+            {
+              "type": "list",
+              "items": ["Menyesuaikan diri di berbagai lingkungan kerja.", "Beradaptasi dengan dinamika perubahan lingkungan.", "Menguasai dinamika perkembangan teknologi.", "Menyampaikan ide dan gagasan untuk kemajuan instansi dengan berani dan beretika.", "Membuat inovasi yang mendukung tujuan instansi secara konsisten.", "Mengantisipasi permasalahan yang akan terjadi secara kritis.", "Menjalankan sistem kerja yang berbasis teknologi informasi.", "Mengidentifikasi potensi masalah dan solusinya.", "Menunjukkan keingintahuan yang tinggi terhadap hal baru.", "Memanfaatkan peluang untuk menghasilkan hal yang lebih baik."]
+            },
+            { "type": "heading", "level": 2, "text": "Kolaboratif" },
+            { "type": "paragraph", "text": "*Membangun kerja sama yang sinergis.*" },
+            { "type": "paragraph", "text": "**Panduan perilaku:**" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": ["Memberi kesempatan kepada berbagai pihak untuk berkontribusi.", "Terbuka dalam bekerja sama untuk menghasilkan nilai tambah.", "Menggerakkan pemanfaatan berbagai sumber daya untuk tujuan bersama."]
+            },
+            { "type": "paragraph", "text": "**Contoh kode perilaku:**" },
+            {
+              "type": "list",
+              "items": ["Menerima pendapat dan saran dalam menyelesaikan pekerjaan.", "Memuji keunggulan dan prestasi orang lain.", "Membagi tugas, tanggung jawab, hak, dan kewajiban kepada setiap anggota tim kerja secara proporsional.", "Mengajukan diri secara sukarela untuk terlibat dalam proyek.", "Bersinergi dengan pihak terkait dalam menyelesaikan pekerjaan.", "Mengakui kesalahan, kekurangan, atau kelemahan dan bersedia memperbaiki.", "Mendorong rekan kerja, atasan, dan bawahan untuk terlibat aktif dalam pencapaian tujuan instansi.", "Membangun komunikasi yang efektif dalam berkoordinasi dengan tim kerja.", "Mengoptimalkan sumber daya yang mendukung pencapaian kinerja instansi."]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-int-03",
+              "pertanyaan": "Seorang pegawai yang selalu menjaga kerahasiaan informasi penting dan tidak pernah membocorkannya kepada pihak yang tidak berwenang menunjukkan sikap integritas yang mencerminkan nilai-nilai berikut, kecuali….",
+              "opsi": {
+                "A": "Kepercayaan",
+                "B": "Tanggung jawab",
+                "C": "Profesionalisme",
+                "D": "Disiplin",
+                "E": "Akuntabel"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Empat opsi pertama tergambar langsung dari tindakan menjaga rahasia:" },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Kepercayaan", "text": "ia dapat dipercaya memegang informasi penting." },
+                    { "label": "Tanggung jawab", "text": "ia menjalankan amanah atas informasi itu." },
+                    { "label": "Profesionalisme", "text": "ia tidak membocorkan informasi di luar kewenangannya." },
+                    { "label": "Disiplin", "text": "ia taat aturan tentang kerahasiaan." }
+                  ]
+                },
+                { "type": "paragraph", "text": "**Akuntabel** menekankan kesediaan mempertanggungjawabkan hasil kerja dan penggunaan kewenangan secara terbuka, sehingga tidak tergambar dari tindakan menjaga rahasia. Dalam BerAKHLAK, **menjaga rahasia jabatan dan negara** adalah panduan perilaku nilai **Loyal**, bukan Akuntabel." }
+              ]
+            },
+            {
+              "id": "twk-int-07",
+              "pertanyaan": "Meskipun mengalami beberapa kali amandemen, Pembukaan UUD 1945 tidak pernah diubah. Hal tersebut menunjukkan integritas seluruh rakyat Indonesia, yaitu….",
+              "opsi": {
+                "A": "Kesetiaan dan loyalitas terhadap Pancasila dan NKRI",
+                "B": "Tanggung jawab rakyat terhadap kedaulatan dan keutuhan negara",
+                "C": "Kepatuhan terhadap hukum yang berlaku",
+                "D": "Disiplin terhadap apa yang sudah ditetapkan oleh para pendiri bangsa",
+                "E": "Konsisten terhadap apa yang sudah disepakati oleh para pendiri bangsa"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Pembukaan UUD 1945 memuat dasar negara **Pancasila** (alinea keempat), tujuan negara, dan pernyataan kemerdekaan. Mengubahnya sama dengan mengubah dasar negara dan membubarkan negara yang diproklamasikan pada 17 Agustus 1945. Karena itu, saat amandemen 1999–2002, MPR menyepakati antara lain **tidak mengubah Pembukaan UUD 1945** dan **tetap mempertahankan NKRI**." },
+                { "type": "paragraph", "text": "Nilai integritas yang tercermin adalah **kesetiaan (loyalitas) kepada Pancasila dan NKRI**, sejalan dengan panduan perilaku **Loyal** dalam BerAKHLAK." },
+                {
+                  "type": "list",
+                  "items": ["E menarik, tetapi hanya menyebut sikap konsisten tanpa menyebut apa yang dijaga. Inti soal adalah kesetiaan pada dasar negara.", "B, C, dan D tidak spesifik pada alasan Pembukaan tidak diubah."]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "trisula-dan-norma",
+          "judul": "Trisula Antikorupsi dan Jenis Norma",
+          "subjudul": "Tiga strategi pemberantasan korupsi KPK dan empat norma dalam masyarakat",
+          "referensi": [
+            { "judul": "Materi TWK Integritas (PDF)", "url": "https://drive.google.com/file/d/1Ryp49jNwjXx1RaKIFFEveDboNIhozBZC/view?usp=sharing" }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Trisula Pemberantasan Korupsi" },
+            { "type": "paragraph", "text": "KPK menjalankan pemberantasan korupsi dengan tiga strategi yang disebut **Trisula**: pendidikan, pencegahan, dan penindakan." },
+            {
+              "type": "table",
+              "columns": ["Sula", "Pengertian", "Contoh"],
+              "rows": [
+                ["Pendidikan", "Kampanye dan edukasi untuk menyamakan pemahaman dan persepsi masyarakat bahwa korupsi berdampak buruk dan harus diperangi bersama.", "Kampanye antikorupsi, seminar antikorupsi, pendidikan antikorupsi sejak dini, spanduk antikorupsi, diklat antikorupsi"],
+                ["Pencegahan", "Perbaikan sistem agar peluang terjadinya tindak pidana korupsi makin kecil.", "Perbaikan sistem birokrasi, perizinan berbasis online, pelaporan harta kekayaan pejabat negara (LHKPN), *whistleblowing system*, perizinan yang tidak berbelit"],
+                ["Penindakan", "Strategi represif untuk menyeret koruptor ke meja hijau, melalui penanganan laporan pengaduan masyarakat, penyelidikan, penyidikan, penuntutan, hingga eksekusi.", "Operasi tangkap tangan (OTT), penyadapan, penanganan pengaduan masyarakat, penangkapan, hukuman berat yang menimbulkan efek jera"]
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Cara membedakan di soal",
+              "content": [
+                {
+                  "type": "list",
+                  "items": ["Menumbuhkan **kesadaran dan pemahaman** → **pendidikan**.", "Memperbaiki **sistem** dan menutup celah → **pencegahan**. LHKPN dan perizinan online termasuk di sini, bukan penindakan.", "Menangani **pelaku** korupsi → **penindakan**."]
+                }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Jenis-Jenis Norma" },
+            { "type": "paragraph", "text": "Norma adalah aturan atau kaidah yang menjadi pedoman perilaku dalam masyarakat. Karena integritas berarti selaras dengan **hati nurani dan norma yang berlaku**, pahami empat jenis norma berikut." },
+            {
+              "type": "table",
+              "columns": ["Norma", "Sumber", "Sifat", "Sanksi", "Contoh"],
+              "rows": [
+                ["Agama", "Ajaran agama (akidah dan aturan dari Tuhan)", "Mutlak; pemeluknya wajib menaati", "Dari Tuhan (dosa); orang yang melanggar dianggap kehilangan iman dan keyakinannya", "Beribadah, berdoa, berbakti kepada orang tua, larangan membunuh, mencuri, dan menipu"],
+                ["Kesusilaan", "Hati nurani atau akhlak manusia", "Umum: setiap orang memilikinya meski bentuknya bisa berbeda; berkaitan dengan nilai kemanusiaan", "Dari diri sendiri: rasa bersalah, menyesal, malu; bisa juga dikucilkan masyarakat", "Pelanggaran: pengkhianatan, pelecehan seksual, perilaku menyimpang yang ditolak masyarakat"],
+                ["Kesopanan", "Tata krama atau kebiasaan masyarakat setempat", "Relatif: penerapannya berbeda antardaerah dan antarwaktu", "Celaan, cemoohan, atau dikucilkan", "Tidak memakai perhiasan mencolok ke sekolah, berterima kasih, meminta maaf, berpakaian wajar saat melayat"],
+                ["Hukum", "Lembaga negara yang berwenang", "Tegas dan memaksa; ada penegak hukum", "Sanksi tegas dari negara, dijatuhkan lembaga resmi (misalnya pidana atau denda)", "Peraturan lalu lintas, larangan korupsi"]
+              ]
+            },
+            {
+              "type": "callout",
+              "title": "Catatan koreksi",
+              "content": [
+                { "type": "paragraph", "text": "PDF referensi menulis bahwa pelanggar norma kesusilaan \"akan terjerat hukum pidana\". Sanksi khas norma kesusilaan sebenarnya datang **dari dalam diri** (rasa bersalah, menyesal, malu). Hukum pidana adalah sanksi norma **hukum**, dan baru berlaku bila perbuatan itu juga dilarang undang-undang. Contohnya, pelecehan seksual melanggar kesusilaan dan juga diancam pidana oleh UU No. 12 Tahun 2022 tentang Tindak Pidana Kekerasan Seksual." }
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Ciri norma hukum",
+              "content": [
+                { "type": "paragraph", "text": "Diakui oleh masyarakat, ada **penegak hukum**, dan ada **pihak berwenang yang menjatuhkan sanksi**. Tujuannya menciptakan lingkungan yang tertib dan aman. Hanya norma hukum yang sanksinya **dipaksakan oleh negara**." }
+              ]
+            }
+          ],
+          "soal": []
+        }
+      ]
+    },
+    {
       "id": "pancasila",
       "judul": "Pancasila",
       "deskripsi": "Makna, pengamalan, dan hubungan antarsila Pancasila beserta latihan soalnya.",

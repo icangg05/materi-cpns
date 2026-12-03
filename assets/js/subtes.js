@@ -192,15 +192,19 @@ function mulai(subtes, materi) {
         </li>`;
     };
 
-    const grupBab = ({ bab: b, kode }) => {
+    // Poin tunggal (lihat strukturKisi): baris bab memakai lencana nomor poin, bukan kode "1.1"
+    const grupBab = ({ bab: b, kode, poin }) => {
+      const tunggal = poin?.tunggal;
       const aktif = b.id === babAktif;
       const buka = aktif || tocBuka.get(b.id) === true;
       const n = (b.subbab || []).length;
       return `
       <details class="toc-bab group" data-bab="${esc(b.id)}" ${buka ? 'open' : ''}>
         <summary class="flex min-h-[44px] cursor-pointer items-center gap-2 rounded px-3 py-2 font-bold leading-snug transition focus:outline-none focus-visible:ring-2 focus-visible:ring-korpri-400 ${aktif ? 'bg-korpri-50 text-korpri-900 hover:bg-korpri-100' : 'text-slate-900 hover:bg-slate-100'}">
-          ${kode ? `<span class="tabular-nums text-korpri-600">${kode}</span>` : ''}
-          <span class="min-w-0 flex-1">${esc(b.judul)}${aktif ? '<span class="sr-only"> (sedang dibaca)</span>' : ''}</span>
+          ${tunggal
+            ? `<span class="grid h-5 w-5 shrink-0 place-items-center rounded bg-korpri-700 text-[11px] tabular-nums text-emas-300" aria-hidden="true">${poin.no}</span>`
+            : kode ? `<span class="tabular-nums text-korpri-600">${kode}</span>` : ''}
+          <span class="min-w-0 flex-1">${tunggal ? `<span class="sr-only">Poin ${poin.no} kisi-kisi: </span>` : ''}${esc(b.judul)}${aktif ? '<span class="sr-only"> (sedang dibaca)</span>' : ''}</span>
           <span class="shrink-0 text-xs font-semibold text-slate-600">${n} subbab</span>
           ${ICON.chevronBawah('h-4 w-4 shrink-0 text-slate-500 transition-transform duration-200 group-open:rotate-180')}
         </summary>
@@ -217,7 +221,9 @@ function mulai(subtes, materi) {
         ${ada ? '' : '<span class="shrink-0 rounded bg-slate-100 px-2 py-0.5 text-[11px] font-semibold normal-case tracking-normal text-slate-600">Segera hadir</span>'}
       </p>`;
 
-    const grupPoin = (p) => p.bab.length
+    const grupPoin = (p) => p.tunggal
+      ? `<div>${grupBab(p.bab[0])}</div>`
+      : p.bab.length
       ? `<div>${labelPoin(p.no, p.topik.nama, true)}<div class="mt-1.5 space-y-1">${p.bab.map(grupBab).join('')}</div></div>`
       : `<div>${labelPoin(p.no, p.topik.nama, false)}</div>`;
 
@@ -262,15 +268,18 @@ function mulai(subtes, materi) {
 
     const chip = (teks) => `<span class="inline-flex items-center rounded bg-white px-3 py-1 text-sm font-semibold text-slate-700 ring-1 ring-slate-200">${teks}</span>`;
 
-    const kartuBab = ({ bab: b, kode }) => `
-      <section id="bab-${esc(b.id)}" class="scroll-mt-24 overflow-hidden rounded border border-slate-200 bg-white shadow-sm transition" aria-labelledby="judul-bab-${esc(b.id)}">
-        <div class="flex items-start gap-4 border-b border-slate-100 p-4 sm:p-5">
+    // Poin tunggal: judul poin sudah menjadi judul materinya, jadi kartu langsung dibuka deskripsi
+    const kartuBab = ({ bab: b, kode, poin }) => `
+      <section id="bab-${esc(b.id)}" class="scroll-mt-24 overflow-hidden rounded border border-slate-200 bg-white shadow-sm transition" aria-labelledby="${poin?.tunggal ? `judul-poin-${esc(poin.topik.id)}` : `judul-bab-${esc(b.id)}`}">
+        ${poin?.tunggal
+          ? b.deskripsi ? `<p class="border-b border-slate-100 px-4 py-3.5 text-[13.5px] text-slate-700 sm:px-5">${fmt(b.deskripsi)}</p>` : ''
+          : `<div class="flex items-start gap-4 border-b border-slate-100 p-4 sm:p-5">
           <span class="grid h-10 min-w-10 shrink-0 place-items-center rounded bg-korpri-700 px-1.5 font-extrabold tabular-nums text-emas-300" aria-hidden="true">${esc(kode || '•')}</span>
           <div class="min-w-0">
             <h3 id="judul-bab-${esc(b.id)}" class="text-lg font-bold leading-snug text-slate-900">${kode ? `<span class="sr-only">Materi ${esc(kode)}: </span>` : ''}${esc(b.judul)}</h3>
             ${b.deskripsi ? `<p class="mt-0.5 text-[13.5px] text-slate-700">${fmt(b.deskripsi)}</p>` : ''}
           </div>
-        </div>
+        </div>`}
         <ul role="list" class="divide-y divide-slate-100">
           ${(b.subbab || [])
             .map((s) => {
@@ -297,12 +306,14 @@ function mulai(subtes, materi) {
     const bagianPoin = (p) => {
       const t = p.topik;
       const ada = p.bab.length > 0;
+      // Poin tunggal memakai ejaan judul babnya ("Bela Negara"), sama dengan daftar materi
+      const nama = p.tunggal ? p.bab[0].bab.judul : t.nama;
       return `
         <section id="poin-${esc(t.id)}" class="scroll-mt-24" aria-labelledby="judul-poin-${esc(t.id)}">
           <div class="flex items-start gap-3">
             <span class="grid h-8 w-8 shrink-0 place-items-center rounded font-extrabold tabular-nums ${ada ? 'bg-korpri-700 text-emas-300' : 'bg-slate-200 text-slate-600'}" aria-hidden="true">${p.no}</span>
             <div class="min-w-0 flex-1">
-              <h2 id="judul-poin-${esc(t.id)}" class="text-xl font-extrabold leading-8 tracking-tight ${ada ? 'text-korpri-900' : 'text-slate-700'}"><span class="sr-only">Poin ${p.no} kisi-kisi: </span>${esc(t.nama)}</h2>
+              <h2 id="judul-poin-${esc(t.id)}" class="text-xl font-extrabold leading-8 tracking-tight ${ada ? 'text-korpri-900' : 'text-slate-700'}"><span class="sr-only">Poin ${p.no} kisi-kisi: </span>${esc(nama)}</h2>
               <p class="text-sm leading-snug text-slate-600"><span class="font-semibold ${a.teks}">±${t.jumlah} soal</span> · ${t.bentuk.map(esc).join('; ')}</p>
             </div>
             ${ada ? '' : '<span class="mt-1 shrink-0 rounded bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">Segera hadir</span>'}
@@ -311,11 +322,10 @@ function mulai(subtes, materi) {
         </section>`;
     };
 
-    // Contoh penomoran dari data: bab pertama yang judulnya berbeda dari nama poinnya
-    const bernomor = struktur.poin.flatMap((p) => p.bab);
-    const contoh = bernomor.find((e) => e.bab.judul.toLowerCase() !== e.poin.topik.nama.toLowerCase()) || bernomor[0];
+    // Contoh penomoran dari data: bab bernomor pertama (poin tunggal tidak bernomor)
+    const contoh = struktur.poin.flatMap((p) => p.bab).find((e) => e.kode);
     const catatanNomor = contoh
-      ? `<p class="mb-8 max-w-baca text-sm leading-relaxed text-slate-600">Materi disusun mengikuti ${struktur.poin.length} poin kisi-kisi ${esc(subtes.kode)}. Nomor materi menunjukkan poinnya: <strong class="whitespace-nowrap font-semibold text-slate-800">${esc(contoh.kode)} ${esc(contoh.bab.judul)}</strong> adalah materi ${contoh.kode.endsWith('.1') ? 'pertama' : `ke-${contoh.kode.split('.')[1]}`} poin ${contoh.poin.no} (${esc(contoh.poin.topik.nama)}).</p>`
+      ? `<p class="mb-8 max-w-baca text-sm leading-relaxed text-slate-600">Materi disusun mengikuti ${struktur.poin.length} poin kisi-kisi ${esc(subtes.kode)}. Nomor materi menunjukkan poinnya: <strong class="whitespace-nowrap font-semibold text-slate-800">${esc(contoh.kode)} ${esc(contoh.bab.judul)}</strong> adalah materi ${contoh.kode.endsWith('.1') ? 'pertama' : `ke-${contoh.kode.split('.')[1]}`} poin ${contoh.poin.no} (${esc(contoh.poin.topik.nama)}).${struktur.poin.some((p) => p.tunggal) ? ' Poin yang materinya hanya satu bab langsung berisi subbab, tanpa nomor tambahan.' : ''}</p>`
       : '';
 
     const daftarPoin = `

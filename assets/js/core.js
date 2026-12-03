@@ -58,8 +58,12 @@ export function statsMateri(materi) {
  * Susun materi mengikuti kisi-kisi. Tiap poin kisi-kisi (urutan di kisi-kisi.json) membawa bab
  * yang `topik`-nya sama, dan bab diberi nomor "<poin>.<urutan>": Pancasila = 4.1, materi pertama
  * poin 4 (4 konsensus kebangsaan). Bab yang topiknya tidak ada di kisi-kisi masuk `lain`.
+ *
+ * Poin `tunggal`: materinya hanya satu bab yang judulnya sama dengan nama poin (mis. poin 1
+ * Nasionalisme → bab Nasionalisme). Bab itu tidak diberi nomor "1.1"; tampilan menaruh
+ * subbabnya langsung di bawah poin. Begitu poin punya bab kedua, nomor muncul lagi.
  * @returns {{
- *   poin: Array<{topik: object, no: number, bab: Array<{bab, kode, poin}>}>,
+ *   poin: Array<{topik: object, no: number, tunggal: boolean, bab: Array<{bab, kode, poin}>}>,
  *   lain: Array<{bab, kode, poin}>,
  *   urutan: Array<{bab, kode, poin}>,
  *   info: (bab: object) => ({bab, kode, poin}|undefined),
@@ -67,9 +71,12 @@ export function statsMateri(materi) {
  */
 export function strukturKisi(subtes, materi) {
   const semua = materi?.bab || [];
-  const poin = subtes.topik.map((topik, i) => ({ topik, no: i + 1, bab: [] }));
+  const sama = (a, b) => String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
+  const poin = subtes.topik.map((topik, i) => ({ topik, no: i + 1, tunggal: false, bab: [] }));
   for (const p of poin) {
-    p.bab = semua.filter((b) => b.topik === p.topik.id).map((bab, j) => ({ bab, kode: `${p.no}.${j + 1}`, poin: p }));
+    const daftar = semua.filter((b) => b.topik === p.topik.id);
+    p.tunggal = daftar.length === 1 && sama(daftar[0].judul, p.topik.nama);
+    p.bab = daftar.map((bab, j) => ({ bab, kode: p.tunggal ? '' : `${p.no}.${j + 1}`, poin: p }));
   }
   const lain = semua
     .filter((b) => !poin.some((p) => p.topik.id === b.topik))
@@ -362,20 +369,22 @@ export function renderKisiSubtes(subtes, { materi = null, aktif = '' } = {}) {
       </li>`;
   };
 
-  const daftarIsi = (p) =>
-    p.bab
+  const daftarSub = (bab) => (bab.subbab || []).map((s) => barisSub(bab, s)).join('');
+  const daftarIsi = (p) => {
+    // Poin tunggal: subbab langsung di bawah poin, tanpa baris "1.1 Nasionalisme" yang mengulang nama poin
+    if (p.tunggal) return `<ul role="list" class="space-y-0.5">${daftarSub(p.bab[0].bab)}</ul>`;
+    return p.bab
       .map(
         ({ bab, kode }) => `
         <div>
           <a href="${href(bab.id)}" class="inline-flex min-h-[44px] items-center gap-2 rounded px-2.5 font-bold text-korpri-900 underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-korpri-400">
             <span class="tabular-nums text-korpri-600">${kode}</span> ${esc(bab.judul)}
           </a>
-          <ul role="list" class="ml-2.5 space-y-0.5 border-l border-slate-200 pl-1.5">
-            ${(bab.subbab || []).map((s) => barisSub(bab, s)).join('')}
-          </ul>
+          <ul role="list" class="ml-2.5 space-y-0.5 border-l border-slate-200 pl-1.5">${daftarSub(bab)}</ul>
         </div>`,
       )
       .join('');
+  };
 
   const baris = st.poin
     .map((p) => {
@@ -729,7 +738,7 @@ export function setupKisiModal(kisi, materiPer = {}) {
 // halaman yang sama dibuka lagi, jadi tata letak kerangka = tata letak tampilan akhir.
 export const KUNCI_KERANGKA = 'cpns2026.kerangka';
 // Naikkan bila markup tampilan berubah besar: salinan versi lama diabaikan dan dibuang
-export const VERSI_KERANGKA = 3;
+export const VERSI_KERANGKA = 4;
 const MAKS_KERANGKA = 12;
 const GIF_KOSONG = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 
