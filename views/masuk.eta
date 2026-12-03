@@ -9,6 +9,7 @@
     : it.pesan;
   const kelasPesan = {
     kunci: 'bg-amber-50 text-amber-900 ring-1 ring-amber-200',
+    peringatan: 'bg-amber-50 text-amber-900 ring-1 ring-amber-200',
     info: 'bg-korpri-50 text-korpri-800 ring-1 ring-korpri-200',
     error: 'bg-red-50 text-red-800 ring-1 ring-red-200',
   };
@@ -18,9 +19,8 @@
 %>
 <%/* Tinggi pas satu layar saat bilah alamat HP tampil (svh), jadi halaman tidak bisa digulir; hanya
      menggulir bila isinya memang tidak muat. Ukurannya dihitung supaya tetap muat walau pesan dua
-     baris muncul: ±640px biasa, ±545px di layar pendek (varian `pendek:`, lihat app.css). Keterangan
-     "Ingat saya" ada di dalam kartu, bukan di bawahnya. Tanpa overflow:hidden supaya
-     tarik-untuk-refresh tetap jalan. */%>
+     baris muncul; layar ≤720px memakai varian `pendek:` yang lebih padat (lihat app.css). Tanpa
+     overflow:hidden supaya tarik-untuk-refresh tetap jalan. */%>
 <div class="flex min-h-svh items-center justify-center px-4 py-6 pendek:py-3">
   <main class="w-full max-w-sm">
     <div class="mb-5 flex flex-col items-center text-center text-white pendek:mb-4">
@@ -45,13 +45,9 @@
         </button>
       </div>
       <label class="mt-4 flex cursor-pointer items-start gap-3 text-sm text-slate-700 pendek:mt-3">
-        <input id="masuk-ingat" name="ingat" type="checkbox" class="mt-0.5 h-5 w-5 shrink-0 rounded border-slate-300 accent-korpri-600" aria-describedby="masuk-ingat-ket"<%~ it.ingat ? ' checked' : '' %><%~ terkunci ? ' disabled' : '' %>>
+        <input id="masuk-ingat" name="ingat" type="checkbox" class="mt-0.5 h-5 w-5 shrink-0 rounded border-slate-300 accent-korpri-600"<%~ it.ingat ? ' checked' : '' %><%~ terkunci ? ' disabled' : '' %>>
         <span><span class="font-semibold text-slate-800">Ingat saya</span> di perangkat ini</span>
       </label>
-      <%/* Keterangan tetap (bukan role=alert): warnanya sama dengan pesan jenis info */%>
-      <p id="masuk-ingat-ket" class="mt-2 flex items-start gap-2 rounded px-3 py-2 text-xs leading-snug <%= kelasPesan.info %>">
-        <%~ h.ICON.info('mt-px h-4 w-4 shrink-0') %><span>Tanpa ceklis, kamu perlu masuk lagi setelah browser ditutup atau paling lama 12 jam.</span>
-      </p>
       <p id="masuk-pesan" class="mt-4 rounded px-3 py-2 text-sm pendek:mt-3 <%= pesan ? kelasPesan[pesan.jenis] : 'hidden' %>" role="alert" aria-live="assertive"><%= pesan?.teks %></p>
       <button id="masuk-tombol" type="submit" class="mt-5 pendek:mt-3 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded bg-korpri-700 px-4 py-3 text-base font-bold text-white shadow-xs transition enabled:hover:bg-korpri-800 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-300 disabled:cursor-not-allowed disabled:opacity-60"<%~ terkunci ? ' disabled' : '' %>><%= terkunci ? `Tunggu ${detik} detik` : 'Masuk' %></button>
     </form>
