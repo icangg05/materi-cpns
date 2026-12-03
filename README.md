@@ -35,7 +35,7 @@ npm run sandi -- icang --hapus    # hapus pengguna
 
 Setelah mengubah `pengguna.json`, commit dan push supaya berlaku di situs live. Mengganti kata sandi otomatis mengeluarkan sesi lama pengguna itu di semua perangkat.
 
-- Sesi disimpan di cookie `HttpOnly` yang tidak bisa dibaca JavaScript. Centang **Ingat saya** agar tetap masuk selama 3 hari; tanpa ceklis, sesi berakhir saat browser ditutup.
+- Sesi disimpan di cookie `HttpOnly` yang tidak bisa dibaca JavaScript. Centang **Ingat saya** agar tetap masuk selama 3 hari. Tanpa ceklis, sesi berakhir saat browser ditutup atau paling lama 12 jam setelah masuk (`DURASI_SESI_MS` di `server/auth.js`). Batas 12 jam ini perlu karena Chrome dengan "Lanjutkan dari posisi terakhir" dan browser HP sering tetap menyimpan sesi walau browser ditutup.
 - Salah 3 kali dari alamat IP yang sama dikunci 60 detik. Penghitungnya disimpan di memori server, jadi di Vercel hanya berlaku per instance.
 - Permintaan masuk/keluar dari situs lain ditolak (cek `Origin`), dan halaman memakai Content Security Policy ketat (`helmet`).
 

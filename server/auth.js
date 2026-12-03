@@ -21,6 +21,9 @@ const MAKS_SANDI = 256;
 
 export const NAMA_KUKI = HTTPS ? '__Host-sesi' : 'sesi';
 export const DURASI_INGAT_MS = 3 * 24 * 60 * 60 * 1000;
+/** Batas sesi tanpa "Ingat saya". Cookie-nya cookie sesi (hilang saat browser ditutup), tetapi Chrome
+ *  "Lanjutkan dari posisi terakhir" dan browser HP sering menyimpannya, jadi server ikut membatasi. */
+export const DURASI_SESI_MS = 12 * 60 * 60 * 1000;
 const MAKS_PERCOBAAN = 3;
 export const DURASI_KUNCI_MS = 60 * 1000;
 
@@ -65,11 +68,11 @@ export async function periksaSandi(nama, sandi) {
 }
 
 // ---------- Cookie sesi ----------
-/** Isi cookie: "<id>.<kedaluwarsa ms | 0>.<token>". 0 = sesi browser (tanpa "Ingat saya"). */
+/** Isi cookie: "<id>.<kedaluwarsa ms>.<1 = Ingat saya | 0>.<token>". */
 export function kukiSesi(id, token, ingat) {
-  const exp = ingat ? Date.now() + DURASI_INGAT_MS : 0;
+  const exp = Date.now() + (ingat ? DURASI_INGAT_MS : DURASI_SESI_MS);
   return {
-    nilai: `${id}.${exp}.${token}`,
+    nilai: `${id}.${exp}.${ingat ? 1 : 0}.${token}`,
     opsi: {
       httpOnly: true,
       secure: HTTPS,
@@ -103,14 +106,15 @@ function bacaKuki(header = '') {
 export function bacaSesi(req) {
   const nilai = bacaKuki(req.headers.cookie)[NAMA_KUKI];
   if (!nilai) return null;
-  const [id, expTeks, token, ...sisa] = nilai.split('.');
-  if (!id || !token || sisa.length) return null;
+  // Format lama (tanpa penanda ingat, sesi tanpa batas waktu) tidak diterima lagi: masuk ulang sekali
+  const [id, expTeks, ingatTeks, token, ...sisa] = nilai.split('.');
+  if (!id || !token || sisa.length || (ingatTeks !== '0' && ingatTeks !== '1')) return null;
   const u = Object.hasOwn(daftar(), id) ? daftar()[id] : null;
   if (!u) return null;
   if (!samaHex(sidik(Buffer.from(token, 'base64url')), u.kunci)) return null;
   const exp = Number(expTeks) || 0;
-  if (exp && Date.now() > exp) return null;
-  return { id, nama: u.nama || namaTampil(id), ingat: exp !== 0, sampai: exp };
+  if (!exp || Date.now() > exp) return null;
+  return { id, nama: u.nama || namaTampil(id), ingat: ingatTeks === '1', sampai: exp };
 }
 
 // ---------- Batas percobaan (per alamat IP) ----------
