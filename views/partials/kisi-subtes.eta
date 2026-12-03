@@ -1,7 +1,8 @@
 <%
   // Kisi-kisi satu subtes sebagai daftar poin bernomor. Poin yang sudah punya materi bisa dibuka
   // (<details>) untuk melihat daftar isinya: bab bernomor (mis. 4.1 Pancasila) beserta subbab dan
-  // jumlah latihan soalnya. Poin tanpa materi tampil sebagai baris biasa.
+  // jumlah latihan soalnya. Di bawahnya selalu ada tombol "Mulai dari …" yang langsung membuka subbab
+  // berisi pertama poin itu, tanpa perlu membuka daftarnya dulu. Poin tanpa materi tampil sebagai baris biasa.
   // it.ks = { subtes, materi (null = tanpa daftar isi), aktif: "<bab>/<subbab>" yang sedang dibaca }
   const { subtes, materi, aktif = '' } = it.ks;
   const a = h.aksen(subtes.id);
@@ -63,7 +64,13 @@
        const s = h.statsMateri({ bab: p.bab.map((e) => e.bab) });
        const status = s.tersedia
          ? `${s.tersedia === s.subbab ? `${s.subbab} subbab` : `${s.tersedia} dari ${s.subbab} subbab`}${s.soal ? ` · ${s.soal} latihan soal` : ''}`
-         : 'Materi segera hadir'; %>
+         : 'Materi segera hadir';
+       // Subbab berisi pertama di poin ini (tujuan tombol "Mulai dari …")
+       let mulai = null;
+       for (const { bab } of p.bab) {
+         const sb = (bab.subbab || []).find((x) => h.adaIsi(x));
+         if (sb) { mulai = { bab, sb }; break; }
+       } %>
     <li class="scroll-mt-3" data-topik="<%= p.topik.id %>">
       <details class="kisi-poin group">
         <summary class="flex cursor-pointer items-start gap-3 px-3 py-3 transition hover:bg-slate-50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-korpri-400 sm:px-4">
@@ -90,6 +97,14 @@
 <%     } } %>
         </div>
       </details>
+<%     if (mulai) { %>
+      <%/* Di luar <summary> (tautan di dalam tombol buka-tutup membingungkan pembaca layar); sejajar teks poin */%>
+      <div class="-mt-1 px-3 pb-3 pl-[3.25rem] sm:px-4 sm:pl-14 [details[open]+&]:mt-0 [details[open]+&]:pt-3">
+        <a href="<%= h.url.subbab(subtes.id, mulai.bab.id, mulai.sb.id) %>" class="inline-flex min-h-[40px] items-center gap-1.5 rounded border border-korpri-200 bg-korpri-50 px-3 py-2 text-left text-sm font-bold leading-snug text-korpri-800 transition hover:border-korpri-300 hover:bg-korpri-100 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-200">
+          <span>Mulai dari <%= p.tunggal ? mulai.sb.judul : `${mulai.bab.judul}: ${mulai.sb.judul}` %><span class="sr-only"> (poin <%= p.no %>, <%= p.topik.nama %>)</span></span><%~ h.ICON.panahKanan('h-4 w-4 shrink-0') %>
+        </a>
+      </div>
+<%     } %>
     </li>
 <%   } %>
 <% } %>
