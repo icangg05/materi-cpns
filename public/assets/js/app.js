@@ -402,12 +402,29 @@ if (halaman === 'subtes') {
     ? `details.toc-poin[data-poin="${CSS.escape(d.dataset.poin)}"]`
     : `details.toc-bab[data-bab="${CSS.escape(d.dataset.bab)}"]`);
 
+  // Akordeon: per tingkat hanya satu menu terbuka. Saudara = poin/bab lain dengan induk yang sama
+  // (daftar teratas, atau poin yang memuat bab-bab itu); bab di dalam poin tidak menutup poinnya.
+  const indukToc = (d) => d.parentElement.closest('details, nav');
+  const saudaraToc = (d) => {
+    const induk = indukToc(d);
+    return induk ? [...induk.querySelectorAll(SEL_TOC)].filter((x) => x !== d && indukToc(x) === induk) : [];
+  };
+  // Catat keadaan menu, dan samakan salinannya di sidebar/drawer
+  const setelToc = (d, buka) => {
+    toc.buka[kunciToc(d)] = buka;
+    document.querySelectorAll(salinanToc(d)).forEach((x) => x !== d && (x.open = buka));
+  };
+  const bukaLangsung = (d, buka) => {
+    d.classList.add('langsung');
+    d.open = buka;
+    requestAnimationFrame(() => d.classList.remove('langsung'));
+  };
+
+  // Menu yang diingat dibuka lagi, kecuali saudaranya sudah terbuka (menu yang sedang dibaca menang)
   document.querySelectorAll(SEL_TOC).forEach((d) => {
-    if (toc.buka[kunciToc(d)] === true && !d.open) {
-      d.classList.add('langsung');
-      d.open = true;
-      requestAnimationFrame(() => d.classList.remove('langsung'));
-    }
+    if (toc.buka[kunciToc(d)] !== true || d.open) return;
+    if (saudaraToc(d).some((x) => x.open)) toc.buka[kunciToc(d)] = false;
+    else bukaLangsung(d, true);
   });
   document.addEventListener('click', (e) => {
     const ringkasan = e.target.closest(':is(details.toc-poin, details.toc-bab) > summary');
@@ -415,10 +432,21 @@ if (halaman === 'subtes') {
     // Saat event click, <details> belum berganti keadaan: keadaan barunya kebalikan dari sekarang
     const d = ringkasan.parentElement;
     const buka = !d.open;
-    toc.buka[kunciToc(d)] = buka;
+    setelToc(d, buka);
+    if (buka) {
+      // Saudara di atas ditutup seketika dan daftar digulir balik, supaya menu yang diklik tidak
+      // melompat dari bawah kursor; saudara di bawahnya menutup dengan animasi biasa
+      const w = d.closest('[data-toc-gulir]');
+      const atas = ringkasan.getBoundingClientRect().top;
+      for (const s of saudaraToc(d)) {
+        if (!s.open) continue;
+        if (s.compareDocumentPosition(d) & Node.DOCUMENT_POSITION_FOLLOWING) bukaLangsung(s, false);
+        else s.open = false;
+        setelToc(s, false);
+      }
+      if (w) w.scrollTop += ringkasan.getBoundingClientRect().top - atas;
+    }
     simpanToc();
-    // Salinan yang sama di sidebar/drawer ikut
-    document.querySelectorAll(salinanToc(d)).forEach((x) => x !== d && (x.open = buka));
   });
 
   // ---- Posisi gulir daftar materi ----

@@ -5,7 +5,8 @@
   // yang berisi beberapa bab (mis. 4 konsensus → Pancasila) tidak bernomor; garis tipis turun dari ubin
   // nomor poin menandai bab mana yang termasuk poin itu. Tiap bab dan poin semacam itu bisa dibuka-tutup:
   // awalnya semua tertutup, kecuali poin & bab yang sedang dibaca (app.js mengingat yang dibuka sendiri
-  // selama tab terbuka). Hanya subbab yang sedang dibaca yang disorot (blok biru),
+  // selama tab terbuka). Akordeon: per tingkat hanya satu yang terbuka; membuka satu menutup saudaranya.
+  // Hanya subbab yang sedang dibaca yang disorot (blok biru),
   // dengan daftar bagian halamannya menempel di bawahnya. Baris dibuat rapat: 32–36px di sidebar
   // desktop (mouse), 40px di drawer seluler supaya tetap mudah diketuk.
   // it.aktifKey: 'ringkasan' | "<bab>/<subbab>"; it.judulBagian: [{id, text}] bagian halaman subbab
