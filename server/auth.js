@@ -72,13 +72,14 @@ export async function periksaSandi(nama, sandi) {
 }
 
 // ---------- Cookie sesi ----------
-/** Mulai sesi baru di perangkat ini (perangkat lain akun ini keluar). Isi cookie:
+/** Mulai sesi baru di perangkat ini (perangkat lain akun ini keluar) dan catat di riwayat masuk.
+ *  `perangkat` = hasil kenali() dari server/perangkat.js. Isi cookie:
  *  "<id>.<kedaluwarsa ms>.<1 = Ingat saya | 0>.<sid>.<token>". */
-export async function mulaiSesi(id, token, ingat) {
+export async function mulaiSesi(id, token, ingat, perangkat = {}) {
   const durasi = ingat ? DURASI_INGAT_MS : DURASI_SESI_MS;
   const exp = Date.now() + durasi;
   const sid = sesi.sidBaru();
-  await sesi.aktifkan(id, sid, durasi);
+  await sesi.aktifkan(id, sid, durasi, { ingat, ...perangkat });
   return {
     nilai: `${id}.${exp}.${ingat ? 1 : 0}.${sid}.${token}`,
     opsi: {
@@ -140,6 +141,21 @@ export async function cekSesi(req) {
 
 /** Keluar: sesi aktif akun ini dihapus bila memang milik perangkat ini. */
 export const akhiriSesi = (p) => sesi.akhiri(p.id, p.sid);
+
+/** Riwayat masuk semua akun di pengguna.json (untuk /info-login). Galat per akun tidak menggagalkan yang lain. */
+export async function riwayatSemua() {
+  return Promise.all(
+    Object.entries(daftar()).map(async ([id, u]) => {
+      const nama = u.nama || namaTampil(id);
+      try {
+        return { id, nama, masuk: await sesi.riwayatMasuk(id) };
+      } catch (err) {
+        console.error(`[sesi] Gagal membaca riwayat ${id}:`, err.message);
+        return { id, nama, masuk: [], galat: true };
+      }
+    }),
+  );
+}
 
 // ---------- Batas percobaan (per alamat IP) ----------
 // Salah 3 kali → dikunci 60 detik. Disimpan di memori instance server: cukup untuk menahan

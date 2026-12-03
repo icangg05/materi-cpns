@@ -211,6 +211,13 @@ if (menu) {
   setInterval(cekSesiServer, 60 * 1000);
 }
 
+// Waktu dari server ditulis dalam WIB; ganti dengan waktu lokal perangkat (mis. WITA). <time data-waktu="ms">
+const FORMAT_WAKTU = new Intl.DateTimeFormat('id-ID', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+for (const el of document.querySelectorAll('time[data-waktu]')) {
+  const ms = Number(el.dataset.waktu);
+  if (ms) el.textContent = FORMAT_WAKTU.format(ms);
+}
+
 // ---------------------------------------------------------------------------
 // Kisi-kisi: tombol "Buka semua" + modal layar penuh dengan tab per subtes
 // ---------------------------------------------------------------------------

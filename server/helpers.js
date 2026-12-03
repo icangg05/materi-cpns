@@ -178,6 +178,8 @@ export const ICON = {
   luar: (c) => svg('<path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M19 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"/>', c),
   kalender: (c) => svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/>', c),
   gembok: (c) => svg('<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>', c),
+  hp: (c) => svg('<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>', c),
+  laptop: (c) => svg('<rect x="4" y="4" width="16" height="12" rx="1"/><path d="M2 20h20"/>', c),
 };
 
 // ---------- Ikon merek untuk tautan referensi (warna asli, bukan currentColor) ----------
@@ -226,6 +228,13 @@ export function infoTautan(alamat) {
   }
   return { jenis: 'lain', sumber: host, ket: host, aksi: 'Buka tautan' };
 }
+
+// ---------- Waktu (riwayat masuk) ----------
+const FORMAT_WAKTU = new Intl.DateTimeFormat('id-ID', {
+  timeZone: ZONA_WAKTU, weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit',
+});
+/** "Kam, 3 Des 2026, 14.15 WIB". Di browser, app.js menggantinya dengan waktu lokal (<time data-waktu>). */
+export const formatWaktu = (ms) => `${FORMAT_WAKTU.format(ms)} WIB`;
 
 // ---------- Jadwal ----------
 // Tanggal disimpan sebagai Date UTC tengah malam ("2027-02-02" → 2027-02-02T00:00Z), jadi

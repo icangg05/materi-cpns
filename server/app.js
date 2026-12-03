@@ -4,6 +4,7 @@ import express from 'express';
 import helmet from 'helmet';
 import { ROOT, HTTPS, SITUS } from './config.js';
 import * as auth from './auth.js';
+import { kenali, MINTA_HINT } from './perangkat.js';
 import * as halaman from './halaman.js';
 import { render } from './views.js';
 import { url } from './helpers.js';
@@ -115,6 +116,8 @@ app.get('/masuk', async (req, res) => {
   const lanjut = amanLanjut(req.query.lanjut);
   if ((await auth.cekSesi(req)).pengguna) return res.redirect(303, lanjut);
   res.set('Cache-Control', 'no-store');
+  // Minta model HP & versi OS asli (Chrome/Edge) untuk nama perangkat di riwayat masuk
+  res.set('Accept-CH', MINTA_HINT);
   const kunci = auth.statusKunci(req.ip);
   const pesan = req.query.alasan === 'digantikan' ? PESAN_DIGANTIKAN : undefined;
   halamanMasuk(res, { lanjut, sampai: kunci.sampai || 0, pesan });
@@ -147,7 +150,7 @@ app.post('/masuk', asalSama, async (req, res) => {
   }
 
   auth.bersihkanGagal(req.ip);
-  const { nilai, opsi } = await auth.mulaiSesi(hasil.id, hasil.token, ingat);
+  const { nilai, opsi } = await auth.mulaiSesi(hasil.id, hasil.token, ingat, kenali(req));
   res.cookie(auth.NAMA_KUKI, nilai, opsi);
   res.redirect(303, lanjut);
 });
@@ -175,6 +178,10 @@ app.get('/sesi', async (req, res) => {
   const { pengguna, alasan } = await auth.cekSesi(req);
   res.json(pengguna ? { ok: true } : { ok: false, ...(alasan ? { alasan } : {}) });
 });
+
+// Riwayat masuk semua akun. Sengaja bisa dibuka tanpa masuk (pengganti halaman admin); isinya hanya
+// waktu, nama perangkat, dan kota perkiraan, tanpa alamat IP.
+app.get('/info-login', halaman.infoLogin);
 
 // ---------- Gerbang: semua halaman di bawah ini hanya untuk pengguna yang sudah masuk ----------
 app.use(async (req, res, next) => {

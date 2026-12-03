@@ -36,6 +36,7 @@ npm run sandi -- icang --hapus    # hapus pengguna
 Setelah mengubah `pengguna.json`, commit dan push supaya berlaku di situs live. Mengganti kata sandi otomatis mengeluarkan sesi lama pengguna itu di semua perangkat.
 
 - **Satu akun, satu perangkat.** Masuk di perangkat baru otomatis mengeluarkan perangkat sebelumnya (tidak dikunci ke alamat IP, jadi pindah WiFi ↔ data seluler tetap aman). Perangkat lama diarahkan ke halaman masuk dengan pesan "Akunmu masuk di perangkat lain", saat berpindah halaman atau paling lama ±1 menit kalau halamannya sedang terbuka (`public/assets/js/app.js` mengecek `/sesi`). Detailnya di `server/sesi.js`.
+- **Riwayat masuk** di `/info-login`: 20 login terakhir tiap akun dengan waktu, nama perangkat (mis. "Chrome di Android 14 (Samsung SM-A525F)"), kota perkiraan, dan status sesinya (sedang aktif, keluar, digantikan, berakhir). Halaman ini sengaja bisa dibuka tanpa masuk, sebagai pengganti halaman admin, jadi alamat IP tidak ditampilkan. Ada juga tautannya di menu akun. Model HP dan versi OS asli didapat dari Client Hints Chrome/Edge (`server/perangkat.js`); Safari dan Firefox tidak mengirimnya, jadi di sana hanya tampil "Safari di iPhone" dan sejenisnya.
 - Sesi disimpan di cookie `HttpOnly` yang tidak bisa dibaca JavaScript. Centang **Ingat saya** agar tetap masuk selama 3 hari. Tanpa ceklis, sesi berakhir saat browser ditutup atau paling lama 12 jam setelah masuk (`DURASI_SESI_MS` di `server/auth.js`). Batas 12 jam ini perlu karena Chrome dengan "Lanjutkan dari posisi terakhir" dan browser HP sering tetap menyimpan sesi walau browser ditutup.
 - Salah 3 kali dari alamat IP yang sama dikunci 60 detik. Penghitungnya disimpan di memori server, jadi di Vercel hanya berlaku per instance.
 - Permintaan masuk/keluar dari situs lain ditolak (cek `Origin`), dan halaman memakai Content Security Policy ketat (`helmet`).
@@ -62,6 +63,7 @@ Perilaku lain:
 | `/subtes/twk` | Ringkasan subtes per poin kisi-kisi (`#bab-<id>` menyorot satu bab) |
 | `/subtes/twk/<bab>/<subbab>` | Materi + latihan soal satu subbab |
 | `/masuk` | Halaman masuk (`?lanjut=` = alamat tujuan setelah masuk) |
+| `/info-login` | Riwayat masuk semua akun (bisa dibuka tanpa masuk) |
 
 Alamat lama tetap bisa dipakai dan dialihkan otomatis: `/index.html` → `/`, `/subtes.html?id=twk#pancasila/sila-1` → `/subtes/twk/pancasila/sila-1`.
 
@@ -76,7 +78,8 @@ server/
 ├── helpers.js           Fungsi bersama template: format teks, struktur kisi-kisi, jadwal, ikon
 ├── data.js              Membaca & meng-cache file JSON materi
 ├── auth.js              Kata sandi (scrypt), cookie sesi, penguncian
-├── sesi.js              Sesi aktif per akun (satu perangkat), disimpan di Upstash Redis
+├── sesi.js              Sesi aktif per akun (satu perangkat) & riwayat masuk, disimpan di Upstash Redis
+├── perangkat.js         Nama perangkat (User-Agent + Client Hints) & kota perkiraan untuk riwayat masuk
 ├── views.js, config.js  Pengaturan Eta & konstanta situs
 ├── pengguna.json        Daftar pengguna (salt + sidik kunci)
 └── index.js             Menjalankan server lokal

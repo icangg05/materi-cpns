@@ -2,6 +2,8 @@
 import * as data from './data.js';
 import { render } from './views.js';
 import { SITUS } from './config.js';
+import * as auth from './auth.js';
+import { tersedia as riwayatTersedia } from './sesi.js';
 import { totalSoal, statsMateri, petaJudul, infoTautan, siapkanJadwal, teksHitungMundur, url } from './helpers.js';
 
 const DESKRIPSI = 'Rangkuman materi, latihan soal dengan pembahasan, dan jadwal SKD CPNS 2026 untuk TWK, TIU, dan TKP sesuai kisi-kisi.';
@@ -154,6 +156,19 @@ function subtesTidakAda(req, res) {
     pesan: 'Pilih salah satu subtes berikut:',
     pilihan: data.kisiKisi().subtes,
   }, 404);
+}
+
+/** /info-login: riwayat masuk semua akun. Bisa dibuka tanpa masuk; header lengkap hanya bila sedang masuk. */
+export async function infoLogin(req, res) {
+  res.set('Cache-Control', 'no-store');
+  const { pengguna } = await auth.cekSesi(req);
+  if (pengguna) res.locals.pengguna = pengguna;
+  render(res, 'info-login', {
+    judul: `Riwayat Masuk | ${SITUS.nama}`,
+    deskripsi: 'Riwayat masuk tiap akun: waktu, perangkat, dan lokasi perkiraan.',
+    akun: await auth.riwayatSemua(),
+    tersedia: riwayatTersedia,
+  });
 }
 
 export function tidakDitemukan(req, res) {
