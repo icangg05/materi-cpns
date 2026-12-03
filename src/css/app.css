@@ -313,34 +313,34 @@ body:has(dialog[open]) {
 }
 
 /* ---------- Daftar yang bisa dibuka-tutup: poin kisi-kisi (partials/kisi-subtes.eta)
-   dan bab di Daftar Materi (partials/toc.eta) ---------- */
-:is(details.kisi-poin, details.toc-bab) > summary {
+   serta poin & bab di Daftar Materi (partials/toc.eta) ---------- */
+:is(details.kisi-poin, details.toc-poin, details.toc-bab) > summary {
   list-style: none;
 }
 
-:is(details.kisi-poin, details.toc-bab) > summary::-webkit-details-marker {
+:is(details.kisi-poin, details.toc-poin, details.toc-bab) > summary::-webkit-details-marker {
   display: none;
 }
 
 /* Isinya membuka/menutup dengan tinggi beranimasi di browser yang mendukung
    ::details-content + interpolate-size; browser lain langsung tampil tanpa animasi. */
 @media (prefers-reduced-motion: no-preference) {
-  :is(details.kisi-poin, details.toc-bab) {
+  :is(details.kisi-poin, details.toc-poin, details.toc-bab) {
     interpolate-size: allow-keywords;
   }
 
-  :is(details.kisi-poin, details.toc-bab)::details-content {
+  :is(details.kisi-poin, details.toc-poin, details.toc-bab)::details-content {
     block-size: 0;
     overflow-y: clip;
     transition: block-size 0.24s cubic-bezier(0.16, 1, 0.3, 1), content-visibility 0.24s allow-discrete;
   }
 
-  :is(details.kisi-poin, details.toc-bab)[open]::details-content {
+  :is(details.kisi-poin, details.toc-poin, details.toc-bab)[open]::details-content {
     block-size: auto;
   }
 
   /* Dibuka otomatis (poin kisi-kisi dari chip di subbab, bab yang diingat di daftar materi): tanpa animasi */
-  :is(details.kisi-poin, details.toc-bab).langsung::details-content {
+  :is(details.kisi-poin, details.toc-poin, details.toc-bab).langsung::details-content {
     transition: none;
   }
 }

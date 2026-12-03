@@ -1,9 +1,10 @@
 <%
   // Daftar materi (sidebar & drawer). Dikelompokkan per poin kisi-kisi, dipisah garis tipis horizontal;
   // poin yang belum punya materi tetap tampil (Segera hadir) agar urutannya sama dengan kisi-kisi.
-  // Hierarki ditunjukkan lewat jorokan saja: subbab sejajar dengan nama poin/bab di atasnya. Tiap bab
-  // bisa dibuka-tutup: awalnya tertutup, kecuali bab yang sedang dibaca (app.js mengingat bab yang
-  // dibuka sendiri selama tab terbuka). Hanya subbab yang sedang dibaca yang disorot (blok biru),
+  // Hierarki ditunjukkan lewat jorokan saja: subbab sejajar dengan nama poin/bab di atasnya. Tiap bab,
+  // dan poin yang berisi beberapa bab bernomor (mis. 4 konsensus → 4.1 Pancasila), bisa dibuka-tutup:
+  // awalnya semua tertutup, kecuali poin & bab yang sedang dibaca (app.js mengingat yang dibuka sendiri
+  // selama tab terbuka). Hanya subbab yang sedang dibaca yang disorot (blok biru),
   // dengan daftar bagian halamannya menempel di bawahnya.
   // it.aktifKey: 'ringkasan' | "<bab>/<subbab>"; it.judulBagian: [{id, text}] bagian halaman subbab
   const { subtes, struktur } = it;
@@ -51,8 +52,23 @@
   </ul>
 </details>
 <% } %>
+<% const grupPoin = (kunci, no, nama, daftarBab) => {
+     // Poin berisi beberapa bab bernomor: baris poin bisa dibuka-tutup seperti bab (grup bernama
+     // group/poin, supaya chevron bab di dalamnya tidak ikut berputar saat poin dibuka).
+     const aktif = daftarBab.some((e) => e.bab.id === babAktif); %>
+<details class="toc-poin group/poin" data-poin="<%= kunci %>"<%~ aktif ? ' open data-aktif' : '' %>>
+  <summary class="flex min-h-[44px] cursor-pointer items-center gap-2 rounded px-3 py-2 font-bold leading-snug transition hover:bg-slate-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400 <%= aktif ? 'text-korpri-900' : 'text-slate-900' %>">
+    <%~ no ? ubinPoin(no, true) : '' %>
+    <span class="min-w-0 flex-1"><% if (no) { %><span class="sr-only">Poin <%= no %> kisi-kisi: </span><% } %><%= nama %></span>
+    <span class="shrink-0 text-xs font-normal text-slate-600"><%= daftarBab.length %> bab</span>
+    <%~ h.ICON.chevronBawah('h-4 w-4 shrink-0 text-slate-500 transition-transform duration-200 group-open/poin:rotate-180') %>
+  </summary>
+  <%/* Baris bab menjorok sejajar nama poin */%>
+  <div class="mt-0.5 space-y-0.5 pb-1 pl-8"><% for (const e of daftarBab) grupBab(e) %></div>
+</details>
+<% } %>
 <% const labelPoin = (no, nama, ada) => {
-     // Semua poin memakai baris yang sama (ubin nomor + nama tebal), apa pun jumlah babnya. %>
+     // Poin tanpa materi: baris biasa (ubin nomor abu-abu + nama + Segera hadir). %>
 <p class="flex min-h-[44px] items-center gap-2 px-3 py-2 font-bold leading-snug <%= ada ? 'text-slate-900' : 'text-slate-600' %>">
   <%~ no ? ubinPoin(no, ada) : '' %>
   <span class="min-w-0 flex-1"><% if (no) { %><span class="sr-only">Poin <%= no %> kisi-kisi: </span><% } %><%= nama %></span>
@@ -72,9 +88,7 @@
 <%   if (p.tunggal) { %>
     <% grupBab(p.bab[0]) %>
 <%   } else if (p.bab.length) { %>
-    <% labelPoin(p.no, p.topik.nama, true) %>
-    <%/* Poin dengan beberapa bab (mis. 4 konsensus) menaruh baris babnya di bawah, menjorok sejajar nama poin */%>
-    <div class="space-y-0.5 pl-8"><% for (const e of p.bab) grupBab(e) %></div>
+    <% grupPoin(p.topik.id, p.no, p.topik.nama, p.bab) %>
 <%   } else { %>
     <% labelPoin(p.no, p.topik.nama, false) %>
 <%   } %>
@@ -82,8 +96,7 @@
 <% } %>
 <% if (struktur.lain.length) { %>
   <div class="py-1.5">
-    <% labelPoin(0, 'Materi lainnya', true) %>
-    <div class="space-y-0.5 pl-8"><% for (const e of struktur.lain) grupBab(e) %></div>
+    <% grupPoin('lain', 0, 'Materi lainnya', struktur.lain) %>
   </div>
 <% } %>
 </nav>

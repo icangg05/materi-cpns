@@ -325,30 +325,35 @@ if (halaman === 'subtes') {
     }
   }
 
-  // ---- Daftar materi: bab yang dibuka/ditutup sendiri diingat selama tab terbuka ----
+  // ---- Daftar materi: poin & bab yang dibuka/ditutup sendiri diingat selama tab terbuka ----
   const KUNCI_TOC = 'cpns2026.toc';
-  const toc = bacaSesi(KUNCI_TOC); // { buka: {idBab: bool}, gulir: {sidebar|drawer: {atas, href?, t?}} }
+  const toc = bacaSesi(KUNCI_TOC); // { buka: {idBab | "poin:<id>": bool}, gulir: {sidebar|drawer: {atas, href?, t?}} }
   toc.buka ||= {};
   toc.gulir ||= {};
   const simpanToc = () => tulisSesi(KUNCI_TOC, toc);
+  const SEL_TOC = 'details.toc-poin, details.toc-bab';
+  const kunciToc = (d) => (d.dataset.poin ? `poin:${d.dataset.poin}` : d.dataset.bab);
+  const salinanToc = (d) => (d.dataset.poin
+    ? `details.toc-poin[data-poin="${CSS.escape(d.dataset.poin)}"]`
+    : `details.toc-bab[data-bab="${CSS.escape(d.dataset.bab)}"]`);
 
-  document.querySelectorAll('details.toc-bab').forEach((d) => {
-    if (toc.buka[d.dataset.bab] === true && !d.open) {
+  document.querySelectorAll(SEL_TOC).forEach((d) => {
+    if (toc.buka[kunciToc(d)] === true && !d.open) {
       d.classList.add('langsung');
       d.open = true;
       requestAnimationFrame(() => d.classList.remove('langsung'));
     }
   });
   document.addEventListener('click', (e) => {
-    const ringkasan = e.target.closest('details.toc-bab > summary');
+    const ringkasan = e.target.closest(':is(details.toc-poin, details.toc-bab) > summary');
     if (!ringkasan) return;
     // Saat event click, <details> belum berganti keadaan: keadaan barunya kebalikan dari sekarang
     const d = ringkasan.parentElement;
     const buka = !d.open;
-    toc.buka[d.dataset.bab] = buka;
+    toc.buka[kunciToc(d)] = buka;
     simpanToc();
     // Salinan yang sama di sidebar/drawer ikut
-    document.querySelectorAll(`details.toc-bab[data-bab="${CSS.escape(d.dataset.bab)}"]`).forEach((x) => x !== d && (x.open = buka));
+    document.querySelectorAll(salinanToc(d)).forEach((x) => x !== d && (x.open = buka));
   });
 
   // ---- Posisi gulir daftar materi ----
