@@ -1,54 +1,97 @@
 # Materi SKD CPNS 2026
 
-Website statis berisi kisi-kisi dan rangkuman materi SKD CPNS 2026 (TWK, TIU, TKP) beserta latihan soal. Stack: HTML + Tailwind CDN + vanilla JS, data di JSON.
+Situs privat berisi kisi-kisi dan rangkuman materi SKD CPNS 2026 (TWK, TIU, TKP) beserta latihan soal.
+
+Stack: **Express 5** + template **Eta** (dirender di server) + **Tailwind CSS v4** (di-build), sedikit JS vanilla untuk interaksi. Data materi tetap di file JSON (`materi/`). Semua halaman, data, dan gambar materi hanya bisa dibuka setelah masuk.
 
 ## Menjalankan
 
-Data dimuat lewat `fetch()`, jadi situs harus dibuka lewat server lokal (bukan `file://`):
+Perlu Node.js 22 atau lebih baru.
 
 ```bash
-python3 -m http.server 8000
-# buka http://localhost:8000
+npm install
+npm run dev        # Tailwind (watch) + server (restart otomatis), buka http://localhost:3000
 ```
 
-Bisa juga memakai ekstensi **Live Server** di VS Code.
+Perintah lain:
+
+| Perintah | Fungsi |
+| --- | --- |
+| `npm run build` | Build CSS sekali (`src/css/app.css` → `public/assets/css/app.css`, diminify) |
+| `npm start` | Jalankan mode produksi (jalankan `npm run build` dulu) |
+| `npm run sandi -- <nama>` | Tambah pengguna / ganti kata sandi (lihat di bawah) |
+
+`public/assets/css/app.css` adalah hasil build, jadi tidak di-commit. Port bisa diganti dengan `PORT=4000 npm run dev`.
 
 ## Akses masuk
 
-Hanya nama terdaftar yang bisa masuk. Salah 3x → dikunci 60 detik. Centang **Ingat saya** agar tidak perlu masuk lagi selama 3 hari.
-Menambah nama: jalankan `cpnsAuth.hash('nama')` di console browser, lalu tempel hasilnya ke `TERDAFTAR` di `assets/js/auth.js`.
+Masuk memakai nama pengguna + kata sandi yang diperiksa di server. Data pengguna ada di `server/pengguna.json`. Isinya hanya salt dan sidik kunci (scrypt + SHA-256), bukan kata sandi, sehingga aman berada di repo.
 
-> Ini pengaman sisi klien (penghalang ringan), bukan keamanan sungguhan: file JSON tetap bisa dibuka langsung lewat URL-nya.
+```bash
+npm run sandi -- icang            # buat kata sandi acak baru (ditampilkan sekali), atau tambah pengguna baru
+npm run sandi -- icang --tanya    # ketik kata sandi sendiri (minimal 10 karakter)
+npm run sandi -- icang --hapus    # hapus pengguna
+```
+
+Setelah mengubah `pengguna.json`, commit dan push supaya berlaku di situs live. Mengganti kata sandi otomatis mengeluarkan sesi lama pengguna itu di semua perangkat.
+
+- Sesi disimpan di cookie `HttpOnly` yang tidak bisa dibaca JavaScript. Centang **Ingat saya** agar tetap masuk selama 3 hari; tanpa ceklis, sesi berakhir saat browser ditutup.
+- Salah 3 kali dari alamat IP yang sama dikunci 60 detik. Penghitungnya disimpan di memori server, jadi di Vercel hanya berlaku per instance.
+- Permintaan masuk/keluar dari situs lain ditolak (cek `Origin`), dan halaman memakai Content Security Policy ketat (`helmet`).
+
+## Alamat halaman
+
+| Alamat | Isi |
+| --- | --- |
+| `/` | Beranda: hitung mundur SKD, kartu subtes, kisi-kisi |
+| `/subtes/twk` | Ringkasan subtes per poin kisi-kisi (`#bab-<id>` menyorot satu bab) |
+| `/subtes/twk/<bab>/<subbab>` | Materi + latihan soal satu subbab |
+| `/masuk` | Halaman masuk (`?lanjut=` = alamat tujuan setelah masuk) |
+
+Alamat lama tetap bisa dipakai dan dialihkan otomatis: `/index.html` → `/`, `/subtes.html?id=twk#pancasila/sila-1` → `/subtes/twk/pancasila/sila-1`.
 
 ## Struktur
 
 Kode situs dan isi materi dipisah: semua materi ada di folder `materi/`.
 
 ```
-index.html               Beranda: kisi-kisi + pilih subtes
-subtes.html              Halaman materi (?id=twk|tiu|tkp)
-assets/                  Kode situs: css/ dan js/ (auth, core, blocks, home, subtes, tailwind.config)
+server/
+├── app.js               Aplikasi Express: keamanan, masuk/keluar, gerbang, rute
+├── halaman.js           Menyiapkan data tiap halaman (beranda, ringkasan, subbab, galat)
+├── helpers.js           Fungsi bersama template: format teks, struktur kisi-kisi, jadwal, ikon
+├── data.js              Membaca & meng-cache file JSON materi
+├── auth.js              Kata sandi (scrypt), cookie sesi, penguncian
+├── views.js, config.js  Pengaturan Eta & konstanta situs
+├── pengguna.json        Daftar pengguna (salt + sidik kunci)
+└── index.js             Menjalankan server lokal
+views/                   Template Eta: layout, halaman, partials/ (header, blok materi, soal, modal)
+src/css/app.css          Sumber Tailwind v4 (tema, warna, font, gaya kustom)
+public/                  File statis: assets/ (css hasil build, js, fonts, img), favicon, manifest
+api/index.js             Pintu masuk fungsi Vercel (meng-export app Express)
+scripts/atur-sandi.js    Mengelola pengguna
 materi/
 ├── kisi-kisi.json       Daftar subtes & topik kisi-kisi
 ├── jadwal.json          Jadwal seleksi CPNS (modal + hitung mundur SKD di beranda)
 ├── twk.json, tiu.json, tkp.json   Materi per subtes: bab → subbab → konten + soal
 ├── gambar/              Gambar yang dipakai di materi
-└── sumber/              File sumber asli (PDF), tidak ditampilkan di situs
+└── sumber/              File sumber asli (PDF), tidak ikut di-deploy
 ```
+
+File JSON dibaca ulang otomatis saat berubah (mode dev), jadi materi baru langsung terlihat setelah halaman dimuat ulang. Bila JSON rusak, halaman menampilkan pesan galat berisi nama file dan letak kesalahannya.
 
 ## Menambah materi
 
 Materi disusun mengikuti kisi-kisi. Setiap bab di `materi/<subtes>.json` wajib punya `topik` berisi `id` poin kisi-kisi di `materi/kisi-kisi.json`. Nomor bab dihitung otomatis menjadi `<nomor poin>.<urutan bab di poin itu>`, misalnya Pancasila (`"topik": "4-konsensus"`) menjadi **4.1**. Jangan menulis nomor bab sendiri. Untuk menambah bab UUD 1945, cukup tulis `"topik": "4-konsensus"` dan letakkan setelah Pancasila; nomornya otomatis 4.2. Bab yang `topik`-nya tidak cocok tampil di "Materi lainnya".
 
-Pengecualian: jika satu poin hanya berisi **satu bab yang judulnya sama dengan nama poin** (mis. bab "Nasionalisme" di poin Nasionalisme), bab itu tidak diberi nomor dan subbabnya langsung tampil di bawah poin, tanpa baris "1.1 Nasionalisme" yang hanya mengulang nama poin. Begitu poin itu mendapat bab kedua, semua babnya kembali bernomor (`1.1`, `1.2`). Aturannya ada di `strukturKisi()` di `assets/js/core.js`.
+Pengecualian: jika satu poin hanya berisi **satu bab yang judulnya sama dengan nama poin** (mis. bab "Nasionalisme" di poin Nasionalisme), bab itu tidak diberi nomor dan subbabnya langsung tampil di bawah poin, tanpa baris "1.1 Nasionalisme" yang hanya mengulang nama poin. Begitu poin itu mendapat bab kedua, semua babnya kembali bernomor (`1.1`, `1.2`). Aturannya ada di `strukturKisi()` di `server/helpers.js`.
 
 ```json
 { "id": "pancasila", "judul": "Pancasila", "deskripsi": "…", "topik": "4-konsensus", "subbab": [ … ] }
 ```
 
-Ringkasan subtes, daftar materi, dan modal kisi-kisi dikelompokkan per poin kisi-kisi. Poin yang belum punya bab tampil "Segera hadir". Di modal kisi-kisi, setiap poin yang sudah punya materi bisa dibuka untuk melihat daftar isinya. Tautan `subtes.html?id=twk#poin-4-konsensus` langsung menuju bagian poin itu di ringkasan.
+Ringkasan subtes, daftar materi, dan modal kisi-kisi dikelompokkan per poin kisi-kisi. Poin yang belum punya bab tampil "Segera hadir". Di modal kisi-kisi, setiap poin yang sudah punya materi bisa dibuka untuk melihat daftar isinya. Tautan `/subtes/twk#poin-4-konsensus` langsung menuju bagian poin itu di ringkasan.
 
-Tambahkan subbab di `materi/<subtes>.json`. Gambar taruh di `materi/gambar/` (path `src`: `materi/gambar/...`). Jika `konten` dan `soal` kosong, subbab otomatis diberi label "Segera hadir".
+Tambahkan subbab di `materi/<subtes>.json`. Gambar taruh di `materi/gambar/` (path `src`: `materi/gambar/...`; gambar ini juga hanya bisa dibuka setelah masuk). Jika `konten` dan `soal` kosong, subbab otomatis diberi label "Segera hadir".
 
 ```json
 {
@@ -83,30 +126,28 @@ Pengecualian format: `og-image.png`, `apple-touch-icon.png`, ikon `site.webmanif
 
 Latihan soal ditampilkan satu per satu dengan deret nomor soal dan tombol Sebelumnya/Berikutnya. Saat dicetak, semua soal tampil berurutan.
 
-## Kerangka muat (skeleton)
-
-Selama data dimuat, halaman menampilkan kerangka dengan tata letak yang sama dengan tampilan akhir:
-
-- Setiap kali sebuah tampilan selesai dirender, salinannya disimpan sebagai kerangka (`simpanKerangka()` di `assets/js/core.js`, maksimal 12 tampilan di `localStorage`). Teks diganti balok abu-abu, warna dinetralkan, dan tidak bisa disentuh.
-- `assets/js/kerangka.js` memasang salinan itu saat tampilan yang sama dibuka lagi. Bila belum ada salinan (kunjungan pertama), dipakai kerangka bawaan: beranda di `index.html`, halaman subtes di `kerangka.js`. Kerangka bawaan meniru markup `home.js`/`subtes.js` dan data saat ini; sesuaikan bila tampilannya berubah.
-- Kerangka dihapus saat pengguna keluar (berisi nama pengguna di header).
-- Bila markup tampilan berubah besar, naikkan `VERSI_KERANGKA` di `core.js` dan angka yang sama di `kerangka.js`, supaya salinan lama tidak dipakai.
-
 ## Font
 
-Urbanist untuk antarmuka dan judul, Atkinson Hyperlegible Next untuk teks bacaan materi. Keduanya variable font yang di-host sendiri di `assets/fonts/` (`@font-face` di `assets/css/styles.css`, nama keluarga di `assets/js/tailwind.config.js`).
+Urbanist untuk antarmuka dan judul, Atkinson Hyperlegible Next untuk teks bacaan materi. Keduanya variable font yang di-host sendiri di `public/assets/fonts/` (`@font-face` dan nama keluarga `--font-sans`/`--font-baca` di `src/css/app.css`).
 
 ## Jadwal CPNS
 
-`materi/jadwal.json` berisi daftar kegiatan (`no`, `nama`, `mulai`, `selesai` dalam format `YYYY-MM-DD`) dan `skd` = nomor kegiatan pelaksanaan SKD. Beranda menghitung mundur ke tanggal `mulai` kegiatan itu, dan status "Berlangsung" dihitung otomatis dari tanggal hari ini. Jika jadwal resmi berubah, cukup ubah tanggalnya di file ini.
+`materi/jadwal.json` berisi daftar kegiatan (`no`, `nama`, `mulai`, `selesai` dalam format `YYYY-MM-DD`) dan `skd` = nomor kegiatan pelaksanaan SKD. Beranda menghitung mundur ke tanggal `mulai` kegiatan itu, dan status "Berlangsung" dihitung otomatis dari tanggal hari ini (server memakai WIB, lalu browser mengoreksinya ke tanggal di HP). Jika jadwal resmi berubah, cukup ubah tanggalnya di file ini.
 
 ## Pratinjau tautan & ikon
 
-Saat tautan dibagikan (WhatsApp, Telegram, dll.), pratinjaunya diambil dari tag Open Graph di `<head>` `index.html` dan `subtes.html`:
+Saat tautan dibagikan (WhatsApp, Telegram, dll.), semua alamat dialihkan ke halaman masuk, dan pratinjaunya diambil dari tag Open Graph halaman itu (`views/layout.eta`, aktif lewat `og: true`):
 
-- `assets/img/og-image.png` (1200×630): logo header di atas latar biru batik. Bisa diganti PNG lain berukuran sama.
-- URL gambar dan halaman ditulis absolut ke `https://materi-skd.vercel.app/`. Jika domain berubah, ganti di kedua file HTML.
-- Ikon: `favicon.ico` dan `assets/img/logo-pns.svg` (tab browser), `apple-touch-icon.png` (layar utama iPhone), `site.webmanifest` + `assets/img/ikon-*.png` (layar utama Android).
+- `public/assets/img/og-image.png` (1200×630): logo header di atas latar biru batik. Bisa diganti PNG lain berukuran sama.
+- URL gambar dan halaman ditulis absolut dari `SITUS.url` di `server/config.js` (`https://materi-skd.vercel.app`). Jika domain berubah, cukup ganti di sana.
+- Ikon: `public/favicon.ico` dan `public/assets/img/logo-pns.svg` (tab browser), `public/apple-touch-icon.png` (layar utama iPhone), `public/site.webmanifest` + `public/assets/img/ikon-*.png` (layar utama Android).
 
 WhatsApp menyimpan pratinjau lama cukup lama. Untuk memaksa pratinjau baru, bagikan tautan dengan tambahan seperti `https://materi-skd.vercel.app/?v=2`.
 
+## Deploy (Vercel)
+
+Push ke `main` otomatis di-deploy ke https://materi-skd.vercel.app/. Pengaturannya di `vercel.json`: `npm run build` membuat CSS ke `public/`, file di `public/` dilayani langsung oleh CDN, dan semua alamat lain diteruskan ke fungsi `api/index.js` (Express). Template, JSON materi, gambar materi, dan `pengguna.json` ikut dibundel ke fungsi lewat `includeFiles`; `materi/sumber/` dikecualikan lewat `.vercelignore`.
+
+CSS dan JS diberi `?v=<commit>` dan cache 1 tahun, jadi tiap deploy otomatis memakai versi baru.
+
+> Repo GitHub ini berstatus publik, sehingga file materi tetap bisa dibaca di GitHub. Jadikan repo **private** agar materi benar-benar hanya bisa dibuka lewat situs setelah masuk.

@@ -1,0 +1,56 @@
+<%
+  // Pita subtes. Ringkasan: identitas subtes + tombol Kisi-Kisi. Subbab: satu baris breadcrumb +
+  // Kisi-Kisi, supaya layar pertama di HP langsung berisi materi. Daftar Materi ada di header (HP) / sidebar.
+  // it.jejak = [{label, href?}] setelah "Beranda › KODE"; kosong = ringkasan
+  const { subtes, adaBab } = it;
+  const jejak = it.jejak || [];
+  const a = h.aksen(subtes.id);
+  const crumbs = [
+    { label: 'Beranda', href: '/' },
+    { label: subtes.kode, href: jejak.length ? h.url.subtes(subtes.id) : null },
+    ...jejak,
+  ];
+  const ringkas = jejak.length > 0;
+  const chev = h.ICON.chevron('h-3.5 w-3.5 text-korpri-300');
+%>
+<% const breadcrumb = () => { %>
+<nav aria-label="Breadcrumb" class="min-w-0">
+  <ol role="list" class="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-korpri-100">
+<% crumbs.forEach((c, i) => {
+     const last = i === crumbs.length - 1;
+     // Di pita ringkas (HP), "Beranda" disembunyikan agar jejak muat satu baris (logo tetap ke beranda),
+     // dan judul subbab hanya untuk pembaca layar karena sudah menjadi h1 tepat di bawahnya
+     const sembunyi = ringkas && i === 0 ? 'hidden sm:flex' : ringkas && last ? 'sr-only sm:not-sr-only sm:flex' : 'flex';
+     const pemisah = i && !(ringkas && i === 1) ? chev : i ? `<span class="hidden sm:inline">${chev}</span>` : ''; %>
+    <li class="<%= sembunyi %> items-center gap-1.5"><%~ pemisah %><% if (c.href && !last) { %><a href="<%= c.href %>" class="-my-1.5 inline-flex min-h-[44px] items-center rounded underline-offset-4 hover:text-white hover:underline"><%= c.label %></a><% } else { %><span class="font-semibold text-white"<%~ last ? ' aria-current="page"' : '' %>><%= c.label %></span><% } %></li>
+<% }) %>
+  </ol>
+</nav>
+<% } %>
+<%/* display & padding datang dari pemanggil: di Tailwind v4 kelas yang bertabrakan tidak bisa saling timpa lewat urutan */%>
+<% const tombolKisi = (cls) => { if (!adaBab) return; %>
+<button type="button" data-aksi="kisi" data-subtes="<%= subtes.id %>" data-topik="<%= it.kisiTopik || '' %>" class="min-h-[44px] shrink-0 items-center justify-center gap-2 rounded bg-emas-500 py-2 text-sm font-bold text-korpri-950 transition hover:bg-emas-400 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-emas-200 <%= cls %>" aria-haspopup="dialog"><%~ h.ICON.tabel('h-4 w-4') %> Kisi-Kisi<span class="sr-only"> <%= subtes.kode %></span></button>
+<% } %>
+<section id="pita" class="bg-batik text-white">
+<% if (ringkas) { %>
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+    <% breadcrumb() %>
+    <% tombolKisi('inline-flex px-3') %>
+  </div>
+<% } else { %>
+  <div class="mx-auto max-w-6xl px-4 py-4 sm:px-6 sm:py-6">
+    <% breadcrumb() %>
+    <div class="mt-3 flex items-center justify-between gap-3">
+      <div class="flex min-w-0 items-center gap-3">
+        <span class="grid h-12 w-12 shrink-0 place-items-center rounded text-base font-extrabold shadow-xs <%= a.badge %> ring-1 ring-white/20"><%= subtes.kode %></span>
+        <div class="min-w-0">
+          <p class="text-lg font-extrabold leading-tight sm:text-xl/[1.575rem]"><%= subtes.nama %></p>
+          <p class="text-sm text-korpri-100"><%= h.totalSoal(subtes) %> soal di ujian · <%= subtes.topik.length %> poin kisi-kisi</p>
+        </div>
+      </div>
+      <% tombolKisi('hidden px-4 sm:inline-flex') %>
+    </div>
+    <% tombolKisi('mt-4 inline-flex w-full px-4 sm:hidden') %>
+  </div>
+<% } %>
+</section>

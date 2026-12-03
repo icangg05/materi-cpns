@@ -1,0 +1,101 @@
+<%
+  // Kisi-kisi satu subtes sebagai daftar poin bernomor. Poin yang sudah punya materi bisa dibuka
+  // (<details>) untuk melihat daftar isinya: bab bernomor (mis. 4.1 Pancasila) beserta subbab dan
+  // jumlah latihan soalnya. Poin tanpa materi tampil sebagai baris biasa.
+  // it.ks = { subtes, materi (null = tanpa daftar isi), aktif: "<bab>/<subbab>" yang sedang dibaca }
+  const { subtes, materi, aktif = '' } = it.ks;
+  const a = h.aksen(subtes.id);
+  const total = h.totalSoal(subtes);
+  const st = h.strukturKisi(subtes, materi);
+  // Label "Segera hadir" per poin baru berarti bila subtes ini sudah mulai punya materi
+  const sudahMulai = st.urutan.length > 0;
+  const nBuka = st.poin.filter((p) => p.bab.length).length;
+
+  const jumlah = (t) => `<span class="shrink-0 pt-px font-bold tabular-nums ${a.teks}"><span aria-hidden="true">±</span><span class="sr-only">sekitar </span>${t.jumlah}<span class="sr-only"> soal</span></span>`;
+  const nomor = (p, ada) => `<span class="grid h-7 w-7 shrink-0 place-items-center rounded text-sm font-extrabold tabular-nums ${ada ? 'bg-korpri-700 text-emas-300' : 'bg-slate-100 text-slate-600'}" aria-hidden="true">${p.no}</span>`;
+%>
+<% const barisSub = (bab, s) => { const kunci = `${bab.id}/${s.id}`; const on = kunci === aktif; const isi = h.adaIsi(s); const n = s.soal?.length || 0; %>
+<li>
+  <a href="<%= h.url.subbab(subtes.id, bab.id, s.id) %>" class="flex min-h-[48px] items-center gap-2 rounded px-2.5 py-1.5 transition hover:bg-white focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400 <%= on ? 'bg-white ring-1 ring-korpri-200' : '' %>"<%~ on ? ' aria-current="page"' : '' %>>
+    <span class="min-w-0 flex-1">
+      <span class="block text-sm font-semibold leading-snug <%= on ? 'text-korpri-800' : isi ? 'text-slate-900' : 'text-slate-600' %>"><%= s.judul %><% if (on) { %><span class="sr-only"> (sedang dibaca)</span><% } %></span>
+<% if (s.subjudul) { %>
+      <span class="block truncate text-xs leading-snug text-slate-600"><%= s.subjudul %></span>
+<% } %>
+    </span>
+<% if (!isi) { %>
+    <span class="shrink-0 text-xs text-slate-600">Segera hadir</span>
+<% } else if (n) { %>
+    <span class="shrink-0 text-xs tabular-nums text-slate-600"><%= n %> soal</span>
+<% } %>
+  </a>
+</li>
+<% } %>
+<div data-kisi>
+<% if (nBuka) { %>
+<div class="mb-2 flex items-center justify-between gap-3">
+  <p class="text-sm text-slate-600">Ketuk poin untuk melihat daftar materinya.</p>
+<% if (nBuka > 1) { %>
+  <button type="button" data-aksi="kisi-semua" class="inline-flex min-h-[44px] shrink-0 items-center rounded px-2 text-sm font-bold text-korpri-700 transition hover:bg-korpri-50 hover:text-korpri-900 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400">Buka semua</button>
+<% } %>
+</div>
+<% } %>
+<div class="overflow-hidden rounded border border-slate-200 bg-white">
+  <div class="flex items-center gap-3 border-b border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-600 sm:px-4" aria-hidden="true">
+    <span class="flex-1">Poin kisi-kisi <%= subtes.kode %></span><span>Perkiraan</span><span class="w-5 shrink-0"></span>
+  </div>
+  <ol role="list" class="divide-y divide-slate-100" aria-label="Kisi-kisi <%= subtes.kode %>: <%= total %> soal; jumlah per poin adalah perkiraan">
+<% for (const p of st.poin) { %>
+<%   if (!p.bab.length) { %>
+    <li class="flex items-start gap-3 px-3 py-3 sm:px-4">
+      <%~ nomor(p, false) %>
+      <span class="min-w-0 flex-1">
+        <span class="block font-semibold leading-snug text-slate-900"><span class="sr-only">Poin <%= p.no %>: </span><%= p.topik.nama %></span>
+        <span class="mt-0.5 block text-sm leading-snug text-slate-600"><%= p.topik.bentuk.join('; ') %></span>
+<% if (sudahMulai) { %>
+        <span class="mt-1.5 inline-block rounded bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">Materi segera hadir</span>
+<% } %>
+      </span>
+      <%~ jumlah(p.topik) %>
+      <span class="w-5 shrink-0" aria-hidden="true"></span>
+    </li>
+<%   } else {
+       const s = h.statsMateri({ bab: p.bab.map((e) => e.bab) });
+       const status = s.tersedia
+         ? `${s.tersedia === s.subbab ? `${s.subbab} subbab` : `${s.tersedia} dari ${s.subbab} subbab`}${s.soal ? ` · ${s.soal} latihan soal` : ''}`
+         : 'Materi segera hadir'; %>
+    <li class="scroll-mt-3" data-topik="<%= p.topik.id %>">
+      <details class="kisi-poin group">
+        <summary class="flex cursor-pointer items-start gap-3 px-3 py-3 transition hover:bg-slate-50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-korpri-400 sm:px-4">
+          <%~ nomor(p, true) %>
+          <span class="min-w-0 flex-1">
+            <span class="block font-semibold leading-snug text-slate-900"><span class="sr-only">Poin <%= p.no %>: </span><%= p.topik.nama %></span>
+            <span class="mt-0.5 block text-sm leading-snug text-slate-600"><%= p.topik.bentuk.join('; ') %></span>
+            <span class="mt-1.5 flex items-center gap-1.5 text-xs font-semibold <%= s.tersedia ? 'text-korpri-700' : 'text-slate-600' %>"><%~ h.ICON.buku('h-3.5 w-3.5 shrink-0') %> <%= status %></span>
+          </span>
+          <%~ jumlah(p.topik) %>
+          <%~ h.ICON.chevronBawah('h-5 w-5 shrink-0 text-slate-500 transition-transform duration-200 group-open:rotate-180') %>
+        </summary>
+        <div class="space-y-2 border-t border-slate-100 bg-slate-50 px-2 py-2 sm:pl-12 sm:pr-3">
+<%     if (p.tunggal) { %>
+          <%/* Poin tunggal: subbab langsung di bawah poin, tanpa baris "1.1 Nasionalisme" yang mengulang nama poin */%>
+          <ul role="list" class="space-y-0.5"><% for (const sb of p.bab[0].bab.subbab || []) barisSub(p.bab[0].bab, sb) %></ul>
+<%     } else { for (const { bab, kode } of p.bab) { %>
+          <div>
+            <a href="<%= h.url.bab(subtes.id, bab.id) %>" class="inline-flex min-h-[44px] items-center gap-2 rounded px-2.5 font-bold text-korpri-900 underline-offset-4 hover:underline focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400">
+              <span class="tabular-nums text-korpri-600"><%= kode %></span> <%= bab.judul %>
+            </a>
+            <ul role="list" class="ml-2.5 space-y-0.5 border-l border-slate-200 pl-1.5"><% for (const sb of bab.subbab || []) barisSub(bab, sb) %></ul>
+          </div>
+<%     } } %>
+        </div>
+      </details>
+    </li>
+<%   } %>
+<% } %>
+  </ol>
+  <div class="flex items-center gap-3 border-t border-slate-200 bg-slate-50 px-3 py-2.5 font-bold text-slate-900 sm:px-4">
+    <span class="flex-1">Jumlah</span><span class="tabular-nums"><%= total %></span><span class="w-5 shrink-0" aria-hidden="true"></span>
+  </div>
+</div>
+</div>

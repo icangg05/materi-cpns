@@ -23,20 +23,20 @@ Bukan platform bimbel umum. Situs ini dibuat khusus untuk dua orang, dan isinya 
 ## Operating Context
 
 - Dibuka di browser HP; laptop sesekali.
-- Masuk dengan nama terdaftar (gerbang sisi klien di `assets/js/auth.js`). "Ingat saya" menyimpan sesi 3 hari, dan salah 3 kali mengunci 60 detik.
-- Alur: Beranda (hitung mundur menuju SKD + modal jadwal CPNS, kartu subtes TWK/TIU/TKP, tombol kisi-kisi; kisi-kisi tampil di modal layar penuh, tiap poin bisa dibuka untuk melihat daftar materinya) → `subtes.html?id=twk|tiu|tkp` (ringkasan dikelompokkan per poin kisi-kisi) → bab → subbab → baca konten → kerjakan soal satu per satu (deret nomor gaya CAT + Sebelumnya/Berikutnya) → buka jawaban dan pembahasan. Warna nomor (dijawab/benar/kurang tepat/kunci dilihat) hanya berlaku selama halaman terbuka, tidak disimpan.
+- Masuk dengan nama pengguna + kata sandi yang diperiksa di server (`server/auth.js`, data di `server/pengguna.json`, dikelola dengan `npm run sandi`). Semua halaman, JSON materi, dan gambar materi hanya bisa dibuka setelah masuk. "Ingat saya" menyimpan sesi 3 hari (tanpa ceklis: sampai browser ditutup), dan salah 3 kali mengunci 60 detik.
+- Alur: Beranda (hitung mundur menuju SKD + modal jadwal CPNS, kartu subtes TWK/TIU/TKP, tombol kisi-kisi; kisi-kisi tampil di modal layar penuh, tiap poin bisa dibuka untuk melihat daftar materinya) → `/subtes/twk|tiu|tkp` (ringkasan dikelompokkan per poin kisi-kisi) → bab → subbab `/subtes/<id>/<bab>/<subbab>` → baca konten → kerjakan soal satu per satu (deret nomor gaya CAT + Sebelumnya/Berikutnya) → buka jawaban dan pembahasan. Warna nomor (dijawab/benar/kurang tepat/kunci dilihat) hanya berlaku selama halaman terbuka, tidak disimpan.
 - Materi baru datang sebagai PDF, sebagian besar tangkapan layar video kelas, yang diketik ulang menjadi blok JSON di `materi/<subtes>.json`. PDF sumber disimpan di `materi/sumber/` dan tidak ditampilkan di situs.
-- Di lokal dijalankan lewat server statis (`python3 -m http.server`) karena data dimuat dengan `fetch()`. Live di Vercel: https://materi-skd.vercel.app/ (dari repo GitHub `icangg05/materi-cpns`).
-- Tautan sering dibagikan lewat WhatsApp, jadi pratinjau tautan (Open Graph: judul, deskripsi, `assets/img/og-image.png` dengan logo header) harus selalu ada. Situs tetap `noindex` karena privat; mesin pencari hanya akan melihat layar masuk.
+- Di lokal dijalankan dengan `npm run dev` (http://localhost:3000). Live di Vercel: https://materi-skd.vercel.app/ (auto-deploy dari `main` repo GitHub `icangg05/materi-cpns`; Express berjalan sebagai fungsi `api/index.js`).
+- Tautan sering dibagikan lewat WhatsApp, jadi pratinjau tautan (Open Graph: judul, deskripsi, `public/assets/img/og-image.png` dengan logo header) harus selalu ada. Karena semua alamat dialihkan ke `/masuk`, tag Open Graph ada di halaman masuk. Situs tetap `noindex` karena privat; mesin pencari hanya akan melihat layar masuk.
 
 ## Capabilities and Constraints
 
-- Situs statis tanpa backend dan tanpa langkah build: HTML, Tailwind Play CDN, modul JS vanilla, data JSON.
+- Express 5 + template Eta dirender di server, Tailwind CSS v4 di-build (`npm run build`), sedikit JS vanilla untuk interaksi (modal, drawer, latihan soal). Data tetap di file JSON, tanpa database. Target browser mengikuti Tailwind v4: Chrome/Edge 111+, Safari 16.4+, Firefox 128+.
 - Struktur mengikuti kisi-kisi: tiap bab punya `topik` = id poin kisi-kisi, dan nomornya dihitung otomatis `<poin>.<urutan>` (Pancasila = 4.1, materi pertama poin 4 "4 konsensus kebangsaan"). Poin yang materinya hanya satu bab dengan judul sama dengan nama poinnya (Nasionalisme, Bela Negara, Integritas) tidak diberi nomor "1.1": subbabnya langsung tampil di bawah poin. Nomor muncul lagi otomatis begitu poin itu mendapat bab kedua. Ringkasan subtes, daftar materi, dan modal kisi-kisi menampilkan semua poin, termasuk yang masih "Segera hadir"; halaman subbab menampilkan chip poin kisi-kisinya.
-- Tipografi: Urbanist (antarmuka & judul, di-host sendiri di `assets/fonts/`; dipilih pengguna 2026-12-03 setelah mencoba Exo 2 dan Sora); teks bacaan materi memakai Atkinson Hyperlegible Next.
+- Tipografi: Urbanist (antarmuka & judul, di-host sendiri di `public/assets/fonts/`; dipilih pengguna 2026-12-03 setelah mencoba Exo 2 dan Sora); teks bacaan materi memakai Atkinson Hyperlegible Next.
 - Model isi: subtes → bab → subbab → `konten` (blok `heading`, `paragraph`, `list`, `table`, `callout`, `quote`, `image`, `media`) + `soal`. Soal TWK/TIU memakai `jawaban` (A–E); soal TKP memakai `skor` per opsi. Subbab tanpa konten dan soal otomatis berlabel "Segera hadir".
 - Lingkup fitur sengaja tetap: baca materi + latihan soal per subbab. Tryout berwaktu, pelacak progres, dan catatan pribadi **tidak direncanakan**. Pekerjaan diarahkan ke menambah dan merapikan isi.
-- Privasi: `noindex, nofollow`. Gerbang masuk hanya penghalang ringan, bukan keamanan sungguhan, karena file JSON tetap bisa dibuka lewat URL-nya.
+- Privasi: `noindex, nofollow`. Gerbang masuk di server (scrypt, cookie `HttpOnly`, CSP ketat), dan `materi/sumber/` tidak ikut di-deploy. Selama repo GitHub publik, isi `materi/` tetap terbaca di GitHub.
 - Istilah tetap: SKD, TWK, TIU, TKP, kisi-kisi, subtes, bab, subbab, soal, pembahasan, "Segera hadir".
 
 ## Brand Commitments

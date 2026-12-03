@@ -1,14 +1,147 @@
-/* Gaya tambahan di luar utility Tailwind. */
+/* Sumber CSS situs. Di-build Tailwind v4 menjadi public/assets/css/app.css (npm run build / npm run dev). */
+@import "tailwindcss" source(none);
+
+/* File yang memuat nama kelas Tailwind */
+@source "../../views";
+@source "../../server";
+@source "../../public/assets/js";
+
+/* Palet diambil dari seragam PNS: biru batik Korpri, emas lambang Korpri, khaki PDH. */
+@theme {
+  /* Sudut tipis di seluruh situs: pakai `rounded` (2px). `rounded-full` hanya untuk titik kecil.
+     Ukuran lain (rounded-xl, -2xl, …) sengaja tidak ada agar tidak muncul lagi tanpa sengaja. */
+  --radius-*: initial;
+  --radius: 2px;
+
+  /* Dua peran: `sans` (Urbanist) untuk antarmuka & judul, `baca` (Atkinson Hyperlegible Next) untuk teks
+     yang dibaca: paragraf materi, isi daftar/tabel, kutipan, soal, opsi, pembahasan. */
+  --font-sans: Urbanist, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-baca: "Atkinson Hyperlegible Next", Urbanist, system-ui, sans-serif;
+
+  /* Skala font = 0,9 × ukuran bawaan Tailwind (tampilan lebih lega),
+     kecuali xs/sm yang dinaikkan agar teks fungsional tidak di bawah 12px di HP. */
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.2rem;
+  --text-base: 0.9rem;
+  --text-base--line-height: 1.35rem;
+  --text-lg: 1.0125rem;
+  --text-lg--line-height: 1.575rem;
+  --text-xl: 1.125rem;
+  --text-xl--line-height: 1.575rem;
+  --text-2xl: 1.35rem;
+  --text-2xl--line-height: 1.8rem;
+  --text-3xl: 1.6875rem;
+  --text-3xl--line-height: 2.025rem;
+  --text-4xl: 2.025rem;
+  --text-4xl--line-height: 2.25rem;
+  --text-5xl: 2.7rem;
+  --text-5xl--line-height: 1;
+
+  --color-korpri-50: #EEF4FB;
+  --color-korpri-100: #D8E6F6;
+  --color-korpri-200: #B3CDEC;
+  --color-korpri-300: #82ACDD;
+  --color-korpri-400: #4F86CA;
+  --color-korpri-500: #2D67B3;
+  --color-korpri-600: #1F5299;
+  --color-korpri-700: #1A437D;
+  --color-korpri-800: #183A67;
+  --color-korpri-900: #152F52;
+  --color-korpri-950: #0E1E36;
+
+  --color-emas-50: #FBF6E9;
+  --color-emas-100: #F5E9C4;
+  --color-emas-200: #EED89A;
+  --color-emas-300: #E6C66B;
+  --color-emas-400: #D9AF45;
+  --color-emas-500: #C99A2E;
+  --color-emas-600: #A97D20;
+  --color-emas-700: #86611C;
+  --color-emas-800: #6A4C18;
+
+  --color-khaki-50: #F8F5EC;
+  --color-khaki-100: #F1ECDD;
+  --color-khaki-200: #E4DBC0;
+  --color-khaki-300: #D6C9A3;
+  --color-khaki-400: #C3B48A;
+  --color-khaki-500: #B09F70;
+  --color-khaki-600: #958459;
+  --color-khaki-700: #7A6C45;
+  --color-khaki-800: #5E5336;
+
+  --container-baca: 34rem;
+}
+
+/* Motif batik (kawung sederhana) untuk latar hero, pita subtes, dan halaman masuk */
+@utility bg-batik {
+  background-color: #183a67;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23B3CDEC' stroke-opacity='0.13' stroke-width='1.2'%3E%3Cellipse cx='24' cy='12' rx='6' ry='10'/%3E%3Cellipse cx='24' cy='36' rx='6' ry='10'/%3E%3Cellipse cx='12' cy='24' rx='10' ry='6'/%3E%3Cellipse cx='36' cy='24' rx='10' ry='6'/%3E%3Ccircle cx='24' cy='24' r='2'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='48' cy='0' r='3'/%3E%3Ccircle cx='0' cy='48' r='3'/%3E%3Ccircle cx='48' cy='48' r='3'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+@layer base {
+  /* Sama seperti Tailwind v3: garis tanpa warna eksplisit memakai abu-abu muda, tombol memakai kursor tangan */
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    /* Pemenggalan baris: teks tanpa kata yatim di baris terakhir; diwariskan ke label & keterangan. */
+    text-wrap: pretty;
+    /* Urbanist reguler (400) tipis di layar HP, jadi teks antarmuka biasa memakai 500 (medium). */
+    font-weight: 500;
+  }
+
+  /* Teks bacaan (Atkinson) tetap 400. :where() = tanpa spesifisitas, kelas font-* tetap menang. */
+  :where(.font-baca) {
+    font-weight: 400;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  [id] {
+    scroll-margin-top: 5.5rem; /* tinggi header sticky + jarak */
+  }
+
+  /* Cetak: semua soal & pembahasan tampil. Harus di layer base agar mengalahkan aturan
+     [hidden] { display: none !important } bawaan Tailwind v4 (layer yang sama, spesifisitas lebih tinggi). */
+  @media print {
+    .pembahasan[hidden],
+    .paket-kartu > .soal[hidden] {
+      display: block !important;
+    }
+  }
+}
 
 /* ---------- Font (di-host sendiri, variable font: satu file per subset untuk semua ketebalan) ---------- */
-/* Urbanist: antarmuka & judul. Hanya versi tegak: teks miring hanya ada di teks bacaan (Atkinson).
-   Sedikit lebih sempit dari font sebelumnya (Exo 2/Sora) dengan tinggi-x 0,51 em, jadi tanpa size-adjust. */
+/* Urbanist: antarmuka & judul. Hanya versi tegak: teks miring hanya ada di teks bacaan (Atkinson). */
 @font-face {
   font-family: "Urbanist";
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url("../fonts/urbanist-latin.woff2") format("woff2");
+  src: url("/assets/fonts/urbanist-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
@@ -16,7 +149,7 @@
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url("../fonts/urbanist-latin-ext.woff2") format("woff2");
+  src: url("/assets/fonts/urbanist-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
@@ -27,7 +160,7 @@
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
-  src: url("../fonts/atkinson-next-latin.woff2") format("woff2");
+  src: url("/assets/fonts/atkinson-next-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
@@ -35,7 +168,7 @@
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
-  src: url("../fonts/atkinson-next-latin-ext.woff2") format("woff2");
+  src: url("/assets/fonts/atkinson-next-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
@@ -43,7 +176,7 @@
   font-style: italic;
   font-weight: 400 700;
   font-display: swap;
-  src: url("../fonts/atkinson-next-italic-latin.woff2") format("woff2");
+  src: url("/assets/fonts/atkinson-next-italic-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
@@ -51,45 +184,12 @@
   font-style: italic;
   font-weight: 400 700;
   font-display: swap;
-  src: url("../fonts/atkinson-next-italic-latin-ext.woff2") format("woff2");
+  src: url("/assets/fonts/atkinson-next-italic-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
-html {
-  scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
-}
-
-body {
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-}
-
-[id] {
-  scroll-margin-top: 5.5rem; /* tinggi header sticky + jarak */
-}
-
-/* Pemenggalan baris: judul seimbang antarbaris; teks lain tanpa kata yatim di baris terakhir.
-   `pretty` diwariskan dari body, jadi ikut berlaku untuk label & keterangan berupa <span>.
-   Browser lama mengabaikannya dan memenggal seperti biasa. */
-body {
-  text-wrap: pretty;
-}
-
-h1, h2, h3 {
-  text-wrap: balance;
-}
-
-/* Ketebalan: Urbanist reguler (400) tipis di layar HP, jadi teks antarmuka biasa memakai 500 (medium).
-   Teks bacaan (Atkinson, .font-baca) tetap 400. :where() = tanpa spesifisitas, jadi kelas ketebalan
-   Tailwind (font-semibold, font-bold, ...) tetap menang. */
-body {
-  font-weight: 500;
-}
-
-:where(.font-baca) {
-  font-weight: 400;
-}
+/* Gaya di bawah ini sengaja di luar layer: mengalahkan utility Tailwind pada elemen yang sama
+   (mis. warna opsi jawaban yang terpilih di atas border-slate-200). */
 
 /* ---------- Scrollbar: tipis (thumb terlihat 4px), track transparan ---------- */
 /* Chrome, Edge, Safari */
@@ -128,7 +228,7 @@ body {
   }
 }
 
-/* Area berlatar gelap (gerbang masuk) */
+/* Area berlatar gelap (halaman masuk) */
 .bg-batik::-webkit-scrollbar-thumb {
   background-color: rgba(255, 255, 255, 0.25);
 }
@@ -143,33 +243,7 @@ body {
   }
 }
 
-/* Gerbang masuk: sembunyikan seluruh halaman sampai pengguna terverifikasi */
-html.terkunci body > :not(#gerbang) {
-  display: none !important;
-}
-
-/* Gerbang ikut alur halaman biasa (bukan lapisan fixed, guliran tidak dikunci) supaya
-   tarik-untuk-refresh di HP tetap jalan. Warna latar = warna dasar batik, agar area
-   pantulan saat ditarik tidak tampak putih. */
-html.terkunci,
-html.terkunci body {
-  background-color: #183a67;
-}
-
-/* min-h-screen (100vh) di body lebih tinggi dari layar HP saat bilah alamat tampil, sehingga
-   halaman masuk bisa digulir sedikit. Tinggi dokumen cukup mengikuti gerbang (100svh). */
-html.terkunci body {
-  min-height: 0;
-}
-
-/* Motif batik (kawung sederhana) untuk latar hero */
-.bg-batik {
-  background-color: #183a67;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23B3CDEC' stroke-opacity='0.13' stroke-width='1.2'%3E%3Cellipse cx='24' cy='12' rx='6' ry='10'/%3E%3Cellipse cx='24' cy='36' rx='6' ry='10'/%3E%3Cellipse cx='12' cy='24' rx='10' ry='6'/%3E%3Cellipse cx='36' cy='24' rx='10' ry='6'/%3E%3Ccircle cx='24' cy='24' r='2'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='48' cy='0' r='3'/%3E%3Ccircle cx='0' cy='48' r='3'/%3E%3Ccircle cx='48' cy='48' r='3'/%3E%3C/g%3E%3C/svg%3E");
-}
-
-/* ---------- Dialog (modal kisi-kisi & drawer daftar materi) ---------- */
+/* ---------- Dialog (modal kisi-kisi, jadwal & drawer daftar materi) ---------- */
 dialog::backdrop {
   background: rgba(14, 30, 54, 0.55);
   backdrop-filter: blur(2px);
@@ -198,7 +272,7 @@ dialog[open]::backdrop {
   animation: latar-in 0.18s ease-out;
 }
 
-/* Animasi tutup: kelas .menutup dipasang dialogBerriwayat() di core.js sebelum dialog ditutup.
+/* Animasi tutup: kelas .menutup dipasang dialogBerriwayat() di app.js sebelum dialog ditutup.
    Keluar sedikit lebih cepat daripada masuk. */
 dialog.menutup {
   animation: dialog-out 0.15s ease-in forwards;
@@ -232,8 +306,8 @@ body:has(dialog[open]) {
   overflow: hidden;
 }
 
-/* ---------- Daftar yang bisa dibuka-tutup: poin kisi-kisi (renderKisiSubtes di core.js)
-   dan bab di Daftar Materi (tocHTML di subtes.js) ---------- */
+/* ---------- Daftar yang bisa dibuka-tutup: poin kisi-kisi (partials/kisi-subtes.eta)
+   dan bab di Daftar Materi (partials/toc.eta) ---------- */
 :is(details.kisi-poin, details.toc-bab) > summary {
   list-style: none;
 }
@@ -259,10 +333,21 @@ body:has(dialog[open]) {
     block-size: auto;
   }
 
-  /* Dibuka otomatis bersama modal (mis. dari chip "Kisi-kisi poin" di subbab): tanpa animasi */
-  details.kisi-poin.langsung::details-content {
+  /* Dibuka otomatis (poin kisi-kisi dari chip di subbab, bab yang diingat di daftar materi): tanpa animasi */
+  :is(details.kisi-poin, details.toc-bab).langsung::details-content {
     transition: none;
   }
+}
+
+/* ---------- Kartu bab di ringkasan: disorot saat dituju lewat #bab-<id> ---------- */
+.kartu-bab:target {
+  animation: sorot-bab 1.6s ease-out;
+}
+
+@keyframes sorot-bab {
+  0%,
+  70% { box-shadow: 0 0 0 4px var(--color-emas-300); }
+  100% { box-shadow: 0 0 0 4px transparent; }
 }
 
 /* ---------- Pilihan jawaban ---------- */
@@ -328,9 +413,11 @@ body:has(dialog[open]) {
   transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
 }
 
-.nomor-soal:hover {
-  border-color: #82acdd; /* korpri-300 */
-  background-color: #eef4fb; /* korpri-50 */
+@media (hover: hover) {
+  .nomor-soal:hover {
+    border-color: #82acdd; /* korpri-300 */
+    background-color: #eef4fb; /* korpri-50 */
+  }
 }
 
 .nomor-soal:focus {
@@ -427,71 +514,6 @@ body:has(dialog[open]) {
   inset: 2px;
 }
 
-/* ---------- Kerangka muat (skeleton) ---------- */
-/* Salinan tata letak tampilan akhir (lihat assets/js/kerangka.js & simpanKerangka di core.js):
-   ukuran & posisi sama persis, teks jadi balok abu-abu, warna dinetralkan, tidak bisa disentuh. */
-.kerangka {
-  animation: kerangka-denyut 1.6s ease-in-out infinite;
-  pointer-events: none;
-  user-select: none;
-}
-
-.kerangka-abu,
-.kerangka-abu * {
-  color: transparent !important;
-  text-decoration-color: transparent !important;
-}
-
-.kerangka-abu svg {
-  visibility: hidden;
-}
-
-.kerangka-abu .sk {
-  background-color: #e2e8f0; /* slate-200 */
-  border-radius: 2px;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
-/* Elemen kecil berwarna (chip, lencana, tombol, gambar): jadi kotak abu-abu utuh */
-.kerangka-abu.sk-kotak,
-.kerangka-abu .sk-kotak {
-  background-color: #e2e8f0 !important;
-  background-image: none !important;
-  border-color: #e2e8f0 !important;
-  box-shadow: none !important;
-}
-
-.kerangka-abu.sk-kotak *,
-.kerangka-abu .sk-kotak * {
-  visibility: hidden;
-}
-
-/* Wadah besar berwarna: jadi putih bergaris tipis */
-.kerangka-abu.sk-latar,
-.kerangka-abu .sk-latar {
-  background-color: #fff !important;
-  border-color: #e2e8f0 !important;
-}
-
-/* Di atas latar biru batik (pita subtes, hitung mundur) */
-.kerangka-gelap .sk,
-.kerangka-gelap.sk-kotak,
-.kerangka-gelap .sk-kotak {
-  background-color: rgba(255, 255, 255, 0.15) !important;
-  border-color: transparent !important;
-}
-
-.kerangka-gelap.sk-latar,
-.kerangka-gelap .sk-latar {
-  background-color: rgba(255, 255, 255, 0.08) !important;
-  border-color: rgba(255, 255, 255, 0.2) !important;
-}
-
-@keyframes kerangka-denyut {
-  50% { opacity: 0.6; }
-}
-
 /* ---------- Aksesibilitas & cetak ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -504,8 +526,6 @@ body:has(dialog[open]) {
 
 @media print {
   #site-header, #site-footer, .no-print { display: none !important; }
-  .pembahasan[hidden],
-  .paket-kartu > .soal[hidden] { display: block !important; }
   .paket-kartu > .soal { margin-bottom: 1rem; break-inside: avoid-page; }
   body { background: #fff !important; }
 }

@@ -1,0 +1,41 @@
+<%
+  // Rangkaian latihan soal: deret nomor (gaya CAT), satu kartu soal tampil, tombol Sebelumnya/Berikutnya.
+  // Setelah semua kunci terlihat, muncul rekap sesi (tidak disimpan) + tautan ke latihan berikutnya.
+  // Perilakunya di app.js. it.daftar = soal subbab, it.lanjut = {href, label} latihan berikutnya
+  const daftar = it.daftar || [];
+  const n = daftar.length;
+  const idKartu = (q, i) => `soal-${q.id || i + 1}`;
+  const TOMBOL_GESER = 'inline-flex min-h-[44px] items-center gap-1.5 rounded px-3 py-2 text-sm font-bold transition focus:outline-hidden focus-visible:ring-4 disabled:pointer-events-none disabled:opacity-40 sm:px-4';
+  const contoh = (st, teks) => `<span class="inline-flex items-center gap-1.5"><span class="nomor-contoh" data-status="${st}"></span>${teks}</span>`;
+%>
+<div class="paket-soal scroll-mt-20" data-aktif="0">
+  <nav class="no-print" aria-label="Nomor soal">
+    <ol role="list" class="flex flex-wrap gap-1.5"><% daftar.forEach((q, i) => { %><li><button type="button" class="nomor-soal" data-ke="<%= i %>" data-status="kosong" aria-controls="<%= idKartu(q, i) %>" aria-label="Soal <%= i + 1 %>"<%~ i === 0 ? ' aria-current="step"' : '' %>><%= i + 1 %></button></li><% }) %></ol>
+    <p class="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600" aria-hidden="true">
+      <%~ contoh('dijawab', 'Dijawab') %><%~ contoh('benar', 'Benar') %><%~ contoh('salah', 'Kurang tepat') %><%~ contoh('intip', 'Kunci dilihat') %>
+    </p>
+  </nav>
+  <div class="paket-kartu mt-4"><% daftar.forEach((q, i) => { %><%~ include('./soal', { soal: q, nomor: i + 1, tersembunyi: i > 0 }) %><% }) %></div>
+  <div class="no-print mt-4 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+    <button type="button" data-geser="-1" class="<%= TOMBOL_GESER %> justify-self-start border border-slate-300 bg-white text-slate-700 hover:border-korpri-300 hover:text-korpri-800 focus-visible:ring-korpri-200" disabled>
+      <%~ h.ICON.panahKiri('h-4 w-4 shrink-0') %><span><span class="sr-only">Soal </span>Sebelumnya</span>
+    </button>
+    <p class="text-center text-sm tabular-nums text-slate-600" aria-live="polite" aria-atomic="true">
+      <span class="sr-only">Soal </span><span class="paket-ke font-bold text-slate-900">1</span><span aria-hidden="true"> / </span><span class="sr-only"> dari </span><%= n %>
+    </p>
+    <button type="button" data-geser="1" class="<%= TOMBOL_GESER %> justify-self-end border border-korpri-300 bg-korpri-50 text-korpri-800 hover:bg-korpri-100 focus-visible:ring-korpri-200"<%~ n < 2 ? ' disabled' : '' %>>
+      <span><span class="sr-only">Soal </span>Berikutnya</span><%~ h.ICON.panahKanan('h-4 w-4 shrink-0') %>
+    </button>
+  </div>
+  <section class="paket-rekap no-print mt-6 rounded border border-korpri-200 bg-korpri-50 p-4 sm:p-5" aria-label="Rekap latihan" hidden>
+    <p class="paket-rekap-angka text-lg font-extrabold tabular-nums text-korpri-900"></p>
+    <p class="paket-rekap-rinci mt-0.5 text-sm text-slate-700"></p>
+    <div class="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+      <button type="button" data-aksi="ulangi" class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded border border-korpri-300 bg-white px-4 py-2 text-sm font-bold text-korpri-800 transition hover:bg-korpri-100 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-200"><%~ h.ICON.ulang('h-4 w-4 shrink-0') %><span class="paket-ulangi-teks">Ulangi yang belum benar</span></button>
+<% if (it.lanjut) { %>
+      <a href="<%= it.lanjut.href %>" class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded bg-korpri-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-korpri-800 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-300">Latihan berikutnya: <%= it.lanjut.label %> <%~ h.ICON.panahKanan('h-4 w-4 shrink-0') %></a>
+<% } %>
+    </div>
+  </section>
+  <p class="paket-umum sr-only" aria-live="polite"></p>
+</div>

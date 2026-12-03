@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title><%= it.judul %></title>
+  <meta name="description" content="<%= it.deskripsi %>">
+  <meta name="author" content="<%= h.SITUS.penulis %>">
+  <%/* Situs privat untuk dua pengguna: tidak diindeks mesin pencari. */%>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#183A67">
+<% if (it.og) { %>
+  <%/* Pratinjau tautan (WhatsApp, Telegram). Perayap tidak punya sesi, jadi selalu membaca halaman masuk ini. */%>
+  <link rel="canonical" href="<%= h.SITUS.url %>/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="<%= h.SITUS.nama %>">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="<%= it.judul %>">
+  <meta property="og:description" content="<%= it.deskripsi %>">
+  <meta property="og:url" content="<%= h.SITUS.url %>/">
+  <meta property="og:image" content="<%= h.SITUS.url %>/assets/img/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo dan tulisan Materi SKD CPNS 2026 di atas latar biru bermotif batik">
+  <meta name="twitter:card" content="summary_large_image">
+<% } %>
+
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/logo-pns.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Materi SKD">
+
+  <link rel="preload" href="/assets/fonts/urbanist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<% if (it.fontBaca) { %>
+  <link rel="preload" href="/assets/fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<% } %>
+  <link rel="stylesheet" href="/assets/css/app.css?v=<%= h.VERSI_ASET %>">
+  <script type="module" src="/assets/js/<%= it.skrip || 'app' %>.js?v=<%= h.VERSI_ASET %>"></script>
+</head>
+<body class="<%= it.kelasBody %>"<% if (it.halaman) { %> data-halaman="<%= it.halaman %>"<% } %>>
+<%~ it.body %>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<%
+  // Satu blok konten materi: heading, paragraph, quote, list, table, image, media, callout.
+  // Format blok: lihat README (bagian Menambah materi).
+  const b = it.b;
+  const gambar = (img, kecil = false) => {
+    if (!img?.src) return '';
+    // width/height (ukuran asli) menyisakan ruang sebelum gambar termuat, jadi teks di bawahnya tidak melompat
+    const ukuran = img.width && img.height ? ` width="${Number(img.width)}" height="${Number(img.height)}"` : '';
+    return `
+    <figure class="${kecil ? 'mx-auto w-36 sm:w-full' : 'my-6'}">
+      <div class="${kecil ? 'rounded border border-slate-200 bg-white p-3 shadow-xs' : ''}">
+        <img src="${h.esc(h.srcGambar(img.src))}" alt="${h.esc(img.alt || '')}"${ukuran} loading="lazy" decoding="async" class="h-auto w-full ${kecil ? '' : 'rounded border border-slate-200'}">
+      </div>
+      ${img.caption ? `<figcaption class="mt-2 text-center text-xs font-medium text-slate-600">${h.fmt(img.caption)}</figcaption>` : ''}
+    </figure>`;
+  };
+  const item = (x) => typeof x === 'string'
+    ? h.fmt(x)
+    : `${x.label ? `<strong class="font-sans font-semibold text-slate-900">${h.fmt(x.label)}:</strong> ` : ''}${h.fmt(x.text)}`;
+%>
+<% if (b?.type === 'heading') { const id = h.idJudul(b, it.ctx); %>
+<%   if ((b.level || 2) <= 2) { %>
+<h2 id="<%= id %>" class="mb-4 mt-12 flex items-center gap-3 text-xl font-extrabold tracking-tight text-korpri-900 first:mt-0 sm:text-2xl" tabindex="-1">
+  <span class="h-6 w-1.5 shrink-0 rounded bg-emas-500" aria-hidden="true"></span><%~ h.fmt(b.text) %>
+</h2>
+<%   } else { %>
+<h3 id="<%= id %>" class="mb-2 mt-7 text-lg font-bold text-korpri-800"><%~ h.fmt(b.text) %></h3>
+<%   } %>
+<% } else if (b?.type === 'paragraph') { %>
+<p class="my-3 max-w-baca font-baca leading-relaxed text-slate-700"><%~ h.fmt(b.text) %></p>
+<% } else if (b?.type === 'quote') { %>
+<blockquote class="my-5 rounded border border-emas-200 bg-emas-50 px-5 py-3 font-baca text-lg font-semibold italic text-korpri-900">“<%~ h.fmt(b.text) %>”</blockquote>
+<% } else if (b?.type === 'list') { %>
+<%   if (b.ordered) { %>
+<ol role="list" class="my-4 max-w-baca space-y-3">
+<%     (b.items || []).forEach((x, i) => { %>
+  <li class="flex gap-3">
+    <span class="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded bg-korpri-100 text-sm font-bold text-korpri-800" aria-hidden="true"><%= i + 1 %></span>
+    <div class="min-w-0 flex-1 font-baca leading-relaxed"><%~ item(x) %></div>
+  </li>
+<%     }) %>
+</ol>
+<%   } else { %>
+<ul role="list" class="my-4 max-w-baca space-y-2.5">
+<%     for (const x of b.items || []) { %>
+  <li class="flex gap-3">
+    <span class="mt-[0.65em] h-2 w-2 shrink-0 rounded-full bg-emas-500" aria-hidden="true"></span>
+    <div class="min-w-0 flex-1 font-baca leading-relaxed"><%~ item(x) %></div>
+  </li>
+<%     } %>
+</ul>
+<%   } %>
+<% } else if (b?.type === 'table') {
+     const cols = b.columns || [];
+     const rows = b.rows || [];
+     // Kolom pertama yang isinya pendek (mis. "No") ditampilkan sempit & rata tengah.
+     const sempit = rows.every((r) => String(r[0] ?? '').length <= 3); %>
+<%/* Layar lebar: tabel. HP: tiap baris menjadi kartu. */%>
+<div class="my-6 hidden overflow-hidden rounded border border-slate-200 shadow-xs md:block">
+  <table class="w-full border-collapse text-left text-[13.5px] leading-relaxed">
+<% if (b.caption) { %>
+    <caption class="sr-only"><%= b.caption %></caption>
+<% } %>
+    <thead class="bg-korpri-800 text-white"><tr><% cols.forEach((c, i) => { %><th scope="col" class="px-4 py-3 text-sm font-bold <%= i === 0 && sempit ? 'w-14 text-center' : '' %> <%= i === 0 && !sempit ? 'w-40' : '' %>"><%~ h.fmt(c) %></th><% }) %></tr></thead>
+    <tbody class="divide-y divide-slate-200">
+<% for (const r of rows) { %>
+      <tr class="align-top even:bg-slate-50/70">
+<%   r.forEach((cell, i) => { if (i === 0) { %>
+        <th scope="row" class="border-r border-slate-200 bg-korpri-50 px-4 py-3 font-bold text-korpri-900 <%= sempit ? 'text-center' : '' %>"><%~ h.fmt(cell) %></th>
+<%   } else { %>
+        <td class="px-4 py-3 font-baca text-slate-700"><%~ h.fmt(cell) %></td>
+<%   } }) %>
+      </tr>
+<% } %>
+    </tbody>
+  </table>
+</div>
+<div class="my-6 space-y-3 md:hidden">
+<% for (const r of rows) { %>
+  <div class="overflow-hidden rounded border border-slate-200 bg-white">
+    <p class="border-b border-slate-200 bg-slate-50 px-4 py-2 text-sm font-bold text-korpri-800"><%~ sempit ? `${h.esc(cols[0] || '')} ${h.esc(r[0])}` : h.fmt(r[0]) %></p>
+    <dl class="space-y-3 p-4">
+<%   r.slice(1).forEach((cell, i) => { %>
+      <div>
+        <dt class="text-xs font-bold uppercase tracking-wide text-emas-800"><%~ h.fmt(cols[i + 1] || '') %></dt>
+        <dd class="mt-0.5 font-baca leading-relaxed text-slate-900"><%~ h.fmt(cell) %></dd>
+      </div>
+<%   }) %>
+    </dl>
+  </div>
+<% } %>
+</div>
+<% } else if (b?.type === 'image') { %>
+<%~ gambar(b) %>
+<% } else if (b?.type === 'media') { %>
+<div class="my-6 grid gap-5 sm:grid-cols-[9rem_minmax(0,1fr)] sm:items-start">
+  <%~ gambar(b.image, true) %>
+  <div class="min-w-0 [&>*:first-child]:mt-0"><%~ include('./bloks', { blocks: b.content }) %></div>
+</div>
+<% } else if (b?.type === 'callout') { const penting = b.variant === 'penting'; %>
+<aside role="note" class="my-8 rounded border p-5 sm:p-6 <%= penting ? 'border-emas-300 bg-emas-50' : 'border-korpri-200 bg-korpri-50' %>">
+  <p class="flex items-center gap-2 text-base font-extrabold <%= penting ? 'text-emas-800' : 'text-korpri-800' %>">
+    <%~ penting ? h.ICON.penting('h-5 w-5') : h.ICON.info('h-5 w-5') %> <%~ h.fmt(b.title || (penting ? 'Penting' : 'Info')) %>
+  </p>
+  <div class="[&>*:last-child]:mb-0"><%~ include('./bloks', { blocks: b.content }) %></div>
+</aside>
+<% } else { console.warn('Tipe blok tidak dikenal:', b?.type); } %>

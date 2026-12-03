@@ -1,0 +1,5 @@
+# PDF sumber materi tidak ikut di-deploy (tidak pernah ditampilkan di situs)
+materi/sumber/
+.claude/
+.impeccable/
+node_modules/

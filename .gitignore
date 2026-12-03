@@ -21,3 +21,9 @@ desktop.ini
 node_modules/
 .cache/
 __pycache__/
+
+# Hasil build Tailwind (dibuat ulang oleh npm run dev / npm run build, juga saat deploy di Vercel)
+public/assets/css/app.css
+
+# Vercel CLI
+.vercel/
