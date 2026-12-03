@@ -25,19 +25,38 @@ export function slugify(s) {
 }
 
 // ---------- Data ----------
+/** Error dengan `jenis` (jaringan | http | json), agar renderError bisa memberi saran yang tepat. */
+const galat = (pesan, jenis, status) => Object.assign(new Error(pesan), { jenis, status });
+
 export async function fetchJSON(path) {
   let res;
   try {
     res = await fetch(path, { cache: 'no-cache' });
   } catch (e) {
-    throw new Error(`Tidak bisa memuat ${path}. Jalankan situs lewat server lokal (lihat README).`);
+    throw galat(`Tidak bisa memuat ${path}. Jalankan situs lewat server lokal (lihat README).`, 'jaringan');
   }
-  if (!res.ok) throw new Error(`Gagal memuat ${path} (HTTP ${res.status}).`);
+  if (!res.ok) throw galat(`Gagal memuat ${path} (HTTP ${res.status}).`, 'http', res.status);
   try {
     return await res.json();
   } catch (e) {
-    throw new Error(`Format JSON di ${path} tidak valid: ${e.message}`);
+    throw galat(`Format JSON di ${path} tidak valid: ${e.message}`, 'json');
   }
+}
+
+/** Saran untuk pengguna sesuai penyebab gagal muat. */
+function saranGalat(err) {
+  if (err?.jenis === 'jaringan') {
+    return location.protocol === 'file:'
+      ? 'Situs ini perlu dibuka lewat server lokal, bukan langsung dari file. Lihat README.'
+      : 'Periksa koneksi internet, lalu coba lagi.';
+  }
+  if (err?.jenis === 'http') {
+    return err.status === 404
+      ? 'File materinya tidak ditemukan di server. Kalau tetap gagal setelah dicoba lagi, file materinya perlu diperiksa.'
+      : `Server sedang bermasalah (kode ${err.status}). Coba lagi sebentar lagi.`;
+  }
+  if (err?.jenis === 'json') return 'Isi file materinya rusak sehingga tidak bisa ditampilkan. File materinya perlu diperbaiki dulu.';
+  return 'Terjadi kesalahan saat menampilkan materi. Coba muat ulang halaman.';
 }
 
 export const totalSoal = (subtes) => subtes.topik.reduce((n, t) => n + (Number(t.jumlah) || 0), 0);
@@ -129,6 +148,7 @@ export const ICON = {
   daftar: (c) => svg('<path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/>', c),
   tutup: (c) => svg('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', c),
   cek: (c) => svg('<path d="m5 12 5 5 9-10"/>', c),
+  ulang: (c) => svg('<path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/>', c),
   silang: (c) => svg('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', c),
   mata: (c) => svg('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', c),
   mataTutup: (c) => svg('<path d="M3 3l18 18"/><path d="M10.6 5.1A10.6 10.6 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1"/><path d="M6.6 6.6A17.6 17.6 0 0 0 2 12s3.5 7 10 7a9.8 9.8 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>', c),
@@ -310,7 +330,7 @@ export function renderError(el, err, { judul = 'Materi gagal dimuat' } = {}) {
   el.innerHTML = `
     <div class="mx-auto max-w-xl rounded border border-red-200 bg-red-50 p-5 text-red-900 sm:p-6" role="alert">
       <p class="flex items-center gap-2 text-lg font-bold">${ICON.penting('h-5 w-5 shrink-0')} ${esc(judul)}</p>
-      <p class="mt-1">Periksa koneksi internet, lalu coba lagi.</p>
+      <p class="mt-1">${esc(saranGalat(err))}</p>
       <button type="button" data-aksi="coba-lagi" class="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded bg-red-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-red-800 focus:outline-none focus-visible:ring-4 focus-visible:ring-red-300">Coba lagi</button>
       <details class="mt-4 text-sm text-red-800">
         <summary class="cursor-pointer font-semibold">Detail teknis</summary>
@@ -353,9 +373,9 @@ export function renderKisiSubtes(subtes, { materi = null, aktif = '' } = {}) {
     const isi = adaIsi(s);
     const n = s.soal?.length || 0;
     const lencana = !isi
-      ? '<span class="shrink-0 rounded bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">Segera hadir</span>'
+      ? '<span class="shrink-0 text-xs text-slate-600">Segera hadir</span>'
       : n
-        ? `<span class="shrink-0 rounded bg-emas-100 px-2 py-0.5 text-xs font-bold text-emas-800">${n} soal</span>`
+        ? `<span class="shrink-0 text-xs tabular-nums text-slate-600">${n} soal</span>`
         : '';
     return `
       <li>
@@ -411,7 +431,7 @@ export function renderKisiSubtes(subtes, { materi = null, aktif = '' } = {}) {
               ${nomor(p, true)}
               <span class="min-w-0 flex-1">
                 ${keterangan(p)}
-                <span class="mt-1.5 flex items-center gap-1.5 text-xs font-semibold ${s.tersedia ? 'text-emerald-800' : 'text-slate-600'}">${ICON.buku('h-3.5 w-3.5 shrink-0')} ${status}</span>
+                <span class="mt-1.5 flex items-center gap-1.5 text-xs font-semibold ${s.tersedia ? 'text-korpri-700' : 'text-slate-600'}">${ICON.buku('h-3.5 w-3.5 shrink-0')} ${status}</span>
               </span>
               ${jumlah(p.topik)}
               ${ICON.chevronBawah('h-5 w-5 shrink-0 text-slate-500 transition-transform duration-200 group-open:rotate-180')}
@@ -738,7 +758,7 @@ export function setupKisiModal(kisi, materiPer = {}) {
 // halaman yang sama dibuka lagi, jadi tata letak kerangka = tata letak tampilan akhir.
 export const KUNCI_KERANGKA = 'cpns2026.kerangka';
 // Naikkan bila markup tampilan berubah besar: salinan versi lama diabaikan dan dibuang
-export const VERSI_KERANGKA = 4;
+export const VERSI_KERANGKA = 5;
 const MAKS_KERANGKA = 12;
 const GIF_KOSONG = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 

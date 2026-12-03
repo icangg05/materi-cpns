@@ -313,6 +313,7 @@ body:has(dialog[open]) {
 
 /* ---------- Navigasi nomor soal (gaya CAT) ---------- */
 .nomor-soal {
+  position: relative;
   display: grid;
   place-items: center;
   width: 2.75rem;
@@ -376,13 +377,54 @@ body:has(dialog[open]) {
   color: #475569; /* slate-600 */
 }
 
-/* Contoh warna di keterangan */
+/* Status tidak hanya dibedakan warna (buta warna, layar redup): benar dan kurang tepat diberi ikon
+   di pojok, kunci dilihat diberi garis putus-putus. Ikon = path yang sama dengan ICON.cek/silang. */
+.nomor-soal[data-status="intip"],
+.nomor-contoh[data-status="intip"] {
+  border-style: dashed;
+  border-color: #64748b; /* slate-500 */
+}
+
+.nomor-soal[data-status="benar"],
+.nomor-contoh[data-status="benar"] {
+  --ikon-status: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E");
+}
+
+.nomor-soal[data-status="salah"],
+.nomor-contoh[data-status="salah"] {
+  --ikon-status: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E");
+}
+
+.nomor-soal[data-status="benar"]::after,
+.nomor-soal[data-status="salah"]::after,
+.nomor-contoh[data-status="benar"]::after,
+.nomor-contoh[data-status="salah"]::after {
+  content: "";
+  position: absolute;
+  background-color: currentColor;
+  -webkit-mask: var(--ikon-status) center / contain no-repeat;
+  mask: var(--ikon-status) center / contain no-repeat;
+}
+
+.nomor-soal::after {
+  top: 3px;
+  right: 3px;
+  width: 0.625rem;
+  height: 0.625rem;
+}
+
+/* Contoh di keterangan */
 .nomor-contoh {
+  position: relative;
   display: inline-block;
-  width: 0.75rem;
-  height: 0.75rem;
-  border: 1px solid;
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid #cbd5e1;
   border-radius: 2px;
+}
+
+.nomor-contoh::after {
+  inset: 2px;
 }
 
 /* ---------- Kerangka muat (skeleton) ---------- */

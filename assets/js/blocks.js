@@ -172,8 +172,9 @@ function renderBlock(b, ctx) {
 // ---------- Latihan soal ----------
 const KUNCI_OPSI = (opsi) => Object.keys(opsi || {});
 
-// Tombol di bawah opsi: tiga keadaan. Sebelum memilih tampil sekunder agar tidak mengundang
-// mengintip; setelah memilih menjadi tombol utama "Cek jawaban"; setelah dibuka "Sembunyikan".
+// Tombol di bawah opsi. Sebelum memilih tampil sekunder agar tidak mengundang mengintip; setelah
+// memilih menjadi tombol utama "Cek jawaban"; setelah dibuka "Sembunyikan". Kunci yang pernah
+// terlihat tidak bisa "dijawab ulang": pilihan tetap terkunci walau pembahasan disembunyikan.
 const TOMBOL_BUKA = {
   dasar: 'inline-flex min-h-[48px] items-center justify-center gap-2 rounded px-4 py-2.5 text-sm font-bold transition focus:outline-none focus-visible:ring-4',
   intip: 'border border-slate-300 bg-white text-slate-700 hover:border-korpri-300 hover:text-korpri-800 focus-visible:ring-korpri-200',
@@ -206,10 +207,11 @@ export function renderSoal(soal, nomor, { tersembunyi = false } = {}) {
 
   return `
     <article class="soal scroll-mt-28 rounded border border-slate-200 bg-white p-4 shadow-sm sm:p-6" id="soal-${esc(soal.id || nomor)}"
-      data-nomor="${nomor}" data-jawaban="${esc(soal.jawaban || '')}"${dataSkor} data-pilihan="" data-terbuka="0"${tersembunyi ? ' hidden' : ''}>
+      data-nomor="${nomor}" data-jawaban="${esc(soal.jawaban || '')}"${dataSkor} data-pilihan="" data-terbuka="0" data-dilihat="0"${tersembunyi ? ' hidden' : ''}>
       <h3 class="soal-judul mb-3 inline-flex items-center rounded bg-korpri-700 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white focus:outline-none" tabindex="-1">Soal ${nomor}</h3>
       <div class="text-slate-800 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">${pertanyaan}</div>
       <div class="mt-5 space-y-2.5" role="radiogroup" aria-label="Pilihan jawaban soal ${nomor}">${opsi}</div>
+      <div class="soal-hasil mt-4 empty:hidden" aria-live="polite"></div>
       <div class="mt-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
         <button type="button" class="soal-buka ${TOMBOL_BUKA.dasar} ${TOMBOL_BUKA.intip}"
           aria-expanded="false" aria-controls="${pid}">
@@ -219,7 +221,6 @@ export function renderSoal(soal, nomor, { tersembunyi = false } = {}) {
         <span class="soal-hint text-center text-sm text-slate-600 sm:text-left">Pilih jawabanmu dulu, lalu cek.</span>
       </div>
       <div id="${pid}" class="pembahasan mt-5 border-t border-slate-200 pt-4" hidden>
-        <div class="soal-hasil mb-4 flex flex-wrap items-center gap-2" aria-live="polite"></div>
         <p class="text-sm font-bold text-korpri-800">Pembahasan</p>
         <div class="mt-1 [&>*:last-child]:mb-0">${renderBlocks(soal.pembahasan || [], {})}</div>
       </div>
@@ -232,8 +233,8 @@ function maksSkor(skor) {
 
 /** Keadaan satu soal, dipakai untuk warna tombol nomor di navigasi. */
 function statusSoal(card) {
-  const { terbuka, pilihan, jawaban, skor } = card.dataset;
-  if (terbuka !== '1') return pilihan ? 'dijawab' : 'kosong';
+  const { dilihat, pilihan, jawaban, skor } = card.dataset;
+  if (dilihat !== '1') return pilihan ? 'dijawab' : 'kosong';
   if (!pilihan) return 'intip';
   if (skor) {
     const s = JSON.parse(skor);
@@ -252,10 +253,12 @@ export function perbaruiSoal(card) {
   const st = statusSoal(card);
   nomor.dataset.status = st;
   nomor.setAttribute('aria-label', `Soal ${card.dataset.nomor}${LABEL_STATUS[st] ? `, ${LABEL_STATUS[st]}` : ''}`);
+  perbaruiRekap(paket);
 }
 
 function perbaruiKartu(card) {
   const terbuka = card.dataset.terbuka === '1';
+  const dilihat = card.dataset.dilihat === '1';
   const pilihan = card.dataset.pilihan;
   const jawaban = card.dataset.jawaban;
   const skor = card.dataset.skor ? JSON.parse(card.dataset.skor) : null;
@@ -264,10 +267,10 @@ function perbaruiKartu(card) {
   card.querySelectorAll('.opsi').forEach((btn) => {
     const k = btn.dataset.opsi;
     btn.setAttribute('aria-checked', String(k === pilihan));
-    if (terbuka) btn.setAttribute('aria-disabled', 'true');
+    if (dilihat) btn.setAttribute('aria-disabled', 'true');
     else btn.removeAttribute('aria-disabled');
     let hasil = '';
-    if (terbuka) {
+    if (dilihat) {
       if (skor) hasil = Number(skor[k]) === terbaik ? 'benar' : '';
       else if (k === jawaban) hasil = 'benar';
       else if (k === pilihan) hasil = 'salah';
@@ -277,7 +280,7 @@ function perbaruiKartu(card) {
 
     const tanda = btn.querySelector('.opsi-tanda');
     let isi = '';
-    if (terbuka && skor) {
+    if (dilihat && skor) {
       isi = `<span class="rounded bg-white px-2 py-0.5 text-xs font-bold tabular-nums text-slate-700 ring-1 ring-slate-200">Skor ${esc(skor[k] ?? 0)}</span>`;
     } else if (hasil === 'benar') {
       isi = `<span class="text-green-700">${ICON.cek('h-5 w-5')}</span><span class="sr-only">Jawaban benar</span>`;
@@ -290,18 +293,18 @@ function perbaruiKartu(card) {
 
   const tombol = card.querySelector('.soal-buka');
   tombol.setAttribute('aria-expanded', String(terbuka));
-  const keadaan = terbuka ? 'tutup' : pilihan ? 'cek' : 'intip';
-  tombol.className = `soal-buka ${TOMBOL_BUKA.dasar} ${TOMBOL_BUKA[keadaan]}`;
+  const keadaan = terbuka ? 'tutup' : dilihat ? 'lagi' : pilihan ? 'cek' : 'intip';
+  tombol.className = `soal-buka ${TOMBOL_BUKA.dasar} ${TOMBOL_BUKA[keadaan === 'lagi' ? 'intip' : keadaan]}`;
   tombol.querySelector('.soal-buka-teks').textContent =
-    keadaan === 'tutup' ? 'Sembunyikan jawaban' : keadaan === 'cek' ? 'Cek jawaban' : 'Lihat kunci tanpa menjawab';
+    { tutup: 'Sembunyikan pembahasan', lagi: 'Lihat pembahasan lagi', cek: 'Cek jawaban', intip: 'Lihat kunci tanpa menjawab' }[keadaan];
   tombol.querySelector('.soal-buka-ikon').innerHTML =
     keadaan === 'tutup' ? ICON.mataTutup('h-5 w-5') : keadaan === 'cek' ? ICON.cek('h-5 w-5') : ICON.mata('h-5 w-5');
 
-  card.querySelector('.soal-hint').classList.toggle('hidden', terbuka || !!pilihan);
+  card.querySelector('.soal-hint').classList.toggle('hidden', dilihat || !!pilihan);
   card.querySelector('.pembahasan').hidden = !terbuka;
 
   const hasilEl = card.querySelector('.soal-hasil');
-  if (!terbuka) {
+  if (!dilihat) {
     hasilEl.innerHTML = '';
     return;
   }
@@ -323,8 +326,12 @@ function perbaruiKartu(card) {
 // ---------- Paket soal: satu soal per layar + navigasi nomor ----------
 const TOMBOL_GESER = 'inline-flex min-h-[44px] items-center gap-1.5 rounded px-3 py-2 text-sm font-bold transition focus:outline-none focus-visible:ring-4 disabled:pointer-events-none disabled:opacity-40 sm:px-4';
 
-/** Rangkaian latihan soal: deret nomor (gaya CAT), satu kartu soal tampil, tombol Sebelumnya/Berikutnya. */
-export function renderPaketSoal(daftar = []) {
+/**
+ * Rangkaian latihan soal: deret nomor (gaya CAT), satu kartu soal tampil, tombol Sebelumnya/Berikutnya.
+ * Setelah semua kunci terlihat, muncul rekap sesi (tidak disimpan) + tautan ke latihan berikutnya.
+ * @param {{href: string, label: string}} [o.lanjut]  latihan berikutnya, untuk tombol di rekap
+ */
+export function renderPaketSoal(daftar = [], { lanjut = null } = {}) {
   const n = daftar.length;
   const idKartu = (q, i) => `soal-${esc(q.id || i + 1)}`;
   const nomor = daftar
@@ -344,16 +351,62 @@ export function renderPaketSoal(daftar = []) {
       <div class="paket-kartu mt-4">${daftar.map((q, i) => renderSoal(q, i + 1, { tersembunyi: i > 0 })).join('')}</div>
       <div class="no-print mt-4 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
         <button type="button" data-geser="-1" class="${TOMBOL_GESER} justify-self-start border border-slate-300 bg-white text-slate-700 hover:border-korpri-300 hover:text-korpri-800 focus-visible:ring-korpri-200" disabled>
-          ${ICON.panahKiri('h-4 w-4 shrink-0')}<span>Sebelumnya</span>
+          ${ICON.panahKiri('h-4 w-4 shrink-0')}<span><span class="sr-only">Soal </span>Sebelumnya</span>
         </button>
         <p class="text-center text-sm tabular-nums text-slate-600" aria-live="polite" aria-atomic="true">
           <span class="sr-only">Soal </span><span class="paket-ke font-bold text-slate-900">1</span><span aria-hidden="true"> / </span><span class="sr-only"> dari </span>${n}
         </p>
         <button type="button" data-geser="1" class="${TOMBOL_GESER} justify-self-end border border-korpri-300 bg-korpri-50 text-korpri-800 hover:bg-korpri-100 focus-visible:ring-korpri-200"${n < 2 ? ' disabled' : ''}>
-          <span>Berikutnya</span>${ICON.panahKanan('h-4 w-4 shrink-0')}
+          <span><span class="sr-only">Soal </span>Berikutnya</span>${ICON.panahKanan('h-4 w-4 shrink-0')}
         </button>
       </div>
+      <section class="paket-rekap no-print mt-6 rounded border border-korpri-200 bg-korpri-50 p-4 sm:p-5" aria-label="Rekap latihan" hidden>
+        <p class="paket-rekap-angka text-lg font-extrabold tabular-nums text-korpri-900"></p>
+        <p class="paket-rekap-rinci mt-0.5 text-sm text-slate-700"></p>
+        <div class="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+          <button type="button" data-aksi="ulangi" class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded border border-korpri-300 bg-white px-4 py-2 text-sm font-bold text-korpri-800 transition hover:bg-korpri-100 focus:outline-none focus-visible:ring-4 focus-visible:ring-korpri-200">${ICON.ulang('h-4 w-4 shrink-0')}<span class="paket-ulangi-teks">Ulangi yang belum benar</span></button>
+          ${lanjut ? `<a href="${esc(lanjut.href)}" class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded bg-korpri-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-korpri-800 focus:outline-none focus-visible:ring-4 focus-visible:ring-korpri-300">Latihan berikutnya: ${esc(lanjut.label)} ${ICON.panahKanan('h-4 w-4 shrink-0')}</a>` : ''}
+        </div>
+      </section>
+      <p class="paket-umum sr-only" aria-live="polite"></p>
     </div>`;
+}
+
+/** Rekap sesi: tampil setelah kunci semua soal di paket terlihat. Tidak disimpan (lihat PRODUCT.md). */
+function perbaruiRekap(paket) {
+  const rekap = paket.querySelector('.paket-rekap');
+  if (!rekap) return;
+  const kartu = [...paket.querySelectorAll('.paket-kartu > .soal')];
+  const st = kartu.map(statusSoal);
+  const selesai = st.every((x) => ['benar', 'salah', 'intip', 'dicek'].includes(x));
+  const muncul = selesai && rekap.hidden;
+  rekap.hidden = !selesai;
+  if (!selesai) return;
+  const hitung = (x) => st.filter((y) => y === x).length;
+  const benar = hitung('benar');
+  const belum = kartu.length - benar;
+  rekap.querySelector('.paket-rekap-angka').textContent = `${benar} dari ${kartu.length} soal benar`;
+  const rinci = [hitung('salah') && `${hitung('salah')} kurang tepat`, hitung('intip') && `${hitung('intip')} kunci dilihat tanpa menjawab`, hitung('dicek') && `${hitung('dicek')} sudah dicek`].filter(Boolean);
+  rekap.querySelector('.paket-rekap-rinci').textContent = rinci.length ? `${rinci.join(', ')}. Hasil ini hanya untuk sesi ini.` : 'Semua benar. Hasil ini hanya untuk sesi ini.';
+  const ulangi = rekap.querySelector('[data-aksi="ulangi"]');
+  ulangi.hidden = belum === 0;
+  rekap.querySelector('.paket-ulangi-teks').textContent = `Ulangi yang belum benar (${belum})`;
+  // Rekap baru muncul: umumkan lewat live region yang selalu ada (rekapnya sendiri baru tampil)
+  if (muncul) paket.querySelector('.paket-umum').textContent = `Rekap latihan: ${benar} dari ${kartu.length} soal benar.`;
+}
+
+/** Kosongkan soal yang belum benar dan tampilkan yang pertama, untuk dikerjakan lagi. */
+function ulangiBelumBenar(paket) {
+  const kartu = [...paket.querySelectorAll('.paket-kartu > .soal')];
+  let pertama = -1;
+  kartu.forEach((card, i) => {
+    if (statusSoal(card) === 'benar') return;
+    Object.assign(card.dataset, { pilihan: '', terbuka: '0', dilihat: '0' });
+    perbaruiSoal(card);
+    if (pertama < 0) pertama = i;
+  });
+  if (pertama >= 0) tampilkanSoal(paket, pertama, { gulir: true });
+  paket.dispatchEvent(new CustomEvent('soal:ulang', { bubbles: true }));
 }
 
 /** Tampilkan soal ke-`ke` (0-based) dalam paket. */
@@ -382,18 +435,26 @@ export function bindSoal(container) {
     const geser = e.target.closest('[data-geser]');
     if (paket && nomor) return tampilkanSoal(paket, Number(nomor.dataset.ke));
     if (paket && geser) return tampilkanSoal(paket, Number(paket.dataset.aktif) + Number(geser.dataset.geser), { gulir: true });
+    if (paket && e.target.closest('[data-aksi="ulangi"]')) return ulangiBelumBenar(paket);
 
     const opsi = e.target.closest('.opsi');
     const buka = e.target.closest('.soal-buka');
     const card = e.target.closest('.soal');
     if (!card) return;
     if (opsi) {
-      if (card.dataset.terbuka === '1') return; // pilihan dikunci setelah dicek
+      if (card.dataset.dilihat === '1') return; // pilihan dikunci setelah kunci terlihat
       card.dataset.pilihan = card.dataset.pilihan === opsi.dataset.opsi ? '' : opsi.dataset.opsi;
       perbaruiSoal(card);
     } else if (buka) {
-      card.dataset.terbuka = card.dataset.terbuka === '1' ? '0' : '1';
+      const buka1 = card.dataset.terbuka !== '1';
+      card.dataset.terbuka = buka1 ? '1' : '0';
+      if (buka1) card.dataset.dilihat = '1';
       perbaruiSoal(card);
+      // Hasil cek tepat di bawah opsi: pastikan terlihat tanpa harus menggulir sendiri
+      const hasil = card.querySelector('.soal-hasil');
+      if (buka1 && hasil.getBoundingClientRect().bottom > innerHeight - 16) {
+        hasil.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }
     }
   });
 }
@@ -402,6 +463,7 @@ export function bindSoal(container) {
 export function setSemuaSoal(container, terbuka) {
   container.querySelectorAll('.soal').forEach((card) => {
     card.dataset.terbuka = terbuka ? '1' : '0';
+    if (terbuka) card.dataset.dilihat = '1';
     perbaruiSoal(card);
   });
 }

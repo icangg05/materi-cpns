@@ -9,7 +9,7 @@
   var item = {};
   try {
     var data = JSON.parse(localStorage.getItem('cpns2026.kerangka'));
-    if (data && data.v === 4 && data.item) item = data.item; // = VERSI_KERANGKA di core.js
+    if (data && data.v === 5 && data.item) item = data.item; // = VERSI_KERANGKA di core.js
   } catch (e) {}
 
   function pasang(snap) {
@@ -40,6 +40,7 @@
   var subbab = hash.indexOf('/') > 0;
   var awalan = 'subtes:' + id + '#';
   var snap = item[awalan + (subbab ? hash : 'ringkasan')];
+  var pinjam = false;
   if (!snap) {
     // Tampilan sejenis (ringkasan / subbab) dari subtes yang sama, yang paling baru
     var terbaik = null;
@@ -47,10 +48,20 @@
       if (k.indexOf(awalan) !== 0 || (k.indexOf('/') > 0) !== subbab) return;
       if (!terbaik || item[k].t > item[terbaik].t) terbaik = k;
     });
-    if (terbaik) snap = item[terbaik];
+    if (terbaik) {
+      snap = item[terbaik];
+      pinjam = true;
+    }
   }
   if (snap) {
     pasang(snap);
+    // Salinan pinjaman dari subbab lain: isinya (gambar, tabel, kutipan) belum tentu mirip, jadi
+    // bagian materi diganti paragraf umum. Header dan daftar materi tetap dari salinan.
+    var materi = pinjam && subbab && document.querySelector('#isi .materi');
+    if (materi) {
+      var par = '<p class="my-3 max-w-baca font-baca leading-relaxed"><span class="sk">Materi sedang dimuat, isi paragraf ini akan segera diganti dengan rangkuman yang sebenarnya.</span></p>';
+      materi.innerHTML = '<h2 class="mb-4 mt-0 flex items-center gap-3 text-xl font-extrabold tracking-tight sm:text-2xl"><span class="sk-kotak h-6 w-1.5 shrink-0 rounded"></span><span class="sk">Judul bagian materi</span></h2>' + par + par + par;
+    }
     return;
   }
 
@@ -80,7 +91,7 @@
     return '<span class="sk-kotak inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded px-4 py-2 text-sm font-bold ' + cls + '">' + ikon('h-4 w-4') + ' Kisi-Kisi</span>';
   };
   var crumb = function (teks, cls, pemisah) {
-    return '<li class="' + cls + ' items-center gap-1.5">' + (pemisah || '') + '<span class="inline-flex min-h-[32px] items-center">' + sk(teks) + '</span></li>';
+    return '<li class="' + cls + ' items-center gap-1.5">' + (pemisah || '') + '<span class="-my-1.5 inline-flex min-h-[44px] items-center">' + sk(teks) + '</span></li>';
   };
   var chev = ikon('h-3.5 w-3.5');
 
@@ -92,12 +103,9 @@
           crumb('Beranda', 'hidden sm:flex') +
           crumb(KODE, 'flex', '<span class="hidden sm:inline">' + chev + '</span>') +
           crumb(label(bagian[0]), 'flex', chev) +
-          crumb(label(bagian[1]), 'flex', chev) +
+          crumb(label(bagian[1]), 'hidden sm:flex', chev) +
         '</ol>' + kisiTombol('px-3') +
       '</div>';
-    var chipPutih = function (t) {
-      return '<span class="inline-flex items-center gap-1.5 rounded bg-white px-3 py-1 text-sm font-semibold ring-1 ring-slate-200">' + sk(t) + '</span>';
-    };
     var chip = function (t, extra, cls) {
       return '<span class="sk-kotak inline-flex min-h-[44px] items-center rounded py-1 text-sm font-bold ' + cls + '">' + (extra || '') + esc(t) + '</span>';
     };
@@ -110,9 +118,10 @@
         '<header class="mb-8 border-b border-slate-200 pb-6">' +
           '<h1 class="text-[1.575rem] font-extrabold leading-tight tracking-tight sm:text-4xl">' + sk(label(bagian[1])) + '</h1>' +
           '<p class="mt-2 text-lg leading-snug">' + sk('Ketuhanan Yang Maha Esa') + '</p>' +
+          '<p class="mt-2 text-sm">' + sk('Lambang: Bintang') + '</p>' +
           '<div class="mt-4 flex flex-wrap gap-2">' +
-            '<span class="inline-flex min-h-[44px] items-center gap-1.5 rounded bg-white px-3 py-1 text-sm font-semibold ring-1 ring-slate-200">' + ikon('h-4 w-4') + sk('Kisi-kisi poin 4: 4 konsensus kebangsaan') + '</span>' +
-            chipPutih('Lambang: Bintang') + chip('Tonton di YouTube', ikon('h-4 w-[1.4rem]'), 'gap-2 px-3.5') + chip('7 latihan soal', ikon('h-4 w-4'), 'gap-1.5 px-3') +
+            '<span class="inline-flex min-h-[44px] items-center gap-1.5 rounded bg-white px-3 py-1 text-sm font-semibold ring-1 ring-slate-200">' + ikon('h-4 w-4') + sk('Kisi-kisi poin 4 · 4 konsensus kebangsaan') + '</span>' +
+            chip('Tonton di YouTube', ikon('h-4 w-[1.4rem]'), 'gap-2 px-3.5') + chip('7 latihan soal', ikon('h-4 w-4'), 'gap-1.5 px-3') +
           '</div>' +
         '</header>' +
         '<div class="materi">' +
@@ -138,10 +147,9 @@
           '</div>' + kisiTombol('hidden sm:inline-flex') +
         '</div>' + kisiTombol('mt-4 flex w-full sm:hidden') +
       '</div>';
-    var chipR = function (t) { return '<span class="inline-flex items-center rounded bg-white px-3 py-1 text-sm font-semibold ring-1 ring-slate-200">' + sk(t) + '</span>'; };
     var baris = function (judul, sub, soal) {
-      return '<li><div class="flex min-h-[56px] items-center gap-3 px-4 py-2.5 sm:px-5"><div class="min-w-0 flex-1"><p class="font-semibold">' + sk(judul) + '</p><p class="truncate text-sm">' + sk(sub) + '</p></div>' +
-        (soal ? '<span class="sk-kotak shrink-0 rounded px-2.5 py-1 text-xs font-bold">' + soal + ' soal</span>' + ikon('h-4 w-4') : soal === 0 ? ikon('h-4 w-4') : '<span class="sk-kotak shrink-0 rounded px-2.5 py-1 text-xs font-semibold">Segera hadir</span>') +
+      return '<li><div class="flex min-h-[56px] items-center gap-3 px-4 py-2.5 sm:px-5"><div class="min-w-0 flex-1"><p class="font-semibold">' + sk(judul) + '</p><p class="line-clamp-2 text-sm leading-snug">' + sk(sub) + '</p></div>' +
+        (soal ? '<span class="shrink-0 text-xs">' + sk(soal + ' soal') + '</span>' + ikon('h-4 w-4') : soal === 0 ? ikon('h-4 w-4') : '<span class="shrink-0 text-xs">' + sk('Segera hadir') + '</span>') +
         '</div></li>';
     };
     // Kartu bab bernomor (mis. 4.1) di bawah bagian poin kisi-kisinya.
@@ -179,33 +187,33 @@
     var denganBab =
       '<p class="mb-8 max-w-baca text-sm leading-relaxed">' + sk('Materi disusun mengikuti 5 poin kisi-kisi TWK. Nomor materi menunjukkan poinnya: 4.1 Pancasila adalah materi pertama poin 4 (4 konsensus kebangsaan). Poin yang materinya hanya satu bab langsung berisi subbab, tanpa nomor tambahan.') + '</p>' +
       '<div class="space-y-10">' +
-        poinSk('Nasionalisme', '±6 soal · Studi kasus implementasi tantangan era digital',
+        poinSk('Nasionalisme', '±6 soal di ujian · Bentuk soal: Studi kasus implementasi tantangan era digital',
           babSk(null, 'Sejarah perkembangan nasionalisme Indonesia, makna dan prinsipnya, identitas nasional, serta sikap nasionalisme beserta latihan soalnya.',
             baris('Masa Pergerakan', 'Lahirnya nasionalisme Indonesia, organisasi pergerakan, dan Sumpah Pemuda', 2) + baris('Kemerdekaan hingga Reformasi', 'Corak nasionalisme pada awal kemerdekaan, Orde Lama, Orde Baru, dan Reformasi', 3) +
             baris('Arti Nasionalisme', 'Makna, faktor pendorong, tujuan, dan nasionalisme Pancasila', 2) + baris('Bentuk dan Pilar Nasionalisme', 'Jenis-jenis dan prinsip-prinsip nasionalisme', 2) +
             baris('Identitas Nasional', 'Pengertian, jenis, fungsi, dan unsur identitas nasional', 2) + baris('Sikap Nasionalisme', 'Perilaku nasionalisme dan sikap yang bertentangan dengannya', 4))) +
-        poinSk('Bela Negara', '±5 soal · Sikap dasar bela negara',
+        poinSk('Bela Negara', '±5 soal di ujian · Bentuk soal: Sikap dasar bela negara',
           babSk(null, 'Makna dan landasan hukum bela negara, lima nilai dasarnya, spektrum bela negara, pertahanan negara, serta ketahanan nasional dan ATHG beserta latihan soalnya.',
             baris('Makna dan Landasan Hukum', 'Pengertian bela negara, dasar hukumnya, serta tujuan, fungsi, dan jalur keikutsertaan warga negara', 2) + baris('Nilai Dasar Bela Negara', 'Lima nilai dasar menurut UU No. 23 Tahun 2019 beserta indikator sikap dan perilakunya', 3) +
             baris('Spektrum dan Wujud Bela Negara', 'Bela negara lunak dan keras, bedanya dengan nasionalisme, cinta tanah air, dan patriotisme, serta contoh sehari-hari', 4) + baris('Pertahanan Negara', 'Pasal 30 UUD 1945, sistem pertahanan semesta, tujuan, fungsi, ciri, dan komponennya', 3) +
             baris('Ketahanan Nasional dan ATHG', 'Kewaspadaan nasional, Astagatra, serta ancaman, tantangan, hambatan, dan gangguan di setiap bidang', 3))) +
-        poinSk('Integritas', '±6 soal · 9 nilai antikorupsi, sikap teladan pahlawan',
+        poinSk('Integritas', '±6 soal di ujian · Bentuk soal: 9 nilai antikorupsi, sikap teladan pahlawan',
           babSk(null, 'Makna integritas, sembilan nilai antikorupsi KPK dalam aspek inti, etos kerja, dan sikap, nilai dasar ASN BerAKHLAK, serta trisula antikorupsi dan jenis norma beserta latihan soalnya.',
             baris('Makna Integritas', 'Tujuan tes integritas, pengertian menurut KPK, manfaat, dan sembilan nilai antikorupsi', 2) + baris('Aspek Inti: Jujur, Disiplin, Tanggung Jawab', 'Tiga nilai dasar pribadi berintegritas: indikator, kata kunci, dan teladannya', 5) +
             baris('Aspek Etos Kerja: Kerja Keras, Mandiri, Sederhana', 'Cara bekerja dan menjalani hidup yang menjauhkan diri dari korupsi', 3) + baris('Aspek Sikap: Adil, Berani, Peduli', 'Cara orang berintegritas bersikap terhadap orang lain dan keadaan sekitarnya', 3) +
             baris('Integritas ASN: BerAKHLAK', 'Tujuh nilai dasar ASN, panduan perilakunya, dan contoh kode perilaku', 2) + baris('Trisula Antikorupsi dan Jenis Norma', 'Tiga strategi pemberantasan korupsi KPK dan empat norma dalam masyarakat', 0))) +
-        poinSk('4 konsensus kebangsaan', '±8 soal · Implementasi Pancasila & UUD, lembaga negara, NKRI, Bhinneka Tunggal Ika',
+        poinSk('4 konsensus kebangsaan', '±8 soal di ujian · Bentuk soal: Implementasi Pancasila & UUD, lembaga negara, NKRI, Bhinneka Tunggal Ika',
           babSk('Pancasila', 'Makna, pengamalan, dan hubungan antarsila Pancasila beserta latihan soalnya.',
             baris('Sila ke-1', 'Ketuhanan Yang Maha Esa', 7) + baris('Sila ke-2', 'Kemanusiaan yang Adil dan Beradab', 6) + baris('Sila ke-3', 'Persatuan Indonesia', 6) +
             baris('Sila ke-4', 'Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan', 6) + baris('Sila ke-5', 'Keadilan Sosial bagi Seluruh Rakyat Indonesia', 5))) +
-        poinSk('Bahasa Indonesia', '±5 soal · Ide pokok, kesimpulan, kalimat efektif') +
+        poinSk('Bahasa Indonesia', '±5 soal di ujian · Bentuk soal: Ide pokok, kesimpulan, kalimat efektif') +
       '</div>';
     isi =
       '<div class="kerangka kerangka-abu"' + A + '>' +
         '<header class="mb-8">' +
-          '<h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">' + sk('Materi ' + KODE) + '</h1>' +
+          '<h1 class="text-[1.575rem] font-extrabold leading-tight tracking-tight sm:text-4xl">' + sk('Materi ' + KODE) + '</h1>' +
           '<p class="mt-2 max-w-baca leading-relaxed">' + sk((info && info.desk) || 'Mengukur pemahaman nasionalisme, bela negara, integritas, empat konsensus kebangsaan, dan Bahasa Indonesia.') + '</p>' +
-          '<div class="mt-4 flex flex-wrap gap-2">' + (adaBab ? chipR('22 dari 22 materi tersedia') + chipR('75 latihan soal') : '') + chipR(TOTAL + ' soal di ujian') + '</div>' +
+          (adaBab ? '<p class="mt-3 text-sm leading-relaxed">' + sk('4 dari 5 poin kisi-kisi terisi · 22 subbab · 75 latihan soal') + '</p>' : '') +
           (adaBab ? '<span class="sk-kotak mt-5 inline-flex min-h-[44px] items-center gap-2 rounded px-4 py-2 text-sm font-bold">Mulai: Masa Pergerakan ' + ikon('h-4 w-4') + '</span>' : '') +
         '</header>' +
         (adaBab ? denganBab : '<div class="space-y-6">' + tanpaBab + '</div>') +
@@ -215,8 +223,8 @@
   // Daftar materi (sidebar, mulai lg): dikelompokkan per poin kisi-kisi. Bab tertutup (hanya
   // judulnya), kecuali bab yang sedang dibaca: terbuka dengan subbab aktifnya disorot.
   var labelPoin = function (nama, ada) {
-    return '<p class="flex items-center gap-2 px-3 text-xs font-bold uppercase tracking-[0.12em]"><span class="sk-kotak grid h-5 w-5 shrink-0 rounded"></span><span class="min-w-0 flex-1">' + sk(nama) + '</span>' +
-      (ada ? '' : '<span class="sk-kotak shrink-0 rounded px-2 py-0.5 text-[11px] font-semibold normal-case tracking-normal">Segera hadir</span>') + '</p>';
+    return '<p class="flex min-h-[44px] items-center gap-2 px-3 py-2 font-bold leading-snug"><span class="sk-kotak grid h-6 w-6 shrink-0 rounded"></span><span class="min-w-0 flex-1">' + sk(nama) + '</span>' +
+      (ada ? '' : '<span class="shrink-0 text-xs font-normal">' + sk('Segera hadir') + '</span>') + '</p>';
   };
   // poin null = poin tunggal: baris babnya memakai lencana nomor poin, tanpa label poin di atasnya
   var grupToc = function (poin, babId, judul, daftar) {
@@ -224,14 +232,14 @@
     var baris = '';
     if (buka) {
       daftar.forEach(function (d) {
-        baris += '<li><div class="' + (d[0] === bagian[1] ? 'sk-kotak ' : '') + 'flex min-h-[44px] items-center justify-between gap-2 rounded px-3 py-2"><span class="min-w-0 truncate">' + sk(d[1]) + '</span>' +
-          (d[2] ? '<span class="sk-kotak shrink-0 rounded px-2 py-0.5 text-xs font-semibold">' + d[2] + ' soal</span>' : '') + '</div></li>';
+        baris += '<li><div class="' + (d[0] === bagian[1] ? 'sk-kotak ' : '') + 'flex min-h-[44px] items-center justify-between gap-3 rounded px-3 py-2 leading-snug"><span class="min-w-0">' + sk(d[1]) + '</span>' +
+          (d[2] ? '<span class="shrink-0 text-xs">' + sk(d[2] + ' soal') + '</span>' : '') + '</div></li>';
       });
     }
     var bab =
-      '<div class="' + (buka ? 'sk-kotak ' : '') + 'flex min-h-[44px] items-center gap-2 rounded px-3 py-2 font-bold leading-snug">' + (poin ? '' : '<span class="sk-kotak grid h-5 w-5 shrink-0 rounded"></span>') + '<span class="min-w-0 flex-1">' + sk(judul) + '</span><span class="shrink-0 text-xs font-semibold">' + sk(daftar.length + ' subbab') + '</span>' + ikon('h-4 w-4') + '</div>' +
+      '<div class="' + (buka ? 'sk-kotak ' : '') + 'flex min-h-[44px] items-center gap-2 rounded px-3 py-2 font-bold leading-snug">' + (poin ? '' : '<span class="sk-kotak grid h-6 w-6 shrink-0 rounded"></span>') + '<span class="min-w-0 flex-1">' + sk(judul) + '</span><span class="shrink-0 text-xs font-semibold">' + sk(daftar.length + ' subbab') + '</span>' + ikon('h-4 w-4') + '</div>' +
       (buka ? '<ul class="mt-1 space-y-0.5 border-l border-slate-200 pl-2">' + baris + '</ul>' : '');
-    return poin ? '<div>' + labelPoin(poin, true) + '<div class="mt-1.5 space-y-1"><div>' + bab + '</div></div></div>' : '<div><div>' + bab + '</div></div>';
+    return poin ? '<div>' + labelPoin(poin, true) + '<div class="ml-6 space-y-1 border-l border-slate-200 pl-1.5"><div>' + bab + '</div></div></div>' : '<div><div>' + bab + '</div></div>';
   };
   var poinKosong = function (nama) { return '<div>' + labelPoin(nama, false) + '</div>'; };
   var tocBab =
@@ -242,7 +250,7 @@
     poinKosong('Bahasa Indonesia');
   var sidebar =
     '<div class="kerangka kerangka-abu sticky top-24 pb-6 pr-1"' + A + '>' +
-      '<div class="space-y-5 text-[13.5px]">' +
+      '<div class="space-y-2 text-[13.5px]">' +
         '<div class="' + (subbab ? '' : 'sk-kotak ') + 'flex min-h-[44px] items-center gap-2 rounded px-3 py-2 font-semibold">' + ikon('h-4 w-4') + sk('Ringkasan ' + KODE) + '</div>' +
         tocBab +
       '</div>' +

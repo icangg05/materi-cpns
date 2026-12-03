@@ -68,7 +68,7 @@ tailwind.config = {
         },
       },
       maxWidth: {
-        baca: '72ch',
+        baca: '34rem',
       },
     },
   },
