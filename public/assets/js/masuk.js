@@ -20,7 +20,7 @@ const SPINNER = '<svg class="h-5 w-5 shrink-0 animate-spin" viewBox="0 0 24 24" 
 
 function tampilPesan(teks, jenis) {
   pesan.textContent = teks;
-  pesan.className = `mt-4 rounded px-3 py-2 text-sm ${KELAS_PESAN[jenis]}`;
+  pesan.className = `mt-4 rounded px-3 py-2 text-sm pendek:mt-3 ${KELAS_PESAN[jenis]}`;
 }
 
 // ---- Lihat / sembunyikan kata sandi ----
@@ -87,9 +87,10 @@ const sampai = Number(form.dataset.sampai) || 0;
 if (sampai > Date.now()) {
   const tick = () => {
     const sisa = Math.ceil((sampai - Date.now()) / 1000);
+    // Hitung mundur hanya di tombol: pesan (role=alert) tidak diganti tiap detik supaya
+    // pembaca layar tidak mengumumkannya berulang-ulang
     if (sisa > 0) {
       tombol.textContent = `Tunggu ${sisa} detik`;
-      tampilPesan(`Terlalu banyak percobaan gagal. Coba lagi dalam ${sisa} detik.`, 'kunci');
       return;
     }
     clearInterval(timer);

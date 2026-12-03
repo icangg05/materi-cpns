@@ -6,6 +6,9 @@
 @source "../../server";
 @source "../../public/assets/js";
 
+/* Layar pendek (laptop dengan zoom, HP mendatar): halaman masuk dipadatkan agar tetap muat satu layar */
+@custom-variant pendek (@media (max-height: 720px));
+
 /* Palet diambil dari seragam PNS: biru batik Korpri, emas lambang Korpri, khaki PDH. */
 @theme {
   /* Sudut tipis di seluruh situs: pakai `rounded` (2px). `rounded-full` hanya untuk titik kecil.
