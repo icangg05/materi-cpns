@@ -110,11 +110,13 @@ export function subbab(req, res) {
   const nSoal = s.soal?.length || 0;
   // Id judul bagian disiapkan dulu: daftar bagian di sidebar dirender sebelum isi materi
   const ctx = petaJudul(s.konten);
-  // "ket" di JSON menimpa keterangan otomatis (mis. Drive tidak bisa dibedakan video/PDF dari URL-nya)
-  const referensi = (s.referensi || []).filter((r) => r?.url).map((r) => {
-    const info = infoTautan(r.url);
-    return { ...r, info: r.ket ? { ...info, ket: r.ket } : info };
-  });
+  // "video": true di JSON menandai video Google Drive (dari URL Drive, video dan PDF tidak bisa dibedakan)
+  const referensi = (s.referensi || []).filter((r) => r?.url).map((r) => ({ ...r, info: infoTautan(r.url, { video: r.video }) }));
+  // Tombol cepat di bawah judul: satu per jenis tombol (YouTube, Google Drive, video Google Drive), labelnya tak kembar
+  const tombolCepat = [];
+  for (const j of ['youtube', 'drive']) {
+    for (const r of referensi) if (r.info.jenis === j && !tombolCepat.some((t) => t.info.aksi === r.info.aksi)) tombolCepat.push(r);
+  }
   const judulBagian = [...ctx.headings];
   if (referensi.length) judulBagian.push({ id: 'referensi', text: 'Referensi Materi' });
   if (nSoal) judulBagian.push({ id: 'latihan', text: `Latihan Soal (${nSoal})` });
@@ -132,8 +134,7 @@ export function subbab(req, res) {
     ctx,
     judulBagian,
     referensi,
-    // Tombol cepat di bawah judul: satu per jenis sumber (YouTube, Google Drive)
-    tombolCepat: ['youtube', 'drive'].map((j) => referensi.find((r) => r.info.jenis === j)).filter(Boolean),
+    tombolCepat,
     poin,
     prev: urutan[idx - 1] || null,
     next: urutan[idx + 1] || null,

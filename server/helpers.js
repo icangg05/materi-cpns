@@ -203,8 +203,9 @@ export function ikonDrive(cls = 'h-5 w-5') {
 /**
  * Kenali sumber tautan referensi agar tombolnya bisa memakai gaya sumbernya.
  * @returns {{jenis:'youtube'|'drive'|'lain', sumber:string, ket:string, aksi:string, idVideo?:string}}
+ * `video`: tandai tautan Drive sebagai video (tidak terlihat dari URL-nya).
  */
-export function infoTautan(alamat) {
+export function infoTautan(alamat, { video = false } = {}) {
   let u;
   try {
     u = new URL(alamat);
@@ -220,6 +221,7 @@ export function infoTautan(alamat) {
   }
   if (host === 'drive.google.com' || host === 'docs.google.com') {
     const p = u.pathname;
+    if (video) return { jenis: 'drive', sumber: 'Google Drive', ket: 'Video Google Drive', aksi: 'Tonton di Google Drive' };
     const ket = /\/folders\//.test(p) ? 'Folder Google Drive'
       : /^\/document\//.test(p) ? 'Google Dokumen'
       : /^\/spreadsheets\//.test(p) ? 'Google Spreadsheet'
