@@ -1,8 +1,8 @@
 <% layout('./layout', { halaman: 'beranda', kelasBody: 'flex min-h-screen flex-col bg-slate-50 font-sans text-[15.3px] text-slate-800 antialiased' }) %>
 <a href="#konten" class="sr-only z-50 rounded bg-korpri-700 px-4 py-2 font-bold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Lewati ke konten</a>
 
-<%/* Tanpa tombol Kisi-Kisi di header: beranda sudah punya kartu Kisi-Kisi sendiri */%>
-<%~ include('./partials/header', { aktif: 'beranda' }) %>
+<%/* Tombol Kisi-Kisi di header sama seperti halaman lain (membuka tab subtes pertama), selain kartu Kisi-Kisi di bawah */%>
+<%~ include('./partials/header', { aktif: 'beranda', tombolKisi: true, kisiSubtes: it.kisi.subtes[0].id }) %>
 
 <main id="konten" class="flex-1">
   <section class="bg-batik text-white">
