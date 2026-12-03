@@ -95,6 +95,12 @@
     cursor: pointer;
   }
 
+  /* Tombol mata bawaan Edge disembunyikan: halaman masuk punya tombol lihat/sembunyikan sendiri */
+  input::-ms-reveal,
+  input::-ms-clear {
+    display: none;
+  }
+
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;

@@ -1,10 +1,12 @@
-// Halaman masuk. Form tetap jalan tanpa file ini; di sini hanya: status "Memeriksa…" saat dikirim,
-// hitung mundur saat dikunci, dan membawa #bagian dari tautan lama melewati proses masuk.
+// Halaman masuk. Form tetap jalan tanpa file ini; di sini hanya: tombol lihat/sembunyikan sandi,
+// status "Memeriksa…" (tombol redup & nonaktif) saat dikirim, hitung mundur saat dikunci, dan
+// membawa #bagian dari tautan lama melewati proses masuk.
 const form = document.getElementById('form-masuk');
 const nama = form.elements.nama;
 const sandi = form.elements.sandi;
 const ingat = form.elements.ingat;
 const tombol = document.getElementById('masuk-tombol');
+const lihat = document.getElementById('masuk-lihat');
 const pesan = document.getElementById('masuk-pesan');
 
 const KELAS_PESAN = {
@@ -21,12 +23,34 @@ function tampilPesan(teks, jenis) {
   pesan.className = `mt-4 rounded px-3 py-2 text-sm ${KELAS_PESAN[jenis]}`;
 }
 
+// ---- Lihat / sembunyikan kata sandi ----
+function tampilSandi(tampil) {
+  sandi.type = tampil ? 'text' : 'password';
+  lihat.setAttribute('aria-pressed', String(tampil));
+  lihat.setAttribute('aria-label', tampil ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+  lihat.querySelector('[data-ikon="lihat"]').hidden = tampil;
+  lihat.querySelector('[data-ikon="sembunyi"]').hidden = !tampil;
+}
+lihat.hidden = false;
+lihat.addEventListener('click', () => {
+  tampilSandi(sandi.type === 'password');
+  // Kursor tetap di akhir isian supaya bisa langsung lanjut mengetik
+  if (!sandi.disabled) {
+    sandi.focus();
+    sandi.setSelectionRange(sandi.value.length, sandi.value.length);
+  }
+});
+
 // Tautan lama (mis. subtes.html?id=twk#pancasila/sila-1): hash tidak dikirim ke server, jadi ditambahkan di sini
 if (location.hash && !form.elements.lanjut.value.includes('#')) form.elements.lanjut.value += location.hash;
 
 function setMemeriksa(aktif) {
+  // Isian cukup readOnly (yang disabled tidak ikut terkirim); tombol dinonaktifkan agar redup
+  // dan tidak bisa diklik dua kali selama server memeriksa
   nama.readOnly = aktif;
   sandi.readOnly = aktif;
+  tombol.disabled = aktif;
+  lihat.disabled = aktif;
   tombol.style.cursor = aktif ? 'progress' : '';
   if (aktif) {
     tombol.setAttribute('aria-busy', 'true');
@@ -46,6 +70,8 @@ form.addEventListener('submit', (e) => {
     return;
   }
   form.dataset.mengirim = '1';
+  // Sandi disembunyikan lagi, supaya tidak terlihat bila halaman ini dibuka kembali lewat tombol Kembali
+  tampilSandi(false);
   setMemeriksa(true);
 });
 
@@ -67,7 +93,7 @@ if (sampai > Date.now()) {
       return;
     }
     clearInterval(timer);
-    [nama, sandi, ingat, tombol].forEach((el) => (el.disabled = false));
+    [nama, sandi, ingat, tombol, lihat].forEach((el) => (el.disabled = false));
     tombol.textContent = 'Masuk';
     tampilPesan('Silakan coba lagi.', 'info');
     (nama.value ? sandi : nama).focus();
