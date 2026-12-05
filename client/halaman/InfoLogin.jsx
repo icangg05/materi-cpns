@@ -232,7 +232,7 @@ export default function InfoLogin() {
       <main className="flex-1 px-4 pb-14 pt-8 sm:px-6 sm:pb-20 sm:pt-12">
         <div className="mx-auto max-w-5xl">
           <h1 tabIndex={-1} className="text-[1.8rem] font-extrabold leading-tight tracking-tight focus:outline-hidden sm:text-4xl/10">Riwayat <span className="text-emas-300">Masuk</span></h1>
-          <p className="mt-2 max-w-xl text-base text-korpri-100 sm:text-lg">Siapa yang masih login, di perangkat apa, dan kapan terakhir membuka aplikasi. Satu akun hanya bisa masuk di satu perangkat; login baru mengeluarkan perangkat sebelumnya.</p>
+          <p className="mt-2 max-w-xl text-base text-korpri-100 sm:text-lg">Siapa yang masih login, di perangkat apa, dan kapan terakhir membuka aplikasi.</p>
           {!tersedia && (
             <p className="mt-6 flex max-w-xl items-start gap-2 rounded-xl bg-amber-300/15 px-4 py-3 text-sm text-amber-100 ring-1 ring-amber-200/35">
               <Ikon n="penting" className="mt-0.5 h-4 w-4 shrink-0" />
