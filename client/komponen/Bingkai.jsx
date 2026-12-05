@@ -51,17 +51,19 @@ function useMenuBergerak(aktif) {
   return tampil;
 }
 
-// Gaya bersama header & bar bawah: pil kaca biru korpri-800 yang mengambang; menu aktif pil putih,
-// menu lain lingkaran/pil tembus pandang bergaris putih tipis
-const KACA = 'rounded-full bg-korpri-800/90 shadow-[0_12px_32px_-8px_rgb(14_30_54/0.55)] ring-1 ring-white/15 backdrop-blur-md';
+// Gaya bersama header & bar bawah: pil kaca biru tua korpri-950 yang mengambang; menu aktif pil putih,
+// menu lain lingkaran/pil tembus pandang bergaris putih tipis. Sengaja lebih gelap dari batik hero
+// (korpri-800) dan bergaris putih + kilap tipis di tepi atas, supaya pil tidak menyatu dengan latar biru
+// di belakangnya.
+const KACA = 'rounded-full bg-korpri-950/85 shadow-[0_12px_32px_-8px_rgb(5_12_25/0.6),inset_0_1px_0_rgb(255_255_255/0.12)] ring-1 ring-white/25 backdrop-blur-md';
 const GERAK = 'duration-300 ease-out motion-reduce:transition-none';
-const FOKUS_GELAP = 'focus:outline-hidden focus-visible:ring-2 focus-visible:ring-emas-300 focus-visible:ring-offset-2 focus-visible:ring-offset-korpri-800';
+const FOKUS_GELAP = 'focus:outline-hidden focus-visible:ring-2 focus-visible:ring-emas-300 focus-visible:ring-offset-2 focus-visible:ring-offset-korpri-950';
 const PIL_AKTIF = 'bg-white text-korpri-700 shadow-[0_6px_16px_-6px_rgb(0_0_0/0.45)]';
 const PIL_DIAM = 'bg-white/10 text-korpri-100 ring-1 ring-inset ring-white/15 hover:bg-white/20 hover:text-white active:bg-white/25';
 
 /**
  * Navigasi bawah di HP (di bawah md), seperti aplikasi: Beranda, tiga subtes, dan Kisi-Kisi.
- * Pil kaca biru korpri-800 yang mengambang di atas halaman. Menu tidak aktif berupa lingkaran ikon
+ * Pil kaca biru tua korpri-950 yang mengambang di atas halaman. Menu tidak aktif berupa lingkaran ikon
  * (nama lengkap di aria-label); menu aktif melebar jadi pil putih berisi ikon + nama menu, dengan
  * transisi lebar (flex-grow), warna, dan label yang memudar masuk (dimatikan bila gerak dikurangi).
  * Di layar md ke atas menu yang sama ada di header. Ruang bar (pil 3.5rem + jarak 0.75rem dari
@@ -174,24 +176,45 @@ function MenuAkun({ pengguna }) {
 /**
  * Header menyingkir saat halaman digulir ke bawah (ruang baca lebih luas) dan kembali saat digulir
  * ke atas. Tetap tampil di dekat puncak halaman, saat menu akun terbuka, dan saat fokus keyboard ada
- * di dalamnya. Gerak kecil (< 8px) diabaikan agar tidak berkedip saat jari bergetar.
+ * di dalamnya.
+ *
+ * Yang dihitung jarak tempuh searah: menyingkir setelah turun 12px, tetapi baru kembali setelah naik
+ * terus-menerus 72px. Gulir HP yang turun sedikit-sedikit (tiap usapan jari ada sentakan kecil ke atas)
+ * jadi tidak membuat header muncul-hilang. Posisi di luar batas halaman (pantulan karet di puncak atau
+ * dasar halaman iPhone) dipotong ke batasnya, jadi pantulan juga tidak dihitung.
  */
+const AMBANG_TURUN = 12;
+const AMBANG_NAIK = 72;
 function useSembunyiSaatGulir(ref) {
   const [sembunyi, setSembunyi] = useState(false);
   useEffect(() => {
-    let patokan = scrollY;
+    const posisi = () => Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight));
+    let lalu = posisi();
+    let arah = 0; // 1 turun, -1 naik
+    let jarak = 0; // jarak tempuh searah arah sekarang
     let jadwal = 0;
     const periksa = () => {
       jadwal = 0;
-      const y = scrollY;
-      const h = ref.current;
+      const y = posisi();
+      const dy = y - lalu;
+      lalu = y;
       // Fokus keyboard (bukan sisa klik/fokus yang dikembalikan dialog) atau menu akun yang terbuka
-      const tahan = h?.querySelector(':focus-visible, details[open]');
-      if (y < 80 || tahan) setSembunyi(false);
-      else if (y > patokan + 8) setSembunyi(true);
-      else if (y < patokan - 8) setSembunyi(false);
-      else return;
-      patokan = y;
+      const tahan = ref.current?.querySelector(':focus-visible, details[open]');
+      if (y < 80 || tahan) {
+        setSembunyi(false);
+        arah = 0;
+        jarak = 0;
+        return;
+      }
+      if (!dy) return;
+      const a = dy > 0 ? 1 : -1;
+      if (a !== arah) {
+        arah = a;
+        jarak = 0;
+      }
+      jarak += Math.abs(dy);
+      if (arah > 0 && jarak >= AMBANG_TURUN) setSembunyi(true);
+      else if (arah < 0 && jarak >= AMBANG_NAIK) setSembunyi(false);
     };
     const saatGulir = () => {
       if (!jadwal) jadwal = requestAnimationFrame(periksa);

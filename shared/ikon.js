@@ -32,6 +32,8 @@ export const PATH_IKON = {
   lokasi: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
   // Dokumen PDF di beranda (shared/dokumen.js)
   dokumen: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/>',
+  // Referensi subtes (rak buku: kumpulan video dan bacaan)
+  pustaka: '<path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/>',
   // Materi khusus (di luar poin kisi-kisi)
   bintang: '<path d="m12 3 2.8 5.6 6.2.9-4.5 4.4 1.1 6.1L12 17.1 6.4 20l1.1-6.1L3 9.5l6.2-.9z"/>',
   // Navigasi bawah HP (hanya ikon): Beranda, TWK (wawasan kebangsaan → bendera), TIU (intelegensia

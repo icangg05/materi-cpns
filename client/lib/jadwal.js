@@ -18,6 +18,14 @@ export function hariIniISO() {
 const dd = (d) => String(d.getUTCDate()).padStart(2, '0');
 export const tgl = (d, tahun = true) => `${dd(d)} ${BULAN[d.getUTCMonth()]}${tahun ? ` ${d.getUTCFullYear()}` : ''}`;
 
+/** Untuk ubin tanggal dan judul kelompok bulan di modal jadwal: "02", "Feb", "Februari 2027". */
+export const tglAngka = dd;
+export const bulanPendek = (d) => BULAN[d.getUTCMonth()].slice(0, 3);
+export const bulanTahun = (d) => `${BULAN[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+
+/** Lama tahap dalam hari, termasuk hari pertama dan terakhir. */
+export const lamaHari = (a, b) => Math.round((b - a) / HARI_MS) + 1;
+
 /**
  * Rentang tanggal gaya pengumuman: "05 s.d. 08 Januari 2027", "27 November 2026 s.d. 04 Januari 2027".
  * Hasilnya potongan berurutan; potongan berbentuk {utuh} tidak boleh terpotong baris (sel tabel sempit).

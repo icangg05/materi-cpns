@@ -5,7 +5,7 @@ import * as auth from './auth.js';
 import { tersedia as riwayatTersedia } from './sesi.js';
 import { render } from './views.js';
 import { SITUS } from './config.js';
-import { ringkasMateri } from '../shared/materi.js';
+import { ringkasMateri, kumpulkanReferensi } from '../shared/materi.js';
 
 const DESKRIPSI = 'Rangkuman materi, latihan soal dengan pembahasan, dan jadwal SKD CPNS 2026 untuk TWK, TIU, dan TKP sesuai kisi-kisi.';
 
@@ -74,6 +74,13 @@ export function subbab(req, res) {
   res.json(s);
 }
 
+/** GET /data/referensi/:id: semua tautan referensi satu subtes (tanpa duplikat), untuk halaman Referensi. */
+export function referensi(req, res) {
+  const m = data.materiSubtes(req.params.id);
+  if (!m) return res.status(404).json({ pesan: 'Subtes tidak ditemukan.' });
+  res.json({ referensi: kumpulkanReferensi(m) });
+}
+
 /** Nama halaman yang mudah dibaca dari path aplikasi, mis. "TWK › Pancasila › Sila ke-1". */
 function namaHalaman(hal) {
   if (hal === '/') return 'Beranda';
@@ -82,6 +89,7 @@ function namaHalaman(hal) {
   const st = id && data.kisiKisi().subtes.find((x) => x.id === id.toLowerCase());
   if (!st) return 'Halaman lain';
   if (!bab) return `Ringkasan ${st.kode}`;
+  if (bab === 'referensi' && !sub) return `Referensi ${st.kode}`;
   let m = null;
   try {
     m = data.materiSubtes(st.id);

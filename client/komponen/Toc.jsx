@@ -24,12 +24,13 @@ const ubinKhusus = (
 
 /**
  * @param {object} p
- * @param {string} p.aktifKey   'ringkasan' | "<bab>/<subbab>"
+ * @param {string} p.aktifKey   'ringkasan' | 'referensi' | "<bab>/<subbab>"
+ * @param {{video: number, teks: number}} [p.referensi] jumlah referensi (menu Referensi tampil bila ada)
  * @param {Record<string, boolean>} p.buka  kunci bab (id) / poin ("poin:<id>") → terbuka
  * @param {(kunci: string, summary: HTMLElement) => void} p.onUbah
  * @param {boolean} p.langsung  buka-tutup tanpa animasi (perubahan otomatis saat pindah subbab)
  */
-export function Toc({ subtes, struktur, aktifKey, buka, onUbah, langsung }) {
+export function Toc({ subtes, struktur, aktifKey, buka, onUbah, langsung, referensi }) {
   const ringkasanOn = aktifKey === 'ringkasan';
   const babAktif = aktifKey.includes('/') ? aktifKey.split('/')[0] : '';
   const ringkasan = (k) => (e) => {
@@ -118,6 +119,13 @@ export function Toc({ subtes, struktur, aktifKey, buka, onUbah, langsung }) {
           <span className="grid w-6 shrink-0 place-items-center"><Ikon n="rumah" className="h-4 w-4" /></span>
           Ringkasan {subtes.kode}
         </Link>
+        {(referensi?.video || referensi?.teks) > 0 && (
+          <Link to={url.referensi(subtes.id)} aria-current={aktifKey === 'referensi' ? 'page' : undefined} className={`mt-px flex min-h-10 items-center gap-2 rounded-lg px-3 py-1.5 font-semibold transition lg:min-h-9 ${aktifKey === 'referensi' ? 'bg-korpri-700 text-white' : 'text-slate-700 hover:bg-slate-100'}`}>
+            <span className="grid w-6 shrink-0 place-items-center"><Ikon n="pustaka" className="h-4 w-4" /></span>
+            <span className="min-w-0 flex-1">Referensi {subtes.kode}</span>
+            <span className={`shrink-0 text-xs font-normal ${aktifKey === 'referensi' ? 'text-korpri-100' : 'text-slate-600'}`}>{referensi.video + referensi.teks}</span>
+          </Link>
+        )}
       </div>
       {struktur.poin.map((p) => (
         <div key={p.topik.id} className="py-1">

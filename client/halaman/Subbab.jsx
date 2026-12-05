@@ -1,6 +1,6 @@
 // Satu subbab: judul, chip (kisi-kisi, referensi, jumlah soal), isi materi, referensi, latihan soal,
 // dan navigasi Sebelumnya/Berikutnya. Isinya dari loader (data.js → muatSubbab).
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Link, useLoaderData, useParams } from 'react-router';
 import { Ikon, IkonYouTube, IkonDrive } from '../komponen/Ikon.jsx';
 import { Bloks } from '../komponen/Blok.jsx';
@@ -8,6 +8,7 @@ import { Latihan } from '../komponen/Latihan.jsx';
 import { IsiHalaman } from '../komponen/IsiHalaman.jsx';
 import { useBukaKisi } from '../komponen/KisiDialog.jsx';
 import { useSubtes, Ringkasan } from './Subtes.jsx';
+import { KartuReferensi } from '../komponen/KartuReferensi.jsx';
 import { siapkanSubbab } from '../data.js';
 import { useJudul, SITUS } from '../lib/halaman.js';
 import { siapkanJudul } from '../lib/teks.js';
@@ -16,7 +17,6 @@ import { url, adaIsi } from '../../shared/materi.js';
 
 const BARU = <span className="sr-only"> (membuka tab baru)</span>;
 const FOKUS = 'focus:outline-hidden focus-visible:ring-4';
-const KARTU = `group flex rounded-xl border border-slate-300 bg-white shadow-xs transition hover:border-korpri-300 hover:bg-slate-50 ${FOKUS} focus-visible:ring-korpri-200`;
 
 /** Tombol referensi: tampilannya mengikuti sumbernya (YouTube merah, Google Drive putih + logo). */
 function TombolSumber({ r }) {
@@ -29,44 +29,6 @@ function TombolSumber({ r }) {
     return <a href={r.url} target="_blank" rel="noopener noreferrer" className={`${dasar} border border-[#c4c7c5] bg-white text-[#1f1f1f] hover:bg-[#f1f4f9] focus-visible:ring-[#d3e3fd]`}><IkonDrive className="h-4 w-[1.1rem] shrink-0" />{aksi}{BARU}</a>;
   }
   return <a href={r.url} target="_blank" rel="noopener noreferrer" className={`${dasar} bg-white text-korpri-800 ring-1 ring-korpri-300 hover:bg-korpri-50 focus-visible:ring-korpri-200`}><Ikon n="luar" className="h-4 w-4 shrink-0" />{aksi}{BARU}</a>;
-}
-
-/** Kartu referensi. Video YouTube bergaya daftar video: thumbnail 16:9 di kiri, judul + sumber di kanan. */
-function KartuReferensi({ r }) {
-  const { jenis, ket, idVideo } = r.info;
-  const [thumb, setThumb] = useState(true);
-  if (jenis === 'youtube' && idVideo) {
-    return (
-      <a href={r.url} target="_blank" rel="noopener noreferrer" className={`${KARTU} items-start gap-3 p-2.5`}>
-        <span className="relative aspect-video w-36 shrink-0 overflow-hidden rounded-lg bg-[#0f0f0f] sm:w-44">
-          {/* Gagal dimuat (offline/diblokir): sisakan kotak gelap + logo */}
-          {thumb && <img src={`https://i.ytimg.com/vi_webp/${idVideo}/mqdefault.webp`} alt="" width="320" height="180" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setThumb(false)} className="absolute inset-0 h-full w-full object-cover" />}
-          <span className="absolute inset-0 grid place-items-center"><IkonYouTube className="h-6 w-[2.1rem] opacity-90 transition group-hover:opacity-100" /></span>
-        </span>
-        <span className="min-w-0 flex-1 py-0.5">
-          <span className="line-clamp-3 font-display font-bold leading-snug text-slate-900">{r.judul || r.url}</span>
-          <span className="mt-1.5 flex items-center gap-1.5 text-sm text-slate-600"><IkonYouTube className="h-3 w-[1.05rem] shrink-0" /> YouTube <Ikon n="luar" className="h-3.5 w-3.5 shrink-0 text-slate-500" />{BARU}</span>
-        </span>
-      </a>
-    );
-  }
-  const ikon = jenis === 'youtube' ? (
-    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-slate-200 bg-white"><IkonYouTube className="h-5 w-7" /></span>
-  ) : jenis === 'drive' ? (
-    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-slate-200 bg-white"><IkonDrive className="h-6 w-6" /></span>
-  ) : (
-    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-korpri-50 text-korpri-700"><Ikon n="luar" className="h-5 w-5" /></span>
-  );
-  return (
-    <a href={r.url} target="_blank" rel="noopener noreferrer" className={`${KARTU} min-h-[64px] items-center gap-3 px-3 py-2.5`}>
-      {ikon}
-      <span className="min-w-0 flex-1">
-        <span className="block font-display font-bold leading-snug text-slate-900">{r.judul || r.url}</span>
-        <span className="mt-0.5 block text-sm text-slate-600">{ket}{BARU}</span>
-      </span>
-      <Ikon n="luar" className="h-4 w-4 shrink-0 text-slate-500" />
-    </a>
-  );
 }
 
 /** Kartu Sebelumnya/Berikutnya. Pindah bab disebutkan, supaya tidak diam-diam menyeberang ke materi lain. */

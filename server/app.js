@@ -221,6 +221,7 @@ app.use(async (req, res, next) => {
 // ---------- Data untuk aplikasi React ----------
 app.get('/data/awal', api.awal);
 app.get('/data/subbab/:id/:bab/:sub', api.subbab);
+app.get('/data/referensi/:id', api.referensi);
 app.use('/data', (req, res) => res.status(404).json({ pesan: 'Data tidak ditemukan.' }));
 
 // ---------- Halaman (kerangka SPA; isinya dirender client/main.jsx) ----------

@@ -21,11 +21,50 @@ export function statsMateri(materi) {
 }
 
 /**
+ * Jenis tautan referensi untuk halaman Referensi: `video` (YouTube, atau Google Drive bertanda
+ * "video": true) atau `teks` (PDF, dokumen, dan tautan bacaan lain).
+ */
+export function jenisReferensi(r) {
+  if (r?.video) return 'video';
+  try {
+    const host = new URL(r.url).hostname.replace(/^(www|m)\./, '');
+    if (/(^|\.)youtube\.com$|^youtu\.be$|^youtube-nocookie\.com$/.test(host)) return 'video';
+  } catch {
+    // URL tidak valid: anggap bacaan
+  }
+  return 'teks';
+}
+
+/**
+ * Referensi semua subbab satu subtes tanpa duplikat: satu tautan (URL sama) cukup sekali, dengan
+ * daftar subbab yang memakainya (`di`: kunci "<bab>/<subbab>"). Urutan mengikuti file materi.
+ * @returns {Array<{judul: string, url: string, video?: boolean, jenis: 'video'|'teks', di: string[]}>}
+ */
+export function kumpulkanReferensi(materi) {
+  const peta = new Map();
+  for (const b of materi?.bab || []) {
+    for (const s of b.subbab || []) {
+      for (const r of s.referensi || []) {
+        if (!r?.url) continue;
+        let e = peta.get(r.url);
+        if (!e) peta.set(r.url, (e = { judul: r.judul || '', url: r.url, ...(r.video ? { video: true } : {}), jenis: jenisReferensi(r), di: [] }));
+        const k = `${b.id}/${s.id}`;
+        if (!e.di.includes(k)) e.di.push(k);
+      }
+    }
+  }
+  return [...peta.values()];
+}
+
+/**
  * Materi tanpa isi (rangkuman, soal, referensi): cukup untuk daftar materi, kisi-kisi, ringkasan
  * subtes, dan navigasi Sebelumnya/Berikutnya. Isi satu subbab diambil terpisah (/data/subbab/...).
+ * `referensi`: jumlah tautan referensi unik per jenis (isi daftarnya lewat /data/referensi/...).
  */
 export function ringkasMateri(materi) {
+  const ref = kumpulkanReferensi(materi);
   return {
+    referensi: { video: ref.filter((r) => r.jenis === 'video').length, teks: ref.filter((r) => r.jenis === 'teks').length },
     bab: (materi?.bab || []).map((b) => ({
       id: b.id,
       judul: b.judul,
@@ -82,6 +121,7 @@ export const url = {
   subtes: (id) => `/subtes/${enc(id)}`,
   subbab: (id, bab, sub) => `/subtes/${enc(id)}/${enc(bab)}/${enc(sub)}`,
   bab: (id, bab) => `/subtes/${enc(id)}#bab-${enc(bab)}`,
+  referensi: (id) => `/subtes/${enc(id)}/referensi`,
   poin: (id, topik) => `/subtes/${enc(id)}#poin-${enc(topik)}`,
 };
 

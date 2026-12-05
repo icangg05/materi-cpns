@@ -86,5 +86,17 @@ export function siapkanSubbab(id, bab, sub) {
   ambilSubbab(id, bab, sub).catch(() => {});
 }
 
+/**
+ * Loader halaman Referensi satu subtes (/subtes/:id/referensi). Subtes yang tidak ada atau belum
+ * punya referensi tidak diminta ke server.
+ */
+export async function muatReferensi({ params, request }) {
+  const awal = await denganSesi(ambilAwal(), request);
+  const m = awal.materi[params.id];
+  if (!m || m.gagal || !(m.referensi?.video || m.referensi?.teks)) return { referensi: [] };
+  const enc = encodeURIComponent;
+  return denganSesi(simpanJanji(cache, `referensi:${params.id}`, () => ambil(`/data/referensi/${enc(params.id)}`)), request);
+}
+
 /** Loader riwayat masuk (/info-login); tidak butuh sesi. Selalu diambil baru. */
 export const muatInfoLogin = () => ambil('/data/info-login');

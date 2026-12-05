@@ -4,12 +4,13 @@
 import { createRoot } from 'react-dom/client';
 import { createBrowserRouter } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
-import { muatAwal, muatSubbab, muatInfoLogin } from './data.js';
+import { muatAwal, muatSubbab, muatReferensi, muatInfoLogin } from './data.js';
 import { mulaiPwa } from './lib/pwa.js';
 import { Kerangka, Akar, TidakDitemukan, KotakGalat, GalatAkar } from './halaman/Akar.jsx';
 import Beranda from './halaman/Beranda.jsx';
 import SubtesLayout, { Ringkasan, BabAlih } from './halaman/Subtes.jsx';
 import Subbab from './halaman/Subbab.jsx';
+import Referensi from './halaman/Referensi.jsx';
 import InfoLogin from './halaman/InfoLogin.jsx';
 
 // Sisa situs statis lama (sesi, kunci, kerangka muat di localStorage) tidak dipakai lagi
@@ -44,6 +45,8 @@ const router = createBrowserRouter([
             Component: SubtesLayout,
             children: [
               { index: true, Component: Ringkasan },
+              // Segmen tetap "referensi" didahulukan router di atas :bab (tidak ada bab ber-id itu)
+              { path: 'referensi', loader: muatReferensi, Component: Referensi, errorElement: <KotakGalat /> },
               { path: ':bab', Component: BabAlih },
               { path: ':bab/:sub', loader: muatSubbab, Component: Subbab, errorElement: <KotakGalat /> },
             ],

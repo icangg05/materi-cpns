@@ -90,7 +90,9 @@ function TataLetakSubtes({ subtes }) {
   const b = params.bab ? (m?.bab || []).find((x) => x.id === params.bab) : null;
   const s = b && params.sub ? (b.subbab || []).find((x) => x.id === params.sub) : null;
   const tidakDitemukan = Boolean(params.bab) && (params.sub ? !s : !b);
-  const aktifKey = s ? `${b.id}/${s.id}` : 'ringkasan';
+  // /subtes/<id>/referensi (rute tetap, bukan :bab)
+  const diReferensi = useLocation().pathname.replace(/\/+$/, '') === url.referensi(subtes.id);
+  const aktifKey = s ? `${b.id}/${s.id}` : diReferensi ? 'referensi' : 'ringkasan';
   const poin = s ? struktur.info(b)?.poin || null : null;
   const kisiTopik = poin?.topik.id || '';
 
@@ -196,8 +198,8 @@ function TataLetakSubtes({ subtes }) {
   }, []);
 
   const konteks = { subtes, materi: m, gagal, struktur, urutan, pertamaIsi, adaBab, b, s, poin, tidakDitemukan };
-  const tocProps = { subtes, struktur, aktifKey, buka, onUbah: ubahToc, langsung };
-  const jejak = s ? [{ label: b.judul, href: url.bab(subtes.id, b.id) }, { label: s.judul }] : [];
+  const tocProps = { subtes, struktur, aktifKey, buka, onUbah: ubahToc, langsung, referensi: m?.referensi };
+  const jejak = s ? [{ label: b.judul, href: url.bab(subtes.id, b.id) }, { label: s.judul }] : diReferensi ? [{ label: 'Referensi' }] : [];
 
   return (
     <div className="min-h-screen">
@@ -526,6 +528,22 @@ export function Ringkasan() {
           </Link>
         )}
       </header>
+      {/* Halaman khusus semua referensi subtes ini (video dan PDF/teks dipisah), bila ada */}
+      {(materi?.referensi?.video || 0) + (materi?.referensi?.teks || 0) > 0 && (
+        <Link to={url.referensi(subtes.id)} className="group mb-8 flex items-center gap-4 rounded-2xl border border-slate-300 bg-white p-4 shadow-xs transition hover:border-korpri-300 hover:shadow-md focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-200 sm:p-5">
+          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-korpri-50 text-korpri-700 ring-1 ring-inset ring-korpri-200" aria-hidden="true">
+            <Ikon n="pustaka" className="h-6 w-6" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-display text-base font-bold leading-snug text-slate-900">Semua referensi {subtes.kode}</span>
+            <span className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-sm text-slate-700">
+              <span className="inline-flex items-center gap-1.5"><Ikon n="video" className="h-4 w-4 shrink-0 text-korpri-600" />{materi.referensi.video} video</span>
+              <span className="inline-flex items-center gap-1.5"><Ikon n="dokumen" className="h-4 w-4 shrink-0 text-korpri-600" />{materi.referensi.teks} PDF &amp; teks</span>
+            </span>
+          </span>
+          <Ikon n="panahKanan" className="h-5 w-5 shrink-0 text-korpri-700 transition-transform group-hover:translate-x-0.5" />
+        </Link>
+      )}
       {adaBab ? (
         <div>
           <div className="mb-2 flex items-center justify-between gap-3">
