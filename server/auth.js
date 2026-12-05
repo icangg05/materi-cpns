@@ -146,6 +146,8 @@ export async function cekSesi(req) {
 export async function catatAkses(p, hal) {
   const jalur = String(hal || '').split(/[?#]/)[0].slice(0, 200);
   if (!/^\/[\w\-./%]*$/.test(jalur)) return;
+  // Halaman riwayat masuk bukan aktivitas belajar: jangan dihitung sebagai membuka aplikasi
+  if (jalur === '/info-login') return;
   await sesi.catatAkses(p.id, p.sid, jalur);
 }
 

@@ -32,38 +32,62 @@ const NAV = [
   { id: 'tkp', label: 'TKP', nama: 'TKP: Tes Karakteristik Pribadi', href: url.subtes('tkp'), ikon: 'hatiTangan' },
 ];
 
+// Menu aktif yang terakhir digambar bar bawah. Tiap halaman memasang Header (dan bar ini) sendiri,
+// jadi bar yang baru dimulai dari menu lama lalu bergeser ke menu baru: animasi pindah menu.
+let aktifTerakhir = null;
+
 /**
  * Navigasi bawah di HP (di bawah md), seperti aplikasi: Beranda, tiga subtes, dan Kisi-Kisi.
  * Pil kaca biru korpri-800 yang mengambang di atas halaman. Menu tidak aktif berupa lingkaran ikon
- * (nama lengkap di aria-label); menu aktif melebar jadi pil putih berisi ikon + nama menu.
+ * (nama lengkap di aria-label); menu aktif melebar jadi pil putih berisi ikon + nama menu, dengan
+ * transisi lebar (flex-grow), warna, dan label yang memudar masuk (dimatikan bila gerak dikurangi).
  * Di layar md ke atas menu yang sama ada di header. Ruang bar (pil 3.5rem + jarak 0.75rem dari
  * bawah + area aman iPhone) dicadangkan di bawah halaman lewat CSS (.nav-bawah di
  * src/css/app.css), dan tombol mengambang "Isi halaman" dinaikkan di atasnya.
  */
 function NavBawah({ aktif, onKisi }) {
+  // Yang digambar: mulai dari menu halaman sebelumnya, lalu satu frame kemudian ke menu halaman ini
+  const [tampil, setTampil] = useState(() => aktifTerakhir ?? aktif);
+  useEffect(() => {
+    aktifTerakhir = aktif;
+    if (tampil === aktif) return;
+    let id = requestAnimationFrame(() => {
+      id = requestAnimationFrame(() => setTampil(aktif));
+    });
+    return () => cancelAnimationFrame(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [aktif]);
+
   // Tinggi pil 3.5rem: tombol h-11 + padding p-1.5 (di bawah 360px: h-10 + p-2 agar label menu aktif
   // tetap muat), sama dengan --tinggi-nav-bawah di CSS
+  const gerak = 'duration-300 ease-out motion-reduce:transition-none';
   const fokus = 'focus:outline-hidden focus-visible:ring-2 focus-visible:ring-emas-300 focus-visible:ring-offset-2 focus-visible:ring-offset-korpri-800';
-  const bulat = `grid h-11 w-11 place-items-center max-[359px]:h-10 max-[359px]:w-10 rounded-full bg-white/10 text-korpri-100 ring-1 ring-inset ring-white/15 transition hover:bg-white/20 hover:text-white active:bg-white/25 ${fokus}`;
-  const pil = `flex h-11 w-full items-center justify-center gap-2 rounded-full bg-white px-4 max-[359px]:h-10 max-[359px]:gap-1.5 max-[359px]:px-3 font-display text-sm font-bold text-korpri-700 shadow-[0_6px_16px_-6px_rgb(0_0_0/0.45)] ${fokus}`;
-  const adaAktif = NAV.some((n) => n.id === aktif);
+  const tombol = (on) =>
+    `flex h-11 w-full items-center justify-center overflow-hidden rounded-full font-display text-sm font-bold transition-[background-color,color,box-shadow] max-[359px]:h-10 ${gerak} ${fokus} ${
+      on
+        ? 'bg-white px-3 text-korpri-700 shadow-[0_6px_16px_-6px_rgb(0_0_0/0.45)]'
+        : 'bg-white/10 text-korpri-100 ring-1 ring-inset ring-white/15 hover:bg-white/20 hover:text-white active:bg-white/25'
+    }`;
+  const sel = (on) => `min-w-0 shrink-0 basis-11 transition-[flex-grow] max-[359px]:basis-10 ${gerak} ${on ? 'grow' : 'grow-0'}`;
+  const adaAktif = NAV.some((n) => n.id === tampil);
   return (
-    <nav aria-label="Navigasi utama" className="nav-bawah no-print fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+0.75rem)] z-40 mx-auto max-w-sm rounded-full bg-korpri-800/90 p-1.5 max-[359px]:inset-x-2 max-[359px]:p-2 shadow-[0_12px_32px_-8px_rgb(14_30_54/0.55)] ring-1 ring-white/15 backdrop-blur-md md:hidden">
+    <nav aria-label="Navigasi utama" className="nav-bawah no-print fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+0.75rem)] z-40 mx-auto max-w-sm rounded-full bg-korpri-800/90 p-1.5 shadow-[0_12px_32px_-8px_rgb(14_30_54/0.55)] ring-1 ring-white/15 backdrop-blur-md max-[359px]:inset-x-2 max-[359px]:p-2 md:hidden">
       <ul role="list" className={`flex items-center gap-1.5 max-[359px]:gap-1 ${adaAktif ? '' : 'justify-between'}`}>
         {NAV.map((n) => {
-          const on = n.id === aktif;
+          const on = n.id === tampil;
           return (
-            <li key={n.id} className={on ? 'min-w-0 flex-1' : 'shrink-0'}>
-              <Link to={n.href} aria-label={n.nama} title={n.nama} aria-current={on ? 'page' : undefined} className={on ? pil : bulat}>
+            <li key={n.id} className={sel(on)}>
+              <Link to={n.href} aria-label={n.nama} title={n.nama} aria-current={n.id === aktif ? 'page' : undefined} className={tombol(on)}>
                 <Ikon n={n.ikon} className="h-[22px] w-[22px] shrink-0" />
-                {on && <span className="truncate">{n.label}</span>}
+                {/* Label selalu ada (agar bisa memudar masuk/keluar); nama aksesibel dari aria-label */}
+                <span aria-hidden="true" className={`label-nav overflow-hidden whitespace-nowrap transition-[max-width,margin,opacity] ${gerak} ${on ? 'ml-2 max-w-24 opacity-100 max-[359px]:ml-1.5' : 'ml-0 max-w-0 opacity-0'}`}>{n.label}</span>
               </Link>
             </li>
           );
         })}
-        <li className="shrink-0">
-          <button type="button" onClick={onKisi} aria-haspopup="dialog" aria-label="Kisi-Kisi SKD CPNS 2026" title="Kisi-Kisi SKD CPNS 2026" className={bulat}>
-            <Ikon n="papanKlip" className="h-[22px] w-[22px]" />
+        <li className={sel(false)}>
+          <button type="button" onClick={onKisi} aria-haspopup="dialog" aria-label="Kisi-Kisi SKD CPNS 2026" title="Kisi-Kisi SKD CPNS 2026" className={tombol(false)}>
+            <Ikon n="papanKlip" className="h-[22px] w-[22px] shrink-0" />
           </button>
         </li>
       </ul>
@@ -140,15 +164,58 @@ function MenuAkun({ pengguna }) {
  * @param {string} [p.kisiTopik]  poin kisi-kisi yang langsung dibuka
  * @param {() => void} [p.onDaftar] tampilkan tombol "Daftar Materi" (di bawah lg) yang membuka drawer
  */
+/**
+ * Header menyingkir saat halaman digulir ke bawah (ruang baca lebih luas) dan kembali saat digulir
+ * ke atas. Tetap tampil di dekat puncak halaman, saat menu akun terbuka, dan saat fokus keyboard ada
+ * di dalamnya. Gerak kecil (< 8px) diabaikan agar tidak berkedip saat jari bergetar.
+ */
+function useSembunyiSaatGulir(ref) {
+  const [sembunyi, setSembunyi] = useState(false);
+  useEffect(() => {
+    let patokan = scrollY;
+    let jadwal = 0;
+    const periksa = () => {
+      jadwal = 0;
+      const y = scrollY;
+      const h = ref.current;
+      // Fokus keyboard (bukan sisa klik/fokus yang dikembalikan dialog) atau menu akun yang terbuka
+      const tahan = h?.querySelector(':focus-visible, details[open]');
+      if (y < 80 || tahan) setSembunyi(false);
+      else if (y > patokan + 8) setSembunyi(true);
+      else if (y < patokan - 8) setSembunyi(false);
+      else return;
+      patokan = y;
+    };
+    const saatGulir = () => {
+      if (!jadwal) jadwal = requestAnimationFrame(periksa);
+    };
+    addEventListener('scroll', saatGulir, { passive: true });
+    return () => {
+      removeEventListener('scroll', saatGulir);
+      cancelAnimationFrame(jadwal);
+    };
+  }, [ref]);
+  return [sembunyi, setSembunyi];
+}
+
 export function Header({ aktif = '', kisiSubtes, kisiTopik = '', onDaftar }) {
   const { pengguna, kisi } = useAwal();
+  const refHeader = useRef(null);
+  const [sembunyi, setSembunyi] = useSembunyiSaatGulir(refHeader);
   const bukaKisi = useBukaKisi();
   const kisiAwal = () => bukaKisi(kisiSubtes || kisi.subtes[0].id, { topik: kisiTopik });
 
   return (
     <>
-      {/* HP: 56px dengan logo 36px supaya ruang baca lebih lega; md ke atas 64px */}
-      <header id="site-header" className="sticky top-0 z-40 border-b border-slate-200 bg-white">
+      {/* HP: 56px dengan logo 36px supaya ruang baca lebih lega; md ke atas 64px. Menyingkir ke atas
+          saat digulir ke bawah (useSembunyiSaatGulir); data-sembunyi dipakai CSS sidebar desktop. */}
+      <header
+        id="site-header"
+        ref={refHeader}
+        data-sembunyi={sembunyi ? '' : undefined}
+        onFocusCapture={() => setSembunyi(false)}
+        className={`sticky top-0 z-40 border-b border-slate-200 bg-white transition-transform duration-300 ease-out motion-reduce:transition-none ${sembunyi ? '-translate-y-full' : ''}`}
+      >
         <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 sm:gap-3 sm:px-6 md:h-16">
           <Link to="/" className="mr-auto flex items-center gap-2 rounded-lg focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400 md:gap-2.5" aria-label="Materi SKD CPNS 2026 — Beranda">
             <img src="/assets/img/logo-pns.webp" alt="" width="44" height="44" className="h-9 w-9 shrink-0 md:h-11 md:w-11" />

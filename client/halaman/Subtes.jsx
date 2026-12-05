@@ -207,10 +207,10 @@ function TataLetakSubtes({ subtes }) {
       <main>
         <Pita subtes={subtes} adaBab={adaBab} jejak={jejak} kisiTopik={kisiTopik} />
         <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:py-10">
-          <div className={adaBab ? 'lg:grid lg:grid-cols-[15.5rem_minmax(0,1fr)] lg:gap-10' : ''}>
+          <div className={adaBab ? 'lg:grid lg:grid-cols-[16.5rem_minmax(0,1fr)] lg:gap-10' : ''}>
             {adaBab && (
               <aside className="hidden lg:block" aria-label="Daftar materi">
-                <div ref={sidebar} data-toc-gulir="sidebar" onScroll={catatGulir} className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto overscroll-contain pb-6 pr-1">
+                <div ref={sidebar} data-toc-gulir="sidebar" onScroll={catatGulir} className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 bg-white p-2 shadow-xs">
                   <Toc {...tocProps} />
                 </div>
               </aside>
@@ -463,7 +463,7 @@ export function Ringkasan() {
 
     if (!daftarBab.length) {
       return (
-        <section key={kunci} id={`poin-${kunci}`} className="scroll-mt-24 rounded-xl border border-slate-200 bg-white/60" aria-labelledby={idJudul}>
+        <section key={kunci} id={`poin-${kunci}`} className="scroll-mt-24 rounded-xl border border-slate-200 bg-white/70 shadow-xs" aria-labelledby={idJudul}>
           <div className={grid}>
             {ubin}
             {judul}
@@ -566,7 +566,7 @@ export function Ringkasan() {
       ) : (
         <div className="space-y-6">
           <section aria-labelledby="judul-kosong">
-            <div className="rounded-xl border border-slate-200 bg-white px-4 py-4 sm:px-5">
+            <div className="rounded-xl border border-slate-200 bg-white shadow-xs px-4 py-4 sm:px-5">
               <h2 id="judul-kosong" className="flex items-center gap-2 text-lg font-bold text-slate-900">
                 <Ikon n="buku" className="h-5 w-5 shrink-0 text-emas-700" /> Materi {subtes.kode} sedang disiapkan
               </h2>

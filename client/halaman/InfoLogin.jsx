@@ -1,10 +1,11 @@
 // Riwayat masuk semua akun (/info-login). Bisa dibuka tanpa masuk, jadi isinya hanya waktu, nama
 // perangkat, dan kota perkiraan (tanpa alamat IP). Tampilan "malam batik": seluruh halaman biru batik
 // seperti halaman masuk, aksen emas, panel per akun berisi status sekarang, akses terakhir (halaman
-// apa dan kapan), lalu 3 login terbaru; riwayat lengkapnya di modal. Data dimuat ulang tiap menit
+// apa dan kapan), lalu 3 login terbaru; riwayat lengkapnya di modal. Data dimuat ulang tiap 10 detik
 // selama halaman terlihat, jadi status online tetap baru. Dua hal dibedakan: status login perangkat
 // ("Masih login", titik diam) dan aktivitas ("Sedang membuka aplikasi"). Satu-satunya gerak: denyut titik
-// hijau, hanya saat aplikasinya sedang dibuka.
+// hijau di kotak Aktivitas, hanya saat aplikasinya sedang dibuka. Halaman ini sendiri tidak dihitung
+// sebagai aktivitas (di luar Akar, jadi tidak melapor ?hal=).
 import { useEffect, useRef } from 'react';
 import { Link, useLoaderData, useRevalidator } from 'react-router';
 import { Ikon } from '../komponen/Ikon.jsx';
@@ -38,21 +39,22 @@ function Titik({ kelas, denyut }) {
 // Aplikasi melapor tiap menit selama terbuka di layar (server mencatat paling sering sekali per
 // menit), jadi akses dalam 3 menit terakhir berarti halamannya masih terbuka sekarang
 const BATAS_ONLINE_MS = 3 * 60 * 1000;
+/** Jeda polling data halaman ini. */
+const MUAT_ULANG_MS = 10 * 1000;
 /** Login yang tampil langsung di panel; sisanya di modal "Lihat semua". */
 const TAMPIL_AWAL = 3;
 /** Akses ini masih baru: aplikasinya sedang terbuka. */
 const sedangBuka = (akses) => Boolean(akses?.t && Date.now() - akses.t < BATAS_ONLINE_MS);
 
-/** Satu login di garis waktu. */
+/** Satu login di garis waktu: info perangkat dan status loginnya saja (aktivitas ada di kotak atas). */
 function ItemLogin({ p }) {
   const s = STATUS[p.status] || STATUS.berakhir;
   const redup = p.status !== 'aktif';
-  const buka = p.status === 'aktif' && sedangBuka(p.akses);
   return (
     <li className="group relative pl-7">
       {/* Garis waktu: ruas dari titik ini ke login berikutnya (tidak ada di login terakhir) */}
       <span className="absolute bottom-[-1.5rem] left-[4.5px] top-5 w-px bg-white/15 group-last:hidden" aria-hidden="true" />
-      <span className="absolute left-0 top-[0.55rem]" aria-hidden="true"><Titik kelas={s.titik} denyut={buka} /></span>
+      <span className="absolute left-0 top-[0.55rem]" aria-hidden="true"><Titik kelas={s.titik} /></span>
       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
         <Waktu ms={p.t} format="jam" className={`font-display text-xl font-extrabold tabular-nums leading-none ${redup ? 'text-korpri-50' : 'text-white'}`} />
         <Waktu ms={p.t} format="tanggal" className="text-sm text-korpri-200" />
@@ -66,14 +68,6 @@ function ItemLogin({ p }) {
         {p.lokasi && <span className="inline-flex items-center gap-1.5"><Ikon n="lokasi" className="h-3.5 w-3.5 shrink-0" />{p.lokasi}</span>}
         <span className="inline-flex items-center gap-1.5"><Ikon n="jam" className="h-3.5 w-3.5 shrink-0" />{p.ingat ? 'Ingat saya (3 hari)' : 'Tanpa Ingat saya (maks. 12 jam)'}</span>
       </p>
-      {p.akses && (
-        <p className={`mt-1 flex items-start gap-1.5 text-sm ${buka ? 'font-semibold text-green-200' : 'text-korpri-100'}`}>
-          <Ikon n="mata" className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${buka ? 'text-green-300' : 'text-emas-300'}`} />
-          <span className="min-w-0">
-            {buka ? 'Sedang membuka aplikasi' : <>Terakhir membuka aplikasi <Waktu ms={p.akses.t} className="tabular-nums" /></>} · {p.akses.hal}
-          </span>
-        </p>
-      )}
       <p className="mt-1 text-sm text-korpri-200">{s.selesai} <Waktu ms={p.status === 'aktif' ? p.sampai : p.selesai} className="tabular-nums" /></p>
     </li>
   );
@@ -197,13 +191,14 @@ function PanelAkun({ a, no }) {
 export default function InfoLogin() {
   const { masuk, akun, tersedia } = useLoaderData();
   useJudul(`Riwayat Masuk | ${SITUS}`, BODY_BATIK);
-  // Muat ulang data tiap menit dan saat tab dibuka lagi (tanpa bilah muat; posisi gulir tetap)
+  // Polling: muat ulang data tiap 10 detik selama tab terlihat dan saat tab dibuka lagi (tanpa bilah
+  // muat; posisi gulir tetap). Tiap muat ulang ±3 perintah Redis per akun.
   const { revalidate } = useRevalidator();
   const muatUlang = useRef(revalidate);
   muatUlang.current = revalidate;
   useEffect(() => {
     const segarkan = () => !document.hidden && muatUlang.current();
-    const t = setInterval(segarkan, 60 * 1000);
+    const t = setInterval(segarkan, MUAT_ULANG_MS);
     document.addEventListener('visibilitychange', segarkan);
     return () => {
       clearInterval(t);
@@ -248,7 +243,7 @@ export default function InfoLogin() {
           <div className="mt-8 space-y-5 sm:mt-10 lg:columns-2 lg:gap-5 lg:space-y-0">
             {akun.map((a, i) => <PanelAkun key={i} a={a} no={i + 1} />)}
           </div>
-          <p className="mt-8 max-w-2xl text-sm text-korpri-200"><strong className="font-semibold text-korpri-100">Masih login</strong> berarti perangkat itu belum keluar dan sesinya belum berakhir, walau aplikasinya sedang tidak dibuka. <strong className="font-semibold text-korpri-100">Sedang membuka aplikasi</strong> berarti aplikasi tercatat terbuka di layar dalam 3 menit terakhir; aktivitas dicatat saat pindah halaman dan tiap menit, dan halaman ini memperbaruinya sendiri tiap menit. Lokasi adalah perkiraan dari jaringan internet dan bisa meleset, terutama di data seluler. Waktu ditampilkan sesuai jam di perangkatmu.</p>
+          <p className="mt-8 max-w-2xl text-sm text-korpri-200"><strong className="font-semibold text-korpri-100">Masih login</strong> berarti perangkat itu belum keluar dan sesinya belum berakhir, walau aplikasinya sedang tidak dibuka. <strong className="font-semibold text-korpri-100">Sedang membuka aplikasi</strong> berarti aplikasi tercatat terbuka di layar dalam 3 menit terakhir; aktivitas dicatat saat pindah halaman dan tiap menit. Membuka halaman riwayat ini tidak dihitung, dan halaman ini memperbarui datanya sendiri tiap 10 detik. Lokasi adalah perkiraan dari jaringan internet dan bisa meleset, terutama di data seluler. Waktu ditampilkan sesuai jam di perangkatmu.</p>
         </div>
       </main>
     </div>

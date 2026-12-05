@@ -16,7 +16,7 @@ import { url, adaIsi } from '../../shared/materi.js';
 
 const BARU = <span className="sr-only"> (membuka tab baru)</span>;
 const FOKUS = 'focus:outline-hidden focus-visible:ring-4';
-const KARTU = `group flex rounded-xl border border-slate-200 bg-white transition hover:border-slate-300 hover:bg-slate-50 ${FOKUS} focus-visible:ring-korpri-200`;
+const KARTU = `group flex rounded-xl border border-slate-200 bg-white shadow-xs transition hover:border-slate-300 hover:bg-slate-50 ${FOKUS} focus-visible:ring-korpri-200`;
 
 /** Tombol referensi: tampilannya mengikuti sumbernya (YouTube merah, Google Drive putih + logo). */
 function TombolSumber({ r }) {
@@ -159,7 +159,7 @@ function IsiSubbab({ s }) {
       {s.konten?.length ? (
         <div className="materi"><Bloks blocks={s.konten} judul={judul.peta} /></div>
       ) : !nSoal ? (
-        <div className="rounded-xl border border-slate-200 bg-white px-4 py-5 sm:px-5">
+        <div className="rounded-xl border border-slate-200 bg-white shadow-xs px-4 py-5 sm:px-5">
           <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900"><Ikon n="buku" className="h-5 w-5 shrink-0 text-emas-700" /> Materi {s.judul} segera hadir</h2>
           <p className="mt-1 text-slate-700">Bagian ini belum memiliki rangkuman dan latihan soal.</p>
           {pertamaIsi && (

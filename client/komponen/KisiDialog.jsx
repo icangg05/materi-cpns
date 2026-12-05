@@ -83,7 +83,7 @@ export function KisiSubtes({ subtes, materi, aktif = '', bukaTopik = '', sinyal 
           )}
         </div>
       )}
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
         <div className="flex items-center gap-3 border-b border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-600 sm:px-4" aria-hidden="true">
           <span className="flex-1">Poin kisi-kisi {subtes.kode}</span>
           <span>Perkiraan</span>
@@ -213,7 +213,7 @@ export function KisiDialog() {
   }
 
   return (
-    <Dialog terbuka={dialog.terbuka} onTutup={dialog.tutup} onBuka={saatBuka} labelledBy="kisi-dialog-judul" className="m-0 h-[100dvh] max-h-none w-screen max-w-none overflow-hidden bg-slate-50 p-0 text-slate-800">
+    <Dialog terbuka={dialog.terbuka} onTutup={dialog.tutup} onBuka={saatBuka} labelledBy="kisi-dialog-judul" className="m-0 h-[100dvh] max-h-none w-screen max-w-none overflow-hidden bg-latar p-0 text-slate-800">
       <div className="flex h-full flex-col">
         <header className="shrink-0 border-b border-slate-200 bg-white pt-[env(safe-area-inset-top)]">
           <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 pt-3 sm:px-6">

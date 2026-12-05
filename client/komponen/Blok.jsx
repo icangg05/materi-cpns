@@ -63,7 +63,7 @@ function Tabel({ b }) {
       </div>
       <div className="my-6 space-y-3 md:hidden">
         {rows.map((r, ri) => (
-          <div key={ri} className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+          <div key={ri} className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
             {sempit ? (
               <p className="border-b border-slate-200 bg-slate-50 px-4 py-2 font-display text-sm font-bold text-korpri-800">{`${cols[0] || ''} ${r[0] ?? ''}`}</p>
             ) : (

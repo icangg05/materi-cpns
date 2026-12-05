@@ -28,6 +28,11 @@
   --radius-xl: 1rem;
   --radius-2xl: 1.5rem;
 
+  /* Latar halaman terang: cukup gelap agar kartu putih terlihat terpisah (kontras 1.14:1 dengan putih;
+     teks slate-600 di atasnya 6.6:1). Kartu memakai shadow-xs yang dipertegas di bawah. */
+  --color-latar: #ECF0F6;
+  --shadow-xs: 0 1px 2px 0 rgb(15 23 42 / 0.06), 0 2px 8px -2px rgb(15 23 42 / 0.08);
+
   /* Dua peran, mengikuti cpnslab.id: `sans` (Inter) untuk semua teks biasa: paragraf materi, soal, opsi,
      pembahasan, label; `display` (Plus Jakarta Sans) untuk judul h1–h4, tombol, logo, lencana,
      label kapital kecil, dan angka besar. */
@@ -362,6 +367,38 @@ dialog.isi-halaman::backdrop {
 /* Footer tidak tertutup tombol saat halaman digulir sampai bawah */
 body:has(.tombol-isi) #site-footer {
   padding-bottom: 4.5rem;
+}
+
+/* ---------- Header menyingkir saat digulir ke bawah (client/komponen/Bingkai.jsx → useSembunyiSaatGulir):
+   di desktop, sidebar daftar materi ikut naik mengisi ruang header ---------- */
+@media (width >= 64rem) {
+  [data-toc-gulir="sidebar"] {
+    transition: top 0.3s ease-out, max-height 0.3s ease-out;
+  }
+
+  body:has(#site-header[data-sembunyi]) [data-toc-gulir="sidebar"] {
+    top: 1.5rem;
+    max-height: calc(100vh - 3rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-toc-gulir="sidebar"] {
+    transition: none;
+  }
+}
+
+/* ---------- Tombol PDF "Strategi 60 Hari SKD" di beranda (client/halaman/Beranda.jsx) ----------
+   Gradasi emas + ilustrasi kalender & target di kanan (public/assets/img/latar-strategi.svg, memudar
+   ke kiri). Teks korpri-950 di atas emas tetap di atas 9:1. */
+.tombol-strategi {
+  background-color: var(--color-emas-300);
+  background-image:
+    url("/assets/img/latar-strategi.svg?v=2"),
+    linear-gradient(100deg, var(--color-emas-200) 0%, var(--color-emas-300) 50%, var(--color-emas-400) 100%);
+  background-repeat: no-repeat;
+  background-position: right center, 0 0;
+  background-size: auto 100%, 100% 100%;
 }
 
 /* ---------- Navigasi bawah HP (client/komponen/Bingkai.jsx → NavBawah, tampil di bawah md) ----------

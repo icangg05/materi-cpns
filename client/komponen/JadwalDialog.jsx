@@ -25,7 +25,7 @@ export function JadwalDialog({ jadwal, dialog }) {
   }
 
   return (
-    <Dialog terbuka={dialog.terbuka} onTutup={dialog.tutup} onBuka={saatBuka} labelledBy="jadwal-dialog-judul" className="m-0 h-[100dvh] max-h-none w-screen max-w-none overflow-hidden bg-slate-100 p-0 text-slate-800">
+    <Dialog terbuka={dialog.terbuka} onTutup={dialog.tutup} onBuka={saatBuka} labelledBy="jadwal-dialog-judul" className="m-0 h-[100dvh] max-h-none w-screen max-w-none overflow-hidden bg-latar p-0 text-slate-800">
       <div className="flex h-full flex-col">
         <header className="shrink-0 border-b border-slate-200 bg-white pt-[env(safe-area-inset-top)]">
           <div className="mx-auto flex max-w-3xl items-center gap-3 px-3 py-2.5 sm:px-6">

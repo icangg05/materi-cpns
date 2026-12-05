@@ -59,13 +59,13 @@ export default function Beranda() {
               Materi Persiapan <span className="text-emas-300">CPNS 2026</span>
             </h1>
             <p className="mt-3 text-base text-korpri-100 sm:text-lg">Pilih subtes untuk mulai belajar.</p>
-            <div className={`mx-auto mt-5 grid max-w-sm gap-3 ${t ? 'sm:max-w-3xl sm:grid-cols-2' : ''}`}>
-              {t && (
+            {t && (
+              <div className="mt-5">
                 <button
                   type="button"
                   onClick={() => dialogJadwal.buka()}
                   aria-haspopup="dialog"
-                  className="flex w-full items-center gap-4 rounded-2xl border border-white/25 bg-white/10 px-4 py-3 text-left transition hover:bg-white/15 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-emas-300"
+                  className="mx-auto flex w-full max-w-sm items-center gap-4 rounded-2xl border border-white/25 bg-white/10 px-4 py-3 text-left transition hover:bg-white/15 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-emas-300"
                 >
                   {t.angka ? (
                     <span className="text-4xl font-extrabold tabular-nums leading-none text-emas-300">{t.angka}</span>
@@ -80,27 +80,23 @@ export default function Beranda() {
                     Jadwal <Ikon n="panahKanan" className="h-4 w-4" />
                   </span>
                 </button>
-              )}
-              {/* Dokumen PDF: dibuka di tab baru dan ditampilkan browser (server mengirimnya "inline") */}
+              </div>
+            )}
+            {/* Dokumen PDF: tombol kecil bersampul miniatur PDF dan latar ilustrasi (.tombol-strategi di
+                src/css/app.css); dibuka di tab baru dan ditampilkan browser (server mengirimnya "inline") */}
+            <div className="mt-3 flex flex-wrap justify-center gap-2">
               {DOKUMEN.map((d) => (
                 <a
                   key={d.file}
                   href={urlDokumen(d)}
                   target="_blank"
                   rel="noopener"
-                  className="group flex w-full items-center gap-4 rounded-2xl bg-emas-300 px-4 py-3 text-left text-korpri-950 shadow-[0_12px_28px_-14px_rgb(0_0_0/0.6)] transition hover:bg-emas-200 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-white"
+                  className="tombol-strategi inline-flex min-h-12 items-center gap-2.5 rounded-full py-1 pl-2 pr-4 font-display text-sm font-bold text-korpri-950 shadow-[0_8px_20px_-10px_rgb(0_0_0/0.6)] ring-1 ring-inset ring-white/40 transition hover:brightness-105 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-white/60"
                 >
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-korpri-900 text-emas-300" aria-hidden="true">
-                    <Ikon n="dokumen" className="h-6 w-6" />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-display font-bold leading-snug">{d.judul}</span>
-                    <span className="block text-sm leading-snug text-korpri-900">{d.ket}</span>
-                    <span className="mt-0.5 block font-display text-xs font-bold text-korpri-800">PDF · {d.halaman} halaman</span>
-                  </span>
-                  <span className="inline-flex shrink-0 items-center gap-1 font-display text-sm font-bold">
-                    <span className="hidden sm:inline">Buka</span> <Ikon n="luar" className="h-5 w-5 sm:h-4 sm:w-4" />
-                  </span>
+                  <img src={d.sampul} alt="" width="120" height="170" className="h-10 w-7 -rotate-6 rounded-[3px] bg-white object-cover object-top shadow-[0_2px_6px_rgb(0_0_0/0.3)] ring-1 ring-korpri-950/10" />
+                  {d.label}
+                  <span className="rounded-full bg-korpri-900/10 px-1.5 py-px text-[11px] leading-4 text-korpri-900">PDF</span>
+                  <Ikon n="luar" className="h-3.5 w-3.5 shrink-0" />
                   <span className="sr-only"> (membuka tab baru)</span>
                 </a>
               ))}
