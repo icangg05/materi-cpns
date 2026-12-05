@@ -81,7 +81,7 @@ function KartuSoal({ q, nomor, j, tersembunyi, judul, onPilih, onBuka }) {
             else if (k === j.pilihan) tanda = 'salah';
           }
           const isiTanda = j.dilihat && skor ? (
-            <span className="rounded-full bg-white px-2 py-0.5 text-xs font-bold tabular-nums text-slate-700 ring-1 ring-slate-200">Skor {skor[k] ?? 0}</span>
+            <span className="rounded-full bg-white px-2 py-0.5 text-xs font-bold tabular-nums text-slate-700 ring-1 ring-slate-300">Skor {skor[k] ?? 0}</span>
           ) : tanda === 'benar' ? (
             <><span className="text-green-700"><Ikon n="cek" className="h-5 w-5" /></span><span className="sr-only">Jawaban benar</span></>
           ) : tanda === 'salah' ? (
@@ -96,7 +96,7 @@ function KartuSoal({ q, nomor, j, tersembunyi, judul, onPilih, onBuka }) {
               aria-disabled={j.dilihat || undefined}
               data-hasil={tanda || undefined}
               onClick={() => onPilih(k)}
-              className="opsi flex min-h-[48px] w-full items-start gap-3 rounded-lg border border-slate-200 bg-white p-3 text-left hover:border-korpri-300 hover:bg-korpri-50/40 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400 focus-visible:ring-offset-1"
+              className="opsi flex min-h-[48px] w-full items-start gap-3 rounded-lg border border-slate-300 bg-white p-3 text-left hover:border-korpri-300 hover:bg-korpri-50/40 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400 focus-visible:ring-offset-1"
             >
               <span className="opsi-key grid h-8 w-8 shrink-0 place-items-center rounded-md border border-slate-300 bg-white text-sm font-bold text-slate-700">{k}</span>
               <span className="min-w-0 flex-1 pt-1 font-sans leading-relaxed text-slate-800" dangerouslySetInnerHTML={html(q.opsi[k])} />

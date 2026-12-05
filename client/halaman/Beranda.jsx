@@ -53,7 +53,7 @@ export default function Beranda() {
       <Header aktif="beranda" kisiSubtes={kisi.subtes[0].id} />
 
       <main id="konten" tabIndex={-1} className="flex-1 focus:outline-hidden">
-        <section className="bg-batik text-white">
+        <section className="hero-atas bg-batik text-white">
           <div className="mx-auto max-w-5xl px-4 pb-20 pt-10 text-center sm:px-6 sm:pb-24 sm:pt-14">
             <h1 tabIndex={-1} className="text-[1.8rem] font-extrabold leading-tight tracking-tight focus:outline-hidden sm:text-4xl/9">
               Materi Persiapan <span className="text-emas-300">CPNS 2026</span>
@@ -82,8 +82,9 @@ export default function Beranda() {
                 </button>
               </div>
             )}
-            {/* Dokumen PDF: tombol kecil bersampul miniatur PDF dan latar ilustrasi (.tombol-strategi di
-                src/css/app.css); dibuka di tab baru dan ditampilkan browser (server mengirimnya "inline") */}
+            {/* Dokumen PDF: tombol kecil bersampul miniatur PDF (tegak, di dalam lengkung pil), badge PDF merah,
+                dan latar ilustrasi (.tombol-strategi di src/css/app.css); dibuka di tab baru dan ditampilkan
+                browser (server mengirimnya "inline") */}
             <div className="mt-3 flex flex-wrap justify-center gap-2">
               {DOKUMEN.map((d) => (
                 <a
@@ -91,11 +92,11 @@ export default function Beranda() {
                   href={urlDokumen(d)}
                   target="_blank"
                   rel="noopener"
-                  className="tombol-strategi inline-flex min-h-12 items-center gap-2.5 rounded-full py-1 pl-2 pr-4 font-display text-sm font-bold text-korpri-950 shadow-[0_8px_20px_-10px_rgb(0_0_0/0.6)] ring-1 ring-inset ring-white/40 transition hover:brightness-105 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-white/60"
+                  className="tombol-strategi inline-flex min-h-12 items-center gap-2.5 overflow-hidden rounded-full py-1 pl-3 pr-4 font-display text-sm font-bold text-korpri-950 shadow-[0_8px_20px_-10px_rgb(0_0_0/0.6)] ring-1 ring-inset ring-white/40 transition hover:brightness-105 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-white/60"
                 >
-                  <img src={d.sampul} alt="" width="120" height="170" className="h-10 w-7 -rotate-6 rounded-[3px] bg-white object-cover object-top shadow-[0_2px_6px_rgb(0_0_0/0.3)] ring-1 ring-korpri-950/10" />
+                  <img src={d.sampul} alt="" width="120" height="170" className="h-9 w-[26px] shrink-0 rounded-[3px] bg-white object-cover object-top shadow-[0_1px_3px_rgb(0_0_0/0.3)] ring-1 ring-korpri-950/10" />
                   {d.label}
-                  <span className="rounded-full bg-korpri-900/10 px-1.5 py-px text-[11px] leading-4 text-korpri-900">PDF</span>
+                  <span className="rounded-[4px] bg-red-600 px-1.5 py-px text-[11px] font-extrabold leading-4 tracking-wide text-white shadow-[0_1px_2px_rgb(0_0_0/0.25)]">PDF</span>
                   <Ikon n="luar" className="h-3.5 w-3.5 shrink-0" />
                   <span className="sr-only"> (membuka tab baru)</span>
                 </a>
@@ -121,7 +122,8 @@ export default function Beranda() {
                 <Link
                   key={s.id}
                   to={url.subtes(s.id)}
-                  className="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs transition hover:-translate-y-0.5 hover:border-korpri-300 hover:shadow-md focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-300 sm:p-5 md:flex-col md:items-start"
+                  data-latar={s.id}
+                  className="kartu-latar group flex items-center gap-4 rounded-2xl border border-slate-300 bg-white p-4 shadow-xs transition hover:-translate-y-0.5 hover:border-korpri-300 hover:shadow-md focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-300 sm:p-5 md:flex-col md:items-start"
                 >
                   <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-lg font-display text-base font-extrabold ${a.badge} ${siap ? '' : 'opacity-70'}`}>{s.kode}</span>
                   <span className="min-w-0 flex-1">
@@ -147,7 +149,8 @@ export default function Beranda() {
               type="button"
               onClick={() => bukaKisi(kisi.subtes[0].id)}
               aria-haspopup="dialog"
-              className="group flex w-full items-center gap-4 rounded-2xl border border-emas-300 bg-emas-50 p-4 text-left shadow-xs transition hover:bg-emas-100 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-emas-200 sm:p-5"
+              data-latar="kisi"
+              className="kartu-latar group flex w-full items-center gap-4 rounded-2xl border border-emas-300 bg-emas-50 p-4 text-left shadow-xs transition hover:bg-emas-100 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-emas-200 sm:p-5"
             >
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-emas-500 text-korpri-950">
                 <Ikon n="tabel" className="h-6 w-6" />

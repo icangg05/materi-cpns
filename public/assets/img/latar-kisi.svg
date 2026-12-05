@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="120" viewBox="0 0 100 120">
+  <!-- Latar kartu Kisi-Kisi di beranda: papan klip berdaftar centang dan tabel.
+       Garis tipis tanpa latar (cahaya warna aksen dibuat CSS .kartu-latar), memudar ke kiri dan
+       ke bawah agar teks kartu di sekitarnya tetap terbaca. -->
+  <defs>
+    <linearGradient id="kiri" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity=".1"/>
+      <stop offset=".4" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="bawah" x1="0" x2="0" y1="0" y2="1">
+      <stop offset=".6" stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="mx"><rect width="100" height="120" fill="url(#kiri)"/></mask>
+    <mask id="my"><rect width="100" height="120" fill="url(#bawah)"/></mask>
+  </defs>
+  <g mask="url(#mx)"><g mask="url(#my)" fill="none" stroke="#86611C" stroke-opacity=".34" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-8 22 60)" stroke-opacity=".7"><rect x="6" y="37" width="32" height="46" rx="4"/><path d="M6 49H38M6 60H38M6 71H38M17 37V83"/></g>
+    <rect x="46" y="22" width="44" height="86" rx="6" fill="#fff" fill-opacity=".35"/>
+    <rect x="58" y="16" width="20" height="11" rx="3" fill="#86611C" fill-opacity=".14"/>
+    <path d="M53 44L56 47L61.5 41M68 44H82M53 60L56 63L61.5 57M68 60H78M53 76L56 79L61.5 73M68 76H82"/>
+    <rect x="53" y="88" width="8" height="8" rx="2"/><path d="M68 92H76"/>
+    <g fill="#86611C" fill-opacity=".55" stroke="none"><path d="M95 8.8l1.22 1.98 1.98 1.22-1.98 1.22-1.22 1.98-1.22-1.98-1.98-1.22 1.98-1.22z"/></g>
+  </g></g>
+</svg>

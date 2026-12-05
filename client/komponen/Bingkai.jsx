@@ -32,9 +32,32 @@ const NAV = [
   { id: 'tkp', label: 'TKP', nama: 'TKP: Tes Karakteristik Pribadi', href: url.subtes('tkp'), ikon: 'hatiTangan' },
 ];
 
-// Menu aktif yang terakhir digambar bar bawah. Tiap halaman memasang Header (dan bar ini) sendiri,
-// jadi bar yang baru dimulai dari menu lama lalu bergeser ke menu baru: animasi pindah menu.
+// Menu aktif yang terakhir digambar. Tiap halaman memasang Header (dan bar bawah) sendiri, jadi menu
+// yang baru dimulai dari menu lama lalu bergeser ke menu baru: animasi pindah menu.
 let aktifTerakhir = null;
+
+/** Menu yang digambar: mulai dari menu halaman sebelumnya, satu frame kemudian menu halaman ini. */
+function useMenuBergerak(aktif) {
+  const [tampil, setTampil] = useState(() => aktifTerakhir ?? aktif);
+  useEffect(() => {
+    aktifTerakhir = aktif;
+    if (tampil === aktif) return;
+    let id = requestAnimationFrame(() => {
+      id = requestAnimationFrame(() => setTampil(aktif));
+    });
+    return () => cancelAnimationFrame(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [aktif]);
+  return tampil;
+}
+
+// Gaya bersama header & bar bawah: pil kaca biru korpri-800 yang mengambang; menu aktif pil putih,
+// menu lain lingkaran/pil tembus pandang bergaris putih tipis
+const KACA = 'rounded-full bg-korpri-800/90 shadow-[0_12px_32px_-8px_rgb(14_30_54/0.55)] ring-1 ring-white/15 backdrop-blur-md';
+const GERAK = 'duration-300 ease-out motion-reduce:transition-none';
+const FOKUS_GELAP = 'focus:outline-hidden focus-visible:ring-2 focus-visible:ring-emas-300 focus-visible:ring-offset-2 focus-visible:ring-offset-korpri-800';
+const PIL_AKTIF = 'bg-white text-korpri-700 shadow-[0_6px_16px_-6px_rgb(0_0_0/0.45)]';
+const PIL_DIAM = 'bg-white/10 text-korpri-100 ring-1 ring-inset ring-white/15 hover:bg-white/20 hover:text-white active:bg-white/25';
 
 /**
  * Navigasi bawah di HP (di bawah md), seperti aplikasi: Beranda, tiga subtes, dan Kisi-Kisi.
@@ -46,32 +69,16 @@ let aktifTerakhir = null;
  * src/css/app.css), dan tombol mengambang "Isi halaman" dinaikkan di atasnya.
  */
 function NavBawah({ aktif, onKisi }) {
-  // Yang digambar: mulai dari menu halaman sebelumnya, lalu satu frame kemudian ke menu halaman ini
-  const [tampil, setTampil] = useState(() => aktifTerakhir ?? aktif);
-  useEffect(() => {
-    aktifTerakhir = aktif;
-    if (tampil === aktif) return;
-    let id = requestAnimationFrame(() => {
-      id = requestAnimationFrame(() => setTampil(aktif));
-    });
-    return () => cancelAnimationFrame(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [aktif]);
+  const tampil = useMenuBergerak(aktif);
 
   // Tinggi pil 3.5rem: tombol h-11 + padding p-1.5 (di bawah 360px: h-10 + p-2 agar label menu aktif
   // tetap muat), sama dengan --tinggi-nav-bawah di CSS
-  const gerak = 'duration-300 ease-out motion-reduce:transition-none';
-  const fokus = 'focus:outline-hidden focus-visible:ring-2 focus-visible:ring-emas-300 focus-visible:ring-offset-2 focus-visible:ring-offset-korpri-800';
   const tombol = (on) =>
-    `flex h-11 w-full items-center justify-center overflow-hidden rounded-full font-display text-sm font-bold transition-[background-color,color,box-shadow] max-[359px]:h-10 ${gerak} ${fokus} ${
-      on
-        ? 'bg-white px-3 text-korpri-700 shadow-[0_6px_16px_-6px_rgb(0_0_0/0.45)]'
-        : 'bg-white/10 text-korpri-100 ring-1 ring-inset ring-white/15 hover:bg-white/20 hover:text-white active:bg-white/25'
-    }`;
-  const sel = (on) => `min-w-0 shrink-0 basis-11 transition-[flex-grow] max-[359px]:basis-10 ${gerak} ${on ? 'grow' : 'grow-0'}`;
+    `flex h-11 w-full items-center justify-center overflow-hidden rounded-full font-display text-sm font-bold transition-[background-color,color,box-shadow] max-[359px]:h-10 ${GERAK} ${FOKUS_GELAP} ${on ? `px-3 ${PIL_AKTIF}` : PIL_DIAM}`;
+  const sel = (on) => `min-w-0 shrink-0 basis-11 transition-[flex-grow] max-[359px]:basis-10 ${GERAK} ${on ? 'grow' : 'grow-0'}`;
   const adaAktif = NAV.some((n) => n.id === tampil);
   return (
-    <nav aria-label="Navigasi utama" className="nav-bawah no-print fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+0.75rem)] z-40 mx-auto max-w-sm rounded-full bg-korpri-800/90 p-1.5 shadow-[0_12px_32px_-8px_rgb(14_30_54/0.55)] ring-1 ring-white/15 backdrop-blur-md max-[359px]:inset-x-2 max-[359px]:p-2 md:hidden">
+    <nav aria-label="Navigasi utama" className={`nav-bawah no-print fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+0.75rem)] z-40 mx-auto max-w-sm p-1.5 max-[359px]:inset-x-2 max-[359px]:p-2 md:hidden ${KACA}`}>
       <ul role="list" className={`flex items-center gap-1.5 max-[359px]:gap-1 ${adaAktif ? '' : 'justify-between'}`}>
         {NAV.map((n) => {
           const on = n.id === tampil;
@@ -80,7 +87,7 @@ function NavBawah({ aktif, onKisi }) {
               <Link to={n.href} aria-label={n.nama} title={n.nama} aria-current={n.id === aktif ? 'page' : undefined} className={tombol(on)}>
                 <Ikon n={n.ikon} className="h-[22px] w-[22px] shrink-0" />
                 {/* Label selalu ada (agar bisa memudar masuk/keluar); nama aksesibel dari aria-label */}
-                <span aria-hidden="true" className={`label-nav overflow-hidden whitespace-nowrap transition-[max-width,margin,opacity] ${gerak} ${on ? 'ml-2 max-w-24 opacity-100 max-[359px]:ml-1.5' : 'ml-0 max-w-0 opacity-0'}`}>{n.label}</span>
+                <span aria-hidden="true" className={`label-nav overflow-hidden whitespace-nowrap transition-[max-width,margin,opacity] ${GERAK} ${on ? 'ml-2 max-w-24 opacity-100 max-[359px]:ml-1.5' : 'ml-0 max-w-0 opacity-0'}`}>{n.label}</span>
               </Link>
             </li>
           );
@@ -121,12 +128,12 @@ function MenuAkun({ pengguna }) {
 
   return (
     <details ref={ref} className="relative" open={buka} onToggle={(e) => setBuka(e.currentTarget.open)}>
-      <summary className="flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-full p-1 hover:bg-slate-100 md:min-h-[44px] lg:pr-2.5 [&::-webkit-details-marker]:hidden" aria-label={`Menu akun ${pengguna.nama}`}>
-        <span className="grid h-8 w-8 place-items-center rounded-full bg-emas-100 md:h-9 md:w-9 font-display text-sm font-extrabold text-emas-800 ring-1 ring-emas-300">{pengguna.nama.charAt(0)}</span>
-        <span className="hidden text-sm font-semibold text-slate-700 lg:block">{pengguna.nama}</span>
-        <Ikon n="chevronBawah" className="hidden h-4 w-4 text-slate-400 lg:block" />
+      <summary className={`flex h-11 cursor-pointer list-none items-center gap-2 rounded-full p-1 transition-colors lg:pr-3 [&::-webkit-details-marker]:hidden ${PIL_DIAM} ${FOKUS_GELAP}`} aria-label={`Menu akun ${pengguna.nama}`}>
+        <span className="grid h-9 w-9 place-items-center rounded-full bg-emas-300 font-display text-sm font-extrabold text-korpri-950">{pengguna.nama.charAt(0)}</span>
+        <span className="hidden text-sm font-semibold text-white lg:block">{pengguna.nama}</span>
+        <Ikon n="chevronBawah" className="hidden h-4 w-4 text-korpri-200 lg:block" />
       </summary>
-      <div className="absolute right-0 top-full z-50 mt-2 w-64 rounded-xl border border-slate-200 bg-white p-4 shadow-xl">
+      <div className="absolute right-0 top-full z-50 mt-3 w-64 rounded-xl border border-slate-200 bg-white p-4 shadow-xl">
         <p className="font-display text-xs font-semibold uppercase tracking-wide text-slate-600">Masuk sebagai</p>
         <p className="mt-0.5 text-base font-bold text-slate-900">{pengguna.nama}</p>
         <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-600">
@@ -137,7 +144,7 @@ function MenuAkun({ pengguna }) {
         </Link>
         {/* Muncul bila browser bisa memasang situs ini sebagai aplikasi (lib/pwa.js) */}
         {pwa.bisaPasang && (
-          <button type="button" onClick={pwa.pasang} className="mt-3 inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-full border border-korpri-200 bg-korpri-50 px-3 py-2 text-sm font-bold text-korpri-800 hover:bg-korpri-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-300">
+          <button type="button" onClick={pwa.pasang} className="mt-3 inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-full border border-korpri-300 bg-korpri-50 px-3 py-2 text-sm font-bold text-korpri-800 hover:bg-korpri-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-300">
             <Ikon n="unduh" className="h-4 w-4" /> Pasang aplikasi
           </button>
         )}
@@ -202,48 +209,61 @@ export function Header({ aktif = '', kisiSubtes, kisiTopik = '', onDaftar }) {
   const { pengguna, kisi } = useAwal();
   const refHeader = useRef(null);
   const [sembunyi, setSembunyi] = useSembunyiSaatGulir(refHeader);
+  const tampil = useMenuBergerak(aktif);
   const bukaKisi = useBukaKisi();
   const kisiAwal = () => bukaKisi(kisiSubtes || kisi.subtes[0].id, { topik: kisiTopik });
 
   return (
     <>
-      {/* HP: 56px dengan logo 36px supaya ruang baca lebih lega; md ke atas 64px. Menyingkir ke atas
-          saat digulir ke bawah (useSembunyiSaatGulir); data-sembunyi dipakai CSS sidebar desktop. */}
+      {/* Pil kaca mengambang seperti bar bawah: setinggi 3.5rem (tombol h-11 + p-1.5), berjarak dari tepi
+          layar. Pembungkusnya transparan dan tembus klik; hero batik di bawahnya (.hero-atas) ditarik
+          naik ke belakang pil. Menyingkir ke atas saat digulir ke bawah (useSembunyiSaatGulir);
+          data-sembunyi dipakai CSS sidebar desktop. */}
       <header
         id="site-header"
         ref={refHeader}
         data-sembunyi={sembunyi ? '' : undefined}
         onFocusCapture={() => setSembunyi(false)}
-        className={`sticky top-0 z-40 border-b border-slate-200 bg-white transition-transform duration-300 ease-out motion-reduce:transition-none ${sembunyi ? '-translate-y-full' : ''}`}
+        className={`pointer-events-none sticky top-0 z-40 px-2.5 pt-2 transition-transform duration-300 ease-out motion-reduce:transition-none sm:px-4 md:pt-3 lg:px-6 ${sembunyi ? '-translate-y-[calc(100%+2.5rem)]' : ''}`}
       >
-        <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 sm:gap-3 sm:px-6 md:h-16">
-          <Link to="/" className="mr-auto flex items-center gap-2 rounded-lg focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400 md:gap-2.5" aria-label="Materi SKD CPNS 2026 — Beranda">
-            <img src="/assets/img/logo-pns.webp" alt="" width="44" height="44" className="h-9 w-9 shrink-0 md:h-11 md:w-11" />
-            <span className="font-display leading-tight">
-              <span className="block text-[15px] font-extrabold text-korpri-900 md:text-base">Materi SKD</span>
-              <span className="block text-[11px] font-bold tracking-wide text-emas-800 md:text-xs">CPNS 2026</span>
+        <div className={`pointer-events-auto mx-auto flex h-14 max-w-[69rem] items-center gap-1.5 p-1.5 ${KACA}`}>
+          <Link to="/" className={`mr-auto flex min-w-0 items-center gap-2.5 rounded-full pr-2 ${FOKUS_GELAP}`} aria-label="Materi SKD CPNS 2026 — Beranda">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/10 ring-1 ring-inset ring-white/15">
+              <img src="/assets/img/logo-pns.webp" alt="" width="44" height="44" className="h-8 w-8" />
+            </span>
+            {/* Di HP sempit yang ada tombol Daftar Materi, nama situs cukup untuk pembaca layar */}
+            <span className={`font-display leading-tight ${onDaftar ? 'max-[389px]:sr-only' : ''}`}>
+              <span className="block text-[15px] font-extrabold text-white md:text-base">Materi SKD</span>
+              <span className="block text-[11px] font-bold tracking-wide text-emas-300 md:text-xs">CPNS 2026</span>
             </span>
           </Link>
-          {/* Di HP nav subtes dan Kisi-Kisi pindah ke navigasi bawah (NavBawah), supaya header tetap ringkas
-              dan menu utama terjangkau jempol */}
-          <nav aria-label="Subtes" className="hidden items-center gap-1 md:flex">
+          {/* md–lg: pola bar bawah (lingkaran ikon, menu aktif pil putih berlabel); lg ke atas semua berlabel.
+              Di HP menu ini pindah ke bar bawah (NavBawah), supaya terjangkau jempol. */}
+          <nav aria-label="Navigasi utama" className="hidden items-center gap-1.5 md:flex">
             {NAV.map((n) => {
-              const on = n.id === aktif;
+              const on = n.id === tampil;
               return (
-                <Link key={n.id} to={n.href} aria-current={on ? 'page' : undefined} className={`rounded-full px-3 py-2 font-display text-sm font-bold transition ${on ? 'bg-korpri-700 text-white shadow-xs' : 'text-slate-700 hover:bg-korpri-50 hover:text-korpri-800'}`}>
-                  {n.label}
+                <Link
+                  key={n.id}
+                  to={n.href}
+                  title={n.nama}
+                  aria-current={n.id === aktif ? 'page' : undefined}
+                  className={`flex h-11 items-center justify-center overflow-hidden rounded-full font-display text-sm font-bold transition-[background-color,color,box-shadow] ${GERAK} ${FOKUS_GELAP} ${on ? `px-3.5 ${PIL_AKTIF}` : `w-11 lg:w-auto lg:px-3.5 ${PIL_DIAM}`}`}
+                >
+                  <Ikon n={n.ikon} className="h-[18px] w-[18px] shrink-0" />
+                  <span className={`overflow-hidden whitespace-nowrap transition-[max-width,margin,opacity] ${GERAK} ${on ? 'ml-2 max-w-24 opacity-100' : 'ml-0 max-w-0 opacity-0 lg:ml-2 lg:max-w-24 lg:opacity-100'}`}>{n.label}</span>
                 </Link>
               );
             })}
           </nav>
-          <span className="mx-1 hidden h-6 w-px bg-slate-200 md:block" aria-hidden="true" />
+          <span className="mx-1 hidden h-6 w-px bg-white/15 md:block" aria-hidden="true" />
           {onDaftar && (
-            <button type="button" onClick={onDaftar} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-korpri-200 bg-korpri-50 px-3.5 py-1.5 text-sm font-bold text-korpri-800 transition hover:bg-korpri-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400 lg:hidden" aria-haspopup="dialog">
-              <Ikon n="daftar" className="h-4 w-4" />
-              <span>Daftar Materi</span>
+            <button type="button" onClick={onDaftar} title="Daftar Materi" className={`inline-flex h-11 items-center justify-center gap-2 rounded-full bg-white/10 px-3.5 font-display text-sm font-bold text-white ring-1 ring-inset ring-white/15 transition-colors hover:bg-white/20 md:w-11 md:px-0 lg:hidden ${FOKUS_GELAP}`} aria-haspopup="dialog">
+              <Ikon n="daftar" className="h-4 w-4 shrink-0" />
+              <span className="md:sr-only">Daftar Materi</span>
             </button>
           )}
-          <button type="button" onClick={kisiAwal} className="hidden min-h-[44px] items-center gap-2 rounded-full border border-emas-300 bg-emas-50 px-3 py-2 text-sm font-bold text-emas-800 transition hover:bg-emas-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-emas-400 md:inline-flex" aria-haspopup="dialog">
+          <button type="button" onClick={kisiAwal} className={`hidden h-11 items-center gap-2 rounded-full bg-emas-400 px-4 font-display text-sm font-bold text-korpri-950 shadow-[0_6px_16px_-8px_rgb(0_0_0/0.5)] transition-colors hover:bg-emas-300 md:inline-flex ${FOKUS_GELAP}`} aria-haspopup="dialog">
             <Ikon n="tabel" className="h-4 w-4" />
             <span>Kisi-Kisi</span>
           </button>
@@ -312,7 +332,7 @@ export function Pita({ subtes, adaBab, jejak = [], kisiTopik = '' }) {
   );
 
   return (
-    <section id="pita" className="bg-batik text-white">
+    <section id="pita" className="hero-atas bg-batik text-white">
       {ringkas ? (
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
           {breadcrumb}

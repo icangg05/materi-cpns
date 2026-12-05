@@ -219,7 +219,7 @@
 }
 
 /* Gaya di bawah ini sengaja di luar layer: mengalahkan utility Tailwind pada elemen yang sama
-   (mis. warna opsi jawaban yang terpilih di atas border-slate-200). */
+   (mis. warna opsi jawaban yang terpilih di atas border-slate-300). */
 
 /* ---------- Scrollbar: tipis (thumb terlihat 4px), track transparan ---------- */
 /* Chrome, Edge, Safari */
@@ -369,6 +369,24 @@ body:has(.tombol-isi) #site-footer {
   padding-bottom: 4.5rem;
 }
 
+/* ---------- Header pil mengambang (client/komponen/Bingkai.jsx → Header) ----------
+   Header menempel setinggi --tinggi-header (jarak atas pt-2/md:pt-3 + pil 3.5rem) dengan pembungkus
+   transparan. Hero batik tepat di bawahnya (beranda, pita subtes: .hero-atas) ditarik naik ke belakang
+   pil, jadi pil mengambang di atas batik, bukan di atas pita latar terang. Pakai border transparan
+   (motif batik tetap tergambar di bawahnya) agar tidak bertabrakan dengan utility padding hero. */
+:root {
+  --tinggi-header: 4rem;
+}
+@media (width >= 48rem) {
+  :root {
+    --tinggi-header: 4.25rem;
+  }
+}
+.hero-atas {
+  margin-top: calc(-1 * var(--tinggi-header));
+  border-top: var(--tinggi-header) solid transparent;
+}
+
 /* ---------- Header menyingkir saat digulir ke bawah (client/komponen/Bingkai.jsx → useSembunyiSaatGulir):
    di desktop, sidebar daftar materi ikut naik mengisi ruang header ---------- */
 @media (width >= 64rem) {
@@ -399,6 +417,34 @@ body:has(.tombol-isi) #site-footer {
   background-repeat: no-repeat;
   background-position: right center, 0 0;
   background-size: auto 100%, 100% 100%;
+}
+
+/* ---------- Kartu beranda: latar ilustrasi per subtes & kisi-kisi (client/halaman/Beranda.jsx) ----------
+   Dua lapis: ilustrasi garis public/assets/img/latar-<twk|tiu|tkp|kisi>.svg (memudar ke kiri & bawah)
+   dan cahaya warna aksen di pojok kanan atas. Ilustrasi diletakkan di sebelah kiri panah/"Lihat" agar
+   tidak tertimpa; di md+ (kartu subtes tegak) di pojok kanan atas, sejajar kotak kode.
+   Warna dasar kartu (bg-white / bg-emas-50) tetap dari utility. */
+.kartu-latar {
+  --cahaya: var(--color-korpri-400);
+  --kuat: 16%;
+  background-image: var(--ilustrasi), radial-gradient(circle at 100% 0, color-mix(in srgb, var(--cahaya) var(--kuat), transparent), transparent 65%);
+  background-repeat: no-repeat;
+  background-position: right 2.75rem center, 0 0;
+  background-size: auto 5.25rem, 100% 100%;
+}
+.kartu-latar[data-latar="twk"] { --ilustrasi: url("/assets/img/latar-twk.svg?v=3"); }
+.kartu-latar[data-latar="tiu"] { --ilustrasi: url("/assets/img/latar-tiu.svg?v=3"); --cahaya: var(--color-emas-400); --kuat: 22%; }
+.kartu-latar[data-latar="tkp"] { --ilustrasi: url("/assets/img/latar-tkp.svg?v=3"); --cahaya: var(--color-khaki-400); --kuat: 26%; }
+.kartu-latar[data-latar="kisi"] { --ilustrasi: url("/assets/img/latar-kisi.svg?v=3"); --cahaya: var(--color-emas-300); --kuat: 45%; }
+@media (width >= 40rem) {
+  /* Kartu Kisi-Kisi: mulai sm tombolnya bertulisan "Lihat" → ilustrasi bergeser lebih ke kiri */
+  .kartu-latar[data-latar="kisi"] { background-position: right 5.75rem center, 0 0; }
+}
+@media (width >= 48rem) {
+  a.kartu-latar {
+    background-position: right 1rem top 0.75rem, 0 0;
+    background-size: auto 7.5rem, 100% 100%;
+  }
 }
 
 /* ---------- Navigasi bawah HP (client/komponen/Bingkai.jsx → NavBawah, tampil di bawah md) ----------
@@ -684,6 +730,7 @@ body:has(.tombol-isi) #site-footer {
 
 @media print {
   #site-header, #site-footer, .no-print { display: none !important; }
+  .hero-atas { margin-top: 0; border-top: 0; }
   .paket-kartu > .soal { margin-bottom: 1rem; break-inside: avoid-page; }
   body { background: #fff !important; padding-bottom: 0 !important; }
 }

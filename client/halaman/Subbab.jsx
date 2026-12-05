@@ -16,7 +16,7 @@ import { url, adaIsi } from '../../shared/materi.js';
 
 const BARU = <span className="sr-only"> (membuka tab baru)</span>;
 const FOKUS = 'focus:outline-hidden focus-visible:ring-4';
-const KARTU = `group flex rounded-xl border border-slate-200 bg-white shadow-xs transition hover:border-slate-300 hover:bg-slate-50 ${FOKUS} focus-visible:ring-korpri-200`;
+const KARTU = `group flex rounded-xl border border-slate-300 bg-white shadow-xs transition hover:border-korpri-300 hover:bg-slate-50 ${FOKUS} focus-visible:ring-korpri-200`;
 
 /** Tombol referensi: tampilannya mengikuti sumbernya (YouTube merah, Google Drive putih + logo). */
 function TombolSumber({ r }) {
@@ -28,7 +28,7 @@ function TombolSumber({ r }) {
   if (jenis === 'drive') {
     return <a href={r.url} target="_blank" rel="noopener noreferrer" className={`${dasar} border border-[#c4c7c5] bg-white text-[#1f1f1f] hover:bg-[#f1f4f9] focus-visible:ring-[#d3e3fd]`}><IkonDrive className="h-4 w-[1.1rem] shrink-0" />{aksi}{BARU}</a>;
   }
-  return <a href={r.url} target="_blank" rel="noopener noreferrer" className={`${dasar} bg-white text-korpri-800 ring-1 ring-korpri-200 hover:bg-korpri-50 focus-visible:ring-korpri-200`}><Ikon n="luar" className="h-4 w-4 shrink-0" />{aksi}{BARU}</a>;
+  return <a href={r.url} target="_blank" rel="noopener noreferrer" className={`${dasar} bg-white text-korpri-800 ring-1 ring-korpri-300 hover:bg-korpri-50 focus-visible:ring-korpri-200`}><Ikon n="luar" className="h-4 w-4 shrink-0" />{aksi}{BARU}</a>;
 }
 
 /** Kartu referensi. Video YouTube bergaya daftar video: thumbnail 16:9 di kiri, judul + sumber di kanan. */
@@ -79,7 +79,7 @@ function NavKartu({ subtes, u, b, arah }) {
     <Link
       to={url.subbab(subtes.id, u.bab.id, u.sub.id)}
       rel={kanan ? 'next' : 'prev'}
-      className={`group flex min-h-[72px] min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xs transition hover:border-korpri-300 hover:shadow ${kanan ? 'flex-row-reverse text-right sm:col-start-2' : ''}`}
+      className={`group flex min-h-[72px] min-w-0 items-center gap-3 rounded-xl border border-slate-300 bg-white p-4 shadow-xs transition hover:border-korpri-300 hover:shadow ${kanan ? 'flex-row-reverse text-right sm:col-start-2' : ''}`}
     >
       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-korpri-50 text-korpri-700 transition group-hover:bg-korpri-700 group-hover:text-white">
         <Ikon n={kanan ? 'panahKanan' : 'panahKiri'} className="h-5 w-5" />
@@ -119,8 +119,8 @@ function IsiSubbab({ s }) {
     for (const r of referensi) if (r.info.jenis === j && !tombolCepat.some((t) => t.info.aksi === r.info.aksi)) tombolCepat.push(r);
   }
   const judulBagian = [...judul.headings];
-  if (referensi.length) judulBagian.push({ id: 'referensi', text: 'Referensi Materi' });
-  if (nSoal) judulBagian.push({ id: 'latihan', text: `Latihan Soal (${nSoal})` });
+  if (referensi.length) judulBagian.push({ id: 'referensi', text: 'Referensi Materi', ikon: 'buku' });
+  if (nSoal) judulBagian.push({ id: 'latihan', text: 'Latihan Soal', ikon: 'soal', jumlah: nSoal });
 
   const idx = urutan.findIndex((u) => u.bab.id === b.id && u.sub.id === s.id);
   const prev = urutan[idx - 1] || null;
@@ -142,7 +142,7 @@ function IsiSubbab({ s }) {
         {s.lambang && <p className="mt-2 text-sm text-slate-600">Lambang: <span className="font-semibold text-slate-800">{s.lambang}</span></p>}
         <div className="mt-4 flex flex-wrap gap-2">
           {poin && (
-            <button type="button" onClick={() => bukaKisi(subtes.id, { topik: poin.topik.id })} aria-haspopup="dialog" className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-white px-3 py-1 text-left text-sm font-semibold text-slate-700 ring-1 ring-slate-200 transition hover:bg-slate-50 hover:ring-slate-300 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400">
+            <button type="button" onClick={() => bukaKisi(subtes.id, { topik: poin.topik.id })} aria-haspopup="dialog" className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-white px-3 py-1 text-left text-sm font-semibold text-slate-700 shadow-xs ring-1 ring-slate-300 transition hover:bg-slate-50 hover:ring-slate-400 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400">
               <Ikon n="tabel" className="h-4 w-4 shrink-0 text-korpri-700" />
               <span>Kisi-kisi {subtes.kode}: {poin.tunggal ? b.judul : poin.topik.nama}</span>
             </button>

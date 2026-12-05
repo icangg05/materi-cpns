@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="120" viewBox="0 0 100 120">
+  <!-- Latar kartu TIU di beranda: kubus, lingkaran, segitiga (figural) dan tanda hitung (numerik).
+       Garis tipis tanpa latar (cahaya warna aksen dibuat CSS .kartu-latar), memudar ke kiri dan
+       ke bawah agar teks kartu di sekitarnya tetap terbaca. -->
+  <defs>
+    <linearGradient id="kiri" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity=".1"/>
+      <stop offset=".4" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="bawah" x1="0" x2="0" y1="0" y2="1">
+      <stop offset=".6" stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="mx"><rect width="100" height="120" fill="url(#kiri)"/></mask>
+    <mask id="my"><rect width="100" height="120" fill="url(#bawah)"/></mask>
+  </defs>
+  <g mask="url(#mx)"><g mask="url(#my)" fill="none" stroke="#86611C" stroke-opacity=".32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M50 26L72 38L50 50L28 38Z" fill="#86611C" fill-opacity=".12"/>
+    <path d="M28 38V62L50 74L72 62V38M50 50V74"/>
+    <path d="M28 62L50 74V50L28 38Z" fill="#86611C" fill-opacity=".05"/>
+    <circle cx="26" cy="93" r="10" fill="#86611C" fill-opacity=".06"/>
+    <path d="M67 82L82 108H52Z" fill="#86611C" fill-opacity=".1"/>
+    <path d="M38.5 97H48.5"/><g fill="#86611C" stroke="none"><circle cx="43.5" cy="92.5" r="1.2"/><circle cx="43.5" cy="101.5" r="1.2"/></g>
+    <path d="M9 30H19M14 25V35"/>
+    <path d="M84 12L92 20M92 12L84 20"/>
+    <path d="M82 47H92M82 53H92"/>
+    <g fill="#86611C" fill-opacity=".55" stroke="none"><path d="M36 11l1.14 1.86 1.86 1.14-1.86 1.14-1.14 1.86-1.14-1.86-1.86-1.14 1.86-1.14z"/></g>
+  </g></g>
+</svg>

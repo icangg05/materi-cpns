@@ -153,7 +153,7 @@ function PanelAkun({ a, no }) {
                     type="button"
                     onClick={() => dialog.buka()}
                     aria-haspopup="dialog"
-                    className="mt-6 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 font-display text-sm font-bold text-white transition hover:bg-white/10 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-emas-300/40"
+                    className="mt-6 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-white/35 bg-white/5 px-4 py-2 font-display text-sm font-bold text-white transition hover:bg-white/10 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-emas-300/40"
                   >
                     Lihat semua riwayat ({a.masuk.length}) <Ikon n="chevron" className="h-4 w-4" />
                   </button>
