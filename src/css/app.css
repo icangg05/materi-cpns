@@ -353,52 +353,55 @@ body:has(.tombol-isi) #site-footer {
   padding-bottom: 4.5rem;
 }
 
-/* ---------- Daftar yang bisa dibuka-tutup: poin kisi-kisi (KisiDialog.jsx → KisiSubtes)
-   serta poin & bab di Daftar Materi (Toc.jsx) ---------- */
-:is(details.kisi-poin, details.toc-poin, details.toc-bab) > summary {
+/* ---------- Daftar yang bisa dibuka-tutup: poin kisi-kisi (KisiDialog.jsx → KisiSubtes), poin di
+   ringkasan subtes (Subtes.jsx → Ringkasan), serta poin & bab di Daftar Materi (Toc.jsx) ---------- */
+:is(details.kisi-poin, details.ringkasan-poin, details.toc-poin, details.toc-bab) > summary {
   list-style: none;
 }
 
-:is(details.kisi-poin, details.toc-poin, details.toc-bab) > summary::-webkit-details-marker {
+:is(details.kisi-poin, details.ringkasan-poin, details.toc-poin, details.toc-bab) > summary::-webkit-details-marker {
   display: none;
 }
 
 /* Isinya membuka/menutup dengan tinggi beranimasi di browser yang mendukung
    ::details-content + interpolate-size; browser lain langsung tampil tanpa animasi. */
 @media (prefers-reduced-motion: no-preference) {
-  :is(details.kisi-poin, details.toc-poin, details.toc-bab) {
+  :is(details.kisi-poin, details.ringkasan-poin, details.toc-poin, details.toc-bab) {
     interpolate-size: allow-keywords;
   }
 
-  :is(details.kisi-poin, details.toc-poin, details.toc-bab)::details-content {
+  :is(details.kisi-poin, details.ringkasan-poin, details.toc-poin, details.toc-bab)::details-content {
     block-size: 0;
     overflow-y: clip;
     transition: block-size 0.24s cubic-bezier(0.16, 1, 0.3, 1), content-visibility 0.24s allow-discrete;
   }
 
-  :is(details.kisi-poin, details.toc-poin, details.toc-bab)[open]::details-content {
+  :is(details.kisi-poin, details.ringkasan-poin, details.toc-poin, details.toc-bab)[open]::details-content {
     block-size: auto;
   }
 
   /* Tanpa animasi: saudara di atas menu yang diklik (.langsung), dan buka-tutup otomatis saat pindah
      subbab (seluruh daftar diberi .toc-langsung sebentar) supaya posisi menu aktif bisa langsung diukur */
-  :is(details.kisi-poin, details.toc-poin, details.toc-bab).langsung::details-content,
+  :is(details.kisi-poin, details.ringkasan-poin, details.toc-poin, details.toc-bab).langsung::details-content,
   .toc-langsung :is(details.toc-poin, details.toc-bab)::details-content {
     transition: none;
   }
 }
 
-/* ---------- Kartu bab di ringkasan: disorot saat dituju lewat #bab-<id> ----------
+/* ---------- Ringkasan: poin/bab yang dituju lewat #poin-<id> atau #bab-<id> disorot sebentar ----------
    :target hanya berlaku saat halaman dimuat penuh; pindah di dalam aplikasi memakai kelas .disorot
-   (dipasang PengelolaGulir.jsx). */
-.kartu-bab:is(:target, .disorot) {
+   (dipasang PengelolaGulir.jsx). Garis di sisi dalam (outline negatif) supaya tidak terpotong kartu
+   poin yang overflow-hidden, dan tetap di atas latar judul bab. */
+.kartu-sorot:is(:target, .disorot) {
+  outline: 3px solid transparent;
+  outline-offset: -3px;
   animation: sorot-bab 1.6s ease-out;
 }
 
 @keyframes sorot-bab {
   0%,
-  70% { box-shadow: 0 0 0 4px var(--color-emas-300); }
-  100% { box-shadow: 0 0 0 4px transparent; }
+  70% { outline-color: var(--color-emas-400); }
+  100% { outline-color: transparent; }
 }
 
 /* ---------- Bilah muat: tampil di atas layar selama halaman berikutnya diambil (Akar.jsx) ---------- */

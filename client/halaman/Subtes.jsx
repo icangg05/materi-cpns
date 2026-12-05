@@ -261,10 +261,36 @@ function MateriGagal() {
   );
 }
 
+const KUNCI_RINGKASAN = 'cpns2026.ringkasan'; // { [location.key]: [id poin yang terbuka] }
+
+/** Poin yang dituju alamat: #poin-<id>, atau poin tempat bab #bab-<id> berada ('lain' = Materi lainnya). */
+function poinDariHash(hash, struktur) {
+  let h = '';
+  try {
+    h = decodeURIComponent(hash.slice(1));
+  } catch {
+    return '';
+  }
+  if (h.startsWith('poin-')) {
+    const id = h.slice(5);
+    return struktur.poin.some((p) => p.topik.id === id && p.bab.length) ? id : '';
+  }
+  if (h.startsWith('bab-')) {
+    const id = h.slice(4);
+    const p = struktur.poin.find((x) => x.bab.some((e) => e.bab.id === id));
+    if (p) return p.topik.id;
+    if (struktur.lain.some((e) => e.bab.id === id)) return 'lain';
+  }
+  return '';
+}
+
 /**
- * Ringkasan subtes: bagian per poin kisi-kisi (nomor, nama, perkiraan soal, bentuk soal), lalu kartu
- * bab di bawahnya. Bila satu poin berisi beberapa bab (4 konsensus → Pancasila, UUD 1945, ...),
- * kartu-kartunya tergantung pada garis cabang dari ubin nomor poin.
+ * Ringkasan subtes: awalnya hanya daftar poin kisi-kisi (nomor, nama, perkiraan soal, bentuk soal,
+ * jumlah materi). Poin yang diketuk terbuka menampilkan rincian materinya: subbab (poin tunggal)
+ * atau bab-bab beserta subbabnya (mis. 4 konsensus → Pancasila, UUD 1945, ...).
+ * Poin yang terbuka diingat per entri riwayat, jadi Kembali dari subbab memulihkan daftar dan posisi
+ * gulirnya; membuka subtes lewat tautan biasa selalu mulai dari daftar poin saja. Alamat #poin-<id>
+ * dan #bab-<id> membuka poinnya lebih dulu, lalu digulir ke sana (PengelolaGulir).
  */
 export function Ringkasan() {
   const { subtes, materi, gagal, struktur, pertamaIsi, adaBab, tidakDitemukan } = useSubtes();
@@ -273,6 +299,47 @@ export function Ringkasan() {
   const navigate = useNavigate();
   const a = aksen(subtes.id);
   useJudul(`${subtes.kode} | ${subtes.nama} · ${SITUS}`);
+
+  // ---- Poin yang terbuka ----
+  // Kunci "default" = entri tanpa state (alamat diketik/dibuka dari luar), bisa dipakai bersama
+  // beberapa entri, jadi tidak disimpan (sama seperti posisi gulir di PengelolaGulir)
+  const [buka, setBuka] = useState(() => {
+    const simpan = location.key !== 'default' ? bacaSesi(KUNCI_RINGKASAN)[location.key] : null;
+    const awal = new Set(Array.isArray(simpan) ? simpan : []);
+    const t = poinDariHash(location.hash, struktur);
+    if (t) awal.add(t);
+    return awal;
+  });
+  // Pindah ke #bab-/#poin- di halaman ini (mis. dari modal kisi-kisi): poinnya dibuka tanpa animasi,
+  // supaya posisinya sudah benar saat digulir ke sana
+  const [hashLalu, setHashLalu] = useState(location.hash);
+  const [langsung, setLangsung] = useState(false);
+  if (location.hash !== hashLalu) {
+    setHashLalu(location.hash);
+    const t = poinDariHash(location.hash, struktur);
+    if (t && !buka.has(t)) {
+      setBuka(new Set([...buka, t]));
+      setLangsung(true);
+    }
+  }
+  useEffect(() => {
+    if (!langsung) return;
+    const r = requestAnimationFrame(() => setLangsung(false));
+    return () => cancelAnimationFrame(r);
+  }, [langsung]);
+  useEffect(() => {
+    if (location.key === 'default') return;
+    const simpan = bacaSesi(KUNCI_RINGKASAN);
+    delete simpan[location.key]; // pindah ke urutan terakhir; 50 entri terakhir cukup
+    simpan[location.key] = [...buka];
+    tulisSesi(KUNCI_RINGKASAN, Object.fromEntries(Object.entries(simpan).slice(-50)));
+  }, [buka, location.key]);
+  const ubah = (k) => {
+    const baru = new Set(buka);
+    if (baru.has(k)) baru.delete(k);
+    else baru.add(k);
+    setBuka(baru);
+  };
 
   // Alamat lama: subtes.html?id=twk#<bab>/<subbab> dialihkan server ke /subtes/twk#<bab>/<subbab>
   useEffect(() => {
@@ -304,43 +371,121 @@ export function Ringkasan() {
   // Subtes yang belum punya materi menawarkan subtes lain yang sudah berisi, supaya tidak buntu
   const subtesLain = adaBab ? [] : kisi.subtes.filter((x) => x.id !== subtes.id && (semua[x.id]?.bab || []).length);
 
-  const kartuBab = ({ bab: b, poin }) => (
-    // Poin tunggal: judul poin sudah menjadi judul materinya, jadi kartu langsung dibuka deskripsi
-    <section key={b.id} id={`bab-${b.id}`} className="kartu-bab scroll-mt-24 overflow-hidden rounded border border-slate-200 bg-white shadow-xs transition" aria-labelledby={poin?.tunggal ? `judul-poin-${poin.topik.id}` : `judul-bab-${b.id}`}>
-      {poin?.tunggal ? (
-        b.deskripsi && <p className="border-b border-slate-100 px-4 py-3.5 text-[13.5px] text-slate-700 sm:px-5" dangerouslySetInnerHTML={html(b.deskripsi)} />
+  // Kunci poin yang bisa dibuka (poin berisi materi, lalu Materi lainnya bila ada)
+  const bisaBuka = [...struktur.poin.filter((p) => p.bab.length).map((p) => p.topik.id), ...(struktur.lain.length ? ['lain'] : [])];
+  const semuaBuka = bisaBuka.length > 0 && bisaBuka.every((k) => buka.has(k));
+
+  // Baris subbab menjorok sejajar nama poin (setelah ubin nomor) di layar sm ke atas
+  const barisSub = (b, s) => {
+    const isi = adaIsi(s);
+    const nSoal = jumlahSoal(s);
+    return (
+      <li key={s.id}>
+        <Link to={url.subbab(subtes.id, b.id, s.id)} className={`flex min-h-[56px] items-center gap-3 px-4 py-2.5 transition hover:bg-slate-50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-korpri-400 sm:pl-16 sm:pr-5 ${isi ? '' : 'bg-slate-50/60'}`}>
+          <div className="min-w-0 flex-1">
+            <p className={`font-semibold ${isi ? 'text-slate-900' : 'text-slate-600'}`}>{s.judul}</p>
+            {s.subjudul && <p className="line-clamp-2 text-sm leading-snug text-slate-600">{s.subjudul}</p>}
+          </div>
+          {!isi ? (
+            <span className="shrink-0 text-xs text-slate-600">Segera hadir</span>
+          ) : (
+            <>
+              {nSoal > 0 && <span className="shrink-0 text-xs tabular-nums text-slate-600">{nSoal} soal</span>}
+              <Ikon n="chevron" className="h-4 w-4 shrink-0 text-slate-500" />
+            </>
+          )}
+        </Link>
+      </li>
+    );
+  };
+
+  // Satu bab di dalam kartu poin. Poin tunggal: judul poin sudah menjadi judul materinya, jadi
+  // langsung deskripsi lalu subbab
+  const blokBab = (b, tunggal, idJudulPoin) => (
+    <section key={b.id} id={`bab-${b.id}`} className="kartu-sorot scroll-mt-24 border-t border-slate-200" aria-labelledby={tunggal ? idJudulPoin : `judul-bab-${b.id}`}>
+      {tunggal ? (
+        b.deskripsi && <p className="border-b border-slate-100 px-4 py-3 text-[13.5px] text-slate-700 sm:pl-16 sm:pr-5" dangerouslySetInnerHTML={html(b.deskripsi)} />
       ) : (
-        <div className="border-b border-slate-100 px-4 py-3.5 sm:px-5">
-          <h3 id={`judul-bab-${b.id}`} className="text-lg font-bold leading-7 text-slate-900">{b.judul}</h3>
+        <div className="border-b border-slate-100 bg-slate-50 px-4 py-3 sm:pl-16 sm:pr-5">
+          <h3 id={`judul-bab-${b.id}`} className="flex items-center gap-2 font-bold leading-6 text-korpri-900">
+            <Ikon n="buku" className="h-4 w-4 shrink-0 text-korpri-600" /> {b.judul}
+          </h3>
           {b.deskripsi && <p className="mt-0.5 text-[13.5px] text-slate-700" dangerouslySetInnerHTML={html(b.deskripsi)} />}
         </div>
       )}
-      <ul role="list" className="divide-y divide-slate-100">
-        {(b.subbab || []).map((s) => {
-          const isi = adaIsi(s);
-          const nSoal = jumlahSoal(s);
-          return (
-            <li key={s.id}>
-              <Link to={url.subbab(subtes.id, b.id, s.id)} className={`flex min-h-[56px] items-center gap-3 px-4 py-2.5 transition hover:bg-slate-50 sm:px-5 ${isi ? '' : 'bg-slate-50/60'}`}>
-                <div className="min-w-0 flex-1">
-                  <p className={`font-semibold ${isi ? 'text-slate-900' : 'text-slate-600'}`}>{s.judul}</p>
-                  {s.subjudul && <p className="line-clamp-2 text-sm leading-snug text-slate-600">{s.subjudul}</p>}
-                </div>
-                {!isi ? (
-                  <span className="shrink-0 text-xs text-slate-600">Segera hadir</span>
-                ) : (
-                  <>
-                    {nSoal > 0 && <span className="shrink-0 text-xs tabular-nums text-slate-600">{nSoal} soal</span>}
-                    <Ikon n="chevron" className="h-4 w-4 shrink-0 text-slate-500" />
-                  </>
-                )}
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+      <ul role="list" className="divide-y divide-slate-100">{(b.subbab || []).map((s) => barisSub(b, s))}</ul>
     </section>
   );
+
+  /**
+   * Kartu satu poin kisi-kisi. Isi <summary> hanya span, judul (h2), dan ikon (konten yang sah di
+   * summary); tata letaknya diatur grid: ubin nomor di kolom 1, nama + keterangan di kolom 2.
+   */
+  const kartuPoin = ({ kunci, no, nama, topik, daftarBab, tunggal }) => {
+    const idJudul = `judul-poin-${kunci}`;
+    const ubin = (
+      <span className={`row-span-3 grid h-8 w-8 place-items-center rounded font-display font-extrabold tabular-nums ${daftarBab.length ? 'bg-korpri-700 text-emas-300' : 'bg-slate-200 text-slate-600'}`} aria-hidden="true">
+        {no || <Ikon n="buku" className="h-4 w-4" />}
+      </span>
+    );
+    const judul = (
+      <h2 id={idJudul} className={`col-start-2 text-lg font-bold leading-8 ${daftarBab.length ? 'text-slate-900' : 'text-slate-700'}`}>
+        {no ? <span className="sr-only">Poin {no} kisi-kisi: </span> : null}{nama}
+      </h2>
+    );
+    const ket = topik && (
+      <span className="col-start-2 block text-sm leading-snug text-slate-600">
+        <span className={`font-semibold ${a.teks}`}>±{topik.jumlah} soal di ujian</span> · Bentuk soal: {topik.bentuk.join('; ')}
+      </span>
+    );
+    const grid = 'grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-3 px-4 py-3.5 sm:px-5';
+
+    if (!daftarBab.length) {
+      return (
+        <section key={kunci} id={`poin-${kunci}`} className="scroll-mt-24 rounded border border-slate-200 bg-white/60" aria-labelledby={idJudul}>
+          <div className={grid}>
+            {ubin}
+            {judul}
+            {ket}
+            <span className="col-start-3 row-span-3 row-start-1 mt-1 rounded bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">Segera hadir</span>
+          </div>
+        </section>
+      );
+    }
+
+    const s = statsMateri({ bab: daftarBab.map((e) => e.bab) });
+    const status = s.tersedia
+      ? [
+          !tunggal ? `${daftarBab.length} bab` : '',
+          s.tersedia === s.subbab ? `${s.subbab} subbab` : `${s.tersedia} dari ${s.subbab} subbab`,
+          s.soal ? `${s.soal} latihan soal` : '',
+        ].filter(Boolean).join(' · ')
+      : 'Materi segera hadir';
+    const terbuka = buka.has(kunci);
+    return (
+      <section key={kunci} id={`poin-${kunci}`} className="kartu-sorot scroll-mt-24 overflow-hidden rounded border border-slate-200 bg-white shadow-xs" aria-labelledby={idJudul}>
+        <details className={`ringkasan-poin group/poin ${langsung ? 'langsung' : ''}`} open={terbuka}>
+          <summary
+            onClick={(e) => {
+              // Buka-tutup diatur state (diingat per entri riwayat), bukan perilaku bawaan <details>
+              e.preventDefault();
+              ubah(kunci);
+            }}
+            className={`${grid} cursor-pointer transition hover:bg-slate-50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-korpri-400`}
+          >
+            {ubin}
+            {judul}
+            {ket}
+            <span className={`col-start-2 mt-1.5 flex items-center gap-1.5 text-xs font-semibold ${s.tersedia ? 'text-korpri-700' : 'text-slate-600'}`}>
+              <Ikon n="buku" className="h-3.5 w-3.5 shrink-0" /> {status}
+            </span>
+            <Ikon n="chevronBawah" className="col-start-3 row-span-3 row-start-1 mt-1.5 h-5 w-5 text-slate-500 transition-transform duration-200 group-open/poin:rotate-180" />
+          </summary>
+          {daftarBab.map((e) => blokBab(e.bab, tunggal, idJudul))}
+        </details>
+      </section>
+    );
+  };
 
   return (
     <>
@@ -361,52 +506,29 @@ export function Ringkasan() {
         )}
       </header>
       {adaBab ? (
-        <div className="space-y-10">
-          {struktur.poin.map((p) => {
-            const t = p.topik;
-            const ada = p.bab.length > 0;
-            const cabang = ada && !p.tunggal;
-            // Poin tunggal memakai ejaan judul babnya ("Bela Negara"), sama dengan daftar materi
-            const nama = p.tunggal ? p.bab[0].bab.judul : t.nama;
-            return (
-              <section key={t.id} id={`poin-${t.id}`} className="scroll-mt-24" aria-labelledby={`judul-poin-${t.id}`}>
-                <div className="relative flex items-start gap-3">
-                  {/* Batang garis cabang: turun dari bawah ubin nomor ke kartu bab pertama */}
-                  {cabang && <span className="absolute -bottom-4 left-[15px] top-8 w-0.5 bg-korpri-200" aria-hidden="true" />}
-                  <span className={`grid h-8 w-8 shrink-0 place-items-center rounded font-display font-extrabold tabular-nums ${ada ? 'bg-korpri-700 text-emas-300' : 'bg-slate-200 text-slate-600'}`} aria-hidden="true">{p.no}</span>
-                  <div className="min-w-0 flex-1">
-                    <h2 id={`judul-poin-${t.id}`} className={`text-xl font-extrabold leading-8 tracking-tight ${ada ? 'text-korpri-900' : 'text-slate-700'}`}>
-                      <span className="sr-only">Poin {p.no} kisi-kisi: </span>{nama}
-                    </h2>
-                    <p className="text-sm leading-snug text-slate-600">
-                      <span className={`font-semibold ${a.teks}`}>±{t.jumlah} soal di ujian</span> · Bentuk soal: {t.bentuk.join('; ')}
-                    </p>
-                  </div>
-                  {!ada && <span className="mt-1 shrink-0 rounded bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">Segera hadir</span>}
-                </div>
-                {cabang ? (
-                  <div className="mt-4 space-y-4">
-                    {p.bab.map((e) => (
-                      // Tiap kartu: siku ke judul bab; batang lanjut ke kartu berikutnya kecuali kartu terakhir
-                      <div key={e.bab.id} className="group/cabang relative pl-7 sm:pl-11">
-                        <span className="absolute -bottom-4 left-[15px] top-0 w-0.5 bg-korpri-200 group-last/cabang:hidden" aria-hidden="true" />
-                        <span className="absolute left-[15px] top-0 h-[29px] w-[14px] rounded-bl-md border-b-2 border-l-2 border-korpri-200 sm:w-[30px]" aria-hidden="true" />
-                        {kartuBab(e)}
-                      </div>
-                    ))}
-                  </div>
-                ) : ada ? (
-                  <div className="mt-4 space-y-4 sm:ml-11">{p.bab.map(kartuBab)}</div>
-                ) : null}
-              </section>
-            );
-          })}
-          {struktur.lain.length > 0 && (
-            <section aria-labelledby="judul-poin-lain">
-              <h2 id="judul-poin-lain" className="text-xl font-extrabold leading-8 tracking-tight text-korpri-900">Materi lainnya</h2>
-              <div className="mt-4 space-y-4">{struktur.lain.map(kartuBab)}</div>
-            </section>
-          )}
+        <div>
+          <div className="mb-2 flex items-center justify-between gap-3">
+            <p className="text-sm text-slate-600">Ketuk poin untuk melihat daftar materinya.</p>
+            {bisaBuka.length > 1 && (
+              <button type="button" onClick={() => setBuka(semuaBuka ? new Set() : new Set(bisaBuka))} className="inline-flex min-h-[44px] shrink-0 items-center rounded px-2 text-sm font-bold text-korpri-700 transition hover:bg-korpri-50 hover:text-korpri-900 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400">
+                {semuaBuka ? 'Tutup semua' : 'Buka semua'}
+              </button>
+            )}
+          </div>
+          <div className="space-y-3">
+            {struktur.poin.map((p) =>
+              kartuPoin({
+                kunci: p.topik.id,
+                no: p.no,
+                // Poin tunggal memakai ejaan judul babnya ("Bela Negara"), sama dengan daftar materi
+                nama: p.tunggal ? p.bab[0].bab.judul : p.topik.nama,
+                topik: p.topik,
+                daftarBab: p.bab,
+                tunggal: p.tunggal,
+              })
+            )}
+            {struktur.lain.length > 0 && kartuPoin({ kunci: 'lain', no: 0, nama: 'Materi lainnya', topik: null, daftarBab: struktur.lain, tunggal: false })}
+          </div>
         </div>
       ) : (
         <div className="space-y-6">

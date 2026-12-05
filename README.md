@@ -132,7 +132,7 @@ Pengecualian: jika satu poin hanya berisi **satu bab yang judulnya sama dengan n
 { "id": "pancasila", "judul": "Pancasila", "deskripsi": "…", "topik": "4-konsensus", "subbab": [ … ] }
 ```
 
-Ringkasan subtes, daftar materi, dan modal kisi-kisi dikelompokkan per poin kisi-kisi. Poin yang belum punya bab tampil "Segera hadir". Di modal kisi-kisi, setiap poin yang sudah punya materi bisa dibuka untuk melihat daftar isinya. Tautan `/subtes/twk#poin-4-konsensus` langsung menuju bagian poin itu di ringkasan.
+Ringkasan subtes, daftar materi, dan modal kisi-kisi dikelompokkan per poin kisi-kisi. Poin yang belum punya bab tampil "Segera hadir". Ringkasan subtes awalnya hanya menampilkan kartu poin kisi-kisi (perkiraan soal, bentuk soal, jumlah bab/subbab/latihan); rincian materinya (bab dan subbab) muncul setelah poin diketuk, dan ada tombol **Buka semua**. Poin yang terbuka diingat per entri riwayat, jadi Kembali dari subbab memulihkannya, sedangkan membuka subtes lewat tautan biasa selalu mulai tertutup. Modal kisi-kisi bekerja dengan cara yang sama. Tautan `/subtes/twk#poin-4-konsensus` atau `/subtes/twk#bab-pancasila` membuka poinnya lalu menggulir dan menyorot bagian itu.
 
 Tambahkan subbab di `materi/<subtes>.json`. Gambar taruh di `materi/gambar/` (path `src`: `materi/gambar/...`; gambar ini juga hanya bisa dibuka setelah masuk). Jika `konten` dan `soal` kosong, subbab otomatis diberi label "Segera hadir".
 

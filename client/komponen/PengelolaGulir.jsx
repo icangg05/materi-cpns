@@ -10,9 +10,9 @@ import { bacaSesi, tulisSesi, kurangiGerak } from '../lib/penyimpanan.js';
 
 const KUNCI = 'cpns2026.gulir';
 
-/** Sorot kartu bab yang dituju (#bab-<id>). :target tidak berlaku untuk alamat dari history.pushState. */
+/** Sorot poin/bab ringkasan yang dituju (#poin-<id>, #bab-<id>). :target tidak berlaku untuk alamat dari history.pushState. */
 function sorot(el) {
-  if (!el.classList.contains('kartu-bab')) return;
+  if (!el.classList.contains('kartu-sorot')) return;
   el.classList.remove('disorot');
   void el.offsetWidth; // mulai ulang animasinya
   el.classList.add('disorot');
