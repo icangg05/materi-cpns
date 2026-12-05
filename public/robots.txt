@@ -1,0 +1,7 @@
+# Situs privat (perlu masuk). Semua halaman dan file memakai noindex, nofollow:
+# meta robots di HTML dan header X-Robots-Tag (server/app.js, vercel.json).
+# Perayapan sengaja TIDAK diblokir: mesin pencari harus bisa membuka halaman untuk membaca
+# noindex tersebut. Halaman yang diblokir robots.txt justru bisa tetap muncul di hasil
+# pencarian (tanpa isi) bila ditautkan dari situs lain.
+User-agent: *
+Allow: /

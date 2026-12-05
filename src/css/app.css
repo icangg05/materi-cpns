@@ -353,6 +353,38 @@ body:has(.tombol-isi) #site-footer {
   padding-bottom: 4.5rem;
 }
 
+/* ---------- Navigasi bawah HP (client/komponen/Bingkai.jsx → NavBawah, tampil di bawah md) ----------
+   Tingginya (baris 3.5rem + garis 1px + area aman bawah iPhone) dicadangkan di bawah halaman,
+   dan tombol "Isi halaman" beserta panelnya naik ke atas bar. */
+:root {
+  --tinggi-nav-bawah: calc(3.5rem + 1px + env(safe-area-inset-bottom));
+}
+
+@media (width < 48rem) {
+  body:has(.nav-bawah) {
+    padding-bottom: var(--tinggi-nav-bawah);
+  }
+
+  /* Fokus keyboard / scrollIntoView tidak berhenti di belakang bar */
+  html:has(.nav-bawah) {
+    scroll-padding-bottom: var(--tinggi-nav-bawah);
+  }
+
+  body:has(.nav-bawah) .tombol-isi {
+    bottom: calc(var(--tinggi-nav-bawah) + 0.75rem);
+  }
+
+  body:has(.nav-bawah) dialog.isi-halaman {
+    bottom: calc(var(--tinggi-nav-bawah) + 0.75rem + 3.75rem);
+  }
+
+  @media (width >= 40rem) {
+    body:has(.nav-bawah) dialog.isi-halaman {
+      bottom: calc(var(--tinggi-nav-bawah) + 0.75rem + 4.25rem);
+    }
+  }
+}
+
 /* ---------- Daftar yang bisa dibuka-tutup: poin kisi-kisi (KisiDialog.jsx → KisiSubtes), poin di
    ringkasan subtes (Subtes.jsx → Ringkasan), serta poin & bab di Daftar Materi (Toc.jsx) ---------- */
 :is(details.kisi-poin, details.ringkasan-poin, details.toc-poin, details.toc-bab) > summary {
@@ -605,5 +637,5 @@ body:has(.tombol-isi) #site-footer {
 @media print {
   #site-header, #site-footer, .no-print { display: none !important; }
   .paket-kartu > .soal { margin-bottom: 1rem; break-inside: avoid-page; }
-  body { background: #fff !important; }
+  body { background: #fff !important; padding-bottom: 0 !important; }
 }

@@ -4,8 +4,9 @@
 // yang berisi beberapa bab (mis. 4 konsensus → Pancasila) tidak bernomor; garis tipis turun dari ubin
 // nomor poin menandai bab mana yang termasuk poin itu. Tiap bab dan poin semacam itu bisa dibuka-tutup
 // (keadaannya diatur halaman/Subtes.jsx: akordeon, satu menu terbuka per tingkat). Hanya subbab yang
-// sedang dibaca yang disorot (blok biru). Baris dibuat rapat: 32–36px di sidebar desktop (mouse),
-// 40px di drawer seluler supaya tetap mudah diketuk.
+// sedang dibaca yang disorot (blok biru). Bab materi khusus (di luar kisi-kisi) dikumpulkan paling
+// bawah dengan ubin bintang. Baris dibuat rapat: 32–36px di sidebar desktop (mouse), 40px di drawer
+// seluler supaya tetap mudah diketuk.
 import { Link } from 'react-router';
 import { Ikon } from './Ikon.jsx';
 import { siapkanSubbab } from '../data.js';
@@ -14,6 +15,11 @@ import { url, adaIsi, jumlahSoal } from '../../shared/materi.js';
 /** Ubin nomor poin kisi-kisi; abu-abu bila poinnya belum punya materi. */
 const ubinPoin = (no, ada) => (
   <span className={`grid h-6 w-6 shrink-0 place-items-center rounded font-display text-xs font-bold tabular-nums ${ada ? 'bg-korpri-700 text-emas-300' : 'bg-slate-200 text-slate-700'}`} aria-hidden="true">{no}</span>
+);
+
+/** Ubin bintang emas: bab materi khusus (di luar poin kisi-kisi). */
+const ubinKhusus = (
+  <span className="grid h-6 w-6 shrink-0 place-items-center rounded bg-emas-500 text-korpri-950" aria-hidden="true"><Ikon n="bintang" className="h-3.5 w-3.5" /></span>
 );
 
 /**
@@ -58,15 +64,17 @@ export function Toc({ subtes, struktur, aktifKey, buka, onUbah, langsung }) {
   };
 
   // Poin tunggal (lihat strukturKisi): baris bab memakai ubin nomor poin dan daftar subbab menjorok
-  // pl-8 sehingga teksnya sejajar dengan nama bab (setelah ubin). Bab di dalam poin tanpa ubin:
-  // subbab cukup menjorok pl-4 dari nama bab, hemat lebar sidebar.
-  const grupBab = ({ bab: b, poin }) => {
+  // pl-8 sehingga teksnya sejajar dengan nama bab (setelah ubin). Bab materi khusus sama, dengan
+  // ubin bintang. Bab di dalam poin tanpa ubin: subbab cukup menjorok pl-4 dari nama bab, hemat
+  // lebar sidebar.
+  const grupBab = ({ bab: b, poin, khusus }) => {
     const tunggal = poin?.tunggal;
+    const berubin = tunggal || khusus;
     const aktif = b.id === babAktif;
     return (
       <details key={b.id} className="toc-bab group" data-toc={b.id} open={Boolean(buka[b.id])}>
         <summary onClick={ringkasan(b.id)} className={`flex min-h-10 cursor-pointer items-center gap-2 rounded px-3 py-1.5 font-display font-bold leading-snug transition hover:bg-slate-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400 lg:min-h-9 ${aktif ? 'text-korpri-900' : 'text-slate-900'}`}>
-          {tunggal && ubinPoin(poin.no, true)}
+          {tunggal ? ubinPoin(poin.no, true) : khusus ? ubinKhusus : null}
           <span className="min-w-0 flex-1">
             {tunggal && <span className="sr-only">Poin {poin.no} kisi-kisi: </span>}
             {b.judul}
@@ -75,7 +83,7 @@ export function Toc({ subtes, struktur, aktifKey, buka, onUbah, langsung }) {
           <span className="shrink-0 text-xs font-normal text-slate-600">{(b.subbab || []).length} subbab</span>
           <Ikon n="chevronBawah" className="h-4 w-4 shrink-0 text-slate-500 transition-transform duration-200 group-open:rotate-180" />
         </summary>
-        <ul role="list" className={`mt-px space-y-px pb-1 ${tunggal ? 'pl-8' : 'pl-4'}`}>{(b.subbab || []).map((s) => itemSub(b, s))}</ul>
+        <ul role="list" className={`mt-px space-y-px pb-1 ${berubin ? 'pl-8' : 'pl-4'}`}>{(b.subbab || []).map((s) => itemSub(b, s))}</ul>
       </details>
     );
   };
@@ -128,6 +136,13 @@ export function Toc({ subtes, struktur, aktifKey, buka, onUbah, langsung }) {
         </div>
       ))}
       {struktur.lain.length > 0 && <div className="py-1">{grupPoin('lain', 0, 'Materi lainnya', struktur.lain)}</div>}
+      {struktur.khusus.length > 0 && (
+        // Toc tampil dua kali (sidebar & drawer), jadi label grup lewat aria-label, bukan id
+        <div className="py-1" role="group" aria-label="Materi khusus">
+          <p aria-hidden="true" className="px-3 pb-0.5 pt-2 font-display text-xs font-bold uppercase tracking-wide text-emas-800">Materi khusus</p>
+          {struktur.khusus.map(grupBab)}
+        </div>
+      )}
     </nav>
   );
 }

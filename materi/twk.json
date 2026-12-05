@@ -5787,6 +5787,908 @@
           ]
         }
       ]
+    },
+    {
+      "id": "strategi-twk",
+      "judul": "Strategi Taklukkan TWK",
+      "deskripsi": "Teknik belajar dan menjawab soal TWK, pola soal kasus, dan latihan soal berpembahasan. Disusun ulang dari materi Dhedi R Ghazali.",
+      "topik": "khusus",
+      "subbab": [
+        {
+          "id": "belajar-pengembangan-soal",
+          "judul": "Belajar dengan Pengembangan Soal",
+          "subjudul": "Satu soal latihan dikembangkan menjadi satu topik utuh",
+          "referensi": [
+            { "judul": "Strategi Taklukkan TWK (PDF)", "url": "https://drive.google.com/file/d/1FcOauNULssOfpI5KCJEOXtdrmbkNSrae/view?usp=sharing" }
+          ],
+          "konten": [
+            {
+              "type": "callout",
+              "title": "Inti strategi",
+              "content": [
+                { "type": "paragraph", "text": "Jangan berhenti setelah tahu kunci jawaban sebuah soal. Cari **inti** yang diuji, pelajari topik itu sampai tuntas, lalu **buat soal baru** dari topik yang sama. Satu soal latihan bisa menjadi bahan untuk lima sampai sepuluh soal lain." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Tiga Langkah Pengembangan Soal" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                { "label": "Temukan inti soal", "text": "Tanyakan: sebenarnya soal ini menguji apa? Soal tentang pernyataan tugas MK dan MA, misalnya, intinya adalah **perbedaan kewenangan dua lembaga peradilan**." },
+                { "label": "Pelajari topiknya secara utuh", "text": "Cari perbandingan lengkapnya, bukan hanya jawaban soal itu: kewenangan, dasar pasal, dan cara pengisian hakimnya. Sumbernya bisa buku materi, teks UUD 1945, situs resmi lembaga, atau asisten AI." },
+                { "label": "Buat soal sendiri", "text": "Ubah sudut pertanyaan: tanyakan lembaga yang lain, balik pernyataannya, atau ganti kasusnya. Kerjakan, lalu periksa jawabannya pada sumber." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Contoh: Perbedaan MA dan MK" },
+            { "type": "paragraph", "text": "Dari satu soal tentang MA dan MK, topik yang perlu dikuasai kira-kira seperti tabel berikut. Semua isinya berdasarkan UUD 1945." },
+            {
+              "type": "table",
+              "columns": ["Aspek", "Mahkamah Agung (MA)", "Mahkamah Konstitusi (MK)"],
+              "rows": [
+                ["Dasar", "Pasal 24A", "Pasal 24C"],
+                ["Menguji peraturan", "Peraturan **di bawah undang-undang** terhadap undang-undang", "**Undang-undang** terhadap UUD 1945"],
+                ["Kewenangan lain", "Mengadili pada tingkat kasasi", "Memutus sengketa kewenangan lembaga negara, pembubaran partai politik, dan perselisihan hasil pemilu"],
+                ["Peran khusus", "Memberi pertimbangan kepada Presiden sebelum memberi grasi dan rehabilitasi (Pasal 14 ayat 1)", "Wajib memutus pendapat DPR tentang dugaan pelanggaran oleh Presiden dan/atau Wakil Presiden (Pasal 24C ayat 2)"],
+                ["Hakim", "Calon hakim agung diusulkan Komisi Yudisial kepada DPR, lalu ditetapkan Presiden", "Sembilan hakim konstitusi: tiga diajukan MA, tiga oleh DPR, tiga oleh Presiden"]
+              ]
+            },
+            {
+              "type": "callout",
+              "title": "Jebakan yang sering muncul",
+              "content": [
+                {
+                  "type": "list",
+                  "items": ["Menjaga kehormatan dan perilaku hakim adalah wewenang **Komisi Yudisial** (Pasal 24B), bukan MA atau MK.", "**Grasi dan rehabilitasi** diberikan Presiden dengan memperhatikan pertimbangan MA; **amnesti dan abolisi** dengan memperhatikan pertimbangan DPR (Pasal 14). Lembaga peradilan tidak memberi grasi atau amnesti."]
+                }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Memakai Asisten AI" },
+            { "type": "paragraph", "text": "Asisten AI seperti ChatGPT, Gemini, atau Copilot bisa membantu dua hal: merangkum topik dan membuat soal latihan baru. Contoh perintahnya:" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Merangkum", "text": "*Buatkan ringkasan perbedaan tugas dan wewenang MK dan MA, lengkap dengan pasal UUD 1945-nya.*" },
+                { "label": "Membuat soal", "text": "*Buatkan 5 soal TWK HOTS pilihan ganda dengan 5 opsi tentang perbedaan wewenang MA dan MK, beserta pembahasannya.*" }
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Selalu cek ulang",
+              "content": [
+                { "type": "paragraph", "text": "AI bisa salah menyebut nomor pasal, tahun, atau kunci jawaban. Cocokkan dengan teks UUD 1945 atau undang-undangnya (misalnya di peraturan.go.id atau JDIH lembaga) dan buku materi sebelum dihafal." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Soal “FR” dan Soal Tryout" },
+            { "type": "paragraph", "text": "Soal yang beredar dengan label **FR** (*free recall*, soal yang diingat ulang peserta setelah ujian) dan soal tryout **bukan soal resmi BKN**, dan kunci jawabannya belum tentu benar. Pakai sebagai bahan pengembangan: cari intinya, lalu kembangkan menjadi pertanyaan yang berbeda." },
+            {
+              "type": "callout",
+              "title": "Target harian",
+              "content": [
+                { "type": "paragraph", "text": "Lakukan secara konsisten, misalnya **5–10 soal pengembangan per hari** dari topik yang berbeda-beda." }
+              ]
+            },
+            { "type": "paragraph", "text": "Soal nomor 1 di bawah diadaptasi dari materi sumber; soal nomor 2 dan 3 adalah contoh hasil pengembangannya." }
+          ],
+          "soal": [
+            {
+              "id": "twk-str-01",
+              "pertanyaan": "Pernyataan yang tepat mengenai perbedaan wewenang Mahkamah Konstitusi (MK) dan Mahkamah Agung (MA) adalah….",
+              "opsi": {
+                "A": "MA menguji undang-undang terhadap UUD 1945, sedangkan MK menguji peraturan di bawah undang-undang terhadap undang-undang",
+                "B": "MK menguji undang-undang terhadap UUD 1945, sedangkan MA menguji peraturan di bawah undang-undang terhadap undang-undang",
+                "C": "MK mengawasi perilaku hakim, sedangkan MA mengawasi jalannya pemerintahan",
+                "D": "MK memberi amnesti, sedangkan MA memberi grasi",
+                "E": "MK memberi grasi, sedangkan MA memberi amnesti"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Menurut Pasal 24C ayat (1) UUD 1945, **MK menguji undang-undang terhadap UUD**. Menurut Pasal 24A ayat (1), **MA menguji peraturan perundang-undangan di bawah undang-undang terhadap undang-undang**." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "Wewenangnya tertukar." },
+                    { "label": "C", "text": "Menjaga perilaku hakim adalah wewenang Komisi Yudisial; mengawasi pemerintahan adalah fungsi DPR." },
+                    { "label": "D dan E", "text": "Grasi, amnesti, rehabilitasi, dan abolisi diberikan **Presiden** (Pasal 14), bukan MK atau MA." }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-str-02",
+              "pertanyaan": "Presiden berencana memberikan grasi kepada seorang terpidana. Menurut UUD 1945, sebelum memberikan grasi Presiden memperhatikan pertimbangan dari….",
+              "opsi": {
+                "A": "Dewan Perwakilan Rakyat",
+                "B": "Majelis Permusyawaratan Rakyat",
+                "C": "Mahkamah Konstitusi",
+                "D": "Mahkamah Agung",
+                "E": "Komisi Yudisial"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Pasal 14 ayat (1) UUD 1945: Presiden memberi **grasi dan rehabilitasi** dengan memperhatikan pertimbangan **Mahkamah Agung**." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "Pertimbangan DPR diperlukan untuk **amnesti dan abolisi** (Pasal 14 ayat 2)." },
+                    { "label": "B, C, dan E", "text": "MPR, MK, dan Komisi Yudisial tidak berperan dalam pemberian grasi." }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-str-03",
+              "pertanyaan": "Sebuah partai politik keberatan atas penetapan hasil perolehan suara pemilu anggota DPR secara nasional oleh KPU. Lembaga yang berwenang memutus perselisihan tersebut adalah….",
+              "opsi": {
+                "A": "Mahkamah Konstitusi",
+                "B": "Mahkamah Agung",
+                "C": "Badan Pengawas Pemilu",
+                "D": "Dewan Kehormatan Penyelenggara Pemilu",
+                "E": "Komisi Pemilihan Umum"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Memutus **perselisihan tentang hasil pemilihan umum** adalah wewenang **MK** menurut Pasal 24C ayat (1) UUD 1945, dan putusannya final." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "B", "text": "MA mengadili pada tingkat kasasi dan menguji peraturan di bawah undang-undang, bukan sengketa hasil pemilu." },
+                    { "label": "C", "text": "Bawaslu mengawasi penyelenggaraan pemilu dan menangani pelanggaran serta sengketa proses, bukan perselisihan hasil suara." },
+                    { "label": "D", "text": "DKPP menangani pelanggaran kode etik penyelenggara pemilu." },
+                    { "label": "E", "text": "KPU justru pihak yang menetapkan hasil yang dipersoalkan." }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "teknik-menjawab",
+          "judul": "Teknik Membaca dan Memilih Jawaban",
+          "subjudul": "Kata kunci, pokok pertanyaan, dan seleksi opsi",
+          "referensi": [
+            { "judul": "Strategi Taklukkan TWK (PDF)", "url": "https://drive.google.com/file/d/1FcOauNULssOfpI5KCJEOXtdrmbkNSrae/view?usp=sharing" }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Banyak soal TWK berbentuk cerita panjang dengan opsi yang semuanya terdengar baik. Tugas kita bukan mencari opsi yang “benar”, melainkan opsi yang **paling tepat menjawab pertanyaan**." },
+            { "type": "heading", "level": 2, "text": "Tiga Langkah Membaca Soal" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                { "label": "Tandai kata kunci", "text": "Konsep yang dibahas soal. Contoh: *kebebasan beragama* yang berpotensi menimbulkan *konflik*." },
+                { "label": "Pahami apa yang ditanyakan dan siapa subjeknya", "text": "Yang ditanya peran negara, sikap warga, atau dampak kebijakan? Subjek yang berbeda mengubah jawabannya." },
+                { "label": "Seleksi opsi", "text": "Jawaban yang tepat memuat **semua unsur** pertanyaan. Bila yang ditanya peran negara terhadap kebebasan beragama dan potensi konflik, pilih opsi yang memuat ketiga unsur itu sekaligus." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Ciri Opsi Pengecoh" },
+            {
+              "type": "table",
+              "columns": ["Ciri", "Contoh"],
+              "rows": [
+                ["**Mutlak atau ekstrem**: “apa pun dampaknya”, “hanya”, “selalu”, “sepenuhnya”", "“Negara tidak boleh membatasi kebebasan beragama, apa pun dampak sosialnya.”"],
+                ["**Diskriminatif**: mengutamakan atau membatasi kelompok tertentu", "“Kebijakan publik mengutamakan agama mayoritas.”"],
+                ["**Benar, tetapi tidak menjawab** pertanyaan", "“Hari besar agama dijadikan hari libur nasional” untuk soal tentang cara mengatasi konflik."],
+                ["**Subjek salah**: isinya baik, tetapi pelakunya bukan yang ditanya", "“Warga saling menghormati kebebasan beragama” padahal yang ditanya peran negara."]
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Soal Penarikan Kesimpulan" },
+            { "type": "paragraph", "text": "Sebagian soal tidak menguji hafalan, tetapi meminta kesimpulan yang paling sesuai dengan fokus pertanyaan. Opsi lain biasanya benar sebagian atau terlalu sempit. Cocokkan opsi dengan frasa di pertanyaan: bila yang ditanya pengaruh terhadap *stabilitas politik dan kesatuan bangsa*, pilih opsi yang menyebut keduanya." },
+            {
+              "type": "callout",
+              "title": "Pegangan cepat",
+              "content": [
+                { "type": "paragraph", "text": "Pilih opsi yang **paling lengkap** menjawab, **subjeknya sesuai**, dan **tidak ekstrem**." }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-str-04",
+              "pertanyaan": "Sila pertama Pancasila, “Ketuhanan Yang Maha Esa”, menekankan penghormatan terhadap kebebasan beragama. Namun, Indonesia juga menghadapi potensi konflik antarumat beragama. Bagaimana seharusnya negara mengimplementasikan sila pertama untuk mengatasi potensi konflik yang disebabkan perbedaan agama?",
+              "opsi": {
+                "A": "Negara berhak membatasi penyebaran agama tertentu bila dianggap mengancam stabilitas sosial di daerah yang mayoritas penduduknya beragama lain",
+                "B": "Negara tidak boleh membatasi kebebasan beragama, apa pun dampak sosial yang mungkin terjadi",
+                "C": "Masyarakat saling menghormati dan menghargai kebebasan beragama dalam kehidupan sehari-hari",
+                "D": "Negara menjamin kebebasan beragama sekaligus memastikan pelaksanaannya tidak menimbulkan perpecahan atau konflik sosial",
+                "E": "Negara menjadikan hari besar keagamaan sebagai hari libur nasional"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Kata kuncinya kebebasan beragama dan potensi konflik; yang ditanya **peran negara**. Hanya opsi D yang memuat ketiga unsur: negara, jaminan kebebasan beragama, dan pencegahan konflik." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "Membatasi agama tertentu bersifat diskriminatif dan bisa memperparah konflik." },
+                    { "label": "B", "text": "Ekstrem (“apa pun dampaknya”); negara juga bertanggung jawab menjaga ketertiban." },
+                    { "label": "C", "text": "Isinya baik, tetapi subjeknya masyarakat, bukan negara." },
+                    { "label": "E", "text": "Bentuk penghormatan, tetapi tidak menjawab cara mengatasi potensi konflik." }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-str-05",
+              "pertanyaan": "Pada masa BPUPKI dan PPKI, tokoh-tokoh seperti Soekarno, Mohammad Hatta, dan Mohammad Yamin menunjukkan integritas yang tinggi dalam merumuskan dasar negara. Bagaimana pengaruh integritas para tokoh tersebut terhadap stabilitas politik dan kesatuan bangsa Indonesia?",
+              "opsi": {
+                "A": "Memberikan landasan yang kokoh bagi stabilitas politik dan kesatuan bangsa",
+                "B": "Meneguhkan keyakinan rakyat pada proses pembentukan negara",
+                "C": "Menciptakan persatuan yang kuat di antara kelompok masyarakat",
+                "D": "Meredakan konflik internal melalui dialog dan kesepakatan",
+                "E": "Membangun kepercayaan publik terhadap pemerintahan yang ada"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Ini soal **penarikan kesimpulan**. Pertanyaannya berfokus pada dua hal, *stabilitas politik* dan *kesatuan bangsa*, dan hanya opsi A yang mencakup keduanya." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "B, C, D, dan E", "text": "Masing-masing benar sebagian, tetapi hanya menyentuh satu sisi (keyakinan rakyat, persatuan kelompok, penyelesaian konflik, atau kepercayaan publik), tidak menjawab kedua fokus pertanyaan sekaligus." }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kasus-pancasila",
+          "judul": "Kasus Pancasila: Menentukan Sila",
+          "subjudul": "Lambang, kata kunci, dan beda sila kedua dengan kelima",
+          "referensi": [
+            { "judul": "Strategi Taklukkan TWK (PDF)", "url": "https://drive.google.com/file/d/1FcOauNULssOfpI5KCJEOXtdrmbkNSrae/view?usp=sharing" }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Soal kasus Pancasila meminta kita menentukan sila yang dilanggar atau dicerminkan suatu peristiwa. Kadang yang ditanya bukan nama silanya, melainkan **lambangnya**." },
+            { "type": "heading", "level": 2, "text": "Sila, Lambang, dan Kata Kunci" },
+            {
+              "type": "table",
+              "columns": ["Sila", "Lambang", "Kata kunci dalam kasus"],
+              "rows": [
+                ["1. Ketuhanan Yang Maha Esa", "Bintang", "kebebasan memeluk agama dan beribadah, toleransi antarumat beragama, tidak memaksakan agama"],
+                ["2. Kemanusiaan yang Adil dan Beradab", "Rantai", "hak asasi dan martabat manusia, perlakuan tidak manusiawi, kejujuran dan membela kebenaran, tidak semena-mena"],
+                ["3. Persatuan Indonesia", "Pohon beringin", "persatuan di tengah keragaman, cinta tanah air, menolak perpecahan, mendahulukan kepentingan bangsa"],
+                ["4. Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan", "Kepala banteng", "musyawarah untuk mufakat, demokrasi, pemilu, keputusan bersama, perwakilan"],
+                ["5. Keadilan Sosial bagi Seluruh Rakyat Indonesia", "Padi dan kapas", "pemerataan kesempatan dan kesejahteraan, akses layanan publik yang adil, kepentingan umum, gotong royong"]
+              ]
+            },
+            { "type": "paragraph", "text": "Kelima lambang itu terdapat pada perisai di dada Garuda Pancasila; susunannya diatur UU No. 24 Tahun 2009 Pasal 48. Bintang berada di tengah perisai, sedangkan empat lambang lainnya mengisi ruang di sekelilingnya." },
+            { "type": "heading", "level": 2, "text": "Sila Kedua atau Kelima?" },
+            { "type": "paragraph", "text": "Dua sila ini paling sering tertukar karena sama-sama memuat kata *adil*. Bedakan dari apa yang dilanggar dan siapa yang dirugikan:" },
+            {
+              "type": "table",
+              "columns": ["Pembeda", "Sila kedua", "Sila kelima"],
+              "rows": [
+                ["Yang dilanggar", "Hak dasar dan martabat seseorang", "Pemerataan kesempatan atau kesejahteraan bersama"],
+                ["Contoh", "Hak cuti melahirkan pekerja tidak diberikan; saksi berbohong di sidang sehingga orang lain dirugikan", "Kebijakan yang menutup akses sekolah negeri bagi warga kurang mampu; hasil pembangunan hanya dinikmati sebagian daerah"],
+                ["Kata kunci", "manusiawi, beradab, martabat, hak asasi, kebenaran", "merata, kesempatan yang sama, kesejahteraan, kepentingan umum, masyarakat luas"]
+              ]
+            },
+            {
+              "type": "callout",
+              "title": "Narasi menentukan sila",
+              "content": [
+                { "type": "paragraph", "text": "Peristiwa yang sama bisa mengarah ke sila yang berbeda, tergantung apa yang ditonjolkan soal. Contoh dari materi sumber, ASN yang terlibat judi online:" },
+                {
+                  "type": "list",
+                  "items": ["Bila cerita menyoroti perilaku tidak beradab yang merugikan diri, keluarga, dan keteladanan sebagai abdi negara → **sila kedua**.", "Bila cerita menyoroti maraknya judi online yang meresahkan masyarakat luas sampai warga menuntut penindakan → **sila kelima**."]
+                },
+                { "type": "paragraph", "text": "Baca bagian akhir cerita dengan teliti: di situlah fokus soalnya." }
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Catatan",
+              "content": [
+                { "type": "paragraph", "text": "Pengelompokan di atas mengikuti pola pembahasan materi sumber. Buku dan tryout lain kadang memberi kunci berbeda untuk kasus yang mirip, jadi pilih sila yang **paling langsung** berkaitan dengan fokus cerita. Kasus dalam soal latihan berikut adalah contoh rekaan." }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-str-06",
+              "pertanyaan": "Seorang kepala dinas pendidikan menerbitkan kebijakan yang melarang siswa dari keluarga berpenghasilan rendah mendaftar ke sekolah negeri unggulan di daerahnya. Kebijakan itu menutup kesempatan yang sama bagi sebagian warga untuk menikmati layanan pendidikan negeri, dan akhirnya dibatalkan setelah pemerintah pusat turun tangan. Kebijakan tersebut paling bertentangan dengan….",
+              "opsi": {
+                "A": "Sila pertama, Ketuhanan Yang Maha Esa",
+                "B": "Sila kedua, Kemanusiaan yang Adil dan Beradab",
+                "C": "Sila ketiga, Persatuan Indonesia",
+                "D": "Sila keempat, Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan",
+                "E": "Sila kelima, Keadilan Sosial bagi Seluruh Rakyat Indonesia"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Yang dipersoalkan adalah **kebijakan publik** yang membuat kesempatan memperoleh layanan pendidikan tidak merata bagi seluruh warga. Itu inti **keadilan sosial** (sila kelima): setiap warga berhak atas kesempatan yang sama untuk menikmati hasil pembangunan, termasuk pendidikan." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "B", "text": "Unsur membeda-bedakan juga menyentuh sila kedua, tetapi cerita menekankan pemerataan akses layanan publik bagi sekelompok warga, sehingga sila kelima lebih tepat." },
+                    { "label": "A, C, dan D", "text": "Kasus ini tidak menyangkut agama, persatuan, atau musyawarah." }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-str-07",
+              "pertanyaan": "Sebuah perusahaan menolak memberikan hak cuti melahirkan kepada para karyawatinya, padahal hak itu dijamin peraturan perundang-undangan. Para karyawati yang memprotes tetap diabaikan sampai pemerintah turun tangan dan menjatuhkan sanksi. Tindakan perusahaan tersebut melanggar sila Pancasila yang berlambang….",
+              "opsi": {
+                "A": "Bintang",
+                "B": "Padi dan kapas",
+                "C": "Kepala banteng",
+                "D": "Rantai",
+                "E": "Pohon beringin"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Cuti melahirkan adalah **hak dasar** pekerja perempuan. Mengabaikannya berarti tidak menghormati hak dan martabat manusia, nilai inti **sila kedua** yang dilambangkan **rantai**." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "Bintang: sila pertama (ketuhanan)." },
+                    { "label": "B", "text": "Padi dan kapas: sila kelima. Akan lebih tepat bila cerita menyoroti kesejahteraan atau pemerataan bagi masyarakat luas, bukan hak dasar yang dilanggar." },
+                    { "label": "C", "text": "Kepala banteng: sila keempat (kerakyatan/musyawarah)." },
+                    { "label": "E", "text": "Pohon beringin: sila ketiga (persatuan)." }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-str-08",
+              "pertanyaan": "Dalam sebuah persidangan, seorang saksi memberikan keterangan bohong untuk melindungi pihak tertentu. Akibatnya, putusan hakim keliru dan merugikan pihak lain. Tindakan saksi tersebut terutama melanggar….",
+              "opsi": {
+                "A": "Sila pertama, Ketuhanan Yang Maha Esa",
+                "B": "Sila kedua, Kemanusiaan yang Adil dan Beradab",
+                "C": "Sila ketiga, Persatuan Indonesia",
+                "D": "Sila keempat, Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan",
+                "E": "Sila kelima, Keadilan Sosial bagi Seluruh Rakyat Indonesia"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Berbohong di persidangan sehingga orang lain dirugikan berarti tidak menghormati martabat manusia dan tidak membela kebenaran. Butir pengamalan **sila kedua** memuat sikap *berani membela kebenaran dan keadilan*." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "Kejujuran juga bernilai moral-agama, tetapi kasus ini menyoroti kerugian bagi sesama manusia." },
+                    { "label": "C", "text": "Cerita tidak menyinggung perpecahan." },
+                    { "label": "D", "text": "Persidangan bukan forum musyawarah atau perwakilan." },
+                    { "label": "E", "text": "Ketidakadilan dialami satu pihak dalam perkara, bukan masalah pemerataan kesejahteraan masyarakat luas." }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-str-09",
+              "pertanyaan": "Media memberitakan sejumlah ASN di suatu daerah terlibat judi online hingga merugikan diri dan keluarganya. Perilaku itu disorot publik karena ASN seharusnya menjadi teladan, dan dikhawatirkan menurunkan kepercayaan masyarakat terhadap instansi pemerintah. Perilaku para ASN tersebut terutama bertentangan dengan….",
+              "opsi": {
+                "A": "Sila pertama, Ketuhanan Yang Maha Esa",
+                "B": "Sila kedua, Kemanusiaan yang Adil dan Beradab",
+                "C": "Sila ketiga, Persatuan Indonesia",
+                "D": "Sila keempat, Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan",
+                "E": "Sila kelima, Keadilan Sosial bagi Seluruh Rakyat Indonesia"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Fokus cerita adalah **perilaku tidak beradab** yang merugikan diri, keluarga, dan keteladanan sebagai abdi negara. Itu bertentangan dengan nilai kemanusiaan yang adil dan **beradab** (sila kedua) serta etika profesi ASN." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "Judi memang dilarang agama, tetapi cerita tidak menyoroti sisi keagamaan atau kebebasan beribadah." },
+                    { "label": "C dan D", "text": "Tidak menyangkut persatuan maupun musyawarah." },
+                    { "label": "E", "text": "Sila kelima lebih tepat bila cerita menekankan maraknya judi online yang **meresahkan masyarakat luas** dan menuntut penindakan." }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pemilu-netralitas",
+          "judul": "Pemilu, Pilkada, dan Netralitas ASN",
+          "subjudul": "KPU, pilkada serentak, golput, dan larangan politik praktis bagi ASN",
+          "referensi": [
+            { "judul": "Strategi Taklukkan TWK (PDF)", "url": "https://drive.google.com/file/d/1FcOauNULssOfpI5KCJEOXtdrmbkNSrae/view?usp=sharing" }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Dasar Pemilu dalam UUD 1945" },
+            {
+              "type": "list",
+              "items": ["**Pasal 22E ayat (1)**: pemilu dilaksanakan secara langsung, umum, bebas, rahasia, jujur, dan adil (luber jurdil) setiap lima tahun sekali.", "**Pasal 22E ayat (2)**: pemilu diselenggarakan untuk memilih anggota DPR, DPD, Presiden dan Wakil Presiden, serta DPRD.", "**Pasal 6A ayat (1)**: Presiden dan Wakil Presiden dipilih dalam satu pasangan secara langsung oleh rakyat. Pemilihan langsung pertama berlangsung pada Pemilu 2004.", "**Peran MPR** sekarang: melantik Presiden dan/atau Wakil Presiden (Pasal 3 ayat 2) dan memilih pengganti bila jabatan itu kosong (Pasal 8). Dalam keadaan normal MPR tidak lagi memilih presiden."]
+            },
+            { "type": "quote", "text": "Pemilihan umum diselenggarakan oleh suatu komisi pemilihan umum yang bersifat nasional, tetap, dan mandiri." },
+            { "type": "paragraph", "text": "Bunyi Pasal 22E ayat (5) UUD 1945 tersebut sering ditanyakan maknanya:" },
+            {
+              "type": "table",
+              "columns": ["Sifat KPU", "Artinya"],
+              "rows": [
+                ["Nasional", "Wilayah kerja dan tanggung jawab KPU mencakup seluruh wilayah NKRI."],
+                ["Tetap", "KPU lembaga yang bekerja berkesinambungan, bukan panitia yang dibentuk setiap pemilu lalu dibubarkan; masa jabatan anggotanya tetap dibatasi."],
+                ["Mandiri", "Dalam menyelenggarakan pemilu, KPU bebas dari pengaruh pihak mana pun, tetapi tetap tunduk pada undang-undang."]
+              ]
+            },
+            { "type": "paragraph", "text": "Menurut UU No. 7 Tahun 2017 tentang Pemilu, penyelenggara pemilu terdiri atas **KPU** (pelaksana), **Bawaslu** (pengawas), dan **DKPP** (penegak kode etik penyelenggara pemilu)." },
+            { "type": "heading", "level": 2, "text": "Pilkada Serentak" },
+            { "type": "paragraph", "text": "Pilkada serentak pertama digelar pada **9 Desember 2015**. Tujuannya antara lain efisiensi anggaran dan waktu, serta jadwal dan tahapan yang seragam sehingga lebih mudah dikoordinasikan dan diawasi. Waspadai opsi yang menjanjikan hasil mutlak, misalnya “menghilangkan konflik” atau “menjamin partisipasi naik”." },
+            { "type": "paragraph", "text": "Untuk daerah rawan konflik, jawaban yang biasanya paling tepat bersifat **preventif dan inklusif**, yaitu memfasilitasi dialog antarpihak. Menunda pemilihan, menutup akses media, atau hanya menambah aparat keamanan tidak menyelesaikan akar masalahnya." },
+            { "type": "heading", "level": 2, "text": "Golput" },
+            { "type": "paragraph", "text": "Memilih dalam pemilu adalah **hak**, bukan kewajiban hukum; orang yang tidak memilih tidak dipidana. Yang bisa dipidana menurut UU Pemilu adalah orang yang dengan sengaja membuat orang lain kehilangan hak pilihnya, atau menjanjikan/memberi uang atau materi agar pemilih tidak menggunakan hak pilihnya." },
+            { "type": "paragraph", "text": "Dalam soal TWK, memilih diposisikan sebagai **tanggung jawab moral** warga negara dan pengamalan sila keempat. Solusi golput yang dicari biasanya pendidikan politik serta pemilu yang transparan dan berintegritas, bukan membenarkan golput sebagai bentuk protes." },
+            { "type": "heading", "level": 2, "text": "Netralitas ASN" },
+            { "type": "paragraph", "text": "Asas **netralitas** berarti ASN tidak berpihak pada pengaruh mana pun dan tidak memihak kepentingan siapa pun. UU No. 5 Tahun 2014 tentang ASN, yang kini diganti UU No. 20 Tahun 2023 dengan tetap memuat asas netralitas, mengharuskan ASN bebas dari pengaruh dan intervensi golongan maupun partai politik. PNS yang menjadi anggota atau pengurus partai politik diberhentikan tidak dengan hormat." },
+            { "type": "paragraph", "text": "Rinciannya antara lain ada di PP No. 94 Tahun 2021 tentang Disiplin PNS (Pasal 5 huruf n): PNS dilarang memberi dukungan kepada calon presiden/wakil presiden, kepala daerah, atau anggota legislatif dengan cara:" },
+            {
+              "type": "list",
+              "items": ["ikut kampanye atau menjadi pembicara dalam kegiatan kampanye;", "mengikuti kampanye dengan atribut partai atau atribut PNS;", "mengerahkan PNS lain, atau memakai fasilitas negara;", "membuat keputusan atau tindakan yang menguntungkan atau merugikan pasangan calon;", "mengadakan kegiatan yang mengarah pada keberpihakan, seperti pertemuan, ajakan, imbauan, atau pemberian barang;", "memberikan surat dukungan disertai fotokopi KTP."]
+            },
+            { "type": "paragraph", "text": "Contoh pelanggaran lain yang sering disosialisasikan: menghadiri deklarasi calon atau acara partai politik (walau tanpa atribut PNS), ikut berkampanye di media sosial, dan berfoto bersama calon dengan simbol tangan yang menunjukkan dukungan." },
+            {
+              "type": "callout",
+              "title": "Bukan pelanggaran",
+              "content": [
+                { "type": "paragraph", "text": "PNS yang ingin mencalonkan diri wajib **mengundurkan diri** sejak ditetapkan sebagai calon. Mengundurkan diri untuk mencalonkan diri bukan pelanggaran; yang melanggar adalah mencalonkan diri **tanpa** mundur." }
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Catatan koreksi atas materi sumber",
+              "content": [
+                {
+                  "type": "list",
+                  "items": ["“Tetap” adalah sifat **KPU** sebagai lembaga permanen, bukan berarti “pemilu dilakukan secara rutin”.", "Presiden tidak lagi dipilih MPR atau DPR, tetapi langsung oleh rakyat. Kalimat soal sumber yang menyebut pemilihan presiden “melibatkan peran penting MPR dan DPR” sudah disesuaikan (soal nomor 14).", "Daftar “16 larangan” netralitas yang beredar bukan bunyi pasal UU No. 5 Tahun 2014. Daftar itu rangkuman contoh pelanggaran dari kegiatan sosialisasi; dasar hukumnya tersebar di UU ASN, PP Disiplin PNS, dan aturan turunannya."]
+                }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-str-10",
+              "pertanyaan": "Pilkada serentak pertama kali dilaksanakan di Indonesia pada tahun 2015. Selain efisiensi anggaran, manfaat lain penyelenggaraan pilkada serentak adalah….",
+              "opsi": {
+                "A": "Menjamin partisipasi pemilih meningkat di seluruh daerah",
+                "B": "Menghilangkan konflik politik lokal sepenuhnya",
+                "C": "Jadwal dan tahapan pemilihan yang seragam sehingga lebih mudah dikoordinasikan dan diawasi",
+                "D": "Mempercepat pembangunan daerah secara otomatis",
+                "E": "Memastikan calon perseorangan lebih mudah menang"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Dengan pilkada serentak, tahapan di banyak daerah berjalan dengan jadwal yang sama. Koordinasi penyelenggara serta pengawasan oleh Bawaslu dan masyarakat menjadi lebih mudah." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "Partisipasi dipengaruhi banyak faktor, misalnya kesadaran politik; tidak ada yang bisa “menjamin”." },
+                    { "label": "B", "text": "Konflik bisa terjadi kapan saja, bergantung pada situasi daerah; kata “sepenuhnya” terlalu mutlak." },
+                    { "label": "D", "text": "Pembangunan daerah tidak otomatis lebih cepat karena jadwal pemilihan diseragamkan." },
+                    { "label": "E", "text": "Peluang calon perseorangan ditentukan dukungan politik lokal, bukan keserentakan." }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-str-11",
+              "pertanyaan": "Pilkada serentak merupakan salah satu langkah penguatan demokrasi di Indonesia, tetapi pelaksanaannya menghadapi kendala di wilayah yang rawan konflik. Strategi yang paling tepat diterapkan pemerintah untuk menjaga kelancaran pilkada di daerah seperti itu adalah….",
+              "opsi": {
+                "A": "Menunda pilkada hingga situasi benar-benar kondusif",
+                "B": "Memperketat keamanan dengan menambah personel di setiap TPS",
+                "C": "Melakukan negosiasi politik tertutup dengan kelompok yang bertikai",
+                "D": "Menyelenggarakan pilkada secara tertutup tanpa melibatkan media",
+                "E": "Memfasilitasi dialog antarpihak yang berkonflik sebelum pilkada"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Dialog antarpihak meredakan ketegangan, membangun kepercayaan, dan mencari solusi bersama sebelum pemungutan suara. Pendekatan ini **preventif dan inklusif**." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "Menunda memperpanjang ketidakpastian dan mengganggu hak pilih warga." },
+                    { "label": "B", "text": "Keamanan memang perlu, tetapi bila hanya mengandalkan aparat, akar konfliknya tidak tersentuh dan ketegangan bisa meningkat." },
+                    { "label": "C", "text": "Negosiasi yang tertutup dan tidak melibatkan semua pihak menimbulkan ketidakpercayaan." },
+                    { "label": "D", "text": "Menutup akses media mengurangi transparansi dan kepercayaan publik." }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-str-12",
+              "pertanyaan": "Fenomena golput di kalangan generasi muda sering dianggap sebagai bentuk ketidakpedulian, sementara sebagian orang menilainya ekspresi kekecewaan terhadap sistem politik. Bagaimana seharusnya generasi muda memahami hak pilihnya agar sesuai dengan nilai Pancasila, dan langkah konkret apa yang tepat untuk mengatasi kecenderungan golput?",
+              "opsi": {
+                "A": "Memilih adalah tanggung jawab moral kepada negara dan pengamalan sila keempat; golput diatasi dengan meningkatkan transparansi dan integritas pemilu agar kepercayaan publik tumbuh",
+                "B": "Golput adalah hak asasi, sehingga generasi muda sebaiknya memakainya sebagai protes terhadap sistem yang tidak memadai",
+                "C": "Pancasila menjunjung kebebasan individu, sehingga golput termasuk kebebasan berekspresi yang tidak perlu diatasi",
+                "D": "Tidak memilih bertentangan dengan prinsip musyawarah, sehingga pemilih yang golput perlu dikenai sanksi",
+                "E": "Golput adalah kekecewaan yang sah, sehingga pemilu baru bermakna setelah sistem politik dirombak total"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Opsi A menjawab kedua bagian pertanyaan: cara memandang hak pilih (tanggung jawab moral, pengamalan sila keempat) dan langkah konkretnya (pemilu yang transparan dan berintegritas)." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "B dan C", "text": "Justru mendorong atau membenarkan golput, tidak mengatasinya." },
+                    { "label": "D", "text": "Memilih adalah hak; orang yang tidak memilih tidak dipidana atau dikenai sanksi." },
+                    { "label": "E", "text": "Menunda partisipasi sampai ada perombakan total tidak konstruktif dan tidak realistis." }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-str-13",
+              "pertanyaan": "Pasal 22E ayat (5) UUD 1945 menyatakan bahwa pemilihan umum diselenggarakan oleh suatu komisi pemilihan umum yang bersifat nasional, tetap, dan mandiri. Ketentuan tersebut dapat diartikan bahwa….",
+              "opsi": {
+                "A": "KPU dibentuk pemerintah setiap kali pemilu akan berlangsung",
+                "B": "KPU menyelenggarakan pemilu secara mandiri, bebas dari intervensi pihak mana pun",
+                "C": "Tugas KPU bersifat sementara dan berakhir setelah pemilu selesai",
+                "D": "Pemilu cukup diselenggarakan di tingkat daerah tanpa lembaga nasional",
+                "E": "KPU boleh bekerja tanpa terikat peraturan perundang-undangan nasional"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Mandiri** berarti KPU bebas dari pengaruh pihak mana pun, termasuk pemerintah dan partai politik, dalam menyelenggarakan pemilu." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A dan C", "text": "Bertentangan dengan sifat **tetap**: KPU lembaga permanen yang bekerja berkesinambungan." },
+                    { "label": "D", "text": "Bertentangan dengan sifat **nasional**: wilayah kerja KPU mencakup seluruh Indonesia." },
+                    { "label": "E", "text": "Mandiri tidak berarti kebal hukum; KPU tetap tunduk pada undang-undang." }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-str-14",
+              "pertanyaan": "Sejak Pemilu 2004, Presiden dan Wakil Presiden dipilih langsung oleh rakyat sebagaimana diatur Pasal 6A UUD 1945. Faktor yang paling krusial agar pemilihan presiden berlangsung demokratis dan transparan adalah….",
+              "opsi": {
+                "A": "Pengawasan langsung oleh MPR selama pemungutan suara berlangsung",
+                "B": "DPR menentukan calon presiden yang boleh mengikuti pemilu",
+                "C": "Koalisi partai yang kuat untuk memenangkan calon tertentu",
+                "D": "Penetapan calon presiden oleh lembaga netral di luar partai politik",
+                "E": "Pendidikan politik agar masyarakat memahami hak dan kewajibannya dalam pemilu"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Dalam pemilihan langsung, kualitas demokrasi sangat bergantung pada pemilihnya. Pendidikan politik membuat masyarakat sadar akan hak dan kewajibannya, ikut berpartisipasi, dan ikut mengawasi." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "MPR tidak mengawasi pemungutan suara; pengawasan pemilu adalah tugas Bawaslu." },
+                    { "label": "B dan D", "text": "Pasangan calon diusulkan partai politik atau gabungan partai politik peserta pemilu (Pasal 6A ayat 2), bukan ditentukan DPR atau lembaga lain." },
+                    { "label": "C", "text": "Koalisi adalah strategi pemenangan, bukan jaminan pemilu yang demokratis dan transparan." }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-str-15",
+              "pertanyaan": "ASN wajib netral dalam pemilu, antara lain untuk mencegah konflik kepentingan dan penyalahgunaan fasilitas negara demi peserta pemilu tertentu. Tindakan berikut yang **bukan** pelanggaran netralitas ASN adalah….",
+              "opsi": {
+                "A": "Menghadiri deklarasi calon tanpa mengenakan atribut PNS",
+                "B": "Menjadi panitia atau pelaksana kampanye",
+                "C": "Mengikuti kampanye dengan mengenakan atribut PNS",
+                "D": "Mengikuti kampanye dengan menggunakan fasilitas negara",
+                "E": "Mengundurkan diri sebagai PNS untuk mencalonkan diri"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "PNS yang mencalonkan diri **wajib** mengundurkan diri sejak ditetapkan sebagai calon. Mengundurkan diri justru memenuhi aturan; yang melanggar adalah mencalonkan diri tanpa mundur." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "Menghadiri deklarasi calon tetap menunjukkan keberpihakan, dengan atau tanpa atribut." },
+                    { "label": "B, C, dan D", "text": "Semuanya bentuk dukungan aktif kepada peserta pemilu yang dilarang bagi PNS." }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-str-16",
+              "pertanyaan": "Netralitas ASN diatur undang-undang untuk menjaga profesionalisme ASN sebagai pelayan publik. Dalam pemilu sering muncul ASN yang berpihak pada kandidat tertentu sehingga merusak kepercayaan masyarakat. Mengapa netralitas ASN sangat penting bagi kepercayaan masyarakat kepada pemerintah, dan apa dampaknya bila dilanggar?",
+              "opsi": {
+                "A": "ASN yang tidak netral memicu ketidakstabilan politik karena memihak kekuatan politik tertentu sehingga merusak sistem demokrasi",
+                "B": "Pelanggaran netralitas menimbulkan konflik internal di instansi sehingga kinerja pelayanan menurun",
+                "C": "Netralitas membuat pelayanan publik diberikan secara objektif; bila dilanggar, masyarakat dirugikan oleh bias politik dalam pelayanan",
+                "D": "Netralitas menjamin semua pihak diperlakukan sama; bila dilanggar, pelayanan diberikan secara diskriminatif",
+                "E": "Netralitas mencegah manipulasi hasil pemilu sehingga kepercayaan pada sistem politik tetap terjaga"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Pertanyaannya menyorot **kepercayaan masyarakat kepada pemerintah**, dan pemerintah dirasakan masyarakat lewat pelayanan publik. Opsi C menjawab kedua bagian: alasannya (pelayanan objektif) dan dampaknya (masyarakat dirugikan bias politik)." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "Berfokus pada stabilitas politik, bukan kepercayaan masyarakat terhadap pelayanan pemerintah." },
+                    { "label": "B", "text": "Konflik internal mungkin terjadi, tetapi bukan inti masalah kepercayaan publik." },
+                    { "label": "D", "text": "Mendekati, tetapi hanya mengulang akibat diskriminasi tanpa mengaitkannya dengan objektivitas pelayanan yang menjadi dasar kepercayaan." },
+                    { "label": "E", "text": "Berfokus pada hasil pemilu, bukan pelayanan publik sehari-hari." }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sejarah-otonomi",
+          "judul": "Nilai Sejarah Perumusan dan Otonomi Daerah",
+          "subjudul": "BPUPKI, PPKI, dan perda yang bertentangan dengan aturan pusat",
+          "referensi": [
+            { "judul": "Strategi Taklukkan TWK (PDF)", "url": "https://drive.google.com/file/d/1FcOauNULssOfpI5KCJEOXtdrmbkNSrae/view?usp=sharing" }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Nilai dari Sidang BPUPKI dan PPKI" },
+            {
+              "type": "table",
+              "columns": ["Peristiwa", "Yang terjadi", "Nilai yang biasa ditanyakan"],
+              "rows": [
+                ["Sidang I BPUPKI (29 Mei–1 Juni 1945)", "Para tokoh, antara lain Mohammad Yamin, Soepomo, dan Soekarno, menyampaikan usulan dasar negara.", "**Partisipasi** dan keterbukaan terhadap pendapat: keputusan yang melibatkan banyak pihak lebih kuat legitimasinya dan lebih bertahan lama."],
+                ["Sidang PPKI (18 Agustus 1945)", "Mengesahkan UUD 1945 serta memilih Soekarno dan Mohammad Hatta sebagai Presiden dan Wakil Presiden. Rumusan “tujuh kata” pada sila pertama diganti menjadi “Ketuhanan Yang Maha Esa” lewat kesepakatan demi persatuan.", "**Musyawarah** dan tanggung jawab bersama: masalah bersama diselesaikan dengan musyawarah untuk mufakat."]
+              ]
+            },
+            { "type": "paragraph", "text": "Soal sejarah TWK jarang hanya menanyakan tanggal. Yang ditanya biasanya **nilai yang bisa diterapkan sekarang**. Pilih nilai yang paling khas dari peristiwa itu (musyawarah untuk sidang PPKI), bukan nilai umum yang cocok untuk hampir semua peristiwa (persatuan, rela berkorban)." },
+            { "type": "heading", "level": 2, "text": "Perda yang Bertentangan dengan Aturan Pusat" },
+            { "type": "paragraph", "text": "Otonomi daerah tidak berarti daerah bebas membuat aturan apa saja. Menurut UU No. 23 Tahun 2014 tentang Pemerintahan Daerah Pasal 250, perda dilarang bertentangan dengan peraturan perundang-undangan yang lebih tinggi, kepentingan umum, dan/atau kesusilaan." },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Langkah yang tepat", "text": "Pemda mengusulkan **revisi perda** (perda dibentuk kepala daerah bersama DPRD) agar selaras dengan kebijakan nasional, lalu menyosialisasikan perubahannya kepada masyarakat." },
+                { "label": "Pengecoh", "text": "Tetap menjalankan perda dengan alasan otonomi daerah, menunggu “izin” pusat agar perda tetap berlaku, atau mencari solusi tanpa melibatkan pemerintah pusat." },
+                { "label": "Pengujian perda", "text": "Menguji perda terhadap undang-undang adalah wewenang **MA** (Pasal 24A ayat 1 UUD 1945). Sejak putusan MK tahun 2017, pemerintah pusat tidak lagi bisa membatalkan perda secara langsung." }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-str-17",
+              "pertanyaan": "Pada tahun 1945 BPUPKI dibentuk untuk mempersiapkan kemerdekaan, termasuk merumuskan dasar negara. Dalam sidang pertamanya, banyak tokoh menyampaikan pandangan tentang dasar negara yang diinginkan. Dalam konteks kehidupan sosial politik saat ini, pelajaran yang dapat diambil dari peristiwa tersebut, terutama terkait partisipasi masyarakat dalam pengambilan keputusan, adalah….",
+              "opsi": {
+                "A": "Perubahan sosial dapat berjalan tanpa partisipasi masyarakat",
+                "B": "Keterlibatan masyarakat dalam politik cukup melalui pemilihan umum",
+                "C": "Partisipasi masyarakat penting untuk memperkuat legitimasi dan keberlanjutan suatu kebijakan",
+                "D": "Pendidikan politik perlu diberikan kepada seluruh lapisan masyarakat",
+                "E": "Keputusan yang baik hanya dapat diambil dalam situasi yang stabil"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Sidang BPUPKI menampung banyak pandangan sebelum dasar negara diputuskan. Kebijakan yang lahir dari partisipasi berbagai pihak lebih mudah diterima sebagai kehendak bersama, sehingga **legitimasinya kuat dan lebih berkelanjutan**." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A dan E", "text": "Bertentangan dengan peristiwanya; BPUPKI justru bersidang di tengah situasi perang yang tidak stabil." },
+                    { "label": "B", "text": "Mempersempit partisipasi hanya pada pemilu." },
+                    { "label": "D", "text": "Benar sebagai pernyataan umum, tetapi tidak menjawab pelajaran dari peristiwa tersebut." }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-str-18",
+              "pertanyaan": "Pada 18 Agustus 1945 PPKI bersidang dan mengesahkan UUD 1945. Dalam sidang itu para tokoh menunjukkan semangat kebersamaan dan tanggung jawab dalam mengambil keputusan penting bagi bangsa. Nilai dari peristiwa tersebut dapat diterapkan dalam kehidupan masyarakat dengan cara….",
+              "opsi": {
+                "A": "Menjadikan musyawarah sebagai cara menyelesaikan masalah bersama di masyarakat",
+                "B": "Rela berkorban demi bangsa dan negara",
+                "C": "Menjaga persatuan dan kesatuan",
+                "D": "Menghindari konflik SARA di tengah masyarakat",
+                "E": "Fokus mengembangkan potensi diri demi bangsa dan negara"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Keputusan PPKI diambil bersama melalui musyawarah, termasuk kesepakatan mengganti rumusan “tujuh kata” demi persatuan. Nilai yang paling khas dari peristiwa itu adalah **musyawarah untuk menyelesaikan masalah bersama**." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "B", "text": "Berfokus pada sikap individu, bukan proses keputusan bersama." },
+                    { "label": "C", "text": "Penting, tetapi terlalu umum dan tidak langsung menunjukkan nilai musyawarah." },
+                    { "label": "D", "text": "Positif, tetapi tidak berkaitan langsung dengan cara para tokoh mengambil keputusan." },
+                    { "label": "E", "text": "Menekankan pengembangan diri, bukan nilai kebersamaan." }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-str-19",
+              "pertanyaan": "Sebuah pemerintah daerah menerbitkan perda yang membatasi aktivitas usaha kecil di wilayahnya. Belakangan perda itu dinilai bertentangan dengan kebijakan nasional yang mendukung pengembangan UMKM. Langkah yang paling tepat diambil pemerintah daerah adalah….",
+              "opsi": {
+                "A": "Bermusyawarah dengan pemerintah pusat untuk mencari jalan tengah agar perda tetap berlaku",
+                "B": "Tetap menjalankan perda setelah mendapat izin dari pemerintah pusat",
+                "C": "Tetap menjalankan perda karena merupakan bagian dari otonomi daerah",
+                "D": "Mengusulkan revisi perda agar selaras dengan kebijakan nasional dan menyosialisasikannya kepada masyarakat",
+                "E": "Berdialog dengan masyarakat untuk mencari solusi tanpa melibatkan pemerintah pusat"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Perda tidak boleh bertentangan dengan peraturan yang lebih tinggi (UU No. 23 Tahun 2014 Pasal 250). Merevisi perda lalu menyosialisasikannya menyelaraskan kebijakan daerah dengan kebijakan nasional, menghindari konflik aturan, dan tetap mendukung UMKM." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A dan B", "text": "Tujuannya mempertahankan perda yang bertentangan dengan aturan lebih tinggi; izin pusat tidak bisa membuatnya sah." },
+                    { "label": "C", "text": "Otonomi daerah tetap dibatasi peraturan yang lebih tinggi." },
+                    { "label": "E", "text": "Tidak menyelesaikan pertentangan dengan kebijakan nasional." }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nasionalisme-integritas-tokoh",
+          "judul": "Nasionalisme dan Integritas Tokoh",
+          "subjudul": "Unsur jawaban nasionalisme, istilah serumpun, dan teladan tokoh",
+          "referensi": [
+            { "judul": "Strategi Taklukkan TWK (PDF)", "url": "https://drive.google.com/file/d/1FcOauNULssOfpI5KCJEOXtdrmbkNSrae/view?usp=sharing" }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Empat Unsur Jawaban Nasionalisme" },
+            { "type": "paragraph", "text": "Untuk soal tentang nasionalisme, pilih opsi yang memuat unsur-unsur berikut:" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": ["Kecintaan dan kebanggaan kepada bangsa dan negara", "Persatuan dan kesatuan di tengah keragaman", "Berperan aktif mencapai tujuan nasional", "Penghargaan terhadap identitas nasional"]
+            },
+            { "type": "heading", "level": 2, "text": "Istilah Serumpun: Nilai Penjelasannya, Bukan Labelnya" },
+            { "type": "paragraph", "text": "Opsi sering diawali label seperti “Nasionalisme – …” atau “Cinta tanah air – …”. Jangan memilih dari labelnya; nilai **penjelasan** di belakang label itu, lalu cocokkan dengan konteks soal." },
+            {
+              "type": "table",
+              "columns": ["Istilah", "Penekanan", "Contoh konteks"],
+              "rows": [
+                ["Nasionalisme", "Kesadaran sebagai satu bangsa: solidaritas, kebersamaan, dan kebanggaan nasional di atas perbedaan", "Pendukung dari berbagai daerah bersatu mendukung tim nasional"],
+                ["Cinta tanah air", "Rasa memiliki dan semangat mengharumkan nama bangsa", "Berprestasi dan mengharumkan nama Indonesia di ajang internasional"],
+                ["Patriotisme", "Kerelaan berkorban, termasuk jiwa dan raga, untuk membela bangsa", "Pejuang kemerdekaan melawan penjajah"],
+                ["Bela negara", "Sikap dan tindakan menjaga kedaulatan, keutuhan wilayah, dan keselamatan bangsa dari ancaman", "Ikut menjaga keamanan lingkungan dan menangkal ancaman"],
+                ["Integritas", "Keselarasan kata dan perbuatan, jujur, teguh pada prinsip", "Tetap jujur dan konsisten walau dalam tekanan"]
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Teladan Integritas Tokoh" },
+            {
+              "type": "table",
+              "columns": ["Tokoh", "Kisah singkat", "Teladan yang biasanya menjadi kunci"],
+              "rows": [
+                ["Cut Nyak Dhien", "Memimpin perlawanan rakyat Aceh terhadap Belanda dan meneruskan perang gerilya setelah suaminya, Teuku Umar, gugur. Ia akhirnya ditangkap dan diasingkan ke Sumedang hingga wafat pada 1908.", "Teguh dan tetap berjuang meskipun dalam situasi sulit"],
+                ["R.A. Kartini", "Menuangkan gagasan tentang pendidikan dan kemajuan perempuan lewat surat-surat yang kemudian dibukukan (*Habis Gelap Terbitlah Terang*).", "Berani menyuarakan pendapat demi kesetaraan, meski bertentangan dengan norma pada zamannya"],
+                ["Tokoh BPUPKI dan PPKI", "Soekarno, Mohammad Hatta, Mohammad Yamin, dan tokoh lain merumuskan dasar negara dan UUD dengan mendahulukan kepentingan bangsa.", "Integritas mereka menjadi landasan kokoh bagi stabilitas politik dan kesatuan bangsa"]
+              ]
+            },
+            {
+              "type": "callout",
+              "title": "Cara memilih teladan tokoh",
+              "content": [
+                { "type": "paragraph", "text": "Cari sifat yang **paling menonjol dalam kisah yang ditulis di soal**. Sifat baik lainnya (inspiratif, peduli, bertanggung jawab) biasanya kurang tepat karena bukan inti ceritanya." }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-str-20",
+              "pertanyaan": "Salah satu cara yang dapat dilakukan untuk meningkatkan rasa nasionalisme adalah….",
+              "opsi": {
+                "A": "Mencintai produk dalam negeri dan bangga menjadi bangsa Indonesia",
+                "B": "Membangun komunitas pemuda di bidang literasi digital",
+                "C": "Ikut serta dalam perdagangan di pasar internasional",
+                "D": "Ikut serta dalam pembangunan ekonomi",
+                "E": "Memperluas jejaring pertemanan internasional melalui media sosial"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Opsi A memuat unsur inti nasionalisme: **kecintaan dan kebanggaan** kepada bangsa, sekaligus menghargai hasil karya bangsa sendiri." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "B, C, D, dan E", "text": "Kegiatan yang bermanfaat, tetapi tidak memuat unsur cinta, bangga, atau persatuan bangsa secara langsung." }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-str-21",
+              "pertanyaan": "Perhatikan pernyataan berikut!\n1) Mengikuti upacara bendera dengan khidmat\n2) Menjunjung tinggi hak asasi manusia dalam kehidupan\n3) Aktif dalam kegiatan gotong royong di lingkungan masyarakat\n4) Membayar pajak tepat waktu\n5) Menggunakan hak pilih dalam pemilu dan berpartisipasi aktif dalam proses demokrasi\nSikap nasionalisme ditunjukkan oleh nomor….",
+              "opsi": {
+                "A": "1, 2, 3",
+                "B": "1, 3, 5",
+                "C": "1, 4, 5",
+                "D": "2, 3, 4",
+                "E": "3, 4, 5"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Nomor **1** menunjukkan hormat dan cinta pada simbol negara, nomor **3** mencerminkan kebersamaan dan persatuan, dan nomor **5** adalah peran aktif dalam kehidupan berbangsa. Ketiganya memuat unsur nasionalisme." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Nomor 2", "text": "Lebih dekat dengan nilai kemanusiaan (sila kedua)." },
+                    { "label": "Nomor 4", "text": "Kewajiban hukum warga negara; lebih tepat disebut tanggung jawab sebagai warga negara daripada sikap nasionalisme secara langsung." }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-str-22",
+              "pertanyaan": "Naturalisasi pemain asing ke dalam tim nasional, misalnya sepak bola, ramai diperbincangkan. Banyak yang menilai langkah ini dapat meningkatkan daya saing tim nasional di tingkat internasional. Dalam konteks ini, naturalisasi pemain dapat dipandang sebagai cerminan….",
+              "opsi": {
+                "A": "Nasionalisme yang menjunjung keadilan dan kesetaraan peluang bagi setiap individu untuk berkontribusi",
+                "B": "Bela negara, karena setiap pemain naturalisasi berkewajiban mempertahankan kedaulatan negara",
+                "C": "Cinta tanah air yang ditunjukkan lewat semangat bersama meraih prestasi dan mengharumkan nama bangsa",
+                "D": "Patriotisme, yaitu kerelaan mengorbankan jiwa dan raga untuk membela negara dari ancaman",
+                "E": "Kepentingan pragmatis yang hanya mengejar prestasi tanpa memedulikan identitas nasional"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Konteks soal adalah meningkatkan prestasi tim nasional di tingkat internasional. Itu sesuai dengan **cinta tanah air**: semangat bersama meraih prestasi dan mengharumkan nama bangsa." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "Penjelasannya tentang keadilan dan kesetaraan peluang, bukan inti nasionalisme dan bukan inti konteks soal." },
+                    { "label": "B dan D", "text": "Bela negara dan patriotisme berkaitan dengan menghadapi ancaman terhadap negara; tidak ada ancaman dalam konteks olahraga ini." },
+                    { "label": "E", "text": "Pandangan negatif yang tidak sesuai dengan tujuan naturalisasi dalam soal." }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-str-23",
+              "pertanyaan": "Keberhasilan tim nasional di ajang internasional tidak hanya ditentukan kemampuan teknik dan strategi, tetapi juga dukungan masyarakat. Pendukung dari berbagai daerah dan latar belakang bersatu memberi semangat kepada tim. Sikap yang paling mencerminkan nilai yang dapat diadopsi para pendukung tim nasional adalah….",
+              "opsi": {
+                "A": "Bela negara: menganggap setiap kemenangan tim nasional sebagai perjuangan menjaga kedaulatan bangsa",
+                "B": "Cinta tanah air: memberikan dukungan yang tulus tanpa mengharapkan imbalan apa pun",
+                "C": "Patriotisme: berani bersuara dan berkontribusi dalam setiap upaya memperkuat tim nasional",
+                "D": "Integritas: menganggap mendukung tim nasional sebagai tanggung jawab setiap warga",
+                "E": "Nasionalisme: mengedepankan solidaritas, kebersamaan, dan kebanggaan terhadap bangsa dan negara"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Ceritanya menonjolkan pendukung dari berbagai daerah yang **bersatu**. Solidaritas, kebersamaan, dan kebanggaan nasional adalah inti **nasionalisme**." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "Kemenangan olahraga tidak berkaitan dengan menjaga kedaulatan." },
+                    { "label": "B", "text": "Ketulusan memang baik, tetapi bukan nilai yang ditonjolkan cerita (persatuan pendukung)." },
+                    { "label": "C", "text": "Patriotisme menekankan kerelaan berkorban membela bangsa, bukan sekadar bersuara." },
+                    { "label": "D", "text": "Penjelasannya tidak sesuai dengan arti integritas (keselarasan kata dan perbuatan)." }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-str-24",
+              "pertanyaan": "Cut Nyak Dhien adalah pahlawan perempuan yang memimpin perlawanan terhadap penjajahan Belanda di Aceh. Meskipun menghadapi banyak kesulitan, ia tetap berjuang demi kemerdekaan dan hak-hak rakyatnya. Sikap integritas yang paling tepat diteladani dari Cut Nyak Dhien adalah….",
+              "opsi": {
+                "A": "Menjadi sosok yang menginspirasi kaum perempuan",
+                "B": "Memimpin pasukan dengan penuh tanggung jawab",
+                "C": "Tetap berjuang meskipun dalam situasi yang sulit",
+                "D": "Berkomitmen menjunjung tinggi prinsip keadilan",
+                "E": "Memiliki kepedulian besar terhadap kesejahteraan rakyat Aceh"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Kisah dalam soal menonjolkan perjuangan yang **tetap dilanjutkan meski banyak kesulitan**. Teguh memperjuangkan yang benar di tengah tekanan adalah wujud integritas." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A, B, D, dan E", "text": "Sifat-sifat yang juga baik, tetapi bukan inti cerita yang ditulis di soal." }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-str-25",
+              "pertanyaan": "R.A. Kartini dikenal karena memperjuangkan hak perempuan di Indonesia. Melalui surat-suratnya ia menyampaikan pandangan tentang pendidikan dan emansipasi perempuan, serta berani menentang norma sosial yang membatasi perempuan pada zamannya. Pada masa kini, sikap integritas Kartini dapat diteladani generasi muda dengan….",
+              "opsi": {
+                "A": "Memberikan akses pendidikan bagi perempuan di semua lapisan masyarakat",
+                "B": "Aktif dalam organisasi yang memberdayakan perempuan",
+                "C": "Membuka peluang bagi perempuan untuk berkarier di berbagai bidang",
+                "D": "Berani menyuarakan pendapat di depan publik tentang kesetaraan gender",
+                "E": "Rajin belajar dan mengembangkan kemampuan untuk berkontribusi kepada masyarakat"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Integritas Kartini dalam soal terletak pada **keberanian menyuarakan pandangannya** walau bertentangan dengan norma zamannya. Padanannya sekarang adalah berani dan terbuka menyuarakan kesetaraan gender." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A dan C", "text": "Kebijakan atau tindakan lembaga, bukan sikap pribadi yang meneladani keberanian Kartini." },
+                    { "label": "B dan E", "text": "Kegiatan positif, tetapi tidak mencerminkan keberanian menyuarakan pendapat yang menjadi inti cerita." }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

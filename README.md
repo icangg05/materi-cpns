@@ -42,6 +42,7 @@ Setelah mengubah `pengguna.json`, commit dan push supaya berlaku di situs live. 
 - Sesi disimpan di cookie `HttpOnly` yang tidak bisa dibaca JavaScript. Centang **Ingat saya** agar tetap masuk selama 3 hari. Tanpa ceklis, sesi berakhir saat browser ditutup atau paling lama 12 jam setelah masuk (`DURASI_SESI_MS` di `server/auth.js`). Batas 12 jam ini perlu karena Chrome dengan "Lanjutkan dari posisi terakhir" dan browser HP sering tetap menyimpan sesi walau browser ditutup.
 - Salah 3 kali dari alamat IP yang sama dikunci 60 detik. Penghitungnya disimpan di memori server, jadi di Vercel hanya berlaku per instance.
 - Permintaan masuk/keluar dari situs lain ditolak (cek `Origin`), dan halaman memakai Content Security Policy ketat (`helmet`).
+- **Tidak diindeks mesin pencari.** Setiap halaman memuat `<meta name="robots" content="noindex, nofollow">` (`views/layout.eta`), dan setiap respons membawa header `X-Robots-Tag: noindex, nofollow`: dari Express (`server/app.js`) untuk halaman dan data, dari `vercel.json` untuk file statis yang disajikan CDN Vercel (CSS, JS, gambar, manifest). `public/robots.txt` sengaja **tidak** memblokir perayapan: mesin pencari harus bisa membuka halaman untuk membaca `noindex`, sedangkan halaman yang diblokir robots.txt justru bisa tetap muncul di hasil pencarian (tanpa isi) bila ditautkan dari situs lain.
 
 ### Penyimpanan sesi aktif (Upstash Redis)
 
@@ -72,6 +73,8 @@ Semua alamat di bawah (kecuali `/masuk`) menyajikan kerangka HTML yang sama (`vi
 Alamat lama tetap bisa dipakai dan dialihkan otomatis: `/index.html` → `/`, `/subtes.html?id=twk#pancasila/sila-1` → `/subtes/twk/pancasila/sila-1`, `/#kisi-kisi` → beranda dengan modal kisi-kisi terbuka.
 
 Modal (jadwal, kisi-kisi), daftar materi di HP, dan panel Isi halaman tercatat di riwayat browser: tombol Kembali di HP menutupnya, bukan meninggalkan halaman. Kembali ke halaman sebelumnya juga mengembalikan posisi gulirnya.
+
+Di HP (lebar di bawah 768px) menu utama pindah ke **navigasi bawah** seperti aplikasi: Beranda, TWK, TIU, TKP, dan Kisi-Kisi (`NavBawah` di `client/komponen/Bingkai.jsx`). Header HP hanya berisi logo, tombol Daftar Materi (di halaman subtes), dan menu akun. Tinggi bar dicadangkan di bawah halaman dan tombol mengambang Isi halaman dinaikkan di atasnya (`.nav-bawah` di `src/css/app.css`). Mulai 768px, menu yang sama kembali ke header.
 
 Data diambil React dari endpoint JSON berikut (semua butuh masuk, kecuali riwayat masuk; tanpa sesi dijawab 401 dan aplikasi pindah ke `/masuk?lanjut=<alamat tujuan>`):
 
@@ -109,7 +112,7 @@ server/
 └── index.js             Menjalankan server lokal
 views/                   Template Eta: layout, spa (kerangka SPA), masuk, offline, galat, sw.js
 src/css/app.css          Sumber Tailwind v4 (tema, warna, font, gaya kustom)
-public/                  File statis: assets/ (css hasil build, js, fonts, img), favicon, manifest
+public/                  File statis: assets/ (css hasil build, js, fonts, img), favicon, manifest, robots.txt
 api/index.js             Pintu masuk fungsi Vercel (meng-export app Express)
 scripts/atur-sandi.js    Mengelola pengguna
 materi/
@@ -125,6 +128,8 @@ File JSON dibaca ulang otomatis saat berubah (mode dev), jadi materi baru langsu
 ## Menambah materi
 
 Materi disusun mengikuti kisi-kisi. Setiap bab di `materi/<subtes>.json` wajib punya `topik` berisi `id` poin kisi-kisi di `materi/kisi-kisi.json`. Nomor bab dihitung otomatis menjadi `<nomor poin>.<urutan bab di poin itu>`, misalnya Pancasila (`"topik": "4-konsensus"`) menjadi **4.1**. Jangan menulis nomor bab sendiri. Bab baru di poin yang sama cukup ditulis `"topik": "4-konsensus"` dan diletakkan sesuai urutan; nomornya mengikuti urutan di berkas (saat ini UUD 1945 = 4.2, Lembaga Negara = 4.3, NKRI = 4.4, Bhinneka Tunggal Ika = 4.5). Bab yang `topik`-nya tidak cocok tampil di "Materi lainnya".
+
+**Materi khusus**: bab yang tidak termasuk poin kisi-kisi mana pun, misalnya strategi dan teknik menjawab, ditulis dengan `"topik": "khusus"`. Bab seperti ini tampil di bagian tersendiri **Materi khusus** di bawah poin kisi-kisi (kartu berubin bintang, juga di Daftar Materi) dan menempati urutan paling akhir untuk tombol Sebelumnya/Berikutnya. Contohnya bab Strategi Taklukkan TWK di `materi/twk.json`.
 
 Pengecualian: jika satu poin hanya berisi **satu bab yang judulnya sama dengan nama poin** (mis. bab "Nasionalisme" di poin Nasionalisme), bab itu tidak diberi nomor dan subbabnya langsung tampil di bawah poin, tanpa baris "1.1 Nasionalisme" yang hanya mengulang nama poin. Begitu poin itu mendapat bab kedua, semua babnya kembali bernomor (`1.1`, `1.2`). Aturannya ada di `strukturKisi()` di `shared/materi.js`.
 
@@ -200,8 +205,10 @@ Situs bisa dipasang sebagai aplikasi: di Chrome/Edge lewat tombol **Pasang aplik
 
 ## Deploy (Vercel)
 
-Push ke `main` otomatis di-deploy ke https://materi-skd.vercel.app/. Pengaturannya di `vercel.json`: `npm run build` membuat CSS dan JS (React) ke `public/`, file di `public/` dilayani langsung oleh CDN, dan semua alamat lain diteruskan ke fungsi `api/index.js` (Express). Template, JSON materi, gambar materi, dan `pengguna.json` ikut dibundel ke fungsi lewat `includeFiles`; `materi/sumber/` dikecualikan lewat `.vercelignore`.
+Push ke `main` otomatis di-deploy ke https://materi-skd.vercel.app/. Pengaturannya di `vercel.json`: `npm run build` membuat CSS dan JS (React) ke `public/`, file di `public/` dilayani langsung oleh CDN, dan semua alamat lain diteruskan ke fungsi `api/index.js` (Express). Template, JSON materi, gambar materi, dan `pengguna.json` ikut dibundel ke fungsi lewat `includeFiles`; `materi/sumber/` dikecualikan lewat `.vercelignore`. `vercel.json` juga memasang header `X-Robots-Tag: noindex, nofollow` untuk semua alamat, termasuk file statis.
 
 CSS dan JS (`/assets/css`, `/assets/js`, `/assets/spa`) diberi `?v=<commit>` dan cache 1 tahun, jadi tiap deploy otomatis memakai versi baru. Folder `client/` dan `shared/` tidak perlu `includeFiles`: `client/` sudah menjadi `app.js`, dan `shared/` ikut terbawa karena di-`import` server.
 
 > Repo GitHub ini berstatus publik, sehingga file materi tetap bisa dibaca di GitHub. Jadikan repo **private** agar materi benar-benar hanya bisa dibuka lewat situs setelah masuk.
+>
+> `materi/sumber/strategi-twk.pdf` sengaja tidak di-commit (tercantum di `.gitignore`): PDF itu melarang penyebarluasan tanpa izin, sedangkan repo ini publik. File itu hanya ada di komputer lokal.

@@ -30,6 +30,12 @@ export const PATH_IKON = {
   hp: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
   laptop: '<rect x="4" y="4" width="16" height="12" rx="1"/><path d="M2 20h20"/>',
   lokasi: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  // Materi khusus (di luar poin kisi-kisi)
+  bintang: '<path d="m12 3 2.8 5.6 6.2.9-4.5 4.4 1.1 6.1L12 17.1 6.4 20l1.1-6.1L3 9.5l6.2-.9z"/>',
+  // Navigasi bawah HP: TWK (wawasan kebangsaan), TIU (intelegensia), TKP (karakteristik pribadi)
+  bendera: '<path d="M5 21V4"/><path d="M5 4h13l-2.5 4.5L18 13H5"/>',
+  lampu: '<path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2v2h5v-2c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/>',
+  orang: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
 };
 
 // ---------- Ikon merek untuk tautan referensi (warna asli, bukan currentColor) ----------

@@ -28,3 +28,6 @@ public/assets/spa/
 
 # Vercel CLI
 .vercel/
+
+# PDF sumber yang melarang penyebarluasan: disimpan lokal saja selama repo publik
+materi/sumber/strategi-twk.pdf

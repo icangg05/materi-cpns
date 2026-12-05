@@ -48,10 +48,15 @@ export function ringkasMateri(materi) {
  * tampilan menunjukkan induknya lewat garis cabang/jorokan di bawah poin. Bab yang topiknya
  * tidak ada di kisi-kisi masuk `lain`.
  *
+ * Bab ber-`topik` "khusus" (mis. Strategi Taklukkan TWK) bukan bagian poin mana pun: tampil di
+ * bagian tersendiri "Materi khusus" setelah poin kisi-kisi, dan urutannya paling akhir.
+ *
  * Poin `tunggal`: materinya hanya satu bab yang judulnya sama dengan nama poin (mis. poin 1
  * Nasionalisme → bab Nasionalisme). Tampilan menaruh subbabnya langsung di bawah poin, tanpa
  * baris bab yang mengulang nama poin. Begitu poin punya bab kedua, baris bab muncul lagi.
  */
+export const TOPIK_KHUSUS = 'khusus';
+
 export function strukturKisi(subtes, materi) {
   const semua = materi?.bab || [];
   const sama = (a, b) => String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
@@ -61,12 +66,13 @@ export function strukturKisi(subtes, materi) {
     p.tunggal = daftar.length === 1 && sama(daftar[0].judul, p.topik.nama);
     p.bab = daftar.map((bab) => ({ bab, poin: p }));
   }
+  const khusus = semua.filter((b) => b.topik === TOPIK_KHUSUS).map((bab) => ({ bab, poin: null, khusus: true }));
   const lain = semua
-    .filter((b) => !poin.some((p) => p.topik.id === b.topik))
+    .filter((b) => b.topik !== TOPIK_KHUSUS && !poin.some((p) => p.topik.id === b.topik))
     .map((bab) => ({ bab, poin: null }));
-  const urutan = [...poin.flatMap((p) => p.bab), ...lain];
+  const urutan = [...poin.flatMap((p) => p.bab), ...lain, ...khusus];
   const peta = new Map(urutan.map((e) => [e.bab, e]));
-  return { poin, lain, urutan, info: (bab) => peta.get(bab) };
+  return { poin, lain, khusus, urutan, info: (bab) => peta.get(bab) };
 }
 
 // ---------- Alamat halaman ----------

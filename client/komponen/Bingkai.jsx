@@ -26,11 +26,47 @@ export function LewatiKonten({ ke }) {
 }
 
 const NAV = [
-  { id: 'beranda', label: 'Beranda', href: '/' },
-  { id: 'twk', label: 'TWK', href: url.subtes('twk') },
-  { id: 'tiu', label: 'TIU', href: url.subtes('tiu') },
-  { id: 'tkp', label: 'TKP', href: url.subtes('tkp') },
+  { id: 'beranda', label: 'Beranda', href: '/', ikon: 'rumah' },
+  { id: 'twk', label: 'TWK', href: url.subtes('twk'), ikon: 'bendera' },
+  { id: 'tiu', label: 'TIU', href: url.subtes('tiu'), ikon: 'lampu' },
+  { id: 'tkp', label: 'TKP', href: url.subtes('tkp'), ikon: 'orang' },
 ];
+
+/**
+ * Navigasi bawah di HP (di bawah md), seperti aplikasi: Beranda, tiga subtes, dan Kisi-Kisi.
+ * Di layar md ke atas menu yang sama ada di header. Tinggi bar (3.5rem + garis + area aman
+ * bawah iPhone) dicadangkan di bawah halaman lewat CSS (.nav-bawah di src/css/app.css), dan
+ * tombol mengambang "Isi halaman" dinaikkan di atasnya.
+ */
+function NavBawah({ aktif, onKisi }) {
+  // Tinggi tetap h-14 (3.5rem): sama dengan tinggi yang dicadangkan CSS untuk bar ini
+  const item = 'flex h-14 w-full flex-col items-center justify-center gap-1 font-display text-xs font-bold leading-none transition focus:outline-hidden focus-visible:bg-korpri-50';
+  const isi = (ikon, label, on) => (
+    <>
+      <span className={`grid h-7 w-12 place-items-center rounded transition ${on ? 'bg-korpri-100 text-korpri-800' : 'text-slate-500'}`}>
+        <Ikon n={ikon} className="h-5 w-5" />
+      </span>
+      <span className={on ? 'text-korpri-800' : 'text-slate-600'}>{label}</span>
+    </>
+  );
+  return (
+    <nav aria-label="Navigasi utama" className="nav-bawah no-print fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden">
+      <ul role="list" className="mx-auto grid max-w-lg grid-cols-5">
+        {NAV.map((n) => {
+          const on = n.id === aktif;
+          return (
+            <li key={n.id}>
+              <Link to={n.href} aria-current={on ? 'page' : undefined} className={item}>{isi(n.ikon, n.label, on)}</Link>
+            </li>
+          );
+        })}
+        <li>
+          <button type="button" onClick={onKisi} aria-haspopup="dialog" className={item}>{isi('tabel', 'Kisi-Kisi', false)}</button>
+        </li>
+      </ul>
+    </nav>
+  );
+}
 
 /** Menu akun: <details> yang tertutup saat klik di luar, Esc, atau pindah halaman. */
 function MenuAkun({ pengguna }) {
@@ -104,44 +140,47 @@ function MenuAkun({ pengguna }) {
 export function Header({ aktif = '', kisiSubtes, kisiTopik = '', onDaftar }) {
   const { pengguna, kisi } = useAwal();
   const bukaKisi = useBukaKisi();
-  const kisiCls = `${onDaftar ? 'hidden md:inline-flex' : 'inline-flex'} min-h-[44px] items-center gap-2 rounded border border-emas-300 bg-emas-50 px-3 py-2 text-sm font-bold text-emas-800 transition hover:bg-emas-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-emas-400`;
+  const kisiAwal = () => bukaKisi(kisiSubtes || kisi.subtes[0].id, { topik: kisiTopik });
 
   return (
-    <header id="site-header" className="sticky top-0 z-40 min-h-[64px] border-b border-slate-200 bg-white">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:gap-3 sm:px-6">
-        <Link to="/" className="mr-auto flex items-center gap-2.5 rounded focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400" aria-label="Materi SKD CPNS 2026 — Beranda">
-          <img src="/assets/img/logo-pns.webp" alt="" width="44" height="44" className="h-11 w-11 shrink-0" />
-          <span className="font-display leading-tight">
-            <span className="block text-base font-extrabold text-korpri-900">Materi SKD</span>
-            <span className="block text-xs font-bold tracking-wide text-emas-800">CPNS 2026</span>
-          </span>
-        </Link>
-        {/* Di HP tidak ada baris nav subtes: beranda sudah berupa pilihan subtes, dan di halaman materi
-            ruang layar dipakai untuk membaca. Pindah subtes lewat logo / breadcrumb. */}
-        <nav aria-label="Subtes" className="hidden items-center gap-1 md:flex">
-          {NAV.map((n) => {
-            const on = n.id === aktif;
-            return (
-              <Link key={n.id} to={n.href} aria-current={on ? 'page' : undefined} className={`rounded px-3 py-2 font-display text-sm font-bold transition ${on ? 'bg-korpri-700 text-white shadow-xs' : 'text-slate-700 hover:bg-korpri-50 hover:text-korpri-800'}`}>
-                {n.label}
-              </Link>
-            );
-          })}
-        </nav>
-        <span className="mx-1 hidden h-6 w-px bg-slate-200 md:block" aria-hidden="true" />
-        {onDaftar && (
-          <button type="button" onClick={onDaftar} className="inline-flex min-h-[44px] items-center gap-2 rounded border border-korpri-200 bg-korpri-50 px-3 py-2 text-sm font-bold text-korpri-800 transition hover:bg-korpri-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400 lg:hidden" aria-haspopup="dialog">
-            <Ikon n="daftar" className="h-4 w-4" />
-            <span>Daftar Materi</span>
+    <>
+      <header id="site-header" className="sticky top-0 z-40 min-h-[64px] border-b border-slate-200 bg-white">
+        <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:gap-3 sm:px-6">
+          <Link to="/" className="mr-auto flex items-center gap-2.5 rounded focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400" aria-label="Materi SKD CPNS 2026 — Beranda">
+            <img src="/assets/img/logo-pns.webp" alt="" width="44" height="44" className="h-11 w-11 shrink-0" />
+            <span className="font-display leading-tight">
+              <span className="block text-base font-extrabold text-korpri-900">Materi SKD</span>
+              <span className="block text-xs font-bold tracking-wide text-emas-800">CPNS 2026</span>
+            </span>
+          </Link>
+          {/* Di HP nav subtes dan Kisi-Kisi pindah ke navigasi bawah (NavBawah), supaya header tetap ringkas
+              dan menu utama terjangkau jempol */}
+          <nav aria-label="Subtes" className="hidden items-center gap-1 md:flex">
+            {NAV.map((n) => {
+              const on = n.id === aktif;
+              return (
+                <Link key={n.id} to={n.href} aria-current={on ? 'page' : undefined} className={`rounded px-3 py-2 font-display text-sm font-bold transition ${on ? 'bg-korpri-700 text-white shadow-xs' : 'text-slate-700 hover:bg-korpri-50 hover:text-korpri-800'}`}>
+                  {n.label}
+                </Link>
+              );
+            })}
+          </nav>
+          <span className="mx-1 hidden h-6 w-px bg-slate-200 md:block" aria-hidden="true" />
+          {onDaftar && (
+            <button type="button" onClick={onDaftar} className="inline-flex min-h-[44px] items-center gap-2 rounded border border-korpri-200 bg-korpri-50 px-3 py-2 text-sm font-bold text-korpri-800 transition hover:bg-korpri-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400 lg:hidden" aria-haspopup="dialog">
+              <Ikon n="daftar" className="h-4 w-4" />
+              <span>Daftar Materi</span>
+            </button>
+          )}
+          <button type="button" onClick={kisiAwal} className="hidden min-h-[44px] items-center gap-2 rounded border border-emas-300 bg-emas-50 px-3 py-2 text-sm font-bold text-emas-800 transition hover:bg-emas-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-emas-400 md:inline-flex" aria-haspopup="dialog">
+            <Ikon n="tabel" className="h-4 w-4" />
+            <span>Kisi-Kisi</span>
           </button>
-        )}
-        <button type="button" onClick={() => bukaKisi(kisiSubtes || kisi.subtes[0].id, { topik: kisiTopik })} className={kisiCls} aria-haspopup="dialog">
-          <Ikon n="tabel" className="h-4 w-4" />
-          <span>Kisi-Kisi</span>
-        </button>
-        <MenuAkun pengguna={pengguna} />
-      </div>
-    </header>
+          <MenuAkun pengguna={pengguna} />
+        </div>
+      </header>
+      <NavBawah aktif={aktif} onKisi={kisiAwal} />
+    </>
   );
 }
 

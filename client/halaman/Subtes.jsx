@@ -31,6 +31,7 @@ function keluargaToc(struktur) {
     else if (p.bab.length) grup(`poin:${p.topik.id}`, p.bab);
   }
   if (struktur.lain.length) grup('poin:lain', struktur.lain);
+  for (const e of struktur.khusus) atas.push(e.bab.id);
   return {
     induk: (k) => anak.get(k)?.induk || '',
     saudara: (k) => (anak.get(k)?.saudara || atas).filter((x) => x !== k),
@@ -263,7 +264,13 @@ function MateriGagal() {
 
 const KUNCI_RINGKASAN = 'cpns2026.ringkasan'; // { [location.key]: [id poin yang terbuka] }
 
-/** Poin yang dituju alamat: #poin-<id>, atau poin tempat bab #bab-<id> berada ('lain' = Materi lainnya). */
+/** Kunci kartu bab materi khusus di ringkasan (id section: poin-khusus-<id bab>). */
+const kunciKhusus = (bab) => `khusus-${bab.id}`;
+
+/**
+ * Kartu yang dituju alamat: #poin-<id>, atau kartu tempat bab #bab-<id> berada ('lain' = Materi
+ * lainnya, 'khusus-<id bab>' = kartu materi khusus).
+ */
 function poinDariHash(hash, struktur) {
   let h = '';
   try {
@@ -273,13 +280,17 @@ function poinDariHash(hash, struktur) {
   }
   if (h.startsWith('poin-')) {
     const id = h.slice(5);
-    return struktur.poin.some((p) => p.topik.id === id && p.bab.length) ? id : '';
+    if (struktur.poin.some((p) => p.topik.id === id && p.bab.length)) return id;
+    if (id === 'lain' && struktur.lain.length) return id;
+    return struktur.khusus.some((e) => kunciKhusus(e.bab) === id) ? id : '';
   }
   if (h.startsWith('bab-')) {
     const id = h.slice(4);
     const p = struktur.poin.find((x) => x.bab.some((e) => e.bab.id === id));
     if (p) return p.topik.id;
     if (struktur.lain.some((e) => e.bab.id === id)) return 'lain';
+    const k = struktur.khusus.find((e) => e.bab.id === id);
+    if (k) return kunciKhusus(k.bab);
   }
   return '';
 }
@@ -371,8 +382,12 @@ export function Ringkasan() {
   // Subtes yang belum punya materi menawarkan subtes lain yang sudah berisi, supaya tidak buntu
   const subtesLain = adaBab ? [] : kisi.subtes.filter((x) => x.id !== subtes.id && (semua[x.id]?.bab || []).length);
 
-  // Kunci poin yang bisa dibuka (poin berisi materi, lalu Materi lainnya bila ada)
-  const bisaBuka = [...struktur.poin.filter((p) => p.bab.length).map((p) => p.topik.id), ...(struktur.lain.length ? ['lain'] : [])];
+  // Kunci kartu yang bisa dibuka (poin berisi materi, Materi lainnya bila ada, lalu materi khusus)
+  const bisaBuka = [
+    ...struktur.poin.filter((p) => p.bab.length).map((p) => p.topik.id),
+    ...(struktur.lain.length ? ['lain'] : []),
+    ...struktur.khusus.map((e) => kunciKhusus(e.bab)),
+  ];
   const semuaBuka = bisaBuka.length > 0 && bisaBuka.every((k) => buka.has(k));
 
   // Baris subbab menjorok sejajar nama poin (setelah ubin nomor) di layar sm ke atas
@@ -400,11 +415,11 @@ export function Ringkasan() {
   };
 
   // Satu bab di dalam kartu poin. Poin tunggal: judul poin sudah menjadi judul materinya, jadi
-  // langsung deskripsi lalu subbab
-  const blokBab = (b, tunggal, idJudulPoin) => (
+  // langsung deskripsi lalu subbab (materi khusus: deskripsinya sudah tampil di baris kartu)
+  const blokBab = (b, tunggal, idJudulPoin, khusus) => (
     <section key={b.id} id={`bab-${b.id}`} className="kartu-sorot scroll-mt-24 border-t border-slate-200" aria-labelledby={tunggal ? idJudulPoin : `judul-bab-${b.id}`}>
       {tunggal ? (
-        b.deskripsi && <p className="border-b border-slate-100 px-4 py-3 text-[13.5px] text-slate-700 sm:pl-16 sm:pr-5" dangerouslySetInnerHTML={html(b.deskripsi)} />
+        !khusus && b.deskripsi && <p className="border-b border-slate-100 px-4 py-3 text-[13.5px] text-slate-700 sm:pl-16 sm:pr-5" dangerouslySetInnerHTML={html(b.deskripsi)} />
       ) : (
         <div className="border-b border-slate-100 bg-slate-50 px-4 py-3 sm:pl-16 sm:pr-5">
           <h3 id={`judul-bab-${b.id}`} className="flex items-center gap-2 font-bold leading-6 text-korpri-900">
@@ -420,24 +435,30 @@ export function Ringkasan() {
   /**
    * Kartu satu poin kisi-kisi. Isi <summary> hanya span, judul (h2), dan ikon (konten yang sah di
    * summary); tata letaknya diatur grid: ubin nomor di kolom 1, nama + keterangan di kolom 2.
+   * Kartu materi khusus (`khusus`): ubin bintang emas, judul h3 di bawah judul bagiannya, dan
+   * keterangannya deskripsi bab.
    */
-  const kartuPoin = ({ kunci, no, nama, topik, daftarBab, tunggal }) => {
+  const kartuPoin = ({ kunci, no, nama, topik, daftarBab, tunggal, khusus = false }) => {
     const idJudul = `judul-poin-${kunci}`;
+    const warnaUbin = khusus ? 'bg-emas-500 text-korpri-950' : daftarBab.length ? 'bg-korpri-700 text-emas-300' : 'bg-slate-200 text-slate-600';
     const ubin = (
-      <span className={`row-span-3 grid h-8 w-8 place-items-center rounded font-display font-extrabold tabular-nums ${daftarBab.length ? 'bg-korpri-700 text-emas-300' : 'bg-slate-200 text-slate-600'}`} aria-hidden="true">
-        {no || <Ikon n="buku" className="h-4 w-4" />}
+      <span className={`row-span-3 grid h-8 w-8 place-items-center rounded font-display font-extrabold tabular-nums ${warnaUbin}`} aria-hidden="true">
+        {no || <Ikon n={khusus ? 'bintang' : 'buku'} className="h-4 w-4" />}
       </span>
     );
+    const Judul = khusus ? 'h3' : 'h2';
     const judul = (
-      <h2 id={idJudul} className={`col-start-2 text-lg font-bold leading-8 ${daftarBab.length ? 'text-slate-900' : 'text-slate-700'}`}>
+      <Judul id={idJudul} className={`col-start-2 text-lg font-bold leading-8 ${daftarBab.length ? 'text-slate-900' : 'text-slate-700'}`}>
         {no ? <span className="sr-only">Poin {no} kisi-kisi: </span> : null}{nama}
-      </h2>
+      </Judul>
     );
-    const ket = topik && (
+    const ket = topik ? (
       <span className="col-start-2 block text-sm leading-snug text-slate-600">
         <span className={`font-semibold ${a.teks}`}>±{topik.jumlah} soal di ujian</span> · Bentuk soal: {topik.bentuk.join('; ')}
       </span>
-    );
+    ) : khusus && daftarBab[0].bab.deskripsi ? (
+      <span className="col-start-2 block text-sm leading-snug text-slate-600" dangerouslySetInnerHTML={html(daftarBab[0].bab.deskripsi)} />
+    ) : null;
     const grid = 'grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-3 px-4 py-3.5 sm:px-5';
 
     if (!daftarBab.length) {
@@ -481,7 +502,7 @@ export function Ringkasan() {
             </span>
             <Ikon n="chevronBawah" className="col-start-3 row-span-3 row-start-1 mt-1.5 h-5 w-5 text-slate-500 transition-transform duration-200 group-open/poin:rotate-180" />
           </summary>
-          {daftarBab.map((e) => blokBab(e.bab, tunggal, idJudul))}
+          {daftarBab.map((e) => blokBab(e.bab, tunggal, idJudul, khusus))}
         </details>
       </section>
     );
@@ -529,6 +550,18 @@ export function Ringkasan() {
             )}
             {struktur.lain.length > 0 && kartuPoin({ kunci: 'lain', no: 0, nama: 'Materi lainnya', topik: null, daftarBab: struktur.lain, tunggal: false })}
           </div>
+          {struktur.khusus.length > 0 && (
+            // Materi di luar poin kisi-kisi (strategi, teknik menjawab): satu kartu per bab
+            <section aria-labelledby="judul-khusus" className="mt-8">
+              <h2 id="judul-khusus" className="flex items-center gap-2 text-lg font-extrabold tracking-tight text-korpri-900">
+                <Ikon n="bintang" className="h-5 w-5 shrink-0 text-emas-600" /> Materi khusus
+              </h2>
+              <p className="mb-3 mt-0.5 text-sm text-slate-600">Strategi dan latihan tambahan di luar poin kisi-kisi.</p>
+              <div className="space-y-3">
+                {struktur.khusus.map((e) => kartuPoin({ kunci: kunciKhusus(e.bab), no: 0, nama: e.bab.judul, topik: null, daftarBab: [e], tunggal: true, khusus: true }))}
+              </div>
+            </section>
+          )}
         </div>
       ) : (
         <div className="space-y-6">
