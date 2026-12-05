@@ -18,7 +18,7 @@ export function LewatiKonten({ ke }) {
         el?.focus({ preventScroll: true });
         el?.scrollIntoView({ block: 'start' });
       }}
-      className="sr-only z-50 rounded bg-korpri-700 px-4 py-2 font-display font-bold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+      className="sr-only z-50 rounded-full bg-korpri-700 px-4 py-2 font-display font-bold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
     >
       Lewati ke konten
     </a>
@@ -33,24 +33,25 @@ const NAV = [
 ];
 
 /**
- * Navigasi bawah di HP (di bawah md), seperti aplikasi: Beranda, tiga subtes, dan Kisi-Kisi.
+ * Navigasi bawah di HP (di bawah md), seperti aplikasi: Beranda, tiga subtes, dan Kisi-Kisi. Biru
+ * korpri-800 (sama dengan theme-color & pita batik), tab aktif ditandai pil emas.
  * Di layar md ke atas menu yang sama ada di header. Tinggi bar (3.5rem + garis + area aman
  * bawah iPhone) dicadangkan di bawah halaman lewat CSS (.nav-bawah di src/css/app.css), dan
  * tombol mengambang "Isi halaman" dinaikkan di atasnya.
  */
 function NavBawah({ aktif, onKisi }) {
   // Tinggi tetap h-14 (3.5rem): sama dengan tinggi yang dicadangkan CSS untuk bar ini
-  const item = 'flex h-14 w-full flex-col items-center justify-center gap-1 font-display text-xs font-bold leading-none transition focus:outline-hidden focus-visible:bg-korpri-50';
+  const item = 'group flex h-14 w-full flex-col items-center justify-center gap-1 font-display text-xs font-bold leading-none transition focus:outline-hidden focus-visible:bg-white/10';
   const isi = (ikon, label, on) => (
     <>
-      <span className={`grid h-7 w-12 place-items-center rounded transition ${on ? 'bg-korpri-100 text-korpri-800' : 'text-slate-500'}`}>
+      <span className={`grid h-7 w-12 place-items-center rounded-full transition ${on ? 'bg-emas-300 text-korpri-950' : 'text-korpri-200 group-hover:bg-white/10 group-hover:text-white'}`}>
         <Ikon n={ikon} className="h-5 w-5" />
       </span>
-      <span className={on ? 'text-korpri-800' : 'text-slate-600'}>{label}</span>
+      <span className={on ? 'text-white' : 'text-korpri-100'}>{label}</span>
     </>
   );
   return (
-    <nav aria-label="Navigasi utama" className="nav-bawah no-print fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden">
+    <nav aria-label="Navigasi utama" className="nav-bawah no-print fixed inset-x-0 bottom-0 z-40 border-t border-korpri-950/50 bg-korpri-800 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_-12px_rgb(14_30_54/0.45)] md:hidden">
       <ul role="list" className="mx-auto grid max-w-lg grid-cols-5">
         {NAV.map((n) => {
           const on = n.id === aktif;
@@ -94,12 +95,12 @@ function MenuAkun({ pengguna }) {
 
   return (
     <details ref={ref} className="relative" open={buka} onToggle={(e) => setBuka(e.currentTarget.open)}>
-      <summary className="flex min-h-[44px] cursor-pointer list-none items-center gap-2 rounded px-1.5 py-1 hover:bg-slate-100 [&::-webkit-details-marker]:hidden" aria-label={`Menu akun ${pengguna.nama}`}>
-        <span className="grid h-9 w-9 place-items-center rounded bg-emas-100 font-display text-sm font-extrabold text-emas-800 ring-1 ring-emas-300">{pengguna.nama.charAt(0)}</span>
+      <summary className="flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-full p-1 hover:bg-slate-100 md:min-h-[44px] lg:pr-2.5 [&::-webkit-details-marker]:hidden" aria-label={`Menu akun ${pengguna.nama}`}>
+        <span className="grid h-8 w-8 place-items-center rounded-full bg-emas-100 md:h-9 md:w-9 font-display text-sm font-extrabold text-emas-800 ring-1 ring-emas-300">{pengguna.nama.charAt(0)}</span>
         <span className="hidden text-sm font-semibold text-slate-700 lg:block">{pengguna.nama}</span>
         <Ikon n="chevronBawah" className="hidden h-4 w-4 text-slate-400 lg:block" />
       </summary>
-      <div className="absolute right-0 top-full z-50 mt-2 w-64 rounded border border-slate-200 bg-white p-4 shadow-xl">
+      <div className="absolute right-0 top-full z-50 mt-2 w-64 rounded-xl border border-slate-200 bg-white p-4 shadow-xl">
         <p className="font-display text-xs font-semibold uppercase tracking-wide text-slate-600">Masuk sebagai</p>
         <p className="mt-0.5 text-base font-bold text-slate-900">{pengguna.nama}</p>
         <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-600">
@@ -110,18 +111,18 @@ function MenuAkun({ pengguna }) {
         </Link>
         {/* Muncul bila browser bisa memasang situs ini sebagai aplikasi (lib/pwa.js) */}
         {pwa.bisaPasang && (
-          <button type="button" onClick={pwa.pasang} className="mt-3 inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded border border-korpri-200 bg-korpri-50 px-3 py-2 text-sm font-bold text-korpri-800 hover:bg-korpri-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-300">
+          <button type="button" onClick={pwa.pasang} className="mt-3 inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-full border border-korpri-200 bg-korpri-50 px-3 py-2 text-sm font-bold text-korpri-800 hover:bg-korpri-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-300">
             <Ikon n="unduh" className="h-4 w-4" /> Pasang aplikasi
           </button>
         )}
         {pwa.petunjukIos && (
-          <p className="mt-3 rounded bg-korpri-50 px-3 py-2 text-xs leading-snug text-korpri-800 ring-1 ring-korpri-200">
+          <p className="mt-3 rounded-lg bg-korpri-50 px-3 py-2 text-xs leading-snug text-korpri-800 ring-1 ring-korpri-200">
             Pasang sebagai aplikasi: di Safari, ketuk <strong className="font-bold">Bagikan</strong> lalu <strong className="font-bold">Tambahkan ke Layar Utama</strong>.
           </p>
         )}
         {/* Keluar tetap lewat form biasa: server menghapus sesi lalu mengarahkan ke halaman masuk */}
         <form method="post" action="/keluar">
-          <button type="submit" className="mt-4 inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded border border-red-200 bg-red-50 px-3 py-2 text-sm font-bold text-red-700 hover:bg-red-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-red-300">
+          <button type="submit" className="mt-4 inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-full border border-red-200 bg-red-50 px-3 py-2 text-sm font-bold text-red-700 hover:bg-red-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-red-300">
             <Ikon n="keluar" className="h-4 w-4" /> Keluar
           </button>
         </form>
@@ -144,13 +145,14 @@ export function Header({ aktif = '', kisiSubtes, kisiTopik = '', onDaftar }) {
 
   return (
     <>
-      <header id="site-header" className="sticky top-0 z-40 min-h-[64px] border-b border-slate-200 bg-white">
-        <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:gap-3 sm:px-6">
-          <Link to="/" className="mr-auto flex items-center gap-2.5 rounded focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400" aria-label="Materi SKD CPNS 2026 — Beranda">
-            <img src="/assets/img/logo-pns.webp" alt="" width="44" height="44" className="h-11 w-11 shrink-0" />
+      {/* HP: 56px dengan logo 36px supaya ruang baca lebih lega; md ke atas 64px */}
+      <header id="site-header" className="sticky top-0 z-40 border-b border-slate-200 bg-white">
+        <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 sm:gap-3 sm:px-6 md:h-16">
+          <Link to="/" className="mr-auto flex items-center gap-2 rounded-lg focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400 md:gap-2.5" aria-label="Materi SKD CPNS 2026 — Beranda">
+            <img src="/assets/img/logo-pns.webp" alt="" width="44" height="44" className="h-9 w-9 shrink-0 md:h-11 md:w-11" />
             <span className="font-display leading-tight">
-              <span className="block text-base font-extrabold text-korpri-900">Materi SKD</span>
-              <span className="block text-xs font-bold tracking-wide text-emas-800">CPNS 2026</span>
+              <span className="block text-[15px] font-extrabold text-korpri-900 md:text-base">Materi SKD</span>
+              <span className="block text-[11px] font-bold tracking-wide text-emas-800 md:text-xs">CPNS 2026</span>
             </span>
           </Link>
           {/* Di HP nav subtes dan Kisi-Kisi pindah ke navigasi bawah (NavBawah), supaya header tetap ringkas
@@ -159,7 +161,7 @@ export function Header({ aktif = '', kisiSubtes, kisiTopik = '', onDaftar }) {
             {NAV.map((n) => {
               const on = n.id === aktif;
               return (
-                <Link key={n.id} to={n.href} aria-current={on ? 'page' : undefined} className={`rounded px-3 py-2 font-display text-sm font-bold transition ${on ? 'bg-korpri-700 text-white shadow-xs' : 'text-slate-700 hover:bg-korpri-50 hover:text-korpri-800'}`}>
+                <Link key={n.id} to={n.href} aria-current={on ? 'page' : undefined} className={`rounded-full px-3 py-2 font-display text-sm font-bold transition ${on ? 'bg-korpri-700 text-white shadow-xs' : 'text-slate-700 hover:bg-korpri-50 hover:text-korpri-800'}`}>
                   {n.label}
                 </Link>
               );
@@ -167,12 +169,12 @@ export function Header({ aktif = '', kisiSubtes, kisiTopik = '', onDaftar }) {
           </nav>
           <span className="mx-1 hidden h-6 w-px bg-slate-200 md:block" aria-hidden="true" />
           {onDaftar && (
-            <button type="button" onClick={onDaftar} className="inline-flex min-h-[44px] items-center gap-2 rounded border border-korpri-200 bg-korpri-50 px-3 py-2 text-sm font-bold text-korpri-800 transition hover:bg-korpri-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400 lg:hidden" aria-haspopup="dialog">
+            <button type="button" onClick={onDaftar} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-korpri-200 bg-korpri-50 px-3.5 py-1.5 text-sm font-bold text-korpri-800 transition hover:bg-korpri-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400 lg:hidden" aria-haspopup="dialog">
               <Ikon n="daftar" className="h-4 w-4" />
               <span>Daftar Materi</span>
             </button>
           )}
-          <button type="button" onClick={kisiAwal} className="hidden min-h-[44px] items-center gap-2 rounded border border-emas-300 bg-emas-50 px-3 py-2 text-sm font-bold text-emas-800 transition hover:bg-emas-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-emas-400 md:inline-flex" aria-haspopup="dialog">
+          <button type="button" onClick={kisiAwal} className="hidden min-h-[44px] items-center gap-2 rounded-full border border-emas-300 bg-emas-50 px-3 py-2 text-sm font-bold text-emas-800 transition hover:bg-emas-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-emas-400 md:inline-flex" aria-haspopup="dialog">
             <Ikon n="tabel" className="h-4 w-4" />
             <span>Kisi-Kisi</span>
           </button>
@@ -222,7 +224,7 @@ export function Pita({ subtes, adaBab, jejak = [], kisiTopik = '' }) {
             <li key={i} className={`${sembunyi} items-center gap-1.5`}>
               {pemisah}
               {c.href && !last ? (
-                <Link to={c.href} className="-my-1.5 inline-flex min-h-[44px] items-center rounded underline-offset-4 hover:text-white hover:underline">{c.label}</Link>
+                <Link to={c.href} className="-my-1.5 inline-flex min-h-[44px] items-center rounded-md underline-offset-4 hover:text-white hover:underline">{c.label}</Link>
               ) : (
                 <span className="font-semibold text-white" aria-current={last ? 'page' : undefined}>{c.label}</span>
               )}
@@ -235,7 +237,7 @@ export function Pita({ subtes, adaBab, jejak = [], kisiTopik = '' }) {
 
   // display & padding datang dari pemanggil: di Tailwind v4 kelas yang bertabrakan tidak bisa saling timpa lewat urutan
   const tombolKisi = (cls) => adaBab && (
-    <button type="button" onClick={() => bukaKisi(subtes.id, { topik: kisiTopik })} className={`min-h-[44px] shrink-0 items-center justify-center gap-2 rounded bg-emas-500 py-2 text-sm font-bold text-korpri-950 transition hover:bg-emas-400 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-emas-200 ${cls}`} aria-haspopup="dialog">
+    <button type="button" onClick={() => bukaKisi(subtes.id, { topik: kisiTopik })} className={`min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-full bg-emas-500 py-2 text-sm font-bold text-korpri-950 transition hover:bg-emas-400 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-emas-200 ${cls}`} aria-haspopup="dialog">
       <Ikon n="tabel" className="h-4 w-4" /> Kisi-Kisi<span className="sr-only"> {subtes.kode}</span>
     </button>
   );
@@ -252,7 +254,7 @@ export function Pita({ subtes, adaBab, jejak = [], kisiTopik = '' }) {
           {breadcrumb}
           <div className="mt-3 flex items-center justify-between gap-3">
             <div className="flex min-w-0 items-center gap-3">
-              <span className={`grid h-12 w-12 shrink-0 place-items-center rounded font-display text-base font-extrabold shadow-xs ${a.badge} ring-1 ring-white/20`}>{subtes.kode}</span>
+              <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-lg font-display text-base font-extrabold shadow-xs ${a.badge} ring-1 ring-white/20`}>{subtes.kode}</span>
               <div className="min-w-0">
                 <p className="font-display text-lg font-extrabold leading-tight tracking-tight sm:text-xl/[1.575rem]">{subtes.nama}</p>
                 <p className="text-sm text-korpri-100">{totalSoal(subtes)} soal di ujian · {subtes.topik.length} poin kisi-kisi</p>

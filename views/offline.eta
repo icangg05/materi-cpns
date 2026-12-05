@@ -9,6 +9,6 @@
     <h1 class="text-2xl font-extrabold">Sedang offline</h1>
     <p class="mt-2 text-sm leading-relaxed text-korpri-100">Materi diambil langsung dari server, jadi perlu koneksi internet. Periksa sinyal atau Wi-Fi, lalu coba lagi.</p>
     <%/* href kosong = muat ulang alamat yang tadi gagal dibuka */%>
-    <a href="" class="mt-6 inline-flex min-h-[48px] items-center justify-center gap-2 rounded bg-emas-500 px-5 py-3 font-display text-base font-bold text-korpri-950 transition hover:bg-emas-400 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-emas-200"><%~ h.ICON.ulang('h-5 w-5') %> Coba lagi</a>
+    <a href="" class="mt-6 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-emas-500 px-5 py-3 font-display text-base font-bold text-korpri-950 transition hover:bg-emas-400 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-emas-200"><%~ h.ICON.ulang('h-5 w-5') %> Coba lagi</a>
   </div>
 </main>

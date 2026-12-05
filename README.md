@@ -38,7 +38,8 @@ npm run sandi -- icang --hapus    # hapus pengguna
 Setelah mengubah `pengguna.json`, commit dan push supaya berlaku di situs live. Mengganti kata sandi otomatis mengeluarkan sesi lama pengguna itu di semua perangkat.
 
 - **Satu akun, satu perangkat.** Masuk di perangkat baru otomatis mengeluarkan perangkat sebelumnya (tidak dikunci ke alamat IP, jadi pindah WiFi ↔ data seluler tetap aman). Perangkat lama diarahkan ke halaman masuk dengan pesan "Akunmu masuk di perangkat lain", saat membuka materi yang belum dimuat, saat tab dibuka lagi, atau paling lama ±1 menit kalau halamannya sedang terbuka (`client/lib/sesi.js` mengecek `/sesi`). Detailnya di `server/sesi.js`.
-- **Riwayat masuk** di `/info-login`: 20 login terakhir tiap akun dengan waktu, nama perangkat (mis. "Chrome di Android 14 (Samsung SM-A525F)"), kota perkiraan, dan status sesinya (sedang aktif, keluar, digantikan, berakhir). Halaman ini sengaja bisa dibuka tanpa masuk, sebagai pengganti halaman admin, jadi alamat IP tidak ditampilkan. Ada juga tautannya di menu akun. Model HP dan versi OS asli didapat dari Client Hints Chrome/Edge (`server/perangkat.js`); Safari dan Firefox tidak mengirimnya, jadi di sana hanya tampil "Safari di iPhone" dan sejenisnya.
+- **Riwayat masuk** di `/info-login`: 20 login terakhir tiap akun dengan waktu, nama perangkat (mis. "Chrome di Android 14 (Samsung SM-A525F)"), kota perkiraan, dan status sesinya (sedang aktif, keluar, digantikan, berakhir). Panel tiap akun menampilkan 3 login terbaru; sisanya dibuka lewat tombol **Lihat semua riwayat**, yang tampil sebagai modal.
+- **Terakhir mengakses**: tiap akun punya kotak yang menunjukkan kapan terakhir membuka aplikasi dan halaman apa (mis. "TWK › Pancasila › Sila ke-1"). Akses dalam 3 menit terakhir ditandai "Sedang membuka aplikasi", dan login yang aktif ikut menampilkan akses terakhirnya. Aplikasi melaporkan alamat halaman lewat `/sesi?hal=<alamat>` setiap pindah halaman, lalu tiap 1 menit selama tab terlihat (`client/lib/sesi.js`). Server menyimpannya di hash Redis `cpns:akses:<id>` (per sesi: waktu dan alamat), tetapi halaman yang sama paling sering ditulis sekali per menit agar kuota Upstash hemat; pindah halaman selalu ditulis. Hanya alamat berbentuk `/…` yang diterima. Nama halaman disusun dari judul materi di `server/api.js` (`namaHalaman`). Halaman riwayat memuat ulang datanya tiap menit dan saat tab dibuka lagi. Halaman ini sengaja bisa dibuka tanpa masuk, sebagai pengganti halaman admin, jadi alamat IP tidak ditampilkan. Ada juga tautannya di menu akun. Model HP dan versi OS asli didapat dari Client Hints Chrome/Edge (`server/perangkat.js`); Safari dan Firefox tidak mengirimnya, jadi di sana hanya tampil "Safari di iPhone" dan sejenisnya.
 - Sesi disimpan di cookie `HttpOnly` yang tidak bisa dibaca JavaScript. Centang **Ingat saya** agar tetap masuk selama 3 hari. Tanpa ceklis, sesi berakhir saat browser ditutup atau paling lama 12 jam setelah masuk (`DURASI_SESI_MS` di `server/auth.js`). Batas 12 jam ini perlu karena Chrome dengan "Lanjutkan dari posisi terakhir" dan browser HP sering tetap menyimpan sesi walau browser ditutup.
 - Salah 3 kali dari alamat IP yang sama dikunci 60 detik. Penghitungnya disimpan di memori server, jadi di Vercel hanya berlaku per instance.
 - Permintaan masuk/keluar dari situs lain ditolak (cek `Origin`), dan halaman memakai Content Security Policy ketat (`helmet`).
@@ -74,7 +75,7 @@ Alamat lama tetap bisa dipakai dan dialihkan otomatis: `/index.html` → `/`, `/
 
 Modal (jadwal, kisi-kisi), daftar materi di HP, dan panel Isi halaman tercatat di riwayat browser: tombol Kembali di HP menutupnya, bukan meninggalkan halaman. Kembali ke halaman sebelumnya juga mengembalikan posisi gulirnya.
 
-Di HP (lebar di bawah 768px) menu utama pindah ke **navigasi bawah** seperti aplikasi: Beranda, TWK, TIU, TKP, dan Kisi-Kisi (`NavBawah` di `client/komponen/Bingkai.jsx`). Header HP hanya berisi logo, tombol Daftar Materi (di halaman subtes), dan menu akun. Tinggi bar dicadangkan di bawah halaman dan tombol mengambang Isi halaman dinaikkan di atasnya (`.nav-bawah` di `src/css/app.css`). Mulai 768px, menu yang sama kembali ke header.
+Di HP (lebar di bawah 768px) menu utama pindah ke **navigasi bawah** seperti aplikasi: Beranda, TWK, TIU, TKP, dan Kisi-Kisi (`NavBawah` di `client/komponen/Bingkai.jsx`). Bar ini berwarna biru tema (`korpri-800`); menu yang aktif ditandai pil emas. Header HP ringkas (tinggi 56px, logo 36px, tombol 40px; 64px mulai 768px) dan hanya berisi logo, tombol Daftar Materi (di halaman subtes), dan menu akun. Tinggi bar dicadangkan di bawah halaman dan tombol mengambang Isi halaman dinaikkan di atasnya (`.nav-bawah` di `src/css/app.css`). Mulai 768px, menu yang sama kembali ke header.
 
 Data diambil React dari endpoint JSON berikut (semua butuh masuk, kecuali riwayat masuk; tanpa sesi dijawab 401 dan aplikasi pindah ke `/masuk?lanjut=<alamat tujuan>`):
 
@@ -175,6 +176,19 @@ Pengecualian format: `og-image.png`, `apple-touch-icon.png`, ikon `site.webmanif
 Latihan soal ditampilkan satu per satu dengan deret nomor soal dan tombol Sebelumnya/Berikutnya. Saat dicetak, semua soal tampil berurutan.
 
 Daftar bagian halaman subbab (judul materi, Referensi Materi, Latihan Soal) tidak ada di sidebar. Daftar itu dibuka lewat tombol **Isi halaman** yang mengambang di kanan bawah (`client/komponen/IsiHalaman.jsx`); bagian yang sedang dibaca disorot saat panel dibuka.
+
+## Sudut (radius)
+
+Skala sudut mengikuti cpnslab.id: tombol dan pil bulat penuh, kartu besar membulat lebar, elemen kecil makin kecil sudutnya. Tokennya ada di `@theme` (`src/css/app.css`), dan `rounded` polos sengaja tidak dipakai:
+
+| Kelas | Ukuran | Dipakai untuk |
+|---|---|---|
+| `rounded-full` | bulat | tombol, tab, chip, lencana, avatar, navigasi |
+| `rounded-2xl` | 24px | kartu utama (beranda, form masuk, galat), dialog |
+| `rounded-xl` | 16px | kartu konten (poin kisi-kisi, soal, referensi), tabel, callout, menu |
+| `rounded-lg` | 12px | opsi soal, baris daftar materi, ubin 40–48px, input |
+| `rounded-md` | 8px | ubin 28–32px, huruf opsi, fokus tautan |
+| `rounded-sm` | 6px | ubin 24px, kotak centang |
 
 ## Font
 

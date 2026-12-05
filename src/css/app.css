@@ -12,10 +12,21 @@
 
 /* Palet diambil dari seragam PNS: biru batik Korpri, emas lambang Korpri, khaki PDH. */
 @theme {
-  /* Sudut tipis di seluruh situs: pakai `rounded` (2px). `rounded-full` hanya untuk titik kecil.
-     Ukuran lain (rounded-xl, -2xl, …) sengaja tidak ada agar tidak muncul lagi tanpa sengaja. */
+  /* Sudut membulat mengikuti cpnslab.id. Skala ini satu-satunya yang tersedia (ukuran bawaan Tailwind
+     dihapus); `rounded` polos sengaja tidak dipakai, pilih sesuai peran elemennya:
+       rounded-full  tombol, tautan bergaya tombol, tab, chip/lencana, avatar, titik, pil navigasi bawah
+       rounded-2xl   24px  kartu utama (beranda), dialog, panel besar, kartu halaman masuk & galat
+       rounded-xl    16px  kartu konten (poin ringkasan, soal, referensi), tabel, callout, kutipan, menu
+       rounded-lg    12px  opsi soal, baris daftar materi, ubin ikon 40–48px, input, kotak pesan kecil
+       rounded-md     8px  ubin kecil 28–32px (nomor), tombol nomor soal, fokus tautan teks
+       rounded-sm     6px  ubin 24px, kotak centang */
   --radius-*: initial;
-  --radius: 2px;
+  --radius: 0.75rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
 
   /* Dua peran, mengikuti cpnslab.id: `sans` (Inter) untuk semua teks biasa: paragraf materi, soal, opsi,
      pembahasan, label; `display` (Plus Jakarta Sans) untuk judul h1–h4, tombol, logo, lencana,
@@ -221,7 +232,7 @@
   background-color: #e2e8f0; /* slate-200 */
   background-clip: content-box;
   border: 1px solid transparent;
-  border-radius: 2px;
+  border-radius: 999px;
 }
 
 /* Saat area atau thumb diarahkan: sedikit lebih jelas, tetap terang */
@@ -514,7 +525,7 @@ body:has(.tombol-isi) #site-footer {
   width: 2.75rem;
   height: 2.75rem;
   border: 1px solid #cbd5e1; /* slate-300 */
-  border-radius: 2px;
+  border-radius: var(--radius-md);
   background-color: #fff;
   color: #334155; /* slate-700 */
   font-size: 0.875rem;
@@ -617,7 +628,7 @@ body:has(.tombol-isi) #site-footer {
   width: 1rem;
   height: 1rem;
   border: 1px solid #cbd5e1;
-  border-radius: 2px;
+  border-radius: 0.25rem;
 }
 
 .nomor-contoh::after {

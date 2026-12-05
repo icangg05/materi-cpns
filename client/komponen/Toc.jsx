@@ -14,12 +14,12 @@ import { url, adaIsi, jumlahSoal } from '../../shared/materi.js';
 
 /** Ubin nomor poin kisi-kisi; abu-abu bila poinnya belum punya materi. */
 const ubinPoin = (no, ada) => (
-  <span className={`grid h-6 w-6 shrink-0 place-items-center rounded font-display text-xs font-bold tabular-nums ${ada ? 'bg-korpri-700 text-emas-300' : 'bg-slate-200 text-slate-700'}`} aria-hidden="true">{no}</span>
+  <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-sm font-display text-xs font-bold tabular-nums ${ada ? 'bg-korpri-700 text-emas-300' : 'bg-slate-200 text-slate-700'}`} aria-hidden="true">{no}</span>
 );
 
 /** Ubin bintang emas: bab materi khusus (di luar poin kisi-kisi). */
 const ubinKhusus = (
-  <span className="grid h-6 w-6 shrink-0 place-items-center rounded bg-emas-500 text-korpri-950" aria-hidden="true"><Ikon n="bintang" className="h-3.5 w-3.5" /></span>
+  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-sm bg-emas-500 text-korpri-950" aria-hidden="true"><Ikon n="bintang" className="h-3.5 w-3.5" /></span>
 );
 
 /**
@@ -50,7 +50,7 @@ export function Toc({ subtes, struktur, aktifKey, buka, onUbah, langsung }) {
           aria-current={on ? 'page' : undefined}
           onPointerEnter={siapkan}
           onFocus={siapkan}
-          className={`flex min-h-10 items-center justify-between gap-3 rounded px-3 py-1.5 leading-snug transition lg:min-h-8 ${on ? 'bg-korpri-700 font-semibold text-white' : isi ? 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' : 'text-slate-600 hover:bg-slate-100'}`}
+          className={`flex min-h-10 items-center justify-between gap-3 rounded-lg px-3 py-1.5 leading-snug transition lg:min-h-8 ${on ? 'bg-korpri-700 font-semibold text-white' : isi ? 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' : 'text-slate-600 hover:bg-slate-100'}`}
         >
           <span className="min-w-0">{s.judul}</span>
           {!isi ? (
@@ -73,7 +73,7 @@ export function Toc({ subtes, struktur, aktifKey, buka, onUbah, langsung }) {
     const aktif = b.id === babAktif;
     return (
       <details key={b.id} className="toc-bab group" data-toc={b.id} open={Boolean(buka[b.id])}>
-        <summary onClick={ringkasan(b.id)} className={`flex min-h-10 cursor-pointer items-center gap-2 rounded px-3 py-1.5 font-display font-bold leading-snug transition hover:bg-slate-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400 lg:min-h-9 ${aktif ? 'text-korpri-900' : 'text-slate-900'}`}>
+        <summary onClick={ringkasan(b.id)} className={`flex min-h-10 cursor-pointer items-center gap-2 rounded-lg px-3 py-1.5 font-display font-bold leading-snug transition hover:bg-slate-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400 lg:min-h-9 ${aktif ? 'text-korpri-900' : 'text-slate-900'}`}>
           {tunggal ? ubinPoin(poin.no, true) : khusus ? ubinKhusus : null}
           <span className="min-w-0 flex-1">
             {tunggal && <span className="sr-only">Poin {poin.no} kisi-kisi: </span>}
@@ -95,7 +95,7 @@ export function Toc({ subtes, struktur, aktifKey, buka, onUbah, langsung }) {
     const k = `poin:${kunci}`;
     return (
       <details className="toc-poin group/poin" data-toc={k} open={Boolean(buka[k])}>
-        <summary onClick={ringkasan(k)} className={`flex min-h-10 cursor-pointer items-center gap-2 rounded px-3 py-1.5 font-display font-bold leading-snug transition hover:bg-slate-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400 lg:min-h-9 ${aktif ? 'text-korpri-900' : 'text-slate-900'}`}>
+        <summary onClick={ringkasan(k)} className={`flex min-h-10 cursor-pointer items-center gap-2 rounded-lg px-3 py-1.5 font-display font-bold leading-snug transition hover:bg-slate-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400 lg:min-h-9 ${aktif ? 'text-korpri-900' : 'text-slate-900'}`}>
           {no ? ubinPoin(no, true) : null}
           <span className="min-w-0 flex-1">
             {no ? <span className="sr-only">Poin {no} kisi-kisi: </span> : null}
@@ -114,7 +114,7 @@ export function Toc({ subtes, struktur, aktifKey, buka, onUbah, langsung }) {
   return (
     <nav aria-label={`Daftar materi ${subtes.kode}`} className={`divide-y divide-slate-200 text-[13.5px] ${langsung ? 'toc-langsung' : ''}`}>
       <div className="pb-1">
-        <Link to={url.subtes(subtes.id)} aria-current={ringkasanOn ? 'page' : undefined} className={`flex min-h-10 items-center gap-2 rounded px-3 py-1.5 font-semibold transition lg:min-h-9 ${ringkasanOn ? 'bg-korpri-700 text-white' : 'text-slate-700 hover:bg-slate-100'}`}>
+        <Link to={url.subtes(subtes.id)} aria-current={ringkasanOn ? 'page' : undefined} className={`flex min-h-10 items-center gap-2 rounded-lg px-3 py-1.5 font-semibold transition lg:min-h-9 ${ringkasanOn ? 'bg-korpri-700 text-white' : 'text-slate-700 hover:bg-slate-100'}`}>
           <span className="grid w-6 shrink-0 place-items-center"><Ikon n="rumah" className="h-4 w-4" /></span>
           Ringkasan {subtes.kode}
         </Link>

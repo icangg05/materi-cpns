@@ -29,7 +29,7 @@ export function JadwalDialog({ jadwal, dialog }) {
       <div className="flex h-full flex-col">
         <header className="shrink-0 border-b border-slate-200 bg-white pt-[env(safe-area-inset-top)]">
           <div className="mx-auto flex max-w-3xl items-center gap-3 px-3 py-2.5 sm:px-6">
-            <span className={`grid h-11 min-w-11 shrink-0 place-items-center rounded bg-korpri-700 px-2 font-display text-emas-300 ${ringkas.angka ? 'text-xl font-extrabold tabular-nums' : ''}`} aria-hidden="true">
+            <span className={`grid h-11 min-w-11 shrink-0 place-items-center rounded-lg bg-korpri-700 px-2 font-display text-emas-300 ${ringkas.angka ? 'text-xl font-extrabold tabular-nums' : ''}`} aria-hidden="true">
               {ringkas.angka || <Ikon n="kalender" className="h-6 w-6" />}
             </span>
             <div className="min-w-0 flex-1">
@@ -39,7 +39,7 @@ export function JadwalDialog({ jadwal, dialog }) {
               </p>
               <p className="text-sm leading-snug text-slate-600">{ringkas.ket}</p>
             </div>
-            <button type="button" onClick={dialog.tutup} className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-2 rounded border border-slate-200 bg-white px-3 text-sm font-bold text-slate-700 hover:bg-slate-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400" aria-label="Tutup jadwal">
+            <button type="button" onClick={dialog.tutup} className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-3 text-sm font-bold text-slate-700 hover:bg-slate-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400" aria-label="Tutup jadwal">
               <Ikon n="tutup" className="h-5 w-5" />
               <span className="hidden sm:inline">Tutup</span>
             </button>

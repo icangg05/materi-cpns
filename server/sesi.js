@@ -3,7 +3,8 @@
 // Saat masuk, server membuat id sesi acak (sid) dan menyimpannya sebagai sesi aktif akun itu, sehingga
 // sid perangkat sebelumnya tertimpa. Tiap permintaan, sid di cookie harus sama dengan yang tersimpan;
 // perangkat lama jadi "digantikan" dan diarahkan ke halaman masuk. Tiap masuk & keluar juga dicatat
-// sebagai riwayat (maks. MAKS_RIWAYAT peristiwa per akun) untuk halaman /info-login.
+// sebagai riwayat (maks. MAKS_RIWAYAT peristiwa per akun) untuk halaman /info-login, begitu pula
+// halaman terakhir yang dibuka tiap sesi beserta waktunya (catatAkses), supaya bisa dipantau.
 //
 // Di Vercel tiap instance punya memori sendiri, jadi sesi aktif disimpan di Upstash Redis (REST API,
 // lewat fetch biasa). Disambungkan dari dashboard Vercel: Storage → Upstash Redis → Connect ke proyek,
@@ -28,6 +29,7 @@ if (!ditegakkan) console.warn('[sesi] Redis belum disambungkan: aturan 1 akun 1 
 
 const kunci = (id) => `cpns:sesi:${id}`;
 const kunciRiwayat = (id) => `cpns:riwayat:${id}`;
+const kunciAkses = (id) => `cpns:akses:${id}`; // hash: sid → JSON {t, hal}
 const MAKS_RIWAYAT = 50;
 export const sidBaru = () => crypto.randomBytes(16).toString('base64url');
 
@@ -45,7 +47,7 @@ async function redis(...perintah) {
 }
 
 // File lokal dibaca ulang tiap kali (kecil), supaya beberapa server lokal sekaligus tetap sepakat.
-// Isi: { aktif: { id: { sid, sampai } }, riwayat: { id: [peristiwa terbaru dulu] } }
+// Isi: { aktif: { id: { sid, sampai } }, riwayat: { id: [peristiwa terbaru dulu] }, akses: { id: { sid: {t, hal} } } }
 const FILE_LOKAL = path.join(ROOT, '.cache', 'sesi-lokal.json');
 function bacaLokal() {
   let d;
@@ -54,7 +56,7 @@ function bacaLokal() {
   } catch {
     d = {};
   }
-  return { aktif: d.aktif || {}, riwayat: d.riwayat || {} };
+  return { aktif: d.aktif || {}, riwayat: d.riwayat || {}, akses: d.akses || {} };
 }
 function ubahLokal(ubah) {
   const data = bacaLokal();
@@ -106,6 +108,38 @@ async function bacaRiwayat(id) {
   });
 }
 
+/** Akses terakhir tiap sesi akun `id`: { sid: {t, hal} }. */
+async function bacaAkses(id) {
+  if (!bersama) {
+    const { akses } = bacaLokal();
+    return Object.hasOwn(akses, id) ? akses[id] : {};
+  }
+  const datar = (await redis('HGETALL', kunciAkses(id))) || [];
+  const hasil = {};
+  for (let i = 0; i + 1 < datar.length; i += 2) {
+    try {
+      hasil[datar[i]] = JSON.parse(datar[i + 1]);
+    } catch {
+      // abaikan isian rusak
+    }
+  }
+  return hasil;
+}
+
+/** Buang catatan akses sesi yang sudah tidak ada di riwayat (dipanggil saat masuk). */
+async function rapikanAkses(id) {
+  const ada = new Set((await bacaRiwayat(id)).map((p) => p.sid));
+  if (bersama) {
+    const buang = ((await redis('HKEYS', kunciAkses(id))) || []).filter((sid) => !ada.has(sid));
+    if (buang.length) await redis('HDEL', kunciAkses(id), ...buang);
+    return;
+  }
+  ubahLokal((d) => {
+    const m = Object.hasOwn(d.akses, id) ? d.akses[id] : null;
+    if (m) for (const sid of Object.keys(m)) if (!ada.has(sid)) delete m[sid];
+  });
+}
+
 /** Catat riwayat tanpa menggagalkan masuk/keluar bila penyimpanan bermasalah. */
 async function catat(id, peristiwa) {
   try {
@@ -139,6 +173,38 @@ export async function aktifkan(id, sid, ttlMs, info = {}) {
   }
   const t = Date.now();
   await catat(id, { jenis: 'masuk', sid, t, sampai: t + ttlMs, ...info });
+  try {
+    await rapikanAkses(id);
+  } catch (err) {
+    console.error('[sesi] Gagal merapikan catatan akses:', err.message);
+  }
+}
+
+// Halaman yang dibuka dilaporkan aplikasi tiap pindah halaman dan tiap menit selama tab terlihat
+// (client/lib/sesi.js → /sesi?hal=…). Supaya Redis tidak ditulis terus-menerus, halaman yang sama
+// paling sering dicatat sekali per JEDA_AKSES_MS per instance; pindah halaman selalu dicatat.
+const JEDA_AKSES_MS = 60 * 1000;
+const aksesTerakhir = new Map(); // "id.sid" → {t, hal} yang terakhir ditulis instance ini
+
+/** Catat halaman `hal` (path, mis. /subtes/twk/pancasila/sila-1) yang sedang dibuka sesi ini. */
+export async function catatAkses(id, sid, hal) {
+  if (!ditegakkan) return;
+  const k = `${id}.${sid}`;
+  const t = Date.now();
+  const lalu = aksesTerakhir.get(k);
+  if (lalu && lalu.hal === hal && t - lalu.t < JEDA_AKSES_MS) return;
+  if (aksesTerakhir.size > 1000) aksesTerakhir.clear();
+  aksesTerakhir.set(k, { t, hal });
+  try {
+    if (bersama) await redis('HSET', kunciAkses(id), sid, JSON.stringify({ t, hal }));
+    else
+      ubahLokal((d) => {
+        if (!Object.hasOwn(d.akses, id)) d.akses[id] = {};
+        d.akses[id][sid] = { t, hal };
+      });
+  } catch (err) {
+    console.error('[sesi] Gagal mencatat akses:', err.message);
+  }
 }
 
 /** @returns {Promise<'ok' | 'digantikan' | 'berakhir'>} */
@@ -182,18 +248,22 @@ export async function akhiri(id, sid) {
  *   digantikan = akun ini masuk lagi (di perangkat mana pun) sebelum sesi ini habis
  *   berakhir   = habis waktunya (3 hari / 12 jam)
  * `selesai` = kapan sesi itu berhenti berlaku (tidak ada untuk yang aktif).
+ * `akses` = halaman terakhir yang dibuka sesi itu beserta waktunya ({t, hal}, bila tercatat); `akses`
+ * di tingkat akun = akses paling baru dari semua sesinya.
  */
 export async function riwayatMasuk(id, maks = 20) {
-  if (!ditegakkan) return { aktif: false, masuk: [] };
-  const [peristiwa, aktif] = await Promise.all([bacaRiwayat(id), baca(id)]);
+  if (!ditegakkan) return { aktif: false, masuk: [], akses: null };
+  const [peristiwa, aktif, akses] = await Promise.all([bacaRiwayat(id), baca(id), bacaAkses(id)]);
   const keluar = new Map(peristiwa.filter((p) => p.jenis === 'keluar').map((p) => [p.sid, p.t]));
   const masuk = peristiwa.filter((p) => p.jenis === 'masuk');
   const daftar = masuk.slice(0, maks).map((p, i) => {
     const berikutnya = masuk[i - 1]; // masuk yang lebih baru
-    if (p.sid === aktif) return { ...p, status: 'aktif' };
-    if (keluar.has(p.sid)) return { ...p, status: 'keluar', selesai: keluar.get(p.sid) };
-    if (berikutnya && berikutnya.t < p.sampai) return { ...p, status: 'digantikan', selesai: berikutnya.t };
-    return { ...p, status: 'berakhir', selesai: Math.min(p.sampai, Date.now()) };
+    const a = Object.hasOwn(akses, p.sid) ? { akses: akses[p.sid] } : {};
+    if (p.sid === aktif) return { ...p, ...a, status: 'aktif' };
+    if (keluar.has(p.sid)) return { ...p, ...a, status: 'keluar', selesai: keluar.get(p.sid) };
+    if (berikutnya && berikutnya.t < p.sampai) return { ...p, ...a, status: 'digantikan', selesai: berikutnya.t };
+    return { ...p, ...a, status: 'berakhir', selesai: Math.min(p.sampai, Date.now()) };
   });
-  return { aktif: aktif != null, masuk: daftar };
+  const terbaru = Object.values(akses).reduce((x, y) => (!x || y.t > x.t ? y : x), null);
+  return { aktif: aktif != null, masuk: daftar, akses: terbaru };
 }

@@ -52,7 +52,7 @@ export function TidakDitemukan() {
     <div className="flex min-h-screen flex-col">
       <Header />
       <main className="flex-1 px-4 py-10 sm:px-6 sm:py-16">
-        <div className="mx-auto max-w-xl rounded border border-slate-200 bg-white p-8 text-center shadow-xs">
+        <div className="mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-xs">
           <h1 tabIndex={-1} className="text-2xl font-extrabold text-korpri-900 focus:outline-hidden">Halaman tidak ditemukan</h1>
           <p className="mt-2 text-slate-700">Alamat ini tidak ada. Mungkin tautannya salah ketik atau materinya sudah dipindah.</p>
           <Link to="/" className="mt-6 inline-block text-sm font-semibold text-korpri-700 hover:underline">Kembali ke beranda</Link>
@@ -70,16 +70,16 @@ export function KotakGalat() {
   useJudul(`Terjadi kesalahan | ${SITUS}`);
   const offline = Boolean(err?.offline);
   return (
-    <div className="mx-auto max-w-xl rounded border border-red-200 bg-red-50 p-5 text-red-900 sm:p-6" role="alert">
+    <div className="mx-auto max-w-xl rounded-2xl border border-red-200 bg-red-50 p-5 text-red-900 sm:p-6" role="alert">
       <h1 tabIndex={-1} className="flex items-center gap-2 text-lg font-bold focus:outline-hidden">
         <Ikon n="penting" className="h-5 w-5 shrink-0" /> {offline ? 'Sedang offline' : 'Materi gagal dimuat'}
       </h1>
       <p className="mt-1">{offline ? 'Materi diambil langsung dari server, jadi perlu koneksi internet. Periksa sinyal atau Wi-Fi, lalu coba lagi.' : err?.message || 'Terjadi kesalahan. Coba lagi sebentar lagi.'}</p>
       <div className="mt-4 flex flex-wrap gap-2">
-        <button type="button" onClick={revalidate} disabled={state === 'loading'} className="inline-flex min-h-[44px] items-center gap-2 rounded bg-red-700 px-4 py-2 font-display text-sm font-bold text-white transition hover:bg-red-800 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-red-300 disabled:opacity-60">
+        <button type="button" onClick={revalidate} disabled={state === 'loading'} className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-red-700 px-4 py-2 font-display text-sm font-bold text-white transition hover:bg-red-800 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-red-300 disabled:opacity-60">
           <Ikon n="ulang" className="h-4 w-4" /> Coba lagi
         </button>
-        <a href="/" className="inline-flex min-h-[44px] items-center rounded px-3 text-sm font-semibold text-red-800 underline-offset-4 hover:underline">Ke beranda</a>
+        <a href="/" className="inline-flex min-h-[44px] items-center rounded-full px-3 text-sm font-semibold text-red-800 underline-offset-4 hover:underline">Ke beranda</a>
       </div>
       {err?.detail && (
         <details className="mt-4 text-sm text-red-800">

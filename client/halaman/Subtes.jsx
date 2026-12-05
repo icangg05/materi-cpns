@@ -58,12 +58,12 @@ function SubtesTidakAda() {
     <div className="flex min-h-screen flex-col">
       <Header />
       <main className="flex-1 px-4 py-10 sm:px-6 sm:py-16">
-        <div className="mx-auto max-w-xl rounded border border-slate-200 bg-white p-8 text-center shadow-xs">
+        <div className="mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-xs">
           <h1 tabIndex={-1} className="text-2xl font-extrabold text-korpri-900 focus:outline-hidden">Subtes tidak ditemukan</h1>
           <p className="mt-2 text-slate-700">Pilih salah satu subtes berikut:</p>
           <div className="mt-6 grid gap-3 sm:grid-cols-3">
             {kisi.subtes.map((s) => (
-              <Link key={s.id} to={url.subtes(s.id)} className={`inline-flex min-h-[48px] items-center justify-center rounded px-4 font-display font-bold ${aksen(s.id).tombol}`}>{s.kode}</Link>
+              <Link key={s.id} to={url.subtes(s.id)} className={`inline-flex min-h-[48px] items-center justify-center rounded-full px-4 font-display font-bold ${aksen(s.id).tombol}`}>{s.kode}</Link>
             ))}
           </div>
           <Link to="/" className="mt-6 inline-block text-sm font-semibold text-korpri-700 hover:underline">Kembali ke beranda</Link>
@@ -234,7 +234,7 @@ function TataLetakSubtes({ subtes }) {
           <div className="flex h-full flex-col">
             <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3">
               <p id="drawer-judul" className="font-display text-base font-extrabold text-korpri-900">Daftar Materi</p>
-              <button type="button" onClick={drawer.tutup} className="grid h-11 w-11 place-items-center rounded text-slate-600 hover:bg-slate-100 hover:text-slate-800 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400" aria-label="Tutup daftar materi">
+              <button type="button" onClick={drawer.tutup} className="grid h-11 w-11 place-items-center rounded-full text-slate-600 hover:bg-slate-100 hover:text-slate-800 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400" aria-label="Tutup daftar materi">
                 <Ikon n="tutup" />
               </button>
             </div>
@@ -254,10 +254,10 @@ export const useSubtes = () => useOutletContext();
 /** Pesan "materi gagal dimuat" untuk subtes yang file materinya rusak. */
 function MateriGagal() {
   return (
-    <div className="max-w-xl rounded border border-red-200 bg-red-50 p-5 text-red-900 sm:p-6" role="alert">
+    <div className="max-w-xl rounded-2xl border border-red-200 bg-red-50 p-5 text-red-900 sm:p-6" role="alert">
       <h1 tabIndex={-1} className="flex items-center gap-2 text-lg font-bold focus:outline-hidden"><Ikon n="penting" className="h-5 w-5 shrink-0" /> Materi gagal dimuat</h1>
       <p className="mt-1">File materinya rusak atau tidak ditemukan di server, jadi tidak bisa ditampilkan. File materinya perlu diperiksa.</p>
-      <Link to="/" className="mt-4 inline-flex min-h-[44px] items-center rounded text-sm font-semibold text-red-800 underline-offset-4 hover:underline">Ke beranda</Link>
+      <Link to="/" className="mt-4 inline-flex min-h-[44px] items-center rounded-full text-sm font-semibold text-red-800 underline-offset-4 hover:underline">Ke beranda</Link>
     </div>
   );
 }
@@ -442,7 +442,7 @@ export function Ringkasan() {
     const idJudul = `judul-poin-${kunci}`;
     const warnaUbin = khusus ? 'bg-emas-500 text-korpri-950' : daftarBab.length ? 'bg-korpri-700 text-emas-300' : 'bg-slate-200 text-slate-600';
     const ubin = (
-      <span className={`row-span-3 grid h-8 w-8 place-items-center rounded font-display font-extrabold tabular-nums ${warnaUbin}`} aria-hidden="true">
+      <span className={`row-span-3 grid h-8 w-8 place-items-center rounded-md font-display font-extrabold tabular-nums ${warnaUbin}`} aria-hidden="true">
         {no || <Ikon n={khusus ? 'bintang' : 'buku'} className="h-4 w-4" />}
       </span>
     );
@@ -463,12 +463,12 @@ export function Ringkasan() {
 
     if (!daftarBab.length) {
       return (
-        <section key={kunci} id={`poin-${kunci}`} className="scroll-mt-24 rounded border border-slate-200 bg-white/60" aria-labelledby={idJudul}>
+        <section key={kunci} id={`poin-${kunci}`} className="scroll-mt-24 rounded-xl border border-slate-200 bg-white/60" aria-labelledby={idJudul}>
           <div className={grid}>
             {ubin}
             {judul}
             {ket}
-            <span className="col-start-3 row-span-3 row-start-1 mt-1 rounded bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">Segera hadir</span>
+            <span className="col-start-3 row-span-3 row-start-1 mt-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">Segera hadir</span>
           </div>
         </section>
       );
@@ -484,7 +484,7 @@ export function Ringkasan() {
       : 'Materi segera hadir';
     const terbuka = buka.has(kunci);
     return (
-      <section key={kunci} id={`poin-${kunci}`} className="kartu-sorot scroll-mt-24 overflow-hidden rounded border border-slate-200 bg-white shadow-xs" aria-labelledby={idJudul}>
+      <section key={kunci} id={`poin-${kunci}`} className="kartu-sorot scroll-mt-24 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs" aria-labelledby={idJudul}>
         <details className={`ringkasan-poin group/poin ${langsung ? 'langsung' : ''}`} open={terbuka}>
           <summary
             onClick={(e) => {
@@ -511,7 +511,7 @@ export function Ringkasan() {
   return (
     <>
       {tidakDitemukan && (
-        <p className="mb-5 flex items-center gap-2 rounded border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900" role="status">
+        <p className="mb-5 flex items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900" role="status">
           <Ikon n="info" className="h-5 w-5 shrink-0" /> Bagian yang dicari tidak ditemukan. Berikut ringkasan materi {subtes.kode}.
         </p>
       )}
@@ -520,7 +520,7 @@ export function Ringkasan() {
         <p className="mt-2 max-w-baca leading-relaxed text-slate-700">{subtes.deskripsi}</p>
         {adaBab && <p className="mt-3 text-sm leading-relaxed text-slate-600">{statistik}</p>}
         {pertamaIsi && (
-          <Link to={url.subbab(subtes.id, pertamaIsi.bab.id, pertamaIsi.sub.id)} className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded bg-korpri-700 px-4 py-2 font-display text-sm font-bold text-white transition hover:bg-korpri-800 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-300">
+          <Link to={url.subbab(subtes.id, pertamaIsi.bab.id, pertamaIsi.sub.id)} className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-korpri-700 px-4 py-2 font-display text-sm font-bold text-white transition hover:bg-korpri-800 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-300">
             <span>Mulai dari {pertamaIsi.bab.judul}: {pertamaIsi.sub.judul}</span>
             <Ikon n="panahKanan" className="h-4 w-4 shrink-0" />
           </Link>
@@ -531,7 +531,7 @@ export function Ringkasan() {
           <div className="mb-2 flex items-center justify-between gap-3">
             <p className="text-sm text-slate-600">Ketuk poin untuk melihat daftar materinya.</p>
             {bisaBuka.length > 1 && (
-              <button type="button" onClick={() => setBuka(semuaBuka ? new Set() : new Set(bisaBuka))} className="inline-flex min-h-[44px] shrink-0 items-center rounded px-2 text-sm font-bold text-korpri-700 transition hover:bg-korpri-50 hover:text-korpri-900 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400">
+              <button type="button" onClick={() => setBuka(semuaBuka ? new Set() : new Set(bisaBuka))} className="inline-flex min-h-[44px] shrink-0 items-center rounded-full px-2 text-sm font-bold text-korpri-700 transition hover:bg-korpri-50 hover:text-korpri-900 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400">
                 {semuaBuka ? 'Tutup semua' : 'Buka semua'}
               </button>
             )}
@@ -566,7 +566,7 @@ export function Ringkasan() {
       ) : (
         <div className="space-y-6">
           <section aria-labelledby="judul-kosong">
-            <div className="rounded border border-slate-200 bg-white px-4 py-4 sm:px-5">
+            <div className="rounded-xl border border-slate-200 bg-white px-4 py-4 sm:px-5">
               <h2 id="judul-kosong" className="flex items-center gap-2 text-lg font-bold text-slate-900">
                 <Ikon n="buku" className="h-5 w-5 shrink-0 text-emas-700" /> Materi {subtes.kode} sedang disiapkan
               </h2>
@@ -576,7 +576,7 @@ export function Ringkasan() {
                   <p className="mt-4 text-sm font-semibold text-slate-800">Materi yang sudah bisa dipelajari:</p>
                   <div className="mt-2 flex flex-wrap gap-2">
                     {subtesLain.map((x) => (
-                      <Link key={x.id} to={url.subtes(x.id)} className="inline-flex min-h-[44px] items-center gap-2 rounded bg-korpri-700 px-4 py-2 font-display text-sm font-bold text-white transition hover:bg-korpri-800 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-300">
+                      <Link key={x.id} to={url.subtes(x.id)} className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-korpri-700 px-4 py-2 font-display text-sm font-bold text-white transition hover:bg-korpri-800 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-300">
                         {x.kode}: {x.nama} <Ikon n="panahKanan" className="h-4 w-4 shrink-0" />
                       </Link>
                     ))}

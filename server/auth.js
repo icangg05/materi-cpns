@@ -139,6 +139,16 @@ export async function cekSesi(req) {
   return status === 'digantikan' ? { pengguna: null, alasan: 'digantikan' } : { pengguna: null };
 }
 
+/**
+ * Catat halaman yang sedang dibuka pengguna yang sudah masuk (untuk /info-login). `hal` dari aplikasi:
+ * hanya path (tanpa ?/#), maks. 200 karakter; selain itu diabaikan.
+ */
+export async function catatAkses(p, hal) {
+  const jalur = String(hal || '').split(/[?#]/)[0].slice(0, 200);
+  if (!/^\/[\w\-./%]*$/.test(jalur)) return;
+  await sesi.catatAkses(p.id, p.sid, jalur);
+}
+
 /** Keluar: sesi aktif akun ini dihapus bila memang milik perangkat ini. */
 export const akhiriSesi = (p) => sesi.akhiri(p.id, p.sid);
 
@@ -151,7 +161,7 @@ export async function riwayatSemua() {
         return { id, nama, ...(await sesi.riwayatMasuk(id)) };
       } catch (err) {
         console.error(`[sesi] Gagal membaca riwayat ${id}:`, err.message);
-        return { id, nama, aktif: false, masuk: [], galat: true };
+        return { id, nama, aktif: false, masuk: [], akses: null, galat: true };
       }
     }),
   );

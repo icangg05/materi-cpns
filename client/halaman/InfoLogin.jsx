@@ -1,9 +1,12 @@
 // Riwayat masuk semua akun (/info-login). Bisa dibuka tanpa masuk, jadi isinya hanya waktu, nama
 // perangkat, dan kota perkiraan (tanpa alamat IP). Tampilan "malam batik": seluruh halaman biru batik
-// seperti halaman masuk, aksen emas, panel per akun berisi status sekarang + garis waktu login.
-// Satu-satunya gerak: denyut titik hijau sesi aktif.
-import { Link, useLoaderData } from 'react-router';
+// seperti halaman masuk, aksen emas, panel per akun berisi status sekarang, akses terakhir (halaman
+// apa dan kapan), lalu 3 login terbaru; riwayat lengkapnya di modal. Data dimuat ulang tiap menit
+// selama halaman terlihat, jadi status online tetap baru. Satu-satunya gerak: denyut titik hijau.
+import { useEffect, useRef } from 'react';
+import { Link, useLoaderData, useRevalidator } from 'react-router';
 import { Ikon } from '../komponen/Ikon.jsx';
+import { Dialog, useDialog } from '../komponen/Dialog.jsx';
 import { useJudul, SITUS, BODY_BATIK } from '../lib/halaman.js';
 import { TEKS_WAKTU } from '../lib/waktu.js';
 
@@ -30,14 +33,78 @@ function Titik({ kelas, denyut }) {
   );
 }
 
+// Aplikasi melapor tiap menit selama terbuka di layar (server mencatat paling sering sekali per
+// menit), jadi akses dalam 3 menit terakhir berarti halamannya masih terbuka sekarang
+const BATAS_ONLINE_MS = 3 * 60 * 1000;
+/** Login yang tampil langsung di panel; sisanya di modal "Lihat semua". */
+const TAMPIL_AWAL = 3;
+
+/** Satu login di garis waktu. */
+function ItemLogin({ p }) {
+  const s = STATUS[p.status] || STATUS.berakhir;
+  const redup = p.status !== 'aktif';
+  return (
+    <li className="group relative pl-7">
+      {/* Garis waktu: ruas dari titik ini ke login berikutnya (tidak ada di login terakhir) */}
+      <span className="absolute bottom-[-1.5rem] left-[4.5px] top-5 w-px bg-white/15 group-last:hidden" aria-hidden="true" />
+      <span className="absolute left-0 top-[0.55rem]" aria-hidden="true"><Titik kelas={s.titik} denyut={p.status === 'aktif'} /></span>
+      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+        <Waktu ms={p.t} format="jam" className={`font-display text-xl font-extrabold tabular-nums leading-none ${redup ? 'text-korpri-50' : 'text-white'}`} />
+        <Waktu ms={p.t} format="tanggal" className="text-sm text-korpri-200" />
+        <span className={`ml-auto shrink-0 self-center rounded-full px-2.5 py-0.5 font-display text-xs font-bold ring-1 ${s.badge}`}>{s.label}</span>
+      </div>
+      <p className={`mt-2 flex items-start gap-2 break-words font-semibold ${redup ? 'text-korpri-50' : 'text-white'}`}>
+        <Ikon n={p.seluler ? 'hp' : 'laptop'} className="mt-0.5 h-4 w-4 shrink-0 text-emas-300" />
+        <span className="min-w-0">{p.perangkat || 'Perangkat tidak dikenal'}</span>
+      </p>
+      <p className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-sm text-korpri-200">
+        {p.lokasi && <span className="inline-flex items-center gap-1.5"><Ikon n="lokasi" className="h-3.5 w-3.5 shrink-0" />{p.lokasi}</span>}
+        <span className="inline-flex items-center gap-1.5"><Ikon n="jam" className="h-3.5 w-3.5 shrink-0" />{p.ingat ? 'Ingat saya (3 hari)' : 'Tanpa Ingat saya (maks. 12 jam)'}</span>
+      </p>
+      {p.akses && (
+        <p className="mt-1 flex items-start gap-1.5 text-sm text-korpri-100">
+          <Ikon n="mata" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emas-300" />
+          <span className="min-w-0">Terakhir mengakses <Waktu ms={p.akses.t} className="tabular-nums" /> · {p.akses.hal}</span>
+        </p>
+      )}
+      <p className="mt-1 text-sm text-korpri-200">{s.selesai} <Waktu ms={p.status === 'aktif' ? p.sampai : p.selesai} className="tabular-nums" /></p>
+    </li>
+  );
+}
+
+/** Kotak "Terakhir mengakses": kapan akun ini terakhir membuka halaman, dan halaman apa. */
+function AksesTerakhir({ akses, online }) {
+  return (
+    <div className="mb-6 rounded-xl bg-white/[0.06] px-4 py-3 ring-1 ring-white/10">
+      <p className="font-display text-xs font-bold uppercase tracking-wide text-emas-300">Terakhir mengakses</p>
+      {akses ? (
+        <>
+          {online ? (
+            <p className="mt-1 flex items-center gap-2 font-semibold text-green-200"><Titik kelas="bg-green-400" denyut />Sedang membuka aplikasi</p>
+          ) : (
+            <p className="mt-1 font-semibold text-white"><Waktu ms={akses.t} format="relatif" /></p>
+          )}
+          <p className="mt-0.5 break-words text-sm text-korpri-100">{akses.hal}</p>
+          <p className="mt-0.5 text-xs text-korpri-200"><Waktu ms={akses.t} className="tabular-nums" /></p>
+        </>
+      ) : (
+        <p className="mt-1 text-sm text-korpri-100">Belum tercatat. Akses dicatat saat akun ini membuka halaman materi.</p>
+      )}
+    </div>
+  );
+}
+
 function PanelAkun({ a, no }) {
   const kini = a.masuk.find((p) => p.status === 'aktif');
   const terakhir = a.masuk[0];
   const idJudul = `akun-${no}`;
+  const dialog = useDialog(`riwayat-${no}`);
+  const online = Boolean(kini?.akses && Date.now() - kini.akses.t < BATAS_ONLINE_MS);
+  const lebih = a.masuk.length > TAMPIL_AWAL;
   return (
-    <section className="break-inside-avoid rounded border border-white/15 bg-korpri-950/60 shadow-[0_24px_48px_-24px_rgb(0_0_0/0.7)] lg:mb-5" aria-labelledby={idJudul}>
+    <section className="break-inside-avoid rounded-2xl border border-white/15 bg-korpri-950/60 shadow-[0_24px_48px_-24px_rgb(0_0_0/0.7)] lg:mb-5" aria-labelledby={idJudul}>
       <div className="flex items-center gap-3.5 border-b border-white/10 px-4 py-4 sm:px-5">
-        <span className="grid h-12 w-12 shrink-0 place-items-center rounded bg-emas-300 font-display text-xl font-extrabold text-korpri-950" aria-hidden="true">{a.nama.charAt(0)}</span>
+        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-emas-300 font-display text-xl font-extrabold text-korpri-950" aria-hidden="true">{a.nama.charAt(0)}</span>
         <div className="min-w-0 flex-1">
           <h2 id={idJudul} className="text-xl font-extrabold leading-tight text-white">{a.nama}</h2>
           {a.aktif ? (
@@ -58,42 +125,59 @@ function PanelAkun({ a, no }) {
 
       <div className="px-4 py-5 sm:px-5">
         {a.galat ? (
-          <p className="rounded bg-red-400/10 px-4 py-3 text-sm text-red-100 ring-1 ring-red-300/30">Riwayat akun ini gagal dimuat. Coba muat ulang halaman sebentar lagi.</p>
-        ) : !a.masuk.length ? (
-          <div className="flex items-center gap-3 rounded border border-dashed border-white/20 px-4 py-5 text-sm text-korpri-100">
-            <Ikon n="jam" className="h-5 w-5 shrink-0 text-emas-300" />
-            <span>Belum ada login yang tercatat. Login berikutnya akan muncul di sini.</span>
-          </div>
+          <p className="rounded-xl bg-red-400/10 px-4 py-3 text-sm text-red-100 ring-1 ring-red-300/30">Riwayat akun ini gagal dimuat. Coba muat ulang halaman sebentar lagi.</p>
         ) : (
-          <ol className="space-y-6" aria-label={`Login terakhir ${a.nama}`}>
-            {a.masuk.map((p, i) => {
-              const s = STATUS[p.status] || STATUS.berakhir;
-              const redup = p.status !== 'aktif';
-              return (
-                <li key={i} className="group relative pl-7">
-                  {/* Garis waktu: ruas dari titik ini ke login berikutnya (tidak ada di login terakhir) */}
-                  <span className="absolute bottom-[-1.5rem] left-[4.5px] top-5 w-px bg-white/15 group-last:hidden" aria-hidden="true" />
-                  <span className="absolute left-0 top-[0.55rem]" aria-hidden="true"><Titik kelas={s.titik} denyut={p.status === 'aktif'} /></span>
-                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                    <Waktu ms={p.t} format="jam" className={`font-display text-xl font-extrabold tabular-nums leading-none ${redup ? 'text-korpri-50' : 'text-white'}`} />
-                    <Waktu ms={p.t} format="tanggal" className="text-sm text-korpri-200" />
-                    <span className={`ml-auto shrink-0 self-center rounded px-2 py-0.5 font-display text-xs font-bold ring-1 ${s.badge}`}>{s.label}</span>
-                  </div>
-                  <p className={`mt-2 flex items-start gap-2 break-words font-semibold ${redup ? 'text-korpri-50' : 'text-white'}`}>
-                    <Ikon n={p.seluler ? 'hp' : 'laptop'} className="mt-0.5 h-4 w-4 shrink-0 text-emas-300" />
-                    <span className="min-w-0">{p.perangkat || 'Perangkat tidak dikenal'}</span>
-                  </p>
-                  <p className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-sm text-korpri-200">
-                    {p.lokasi && <span className="inline-flex items-center gap-1.5"><Ikon n="lokasi" className="h-3.5 w-3.5 shrink-0" />{p.lokasi}</span>}
-                    <span className="inline-flex items-center gap-1.5"><Ikon n="jam" className="h-3.5 w-3.5 shrink-0" />{p.ingat ? 'Ingat saya (3 hari)' : 'Tanpa Ingat saya (maks. 12 jam)'}</span>
-                  </p>
-                  <p className="mt-1 text-sm text-korpri-200">{s.selesai} <Waktu ms={p.status === 'aktif' ? p.sampai : p.selesai} className="tabular-nums" /></p>
-                </li>
-              );
-            })}
-          </ol>
+          <>
+            <AksesTerakhir akses={a.akses} online={online} />
+            {!a.masuk.length ? (
+              <div className="flex items-center gap-3 rounded-xl border border-dashed border-white/20 px-4 py-5 text-sm text-korpri-100">
+                <Ikon n="jam" className="h-5 w-5 shrink-0 text-emas-300" />
+                <span>Belum ada login yang tercatat. Login berikutnya akan muncul di sini.</span>
+              </div>
+            ) : (
+              <>
+                <h3 className="mb-4 font-display text-xs font-bold uppercase tracking-wide text-korpri-200">
+                  {lebih ? `${TAMPIL_AWAL} login terbaru` : 'Login terakhir'}
+                </h3>
+                <ol className="space-y-6" aria-label={`Login terbaru ${a.nama}`}>
+                  {a.masuk.slice(0, TAMPIL_AWAL).map((p, i) => <ItemLogin key={i} p={p} />)}
+                </ol>
+                {lebih && (
+                  <button
+                    type="button"
+                    onClick={() => dialog.buka()}
+                    aria-haspopup="dialog"
+                    className="mt-6 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 font-display text-sm font-bold text-white transition hover:bg-white/10 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-emas-300/40"
+                  >
+                    Lihat semua riwayat ({a.masuk.length}) <Ikon n="chevron" className="h-4 w-4" />
+                  </button>
+                )}
+              </>
+            )}
+          </>
         )}
       </div>
+
+      {lebih && (
+        <Dialog terbuka={dialog.terbuka} onTutup={dialog.tutup} latar labelledBy={`judul-riwayat-${no}`} className="m-auto w-[min(calc(100vw-2rem),34rem)] max-w-none overflow-hidden rounded-2xl bg-korpri-950 p-0 text-white shadow-2xl ring-1 ring-white/15">
+          <div className="flex max-h-[min(88dvh,48rem)] flex-col">
+            <div className="flex items-center justify-between gap-3 border-b border-white/10 py-2 pl-5 pr-2">
+              <div className="min-w-0">
+                <p id={`judul-riwayat-${no}`} className="font-display text-lg font-extrabold leading-tight">Riwayat masuk {a.nama}</p>
+                <p className="text-sm text-korpri-200">{a.masuk.length} login terakhir, terbaru di atas</p>
+              </div>
+              <button type="button" onClick={dialog.tutup} className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-korpri-100 hover:bg-white/10 hover:text-white focus:outline-hidden focus-visible:ring-2 focus-visible:ring-emas-300" aria-label="Tutup riwayat">
+                <Ikon n="tutup" />
+              </button>
+            </div>
+            <div className="overflow-y-auto overscroll-contain px-5 py-5">
+              <ol className="space-y-6" aria-label={`Semua login ${a.nama}`}>
+                {a.masuk.map((p, i) => <ItemLogin key={i} p={p} />)}
+              </ol>
+            </div>
+          </div>
+        </Dialog>
+      )}
     </section>
   );
 }
@@ -101,20 +185,33 @@ function PanelAkun({ a, no }) {
 export default function InfoLogin() {
   const { masuk, akun, tersedia } = useLoaderData();
   useJudul(`Riwayat Masuk | ${SITUS}`, BODY_BATIK);
+  // Muat ulang data tiap menit dan saat tab dibuka lagi (tanpa bilah muat; posisi gulir tetap)
+  const { revalidate } = useRevalidator();
+  const muatUlang = useRef(revalidate);
+  muatUlang.current = revalidate;
+  useEffect(() => {
+    const segarkan = () => !document.hidden && muatUlang.current();
+    const t = setInterval(segarkan, 60 * 1000);
+    document.addEventListener('visibilitychange', segarkan);
+    return () => {
+      clearInterval(t);
+      document.removeEventListener('visibilitychange', segarkan);
+    };
+  }, []);
   // Tombol kanan: "Lanjut belajar" bila sedang masuk (pindah di dalam aplikasi), selain itu ke halaman
   // masuk (halaman server, dimuat penuh)
-  const tombol = 'inline-flex min-h-[44px] items-center gap-2 rounded bg-emas-300 px-4 py-2 font-display text-sm font-bold text-korpri-950 shadow-[0_6px_16px_-6px_rgb(0_0_0/0.5)] transition hover:bg-emas-200 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-emas-300/50';
+  const tombol = 'inline-flex min-h-10 items-center gap-2 rounded-full bg-emas-300 px-4 py-2 md:min-h-[44px] font-display text-sm font-bold text-korpri-950 shadow-[0_6px_16px_-6px_rgb(0_0_0/0.5)] transition hover:bg-emas-200 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-emas-300/50';
   return (
     <div className="flex min-h-screen flex-col">
       {/* Header gelap sendiri (bukan Header putih), sama untuk yang sudah maupun belum masuk */}
       <header>
-        <div className="mx-auto flex h-16 max-w-5xl items-center gap-3 px-4 sm:px-6">
+        <div className="mx-auto flex h-14 max-w-5xl items-center gap-3 px-4 sm:px-6 md:h-16">
           {masuk ? (
-            <Link to="/" className="mr-auto flex items-center gap-2.5 rounded focus:outline-hidden focus-visible:ring-2 focus-visible:ring-emas-300" aria-label="Materi SKD CPNS 2026 — Beranda">
+            <Link to="/" className="mr-auto flex items-center gap-2.5 rounded-lg focus:outline-hidden focus-visible:ring-2 focus-visible:ring-emas-300" aria-label="Materi SKD CPNS 2026 — Beranda">
               <LogoGelap />
             </Link>
           ) : (
-            <a href="/" className="mr-auto flex items-center gap-2.5 rounded focus:outline-hidden focus-visible:ring-2 focus-visible:ring-emas-300" aria-label="Materi SKD CPNS 2026 — Beranda">
+            <a href="/" className="mr-auto flex items-center gap-2.5 rounded-lg focus:outline-hidden focus-visible:ring-2 focus-visible:ring-emas-300" aria-label="Materi SKD CPNS 2026 — Beranda">
               <LogoGelap />
             </a>
           )}
@@ -128,9 +225,9 @@ export default function InfoLogin() {
       <main className="flex-1 px-4 pb-14 pt-8 sm:px-6 sm:pb-20 sm:pt-12">
         <div className="mx-auto max-w-5xl">
           <h1 tabIndex={-1} className="text-[1.8rem] font-extrabold leading-tight tracking-tight focus:outline-hidden sm:text-4xl/10">Riwayat <span className="text-emas-300">Masuk</span></h1>
-          <p className="mt-2 max-w-xl text-base text-korpri-100 sm:text-lg">Siapa yang sedang masuk dan dari perangkat apa. Satu akun hanya bisa masuk di satu perangkat; login baru mengeluarkan perangkat sebelumnya.</p>
+          <p className="mt-2 max-w-xl text-base text-korpri-100 sm:text-lg">Siapa yang sedang masuk, dari perangkat apa, dan kapan terakhir membuka materi. Satu akun hanya bisa masuk di satu perangkat; login baru mengeluarkan perangkat sebelumnya.</p>
           {!tersedia && (
-            <p className="mt-6 flex max-w-xl items-start gap-2 rounded bg-amber-300/15 px-4 py-3 text-sm text-amber-100 ring-1 ring-amber-200/35">
+            <p className="mt-6 flex max-w-xl items-start gap-2 rounded-xl bg-amber-300/15 px-4 py-3 text-sm text-amber-100 ring-1 ring-amber-200/35">
               <Ikon n="penting" className="mt-0.5 h-4 w-4 shrink-0" />
               <span>Riwayat belum tercatat karena penyimpanan (Upstash Redis) belum disambungkan ke situs.</span>
             </p>
@@ -139,7 +236,7 @@ export default function InfoLogin() {
           <div className="mt-8 space-y-5 sm:mt-10 lg:columns-2 lg:gap-5 lg:space-y-0">
             {akun.map((a, i) => <PanelAkun key={i} a={a} no={i + 1} />)}
           </div>
-          <p className="mt-8 max-w-2xl text-sm text-korpri-200">Lokasi adalah perkiraan dari jaringan internet dan bisa meleset, terutama di data seluler. Waktu ditampilkan sesuai jam di perangkatmu.</p>
+          <p className="mt-8 max-w-2xl text-sm text-korpri-200">Akses terakhir dicatat saat halaman dibuka dan tiap menit selama aplikasi terbuka di layar; halaman ini memperbaruinya sendiri tiap menit. Lokasi adalah perkiraan dari jaringan internet dan bisa meleset, terutama di data seluler. Waktu ditampilkan sesuai jam di perangkatmu.</p>
         </div>
       </main>
     </div>
@@ -149,10 +246,10 @@ export default function InfoLogin() {
 function LogoGelap() {
   return (
     <>
-      <img src="/assets/img/logo-pns.webp" alt="" width="44" height="44" className="h-11 w-11 shrink-0 drop-shadow" />
+      <img src="/assets/img/logo-pns.webp" alt="" width="44" height="44" className="h-9 w-9 shrink-0 drop-shadow md:h-11 md:w-11" />
       <span className="font-display leading-tight">
-        <span className="block text-base font-extrabold text-white">Materi SKD</span>
-        <span className="block text-xs font-bold tracking-wide text-emas-300">CPNS 2026</span>
+        <span className="block text-[15px] font-extrabold text-white md:text-base">Materi SKD</span>
+        <span className="block text-[11px] font-bold tracking-wide text-emas-300 md:text-xs">CPNS 2026</span>
       </span>
     </>
   );

@@ -186,9 +186,11 @@ function alamatMasuk(alasan, lanjut) {
 
 // Dicek berkala oleh aplikasi (client/lib/sesi.js): halaman yang masih terbuka di perangkat yang
 // digantikan langsung pindah ke halaman masuk, tanpa menunggu pengguna berpindah halaman.
+// ?hal=<path> = halaman yang sedang dibuka, dicatat sebagai akses terakhir (lihat /info-login).
 app.get('/sesi', async (req, res) => {
   res.set('Cache-Control', 'no-store');
   const { pengguna, alasan } = await auth.cekSesi(req);
+  if (pengguna && typeof req.query.hal === 'string') await auth.catatAkses(pengguna, req.query.hal);
   res.json(pengguna ? { ok: true } : { ok: false, ...(alasan ? { alasan } : {}) });
 });
 

@@ -49,7 +49,7 @@ export function KisiSubtes({ subtes, materi, aktif = '', bukaTopik = '', sinyal 
     </span>
   );
   const nomor = (p, ada) => (
-    <span className={`grid h-7 w-7 shrink-0 place-items-center rounded font-display text-sm font-extrabold tabular-nums ${ada ? 'bg-korpri-700 text-emas-300' : 'bg-slate-100 text-slate-600'}`} aria-hidden="true">{p.no}</span>
+    <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-md font-display text-sm font-extrabold tabular-nums ${ada ? 'bg-korpri-700 text-emas-300' : 'bg-slate-100 text-slate-600'}`} aria-hidden="true">{p.no}</span>
   );
   const barisSub = (bab, s) => {
     const on = `${bab.id}/${s.id}` === aktif;
@@ -57,7 +57,7 @@ export function KisiSubtes({ subtes, materi, aktif = '', bukaTopik = '', sinyal 
     const n = jumlahSoal(s);
     return (
       <li key={s.id}>
-        <Link to={url.subbab(subtes.id, bab.id, s.id)} aria-current={on ? 'page' : undefined} className={`flex min-h-[48px] items-center gap-2 rounded px-2.5 py-1.5 transition hover:bg-white focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400 ${on ? 'bg-white ring-1 ring-korpri-200' : ''}`}>
+        <Link to={url.subbab(subtes.id, bab.id, s.id)} aria-current={on ? 'page' : undefined} className={`flex min-h-[48px] items-center gap-2 rounded-lg px-2.5 py-1.5 transition hover:bg-white focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400 ${on ? 'bg-white ring-1 ring-korpri-200' : ''}`}>
           <span className="min-w-0 flex-1">
             <span className={`block text-sm font-semibold leading-snug ${on ? 'text-korpri-800' : isi ? 'text-slate-900' : 'text-slate-600'}`}>
               {s.judul}
@@ -77,13 +77,13 @@ export function KisiSubtes({ subtes, materi, aktif = '', bukaTopik = '', sinyal 
         <div className="mb-2 flex items-center justify-between gap-3">
           <p className="text-sm text-slate-600">Ketuk poin untuk melihat daftar materinya.</p>
           {bisaBuka.length > 1 && (
-            <button type="button" onClick={() => setBuka(semuaBuka ? new Set() : new Set(bisaBuka.map((p) => p.topik.id)))} className="inline-flex min-h-[44px] shrink-0 items-center rounded px-2 text-sm font-bold text-korpri-700 transition hover:bg-korpri-50 hover:text-korpri-900 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400">
+            <button type="button" onClick={() => setBuka(semuaBuka ? new Set() : new Set(bisaBuka.map((p) => p.topik.id)))} className="inline-flex min-h-[44px] shrink-0 items-center rounded-full px-2 text-sm font-bold text-korpri-700 transition hover:bg-korpri-50 hover:text-korpri-900 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400">
               {semuaBuka ? 'Tutup semua' : 'Buka semua'}
             </button>
           )}
         </div>
       )}
-      <div className="overflow-hidden rounded border border-slate-200 bg-white">
+      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
         <div className="flex items-center gap-3 border-b border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-600 sm:px-4" aria-hidden="true">
           <span className="flex-1">Poin kisi-kisi {subtes.kode}</span>
           <span>Perkiraan</span>
@@ -98,7 +98,7 @@ export function KisiSubtes({ subtes, materi, aktif = '', bukaTopik = '', sinyal 
                   <span className="min-w-0 flex-1">
                     <span className="block font-semibold leading-snug text-slate-900"><span className="sr-only">Poin {p.no}: </span>{p.topik.nama}</span>
                     <span className="mt-0.5 block text-sm leading-snug text-slate-600">{p.topik.bentuk.join('; ')}</span>
-                    {sudahMulai && <span className="mt-1.5 inline-block rounded bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">Materi segera hadir</span>}
+                    {sudahMulai && <span className="mt-1.5 inline-block rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">Materi segera hadir</span>}
                   </span>
                   {jumlah(p.topik)}
                   <span className="w-5 shrink-0" aria-hidden="true" />
@@ -138,7 +138,7 @@ export function KisiSubtes({ subtes, materi, aktif = '', bukaTopik = '', sinyal 
                     ) : (
                       p.bab.map(({ bab }) => (
                         <div key={bab.id}>
-                          <Link to={url.bab(subtes.id, bab.id)} className="inline-flex min-h-[44px] items-center gap-2 rounded px-2.5 font-display font-bold text-korpri-900 underline-offset-4 hover:underline focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400">
+                          <Link to={url.bab(subtes.id, bab.id)} className="inline-flex min-h-[44px] items-center gap-2 rounded-lg px-2.5 font-display font-bold text-korpri-900 underline-offset-4 hover:underline focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400">
                             <Ikon n="buku" className="h-4 w-4 shrink-0 text-korpri-600" /> {bab.judul}
                           </Link>
                           <ul role="list" className="ml-2.5 space-y-0.5 border-l border-slate-200 pl-1.5">{(bab.subbab || []).map((sb) => barisSub(bab, sb))}</ul>
@@ -221,7 +221,7 @@ export function KisiDialog() {
               <h2 id="kisi-dialog-judul" className="text-lg font-extrabold leading-tight text-korpri-900 sm:text-xl/[1.575rem]">{kisi.judul}</h2>
               <p className="mt-0.5 text-sm text-slate-600">{totalSemua} soal{kisi.catatan ? ` · ${kisi.catatan}` : ''}</p>
             </div>
-            <button type="button" onClick={dialog.tutup} className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-2 rounded border border-slate-200 bg-white px-3 text-sm font-bold text-slate-700 hover:bg-slate-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400" aria-label="Tutup kisi-kisi">
+            <button type="button" onClick={dialog.tutup} className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-3 text-sm font-bold text-slate-700 hover:bg-slate-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400" aria-label="Tutup kisi-kisi">
               <Ikon n="tutup" className="h-5 w-5" />
               <span className="hidden sm:inline">Tutup</span>
             </button>
@@ -246,9 +246,9 @@ export function KisiDialog() {
                     e.preventDefault();
                     pilih(kisi.subtes[(i + arah + kisi.subtes.length) % kisi.subtes.length].id, true);
                   }}
-                  className="kisi-tab inline-flex min-h-[44px] items-center justify-center gap-2 rounded border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition hover:bg-slate-50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400 aria-selected:border-korpri-700 aria-selected:bg-korpri-700 aria-selected:text-white"
+                  className="kisi-tab inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition hover:bg-slate-50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400 aria-selected:border-korpri-700 aria-selected:bg-korpri-700 aria-selected:text-white"
                 >
-                  {s.kode} <span className="rounded bg-black/5 px-2 py-0.5 text-xs tabular-nums">{totalSoal(s)}</span>
+                  {s.kode} <span className="rounded-full bg-black/5 px-2 py-0.5 text-xs tabular-nums">{totalSoal(s)}</span>
                 </button>
               );
             })}
@@ -265,7 +265,7 @@ export function KisiDialog() {
                     <h3 className="text-base font-extrabold leading-snug text-korpri-900 sm:text-lg/[1.575rem]">{s.nama}</h3>
                     <p className="text-sm text-slate-600">{s.topik.length} poin kisi-kisi · {totalSoal(s)} soal</p>
                   </div>
-                  <Link to={url.subtes(s.id)} className={`inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded px-3 py-2 font-display text-sm font-bold transition focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-200 ${a.tombol}`}>
+                  <Link to={url.subtes(s.id)} className={`inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-full px-3 py-2 font-display text-sm font-bold transition focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-200 ${a.tombol}`}>
                     Pelajari {s.kode} <Ikon n="panahKanan" className="h-4 w-4" />
                   </Link>
                 </div>

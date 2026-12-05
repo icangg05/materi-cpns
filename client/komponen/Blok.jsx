@@ -9,8 +9,8 @@ function Gambar({ img, kecil = false }) {
   const ukuran = img.width && img.height ? { width: Number(img.width), height: Number(img.height) } : {};
   return (
     <figure className={kecil ? 'mx-auto w-36 sm:w-full' : 'my-6'}>
-      <div className={kecil ? 'rounded border border-slate-200 bg-white p-3 shadow-xs' : ''}>
-        <img src={srcGambar(img.src)} alt={img.alt || ''} {...ukuran} loading="lazy" decoding="async" className={`h-auto w-full ${kecil ? '' : 'rounded border border-slate-200'}`} />
+      <div className={kecil ? 'rounded-xl border border-slate-200 bg-white p-3 shadow-xs' : ''}>
+        <img src={srcGambar(img.src)} alt={img.alt || ''} {...ukuran} loading="lazy" decoding="async" className={`h-auto w-full ${kecil ? '' : 'rounded-lg border border-slate-200'}`} />
       </div>
       {img.caption && <figcaption className="mt-2 text-center text-xs font-medium text-slate-600" dangerouslySetInnerHTML={html(img.caption)} />}
     </figure>
@@ -40,7 +40,7 @@ function Tabel({ b }) {
   return (
     <>
       {/* Layar lebar: tabel. HP: tiap baris menjadi kartu. */}
-      <div className="my-6 hidden overflow-hidden rounded border border-slate-200 shadow-xs md:block">
+      <div className="my-6 hidden overflow-hidden rounded-xl border border-slate-200 shadow-xs md:block">
         <table className="w-full border-collapse text-left text-[13.5px] leading-relaxed">
           {b.caption && <caption className="sr-only">{b.caption}</caption>}
           <thead className="bg-korpri-800 text-white">
@@ -63,7 +63,7 @@ function Tabel({ b }) {
       </div>
       <div className="my-6 space-y-3 md:hidden">
         {rows.map((r, ri) => (
-          <div key={ri} className="overflow-hidden rounded border border-slate-200 bg-white">
+          <div key={ri} className="overflow-hidden rounded-xl border border-slate-200 bg-white">
             {sempit ? (
               <p className="border-b border-slate-200 bg-slate-50 px-4 py-2 font-display text-sm font-bold text-korpri-800">{`${cols[0] || ''} ${r[0] ?? ''}`}</p>
             ) : (
@@ -92,7 +92,7 @@ export function Blok({ b, judul }) {
       if ((b.level || 2) <= 2) {
         return (
           <h2 id={id} className="mb-4 mt-12 flex items-center gap-3 text-xl font-extrabold tracking-tight text-korpri-900 first:mt-0 sm:text-2xl" tabIndex={-1}>
-            <span className="h-6 w-1.5 shrink-0 rounded bg-emas-500" aria-hidden="true" />
+            <span className="h-6 w-1.5 shrink-0 rounded-full bg-emas-500" aria-hidden="true" />
             <span dangerouslySetInnerHTML={html(b.text)} />
           </h2>
         );
@@ -102,13 +102,13 @@ export function Blok({ b, judul }) {
     case 'paragraph':
       return <p className="my-3 max-w-baca leading-relaxed text-slate-700" dangerouslySetInnerHTML={html(b.text)} />;
     case 'quote':
-      return <blockquote className="my-5 rounded border border-emas-200 bg-emas-50 px-5 py-3 text-lg font-semibold italic text-korpri-900" dangerouslySetInnerHTML={{ __html: `“${html(b.text).__html}”` }} />;
+      return <blockquote className="my-5 rounded-xl border border-emas-200 bg-emas-50 px-5 py-3 text-lg font-semibold italic text-korpri-900" dangerouslySetInnerHTML={{ __html: `“${html(b.text).__html}”` }} />;
     case 'list':
       return b.ordered ? (
         <ol role="list" className="my-4 max-w-baca space-y-3">
           {(b.items || []).map((x, i) => (
             <li key={i} className="flex gap-3">
-              <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded bg-korpri-100 font-display text-sm font-bold text-korpri-800" aria-hidden="true">{i + 1}</span>
+              <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-md bg-korpri-100 font-display text-sm font-bold text-korpri-800" aria-hidden="true">{i + 1}</span>
               <Butir x={x} />
             </li>
           ))}
@@ -137,7 +137,7 @@ export function Blok({ b, judul }) {
     case 'callout': {
       const penting = b.variant === 'penting';
       return (
-        <aside role="note" className={`my-8 rounded border p-5 sm:p-6 ${penting ? 'border-emas-300 bg-emas-50' : 'border-korpri-200 bg-korpri-50'}`}>
+        <aside role="note" className={`my-8 rounded-xl border p-5 sm:p-6 ${penting ? 'border-emas-300 bg-emas-50' : 'border-korpri-200 bg-korpri-50'}`}>
           <p className={`flex items-center gap-2 font-display text-base font-extrabold ${penting ? 'text-emas-800' : 'text-korpri-800'}`}>
             <Ikon n={penting ? 'penting' : 'info'} className="h-5 w-5" /> <span dangerouslySetInnerHTML={html(b.title || (penting ? 'Penting' : 'Info'))} />
           </p>

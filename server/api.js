@@ -74,10 +74,33 @@ export function subbab(req, res) {
   res.json(s);
 }
 
+/** Nama halaman yang mudah dibaca dari path aplikasi, mis. "TWK › Pancasila › Sila ke-1". */
+function namaHalaman(hal) {
+  if (hal === '/') return 'Beranda';
+  if (hal === '/info-login') return 'Riwayat masuk';
+  const [, id, bab, sub] = String(hal).match(/^\/subtes\/([^/]+)(?:\/([^/]+))?(?:\/([^/]+))?\/?$/) || [];
+  const st = id && data.kisiKisi().subtes.find((x) => x.id === id.toLowerCase());
+  if (!st) return 'Halaman lain';
+  if (!bab) return `Ringkasan ${st.kode}`;
+  let m = null;
+  try {
+    m = data.materiSubtes(st.id);
+  } catch {
+    // file materi rusak: cukup kode subtes
+  }
+  const b = m?.bab?.find((x) => x.id === bab);
+  // Bab tak dikenal: aplikasi menampilkan ringkasan subtes dengan pemberitahuan.
+  if (m && !b) return `Ringkasan ${st.kode}`;
+  const s = b && sub ? b.subbab?.find((x) => x.id === sub) : null;
+  return [st.kode, b?.judul, s?.judul].filter(Boolean).join(' › ');
+}
+
+const aksesTampil = (a) => (a?.t ? { t: a.t, hal: namaHalaman(a.hal) } : null);
+
 /**
  * GET /data/info-login: riwayat masuk semua akun. Bisa dibuka tanpa masuk, jadi yang dikirim hanya
  * yang ditampilkan: nama akun, waktu, nama perangkat, dan kota perkiraan. Nama login, id sesi,
- * dan alamat IP tidak pernah dikirim.
+ * dan alamat IP tidak pernah dikirim. Akses terakhir dikirim sebagai nama halaman (bukan path mentah).
  */
 export async function infoLogin(req, res) {
   res.set('Cache-Control', 'no-store');
@@ -86,6 +109,7 @@ export async function infoLogin(req, res) {
     nama: a.nama,
     aktif: Boolean(a.aktif),
     galat: Boolean(a.galat),
+    akses: aksesTampil(a.akses),
     masuk: (a.masuk || []).map((p) => ({
       t: p.t,
       status: p.status,
@@ -95,6 +119,7 @@ export async function infoLogin(req, res) {
       ingat: Boolean(p.ingat),
       sampai: p.sampai,
       selesai: p.selesai,
+      akses: aksesTampil(p.akses),
     })),
   }));
   res.json({ masuk: Boolean(pengguna), akun, tersedia: riwayatTersedia });

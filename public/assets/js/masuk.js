@@ -20,7 +20,7 @@ const SPINNER = '<svg class="h-5 w-5 shrink-0 animate-spin" viewBox="0 0 24 24" 
 
 function tampilPesan(teks, jenis) {
   pesan.textContent = teks;
-  pesan.className = `mt-4 rounded px-3 py-2 text-sm pendek:mt-3 ${KELAS_PESAN[jenis]}`;
+  pesan.className = `mt-4 rounded-lg px-3 py-2 text-sm pendek:mt-3 ${KELAS_PESAN[jenis]}`;
 }
 
 // ---- Lihat / sembunyikan kata sandi ----

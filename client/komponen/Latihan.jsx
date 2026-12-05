@@ -12,14 +12,14 @@ import { kurangiGerak } from '../lib/penyimpanan.js';
 // memilih menjadi tombol utama "Cek jawaban"; setelah dibuka "Sembunyikan". Kunci yang pernah
 // terlihat tidak bisa "dijawab ulang": pilihan tetap terkunci walau pembahasan disembunyikan.
 const TOMBOL_BUKA = {
-  dasar: 'inline-flex min-h-[48px] items-center justify-center gap-2 rounded px-4 py-2.5 text-sm font-bold transition focus:outline-hidden focus-visible:ring-4',
+  dasar: 'inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold transition focus:outline-hidden focus-visible:ring-4',
   intip: 'border border-slate-300 bg-white text-slate-700 hover:border-korpri-300 hover:text-korpri-800 focus-visible:ring-korpri-200',
   cek: 'bg-emas-500 text-korpri-950 shadow-xs hover:bg-emas-400 focus-visible:ring-emas-200',
   tutup: 'bg-slate-100 text-slate-800 hover:bg-slate-200 focus-visible:ring-slate-300',
 };
 const TEKS_BUKA = { tutup: 'Sembunyikan pembahasan', lagi: 'Lihat pembahasan lagi', cek: 'Cek jawaban', intip: 'Lihat kunci tanpa menjawab' };
 const LABEL_STATUS = { dijawab: 'sudah dijawab', benar: 'benar', salah: 'kurang tepat', intip: 'kunci dilihat', dicek: 'sudah dicek' };
-const TOMBOL_GESER = 'inline-flex min-h-[44px] items-center gap-1.5 rounded px-3 py-2 text-sm font-bold transition focus:outline-hidden focus-visible:ring-4 disabled:pointer-events-none disabled:opacity-40 sm:px-4';
+const TOMBOL_GESER = 'inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3 py-2 text-sm font-bold transition focus:outline-hidden focus-visible:ring-4 disabled:pointer-events-none disabled:opacity-40 sm:px-4';
 const KOSONG = { pilihan: '', terbuka: false, dilihat: false };
 
 const maksSkor = (skor) => Math.max(...Object.values(skor).map(Number));
@@ -55,7 +55,7 @@ function KartuSoal({ q, nomor, j, tersembunyi, judul, onPilih, onBuka }) {
   if (j.dilihat) {
     if (skor) {
       hasil = j.pilihan
-        ? <span className="rounded bg-white px-3 py-1 text-sm font-bold text-korpri-800 ring-1 ring-korpri-200">Skor pilihanmu: {skor[j.pilihan] ?? 0} dari {terbaik}</span>
+        ? <span className="rounded-full bg-white px-3 py-1 text-sm font-bold text-korpri-800 ring-1 ring-korpri-200">Skor pilihanmu: {skor[j.pilihan] ?? 0} dari {terbaik}</span>
         : <span className="text-sm font-semibold text-slate-700">Skor tertinggi: {terbaik}</span>;
     } else if (j.pilihan === q.jawaban) {
       hasil = <p className="flex items-center gap-2 text-base font-bold text-green-800"><Ikon n="cek" className="h-5 w-5 shrink-0" /> Benar, kuncinya {q.jawaban}.</p>;
@@ -67,8 +67,8 @@ function KartuSoal({ q, nomor, j, tersembunyi, judul, onPilih, onBuka }) {
   }
 
   return (
-    <article className="soal scroll-mt-28 rounded border border-slate-200 bg-white p-4 shadow-xs sm:p-6" id={`soal-${id}`} hidden={tersembunyi}>
-      <h3 className="soal-judul mb-3 inline-flex items-center rounded bg-korpri-700 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white focus:outline-hidden" tabIndex={-1}>Soal {nomor}</h3>
+    <article className="soal scroll-mt-28 rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6" id={`soal-${id}`} hidden={tersembunyi}>
+      <h3 className="soal-judul mb-3 inline-flex items-center rounded-full bg-korpri-700 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white focus:outline-hidden" tabIndex={-1}>Soal {nomor}</h3>
       <div className="text-slate-800 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
         {Array.isArray(q.pertanyaan) ? <Bloks blocks={q.pertanyaan} judul={judul} /> : <p className="max-w-baca leading-relaxed" dangerouslySetInnerHTML={html(q.pertanyaan)} />}
       </div>
@@ -81,7 +81,7 @@ function KartuSoal({ q, nomor, j, tersembunyi, judul, onPilih, onBuka }) {
             else if (k === j.pilihan) tanda = 'salah';
           }
           const isiTanda = j.dilihat && skor ? (
-            <span className="rounded bg-white px-2 py-0.5 text-xs font-bold tabular-nums text-slate-700 ring-1 ring-slate-200">Skor {skor[k] ?? 0}</span>
+            <span className="rounded-full bg-white px-2 py-0.5 text-xs font-bold tabular-nums text-slate-700 ring-1 ring-slate-200">Skor {skor[k] ?? 0}</span>
           ) : tanda === 'benar' ? (
             <><span className="text-green-700"><Ikon n="cek" className="h-5 w-5" /></span><span className="sr-only">Jawaban benar</span></>
           ) : tanda === 'salah' ? (
@@ -96,9 +96,9 @@ function KartuSoal({ q, nomor, j, tersembunyi, judul, onPilih, onBuka }) {
               aria-disabled={j.dilihat || undefined}
               data-hasil={tanda || undefined}
               onClick={() => onPilih(k)}
-              className="opsi flex min-h-[48px] w-full items-start gap-3 rounded border border-slate-200 bg-white p-3 text-left hover:border-korpri-300 hover:bg-korpri-50/40 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400 focus-visible:ring-offset-1"
+              className="opsi flex min-h-[48px] w-full items-start gap-3 rounded-lg border border-slate-200 bg-white p-3 text-left hover:border-korpri-300 hover:bg-korpri-50/40 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400 focus-visible:ring-offset-1"
             >
-              <span className="opsi-key grid h-8 w-8 shrink-0 place-items-center rounded border border-slate-300 bg-white text-sm font-bold text-slate-700">{k}</span>
+              <span className="opsi-key grid h-8 w-8 shrink-0 place-items-center rounded-md border border-slate-300 bg-white text-sm font-bold text-slate-700">{k}</span>
               <span className="min-w-0 flex-1 pt-1 font-sans leading-relaxed text-slate-800" dangerouslySetInnerHTML={html(q.opsi[k])} />
               {isiTanda && <span className="opsi-tanda shrink-0 pt-1">{isiTanda}</span>}
             </button>
@@ -195,9 +195,9 @@ export function Latihan({ daftar, lanjut, judul }) {
   return (
     <section id="latihan" className="mt-14 focus:outline-hidden" tabIndex={-1} aria-labelledby="judul-latihan">
       <h2 id="judul-latihan" className="mb-2 flex items-center gap-3 text-xl font-extrabold tracking-tight text-korpri-900 sm:text-2xl">
-        <span className="h-6 w-1.5 shrink-0 rounded bg-emas-500" aria-hidden="true" />
+        <span className="h-6 w-1.5 shrink-0 rounded-full bg-emas-500" aria-hidden="true" />
         Latihan Soal
-        <span className="rounded bg-korpri-100 px-2.5 py-0.5 text-sm font-bold text-korpri-800">{n}</span>
+        <span className="rounded-full bg-korpri-100 px-2.5 py-0.5 text-sm font-bold text-korpri-800">{n}</span>
       </h2>
       <div className="mb-4 flex flex-wrap items-end justify-between gap-x-6">
         <p className="max-w-baca py-2.5 text-slate-700">
@@ -207,7 +207,7 @@ export function Latihan({ daftar, lanjut, judul }) {
             <>Pilih jawabanmu, lalu tekan <strong className="font-semibold text-slate-800">Cek jawaban</strong>. Kunci dan pembahasan tersembunyi sampai kamu membukanya.</>
           )}
         </p>
-        <button type="button" onClick={bukaSemua} className="no-print -ml-1 inline-flex min-h-[44px] items-center gap-1.5 rounded px-1 text-sm font-semibold text-slate-600 underline decoration-slate-300 underline-offset-4 transition hover:text-korpri-800 hover:decoration-korpri-400 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400">
+        <button type="button" onClick={bukaSemua} className="no-print -ml-1 inline-flex min-h-[44px] items-center gap-1.5 rounded-md px-1 text-sm font-semibold text-slate-600 underline decoration-slate-300 underline-offset-4 transition hover:text-korpri-800 hover:decoration-korpri-400 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400">
           <Ikon n={semuaTerbuka ? 'mataTutup' : 'mata'} className="h-4 w-4 shrink-0" />
           <span>{semuaTerbuka ? 'Sembunyikan semua pembahasan' : 'Buka semua kunci'}</span>
         </button>
@@ -266,18 +266,18 @@ export function Latihan({ daftar, lanjut, judul }) {
           </button>
         </div>
         {selesai && (
-          <section className="no-print mt-6 rounded border border-korpri-200 bg-korpri-50 p-4 sm:p-5" aria-label="Rekap latihan">
+          <section className="no-print mt-6 rounded-xl border border-korpri-200 bg-korpri-50 p-4 sm:p-5" aria-label="Rekap latihan">
             <p className="font-display text-lg font-extrabold tabular-nums text-korpri-900">{benar} dari {n} soal benar</p>
             <p className="mt-0.5 text-sm text-slate-700">{rinci.length ? `${rinci.join(', ')}. Hasil ini hanya untuk sesi ini.` : 'Semua benar. Hasil ini hanya untuk sesi ini.'}</p>
             <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
               {belum > 0 && (
-                <button type="button" onClick={ulangiBelumBenar} className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded border border-korpri-300 bg-white px-4 py-2 text-sm font-bold text-korpri-800 transition hover:bg-korpri-100 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-200">
+                <button type="button" onClick={ulangiBelumBenar} className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-korpri-300 bg-white px-4 py-2 text-sm font-bold text-korpri-800 transition hover:bg-korpri-100 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-200">
                   <Ikon n="ulang" className="h-4 w-4 shrink-0" />
                   <span>Ulangi yang belum benar ({belum})</span>
                 </button>
               )}
               {lanjut && (
-                <Link to={lanjut.href} className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded bg-korpri-700 px-4 py-2 font-display text-sm font-bold text-white transition hover:bg-korpri-800 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-300">
+                <Link to={lanjut.href} className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-korpri-700 px-4 py-2 font-display text-sm font-bold text-white transition hover:bg-korpri-800 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-300">
                   Latihan berikutnya: {lanjut.label} <Ikon n="panahKanan" className="h-4 w-4 shrink-0" />
                 </Link>
               )}

@@ -63,7 +63,7 @@ export default function Beranda() {
                   type="button"
                   onClick={() => dialogJadwal.buka()}
                   aria-haspopup="dialog"
-                  className="mx-auto flex w-full max-w-sm items-center gap-4 rounded border border-white/25 bg-white/10 px-4 py-3 text-left transition hover:bg-white/15 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-emas-300"
+                  className="mx-auto flex w-full max-w-sm items-center gap-4 rounded-2xl border border-white/25 bg-white/10 px-4 py-3 text-left transition hover:bg-white/15 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-emas-300"
                 >
                   {t.angka ? (
                     <span className="text-4xl font-extrabold tabular-nums leading-none text-emas-300">{t.angka}</span>
@@ -88,7 +88,7 @@ export default function Beranda() {
           <div className="grid gap-3 sm:gap-4 md:grid-cols-3">
             {adaGagal && (
               // Materi yang gagal dimuat dibedakan dari materi yang memang belum ada
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-red-200 bg-red-50 px-4 py-3 text-red-900 md:col-span-3" role="alert">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-red-900 md:col-span-3" role="alert">
                 <p className="flex items-center gap-2 font-semibold">
                   <Ikon n="penting" className="h-5 w-5 shrink-0" /> Sebagian materi gagal dimuat. File materinya perlu diperiksa.
                 </p>
@@ -100,16 +100,16 @@ export default function Beranda() {
                 <Link
                   key={s.id}
                   to={url.subtes(s.id)}
-                  className="group flex items-center gap-4 rounded border border-slate-200 bg-white p-4 shadow-xs transition hover:-translate-y-0.5 hover:border-korpri-300 hover:shadow-md focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-300 sm:p-5 md:flex-col md:items-start"
+                  className="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs transition hover:-translate-y-0.5 hover:border-korpri-300 hover:shadow-md focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-300 sm:p-5 md:flex-col md:items-start"
                 >
-                  <span className={`grid h-12 w-12 shrink-0 place-items-center rounded font-display text-base font-extrabold ${a.badge} ${siap ? '' : 'opacity-70'}`}>{s.kode}</span>
+                  <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-lg font-display text-base font-extrabold ${a.badge} ${siap ? '' : 'opacity-70'}`}>{s.kode}</span>
                   <span className="min-w-0 flex-1">
                     <span className={`block font-display text-lg font-bold leading-snug ${siap ? 'text-slate-900' : 'text-slate-700'}`}>{s.nama}</span>
                     <span className="mt-0.5 block text-sm text-slate-700">{info}</span>
                     {gagal ? (
-                      <span className="mt-1.5 inline-block rounded bg-red-50 px-2 py-0.5 text-xs font-semibold text-red-800 ring-1 ring-red-200">Gagal dimuat</span>
+                      <span className="mt-1.5 inline-block rounded-full bg-red-50 px-2 py-0.5 text-xs font-semibold text-red-800 ring-1 ring-red-200">Gagal dimuat</span>
                     ) : !siap ? (
-                      <span className="mt-1.5 inline-block rounded bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">Segera hadir</span>
+                      <span className="mt-1.5 inline-block rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">Segera hadir</span>
                     ) : null}
                   </span>
                   <span className={`inline-flex shrink-0 items-center gap-1 font-display text-sm font-bold ${siap ? 'text-korpri-700' : 'text-slate-500'} transition-all group-hover:gap-2 md:mt-1`}>
@@ -126,9 +126,9 @@ export default function Beranda() {
               type="button"
               onClick={() => bukaKisi(kisi.subtes[0].id)}
               aria-haspopup="dialog"
-              className="group flex w-full items-center gap-4 rounded border border-emas-300 bg-emas-50 p-4 text-left shadow-xs transition hover:bg-emas-100 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-emas-200 sm:p-5"
+              className="group flex w-full items-center gap-4 rounded-2xl border border-emas-300 bg-emas-50 p-4 text-left shadow-xs transition hover:bg-emas-100 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-emas-200 sm:p-5"
             >
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded bg-emas-500 text-korpri-950">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-emas-500 text-korpri-950">
                 <Ikon n="tabel" className="h-6 w-6" />
               </span>
               <span className="min-w-0 flex-1">

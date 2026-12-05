@@ -16,12 +16,12 @@ import { url, adaIsi } from '../../shared/materi.js';
 
 const BARU = <span className="sr-only"> (membuka tab baru)</span>;
 const FOKUS = 'focus:outline-hidden focus-visible:ring-4';
-const KARTU = `group flex rounded border border-slate-200 bg-white transition hover:border-slate-300 hover:bg-slate-50 ${FOKUS} focus-visible:ring-korpri-200`;
+const KARTU = `group flex rounded-xl border border-slate-200 bg-white transition hover:border-slate-300 hover:bg-slate-50 ${FOKUS} focus-visible:ring-korpri-200`;
 
 /** Tombol referensi: tampilannya mengikuti sumbernya (YouTube merah, Google Drive putih + logo). */
 function TombolSumber({ r }) {
   const { jenis, aksi } = r.info;
-  const dasar = `inline-flex min-h-[44px] items-center gap-2 rounded px-3.5 py-1 font-display text-sm font-bold transition ${FOKUS}`;
+  const dasar = `inline-flex min-h-[44px] items-center gap-2 rounded-full px-3.5 py-1 font-display text-sm font-bold transition ${FOKUS}`;
   if (jenis === 'youtube') {
     return <a href={r.url} target="_blank" rel="noopener noreferrer" className={`${dasar} bg-[#CC0000] text-white hover:bg-[#A80000] focus-visible:ring-red-200`}><IkonYouTube className="h-4 w-[1.4rem] shrink-0" putih />{aksi}{BARU}</a>;
   }
@@ -38,7 +38,7 @@ function KartuReferensi({ r }) {
   if (jenis === 'youtube' && idVideo) {
     return (
       <a href={r.url} target="_blank" rel="noopener noreferrer" className={`${KARTU} items-start gap-3 p-2.5`}>
-        <span className="relative aspect-video w-36 shrink-0 overflow-hidden rounded bg-[#0f0f0f] sm:w-44">
+        <span className="relative aspect-video w-36 shrink-0 overflow-hidden rounded-lg bg-[#0f0f0f] sm:w-44">
           {/* Gagal dimuat (offline/diblokir): sisakan kotak gelap + logo */}
           {thumb && <img src={`https://i.ytimg.com/vi_webp/${idVideo}/mqdefault.webp`} alt="" width="320" height="180" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setThumb(false)} className="absolute inset-0 h-full w-full object-cover" />}
           <span className="absolute inset-0 grid place-items-center"><IkonYouTube className="h-6 w-[2.1rem] opacity-90 transition group-hover:opacity-100" /></span>
@@ -51,11 +51,11 @@ function KartuReferensi({ r }) {
     );
   }
   const ikon = jenis === 'youtube' ? (
-    <span className="grid h-11 w-11 shrink-0 place-items-center rounded border border-slate-200 bg-white"><IkonYouTube className="h-5 w-7" /></span>
+    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-slate-200 bg-white"><IkonYouTube className="h-5 w-7" /></span>
   ) : jenis === 'drive' ? (
-    <span className="grid h-11 w-11 shrink-0 place-items-center rounded border border-slate-200 bg-white"><IkonDrive className="h-6 w-6" /></span>
+    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-slate-200 bg-white"><IkonDrive className="h-6 w-6" /></span>
   ) : (
-    <span className="grid h-11 w-11 shrink-0 place-items-center rounded bg-korpri-50 text-korpri-700"><Ikon n="luar" className="h-5 w-5" /></span>
+    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-korpri-50 text-korpri-700"><Ikon n="luar" className="h-5 w-5" /></span>
   );
   return (
     <a href={r.url} target="_blank" rel="noopener noreferrer" className={`${KARTU} min-h-[64px] items-center gap-3 px-3 py-2.5`}>
@@ -79,9 +79,9 @@ function NavKartu({ subtes, u, b, arah }) {
     <Link
       to={url.subbab(subtes.id, u.bab.id, u.sub.id)}
       rel={kanan ? 'next' : 'prev'}
-      className={`group flex min-h-[72px] min-w-0 items-center gap-3 rounded border border-slate-200 bg-white p-4 shadow-xs transition hover:border-korpri-300 hover:shadow ${kanan ? 'flex-row-reverse text-right sm:col-start-2' : ''}`}
+      className={`group flex min-h-[72px] min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xs transition hover:border-korpri-300 hover:shadow ${kanan ? 'flex-row-reverse text-right sm:col-start-2' : ''}`}
     >
-      <span className="grid h-10 w-10 shrink-0 place-items-center rounded bg-korpri-50 text-korpri-700 transition group-hover:bg-korpri-700 group-hover:text-white">
+      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-korpri-50 text-korpri-700 transition group-hover:bg-korpri-700 group-hover:text-white">
         <Ikon n={kanan ? 'panahKanan' : 'panahKiri'} className="h-5 w-5" />
       </span>
       <span className="min-w-0 flex-1">
@@ -142,14 +142,14 @@ function IsiSubbab({ s }) {
         {s.lambang && <p className="mt-2 text-sm text-slate-600">Lambang: <span className="font-semibold text-slate-800">{s.lambang}</span></p>}
         <div className="mt-4 flex flex-wrap gap-2">
           {poin && (
-            <button type="button" onClick={() => bukaKisi(subtes.id, { topik: poin.topik.id })} aria-haspopup="dialog" className="inline-flex min-h-[44px] items-center gap-1.5 rounded bg-white px-3 py-1 text-left text-sm font-semibold text-slate-700 ring-1 ring-slate-200 transition hover:bg-slate-50 hover:ring-slate-300 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400">
+            <button type="button" onClick={() => bukaKisi(subtes.id, { topik: poin.topik.id })} aria-haspopup="dialog" className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-white px-3 py-1 text-left text-sm font-semibold text-slate-700 ring-1 ring-slate-200 transition hover:bg-slate-50 hover:ring-slate-300 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400">
               <Ikon n="tabel" className="h-4 w-4 shrink-0 text-korpri-700" />
               <span>Kisi-kisi {subtes.kode}: {poin.tunggal ? b.judul : poin.topik.nama}</span>
             </button>
           )}
           {tombolCepat.map((r) => <TombolSumber key={r.url} r={r} />)}
           {nSoal > 0 && (
-            <Link to="#latihan" className="inline-flex min-h-[44px] items-center gap-1.5 rounded bg-emas-100 px-3 py-1 font-display text-sm font-bold text-emas-800 ring-1 ring-emas-200 hover:bg-emas-200">
+            <Link to="#latihan" className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-emas-100 px-3 py-1 font-display text-sm font-bold text-emas-800 ring-1 ring-emas-200 hover:bg-emas-200">
               <Ikon n="soal" className="h-4 w-4" /> {nSoal} latihan soal
             </Link>
           )}
@@ -159,11 +159,11 @@ function IsiSubbab({ s }) {
       {s.konten?.length ? (
         <div className="materi"><Bloks blocks={s.konten} judul={judul.peta} /></div>
       ) : !nSoal ? (
-        <div className="rounded border border-slate-200 bg-white px-4 py-5 sm:px-5">
+        <div className="rounded-xl border border-slate-200 bg-white px-4 py-5 sm:px-5">
           <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900"><Ikon n="buku" className="h-5 w-5 shrink-0 text-emas-700" /> Materi {s.judul} segera hadir</h2>
           <p className="mt-1 text-slate-700">Bagian ini belum memiliki rangkuman dan latihan soal.</p>
           {pertamaIsi && (
-            <Link to={url.subbab(subtes.id, pertamaIsi.bab.id, pertamaIsi.sub.id)} className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded bg-korpri-700 px-4 py-2 font-display text-sm font-bold text-white transition hover:bg-korpri-800 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-300">
+            <Link to={url.subbab(subtes.id, pertamaIsi.bab.id, pertamaIsi.sub.id)} className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-korpri-700 px-4 py-2 font-display text-sm font-bold text-white transition hover:bg-korpri-800 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-300">
               Buka materi yang tersedia: {pertamaIsi.sub.judul} <Ikon n="panahKanan" className="h-4 w-4" />
             </Link>
           )}
@@ -173,7 +173,7 @@ function IsiSubbab({ s }) {
       {referensi.length > 0 && (
         <section id="referensi" className="mt-12 focus:outline-hidden" tabIndex={-1} aria-labelledby="judul-referensi">
           <h2 id="judul-referensi" className="mb-4 flex items-center gap-3 text-xl font-extrabold tracking-tight text-korpri-900 sm:text-2xl">
-            <span className="h-6 w-1.5 shrink-0 rounded bg-emas-500" aria-hidden="true" />
+            <span className="h-6 w-1.5 shrink-0 rounded-full bg-emas-500" aria-hidden="true" />
             Referensi Materi
           </h2>
           <ul role="list" className="max-w-baca space-y-2">
