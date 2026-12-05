@@ -1,0 +1,45 @@
+// Isi SVG ikon, dipakai bersama: server (views/*.eta lewat server/helpers.js) dan klien React
+// (client/komponen/Ikon.jsx). Ikon garis memakai kanvas 24×24, stroke currentColor, tebal 2.
+export const PATH_IKON = {
+  panahKanan: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
+  panahKiri: '<path d="M19 12H5"/><path d="m11 6-6 6 6 6"/>',
+  chevron: '<path d="m9 6 6 6-6 6"/>',
+  chevronBawah: '<path d="m6 9 6 6 6-6"/>',
+  tabel: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M9 4v16"/>',
+  buku: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M8 7h7"/>',
+  daftar: '<path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/>',
+  // Isi halaman: baris teks berbeda panjang (daftar bagian), beda dengan ikon `daftar` (Daftar Materi)
+  isiHalaman: '<path d="M21 5H3"/><path d="M15 12H3"/><path d="M17 19H3"/>',
+  tutup: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  cek: '<path d="m5 12 5 5 9-10"/>',
+  ulang: '<path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/>',
+  silang: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  mata: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  mataTutup: '<path d="M3 3l18 18"/><path d="M10.6 5.1A10.6 10.6 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1"/><path d="M6.6 6.6A17.6 17.6 0 0 0 2 12s3.5 7 10 7a9.8 9.8 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/>',
+  penting: '<path d="M12 3 2 20h20z"/><path d="M12 10v4"/><path d="M12 17h.01"/>',
+  jam: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  keluar: '<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/>',
+  rumah: '<path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10"/>',
+  soal: '<path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 .9-1 1.7v.5"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="9"/>',
+  video: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>',
+  luar: '<path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M19 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"/>',
+  kalender: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/>',
+  unduh: '<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>',
+  gembok: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+  hp: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+  laptop: '<rect x="4" y="4" width="16" height="12" rx="1"/><path d="M2 20h20"/>',
+  lokasi: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+};
+
+// ---------- Ikon merek untuk tautan referensi (warna asli, bukan currentColor) ----------
+const BADAN_YOUTUBE = 'M27.4 3.1A3.5 3.5 0 0 0 24.9.6C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9Z';
+const SEGITIGA_YOUTUBE = 'M11.2 14.3 18.5 10 11.2 5.7Z';
+
+/** Isi ikon YouTube (viewBox 0 0 28 20). `putih`: badan putih + segitiga dilubangi, untuk di atas tombol merah. */
+export const isiYouTube = (putih = false) => (putih
+  ? `<path fill="#fff" fill-rule="evenodd" d="${BADAN_YOUTUBE}${SEGITIGA_YOUTUBE}"/>`
+  : `<path fill="#FF0000" d="${BADAN_YOUTUBE}"/><path fill="#fff" d="${SEGITIGA_YOUTUBE}"/>`);
+
+/** Isi ikon Google Drive, segitiga tiga warna (viewBox 0 0 87.3 78). */
+export const ISI_DRIVE = '<path fill="#0066da" d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8H0c0 1.55.4 3.1 1.2 4.5z"/><path fill="#00ac47" d="M43.65 25 29.9 1.2c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44A9.06 9.06 0 0 0 0 53h27.5z"/><path fill="#ea4335" d="M73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5H59.8l5.85 11.5z"/><path fill="#00832d" d="M43.65 25 57.4 1.2C56.05.4 54.5 0 52.9 0H34.4c-1.6 0-3.15.45-4.5 1.2z"/><path fill="#2684fc" d="M59.8 53H27.5L13.75 76.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z"/><path fill="#ffba00" d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3L43.65 25 59.8 53h27.45c0-1.55-.4-3.1-1.2-4.5z"/>';

@@ -1,9 +1,10 @@
 /* Sumber CSS situs. Di-build Tailwind v4 menjadi public/assets/css/app.css (npm run build / npm run dev). */
 @import "tailwindcss" source(none);
 
-/* File yang memuat nama kelas Tailwind */
+/* File yang memuat nama kelas Tailwind: aplikasi React, kode bersama, template server, skrip halaman masuk */
+@source "../../client";
+@source "../../shared";
 @source "../../views";
-@source "../../server";
 @source "../../public/assets/js";
 
 /* Layar pendek (laptop dengan zoom, HP mendatar): halaman masuk dipadatkan agar tetap muat satu layar */
@@ -285,7 +286,7 @@ dialog[open]::backdrop {
   animation: latar-in 0.18s ease-out;
 }
 
-/* Animasi tutup: kelas .menutup dipasang dialogBerriwayat() di app.js sebelum dialog ditutup.
+/* Animasi tutup: kelas .menutup dipasang komponen Dialog (client/komponen/Dialog.jsx) sebelum dialog ditutup.
    Keluar sedikit lebih cepat daripada masuk. */
 dialog.menutup {
   animation: dialog-out 0.15s ease-in forwards;
@@ -319,7 +320,7 @@ body:has(dialog[open]) {
   overflow: hidden;
 }
 
-/* ---------- Isi halaman (partials/isi-halaman.eta): tombol mengambang kanan bawah + panel di atasnya ---------- */
+/* ---------- Isi halaman (client/komponen/IsiHalaman.jsx): tombol mengambang kanan bawah + panel di atasnya ---------- */
 .tombol-isi {
   bottom: max(1.25rem, env(safe-area-inset-bottom));
 }
@@ -352,8 +353,8 @@ body:has(.tombol-isi) #site-footer {
   padding-bottom: 4.5rem;
 }
 
-/* ---------- Daftar yang bisa dibuka-tutup: poin kisi-kisi (partials/kisi-subtes.eta)
-   serta poin & bab di Daftar Materi (partials/toc.eta) ---------- */
+/* ---------- Daftar yang bisa dibuka-tutup: poin kisi-kisi (KisiDialog.jsx → KisiSubtes)
+   serta poin & bab di Daftar Materi (Toc.jsx) ---------- */
 :is(details.kisi-poin, details.toc-poin, details.toc-bab) > summary {
   list-style: none;
 }
@@ -379,14 +380,18 @@ body:has(.tombol-isi) #site-footer {
     block-size: auto;
   }
 
-  /* Dibuka otomatis (poin kisi-kisi dari chip di subbab, bab yang diingat di daftar materi): tanpa animasi */
-  :is(details.kisi-poin, details.toc-poin, details.toc-bab).langsung::details-content {
+  /* Tanpa animasi: saudara di atas menu yang diklik (.langsung), dan buka-tutup otomatis saat pindah
+     subbab (seluruh daftar diberi .toc-langsung sebentar) supaya posisi menu aktif bisa langsung diukur */
+  :is(details.kisi-poin, details.toc-poin, details.toc-bab).langsung::details-content,
+  .toc-langsung :is(details.toc-poin, details.toc-bab)::details-content {
     transition: none;
   }
 }
 
-/* ---------- Kartu bab di ringkasan: disorot saat dituju lewat #bab-<id> ---------- */
-.kartu-bab:target {
+/* ---------- Kartu bab di ringkasan: disorot saat dituju lewat #bab-<id> ----------
+   :target hanya berlaku saat halaman dimuat penuh; pindah di dalam aplikasi memakai kelas .disorot
+   (dipasang PengelolaGulir.jsx). */
+.kartu-bab:is(:target, .disorot) {
   animation: sorot-bab 1.6s ease-out;
 }
 
@@ -394,6 +399,30 @@ body:has(.tombol-isi) #site-footer {
   0%,
   70% { box-shadow: 0 0 0 4px var(--color-emas-300); }
   100% { box-shadow: 0 0 0 4px transparent; }
+}
+
+/* ---------- Bilah muat: tampil di atas layar selama halaman berikutnya diambil (Akar.jsx) ---------- */
+.bilah-muat {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  height: 3px;
+  background-color: var(--color-emas-500);
+  transform: scaleX(0);
+  transform-origin: left;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease-out;
+}
+
+.bilah-muat.aktif {
+  opacity: 1;
+  animation: bilah-muat 6s cubic-bezier(0.1, 0.6, 0.2, 1) forwards;
+}
+
+@keyframes bilah-muat {
+  from { transform: scaleX(0.08); }
+  to { transform: scaleX(0.92); }
 }
 
 /* ---------- Pilihan jawaban ---------- */

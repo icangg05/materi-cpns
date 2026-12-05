@@ -1,2 +1,0 @@
-<%/* Daftar blok konten. it.blocks = array blok, it.ctx = konteks id judul (petaJudul di server/helpers.js) */%>
-<% for (const b of it.blocks || []) { %><%~ include('./blok', { b }) %><% } %>

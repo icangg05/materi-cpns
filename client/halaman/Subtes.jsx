@@ -1,0 +1,447 @@
+// Tata letak halaman subtes (ringkasan & subbab): header, pita, sidebar daftar materi, drawer seluler.
+// Tata letak ini tetap terpasang selama berpindah subbab, jadi daftar materi tidak melompat dan
+// keadaan buka-tutupnya terjaga; hanya isi di kanan (Outlet) yang berganti.
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
+import { Link, Navigate, Outlet, useLocation, useNavigate, useOutletContext, useParams } from 'react-router';
+import { Ikon } from '../komponen/Ikon.jsx';
+import { Header, Footer, Pita, LewatiKonten } from '../komponen/Bingkai.jsx';
+import { Toc } from '../komponen/Toc.jsx';
+import { Dialog, useDialog } from '../komponen/Dialog.jsx';
+import { KisiSubtes } from '../komponen/KisiDialog.jsx';
+import { useAwal } from '../data.js';
+import { useJudul, SITUS } from '../lib/halaman.js';
+import { bacaSesi, tulisSesi } from '../lib/penyimpanan.js';
+import { html } from '../lib/teks.js';
+import { url, aksen, adaIsi, jumlahSoal, strukturKisi, statsMateri } from '../../shared/materi.js';
+
+const KUNCI_TOC = 'cpns2026.toc'; // { buka: {idBab | "poin:<id>": bool}, gulir: {sidebar|drawer: {atas}} }
+
+/** Kunci menu daftar materi: anggota tingkat atas, dan untuk bab di dalam poin: induk + saudaranya. */
+function keluargaToc(struktur) {
+  const atas = [];
+  const anak = new Map();
+  const grup = (k, daftar) => {
+    atas.push(k);
+    const ids = daftar.map((e) => e.bab.id);
+    for (const id of ids) anak.set(id, { induk: k, saudara: ids });
+  };
+  for (const p of struktur.poin) {
+    if (p.tunggal) atas.push(p.bab[0].bab.id);
+    else if (p.bab.length) grup(`poin:${p.topik.id}`, p.bab);
+  }
+  if (struktur.lain.length) grup('poin:lain', struktur.lain);
+  return {
+    induk: (k) => anak.get(k)?.induk || '',
+    saudara: (k) => (anak.get(k)?.saudara || atas).filter((x) => x !== k),
+  };
+}
+
+export default function SubtesLayout() {
+  const { id } = useParams();
+  const { kisi } = useAwal();
+  const location = useLocation();
+  // /subtes/TWK → /subtes/twk
+  if (id !== id.toLowerCase()) {
+    return <Navigate replace to={location.pathname.replace(id, id.toLowerCase()) + location.search + location.hash} />;
+  }
+  const subtes = kisi.subtes.find((s) => s.id === id);
+  if (!subtes) return <SubtesTidakAda />;
+  return <TataLetakSubtes key={subtes.id} subtes={subtes} />;
+}
+
+function SubtesTidakAda() {
+  const { kisi } = useAwal();
+  useJudul(`Subtes tidak ditemukan | ${SITUS}`);
+  return (
+    <div className="flex min-h-screen flex-col">
+      <Header />
+      <main className="flex-1 px-4 py-10 sm:px-6 sm:py-16">
+        <div className="mx-auto max-w-xl rounded border border-slate-200 bg-white p-8 text-center shadow-xs">
+          <h1 tabIndex={-1} className="text-2xl font-extrabold text-korpri-900 focus:outline-hidden">Subtes tidak ditemukan</h1>
+          <p className="mt-2 text-slate-700">Pilih salah satu subtes berikut:</p>
+          <div className="mt-6 grid gap-3 sm:grid-cols-3">
+            {kisi.subtes.map((s) => (
+              <Link key={s.id} to={url.subtes(s.id)} className={`inline-flex min-h-[48px] items-center justify-center rounded px-4 font-display font-bold ${aksen(s.id).tombol}`}>{s.kode}</Link>
+            ))}
+          </div>
+          <Link to="/" className="mt-6 inline-block text-sm font-semibold text-korpri-700 hover:underline">Kembali ke beranda</Link>
+        </div>
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+function TataLetakSubtes({ subtes }) {
+  const { materi } = useAwal();
+  const params = useParams();
+  const m = materi[subtes.id];
+  const gagal = Boolean(m?.gagal);
+  const struktur = useMemo(() => strukturKisi(subtes, m), [subtes, m]);
+  const keluarga = useMemo(() => keluargaToc(struktur), [struktur]);
+  // Urutan datar semua subbab mengikuti kisi-kisi (navigasi Sebelumnya/Berikutnya)
+  const urutan = useMemo(() => struktur.urutan.flatMap((e) => (e.bab.subbab || []).map((sub) => ({ bab: e.bab, sub }))), [struktur]);
+  const pertamaIsi = urutan.find((u) => adaIsi(u.sub)) || null;
+  const adaBab = struktur.urutan.length > 0;
+
+  // Halaman yang sedang tampil menurut alamat (dicocokkan dengan kerangka materi)
+  const b = params.bab ? (m?.bab || []).find((x) => x.id === params.bab) : null;
+  const s = b && params.sub ? (b.subbab || []).find((x) => x.id === params.sub) : null;
+  const tidakDitemukan = Boolean(params.bab) && (params.sub ? !s : !b);
+  const aktifKey = s ? `${b.id}/${s.id}` : 'ringkasan';
+  const poin = s ? struktur.info(b)?.poin || null : null;
+  const kisiTopik = poin?.topik.id || '';
+
+  // ---- Daftar materi: akordeon, diingat selama tab terbuka ----
+  const toc = useRef(null);
+  if (!toc.current) {
+    const t = bacaSesi(KUNCI_TOC);
+    toc.current = { buka: t.buka || {}, gulir: t.gulir || {} };
+  }
+  const [buka, setBuka] = useState(toc.current.buka);
+  const [langsung, setLangsung] = useState(true);
+  const [aktifLalu, setAktifLalu] = useState(null);
+  if (aktifKey !== aktifLalu) {
+    // Poin & bab yang sedang dibaca dibuka (saudaranya ditutup), tanpa animasi
+    setAktifLalu(aktifKey);
+    const babAktif = s ? b.id : '';
+    if (babAktif) {
+      const baru = { ...buka };
+      for (const k of [keluarga.induk(babAktif), babAktif].filter(Boolean)) {
+        baru[k] = true;
+        for (const x of keluarga.saudara(k)) baru[x] = false;
+      }
+      setBuka(baru);
+    }
+    setLangsung(true);
+  }
+  useEffect(() => {
+    if (!langsung) return;
+    const r = requestAnimationFrame(() => setLangsung(false));
+    return () => cancelAnimationFrame(r);
+  }, [langsung]);
+  const simpanToc = () => tulisSesi(KUNCI_TOC, toc.current);
+  useEffect(() => {
+    toc.current.buka = buka;
+    simpanToc();
+  }, [buka]);
+  useEffect(() => {
+    addEventListener('pagehide', simpanToc);
+    return () => removeEventListener('pagehide', simpanToc);
+  }, []);
+
+  function ubahToc(k, summary) {
+    if (buka[k]) {
+      setBuka({ ...buka, [k]: false });
+      return;
+    }
+    // Saudara di atas ditutup seketika dan daftar digulir balik, supaya menu yang diklik tidak
+    // melompat dari bawah kursor; saudara di bawahnya menutup dengan animasi biasa
+    const baru = { ...buka, [k]: true };
+    const w = summary.closest('[data-toc-gulir]');
+    const atas = summary.getBoundingClientRect().top;
+    const instan = [];
+    for (const x of keluarga.saudara(k)) {
+      if (!buka[x]) continue;
+      baru[x] = false;
+      const el = w?.querySelector(`details[data-toc="${CSS.escape(x)}"]`);
+      if (el && el.compareDocumentPosition(summary) & Node.DOCUMENT_POSITION_FOLLOWING) {
+        el.classList.add('langsung');
+        instan.push(el);
+      }
+    }
+    flushSync(() => setBuka(baru));
+    if (w) w.scrollTop += summary.getBoundingClientRect().top - atas;
+    requestAnimationFrame(() => instan.forEach((el) => el.classList.remove('langsung')));
+  }
+
+  // ---- Posisi gulir daftar materi ----
+  // Menu aktif yang tidak terlihat (baru membuka halaman, atau pindah lewat tombol Berikutnya)
+  // digulir sampai berada di sepertiga atas wadahnya. Drawer yang tertutup diatur saat dibuka.
+  const sidebar = useRef(null);
+  const isiDrawer = useRef(null);
+  const posisikan = (w, pulihkan) => {
+    if (!w || !w.getClientRects().length) return;
+    const nama = w.dataset.tocGulir;
+    if (pulihkan) w.scrollTop = toc.current.gulir[nama]?.atas || 0;
+    const aktif = w.querySelector('a[aria-current="page"]');
+    if (aktif) {
+      const t = aktif.getBoundingClientRect().top - w.getBoundingClientRect().top;
+      if (t < 0 || t + aktif.offsetHeight > w.clientHeight) w.scrollTop += t - w.clientHeight / 3;
+    }
+    toc.current.gulir[nama] = { atas: w.scrollTop };
+  };
+  const pertama = useRef(true);
+  useLayoutEffect(() => {
+    posisikan(sidebar.current, pertama.current);
+    pertama.current = false;
+  }, [aktifKey]);
+  const catatGulir = (e) => {
+    const w = e.currentTarget;
+    if (w.getClientRects().length) toc.current.gulir[w.dataset.tocGulir] = { atas: w.scrollTop };
+  };
+
+  // ---- Drawer daftar materi (seluler) ----
+  const drawer = useDialog('drawer');
+  const tutupDrawer = useRef(drawer.tutup);
+  tutupDrawer.current = drawer.tutup;
+  useEffect(() => {
+    // Tutup otomatis jika layar melebar ke mode desktop
+    const mq = matchMedia('(min-width: 1024px)');
+    const saatUbah = (e) => e.matches && tutupDrawer.current();
+    mq.addEventListener('change', saatUbah);
+    return () => mq.removeEventListener('change', saatUbah);
+  }, []);
+
+  const konteks = { subtes, materi: m, gagal, struktur, urutan, pertamaIsi, adaBab, b, s, poin, tidakDitemukan };
+  const tocProps = { subtes, struktur, aktifKey, buka, onUbah: ubahToc, langsung };
+  const jejak = s ? [{ label: b.judul, href: url.bab(subtes.id, b.id) }, { label: s.judul }] : [];
+
+  return (
+    <div className="min-h-screen">
+      <LewatiKonten ke="isi" />
+      {/* Di HP, "Daftar Materi" ada di header yang menempel, jadi selalu terjangkau saat membaca */}
+      <Header aktif={subtes.id} kisiSubtes={subtes.id} kisiTopik={kisiTopik} onDaftar={adaBab ? () => drawer.buka() : undefined} />
+      <main>
+        <Pita subtes={subtes} adaBab={adaBab} jejak={jejak} kisiTopik={kisiTopik} />
+        <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:py-10">
+          <div className={adaBab ? 'lg:grid lg:grid-cols-[15.5rem_minmax(0,1fr)] lg:gap-10' : ''}>
+            {adaBab && (
+              <aside className="hidden lg:block" aria-label="Daftar materi">
+                <div ref={sidebar} data-toc-gulir="sidebar" onScroll={catatGulir} className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto overscroll-contain pb-6 pr-1">
+                  <Toc {...tocProps} />
+                </div>
+              </aside>
+            )}
+            <div id="isi" className="min-w-0 focus:outline-hidden" tabIndex={-1}>
+              <Outlet context={konteks} />
+            </div>
+          </div>
+        </div>
+      </main>
+      <Footer />
+      {adaBab && (
+        <Dialog
+          terbuka={drawer.terbuka}
+          onTutup={drawer.tutup}
+          onBuka={() => posisikan(isiDrawer.current, true)}
+          latar
+          labelledBy="drawer-judul"
+          className="drawer m-0 h-[100dvh] max-h-[100dvh] w-[min(88vw,22rem)] max-w-none overflow-hidden bg-white p-0 text-slate-800 shadow-2xl"
+        >
+          <div className="flex h-full flex-col">
+            <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3">
+              <p id="drawer-judul" className="font-display text-base font-extrabold text-korpri-900">Daftar Materi</p>
+              <button type="button" onClick={drawer.tutup} className="grid h-11 w-11 place-items-center rounded text-slate-600 hover:bg-slate-100 hover:text-slate-800 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400" aria-label="Tutup daftar materi">
+                <Ikon n="tutup" />
+              </button>
+            </div>
+            <div ref={isiDrawer} data-toc-gulir="drawer" onScroll={catatGulir} className="flex-1 overflow-y-auto overscroll-contain p-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+              <Toc {...tocProps} />
+            </div>
+          </div>
+        </Dialog>
+      )}
+    </div>
+  );
+}
+
+/** Data tata letak subtes untuk halaman di dalamnya (ringkasan, subbab). */
+export const useSubtes = () => useOutletContext();
+
+/** Pesan "materi gagal dimuat" untuk subtes yang file materinya rusak. */
+function MateriGagal() {
+  return (
+    <div className="max-w-xl rounded border border-red-200 bg-red-50 p-5 text-red-900 sm:p-6" role="alert">
+      <h1 tabIndex={-1} className="flex items-center gap-2 text-lg font-bold focus:outline-hidden"><Ikon n="penting" className="h-5 w-5 shrink-0" /> Materi gagal dimuat</h1>
+      <p className="mt-1">File materinya rusak atau tidak ditemukan di server, jadi tidak bisa ditampilkan. File materinya perlu diperiksa.</p>
+      <Link to="/" className="mt-4 inline-flex min-h-[44px] items-center rounded text-sm font-semibold text-red-800 underline-offset-4 hover:underline">Ke beranda</Link>
+    </div>
+  );
+}
+
+/**
+ * Ringkasan subtes: bagian per poin kisi-kisi (nomor, nama, perkiraan soal, bentuk soal), lalu kartu
+ * bab di bawahnya. Bila satu poin berisi beberapa bab (4 konsensus → Pancasila, UUD 1945, ...),
+ * kartu-kartunya tergantung pada garis cabang dari ubin nomor poin.
+ */
+export function Ringkasan() {
+  const { subtes, materi, gagal, struktur, pertamaIsi, adaBab, tidakDitemukan } = useSubtes();
+  const { kisi, materi: semua } = useAwal();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const a = aksen(subtes.id);
+  useJudul(`${subtes.kode} | ${subtes.nama} · ${SITUS}`);
+
+  // Alamat lama: subtes.html?id=twk#<bab>/<subbab> dialihkan server ke /subtes/twk#<bab>/<subbab>
+  useEffect(() => {
+    if (!location.hash || tidakDitemukan) return;
+    let h = '';
+    try {
+      h = decodeURIComponent(location.hash.slice(1));
+    } catch {
+      return;
+    }
+    const [babId, subId] = h.split('/');
+    if (h === 'ringkasan') navigate(location.pathname, { replace: true });
+    else if (babId && subId) navigate(url.subbab(subtes.id, babId, subId), { replace: true });
+    else if (babId && !document.getElementById(babId) && document.getElementById(`bab-${babId}`)) navigate(`#bab-${babId}`, { replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  if (gagal) return <MateriGagal />;
+
+  const st = statsMateri(materi);
+  // Dihitung per poin kisi-kisi, bukan per subbab: "22 dari 22 materi" terbaca lengkap padahal
+  // ada poin yang belum punya materi sama sekali
+  const poinTerisi = struktur.poin.filter((p) => p.bab.length).length;
+  const statistik = [
+    `${poinTerisi} dari ${struktur.poin.length} poin kisi-kisi terisi`,
+    st.tersedia < st.subbab ? `${st.tersedia} dari ${st.subbab} subbab tersedia` : `${st.subbab} subbab`,
+    st.soal ? `${st.soal} latihan soal` : '',
+  ].filter(Boolean).join(' · ');
+  // Subtes yang belum punya materi menawarkan subtes lain yang sudah berisi, supaya tidak buntu
+  const subtesLain = adaBab ? [] : kisi.subtes.filter((x) => x.id !== subtes.id && (semua[x.id]?.bab || []).length);
+
+  const kartuBab = ({ bab: b, poin }) => (
+    // Poin tunggal: judul poin sudah menjadi judul materinya, jadi kartu langsung dibuka deskripsi
+    <section key={b.id} id={`bab-${b.id}`} className="kartu-bab scroll-mt-24 overflow-hidden rounded border border-slate-200 bg-white shadow-xs transition" aria-labelledby={poin?.tunggal ? `judul-poin-${poin.topik.id}` : `judul-bab-${b.id}`}>
+      {poin?.tunggal ? (
+        b.deskripsi && <p className="border-b border-slate-100 px-4 py-3.5 text-[13.5px] text-slate-700 sm:px-5" dangerouslySetInnerHTML={html(b.deskripsi)} />
+      ) : (
+        <div className="border-b border-slate-100 px-4 py-3.5 sm:px-5">
+          <h3 id={`judul-bab-${b.id}`} className="text-lg font-bold leading-7 text-slate-900">{b.judul}</h3>
+          {b.deskripsi && <p className="mt-0.5 text-[13.5px] text-slate-700" dangerouslySetInnerHTML={html(b.deskripsi)} />}
+        </div>
+      )}
+      <ul role="list" className="divide-y divide-slate-100">
+        {(b.subbab || []).map((s) => {
+          const isi = adaIsi(s);
+          const nSoal = jumlahSoal(s);
+          return (
+            <li key={s.id}>
+              <Link to={url.subbab(subtes.id, b.id, s.id)} className={`flex min-h-[56px] items-center gap-3 px-4 py-2.5 transition hover:bg-slate-50 sm:px-5 ${isi ? '' : 'bg-slate-50/60'}`}>
+                <div className="min-w-0 flex-1">
+                  <p className={`font-semibold ${isi ? 'text-slate-900' : 'text-slate-600'}`}>{s.judul}</p>
+                  {s.subjudul && <p className="line-clamp-2 text-sm leading-snug text-slate-600">{s.subjudul}</p>}
+                </div>
+                {!isi ? (
+                  <span className="shrink-0 text-xs text-slate-600">Segera hadir</span>
+                ) : (
+                  <>
+                    {nSoal > 0 && <span className="shrink-0 text-xs tabular-nums text-slate-600">{nSoal} soal</span>}
+                    <Ikon n="chevron" className="h-4 w-4 shrink-0 text-slate-500" />
+                  </>
+                )}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+
+  return (
+    <>
+      {tidakDitemukan && (
+        <p className="mb-5 flex items-center gap-2 rounded border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900" role="status">
+          <Ikon n="info" className="h-5 w-5 shrink-0" /> Bagian yang dicari tidak ditemukan. Berikut ringkasan materi {subtes.kode}.
+        </p>
+      )}
+      <header className="mb-8">
+        <h1 className="text-[1.575rem] font-extrabold leading-tight tracking-tight text-korpri-900 focus:outline-hidden sm:text-4xl/9" tabIndex={-1}>Materi {subtes.kode}</h1>
+        <p className="mt-2 max-w-baca leading-relaxed text-slate-700">{subtes.deskripsi}</p>
+        {adaBab && <p className="mt-3 text-sm leading-relaxed text-slate-600">{statistik}</p>}
+        {pertamaIsi && (
+          <Link to={url.subbab(subtes.id, pertamaIsi.bab.id, pertamaIsi.sub.id)} className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded bg-korpri-700 px-4 py-2 font-display text-sm font-bold text-white transition hover:bg-korpri-800 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-300">
+            <span>Mulai dari {pertamaIsi.bab.judul}: {pertamaIsi.sub.judul}</span>
+            <Ikon n="panahKanan" className="h-4 w-4 shrink-0" />
+          </Link>
+        )}
+      </header>
+      {adaBab ? (
+        <div className="space-y-10">
+          {struktur.poin.map((p) => {
+            const t = p.topik;
+            const ada = p.bab.length > 0;
+            const cabang = ada && !p.tunggal;
+            // Poin tunggal memakai ejaan judul babnya ("Bela Negara"), sama dengan daftar materi
+            const nama = p.tunggal ? p.bab[0].bab.judul : t.nama;
+            return (
+              <section key={t.id} id={`poin-${t.id}`} className="scroll-mt-24" aria-labelledby={`judul-poin-${t.id}`}>
+                <div className="relative flex items-start gap-3">
+                  {/* Batang garis cabang: turun dari bawah ubin nomor ke kartu bab pertama */}
+                  {cabang && <span className="absolute -bottom-4 left-[15px] top-8 w-0.5 bg-korpri-200" aria-hidden="true" />}
+                  <span className={`grid h-8 w-8 shrink-0 place-items-center rounded font-display font-extrabold tabular-nums ${ada ? 'bg-korpri-700 text-emas-300' : 'bg-slate-200 text-slate-600'}`} aria-hidden="true">{p.no}</span>
+                  <div className="min-w-0 flex-1">
+                    <h2 id={`judul-poin-${t.id}`} className={`text-xl font-extrabold leading-8 tracking-tight ${ada ? 'text-korpri-900' : 'text-slate-700'}`}>
+                      <span className="sr-only">Poin {p.no} kisi-kisi: </span>{nama}
+                    </h2>
+                    <p className="text-sm leading-snug text-slate-600">
+                      <span className={`font-semibold ${a.teks}`}>±{t.jumlah} soal di ujian</span> · Bentuk soal: {t.bentuk.join('; ')}
+                    </p>
+                  </div>
+                  {!ada && <span className="mt-1 shrink-0 rounded bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">Segera hadir</span>}
+                </div>
+                {cabang ? (
+                  <div className="mt-4 space-y-4">
+                    {p.bab.map((e) => (
+                      // Tiap kartu: siku ke judul bab; batang lanjut ke kartu berikutnya kecuali kartu terakhir
+                      <div key={e.bab.id} className="group/cabang relative pl-7 sm:pl-11">
+                        <span className="absolute -bottom-4 left-[15px] top-0 w-0.5 bg-korpri-200 group-last/cabang:hidden" aria-hidden="true" />
+                        <span className="absolute left-[15px] top-0 h-[29px] w-[14px] rounded-bl-md border-b-2 border-l-2 border-korpri-200 sm:w-[30px]" aria-hidden="true" />
+                        {kartuBab(e)}
+                      </div>
+                    ))}
+                  </div>
+                ) : ada ? (
+                  <div className="mt-4 space-y-4 sm:ml-11">{p.bab.map(kartuBab)}</div>
+                ) : null}
+              </section>
+            );
+          })}
+          {struktur.lain.length > 0 && (
+            <section aria-labelledby="judul-poin-lain">
+              <h2 id="judul-poin-lain" className="text-xl font-extrabold leading-8 tracking-tight text-korpri-900">Materi lainnya</h2>
+              <div className="mt-4 space-y-4">{struktur.lain.map(kartuBab)}</div>
+            </section>
+          )}
+        </div>
+      ) : (
+        <div className="space-y-6">
+          <section aria-labelledby="judul-kosong">
+            <div className="rounded border border-slate-200 bg-white px-4 py-4 sm:px-5">
+              <h2 id="judul-kosong" className="flex items-center gap-2 text-lg font-bold text-slate-900">
+                <Ikon n="buku" className="h-5 w-5 shrink-0 text-emas-700" /> Materi {subtes.kode} sedang disiapkan
+              </h2>
+              <p className="mt-1 text-slate-700">Rangkuman dan latihan soal ditambahkan bertahap. Sementara itu, ini cakupan kisi-kisinya:</p>
+              {subtesLain.length > 0 && (
+                <>
+                  <p className="mt-4 text-sm font-semibold text-slate-800">Materi yang sudah bisa dipelajari:</p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {subtesLain.map((x) => (
+                      <Link key={x.id} to={url.subtes(x.id)} className="inline-flex min-h-[44px] items-center gap-2 rounded bg-korpri-700 px-4 py-2 font-display text-sm font-bold text-white transition hover:bg-korpri-800 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-300">
+                        {x.kode}: {x.nama} <Ikon n="panahKanan" className="h-4 w-4 shrink-0" />
+                      </Link>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+            <div className="mt-4">
+              <KisiSubtes subtes={subtes} materi={materi} />
+            </div>
+          </section>
+        </div>
+      )}
+    </>
+  );
+}
+
+/** /subtes/:id/:bab → bagian bab itu di ringkasan (#bab-<id>); bab yang tidak ada → ringkasan + pemberitahuan. */
+export function BabAlih() {
+  const { subtes, b } = useSubtes();
+  if (b) return <Navigate replace to={url.bab(subtes.id, b.id)} />;
+  return <Ringkasan />;
+}

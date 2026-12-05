@@ -1,8 +1,7 @@
 <%
-  // Halaman galat: 404 (alamat/subtes tidak ada) dan 500 (materi gagal dimuat).
+  // Halaman galat server (500). Galat di dalam aplikasi (404, materi gagal dimuat) ditampilkan React.
   layout('./layout', { kelasBody: 'flex min-h-screen flex-col bg-slate-50 font-sans text-[15.3px] text-slate-800 antialiased' });
 %>
-<% if (it.pengguna) { %><%~ include('./partials/header', { aktif: '' }) %><% } %>
 <main class="flex-1 px-4 py-10 sm:px-6 sm:py-16">
 <% if (it.kode === 500) { %>
   <div class="mx-auto max-w-xl rounded border border-red-200 bg-red-50 p-5 text-red-900 sm:p-6" role="alert">
@@ -23,15 +22,7 @@
   <div class="mx-auto max-w-xl rounded border border-slate-200 bg-white p-8 text-center shadow-xs">
     <h1 class="text-2xl font-extrabold text-korpri-900"><%= it.judulGalat %></h1>
     <p class="mt-2 text-slate-700"><%= it.pesan %></p>
-<% if (it.pilihan) { %>
-    <div class="mt-6 grid gap-3 sm:grid-cols-3">
-<%   for (const s of it.pilihan) { %>
-      <a href="<%= h.url.subtes(s.id) %>" class="inline-flex min-h-[48px] items-center justify-center rounded px-4 font-display font-bold <%= h.aksen(s.id).tombol %>"><%= s.kode %></a>
-<%   } %>
-    </div>
-<% } %>
     <a href="/" class="mt-6 inline-block text-sm font-semibold text-korpri-700 hover:underline">Kembali ke beranda</a>
   </div>
 <% } %>
 </main>
-<% if (it.pengguna) { %><%~ include('./partials/footer') %><% } %>

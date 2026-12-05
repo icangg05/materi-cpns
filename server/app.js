@@ -6,9 +6,9 @@ import helmet from 'helmet';
 import { ROOT, HTTPS, SITUS, VERSI_ASET } from './config.js';
 import * as auth from './auth.js';
 import { kenali, MINTA_HINT } from './perangkat.js';
-import * as halaman from './halaman.js';
+import * as api from './api.js';
 import { render } from './views.js';
-import { url } from './helpers.js';
+import { url } from '../shared/materi.js';
 
 const app = express();
 app.disable('x-powered-by');
@@ -51,7 +51,7 @@ app.use(express.static(path.join(ROOT, 'public'), { index: false, redirect: fals
 // ---------- Alamat lama (situs statis) ----------
 app.get('/index.html', (req, res) => res.redirect(301, '/'));
 app.get('/subtes.html', (req, res) => {
-  // Hash (#bab/subbab) ikut terbawa browser; public/assets/js/app.js memindahkannya ke alamat baru
+  // Hash (#bab/subbab) ikut terbawa browser; halaman ringkasan (client/) memindahkannya ke alamat baru
   const id = String(req.query.id || '').toLowerCase();
   res.redirect(301, /^[a-z0-9-]+$/.test(id) ? url.subtes(id) : '/');
 });
@@ -184,7 +184,7 @@ function alamatMasuk(alasan, lanjut) {
   return s ? `/masuk?${s}` : '/masuk';
 }
 
-// Dicek berkala oleh public/assets/js/app.js: halaman yang masih terbuka di perangkat yang
+// Dicek berkala oleh aplikasi (client/lib/sesi.js): halaman yang masih terbuka di perangkat yang
 // digantikan langsung pindah ke halaman masuk, tanpa menunggu pengguna berpindah halaman.
 app.get('/sesi', async (req, res) => {
   res.set('Cache-Control', 'no-store');
@@ -193,8 +193,12 @@ app.get('/sesi', async (req, res) => {
 });
 
 // Riwayat masuk semua akun. Sengaja bisa dibuka tanpa masuk (pengganti halaman admin); isinya hanya
-// waktu, nama perangkat, dan kota perkiraan, tanpa alamat IP.
-app.get('/info-login', halaman.infoLogin);
+// waktu, nama perangkat, dan kota perkiraan, tanpa alamat IP. Halamannya bagian dari aplikasi React.
+app.get('/info-login', (req, res) => {
+  res.set('Cache-Control', 'no-cache');
+  api.kerangka(res, { latar: 'batik' });
+});
+app.get('/data/info-login', api.infoLogin);
 
 // ---------- Gerbang: semua halaman di bawah ini hanya untuk pengguna yang sudah masuk ----------
 app.use(async (req, res, next) => {
@@ -205,21 +209,29 @@ app.use(async (req, res, next) => {
     res.set('Cache-Control', 'private, no-cache');
     return next();
   }
+  // Permintaan data dari aplikasi: jawab 401, aplikasi sendiri yang pindah ke halaman masuk
+  if (req.path.startsWith('/data/')) return res.status(401).json({ ok: false, ...(alasan ? { alasan } : {}) });
   if (req.method !== 'GET' && req.method !== 'HEAD') return res.status(401).send('Silakan masuk dulu.');
   res.redirect(302, alamatMasuk(alasan, req.originalUrl));
 });
 
-// ---------- Halaman ----------
+// ---------- Data untuk aplikasi React ----------
+app.get('/data/awal', api.awal);
+app.get('/data/subbab/:id/:bab/:sub', api.subbab);
+app.use('/data', (req, res) => res.status(404).json({ pesan: 'Data tidak ditemukan.' }));
+
+// ---------- Halaman (kerangka SPA; isinya dirender client/main.jsx) ----------
 const kecil = (req, res, next) => {
   // /subtes/TWK → /subtes/twk
   if (req.params.id !== req.params.id.toLowerCase()) return res.redirect(301, req.originalUrl.replace(req.params.id, req.params.id.toLowerCase()));
   next();
 };
+const halaman = (req, res) => api.kerangka(res);
 
-app.get('/', halaman.beranda);
-app.get('/subtes/:id', kecil, (req, res) => halaman.ringkasan(req, res));
-app.get('/subtes/:id/:bab', kecil, halaman.bab);
-app.get('/subtes/:id/:bab/:sub', kecil, halaman.subbab);
+app.get('/', halaman);
+app.get('/subtes/:id', kecil, halaman);
+app.get('/subtes/:id/:bab', kecil, halaman);
+app.get('/subtes/:id/:bab/:sub', kecil, halaman);
 
 // Gambar materi: ikut dilindungi sesi, di-cache di browser saja
 app.get('/materi/gambar/*jalur', (req, res, next) => {
@@ -230,14 +242,18 @@ app.get('/materi/gambar/*jalur', (req, res, next) => {
   }, (err) => err && next(err.status === 404 || err.code === 'ENOENT' ? undefined : err));
 });
 
-app.use(halaman.tidakDitemukan);
+// Alamat lain: kerangka dengan status 404; aplikasi menampilkan "Halaman tidak ditemukan"
+app.use((req, res) => {
+  if (req.method === 'GET' && req.accepts('html')) return api.kerangka(res, { status: 404 });
+  res.status(404).type('text').send('Tidak ditemukan.');
+});
 
 // eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {
   if (err.status === 413 || err.status === 400) return res.status(err.status).send(err.message);
   console.error(err);
   try {
-    halaman.galat(err, req, res);
+    api.galat(err, req, res);
   } catch (e) {
     console.error(e);
     res.status(500).type('text').send('Terjadi kesalahan.');

@@ -2,7 +2,7 @@
 
 Situs privat berisi kisi-kisi dan rangkuman materi SKD CPNS 2026 (TWK, TIU, TKP) beserta latihan soal.
 
-Stack: **Express 5** + template **Eta** (dirender di server) + **Tailwind CSS v4** (di-build), sedikit JS vanilla untuk interaksi. Data materi tetap di file JSON (`materi/`). Semua halaman, data, dan gambar materi hanya bisa dibuka setelah masuk.
+Stack: aplikasi satu halaman (SPA) **React 19** + **React Router 8** (di-build dengan **Vite**), **Express 5** sebagai API dan penyaji halaman, **Tailwind CSS v4** (di-build). Pindah halaman, membuka modal, dan mengerjakan soal tidak memuat ulang halaman. Halaman masuk, offline, dan galat tetap template **Eta** yang dirender di server, jadi masuk tetap jalan tanpa JavaScript. Data materi tetap di file JSON (`materi/`). Semua halaman, data, dan gambar materi hanya bisa dibuka setelah masuk.
 
 ## Menjalankan
 
@@ -10,18 +10,20 @@ Perlu Node.js 22 atau lebih baru.
 
 ```bash
 npm install
-npm run dev        # Tailwind (watch) + server (restart otomatis), buka http://localhost:3000
+npm run dev        # Tailwind (watch) + Vite (watch) + server (restart otomatis), buka http://localhost:3000
 ```
 
 Perintah lain:
 
 | Perintah | Fungsi |
 | --- | --- |
-| `npm run build` | Build CSS sekali (`src/css/app.css` → `public/assets/css/app.css`, diminify) |
+| `npm run build` | Build CSS dan JS sekali (`build:css` + `build:js`, keduanya diminify) |
+| `npm run build:css` | `src/css/app.css` → `public/assets/css/app.css` (Tailwind) |
+| `npm run build:js` | `client/` → `public/assets/spa/app.js` (Vite) |
 | `npm start` | Jalankan mode produksi (jalankan `npm run build` dulu) |
 | `npm run sandi -- <nama>` | Tambah pengguna / ganti kata sandi (lihat di bawah) |
 
-`public/assets/css/app.css` adalah hasil build, jadi tidak di-commit. Port bisa diganti dengan `PORT=4000 npm run dev`.
+`public/assets/css/app.css` dan `public/assets/spa/` adalah hasil build, jadi tidak di-commit. Saat `npm run dev`, perubahan di `client/` dibuild ulang otomatis (tanpa minify, dengan sourcemap); muat ulang halaman untuk melihatnya. Port bisa diganti dengan `PORT=4000 npm run dev`.
 
 ## Akses masuk
 
@@ -35,7 +37,7 @@ npm run sandi -- icang --hapus    # hapus pengguna
 
 Setelah mengubah `pengguna.json`, commit dan push supaya berlaku di situs live. Mengganti kata sandi otomatis mengeluarkan sesi lama pengguna itu di semua perangkat.
 
-- **Satu akun, satu perangkat.** Masuk di perangkat baru otomatis mengeluarkan perangkat sebelumnya (tidak dikunci ke alamat IP, jadi pindah WiFi ↔ data seluler tetap aman). Perangkat lama diarahkan ke halaman masuk dengan pesan "Akunmu masuk di perangkat lain", saat berpindah halaman atau paling lama ±1 menit kalau halamannya sedang terbuka (`public/assets/js/app.js` mengecek `/sesi`). Detailnya di `server/sesi.js`.
+- **Satu akun, satu perangkat.** Masuk di perangkat baru otomatis mengeluarkan perangkat sebelumnya (tidak dikunci ke alamat IP, jadi pindah WiFi ↔ data seluler tetap aman). Perangkat lama diarahkan ke halaman masuk dengan pesan "Akunmu masuk di perangkat lain", saat membuka materi yang belum dimuat, saat tab dibuka lagi, atau paling lama ±1 menit kalau halamannya sedang terbuka (`client/lib/sesi.js` mengecek `/sesi`). Detailnya di `server/sesi.js`.
 - **Riwayat masuk** di `/info-login`: 20 login terakhir tiap akun dengan waktu, nama perangkat (mis. "Chrome di Android 14 (Samsung SM-A525F)"), kota perkiraan, dan status sesinya (sedang aktif, keluar, digantikan, berakhir). Halaman ini sengaja bisa dibuka tanpa masuk, sebagai pengganti halaman admin, jadi alamat IP tidak ditampilkan. Ada juga tautannya di menu akun. Model HP dan versi OS asli didapat dari Client Hints Chrome/Edge (`server/perangkat.js`); Safari dan Firefox tidak mengirimnya, jadi di sana hanya tampil "Safari di iPhone" dan sejenisnya.
 - Sesi disimpan di cookie `HttpOnly` yang tidak bisa dibaca JavaScript. Centang **Ingat saya** agar tetap masuk selama 3 hari. Tanpa ceklis, sesi berakhir saat browser ditutup atau paling lama 12 jam setelah masuk (`DURASI_SESI_MS` di `server/auth.js`). Batas 12 jam ini perlu karena Chrome dengan "Lanjutkan dari posisi terakhir" dan browser HP sering tetap menyimpan sesi walau browser ditutup.
 - Salah 3 kali dari alamat IP yang sama dikunci 60 detik. Penghitungnya disimpan di memori server, jadi di Vercel hanya berlaku per instance.
@@ -57,6 +59,8 @@ Perilaku lain:
 
 ## Alamat halaman
 
+Semua alamat di bawah (kecuali `/masuk`) menyajikan kerangka HTML yang sama (`views/spa.eta`); isinya dirender React di browser (`client/main.jsx`). Alamat yang tidak dikenal tetap mendapat kerangka itu dengan status 404, dan React menampilkan "Halaman tidak ditemukan".
+
 | Alamat | Isi |
 | --- | --- |
 | `/` | Beranda: hitung mundur SKD, kartu subtes, kisi-kisi |
@@ -65,17 +69,37 @@ Perilaku lain:
 | `/masuk` | Halaman masuk (`?lanjut=` = alamat tujuan setelah masuk) |
 | `/info-login` | Riwayat masuk semua akun (bisa dibuka tanpa masuk) |
 
-Alamat lama tetap bisa dipakai dan dialihkan otomatis: `/index.html` → `/`, `/subtes.html?id=twk#pancasila/sila-1` → `/subtes/twk/pancasila/sila-1`.
+Alamat lama tetap bisa dipakai dan dialihkan otomatis: `/index.html` → `/`, `/subtes.html?id=twk#pancasila/sila-1` → `/subtes/twk/pancasila/sila-1`, `/#kisi-kisi` → beranda dengan modal kisi-kisi terbuka.
+
+Modal (jadwal, kisi-kisi), daftar materi di HP, dan panel Isi halaman tercatat di riwayat browser: tombol Kembali di HP menutupnya, bukan meninggalkan halaman. Kembali ke halaman sebelumnya juga mengembalikan posisi gulirnya.
+
+Data diambil React dari endpoint JSON berikut (semua butuh masuk, kecuali riwayat masuk; tanpa sesi dijawab 401 dan aplikasi pindah ke `/masuk?lanjut=<alamat tujuan>`):
+
+| Endpoint | Isi |
+| --- | --- |
+| `GET /data/awal` | Pengguna, kisi-kisi, kerangka materi semua subtes (bab → subbab tanpa isi), jadwal. Dimuat sekali saat aplikasi dibuka |
+| `GET /data/subbab/<subtes>/<bab>/<subbab>` | Isi lengkap satu subbab (konten, soal, referensi). Diambil lebih dulu saat tautannya disentuh atau difokuskan, juga subbab sebelum/sesudahnya |
+| `GET /data/info-login` | Riwayat masuk (tanpa alamat IP dan id sesi) |
+
+Hasilnya disimpan di memori selama tab terbuka, jadi membuka lagi subbab yang sudah dibaca tidak menunggu jaringan (juga saat offline). Muat ulang halaman untuk mengambil materi terbaru.
 
 ## Struktur
 
 Kode situs dan isi materi dipisah: semua materi ada di folder `materi/`.
 
 ```
+client/                  Aplikasi React (SPA), dibuild Vite ke public/assets/spa/app.js
+├── main.jsx             Daftar rute (React Router) & titik mulai
+├── data.js              Loader: mengambil /data/... dan menyimpannya di memori
+├── halaman/             Halaman: Akar (kerangka + galat), Beranda, Subtes (ringkasan), Subbab, InfoLogin
+├── komponen/            Header/footer/pita, daftar materi, modal kisi-kisi & jadwal, blok materi,
+│                        latihan soal, panel Isi halaman, pengelola posisi gulir
+└── lib/                 Format teks & judul, jadwal, tautan referensi, sesi, PWA, sessionStorage
+shared/                  Dipakai server dan React: ikon SVG, struktur kisi-kisi & statistik materi, pola URL
 server/
-├── app.js               Aplikasi Express: keamanan, masuk/keluar, gerbang, rute
-├── halaman.js           Menyiapkan data tiap halaman (beranda, ringkasan, subbab, galat)
-├── helpers.js           Fungsi bersama template: format teks, struktur kisi-kisi, jadwal, ikon
+├── app.js               Aplikasi Express: keamanan, masuk/keluar, gerbang, rute halaman & data
+├── api.js               Endpoint /data/... dan kerangka HTML SPA
+├── helpers.js           Fungsi template Eta yang tersisa (escape, ikon)
 ├── data.js              Membaca & meng-cache file JSON materi
 ├── auth.js              Kata sandi (scrypt), cookie sesi, penguncian
 ├── sesi.js              Sesi aktif per akun (satu perangkat) & riwayat masuk, disimpan di Upstash Redis
@@ -83,7 +107,7 @@ server/
 ├── views.js, config.js  Pengaturan Eta & konstanta situs
 ├── pengguna.json        Daftar pengguna (salt + sidik kunci)
 └── index.js             Menjalankan server lokal
-views/                   Template Eta: layout, halaman, partials/ (header, blok materi, soal, modal)
+views/                   Template Eta: layout, spa (kerangka SPA), masuk, offline, galat, sw.js
 src/css/app.css          Sumber Tailwind v4 (tema, warna, font, gaya kustom)
 public/                  File statis: assets/ (css hasil build, js, fonts, img), favicon, manifest
 api/index.js             Pintu masuk fungsi Vercel (meng-export app Express)
@@ -96,13 +120,13 @@ materi/
 └── sumber/              File sumber asli (PDF), tidak ikut di-deploy
 ```
 
-File JSON dibaca ulang otomatis saat berubah (mode dev), jadi materi baru langsung terlihat setelah halaman dimuat ulang. Bila JSON rusak, halaman menampilkan pesan galat berisi nama file dan letak kesalahannya.
+File JSON dibaca ulang otomatis saat berubah (mode dev), jadi materi baru langsung terlihat setelah halaman dimuat ulang (refresh). Bila JSON rusak, halaman subtes menampilkan pesan galat berisi nama file dan letak kesalahannya.
 
 ## Menambah materi
 
 Materi disusun mengikuti kisi-kisi. Setiap bab di `materi/<subtes>.json` wajib punya `topik` berisi `id` poin kisi-kisi di `materi/kisi-kisi.json`. Nomor bab dihitung otomatis menjadi `<nomor poin>.<urutan bab di poin itu>`, misalnya Pancasila (`"topik": "4-konsensus"`) menjadi **4.1**. Jangan menulis nomor bab sendiri. Bab baru di poin yang sama cukup ditulis `"topik": "4-konsensus"` dan diletakkan sesuai urutan; nomornya mengikuti urutan di berkas (saat ini UUD 1945 = 4.2, Lembaga Negara = 4.3, NKRI = 4.4, Bhinneka Tunggal Ika = 4.5). Bab yang `topik`-nya tidak cocok tampil di "Materi lainnya".
 
-Pengecualian: jika satu poin hanya berisi **satu bab yang judulnya sama dengan nama poin** (mis. bab "Nasionalisme" di poin Nasionalisme), bab itu tidak diberi nomor dan subbabnya langsung tampil di bawah poin, tanpa baris "1.1 Nasionalisme" yang hanya mengulang nama poin. Begitu poin itu mendapat bab kedua, semua babnya kembali bernomor (`1.1`, `1.2`). Aturannya ada di `strukturKisi()` di `server/helpers.js`.
+Pengecualian: jika satu poin hanya berisi **satu bab yang judulnya sama dengan nama poin** (mis. bab "Nasionalisme" di poin Nasionalisme), bab itu tidak diberi nomor dan subbabnya langsung tampil di bawah poin, tanpa baris "1.1 Nasionalisme" yang hanya mengulang nama poin. Begitu poin itu mendapat bab kedua, semua babnya kembali bernomor (`1.1`, `1.2`). Aturannya ada di `strukturKisi()` di `shared/materi.js`.
 
 ```json
 { "id": "pancasila", "judul": "Pancasila", "deskripsi": "…", "topik": "4-konsensus", "subbab": [ … ] }
@@ -145,7 +169,7 @@ Pengecualian format: `og-image.png`, `apple-touch-icon.png`, ikon `site.webmanif
 
 Latihan soal ditampilkan satu per satu dengan deret nomor soal dan tombol Sebelumnya/Berikutnya. Saat dicetak, semua soal tampil berurutan.
 
-Daftar bagian halaman subbab (judul materi, Referensi Materi, Latihan Soal) tidak ada di sidebar. Daftar itu dibuka lewat tombol **Isi halaman** yang mengambang di kanan bawah (`views/partials/isi-halaman.eta`); bagian yang sedang dibaca disorot saat panel dibuka.
+Daftar bagian halaman subbab (judul materi, Referensi Materi, Latihan Soal) tidak ada di sidebar. Daftar itu dibuka lewat tombol **Isi halaman** yang mengambang di kanan bawah (`client/komponen/IsiHalaman.jsx`); bagian yang sedang dibaca disorot saat panel dibuka.
 
 ## Font
 
@@ -153,7 +177,7 @@ Mengikuti pemakaian font di cpnslab.id: **Inter** untuk semua teks biasa (paragr
 
 ## Jadwal CPNS
 
-`materi/jadwal.json` berisi daftar kegiatan (`no`, `nama`, `mulai`, `selesai` dalam format `YYYY-MM-DD`) dan `skd` = nomor kegiatan pelaksanaan SKD. Beranda menghitung mundur ke tanggal `mulai` kegiatan itu, dan status "Berlangsung" dihitung otomatis dari tanggal hari ini (server memakai WIB, lalu browser mengoreksinya ke tanggal di HP). Jika jadwal resmi berubah, cukup ubah tanggalnya di file ini.
+`materi/jadwal.json` berisi daftar kegiatan (`no`, `nama`, `mulai`, `selesai` dalam format `YYYY-MM-DD`) dan `skd` = nomor kegiatan pelaksanaan SKD. Beranda menghitung mundur ke tanggal `mulai` kegiatan itu, dan status "Berlangsung" dihitung otomatis di browser dari tanggal hari ini di HP (jadi tetap benar di WITA/WIT lewat tengah malam). Jika jadwal resmi berubah, cukup ubah tanggalnya di file ini.
 
 ## Pratinjau tautan & ikon
 
@@ -171,12 +195,13 @@ Situs bisa dipasang sebagai aplikasi: di Chrome/Edge lewat tombol **Pasang aplik
 
 - `public/site.webmanifest`: nama, ikon, warna. `background_color` biru tua (`#183A67`) dipakai sebagai layar pembuka (splash) supaya tidak putih menyilaukan. Aplikasi yang sudah terpasang memperbarui warnanya sendiri dalam beberapa hari; pasang ulang untuk melihatnya langsung.
 - `views/sw.js`: service worker, disajikan di `/sw.js` dengan versi aset (commit) sehingga tiap deploy memasang cache baru. Halaman materi **tidak** disimpan (privat, butuh masuk); yang disimpan hanya CSS/JS/font/logo dan halaman `/offline` (`views/offline.eta`) yang tampil saat tanpa jaringan.
-- `public/assets/js/pwa.js`: mendaftarkan service worker dan menampilkan tombol pasang / petunjuk iPhone.
+- `client/lib/pwa.js` (aplikasi) dan `public/assets/js/pwa.js` (halaman masuk): mendaftarkan service worker dan menampilkan tombol pasang / petunjuk iPhone.
+- Endpoint `/data/...` juga tidak disimpan service worker. Subbab yang sudah dibuka tetap bisa dibaca saat offline selama tab belum ditutup (disimpan di memori aplikasi); subbab lain menampilkan "Sedang offline" dengan tombol **Coba lagi**.
 
 ## Deploy (Vercel)
 
-Push ke `main` otomatis di-deploy ke https://materi-skd.vercel.app/. Pengaturannya di `vercel.json`: `npm run build` membuat CSS ke `public/`, file di `public/` dilayani langsung oleh CDN, dan semua alamat lain diteruskan ke fungsi `api/index.js` (Express). Template, JSON materi, gambar materi, dan `pengguna.json` ikut dibundel ke fungsi lewat `includeFiles`; `materi/sumber/` dikecualikan lewat `.vercelignore`.
+Push ke `main` otomatis di-deploy ke https://materi-skd.vercel.app/. Pengaturannya di `vercel.json`: `npm run build` membuat CSS dan JS (React) ke `public/`, file di `public/` dilayani langsung oleh CDN, dan semua alamat lain diteruskan ke fungsi `api/index.js` (Express). Template, JSON materi, gambar materi, dan `pengguna.json` ikut dibundel ke fungsi lewat `includeFiles`; `materi/sumber/` dikecualikan lewat `.vercelignore`.
 
-CSS dan JS diberi `?v=<commit>` dan cache 1 tahun, jadi tiap deploy otomatis memakai versi baru.
+CSS dan JS (`/assets/css`, `/assets/js`, `/assets/spa`) diberi `?v=<commit>` dan cache 1 tahun, jadi tiap deploy otomatis memakai versi baru. Folder `client/` dan `shared/` tidak perlu `includeFiles`: `client/` sudah menjadi `app.js`, dan `shared/` ikut terbawa karena di-`import` server.
 
 > Repo GitHub ini berstatus publik, sehingga file materi tetap bisa dibaca di GitHub. Jadikan repo **private** agar materi benar-benar hanya bisa dibuka lewat situs setelah masuk.
