@@ -141,7 +141,7 @@ Tipe blok lain: `quote`, `image` (`src`, `alt`, `caption`, `width`, `height`), `
 
 Pengecualian format: `og-image.png`, `apple-touch-icon.png`, ikon `site.webmanifest`, dan `favicon.ico` tetap PNG/ICO karena WhatsApp, iPhone, dan Android memerlukannya.
 
-`referensi` (opsional) tampil sebagai bagian **Referensi Materi** di akhir materi. Sumbernya dikenali otomatis dari URL: tautan YouTube tampil dengan thumbnail video dan tombol merah **Tonton di YouTube**, tautan Google Drive/Docs dengan logo Drive dan tombol **Buka di Google Drive** (jenisnya, misalnya folder atau file, ikut terbaca). Tautan lain tampil netral. Tombol cepat di bawah judul subbab dibuat untuk tautan YouTube dan Drive pertama.
+`referensi` (opsional) tampil sebagai bagian **Referensi Materi** di akhir materi. Sumbernya dikenali otomatis dari URL: tautan YouTube tampil dengan thumbnail video dan tombol merah **Tonton di YouTube**, tautan Google Drive/Docs dengan logo Drive dan tombol **Buka di Google Drive** (jenisnya, misalnya folder atau file, ikut terbaca). Tautan lain tampil netral. Tombol cepat di bawah judul subbab dibuat untuk tautan YouTube dan Drive pertama. Dari URL Drive, video dan PDF tidak bisa dibedakan, jadi tautan video Drive diberi `"video": true` agar tombolnya menjadi **Tonton di Google Drive**.
 
 Latihan soal ditampilkan satu per satu dengan deret nomor soal dan tombol Sebelumnya/Berikutnya. Saat dicetak, semua soal tampil berurutan.
 
