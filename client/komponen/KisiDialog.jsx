@@ -221,7 +221,7 @@ export function KisiDialog() {
               <h2 id="kisi-dialog-judul" className="text-lg font-extrabold leading-tight text-korpri-900 sm:text-xl/[1.575rem]">{kisi.judul}</h2>
               <p className="mt-0.5 text-sm text-slate-600">{totalSemua} soal{kisi.catatan ? ` · ${kisi.catatan}` : ''}</p>
             </div>
-            <button type="button" onClick={dialog.tutup} className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-3 text-sm font-bold text-slate-700 hover:bg-slate-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400" aria-label="Tutup kisi-kisi">
+            <button type="button" onClick={dialog.tutup} className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-3 text-sm font-bold text-slate-700 shadow-xs hover:bg-slate-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400" aria-label="Tutup kisi-kisi">
               <Ikon n="tutup" className="h-5 w-5" />
               <span className="hidden sm:inline">Tutup</span>
             </button>
@@ -246,7 +246,7 @@ export function KisiDialog() {
                     e.preventDefault();
                     pilih(kisi.subtes[(i + arah + kisi.subtes.length) % kisi.subtes.length].id, true);
                   }}
-                  className="kisi-tab inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition hover:bg-slate-50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400 aria-selected:border-korpri-700 aria-selected:bg-korpri-700 aria-selected:text-white"
+                  className="kisi-tab inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-xs transition hover:border-slate-400 hover:bg-slate-50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400 aria-selected:border-korpri-700 aria-selected:bg-korpri-700 aria-selected:text-white"
                 >
                   {s.kode} <span className="rounded-full bg-black/5 px-2 py-0.5 text-xs tabular-nums">{totalSoal(s)}</span>
                 </button>
