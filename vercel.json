@@ -6,7 +6,7 @@
   "rewrites": [{ "source": "/(.*)", "destination": "/api" }],
   "functions": {
     "api/index.js": {
-      "includeFiles": "{views/**,materi/*.json,materi/gambar/**,server/pengguna.json}"
+      "includeFiles": "{views/**,materi/*.json,materi/gambar/**,materi/dokumen/**,server/pengguna.json}"
     }
   },
   "headers": [

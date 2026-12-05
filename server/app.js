@@ -9,6 +9,7 @@ import { kenali, MINTA_HINT } from './perangkat.js';
 import * as api from './api.js';
 import { render } from './views.js';
 import { url } from '../shared/materi.js';
+import { DOKUMEN } from '../shared/dokumen.js';
 
 const app = express();
 app.disable('x-powered-by');
@@ -241,6 +242,23 @@ app.get('/materi/gambar/*jalur', (req, res, next) => {
     root: path.join(ROOT, 'materi', 'gambar'),
     dotfiles: 'deny',
     headers: { 'Cache-Control': 'private, max-age=86400' },
+  }, (err) => err && next(err.status === 404 || err.code === 'ENOENT' ? undefined : err));
+});
+
+// Dokumen PDF (shared/dokumen.js): ikut dilindungi sesi. "inline" agar browser menampilkannya di
+// tab, bukan mengunduh. CSP halaman dilepas karena penampil PDF bawaan browser bisa terblokir olehnya
+// (file sendiri, tanpa JavaScript).
+app.get('/dokumen/:file', (req, res, next) => {
+  const d = DOKUMEN.find((x) => x.file === req.params.file);
+  if (!d) return next();
+  res.removeHeader('Content-Security-Policy');
+  res.sendFile(d.file, {
+    root: path.join(ROOT, 'materi', 'dokumen'),
+    headers: {
+      'Content-Type': 'application/pdf',
+      'Content-Disposition': `inline; filename="${d.file}"`,
+      'Cache-Control': 'private, no-cache',
+    },
   }, (err) => err && next(err.status === 404 || err.code === 'ENOENT' ? undefined : err));
 });
 

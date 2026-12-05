@@ -30,6 +30,8 @@ export const PATH_IKON = {
   hp: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
   laptop: '<rect x="4" y="4" width="16" height="12" rx="1"/><path d="M2 20h20"/>',
   lokasi: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  // Dokumen PDF di beranda (shared/dokumen.js)
+  dokumen: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/>',
   // Materi khusus (di luar poin kisi-kisi)
   bintang: '<path d="m12 3 2.8 5.6 6.2.9-4.5 4.4 1.1 6.1L12 17.1 6.4 20l1.1-6.1L3 9.5l6.2-.9z"/>',
   // Navigasi bawah HP (hanya ikon): Beranda, TWK (wawasan kebangsaan → bendera), TIU (intelegensia
@@ -38,6 +40,10 @@ export const PATH_IKON = {
   bendera: '<path d="M5 21V4"/><path d="M5 4h13l-2.5 4.5L18 13H5"/>',
   otak: '<path d="M12 18V5"/><path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4"/><path d="M17.6 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.6 1.5"/><path d="M18 5.13a4 4 0 0 1 2.52 5.77"/><path d="M18 18a4 4 0 0 0 2-7.46"/><path d="M19.97 17.48A4 4 0 1 1 12 18a4 4 0 1 1-7.97-.52"/><path d="M6 18a4 4 0 0 1-2-7.46"/><path d="M6 5.13a4 4 0 0 0-2.52 5.77"/>',
   profil: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="4"/><path d="M18 20a6 6 0 0 0-12 0"/>',
+  // TWK: perisai berbintang (perisai Pancasila + bintang sila pertama; bukan Lambang Negara, yang
+  // pemakaiannya dibatasi UU 24/2009). TKP: hati berjabat tangan (sikap melayani & bekerja sama).
+  perisaiBintang: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path fill="currentColor" stroke="none" d="M12 7.3l1.18 2.98 3.2.2-2.47 2.04.8 3.1L12 13.9l-2.71 1.72.8-3.1-2.47-2.04 3.2-.2z"/>',
+  hatiTangan: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"/><path d="m18 15-2-2"/><path d="m15 18-2-2"/>',
   papanKlip: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>',
 };
 

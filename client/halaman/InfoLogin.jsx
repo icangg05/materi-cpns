@@ -2,7 +2,9 @@
 // perangkat, dan kota perkiraan (tanpa alamat IP). Tampilan "malam batik": seluruh halaman biru batik
 // seperti halaman masuk, aksen emas, panel per akun berisi status sekarang, akses terakhir (halaman
 // apa dan kapan), lalu 3 login terbaru; riwayat lengkapnya di modal. Data dimuat ulang tiap menit
-// selama halaman terlihat, jadi status online tetap baru. Satu-satunya gerak: denyut titik hijau.
+// selama halaman terlihat, jadi status online tetap baru. Dua hal dibedakan: status login perangkat
+// ("Masih login", titik diam) dan aktivitas ("Sedang membuka aplikasi"). Satu-satunya gerak: denyut titik
+// hijau, hanya saat aplikasinya sedang dibuka.
 import { useEffect, useRef } from 'react';
 import { Link, useLoaderData, useRevalidator } from 'react-router';
 import { Ikon } from '../komponen/Ikon.jsx';
@@ -11,7 +13,7 @@ import { useJudul, SITUS, BODY_BATIK } from '../lib/halaman.js';
 import { TEKS_WAKTU } from '../lib/waktu.js';
 
 const STATUS = {
-  aktif: { label: 'Sedang aktif', badge: 'bg-green-400/15 text-green-200 ring-green-300/35', titik: 'bg-green-400', selesai: 'Berlaku sampai' },
+  aktif: { label: 'Masih login', badge: 'bg-green-400/15 text-green-200 ring-green-300/35', titik: 'bg-green-400', selesai: 'Login berlaku sampai' },
   digantikan: { label: 'Digantikan', badge: 'bg-amber-300/15 text-amber-100 ring-amber-200/35', titik: 'bg-amber-300', selesai: 'Digantikan login baru' },
   keluar: { label: 'Keluar', badge: 'bg-white/10 text-korpri-50 ring-white/25', titik: 'bg-korpri-200', selesai: 'Keluar' },
   berakhir: { label: 'Berakhir', badge: 'bg-white/5 text-korpri-100 ring-white/15', titik: 'bg-korpri-400', selesai: 'Berakhir' },
@@ -23,7 +25,7 @@ function Waktu({ ms, format = 'waktu', className }) {
   return <time dateTime={new Date(ms).toISOString()} className={className}>{(TEKS_WAKTU[format] || TEKS_WAKTU.waktu)(ms)}</time>;
 }
 
-/** Titik status di garis waktu & kepala panel. Sesi aktif berdenyut (hanya bila gerak tidak dikurangi). */
+/** Titik status. Berdenyut hanya saat aplikasinya sedang dibuka (dan bila gerak tidak dikurangi). */
 function Titik({ kelas, denyut }) {
   return (
     <span className="relative inline-flex h-2.5 w-2.5 shrink-0">
@@ -38,16 +40,19 @@ function Titik({ kelas, denyut }) {
 const BATAS_ONLINE_MS = 3 * 60 * 1000;
 /** Login yang tampil langsung di panel; sisanya di modal "Lihat semua". */
 const TAMPIL_AWAL = 3;
+/** Akses ini masih baru: aplikasinya sedang terbuka. */
+const sedangBuka = (akses) => Boolean(akses?.t && Date.now() - akses.t < BATAS_ONLINE_MS);
 
 /** Satu login di garis waktu. */
 function ItemLogin({ p }) {
   const s = STATUS[p.status] || STATUS.berakhir;
   const redup = p.status !== 'aktif';
+  const buka = p.status === 'aktif' && sedangBuka(p.akses);
   return (
     <li className="group relative pl-7">
       {/* Garis waktu: ruas dari titik ini ke login berikutnya (tidak ada di login terakhir) */}
       <span className="absolute bottom-[-1.5rem] left-[4.5px] top-5 w-px bg-white/15 group-last:hidden" aria-hidden="true" />
-      <span className="absolute left-0 top-[0.55rem]" aria-hidden="true"><Titik kelas={s.titik} denyut={p.status === 'aktif'} /></span>
+      <span className="absolute left-0 top-[0.55rem]" aria-hidden="true"><Titik kelas={s.titik} denyut={buka} /></span>
       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
         <Waktu ms={p.t} format="jam" className={`font-display text-xl font-extrabold tabular-nums leading-none ${redup ? 'text-korpri-50' : 'text-white'}`} />
         <Waktu ms={p.t} format="tanggal" className="text-sm text-korpri-200" />
@@ -62,9 +67,11 @@ function ItemLogin({ p }) {
         <span className="inline-flex items-center gap-1.5"><Ikon n="jam" className="h-3.5 w-3.5 shrink-0" />{p.ingat ? 'Ingat saya (3 hari)' : 'Tanpa Ingat saya (maks. 12 jam)'}</span>
       </p>
       {p.akses && (
-        <p className="mt-1 flex items-start gap-1.5 text-sm text-korpri-100">
-          <Ikon n="mata" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emas-300" />
-          <span className="min-w-0">Terakhir mengakses <Waktu ms={p.akses.t} className="tabular-nums" /> · {p.akses.hal}</span>
+        <p className={`mt-1 flex items-start gap-1.5 text-sm ${buka ? 'font-semibold text-green-200' : 'text-korpri-100'}`}>
+          <Ikon n="mata" className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${buka ? 'text-green-300' : 'text-emas-300'}`} />
+          <span className="min-w-0">
+            {buka ? 'Sedang membuka aplikasi' : <>Terakhir membuka aplikasi <Waktu ms={p.akses.t} className="tabular-nums" /></>} · {p.akses.hal}
+          </span>
         </p>
       )}
       <p className="mt-1 text-sm text-korpri-200">{s.selesai} <Waktu ms={p.status === 'aktif' ? p.sampai : p.selesai} className="tabular-nums" /></p>
@@ -72,23 +79,28 @@ function ItemLogin({ p }) {
   );
 }
 
-/** Kotak "Terakhir mengakses": kapan akun ini terakhir membuka halaman, dan halaman apa. */
+/** Kotak "Aktivitas": sedang membuka aplikasi atau tidak, kapan terakhir, dan halaman apa. */
 function AksesTerakhir({ akses, online }) {
   return (
     <div className="mb-6 rounded-xl bg-white/[0.06] px-4 py-3 ring-1 ring-white/10">
-      <p className="font-display text-xs font-bold uppercase tracking-wide text-emas-300">Terakhir mengakses</p>
+      <p className="font-display text-xs font-bold uppercase tracking-wide text-emas-300">Aktivitas</p>
       {akses ? (
         <>
           {online ? (
             <p className="mt-1 flex items-center gap-2 font-semibold text-green-200"><Titik kelas="bg-green-400" denyut />Sedang membuka aplikasi</p>
           ) : (
-            <p className="mt-1 font-semibold text-white"><Waktu ms={akses.t} format="relatif" /></p>
+            <p className="mt-1 flex items-center gap-2 font-semibold text-korpri-50"><Titik kelas="bg-korpri-400" />Tidak sedang membuka aplikasi</p>
           )}
-          <p className="mt-0.5 break-words text-sm text-korpri-100">{akses.hal}</p>
-          <p className="mt-0.5 text-xs text-korpri-200"><Waktu ms={akses.t} className="tabular-nums" /></p>
+          <p className="mt-1.5 text-sm text-korpri-100">
+            {online ? 'Halaman' : 'Halaman terakhir'}: <span className="break-words font-semibold text-white">{akses.hal}</span>
+          </p>
+          <p className="mt-0.5 text-sm text-korpri-200">
+            {online ? 'Tercatat ' : <>Terakhir dibuka <Waktu ms={akses.t} format="relatif" /> · </>}
+            <Waktu ms={akses.t} className="tabular-nums" />
+          </p>
         </>
       ) : (
-        <p className="mt-1 text-sm text-korpri-100">Belum tercatat. Akses dicatat saat akun ini membuka halaman materi.</p>
+        <p className="mt-1 text-sm text-korpri-100">Belum tercatat. Aktivitas dicatat saat akun ini membuka halaman materi.</p>
       )}
     </div>
   );
@@ -99,7 +111,7 @@ function PanelAkun({ a, no }) {
   const terakhir = a.masuk[0];
   const idJudul = `akun-${no}`;
   const dialog = useDialog(`riwayat-${no}`);
-  const online = Boolean(kini?.akses && Date.now() - kini.akses.t < BATAS_ONLINE_MS);
+  const online = sedangBuka(kini?.akses);
   const lebih = a.masuk.length > TAMPIL_AWAL;
   return (
     <section className="break-inside-avoid rounded-2xl border border-white/15 bg-korpri-950/60 shadow-[0_24px_48px_-24px_rgb(0_0_0/0.7)] lg:mb-5" aria-labelledby={idJudul}>
@@ -109,15 +121,15 @@ function PanelAkun({ a, no }) {
           <h2 id={idJudul} className="text-xl font-extrabold leading-tight text-white">{a.nama}</h2>
           {a.aktif ? (
             <>
-              <p className="mt-1 flex items-center gap-2 text-sm font-bold text-green-200"><Titik kelas="bg-green-400" denyut />Sedang masuk</p>
+              <p className="mt-1 flex items-center gap-2 text-sm font-bold text-green-200"><Titik kelas="bg-green-400" />Masih login</p>
               <p className="mt-0.5 break-words text-sm text-korpri-100">
-                {kini ? <>{kini.perangkat || 'Perangkat tidak dikenal'} · sejak <Waktu ms={kini.t} format="jam" className="tabular-nums" /></> : 'Perangkatnya belum tercatat (masuk sebelum riwayat dicatat)'}
+                {kini ? <>di {kini.perangkat || 'perangkat tidak dikenal'} · sejak <Waktu ms={kini.t} format="jam" className="tabular-nums" /></> : 'Perangkatnya belum tercatat (login sebelum riwayat dicatat)'}
               </p>
             </>
           ) : (
             <>
-              <p className="mt-1 flex items-center gap-2 text-sm font-bold text-korpri-100"><Titik kelas="bg-korpri-400" />Tidak sedang masuk</p>
-              {terakhir && <p className="mt-0.5 text-sm text-korpri-200">Terakhir masuk <Waktu ms={terakhir.t} format="relatif" /></p>}
+              <p className="mt-1 flex items-center gap-2 text-sm font-bold text-korpri-100"><Titik kelas="bg-korpri-400" />Tidak login</p>
+              {terakhir && <p className="mt-0.5 text-sm text-korpri-200">Terakhir login <Waktu ms={terakhir.t} format="relatif" /></p>}
             </>
           )}
         </div>
@@ -225,7 +237,7 @@ export default function InfoLogin() {
       <main className="flex-1 px-4 pb-14 pt-8 sm:px-6 sm:pb-20 sm:pt-12">
         <div className="mx-auto max-w-5xl">
           <h1 tabIndex={-1} className="text-[1.8rem] font-extrabold leading-tight tracking-tight focus:outline-hidden sm:text-4xl/10">Riwayat <span className="text-emas-300">Masuk</span></h1>
-          <p className="mt-2 max-w-xl text-base text-korpri-100 sm:text-lg">Siapa yang sedang masuk, dari perangkat apa, dan kapan terakhir membuka materi. Satu akun hanya bisa masuk di satu perangkat; login baru mengeluarkan perangkat sebelumnya.</p>
+          <p className="mt-2 max-w-xl text-base text-korpri-100 sm:text-lg">Siapa yang masih login, di perangkat apa, dan kapan terakhir membuka aplikasi. Satu akun hanya bisa masuk di satu perangkat; login baru mengeluarkan perangkat sebelumnya.</p>
           {!tersedia && (
             <p className="mt-6 flex max-w-xl items-start gap-2 rounded-xl bg-amber-300/15 px-4 py-3 text-sm text-amber-100 ring-1 ring-amber-200/35">
               <Ikon n="penting" className="mt-0.5 h-4 w-4 shrink-0" />
@@ -236,7 +248,7 @@ export default function InfoLogin() {
           <div className="mt-8 space-y-5 sm:mt-10 lg:columns-2 lg:gap-5 lg:space-y-0">
             {akun.map((a, i) => <PanelAkun key={i} a={a} no={i + 1} />)}
           </div>
-          <p className="mt-8 max-w-2xl text-sm text-korpri-200">Akses terakhir dicatat saat halaman dibuka dan tiap menit selama aplikasi terbuka di layar; halaman ini memperbaruinya sendiri tiap menit. Lokasi adalah perkiraan dari jaringan internet dan bisa meleset, terutama di data seluler. Waktu ditampilkan sesuai jam di perangkatmu.</p>
+          <p className="mt-8 max-w-2xl text-sm text-korpri-200"><strong className="font-semibold text-korpri-100">Masih login</strong> berarti perangkat itu belum keluar dan sesinya belum berakhir, walau aplikasinya sedang tidak dibuka. <strong className="font-semibold text-korpri-100">Sedang membuka aplikasi</strong> berarti aplikasi tercatat terbuka di layar dalam 3 menit terakhir; aktivitas dicatat saat pindah halaman dan tiap menit, dan halaman ini memperbaruinya sendiri tiap menit. Lokasi adalah perkiraan dari jaringan internet dan bisa meleset, terutama di data seluler. Waktu ditampilkan sesuai jam di perangkatmu.</p>
         </div>
       </main>
     </div>

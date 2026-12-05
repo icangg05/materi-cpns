@@ -1,4 +1,5 @@
-// Beranda: hitung mundur SKD (→ modal jadwal), kartu pilihan subtes, dan kartu kisi-kisi.
+// Beranda: hitung mundur SKD (→ modal jadwal), dokumen strategi (PDF, tab baru), kartu pilihan subtes,
+// dan kartu kisi-kisi.
 import { useEffect, useMemo } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { Ikon } from '../komponen/Ikon.jsx';
@@ -10,6 +11,7 @@ import { useAwal } from '../data.js';
 import { useJudul, SITUS } from '../lib/halaman.js';
 import { jadwalBeranda } from '../lib/jadwal.js';
 import { url, aksen, totalSoal, statsMateri } from '../../shared/materi.js';
+import { DOKUMEN, urlDokumen } from '../../shared/dokumen.js';
 
 export default function Beranda() {
   useJudul(`${SITUS} | Kisi-Kisi & Latihan Soal`);
@@ -57,13 +59,13 @@ export default function Beranda() {
               Materi Persiapan <span className="text-emas-300">CPNS 2026</span>
             </h1>
             <p className="mt-3 text-base text-korpri-100 sm:text-lg">Pilih subtes untuk mulai belajar.</p>
-            {t && (
-              <div className="mt-5">
+            <div className={`mx-auto mt-5 grid max-w-sm gap-3 ${t ? 'sm:max-w-3xl sm:grid-cols-2' : ''}`}>
+              {t && (
                 <button
                   type="button"
                   onClick={() => dialogJadwal.buka()}
                   aria-haspopup="dialog"
-                  className="mx-auto flex w-full max-w-sm items-center gap-4 rounded-2xl border border-white/25 bg-white/10 px-4 py-3 text-left transition hover:bg-white/15 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-emas-300"
+                  className="flex w-full items-center gap-4 rounded-2xl border border-white/25 bg-white/10 px-4 py-3 text-left transition hover:bg-white/15 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-emas-300"
                 >
                   {t.angka ? (
                     <span className="text-4xl font-extrabold tabular-nums leading-none text-emas-300">{t.angka}</span>
@@ -78,8 +80,31 @@ export default function Beranda() {
                     Jadwal <Ikon n="panahKanan" className="h-4 w-4" />
                   </span>
                 </button>
-              </div>
-            )}
+              )}
+              {/* Dokumen PDF: dibuka di tab baru dan ditampilkan browser (server mengirimnya "inline") */}
+              {DOKUMEN.map((d) => (
+                <a
+                  key={d.file}
+                  href={urlDokumen(d)}
+                  target="_blank"
+                  rel="noopener"
+                  className="group flex w-full items-center gap-4 rounded-2xl bg-emas-300 px-4 py-3 text-left text-korpri-950 shadow-[0_12px_28px_-14px_rgb(0_0_0/0.6)] transition hover:bg-emas-200 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-white"
+                >
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-korpri-900 text-emas-300" aria-hidden="true">
+                    <Ikon n="dokumen" className="h-6 w-6" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-display font-bold leading-snug">{d.judul}</span>
+                    <span className="block text-sm leading-snug text-korpri-900">{d.ket}</span>
+                    <span className="mt-0.5 block font-display text-xs font-bold text-korpri-800">PDF · {d.halaman} halaman</span>
+                  </span>
+                  <span className="inline-flex shrink-0 items-center gap-1 font-display text-sm font-bold">
+                    <span className="hidden sm:inline">Buka</span> <Ikon n="luar" className="h-5 w-5 sm:h-4 sm:w-4" />
+                  </span>
+                  <span className="sr-only"> (membuka tab baru)</span>
+                </a>
+              ))}
+            </div>
           </div>
         </section>
 
