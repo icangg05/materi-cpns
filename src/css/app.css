@@ -319,6 +319,39 @@ body:has(dialog[open]) {
   overflow: hidden;
 }
 
+/* ---------- Isi halaman (partials/isi-halaman.eta): tombol mengambang kanan bawah + panel di atasnya ---------- */
+.tombol-isi {
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+
+/* Panel menempel di atas tombolnya, bukan di tengah layar; latarnya tipis agar halaman tetap terlihat */
+dialog.isi-halaman {
+  position: fixed;
+  inset: auto 1rem calc(max(1.25rem, env(safe-area-inset-bottom)) + 3.75rem) auto;
+  margin: 0;
+  width: min(calc(100vw - 2rem), 21rem);
+  max-width: none;
+  max-height: none;
+  transform-origin: bottom right;
+}
+
+@media (min-width: 40rem) {
+  dialog.isi-halaman {
+    right: 1.5rem;
+    bottom: calc(max(1.25rem, env(safe-area-inset-bottom)) + 4.25rem);
+  }
+}
+
+dialog.isi-halaman::backdrop {
+  background: rgba(14, 30, 54, 0.2);
+  backdrop-filter: none;
+}
+
+/* Footer tidak tertutup tombol saat halaman digulir sampai bawah */
+body:has(.tombol-isi) #site-footer {
+  padding-bottom: 4.5rem;
+}
+
 /* ---------- Daftar yang bisa dibuka-tutup: poin kisi-kisi (partials/kisi-subtes.eta)
    serta poin & bab di Daftar Materi (partials/toc.eta) ---------- */
 :is(details.kisi-poin, details.toc-poin, details.toc-bab) > summary {

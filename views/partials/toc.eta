@@ -6,13 +6,12 @@
   // nomor poin menandai bab mana yang termasuk poin itu. Tiap bab dan poin semacam itu bisa dibuka-tutup:
   // awalnya semua tertutup, kecuali poin & bab yang sedang dibaca (app.js mengingat yang dibuka sendiri
   // selama tab terbuka). Akordeon: per tingkat hanya satu yang terbuka; membuka satu menutup saudaranya.
-  // Hanya subbab yang sedang dibaca yang disorot (blok biru),
-  // dengan daftar bagian halamannya menempel di bawahnya. Baris dibuat rapat: 32–36px di sidebar
-  // desktop (mouse), 40px di drawer seluler supaya tetap mudah diketuk.
-  // it.aktifKey: 'ringkasan' | "<bab>/<subbab>"; it.judulBagian: [{id, text}] bagian halaman subbab
+  // Hanya subbab yang sedang dibaca yang disorot (blok biru). Daftar bagian halamannya tidak di sini,
+  // tetapi di panel Isi halaman (tombol mengambang, partials/isi-halaman.eta). Baris dibuat rapat:
+  // 32–36px di sidebar desktop (mouse), 40px di drawer seluler supaya tetap mudah diketuk.
+  // it.aktifKey: 'ringkasan' | "<bab>/<subbab>"
   const { subtes, struktur } = it;
   const aktifKey = it.aktifKey || 'ringkasan';
-  const judulBagian = it.judulBagian || [];
   const ringkasanOn = aktifKey === 'ringkasan';
   const babAktif = aktifKey.includes('/') ? aktifKey.split('/')[0] : '';
   // Ubin nomor poin kisi-kisi; abu-abu bila poinnya belum punya materi
@@ -22,19 +21,11 @@
      const key = `${b.id}/${s.id}`;
      const on = key === aktifKey;
      const isi = h.adaIsi(s);
-     const nSoal = s.soal?.length || 0;
-     const bagian = on && judulBagian.length > 0; %>
+     const nSoal = s.soal?.length || 0; %>
 <li>
-  <a href="<%= h.url.subbab(subtes.id, b.id, s.id) %>" class="flex min-h-10 items-center justify-between gap-3 px-3 py-1.5 leading-snug lg:min-h-8 transition <%= bagian ? 'rounded-t' : 'rounded' %> <%= on ? 'bg-korpri-700 font-semibold text-white' : isi ? 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' : 'text-slate-600 hover:bg-slate-100' %>"<%~ on ? ' aria-current="page"' : '' %>>
+  <a href="<%= h.url.subbab(subtes.id, b.id, s.id) %>" class="flex min-h-10 items-center justify-between gap-3 px-3 py-1.5 leading-snug lg:min-h-8 rounded transition <%= on ? 'bg-korpri-700 font-semibold text-white' : isi ? 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' : 'text-slate-600 hover:bg-slate-100' %>"<%~ on ? ' aria-current="page"' : '' %>>
     <span class="min-w-0"><%= s.judul %></span><% if (!isi) { %><span class="shrink-0 text-xs text-slate-600">Segera hadir</span><% } else if (nSoal) { %><span class="shrink-0 text-xs tabular-nums <%= on ? 'text-korpri-100' : 'text-slate-600' %>"><%= nSoal %> soal</span><% } %>
   </a>
-<% if (bagian) { %>
-  <ul role="list" class="rounded-b bg-korpri-50 p-1">
-<% for (const j of judulBagian) { %>
-    <li><a href="#<%= j.id %>" data-bagian class="flex min-h-10 w-full items-start gap-2.5 rounded px-2.5 py-2 text-left lg:min-h-8 lg:py-1.5 text-[13px] leading-snug text-slate-700 transition hover:bg-white hover:text-korpri-900"><span class="mt-[0.45em] h-1.5 w-1.5 shrink-0 rounded-full bg-emas-500" aria-hidden="true"></span><span class="min-w-0"><%= j.text %></span></a></li>
-<% } %>
-  </ul>
-<% } %>
 </li>
 <% } %>
 <% const grupBab = ({ bab: b, poin }) => {

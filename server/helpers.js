@@ -163,6 +163,8 @@ export const ICON = {
   tabel: (c) => svg('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M9 4v16"/>', c),
   buku: (c) => svg('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M8 7h7"/>', c),
   daftar: (c) => svg('<path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/>', c),
+  // Isi halaman: baris teks berbeda panjang (daftar bagian), beda dengan ikon `daftar` (Daftar Materi)
+  isiHalaman: (c) => svg('<path d="M21 5H3"/><path d="M15 12H3"/><path d="M17 19H3"/>', c),
   tutup: (c) => svg('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', c),
   cek: (c) => svg('<path d="m5 12 5 5 9-10"/>', c),
   ulang: (c) => svg('<path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/>', c),

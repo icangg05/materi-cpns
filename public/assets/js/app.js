@@ -156,7 +156,7 @@ function dialogBerriwayat(dlg) {
       if (dlg.open) return;
       // Entri halaman di bawah dialog tidak perlu dipulihkan posisi gulirnya saat kembali:
       // halaman tidak bergerak selama dialog terbuka, dan pemulihan bisa membatalkan gulir
-      // yang baru dimulai (mis. lompat ke bagian dari drawer).
+      // yang baru dimulai (mis. lompat ke bagian dari panel Isi halaman).
       modeGulir = history.scrollRestoration;
       history.scrollRestoration = 'manual';
       dlg.showModal();
@@ -497,6 +497,29 @@ if (halaman === 'subtes') {
     // Tiap kali drawer terbuka (termasuk yang tertunda menunggu animasi tutup), arahkan ke menu aktif
     const isi = drawerEl.querySelector('[data-toc-gulir]');
     new MutationObserver(() => drawerEl.open && posisikanToc(isi)).observe(drawerEl, { attributes: true, attributeFilter: ['open'] });
+  }
+
+  // ---- Isi halaman subbab (tombol mengambang) ----
+  const isiEl = document.getElementById('isi-halaman');
+  if (isiEl) {
+    const isiPanel = dialogBerriwayat(isiEl);
+    const tautanIsi = [...isiEl.querySelectorAll('a[data-bagian]')];
+    document.querySelector('[data-aksi="isi-halaman"]')?.addEventListener('click', () => {
+      // Sorot bagian yang sedang dibaca: judul terakhir yang sudah sampai di bawah header menempel
+      let aktif = null;
+      for (const a of tautanIsi) {
+        const el = document.getElementById(a.getAttribute('href').slice(1));
+        if (el && el.getBoundingClientRect().top <= 120) aktif = a;
+      }
+      tautanIsi.forEach((a) => (a === aktif ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+      isiPanel.buka();
+      if (aktif) {
+        aktif.focus();
+        aktif.scrollIntoView({ block: 'nearest' });
+      }
+    });
+    // Klik latar → tutup. Tautan bagian & tombol Kembali ditangani dialogBerriwayat.
+    isiEl.addEventListener('click', (e) => e.target === isiEl && isiEl.close());
   }
 
   // ---- Thumbnail YouTube gagal dimuat (offline/diblokir): sisakan kotak gelap + logo ----

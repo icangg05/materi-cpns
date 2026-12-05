@@ -145,6 +145,8 @@ Pengecualian format: `og-image.png`, `apple-touch-icon.png`, ikon `site.webmanif
 
 Latihan soal ditampilkan satu per satu dengan deret nomor soal dan tombol Sebelumnya/Berikutnya. Saat dicetak, semua soal tampil berurutan.
 
+Daftar bagian halaman subbab (judul materi, Referensi Materi, Latihan Soal) tidak ada di sidebar. Daftar itu dibuka lewat tombol **Isi halaman** yang mengambang di kanan bawah (`views/partials/isi-halaman.eta`); bagian yang sedang dibaca disorot saat panel dibuka.
+
 ## Font
 
 Mengikuti pemakaian font di cpnslab.id: **Inter** untuk semua teks biasa (paragraf materi, soal, opsi, pembahasan, label), **Plus Jakarta Sans** untuk judul `h1`–`h4`, tombol, logo, lencana, label kapital kecil, dan angka besar. Judul dan `<button>` otomatis memakai Plus Jakarta Sans (layer base di `src/css/app.css`); elemen lain diberi kelas `font-display`, dan teks deskripsi di dalam tombol diberi `font-sans` agar kembali ke Inter. Keduanya variable font (400–800) yang di-host sendiri di `public/assets/fonts/` (subset latin dan latin-ext, Inter juga versi miring); `@font-face` dan token `--font-sans`/`--font-display` ada di `src/css/app.css`.

@@ -151,4 +151,7 @@
 
 <%~ include('./partials/footer') %>
 <%~ include('./partials/drawer') %>
+<% if (it.judulBagian?.length) { %>
+<%~ include('./partials/isi-halaman', { judulBagian: it.judulBagian }) %>
+<% } %>
 <%~ include('./partials/kisi-dialog') %>

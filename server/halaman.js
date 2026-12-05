@@ -106,7 +106,7 @@ export function subbab(req, res) {
 
   const idx = urutan.findIndex((u) => u.sub === s);
   const nSoal = s.soal?.length || 0;
-  // Id judul bagian disiapkan dulu: daftar bagian di sidebar dirender sebelum isi materi
+  // Id judul bagian disiapkan dulu: dipakai panel Isi halaman (tombol mengambang) dan judul di isi materi
   const ctx = petaJudul(s.konten);
   // "video": true di JSON menandai video Google Drive (dari URL Drive, video dan PDF tidak bisa dibedakan)
   const referensi = (s.referensi || []).filter((r) => r?.url).map((r) => ({ ...r, info: infoTautan(r.url, { video: r.video }) }));
