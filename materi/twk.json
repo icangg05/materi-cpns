@@ -2279,16 +2279,294 @@
     {
       "id": "pancasila",
       "judul": "Pancasila",
-      "deskripsi": "Makna, pengamalan, dan hubungan antarsila Pancasila beserta latihan soalnya.",
+      "deskripsi": "Sejarah perumusan, kedudukan dan fungsi, nilai dan ideologi terbuka, serta makna, pengamalan, dan hubungan antarsila Pancasila beserta latihan soalnya.",
       "topik": "4-konsensus",
       "subbab": [
+        {
+          "id": "sejarah-rumusan",
+          "judul": "Sejarah dan Rumusan Pancasila",
+          "subjudul": "Usulan dasar negara di sidang BPUPKI, Piagam Jakarta, dan pengesahan oleh PPKI",
+          "referensi": [
+            { "judul": "Materi TWK Pancasila (PDF)", "url": "https://drive.google.com/file/d/1R91kWu4PFY8awgToOqid-83JRY096Xo6/view?usp=sharing" }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Latar Belakang" },
+            { "type": "paragraph", "text": "Menjelang kekalahannya dalam Perang Pasifik, Jepang berusaha menarik simpati rakyat Indonesia dengan menjanjikan kemerdekaan. Pada **29 April 1945** dibentuk **BPUPKI** (*Dokuritsu Junbi Chōsakai*). Sidang pertamanya pada **29 Mei–1 Juni 1945** membahas **dasar negara**." },
+            { "type": "heading", "level": 2, "text": "Tiga Usulan Dasar Negara" },
+            {
+              "type": "table",
+              "columns": ["Tokoh", "Tanggal", "Rumusan yang diusulkan"],
+              "rows": [
+                ["Mr. Muhammad Yamin", "29 Mei 1945", "Dalam pidato: peri kebangsaan, peri kemanusiaan, peri ketuhanan, peri kerakyatan, dan kesejahteraan rakyat. Dalam usulan tertulis: (1) Ketuhanan Yang Maha Esa; (2) Kebangsaan persatuan Indonesia; (3) Rasa kemanusiaan yang adil dan beradab; (4) Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan; (5) Keadilan sosial bagi seluruh rakyat Indonesia."],
+                ["Mr. Soepomo", "31 Mei 1945", "Negara yang mempersatukan semua golongan dan lapisan rakyat (paham integralistik): (1) Persatuan; (2) Kekeluargaan; (3) Keseimbangan lahir dan batin; (4) Musyawarah; (5) Keadilan rakyat."],
+                ["Ir. Soekarno", "1 Juni 1945", "Dasar negara sebagai *philosofische grondslag* atau *weltanschauung*, yang ia namai **Pancasila**: (1) Kebangsaan Indonesia; (2) Internasionalisme atau perikemanusiaan; (3) Mufakat atau demokrasi; (4) Kesejahteraan sosial; (5) Ketuhanan yang berkebudayaan (Ketuhanan Yang Maha Esa). Kelimanya dapat diperas menjadi **Trisila** (sosio-nasionalisme, sosio-demokrasi, ketuhanan) dan **Ekasila** (gotong royong)."]
+              ]
+            },
+            { "type": "paragraph", "text": "Karena istilah Pancasila pertama kali diperkenalkan dalam pidato Soekarno, **1 Juni** diperingati sebagai **Hari Lahir Pancasila** (Keppres No. 24 Tahun 2016)." },
+            { "type": "heading", "level": 2, "text": "Piagam Jakarta (22 Juni 1945)" },
+            { "type": "paragraph", "text": "Usai sidang pertama dibentuk **Panitia Sembilan** yang diketuai Soekarno, dengan anggota Moh. Hatta, A.A. Maramis, Abikoesno Tjokrosoejoso, Abdul Kahar Muzakir, H. Agus Salim, Achmad Soebardjo, K.H. Wahid Hasjim, dan Moh. Yamin. Pada **22 Juni 1945** panitia ini menghasilkan rancangan pembukaan UUD yang disebut **Piagam Jakarta** (*Jakarta Charter*). Rumusan dasar negara pada alinea keempatnya:" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": ["Ketuhanan, dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya", "Kemanusiaan yang adil dan beradab", "Persatuan Indonesia", "Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan", "Keadilan sosial bagi seluruh rakyat Indonesia"]
+            },
+            { "type": "heading", "level": 2, "text": "Pengesahan oleh PPKI (18 Agustus 1945)" },
+            { "type": "paragraph", "text": "Sehari setelah proklamasi, sebelum sidang PPKI dimulai, Moh. Hatta berkonsultasi dengan sejumlah tokoh Islam, antara lain Ki Bagus Hadikusumo dan Kasman Singodimedjo, untuk menanggapi keberatan wakil-wakil dari Indonesia bagian timur. Hasilnya, tujuh kata \"dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya\" dihapus sehingga sila pertama menjadi **\"Ketuhanan Yang Maha Esa\"**, demi menjaga persatuan bangsa." },
+            { "type": "paragraph", "text": "Dalam sidang **18 Agustus 1945**, **PPKI** mengesahkan UUD 1945 yang Pembukaannya memuat rumusan final Pancasila pada alinea keempat:" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": ["Ketuhanan Yang Maha Esa", "Kemanusiaan yang adil dan beradab", "Persatuan Indonesia", "Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan", "Keadilan sosial bagi seluruh rakyat Indonesia"]
+            },
+            { "type": "paragraph", "text": "Perjalanan UUD 1945 sesudah pengesahan dibahas di bab UUD 1945, subbab Sejarah dan Pengertian UUD." },
+            {
+              "type": "callout",
+              "title": "Catatan koreksi",
+              "content": [
+                { "type": "paragraph", "text": "PDF menulis Pancasila dinyatakan sah sebagai dasar negara \"dalam sidang BPUPKI\". Yang mengesahkan adalah **PPKI** pada 18 Agustus 1945; BPUPKI sudah dibubarkan pada 7 Agustus 1945." }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-pcs-01",
+              "pertanyaan": "Pada 1 Juni 1945, dalam sidang BPUPKI, Soekarno berpidato menyampaikan pemikirannya tentang lima dasar negara Indonesia merdeka yang dinamakan Pancasila. Panca berarti lima dan sila berarti asas. Pernyataan yang sesuai dengan kalimat tersebut adalah bahwa Pancasila menjadi….",
+              "opsi": {
+                "A": "Pandangan hidup bangsa",
+                "B": "Ideologi negara",
+                "C": "Kepribadian bangsa",
+                "D": "Dasar negara",
+                "E": "Perjanjian luhur"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Kalimat soal menyebut **lima dasar negara Indonesia merdeka**. Pidato Soekarno itulah yang menjadi usulan Pancasila, yang kemudian disahkan sebagai **dasar negara** oleh PPKI pada 18 Agustus 1945 dan dicantumkan dalam alinea keempat Pembukaan UUD 1945." },
+                { "type": "paragraph", "text": "Opsi lain juga kedudukan Pancasila, tetapi tidak ditunjuk oleh kalimat soal." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kedudukan-dan-fungsi",
+          "judul": "Kedudukan dan Fungsi Pancasila",
+          "subjudul": "Hubungan Pancasila dengan Pembukaan UUD 1945, sepuluh kedudukan dan fungsinya, serta sifat imperatif Pancasila",
+          "referensi": [
+            { "judul": "Materi TWK Pancasila (PDF)", "url": "https://drive.google.com/file/d/1R91kWu4PFY8awgToOqid-83JRY096Xo6/view?usp=sharing" }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Pancasila dan Pembukaan UUD 1945" },
+            { "type": "paragraph", "text": "Pancasila sebagai **dasar negara** dan Pembukaan UUD 1945 sebagai **dasar hukum** saling berkaitan dan tidak dapat dipisahkan: Pancasila ibarat **roh**, UUD 1945 **raganya**." },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Hubungan formal", "text": "Rumusan Pancasila tercantum dalam alinea keempat Pembukaan UUD 1945, sehingga Pancasila menjadi dasar penyelenggaraan negara sekaligus norma hukum positif. Setiap peraturan, sistem pemerintahan, dan demokrasi harus sesuai dengan nilai Pancasila. Pembukaan berkedudukan sebagai tertib hukum tertinggi." },
+                { "label": "Hubungan material", "text": "Seluruh unsur dan pokok kaidah hukum negara dalam UUD 1945 bersumber dari Pancasila. Karena itu Pancasila juga disebut sumber tertib hukum Indonesia." }
+              ]
+            },
+            { "type": "paragraph", "text": "Hubungan formal dan material untuk tiap sila dibahas di subbab Sila ke-1 sampai Sila ke-5." },
+            { "type": "heading", "level": 2, "text": "Sepuluh Kedudukan dan Fungsi Pancasila" },
+            {
+              "type": "table",
+              "columns": ["No", "Kedudukan/fungsi", "Penjelasan singkat"],
+              "rows": [
+                ["1", "Pandangan hidup (pedoman hidup, *way of life*)", "**Kristalisasi pengalaman hidup** dalam sejarah panjang bangsa yang membentuk karakter, perilaku, etika, tata nilai, dan norma; nilai filosofis untuk memandang dan memaknai kehidupan sehari-hari."],
+                ["2", "Dasar negara", "Dasar dan pedoman untuk **mengatur pemerintahan dan penyelenggaraan negara**, termasuk menyusun peraturan perundang-undangan."],
+                ["3", "Cita-cita bangsa", "Cita-cita dan tujuan yang hendak dicapai bangsa Indonesia."],
+                ["4", "Ideologi nasional (ideologi negara)", "Pedoman cara berpikir masyarakat untuk mencapai cita-cita nasional; **arah dan orientasi** dalam berbangsa dan bernegara."],
+                ["5", "Paradigma pembangunan", "Nilai dasar Pancasila menjadi dasar, tolok ukur, dan kerangka acuan seluruh aspek pembangunan nasional."],
+                ["6", "Perjanjian luhur", "Lahir dari **kesepakatan seluruh rakyat** yang digali dari budaya bangsa dan diwakili para pendiri bangsa (*founding fathers*)."],
+                ["7", "Kepribadian bangsa", "Tercermin dalam sikap, mental, dan perilaku sehari-hari masyarakat, termasuk tidak mudah terpengaruh kepribadian bangsa lain."],
+                ["8", "Sumber dari segala sumber hukum", "Setiap produk hukum, tertulis maupun tidak tertulis, tidak boleh bertentangan dengan nilai dasar Pancasila (Pasal 2 UU No. 12 Tahun 2011)."],
+                ["9", "Falsafah hidup bangsa", "Sarana yang diyakini paling benar, adil, dan bijaksana untuk mempersatukan bangsa."],
+                ["10", "Jiwa bangsa", "Nyawa dan ciri khas bangsa Indonesia."]
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Cara cepat membedakan",
+              "content": [
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Pandangan hidup", "text": "kristalisasi pengalaman, memandang dan memaknai kehidupan, acuan sehari-hari." },
+                    { "label": "Dasar negara", "text": "mengatur penyelenggaraan negara, menyusun perundang-undangan." },
+                    { "label": "Ideologi negara", "text": "arah dan orientasi bernegara, cara berpikir menuju cita-cita." },
+                    { "label": "Perjanjian luhur", "text": "kesepakatan para pendiri bangsa." }
+                  ]
+                }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Sifat Pancasila" },
+            { "type": "paragraph", "text": "Sebagai **dasar negara**, Pancasila bersifat **imperatif**: mengikat dan memaksa setiap warga negara untuk tunduk, dan pelanggarannya dapat dikenai sanksi hukum. Sifat ini lahir karena Pancasila ditetapkan secara yuridis konstitusional dalam Pembukaan UUD 1945 dan dijabarkan dalam pasal-pasal serta peraturan perundang-undangan." },
+            { "type": "paragraph", "text": "Dalam kehidupan sehari-hari sebagai **pandangan hidup**, pengamalan Pancasila tidak disertai sanksi hukum, tetapi tetap **mengikat secara moral**: setiap warga negara terikat pada cita-cita yang dikandungnya. Pancasila juga disebut:" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Ampuh", "text": "menjadi sarana tepat untuk memecahkan masalah besar bangsa." },
+                { "label": "Sakti", "text": "tangguh menangkal bahaya yang mengancam kelangsungan negara." },
+                { "label": "Lestari", "text": "nilai-nilainya terus terpancar dalam kehidupan bangsa." }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-pcs-02",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Perhatikan pernyataan berikut ini!" },
+                {
+                  "type": "list",
+                  "ordered": true,
+                  "items": ["Pancasila merupakan lima nilai filosofis dan mendasar yang digunakan untuk memandang dan memaknai dunia dan kehidupan.", "Pancasila menjadi panduan yang menunjukkan arah dan orientasi dalam kehidupan bernegara.", "Menyusun perundang-undangan yang mengacu pada nilai-nilai Pancasila.", "Menjadikan nilai-nilai Pancasila sebagai arah dan orientasi dalam berbangsa dan bernegara.", "Pancasila merupakan nilai-nilai dasar dan luhur bangsa Indonesia yang menjadi acuan dalam kehidupan bangsa Indonesia sehari-hari."]
+                },
+                { "type": "paragraph", "text": "Dari pernyataan tersebut, yang merupakan penjelasan Pancasila sebagai pandangan hidup bangsa ditunjukkan oleh nomor…." }
+              ],
+              "opsi": {
+                "A": "1 dan 4",
+                "B": "4 dan 5",
+                "C": "2 dan 3",
+                "D": "3 dan 5",
+                "E": "1 dan 5"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Nomor 1", "text": "Memandang dan memaknai dunia dan kehidupan: **pandangan hidup**." },
+                    { "label": "Nomor 2", "text": "Arah dan orientasi bernegara: ideologi negara." },
+                    { "label": "Nomor 3", "text": "Menyusun perundang-undangan: dasar negara." },
+                    { "label": "Nomor 4", "text": "Arah dan orientasi berbangsa dan bernegara: ideologi negara." },
+                    { "label": "Nomor 5", "text": "Acuan kehidupan sehari-hari: **pandangan hidup**." }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-pcs-03",
+              "pertanyaan": "Pancasila merupakan kristalisasi dari pengalaman hidup dalam sejarah panjang bangsa Indonesia yang telah membentuk karakter, perilaku, etika, tata nilai, dan norma. Pernyataan tersebut membuktikan bahwa Pancasila berfungsi sebagai….",
+              "opsi": {
+                "A": "Dasar negara",
+                "B": "Pedoman hidup bangsa",
+                "C": "Ideologi negara",
+                "D": "Kepribadian bangsa",
+                "E": "Jiwa bangsa"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Frasa **kristalisasi pengalaman hidup** yang membentuk karakter, perilaku, etika, tata nilai, dan norma adalah penjelasan Pancasila sebagai **pedoman hidup atau pandangan hidup bangsa** (*way of life*)." },
+                { "type": "paragraph", "text": "Kepribadian bangsa (D) menekankan cerminan sikap dan perilaku yang membedakan dari bangsa lain, sedangkan jiwa bangsa (E) menekankan Pancasila sebagai nyawa dan ciri khas bangsa." }
+              ]
+            },
+            {
+              "id": "twk-pcs-04",
+              "pertanyaan": "Pancasila dicantumkan dalam Pembukaan UUD 1945 sebagai dasar negara Indonesia yang sah. Pancasila sebagai dasar negara digunakan untuk mengatur segala tatanan kehidupan bangsa Indonesia dan penyelenggaraan negara. Pancasila dijadikan dasar negara karena….",
+              "opsi": {
+                "A": "Sejarah bangsa Indonesia sangat terkait erat dengan sejarah lahirnya Pancasila",
+                "B": "Pancasila diusulkan oleh para pendiri bangsa Indonesia",
+                "C": "Pancasila dapat dijadikan alat pemersatu bangsa",
+                "D": "Nilai yang ada dalam Pancasila mencerminkan jiwa bangsa Indonesia",
+                "E": "Pancasila dianggap sangat demokratis sehingga cocok untuk NKRI"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Salah satu alasan Pancasila dijadikan dasar negara adalah karena nilainya **berasal dari nilai luhur bangsa** dan mencerminkan sekaligus sesuai dengan jiwa bangsa Indonesia. Pancasila bukan hanya mencerminkan kepribadian, tetapi juga memberi arah bagi masa depan." },
+                { "type": "paragraph", "text": "Opsi A dan B adalah fakta sejarah, bukan alasan. Opsi C adalah fungsi atau akibat dari Pancasila, dan opsi E menyempitkan Pancasila pada satu nilai saja." }
+              ]
+            },
+            {
+              "id": "twk-pcs-05",
+              "pertanyaan": "Pancasila bersifat lestari karena nilai-nilainya terus terpancar dalam kehidupan bangsa. Selain bersifat lestari, Pancasila juga bersifat imperatif. Sifat imperatif Pancasila terlihat dari kedudukan Pancasila sebagai….",
+              "opsi": {
+                "A": "Pedoman hidup bangsa",
+                "B": "Dasar negara sekaligus ideologi negara",
+                "C": "Kepribadian bangsa",
+                "D": "Perjanjian luhur bangsa",
+                "E": "Moral pembangunan"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Sifat imperatif berarti **mengikat atau memaksa** setiap warga negara untuk tunduk pada Pancasila, dan siapa pun yang melanggar dapat dikenai sanksi hukum. Sifat ini didapat karena Pancasila adalah **dasar negara sekaligus ideologi negara** yang mengatur penyelenggaraan negara, sebagaimana tertuang secara yuridis konstitusional dalam alinea keempat Pembukaan UUD 1945 dan dijabarkan dalam pasal-pasal serta peraturan perundang-undangan." },
+                { "type": "paragraph", "text": "Sebagai pedoman hidup, kepribadian bangsa, perjanjian luhur, maupun moral pembangunan, Pancasila mengikat secara moral, tetapi tidak disertai sanksi hukum." },
+                { "type": "paragraph", "text": "*Catatan:* kunci di PDF referensi tertulis D (perjanjian luhur), padahal pembahasan PDF itu sendiri menyebut sifat imperatif berasal dari kedudukan Pancasila sebagai dasar negara sekaligus ideologi negara. Opsi B di PDF hanya berbunyi \"Ideologi Negara\"; di sini ditulis lengkap agar sesuai dengan pembahasannya, dan kuncinya menjadi B." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nilai-dan-ideologi-terbuka",
+          "judul": "Nilai Pancasila dan Ideologi Terbuka",
+          "subjudul": "Nilai dasar, instrumental, dan praksis; tiga dimensi ideologi; serta batas keterbukaan Pancasila",
+          "referensi": [
+            { "judul": "Materi TWK Pancasila (PDF)", "url": "https://drive.google.com/file/d/1R91kWu4PFY8awgToOqid-83JRY096Xo6/view?usp=sharing" }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Tiga Tingkatan Nilai Pancasila" },
+            {
+              "type": "table",
+              "columns": ["Nilai", "Isi", "Sifat"],
+              "rows": [
+                ["Nilai dasar", "Hakikat kelima sila Pancasila. Bersifat universal dan memuat **cita-cita, tujuan**, serta nilai yang baik dan benar.", "**Tetap**; melekat pada kelangsungan hidup negara."],
+                ["Nilai instrumental", "Penjabaran nilai dasar berupa **peraturan perundang-undangan dan lembaga pelaksananya**, misalnya UUD, UU, dan peraturan lainnya.", "Dapat disesuaikan dengan perkembangan zaman dan aspirasi masyarakat, asalkan tetap berdasar nilai dasar."],
+                ["Nilai praksis", "Realisasi nilai instrumental dalam **pengamalan nyata** sehari-hari di masyarakat, bangsa, dan negara.", "Selalu berkembang dan dapat diperbaiki (direformasi); inilah yang membuat Pancasila menjadi ideologi terbuka."]
+              ]
+            },
+            { "type": "paragraph", "text": "Di subbab Sila ke-1 sampai ke-5: bunyi sila adalah **nilai dasar**, pasal-pasal UUD yang menjabarkannya adalah **nilai instrumental**, dan butir pengamalannya adalah **nilai praksis**." },
+            { "type": "heading", "level": 2, "text": "Pancasila sebagai Ideologi Terbuka" },
+            { "type": "paragraph", "text": "Pancasila berakar pada pandangan hidup dan falsafah bangsa sehingga memenuhi syarat sebagai **ideologi terbuka**. Artinya Pancasila mampu berinteraksi secara dinamis: **nilai dasarnya tidak berubah**, tetapi pelaksanaannya disesuaikan dengan kebutuhan dan tantangan nyata setiap zaman. Ideologi Pancasila bersifat aktual, dinamis, antisipatif, dan mampu menyesuaikan diri dengan perkembangan zaman, ilmu pengetahuan, teknologi, serta aspirasi masyarakat." },
+            { "type": "heading", "level": 3, "text": "Tiga Dimensi Ideologi" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                { "label": "Dimensi realitas", "text": "Nilai dasarnya bersumber dari **nilai riil yang hidup dalam masyarakat**, yaitu budaya dan pengalaman sejarah bangsa Indonesia sendiri." },
+                { "label": "Dimensi idealisme", "text": "Ideologi memberi **harapan dan cita-cita** tentang masa depan yang lebih baik." },
+                { "label": "Dimensi fleksibilitas", "text": "Ideologi memiliki **keluwesan** yang memungkinkan pengembangan pemikiran baru tanpa kehilangan jati diri nilai dasarnya." }
+              ]
+            },
+            { "type": "heading", "level": 3, "text": "Batas Keterbukaan" },
+            { "type": "paragraph", "text": "Keterbukaan ideologi Pancasila tetap memiliki batas. Keterbukaan itu harus memperhatikan:" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": ["Stabilitas nasional yang dinamis.", "Larangan terhadap paham marxisme, leninisme, dan komunisme (TAP MPRS No. XXV/MPRS/1966).", "Pencegahan berkembangnya paham liberal.", "Larangan terhadap pandangan ekstrem yang menggelisahkan kehidupan masyarakat.", "Penciptaan norma baru harus melalui kesepakatan."]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-pcs-06",
+              "pertanyaan": "Tujuan menciptakan kesejahteraan sosial, baik sandang maupun pangan, tanpa adanya kesenjangan dari segi sosial, ekonomi, budaya, maupun politik sehingga keadilan dapat diwujudkan adalah cita-cita yang terkandung dalam sila kelima. Dalam tingkatan nilai Pancasila, cita-cita tersebut termasuk nilai….",
+              "opsi": {
+                "A": "negara",
+                "B": "dasar",
+                "C": "praksis",
+                "D": "absolut",
+                "E": "instrumental"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Nilai dasar adalah hakikat sila-sila Pancasila yang memuat **cita-cita dan tujuan**. Tujuan mewujudkan kesejahteraan dan keadilan sosial tanpa kesenjangan adalah isi nilai dasar sila kelima." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Nilai instrumental", "text": "penjabarannya dalam peraturan, misalnya Pasal 34 UUD 1945 tentang jaminan sosial." },
+                    { "label": "Nilai praksis", "text": "tindakan nyata, misalnya menyalurkan bantuan kepada warga miskin." },
+                    { "label": "Nilai negara dan nilai absolut", "text": "bukan tingkatan nilai Pancasila." }
+                  ]
+                },
+                { "type": "paragraph", "text": "*Catatan:* di PDF referensi, kalimat soal berbunyi \"merupakan penerapan pelaksanaan dari nilai Pancasila\", yang dapat mengecoh ke nilai praksis. Kalimat soal di sini diperjelas tanpa mengubah kuncinya." }
+              ]
+            }
+          ]
+        },
         {
           "id": "sila-1",
           "judul": "Sila ke-1",
           "subjudul": "Ketuhanan Yang Maha Esa",
           "lambang": "Bintang",
           "referensi": [
-            { "judul": "Video pembahasan Sila ke-1", "url": "https://www.youtube.com/watch?v=Fj7z66_qPh4" }
+            { "judul": "Video pembahasan Sila ke-1", "url": "https://www.youtube.com/watch?v=Fj7z66_qPh4" },
+            { "judul": "Materi TWK Pancasila (PDF)", "url": "https://drive.google.com/file/d/1R91kWu4PFY8awgToOqid-83JRY096Xo6/view?usp=sharing" }
           ],
           "konten": [
             { "type": "heading", "level": 2, "text": "Makna Filosofis Sila Pertama" },
@@ -2334,6 +2612,19 @@
                 { "label": "Pasal 29 Ayat (1)", "text": "\"Negara berdasar atas Ketuhanan Yang Maha Esa.\"" },
                 { "label": "Pasal 29 Ayat (2)", "text": "Menjamin kemerdekaan tiap-tiap penduduk untuk memeluk agamanya masing-masing." }
               ]
+            },
+            { "type": "paragraph", "text": "Kebebasan beragama juga dijamin dalam pasal hak asasi manusia hasil amandemen:" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Pasal 28E Ayat (1)", "text": "\"Setiap orang bebas memeluk agama dan beribadat menurut agamanya, memilih pendidikan dan pengajaran, memilih pekerjaan, memilih kewarganegaraan, memilih tempat tinggal di wilayah negara dan meninggalkannya, serta berhak kembali.\"" },
+                { "label": "Pasal 28E Ayat (2)", "text": "\"Setiap orang berhak atas kebebasan meyakini kepercayaan, menyatakan pikiran dan sikap, sesuai dengan hati nuraninya.\"" }
+              ]
+            },
+            { "type": "heading", "level": 3, "text": "Hak Asasi dalam Sila Pertama" },
+            {
+              "type": "list",
+              "items": ["Hak melakukan ibadah menurut keyakinan masing-masing.", "Hak kemerdekaan beragama bagi setiap orang untuk memilih serta menjalankan agamanya.", "Hak bebas dari pembedaan ras, warna kulit, jenis kelamin, bahasa, dan agama."]
             },
             { "type": "heading", "level": 2, "text": "Butir Pengamalan Sila Pertama" },
             {
@@ -2500,6 +2791,30 @@
                   ]
                 }
               ]
+            },
+            {
+              "id": "twk-pcs-07",
+              "pertanyaan": "Makna sila Ketuhanan Yang Maha Esa dalam pelaksanaan keyakinan bagi tiap penduduk sebagai implementasi hak pada Pasal 29 ayat (2) UUD NRI Tahun 1945 adalah….",
+              "opsi": {
+                "A": "Setiap orang yang hidup di Indonesia boleh berkeyakinan apa saja",
+                "B": "Setiap orang yang tinggal di Indonesia dilindungi dalam berkeyakinan apa saja",
+                "C": "Setiap warga negara dilindungi untuk beragama dan berkeyakinan terhadap Tuhan YME",
+                "D": "Setiap orang yang tinggal di Indonesia dilindungi untuk beragama dan berkeyakinan terhadap Tuhan YME",
+                "E": "Setiap orang boleh beragama dan berkeyakinan terhadap Tuhan YME"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Pasal 29 ayat (2) berbunyi: \"Negara menjamin kemerdekaan tiap-tiap **penduduk** untuk memeluk agamanya masing-masing dan untuk beribadat menurut agamanya dan kepercayaannya itu.\"" },
+                { "type": "paragraph", "text": "**Negara menjamin** berarti pemerintah wajib memberi perlindungan, keamanan, penghormatan, dan fasilitas bagi penduduk untuk memeluk agama dan beribadah. **Penduduk** adalah setiap orang yang tinggal di Indonesia, tidak hanya warga negara." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A dan B", "text": "\"Berkeyakinan apa saja\" tidak sejalan dengan dasar Ketuhanan Yang Maha Esa." },
+                    { "label": "C", "text": "Subjeknya warga negara, lebih sempit daripada penduduk." },
+                    { "label": "E", "text": "Kata \"boleh\" tidak menunjukkan jaminan dan perlindungan negara." }
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -2509,7 +2824,8 @@
           "subjudul": "Kemanusiaan yang Adil dan Beradab",
           "lambang": "Rantai",
           "referensi": [
-            { "judul": "Video pembahasan Sila ke-2", "url": "https://www.youtube.com/watch?v=z29t9kFI3zA" }
+            { "judul": "Video pembahasan Sila ke-2", "url": "https://www.youtube.com/watch?v=z29t9kFI3zA" },
+            { "judul": "Materi TWK Pancasila (PDF)", "url": "https://drive.google.com/file/d/1R91kWu4PFY8awgToOqid-83JRY096Xo6/view?usp=sharing" }
           ],
           "konten": [
             { "type": "heading", "level": 2, "text": "Makna Filosofis Sila Kedua" },
@@ -2561,6 +2877,19 @@
                 { "label": "Pasal 28J", "text": "Wajib menghormati hak asasi manusia lain." },
                 { "label": "Pasal 34", "text": "Perlindungan terhadap fakir miskin dan anak terlantar sebagai bentuk kemanusiaan yang adil." }
               ]
+            },
+            { "type": "paragraph", "text": "Nilai kemanusiaan juga tampak pada kewenangan Presiden memberi pengampunan dalam **Pasal 14** (dibahas di bab Lembaga Negara, subbab Presiden):" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Ayat (1)", "text": "Presiden memberi **grasi dan rehabilitasi** dengan memperhatikan pertimbangan **Mahkamah Agung**." },
+                { "label": "Ayat (2)", "text": "Presiden memberi **amnesti dan abolisi** dengan memperhatikan pertimbangan **DPR**." }
+              ]
+            },
+            { "type": "heading", "level": 3, "text": "Hak Asasi dalam Sila Kedua" },
+            {
+              "type": "list",
+              "items": ["Hak pengakuan terhadap martabat manusia (*dignity of man*).", "Hak asasi manusia (*human rights*).", "Hak kebebasan manusia (*human freedom*).", "Hak sama di depan hukum dan atas perlindungan hukum yang sama.", "Hak persamaan derajat, hak, dan kewajiban antarsesama manusia."]
             },
             { "type": "heading", "level": 2, "text": "Butir Pengamalan Sila Kedua" },
             {
@@ -2718,6 +3047,62 @@
                 { "type": "paragraph", "text": "Eksploitasi anak untuk mengemis atau mengamen bertentangan dengan Sila Kedua karena inti sila ini adalah pengakuan terhadap **martabat manusia** dan **hak asasi manusia (HAM)**. Sila kedua menuntut kita memperlakukan manusia sesuai dengan harkat dan martabatnya sebagai makhluk Tuhan." },
                 { "type": "paragraph", "text": "Mengeksploitasi anak untuk kepentingan ekonomi berarti menjadikan anak sebagai \"alat\" atau \"objek\" produksi, bukan sebagai manusia yang harus dilindungi hak hidup dan hak tumbuh kembangnya. Setiap anak memiliki hak dasar untuk mendapatkan pendidikan, perlindungan, dan waktu bermain. Memaksa mereka bekerja di jalanan secara langsung merampas hak-hak tersebut. Kata \"Adil\" berarti memberikan apa yang menjadi haknya, dan \"Beradab\" berarti memperlakukan sesama dengan cara yang manusiawi. Eksploitasi tidak adil dan tidak beradab karena memanfaatkan kerentanan anak." }
               ]
+            },
+            {
+              "id": "twk-pcs-08",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Perhatikan pernyataan berikut!" },
+                {
+                  "type": "list",
+                  "ordered": true,
+                  "items": ["Menggunakan bahan baku dalam negeri dalam proses produksi", "Pemanfaatan sumber daya alam dengan tetap memperhatikan kelestarian lingkungan dan kepentingan umum", "Persaingan ekonomi yang bebas monopoli", "Menciptakan perekonomian yang berdasarkan kebersamaan dan kekeluargaan", "Menciptakan perekonomian yang terbebas dari penindasan terhadap sesama"]
+                },
+                { "type": "paragraph", "text": "Berdasarkan pernyataan tersebut, yang merupakan implementasi nilai kemanusiaan dalam mewujudkan ekonomi kerakyatan adalah nomor…." }
+              ],
+              "opsi": {
+                "A": "2 dan 3",
+                "B": "1 dan 3",
+                "C": "2 dan 5",
+                "D": "4 dan 5",
+                "E": "3 dan 5"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Nomor 1", "text": "Mengutamakan bahan baku dalam negeri: sila ketiga (cinta produk bangsa sendiri)." },
+                    { "label": "Nomor 2", "text": "Memperhatikan kepentingan umum: sila kelima." },
+                    { "label": "Nomor 3", "text": "Bebas monopoli: **sila kedua**, karena monopoli membuat satu pihak berlaku semena-mena terhadap pihak lain." },
+                    { "label": "Nomor 4", "text": "Kebersamaan dan kekeluargaan: sila kelima (sejalan dengan Pasal 33 ayat (1))." },
+                    { "label": "Nomor 5", "text": "Bebas dari penindasan terhadap sesama: **sila kedua**." }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-pcs-09",
+              "pertanyaan": "Berikut ini sikap bela negara yang mencerminkan nilai kemanusiaan yang adil dan beradab dalam kehidupan sehari-hari adalah….",
+              "opsi": {
+                "A": "Menumbuhkan sikap patriotisme dan pantang menyerah demi kemajuan bangsa dan negara",
+                "B": "Rela berkorban untuk membantu orang lain agar dapat berdiri sendiri",
+                "C": "Berpartisipasi aktif dalam penegakan supremasi hukum",
+                "D": "Aktif dalam kegiatan kerja bakti dan gotong royong di lingkungan sekitar",
+                "E": "Aktif dalam kegiatan siskamling"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Penegakan supremasi hukum mencerminkan butir sila kedua **\"berani membela kebenaran dan keadilan\"** serta persamaan kedudukan setiap orang di depan hukum." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "Patriotisme: sila ketiga." },
+                    { "label": "B", "text": "Membantu orang lain agar dapat berdiri sendiri: butir sila kelima." },
+                    { "label": "D", "text": "Kerja bakti dan gotong royong: sila kelima (kekeluargaan dan kegotongroyongan)." },
+                    { "label": "E", "text": "Siskamling: sila ketiga (menjaga keamanan bersama)." }
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -2727,7 +3112,8 @@
           "subjudul": "Persatuan Indonesia",
           "lambang": "Pohon Beringin",
           "referensi": [
-            { "judul": "Video pembahasan Sila ke-3", "url": "https://www.youtube.com/watch?v=-gKrX4EdlFk" }
+            { "judul": "Video pembahasan Sila ke-3", "url": "https://www.youtube.com/watch?v=-gKrX4EdlFk" },
+            { "judul": "Materi TWK Pancasila (PDF)", "url": "https://drive.google.com/file/d/1R91kWu4PFY8awgToOqid-83JRY096Xo6/view?usp=sharing" }
           ],
           "konten": [
             { "type": "heading", "level": 2, "text": "Makna Filosofis Sila Ketiga" },
@@ -2770,6 +3156,12 @@
                 { "label": "Pasal 32", "text": "Pengembangan kebudayaan nasional sebagai perekat persatuan." },
                 { "label": "Pasal 35, 36, 36A, 36B", "text": "Identitas nasional (Bendera Merah Putih, Bahasa Indonesia, Lambang Garuda Pancasila, dan Lagu Indonesia Raya)." }
               ]
+            },
+            { "type": "paragraph", "text": "Dari segi wilayah, nilai persatuan juga dijabarkan dalam **Pasal 25A**: \"Negara Kesatuan Republik Indonesia adalah sebuah negara kepulauan yang berciri Nusantara dengan wilayah yang batas-batas dan hak-haknya ditetapkan dengan undang-undang.\"" },
+            { "type": "heading", "level": 3, "text": "Hak Asasi dalam Sila Ketiga" },
+            {
+              "type": "list",
+              "items": ["Hak menikmati hak-hak asasinya tanpa pembatasan dan belenggu.", "Hak bergaul satu sama lain dalam semangat persaudaraan.", "Hak dilahirkan merdeka serta mempunyai martabat dan hak-hak yang sama."]
             },
             { "type": "heading", "level": 2, "text": "Butir Pengamalan Sila Ketiga" },
             {
@@ -2930,6 +3322,29 @@
                 },
                 { "type": "paragraph", "text": "Jadi, jawabannya nomor **2, 3, dan 5**." }
               ]
+            },
+            {
+              "id": "twk-pcs-10",
+              "pertanyaan": "Makna sila Persatuan Indonesia dalam pelaksanaan pertahanan dan keamanan bangsa sebagai implementasi Pasal 30 UUD NRI Tahun 1945 adalah….",
+              "opsi": {
+                "A": "Negara dapat melakukan apa saja jika negara dalam keadaan genting",
+                "B": "Negara dapat melakukan tindakan represif untuk ketertiban jika negara dalam keadaan genting",
+                "C": "Negara dapat menertibkan siapa pun dengan alasan dan keadaan apa pun",
+                "D": "Negara akan menjalin kerja sama dengan luar negeri untuk keamanan dalam negeri jika keadaan genting",
+                "E": "Negara melindungi warga negara Indonesia sepanjang masih berada di tanah air"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Pasal 30 mengatur pertahanan dan keamanan negara. Tujuannya melindungi segenap bangsa dan seluruh tumpah darah Indonesia. Dalam keadaan genting, negara melalui TNI dan Polri dapat bertindak **represif**, yaitu menindak secara tegas untuk memulihkan ketertiban, tetapi tetap menurut hukum." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A dan C", "text": "\"Apa saja\" dan \"siapa pun dengan alasan apa pun\" membuka tindakan sewenang-wenang yang bertentangan dengan negara hukum dan HAM." },
+                    { "label": "D", "text": "Pertahanan dan keamanan diselenggarakan melalui **sistem pertahanan dan keamanan rakyat semesta** (Pasal 30 ayat (2)) yang bertumpu pada kekuatan bangsa sendiri, bukan bantuan asing." },
+                    { "label": "E", "text": "Perlindungan negara juga mencakup WNI yang berada di luar negeri." }
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -2939,7 +3354,8 @@
           "subjudul": "Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan",
           "lambang": "Kepala Banteng",
           "referensi": [
-            { "judul": "Video pembahasan Sila ke-4", "url": "https://www.youtube.com/watch?v=idrLFUxjjkY&t=32s" }
+            { "judul": "Video pembahasan Sila ke-4", "url": "https://www.youtube.com/watch?v=idrLFUxjjkY&t=32s" },
+            { "judul": "Materi TWK Pancasila (PDF)", "url": "https://drive.google.com/file/d/1R91kWu4PFY8awgToOqid-83JRY096Xo6/view?usp=sharing" }
           ],
           "konten": [
             { "type": "heading", "level": 2, "text": "Makna Filosofis Sila Keempat" },
@@ -2981,6 +3397,28 @@
                 { "label": "Pasal 18", "text": "Mengatur pemerintahan daerah yang dijalankan secara demokratis." },
                 { "label": "Pasal 19 dan 22C", "text": "Mengatur DPR dan DPD sebagai lembaga perwakilan." },
                 { "label": "Pasal 22E", "text": "Mengatur Pemilihan Umum (Pemilu) sebagai sarana perwujudan kedaulatan rakyat." }
+              ]
+            },
+            { "type": "paragraph", "text": "Bunyi beberapa pasal kunci yang sering dikutip dalam soal:" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Pasal 2 Ayat (1)", "text": "\"Majelis Permusyawaratan Rakyat terdiri atas anggota Dewan Perwakilan Rakyat dan anggota Dewan Perwakilan Daerah yang dipilih melalui pemilihan umum dan diatur lebih lanjut dengan undang-undang.\"" },
+                { "label": "Pasal 6A Ayat (1)", "text": "\"Presiden dan Wakil Presiden dipilih dalam satu pasangan secara langsung oleh rakyat.\" Rincian pencalonan dan syarat kemenangannya dibahas di bab Lembaga Negara, subbab Presiden." },
+                { "label": "Pasal 19 Ayat (1)", "text": "\"Anggota Dewan Perwakilan Rakyat dipilih melalui pemilihan umum.\"" }
+              ]
+            },
+            { "type": "paragraph", "text": "Contoh nilai praksis lain yang sering muncul: menghindari aksi *walk out* dalam musyawarah, ikut serta dalam pemilu, pilpres, dan pilkada, serta menghormati pendapat orang lain." },
+            { "type": "heading", "level": 3, "text": "Hak Asasi dalam Sila Keempat" },
+            {
+              "type": "list",
+              "items": ["Hak mengeluarkan pendapat.", "Hak berkumpul dan mengadakan rapat.", "Hak ikut serta dalam pemerintahan.", "Hak menduduki jabatan politik."]
+            },
+            {
+              "type": "callout",
+              "title": "Catatan koreksi",
+              "content": [
+                { "type": "paragraph", "text": "PDF Pancasila mengutip Pasal 2 ayat (1) dengan bunyi **sebelum amandemen** (\"ditambah dengan utusan-utusan dari daerah-daerah dan golongan-golongan\"). Bunyi yang berlaku sekarang adalah hasil Perubahan Keempat seperti di atas: MPR terdiri atas anggota DPR dan anggota DPD." }
               ]
             },
             { "type": "heading", "level": 2, "text": "Butir Pengamalan Sila Keempat" },
@@ -3145,6 +3583,29 @@
                 { "type": "paragraph", "text": "Dalam sidang paripurna lembaga legislatif, mekanisme pengambilan keputusan yang sesuai dengan **Sila Keempat Pancasila** adalah musyawarah untuk mufakat. Namun, jika mufakat tidak tercapai meski sudah diupayakan, jalan keluar terakhirnya adalah **pengambilan keputusan berdasarkan suara terbanyak (voting)**. Prinsip ini juga tertulis dalam Pasal 2 ayat (3) UUD 1945 untuk MPR: \"Segala putusan Majelis Permusyawaratan Rakyat ditetapkan dengan suara yang terbanyak.\"" },
                 { "type": "paragraph", "text": "Bandingkan dengan soal rapat desa (soal 3): di sana musyawarah belum benar-benar buntu, sehingga yang tepat adalah musyawarah ulang. Di soal ini, mufakat sudah diupayakan lewat lobi dan tetap buntu, sementara RUU-nya mendesak, sehingga voting menjadi jalan terakhir." }
               ]
+            },
+            {
+              "id": "twk-pcs-11",
+              "pertanyaan": "Makna sila Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan dalam pengambilan keputusan di ruang publik sebagai implementasi HAM di Indonesia adalah….",
+              "opsi": {
+                "A": "Setiap usulan untuk legitimasi keinginan rakyat harus dikabulkan",
+                "B": "Segala keputusan untuk kebijakan publik mengacu pada kepentingan kekuasaan yang mengatasnamakan rakyat",
+                "C": "Segala kebijakan merupakan hasil kajian sosiologis, politis, dan hukum yang terjadi di masyarakat",
+                "D": "Kebijakan diambil untuk terpenuhinya segala keinginan rakyat",
+                "E": "Seluruh usulan kebijakan publik harus berdasarkan referendum rakyat"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Setiap kebijakan publik harus melalui **kajian** sosiologis, politis, dan hukum demi keadilan dan kemakmuran rakyat. Inilah wujud hikmat kebijaksanaan: keputusan diambil dengan akal sehat dan pertimbangan matang." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A dan D", "text": "Tidak semua usulan dan keinginan rakyat bisa dikabulkan; perlu dikaji terlebih dahulu." },
+                    { "label": "B", "text": "Kebijakan publik mengacu pada kemakmuran rakyat, bukan kepentingan kekuasaan." },
+                    { "label": "E", "text": "Referendum hanya dipakai untuk hal tertentu, misalnya jajak pendapat Timor Timur tahun 1999 yang kemudian menjadi Timor Leste." }
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -3154,7 +3615,8 @@
           "subjudul": "Keadilan Sosial bagi Seluruh Rakyat Indonesia",
           "lambang": "Padi & Kapas",
           "referensi": [
-            { "judul": "Video pembahasan Sila ke-5", "url": "https://www.youtube.com/watch?v=r2m2VYUCzF0" }
+            { "judul": "Video pembahasan Sila ke-5", "url": "https://www.youtube.com/watch?v=r2m2VYUCzF0" },
+            { "judul": "Materi TWK Pancasila (PDF)", "url": "https://drive.google.com/file/d/1R91kWu4PFY8awgToOqid-83JRY096Xo6/view?usp=sharing" }
           ],
           "konten": [
             { "type": "heading", "level": 2, "text": "Makna Filosofis Sila Kelima" },
@@ -3205,6 +3667,21 @@
               ]
             },
 
+            { "type": "paragraph", "text": "Pasal 33 dibahas lengkap di bab UUD 1945, subbab Pasal-Pasal yang Sering Muncul. Pasal 34 yang juga menjabarkan sila kelima berbunyi:" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Ayat (1)", "text": "\"Fakir miskin dan anak-anak yang terlantar dipelihara oleh negara.\"" },
+                { "label": "Ayat (2)", "text": "\"Negara mengembangkan sistem jaminan sosial bagi seluruh rakyat dan memberdayakan masyarakat yang lemah dan tidak mampu sesuai dengan martabat kemanusiaan.\"" },
+                { "label": "Ayat (3)", "text": "\"Negara bertanggung jawab atas penyediaan fasilitas pelayanan kesehatan dan fasilitas pelayanan umum yang layak.\"" },
+                { "label": "Ayat (4)", "text": "\"Ketentuan lebih lanjut mengenai pelaksanaan pasal ini diatur dalam undang-undang.\"" }
+              ]
+            },
+            { "type": "heading", "level": 3, "text": "Hak Asasi dalam Sila Kelima" },
+            {
+              "type": "list",
+              "items": ["Hak setiap warga negara atas kebebasan hak milik.", "Hak atas jaminan sosial.", "Hak mendapatkan pekerjaan dan perlindungan kesehatan."]
+            },
             { "type": "heading", "level": 2, "text": "Butir Pengamalan Sila Kelima" },
             {
               "type": "table",
@@ -3365,6 +3842,62 @@
               "pembahasan": [
                 { "type": "paragraph", "text": "Program Makan Bergizi Gratis (MBG) merupakan wujud nyata dari sila kelima Keadilan Sosial bagi Seluruh Rakyat Indonesia, karena memastikan setiap warga negara, khususnya kelompok rentan (anak sekolah, balita, ibu hamil), memperoleh hak atas **kebutuhan dasar** berupa makanan bergizi." },
                 { "type": "paragraph", "text": "Keadilan sosial tidak hanya berarti perlakuan hukum yang sama, tetapi juga pemerataan akses terhadap kebutuhan hidup yang layak. Dengan menjamin kebutuhan dasar, pemerintah berusaha mengatasi ketimpangan sosial, mencegah stunting, dan meningkatkan kualitas sumber daya manusia secara merata di seluruh wilayah Indonesia." }
+              ]
+            },
+            {
+              "id": "twk-pcs-12",
+              "pertanyaan": "Makna sila Keadilan Sosial bagi Seluruh Rakyat Indonesia dalam pelaksanaan standar hidup layak sebagai implementasi HAM di Indonesia adalah….",
+              "opsi": {
+                "A": "Setiap warga negara Indonesia berhak atas hidup layak berdasarkan standar kemampuan negara dan masyarakatnya",
+                "B": "Setiap warga negara berhak mendapatkan berbagai kemudahan dan hidup mapan sesuai janji pemerintah ketika kampanye",
+                "C": "Setiap warga negara akan diberikan fasilitas dan kemudahan tertentu jika menjadi warga yang baik",
+                "D": "Negara akan melakukan operasi pasar apabila terjadi kecurangan oleh pedagang",
+                "E": "Kelayakan ditentukan dengan standar pertumbuhan ekonomi hasil perbandingan dengan negara Asia Tenggara"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Hak atas penghidupan yang layak (Pasal 27 ayat (2)) dipenuhi sesuai **kemampuan negara dan masyarakatnya**." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "B", "text": "Pemenuhan HAM tidak didasarkan pada janji kampanye." },
+                    { "label": "C", "text": "Pemenuhan HAM tidak mensyaratkan seseorang menjadi warga yang baik." },
+                    { "label": "D", "text": "Operasi pasar adalah langkah menstabilkan harga, bukan standar hidup layak." },
+                    { "label": "E", "text": "Standar kelayakan hidup setiap negara berbeda sesuai tingkat kemajuan ekonominya." }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-pcs-13",
+              "pertanyaan": "Pada 2012, Shidiq bersama dua sahabatnya mendirikan usaha sepatu bermerek Geoffmax. Usaha ini didasari keinginan untuk memajukan produk lokal, karena mereka melihat banyak anak muda yang terlalu terobsesi dengan merek luar negeri, bahkan sampai membeli barang replika. Bisnis Geoffmax bermula dari toko kecil di Bandung yang dibantu enam karyawan. Kini usaha alas kaki tersebut mempekerjakan 150 karyawan dan juga menyerap komunitas serta masyarakat sekitar, terutama anak putus sekolah, yang diberdayakan melalui pabrik kecil Geoffmax. Kisah Shidiq merupakan perwujudan Pancasila, terutama sila ke….",
+              "opsi": {
+                "A": "Pertama",
+                "B": "Ketiga",
+                "C": "Kelima",
+                "D": "Kedua",
+                "E": "Keempat"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Usaha Shidiq membuka lapangan kerja dan memberdayakan anak putus sekolah. Hal ini mencerminkan **sila kelima**: mewujudkan keadilan sosial dan \"suka memberi pertolongan kepada orang lain agar dapat berdiri sendiri\"." },
+                { "type": "paragraph", "text": "Motif memajukan produk lokal memang mencerminkan sila ketiga, tetapi inti kisahnya adalah pemberdayaan dan pemerataan kesempatan kerja." },
+                { "type": "paragraph", "text": "*Catatan:* di PDF referensi opsi E berbunyi \"Kesatu\", sama dengan opsi A \"Pertama\". Opsi E diganti menjadi \"Keempat\"." }
+              ]
+            },
+            {
+              "id": "twk-pcs-14",
+              "pertanyaan": "Ki Hajar Dewantara dikenal sebagai Bapak Pendidikan Indonesia. Ia ingin mewujudkan tujuan negara sebagaimana tercantum dalam Pembukaan UUD 1945, yaitu mencerdaskan kehidupan bangsa, sehingga ia mendirikan sekolah bagi kaum pribumi yang membutuhkan tanpa memandang golongan apa pun. Sikap Ki Hajar Dewantara mencerminkan pengamalan sila ke….",
+              "opsi": {
+                "A": "Pertama",
+                "B": "Kedua",
+                "C": "Ketiga",
+                "D": "Keempat",
+                "E": "Kelima"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Mendirikan sekolah bagi kaum pribumi yang membutuhkan **tanpa memandang golongan** adalah wujud **pemerataan pendidikan**, yaitu keadilan sosial. Karena itu sikap Ki Hajar Dewantara mencerminkan sila kelima." }
               ]
             }
           ]
@@ -4490,6 +5023,765 @@
               "pembahasan": [
                 { "type": "paragraph", "text": "Pasal 23E ayat (2): \"Hasil pemeriksaan keuangan negara diserahkan kepada **Dewan Perwakilan Rakyat, Dewan Perwakilan Daerah, dan Dewan Perwakilan Rakyat Daerah**, sesuai dengan kewenangannya.\"" },
                 { "type": "paragraph", "text": "Opsi B (DPR saja) adalah ketentuan UUD 1945 **sebelum amandemen** (Pasal 23 ayat 5 lama). Presiden, MPR, dan MA tidak disebut sebagai penerima hasil pemeriksaan BPK." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nkri",
+      "judul": "NKRI",
+      "deskripsi": "Sejarah pembentukan dan pengertian Negara Kesatuan Republik Indonesia, wawasan nusantara beserta implementasi dan tantangannya, serta stratifikasi paradigma nasional beserta latihan soalnya.",
+      "topik": "4-konsensus",
+      "subbab": [
+        {
+          "id": "sejarah-nkri",
+          "judul": "Sejarah dan Pengertian NKRI",
+          "subjudul": "Peristiwa menjelang 18 Agustus 1945, makna negara kesatuan yang berbentuk republik, faktor pembentuk, dan ciri khas NKRI",
+          "referensi": [
+            { "judul": "Materi TWK NKRI & Bhinneka Tunggal Ika (PDF)", "url": "https://drive.google.com/file/d/1xN89qLyGsmrRJrXqmYVWsQmRyex69hpL/view?usp=sharing" }
+          ],
+          "konten": [
+            {
+              "type": "callout",
+              "title": "Fokus soal TWK",
+              "content": [
+                { "type": "paragraph", "text": "Materi NKRI dan Bhinneka Tunggal Ika berpusat pada **persatuan dan kesatuan** dalam kerangka NKRI, sehingga sangat dekat dengan **wawasan nusantara** dan **integrasi nasional**. Soal biasanya menguji sikap menjaga persatuan, bukan hafalan tanggal." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Sejarah Pembentukan NKRI" },
+            { "type": "paragraph", "text": "Pembentukan NKRI pada dasarnya dimulai sejak perjuangan melawan penjajahan dan masa pergerakan nasional. Tabel berikut merangkum peristiwa pada masa persiapan kemerdekaan." },
+            {
+              "type": "table",
+              "columns": ["Tanggal", "Peristiwa"],
+              "rows": [
+                ["29 April 1945", "Pemerintah pendudukan Jepang membentuk **BPUPKI** (Badan Penyelidik Usaha-Usaha Persiapan Kemerdekaan Indonesia), dalam bahasa Jepang *Dokuritsu Junbi Chōsakai*."],
+                ["6 Agustus 1945", "Bom atom dijatuhkan di Hiroshima, Jepang."],
+                ["7 Agustus 1945", "BPUPKI dibubarkan dan diganti **PPKI** (Panitia Persiapan Kemerdekaan Indonesia), dalam bahasa Jepang *Dokuritsu Junbi Iinkai*."],
+                ["9 Agustus 1945", "Bom atom kedua dijatuhkan di Nagasaki."],
+                ["10–14 Agustus 1945", "Sutan Sjahrir mendengar dari siaran radio bahwa Jepang akan menyerah kepada Sekutu. Begitu Soekarno dan Hatta kembali dari Dalat, Vietnam (14 Agustus), Sjahrir mendesak agar kemerdekaan segera diproklamasikan."],
+                ["15 Agustus 1945", "Jepang menyerah tanpa syarat kepada **Sekutu**."],
+                ["16 Agustus 1945", "Dini hari, para pemuda membawa Soekarno beserta keluarganya dan Hatta ke **Rengasdengklok** agar keduanya tidak terpengaruh Jepang. Malamnya naskah proklamasi dirumuskan di rumah Laksamana Maeda, Jakarta."],
+                ["17 Agustus 1945", "Teks Proklamasi dibacakan pukul 10.00 pagi di kediaman Soekarno, Jalan Pegangsaan Timur No. 56, Jakarta. Bendera Merah Putih yang dijahit **Fatmawati** dikibarkan."],
+                ["18 Agustus 1945", "**PPKI** mengesahkan UUD 1945, yang Pembukaannya memuat rumusan Pancasila, lalu memilih **Ir. Soekarno** dan **Drs. Moh. Hatta** sebagai Presiden dan Wakil Presiden. Sejak itu NKRI berdiri dengan konstitusi dan pemerintahan sendiri."]
+              ]
+            },
+            { "type": "paragraph", "text": "Perjuangan mempertahankan kemerdekaan sesudahnya dibahas di bab Nasionalisme, subbab Kemerdekaan hingga Reformasi." },
+            { "type": "heading", "level": 2, "text": "Apa Itu NKRI?" },
+            { "type": "paragraph", "text": "Pasal 1 ayat (1) UUD 1945 berbunyi: \"Negara Indonesia ialah Negara Kesatuan, yang berbentuk Republik.\"" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Negara kesatuan (bentuk negara)", "text": "Negara diselenggarakan sebagai satu kesatuan tunggal dengan **pemerintah pusat** sebagai pemegang kekuasaan tertinggi. Daerah-daerah di bawahnya menjalankan sebagian urusan yang **diserahkan atau didelegasikan** oleh pusat; daerah bukan negara bagian yang berdaulat sendiri." },
+                { "label": "Republik (bentuk pemerintahan)", "text": "Kepala negara **dipilih untuk masa jabatan tertentu**, bukan diwariskan turun-temurun seperti dalam monarki. Di Indonesia, Presiden dipilih langsung oleh rakyat." }
+              ]
+            },
+            { "type": "paragraph", "text": "Gabungan keduanya menjadi nama negara kita: **Negara Kesatuan Republik Indonesia (NKRI)**." },
+            { "type": "heading", "level": 3, "text": "Pasal 18: Pembagian Daerah" },
+            { "type": "paragraph", "text": "Konsep NKRI dijabarkan dalam Pasal 18 ayat (1) sampai (4) UUD 1945:" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Ayat (1)", "text": "Negara Kesatuan Republik Indonesia dibagi atas daerah-daerah provinsi dan daerah provinsi itu dibagi atas kabupaten dan kota, yang tiap-tiap provinsi, kabupaten, dan kota itu mempunyai pemerintahan daerah, yang diatur dengan undang-undang." },
+                { "label": "Ayat (2)", "text": "Pemerintahan daerah provinsi, daerah kabupaten, dan kota mengatur dan mengurus sendiri urusan pemerintahan menurut **asas otonomi dan tugas pembantuan**." },
+                { "label": "Ayat (3)", "text": "Pemerintahan daerah provinsi, daerah kabupaten, dan kota memiliki Dewan Perwakilan Rakyat Daerah yang anggota-anggotanya dipilih melalui pemilihan umum." },
+                { "label": "Ayat (4)", "text": "Gubernur, Bupati, dan Walikota masing-masing sebagai kepala pemerintah daerah provinsi, kabupaten, dan kota dipilih secara demokratis." }
+              ]
+            },
+            { "type": "paragraph", "text": "Pembagian urusan antara pusat dan daerah dibahas di bab Lembaga Negara, subbab Kedudukan dan Struktur." },
+            { "type": "heading", "level": 2, "text": "Faktor Pembentuk NKRI" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                { "label": "Persamaan nasib", "text": "Penderitaan bersama di bawah penjajahan bangsa asing." },
+                { "label": "Keinginan bersama untuk merdeka", "text": "Tekad melepaskan diri dari belenggu penjajahan." },
+                { "label": "Kesatuan tempat tinggal", "text": "Wilayah Nusantara yang membentang dari Sabang sampai Merauke." },
+                { "label": "Cita-cita bersama", "text": "Mencapai kemakmuran dan keadilan sebagai satu bangsa." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Ciri Khas NKRI" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": ["Indonesia bertekad menjadi negara kesatuan sejak awal kemerdekaan, yaitu **17 Agustus 1945**.", "Tekad itu tertuang dalam **alinea kedua Pembukaan UUD 1945**: \"Dan perjuangan pergerakan kemerdekaan Indonesia telah sampailah kepada saat yang berbahagia dengan selamat sentausa mengantarkan rakyat Indonesia ke depan pintu gerbang kemerdekaan Negara Indonesia, yang merdeka, **bersatu**, berdaulat, adil dan makmur.\"", "Prinsip kesatuan diperkuat dalam **alinea keempat**: \"Kemudian daripada itu untuk membentuk suatu Pemerintah Negara Indonesia yang melindungi **segenap bangsa Indonesia dan seluruh tumpah darah Indonesia**….\"", "**Pasal 1 ayat (1)** menegaskan bentuk negara kesatuan yang berbentuk republik, sejalan dengan semangat **Sumpah Pemuda 1928**: bertumpah darah yang satu, berbangsa yang satu, dan menjunjung bahasa persatuan, bahasa Indonesia.", "Saat amandemen 1999–2002, MPR bersepakat **tidak mengubah Pembukaan** dan **mempertahankan bentuk NKRI**. Kesepakatan ini dikunci dalam **Pasal 37 ayat (5)**: \"Khusus mengenai bentuk Negara Kesatuan Republik Indonesia tidak dapat dilakukan perubahan.\"", "Dari segi wilayah, **Pasal 25A** menyebut NKRI \"sebuah negara kepulauan yang berciri Nusantara dengan wilayah yang batas-batas dan hak-haknya ditetapkan dengan undang-undang\". Walaupun terdiri atas ribuan pulau, semuanya bersatu dalam satu negara."]
+            },
+            {
+              "type": "callout",
+              "title": "Catatan koreksi",
+              "content": [
+                {
+                  "type": "list",
+                  "items": ["Kutipan alinea kedua dan keempat Pembukaan serta Pasal 25A disesuaikan dengan naskah resmi (\"telah sampailah **kepada** saat yang berbahagia\"; \"Kemudian daripada itu untuk membentuk suatu Pemerintah Negara Indonesia…\"; batas wilayah \"ditetapkan **dengan** undang-undang\").", "PDF menulis isi Sumpah Pemuda sebagai \"satu nusa, satu bangsa, dan satu bahasa\". Ikrar aslinya **menjunjung bahasa persatuan**, bukan mengaku berbahasa satu.", "PDF menyebut keputusan tidak mengubah Pembukaan dan mempertahankan NKRI sebagai \"ketetapan MPR\". Tepatnya itu kesepakatan dasar fraksi-fraksi MPR saat amandemen; bentuk NKRI kemudian dikunci dalam Pasal 37 ayat (5).", "PDF menulis bom Nagasaki membuat Jepang menyerah kepada Amerika Serikat. Jepang menyerah kepada **Sekutu** pada 15 Agustus 1945."]
+                }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-nkri-01",
+              "pertanyaan": "Makna penting proklamasi kemerdekaan bagi NKRI adalah….",
+              "opsi": {
+                "A": "Sebagai ikrar persatuan dan kesatuan dalam satu negara yang utuh",
+                "B": "Momentum lepas dari penjajahan yang sudah berlangsung ratusan tahun",
+                "C": "Titik puncak perjuangan rakyat Indonesia dalam mengusir penjajah",
+                "D": "Menunjukkan bersatunya seluruh wilayah tanah air di bawah NKRI",
+                "E": "Menunjukkan kepada dunia luar bahwa bangsa Indonesia adalah bangsa yang merdeka dan berdaulat"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Proklamasi kemerdekaan adalah peristiwa yang menegaskan lahirnya bangsa Indonesia sebagai bangsa dan negara yang **merdeka serta berdaulat**. Sejak itu Indonesia menyatakan diri sejajar dengan bangsa lain dan berhak menentukan nasibnya sendiri." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "Ikrar persatuan lebih tepat untuk Sumpah Pemuda 1928." },
+                    { "label": "B dan C", "text": "Benar sebagai gambaran perjuangan, tetapi tidak menyentuh makna kenegaraan proklamasi." },
+                    { "label": "D", "text": "Pada 1945 belum seluruh wilayah berada di bawah kendali RI; Belanda kembali datang, dan Irian Barat baru kembali pada 1963." }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-nkri-02",
+              "pertanyaan": "Pentingnya persatuan dan kesatuan bagi bangsa Indonesia adalah….",
+              "opsi": {
+                "A": "Mencapai masyarakat yang adil dan makmur",
+                "B": "Menjaga dan mempertahankan Negara Kesatuan Republik Indonesia",
+                "C": "Menjadikan bangsa Indonesia menjadi bangsa yang besar",
+                "D": "Menciptakan rasa nasionalisme yang tinggi bagi seluruh warga negara",
+                "E": "Mempertahankan ideologi bangsa, yaitu Pancasila"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Persatuan dan kesatuan menjadi hal penting terutama untuk **menjaga dan mempertahankan NKRI**. Persatuan mendorong seluruh lapisan masyarakat berperan serta mempertahankan kedaulatan negara dari berbagai ancaman, tantangan, hambatan, dan gangguan." },
+                { "type": "paragraph", "text": "Opsi lain adalah hasil atau bagian dari persatuan, bukan alasan utamanya. Masyarakat adil dan makmur (A) adalah cita-cita nasional yang lebih luas, sedangkan mempertahankan Pancasila (E) hanya salah satu unsur yang dijaga dalam NKRI." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wawasan-nusantara",
+          "judul": "Wawasan Nusantara",
+          "subjudul": "Pengertian, tiga unsur, kedudukan, tujuan, fungsi, dan enam asas wawasan nusantara",
+          "referensi": [
+            { "judul": "Materi TWK NKRI & Bhinneka Tunggal Ika (PDF)", "url": "https://drive.google.com/file/d/1xN89qLyGsmrRJrXqmYVWsQmRyex69hpL/view?usp=sharing" }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Pengertian Wawasan Nusantara" },
+            { "type": "paragraph", "text": "Wawasan nusantara adalah **cara pandang dan sikap bangsa Indonesia** mengenai diri dan lingkungannya yang serba beragam dan bernilai strategis, dengan **mengutamakan persatuan dan kesatuan bangsa serta kesatuan wilayah** dalam menyelenggarakan kehidupan bermasyarakat, berbangsa, dan bernegara untuk mencapai tujuan nasional." },
+            { "type": "heading", "level": 2, "text": "Tiga Unsur Wawasan Nusantara" },
+            {
+              "type": "table",
+              "columns": ["Unsur", "Isi"],
+              "rows": [
+                ["Wadah (*contour*)", "Wilayah negara kesatuan RI berupa Nusantara, beserta organisasi negara RI, sebagai satu kesatuan utuh."],
+                ["Isi (*content*)", "**Aspirasi** bangsa Indonesia berupa cita-cita dan tujuan nasional berdasarkan Pancasila dan UUD 1945."],
+                ["Tata laku (*conduct*)", "Tindakan bangsa Indonesia dalam melaksanakan falsafah Pancasila dan UUD 1945. Bila dijalankan, terwujudlah wawasan nusantara."]
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Kedudukan" },
+            { "type": "paragraph", "text": "Wawasan nusantara berkedudukan sebagai **visi bangsa**, yaitu menjadi bangsa yang satu dengan wilayah yang satu dan utuh. Sebagai wawasan nasional yang diyakini kebenarannya oleh seluruh rakyat, wawasan nusantara menjadi **landasan visional** dalam menyelenggarakan kehidupan nasional, agar tidak terjadi penyimpangan dalam mewujudkan cita-cita dan tujuan nasional." },
+            { "type": "heading", "level": 2, "text": "Tujuan dan Fungsi" },
+            { "type": "paragraph", "text": "**Tujuan:** mewujudkan **nasionalisme yang tinggi** di segala aspek kehidupan rakyat yang **lebih mengutamakan kepentingan nasional** daripada kepentingan individu, kelompok, golongan, suku bangsa, atau daerah. Kepentingan-kepentingan itu tetap dihormati, diakui, dan dipenuhi selama tidak bertentangan dengan kepentingan nasional." },
+            { "type": "paragraph", "text": "**Fungsi:** sebagai **pedoman, motivasi, dorongan, dan rambu-rambu** dalam menentukan kebijakan, keputusan, tindakan, dan perbuatan, baik bagi penyelenggara negara di pusat dan daerah maupun bagi seluruh rakyat. Fungsi itu terbagi menjadi empat:" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                { "label": "Wawasan pertahanan dan keamanan negara", "text": "Pandangan geopolitik Indonesia yang mencakup tanah air dan segenap wilayah NKRI." },
+                { "label": "Wawasan kewilayahan", "text": "Pemahaman batas wilayah Indonesia agar terhindar dari sengketa dengan negara lain." },
+                { "label": "Wawasan pembangunan", "text": "Mencakup kesatuan politik, ekonomi, sosial budaya, serta pertahanan dan keamanan." },
+                { "label": "Wawasan ketahanan nasional", "text": "Konsep yang berperan dalam perencanaan pembangunan, kewilayahan, dan pertahanan keamanan nasional." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Enam Asas Wawasan Nusantara" },
+            { "type": "paragraph", "text": "Asas wawasan nusantara adalah kaidah dasar yang wajib dipatuhi dan dijaga seluruh komponen bangsa agar persatuan dan keseimbangan tetap terpelihara." },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                { "label": "Kepentingan dan tujuan yang sama", "text": "Contohnya, pada masa perjuangan seluruh rakyat bersama-sama mengusir penjajah; kini tujuan bersama itu adalah mengisi kemerdekaan." },
+                { "label": "Keadilan", "text": "Setiap komponen bangsa berhak memperoleh keadilan. Upaya mencapai cita-cita nasional tidak boleh merugikan pihak tertentu atau mengutamakan golongan sendiri, baik di bidang hukum, ekonomi, politik, maupun sosial." },
+                { "label": "Kejujuran", "text": "Berani berpikir dan bertindak sesuai fakta dan kenyataan demi kemajuan bersama." },
+                { "label": "Solidaritas", "text": "Rasa setia kawan dan sepenanggungan yang lahir dari rasa saling percaya serta kesamaan tujuan dan cita-cita; menjadi kekuatan untuk mewujudkan tujuan nasional." },
+                { "label": "Kerja sama", "text": "Kesadaran akan kepentingan yang sama melahirkan kerja sama dan koordinasi atas dasar kesetaraan, sehingga tantangan lebih mudah dihadapi bersama." },
+                { "label": "Kesetiaan", "text": "Setia pada kesepakatan atau ikrar bersama, misalnya Sumpah Pemuda, Proklamasi, dan Pancasila. Tanpa kesetiaan, persatuan mudah goyah." }
+              ]
+            },
+            {
+              "type": "callout",
+              "title": "Catatan koreksi",
+              "content": [
+                { "type": "paragraph", "text": "PDF menulis unsur isi wawasan nusantara sebagai \"inspirasi\"; yang tepat **aspirasi** bangsa. PDF juga menyebut ada enam asas tetapi hanya mencantumkan lima; asas keenam, **kesetiaan terhadap kesepakatan bersama**, dilengkapi di atas." }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-nkri-03",
+              "pertanyaan": "Wawasan nusantara memiliki tujuan untuk menanamkan dan memupuk kecintaan terhadap tanah air Indonesia serta rasa nasionalisme yang tinggi, sehingga merangsang warga negara Indonesia untuk bersikap….",
+              "opsi": {
+                "A": "Peduli terhadap keadaan bangsa dan negara",
+                "B": "Peduli terhadap ancaman, tantangan, hambatan, dan gangguan terhadap negara",
+                "C": "Adil kepada seluruh warga negara",
+                "D": "Rela berkorban untuk bangsa dan negaranya",
+                "E": "Rela berkorban untuk kepentingan masyarakat"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Wujud tertinggi dari cinta tanah air dan nasionalisme adalah **rela berkorban demi bangsa dan negara**, yang juga menjadi salah satu nilai dasar bela negara. Dengan wawasan nusantara, masyarakat memiliki kesadaran untuk menyumbangkan materi, waktu, dan pikirannya demi bangsa dan negara." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "Kepedulian masih tahap awal; belum sampai pada kesediaan berkorban." },
+                    { "label": "B", "text": "Lebih dekat ke kewaspadaan nasional terhadap ATHG." },
+                    { "label": "C", "text": "Sikap adil berkaitan dengan sila kelima, bukan buah langsung dari cinta tanah air." },
+                    { "label": "E", "text": "Objeknya masyarakat, padahal nasionalisme menuntut pengorbanan untuk bangsa dan negara." }
+                  ]
+                },
+                { "type": "paragraph", "text": "*Catatan:* kunci di PDF referensi tertulis B, tetapi pembahasan PDF itu sendiri menjelaskan rela berkorban demi bangsa dan negara. Jawaban yang konsisten dengan pembahasannya adalah D." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "implementasi-wawasan-nusantara",
+          "judul": "Implementasi dan Tantangan Wawasan Nusantara",
+          "subjudul": "Penerapan wawasan nusantara di bidang politik, ekonomi, sosial budaya, serta pertahanan dan keamanan, beserta faktor penghambatnya",
+          "referensi": [
+            { "judul": "Materi TWK NKRI & Bhinneka Tunggal Ika (PDF)", "url": "https://drive.google.com/file/d/1xN89qLyGsmrRJrXqmYVWsQmRyex69hpL/view?usp=sharing" }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Implementasi di Empat Bidang" },
+            {
+              "type": "table",
+              "columns": ["Bidang", "Wujud implementasi"],
+              "rows": [
+                ["Politik", "Tertuang dalam undang-undang, misalnya UU Partai Politik dan UU Pemilu, untuk menciptakan pemerintahan yang kuat, bersih, dan dipercaya rakyat. Contohnya: komitmen lembaga pemerintahan dan partai politik pada persatuan; politik luar negeri dan korps diplomatik yang menjaga seluruh wilayah Indonesia; pemilu yang demokratis dan adil; serta sikap pluralis dan penghormatan HAM untuk mempersatukan keberagaman."],
+                ["Ekonomi", "Memanfaatkan kekayaan alam dan letak geografis yang strategis untuk perekonomian dengan tetap menjaga kelestarian lingkungan; pembangunan ekonomi yang seimbang dan adil antardaerah agar tidak ada daerah yang tertinggal dan miskin."],
+                ["Sosial budaya", "Saling menghargai perbedaan suku, ras, agama, dan budaya; melestarikan dan mengembangkan budaya, termasuk menjadikannya daya tarik wisata yang menjadi sumber pendapatan; menjaga keserasian hidup bermasyarakat."],
+                ["Pertahanan dan keamanan", "Membentuk sikap disiplin membela tanah air; melaporkan gangguan keamanan kepada aparat yang berwenang; memperkuat persatuan dan solidaritas antardaerah; membangun sarana dan prasarana pengamanan wilayah."]
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Penghambat Wawasan Nusantara" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                { "label": "Perkembangan pesat teknologi", "text": "Teknologi dan masyarakat global yang seolah tanpa batas dapat mengubah pola pikir, pola sikap, dan pola tindak masyarakat dalam berbangsa dan bernegara." },
+                { "label": "Kapitalisme", "text": "Sistem ekonomi yang bertumpu pada hak milik swasta dan kebebasan individu mengejar laba untuk dirinya sendiri. Bila tidak dikendalikan, kepentingan pribadi bisa mengalahkan kepentingan nasional." },
+                { "label": "Pembangunan dan pemberdayaan yang belum merata", "text": "Partisipasi masyarakat dalam pembangunan (perencanaan *bottom-up*) mudah dijalankan di negara maju. Di negara berkembang, keterbatasan kualitas SDM membuat arah pembangunan nasional masih perlu ditetapkan dari pusat. Pembangunan yang tidak merata menimbulkan keterbelakangan yang mengancam keutuhan bangsa, sehingga pemberdayaan daerah tertinggal sangat diperlukan." }
+              ]
+            },
+            {
+              "type": "callout",
+              "title": "Catatan koreksi",
+              "content": [
+                { "type": "paragraph", "text": "PDF menyebut landasan operasional pembangunan berupa **GBHN**. Sejak amandemen UUD 1945, MPR tidak lagi menetapkan GBHN; arah pembangunan kini dituangkan dalam rencana pembangunan jangka panjang dan menengah (RPJPN dan RPJMN) menurut UU No. 25 Tahun 2004 tentang Sistem Perencanaan Pembangunan Nasional. Ejaan \"Buttom Up\" ditulis *bottom-up*." }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-nkri-04",
+              "pertanyaan": "Bangsa Indonesia harus mampu menunjukkan eksistensinya sebagai negara yang kuat dan mandiri, namun tidak meninggalkan kemitraan dan kerja sama dengan negara-negara lain dalam hubungan yang seimbang, saling menguntungkan, saling menghormati, dan menghargai hak dan kewajiban masing-masing. Untuk mencapai hal tersebut, bangsa Indonesia harus segera mewujudkan hal-hal berikut, kecuali….",
+              "opsi": {
+                "A": "Mengembangkan demokrasi politik",
+                "B": "Mengaktifkan masyarakat sipil dalam arena politik",
+                "C": "Mengadakan reformasi lembaga-lembaga politik agar menjalankan fungsi dan peranannya secara baik dan benar",
+                "D": "Memperkuat kepercayaan rakyat dengan cara menegakkan pemerintahan yang bersih dan berwibawa",
+                "E": "Menutup diri dari kerja sama dengan negara lain agar tidak bergantung pada bangsa lain"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Untuk menjadi negara yang kuat dan mandiri tanpa meninggalkan kemitraan, bangsa Indonesia perlu:" },
+                {
+                  "type": "list",
+                  "ordered": true,
+                  "items": ["Mengembangkan demokrasi politik.", "Mengaktifkan masyarakat sipil dalam arena politik.", "Mengadakan reformasi lembaga-lembaga politik agar menjalankan fungsi dan peranannya secara baik dan benar.", "Memperkuat kepercayaan rakyat dengan menegakkan pemerintahan yang bersih dan berwibawa.", "Memperkuat persatuan dan kesatuan di tengah masyarakat.", "Memperkuat posisi Indonesia dalam kancah politik internasional."]
+                },
+                { "type": "paragraph", "text": "Menutup diri dari kerja sama justru bertentangan dengan kalimat soal yang menuntut **kemitraan dan kerja sama** dengan negara lain. Mandiri berarti tidak bergantung, bukan mengisolasi diri." },
+                { "type": "paragraph", "text": "*Catatan:* di PDF referensi opsi E berbunyi \"Memperkuat persatuan dan kesatuan di tengah masyarakat\", padahal pernyataan itu ada dalam daftar yang harus diwujudkan (nomor 5 di atas), sehingga soal aslinya tidak memiliki jawaban yang benar. Opsi E diganti agar soal dapat dijawab." }
+              ]
+            },
+            {
+              "id": "twk-nkri-05",
+              "pertanyaan": "Arus globalisasi yang pesat membuat pengaruh budaya asing yang tidak sesuai dengan kepribadian bangsa semakin kuat. Berbagai budaya asing tersebut dapat dengan mudah masuk dan diakses melalui berbagai media, terutama media elektronik. Hal ini dapat menjadi penghambat persatuan dan kesatuan bangsa, yaitu….",
+              "opsi": {
+                "A": "Mengurangi wawasan masyarakat terhadap budaya sendiri",
+                "B": "Menciptakan masyarakat yang apatis terhadap budaya bangsanya sendiri",
+                "C": "Melunturkan semangat memajukan budaya bangsa sendiri",
+                "D": "Melemahnya nilai budaya bangsa",
+                "E": "Menghapus nilai-nilai kearifan lokal"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Salah satu penghambat persatuan dan kesatuan adalah masuknya budaya asing yang bertentangan dengan pandangan hidup bangsa (Pancasila). Kuatnya pengaruh budaya asing yang tidak sesuai dengan kepribadian bangsa membuat **nilai-nilai budaya bangsa melemah**, baik melalui kontak langsung (misalnya pariwisata) maupun tidak langsung (media cetak dan elektronik seperti televisi, film, internet, dan telepon seluler)." },
+                { "type": "paragraph", "text": "Opsi A, B, C, dan E adalah turunan yang lebih sempit dari melemahnya nilai budaya bangsa. Opsi D merangkum dampak yang menghambat persatuan secara menyeluruh." }
+              ]
+            },
+            {
+              "id": "twk-nkri-06",
+              "pertanyaan": "Berikut ini yang merupakan ancaman berupa lunturnya nilai luhur bangsa Indonesia yang dapat berdampak pada melemahnya persatuan dan kesatuan adalah….",
+              "opsi": {
+                "A": "Menurunnya etos kerja masyarakat sehingga banyak kemiskinan",
+                "B": "Melemahnya kejujuran yang berakibat pada menurunnya kepercayaan antarmasyarakat",
+                "C": "Melemahnya kesadaran terhadap hukum dan peraturan yang berlaku",
+                "D": "Kebijakan pemerintah yang tidak berpihak kepada masyarakat menengah ke bawah",
+                "E": "Kurangnya harmonisasi antara masyarakat dan pemerintah dalam penyelenggaraan negara"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Kata kunci soal adalah **nilai luhur bangsa** dan dampaknya pada **persatuan**. Kejujuran adalah nilai luhur yang kini makin luntur; ketika kejujuran melemah, masyarakat tidak lagi saling percaya, sehingga kehidupan bersama mudah terpecah." },
+                { "type": "paragraph", "text": "Opsi A dan C menyangkut etos kerja dan kesadaran hukum yang dampaknya tidak langsung pada persatuan, sedangkan D dan E menyangkut kebijakan dan tata kelola pemerintahan, bukan nilai luhur bangsa." }
+              ]
+            },
+            {
+              "id": "twk-nkri-07",
+              "pertanyaan": "Salah satu ancaman terhadap persatuan bangsa adalah gejala westernisasi, yaitu gaya hidup yang selalu berorientasi pada budaya Barat tanpa diseleksi terlebih dahulu. Berdasarkan ilustrasi tersebut, peran masyarakat untuk menghadapi ancaman itu adalah….",
+              "opsi": {
+                "A": "Selalu berperilaku benar sesuai dengan norma dan etika yang ada di masyarakat",
+                "B": "Tidak membeda-bedakan keberagaman, misalnya suku, budaya, dan daerah",
+                "C": "Menjaga keamanan negara dari ancaman dari luar maupun dari dalam negeri",
+                "D": "Bersedia bekerja sama dengan segenap lapisan atau golongan masyarakat",
+                "E": "Menjaga kelestarian lingkungan dan mencegah terjadinya pencemaran lingkungan"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Inti soal adalah **westernisasi**: meniru budaya Barat tanpa seleksi, misalnya cara berpakaian atau pergaulan bebas yang bertentangan dengan norma masyarakat Indonesia. Cara menghadapinya adalah **berperilaku sesuai norma dan etika** yang berlaku, sehingga budaya luar disaring terlebih dahulu." },
+                { "type": "paragraph", "text": "Opsi B, C, D, dan E adalah sikap baik, tetapi masing-masing menjawab persoalan lain (diskriminasi, keamanan, kerja sama, dan lingkungan). Bentuk ancaman sosial budaya lain seperti konsumtif dan hedonisme dibahas di bab Bela Negara, subbab Ketahanan Nasional dan ATHG." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "paradigma-nasional",
+          "judul": "Paradigma Nasional",
+          "subjudul": "Stratifikasi landasan pemikiran bangsa: idiil, konstitusional, visional, konsepsional, dan operasional",
+          "referensi": [
+            { "judul": "Materi TWK NKRI & Bhinneka Tunggal Ika (PDF)", "url": "https://drive.google.com/file/d/1xN89qLyGsmrRJrXqmYVWsQmRyex69hpL/view?usp=sharing" }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Pengertian Paradigma Nasional" },
+            { "type": "paragraph", "text": "Paradigma nasional adalah **landasan pemikiran yang telah disepakati** bangsa Indonesia. Paradigma ini memuat nilai dan aturan normatif sebagai instrumen dasar yang harus dijalankan pemerintah atau penyelenggara negara dalam mencapai cita-cita dan tujuan nasional sebagaimana termuat dalam Pembukaan UUD 1945." },
+            { "type": "heading", "level": 2, "text": "Stratifikasi Paradigma Nasional" },
+            { "type": "paragraph", "text": "Unsur-unsurnya disusun secara hierarkis, dari yang paling mendasar:" },
+            {
+              "type": "table",
+              "columns": ["Tingkat", "Unsur", "Kedudukan"],
+              "rows": [
+                ["1", "Pancasila (falsafah, ideologi bangsa, dan dasar negara)", "Landasan **idiil**"],
+                ["2", "UUD NRI Tahun 1945 (konstitusi negara)", "Landasan **konstitusional**"],
+                ["3", "Wawasan Nusantara (visi nasional)", "Landasan **visional**"],
+                ["4", "Ketahanan Nasional (konsepsi nasional)", "Landasan **konsepsional**"],
+                ["5", "Politik dan strategi nasional (dahulu GBHN, kini rencana pembangunan nasional seperti RPJPN)", "Landasan **operasional**"]
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Jembatan keledai",
+              "content": [
+                { "type": "paragraph", "text": "Urutannya **I–K–V–K–O**: **I**diil (Pancasila), **K**onstitusional (UUD), **V**isional (wawasan = visi), **K**onsepsional (ketahanan = konsep), **O**perasional (kebijakan pelaksanaan)." }
+              ]
+            },
+            { "type": "paragraph", "text": "Ketahanan nasional sebagai landasan konsepsional, termasuk Astagatra, dibahas lebih lengkap di bab Bela Negara, subbab Ketahanan Nasional dan ATHG." },
+            {
+              "type": "callout",
+              "title": "Catatan koreksi",
+              "content": [
+                { "type": "paragraph", "text": "Bagan di PDF hanya memuat empat landasan, sedangkan landasan operasional (GBHN) ditambahkan dengan tulisan tangan. Sejak amandemen UUD 1945, GBHN tidak lagi ditetapkan MPR; fungsi landasan operasional kini dijalankan dokumen perencanaan pembangunan nasional." }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-nkri-08",
+              "pertanyaan": "Dalam stratifikasi paradigma nasional, wawasan nusantara berkedudukan sebagai….",
+              "opsi": {
+                "A": "Landasan konsepsional",
+                "B": "Landasan idiil",
+                "C": "Landasan konstitusional",
+                "D": "Landasan visional",
+                "E": "Landasan operasional"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Stratifikasi paradigma nasional:" },
+                {
+                  "type": "list",
+                  "ordered": true,
+                  "items": ["Pancasila sebagai falsafah, ideologi bangsa, dan dasar negara: **landasan idiil**.", "UUD NRI Tahun 1945 sebagai konstitusi negara: **landasan konstitusional**.", "Wawasan nusantara sebagai visi nasional: **landasan visional**.", "Ketahanan nasional sebagai konsepsi nasional: **landasan konsepsional**.", "Politik dan strategi nasional (dahulu GBHN): **landasan operasional**."]
+                },
+                { "type": "paragraph", "text": "Kata kuncinya: wawasan berarti cara pandang atau **visi**, sehingga wawasan nusantara adalah landasan visional." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bhinneka-tunggal-ika",
+      "judul": "Bhinneka Tunggal Ika",
+      "deskripsi": "Makna, dasar hukum, arti, fungsi, dan sifat Bhinneka Tunggal Ika, serta integrasi nasional beserta syarat, faktor pendorong, dan penghambatnya, lengkap dengan latihan soal.",
+      "topik": "4-konsensus",
+      "subbab": [
+        {
+          "id": "makna-bti",
+          "judul": "Makna Bhinneka Tunggal Ika",
+          "subjudul": "Asal-usul semboyan, dasar hukum, arti, dan fungsinya bagi persatuan bangsa",
+          "referensi": [
+            { "judul": "Materi TWK NKRI & Bhinneka Tunggal Ika (PDF)", "url": "https://drive.google.com/file/d/1xN89qLyGsmrRJrXqmYVWsQmRyex69hpL/view?usp=sharing" }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Asal-Usul Semboyan" },
+            { "type": "paragraph", "text": "Bhinneka Tunggal Ika berasal dari bahasa **Jawa Kuno**, dikutip dari **Kakawin Sutasoma** karya **Mpu Tantular** pada masa Kerajaan **Majapahit** (sekitar abad ke-14). Secara harfiah artinya \"beraneka satu itu\", yang lazim dimaknai **\"berbeda-beda, tetapi tetap satu\"**." },
+            { "type": "paragraph", "text": "Semboyan ini menggambarkan persatuan bangsa Indonesia yang terdiri atas beraneka ragam budaya, bahasa daerah, ras, suku bangsa, agama, dan kepercayaan. Keberagaman dipandang sebagai **kodrat dari Tuhan Yang Maha Esa**, sehingga tidak perlu dipertentangkan dan tidak boleh dijadikan alasan perpecahan." },
+            { "type": "heading", "level": 2, "text": "Dasar Hukum" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "PP No. 66 Tahun 1951 tentang Lambang Negara", "text": "Ditetapkan 17 Oktober 1951 dan berlaku surut sejak 17 Agustus 1950. Semboyan Bhinneka Tunggal Ika ditulis di bawah lambang, pada pita yang dicengkeram Garuda Pancasila." },
+                { "label": "Pasal 36A UUD 1945", "text": "\"Lambang Negara ialah Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika.\" Pasal ini ditambahkan pada **Perubahan Kedua (2000)**." },
+                { "label": "UU No. 24 Tahun 2009", "text": "Tentang Bendera, Bahasa, dan Lambang Negara, serta Lagu Kebangsaan; mengatur penggunaan lambang negara beserta semboyannya." }
+              ]
+            },
+            { "type": "paragraph", "text": "Semboyan ini termasuk unsur identitas nasional (lihat bab Nasionalisme, subbab Identitas Nasional) dan erat kaitannya dengan **integrasi nasional**, karena keduanya sama-sama menyangkut persatuan dan kesatuan." },
+            { "type": "heading", "level": 2, "text": "Arti Bhinneka Tunggal Ika" },
+            {
+              "type": "table",
+              "columns": ["Arti", "Penjelasan"],
+              "rows": [
+                ["Keberagaman yang bersatu", "Meskipun terdiri atas beragam suku, agama, ras, dan budaya, bangsa Indonesia tetap satu kesatuan yang tidak terpisahkan. Keberagaman itu diakui, dihargai, dan disatukan dalam semangat persatuan."],
+                ["Toleransi dan saling menghormati", "Masyarakat menghormati hak orang lain dalam beragama, berkeyakinan, dan berbudaya, serta hidup berdampingan secara harmonis."],
+                ["Persatuan dalam perbedaan", "Persatuan dan persaudaraan tetap dijaga; setiap warga negara bertanggung jawab bekerja sama membangun bangsa yang kuat."],
+                ["Kekayaan budaya dan keunikan", "Tradisi, bahasa, kesenian, dan adat istiadat yang berbeda adalah warisan yang dijaga sebagai identitas bangsa."]
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Fungsi Bhinneka Tunggal Ika" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                { "label": "Mempertahankan kerukunan sosial", "text": "Mengajarkan toleransi, saling menghormati, dan hidup berdampingan di tengah perbedaan." },
+                { "label": "Menghormati perbedaan", "text": "Mengakui hak individu dan kelompok untuk menjalankan kepercayaan dan budayanya sendiri." },
+                { "label": "Membangun persatuan", "text": "Memperkuat persaudaraan dan kerja sama antarwarga negara untuk kemajuan bersama." },
+                { "label": "Menghargai keanekaragaman budaya", "text": "Mendorong pelestarian warisan budaya yang beragam." },
+                { "label": "Memperkuat identitas nasional", "text": "Menjadi simbol bangsa yang beragam tetapi bersatu dalam semangat persatuan, kesetaraan, dan keadilan." }
+              ]
+            },
+            {
+              "type": "callout",
+              "title": "Catatan koreksi",
+              "content": [
+                { "type": "paragraph", "text": "PDF menyebut Bhinneka Tunggal Ika resmi menjadi semboyan negara pada **18 Agustus 1950**. Dasar hukumnya adalah **PP No. 66 Tahun 1951**, yang ditetapkan 17 Oktober 1951 dan dinyatakan berlaku sejak **17 Agustus 1950**. Rumusan Pasal 36A sendiri baru masuk UUD lewat Perubahan Kedua tahun 2000." }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-bti-01",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Perhatikan nilai-nilai berikut ini!" },
+                {
+                  "type": "list",
+                  "ordered": true,
+                  "items": ["Rela berkorban untuk kepentingan bangsa dan negara", "Toleransi antarumat beragama", "Membantu korban kemanusiaan", "Menumbuhkan sikap cinta tanah air dan bangsa", "Bangga sebagai bangsa Indonesia dan bertanah air Indonesia", "Kemakmuran yang merata bagi seluruh rakyat Indonesia", "Mengutamakan musyawarah untuk mufakat"]
+                },
+                { "type": "paragraph", "text": "Berdasarkan nilai-nilai tersebut, yang merupakan perwujudan nilai persatuan Indonesia ditandai oleh nomor…." }
+              ],
+              "opsi": {
+                "A": "1, 2, dan 3",
+                "B": "1, 4, dan 5",
+                "C": "2, 4, dan 5",
+                "D": "3, 4, dan 6",
+                "E": "4, 6, dan 7"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Perwujudan nilai persatuan adalah pengamalan **sila ketiga**. Nomor 1, 4, dan 5 sesuai dengan butir pengamalan sila ketiga: rela berkorban untuk bangsa dan negara, cinta tanah air, serta bangga berkebangsaan dan bertanah air Indonesia." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Nomor 2", "text": "Toleransi antarumat beragama: sila pertama." },
+                    { "label": "Nomor 3", "text": "Membantu korban kemanusiaan: sila kedua." },
+                    { "label": "Nomor 6", "text": "Kemakmuran yang merata: sila kelima." },
+                    { "label": "Nomor 7", "text": "Musyawarah untuk mufakat: sila keempat." }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sifat-bti",
+          "judul": "Sifat Bhinneka Tunggal Ika",
+          "subjudul": "Enam prinsip yang menjadi pedoman dalam menyikapi keberagaman",
+          "referensi": [
+            { "judul": "Materi TWK NKRI & Bhinneka Tunggal Ika (PDF)", "url": "https://drive.google.com/file/d/1xN89qLyGsmrRJrXqmYVWsQmRyex69hpL/view?usp=sharing" }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Agar keberagaman benar-benar menjadi kekuatan, Bhinneka Tunggal Ika dijalankan dengan enam sifat atau prinsip berikut." },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                { "label": "Common denominator", "text": "Mencari **persamaan dalam perbedaan**. Indonesia memiliki enam agama yang dipeluk penduduknya serta beragam adat dan budaya; perbedaan itu dicari titik kesamaannya agar semua dapat hidup rukun berdampingan dalam NKRI." },
+                { "label": "Tidak sektarian dan tidak eksklusif", "text": "Tidak menganggap diri atau kelompoknya paling benar. Pandangan sektarian dan eksklusif memicu kecemburuan, kecurigaan, sikap berlebihan, dan pengabaian terhadap kelompok lain, yang akhirnya menimbulkan konflik." },
+                { "label": "Tidak formalistis", "text": "Tidak sekadar formalitas, tetapi universal dan menyeluruh, dilandasi rasa saling mencintai, menghormati, percaya, dan rukun. Dengan cara itu keberagaman disatukan dalam bingkai keindonesiaan." },
+                { "label": "Konvergen", "text": "Perbedaan tidak dibesar-besarkan, tetapi dicari **titik temu** yang mempertemukan semua kepentingan. Syaratnya sikap toleran, saling percaya, rukun, nonsektarian, dan inklusif." },
+                { "label": "Pluralistik dan multikultural", "text": "Saling menghormati antaragama dan suku bangsa, menghargai karya orang lain, dan bergotong royong tanpa memandang perbedaan; tidak saling membedakan, apalagi mencaci." },
+                { "label": "Semangat gotong royong", "text": "Bukan hanya kerja bakti atau ronda, tetapi juga bersama-sama melawan hoaks, misalnya dengan memverifikasi berita sebelum menyebarkannya." }
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Membedakan dua sifat yang mirip",
+              "content": [
+                { "type": "paragraph", "text": "**Common denominator** menekankan mencari **persamaan** di antara perbedaan, sedangkan **konvergen** menekankan mencari **titik temu** kepentingan agar semua pihak bertemu di tengah." }
+              ]
+            },
+            {
+              "type": "callout",
+              "title": "Catatan koreksi",
+              "content": [
+                { "type": "paragraph", "text": "PDF menyebut \"terdapat 5 agama di Indonesia\". Penjelasan Pasal 1 UU No. 1/PNPS/1965 menyebut **enam** agama yang dipeluk penduduk Indonesia: Islam, Kristen (Protestan), Katolik, Hindu, Buddha, dan Konghucu. Istilah \"Enklusif\" ditulis **eksklusif**. Pada pembahasan soal di PDF tertulis \"tidak sektarian dan inklusif\" serta \"formalistis\"; yang dimaksud adalah tidak sektarian dan **tidak eksklusif** serta **tidak formalistis**." }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-bti-02",
+              "pertanyaan": "Memaknai Bhinneka Tunggal Ika di tengah kenyataan tentang keberagaman harus disikapi dengan kemauan untuk….",
+              "opsi": {
+                "A": "Bersatu dan bekerja sama",
+                "B": "Menghilangkan perbedaan-perbedaan yang ada",
+                "C": "Bergotong royong, saling menghormati, dan menghargai",
+                "D": "Memahami perbedaan dalam kondisi tertentu",
+                "E": "Mau menerima kelompok lain jika menguntungkan"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Fokus soal adalah **cara menyikapi kenyataan keberagaman**, sehingga yang dipakai adalah sifat-sifat Bhinneka Tunggal Ika: tidak sektarian dan tidak eksklusif, tidak formalistis (saling menghormati dan rukun), pluralistik dan multikultural (saling menghormati dan tidak mencaci), serta semangat gotong royong. Opsi C memuat semuanya." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "Jebakan. Persatuan adalah fungsi dan tujuan Bhinneka Tunggal Ika, bukan sikap menghadapi perbedaan." },
+                    { "label": "B", "text": "Perbedaan tidak dihilangkan, melainkan dihargai." },
+                    { "label": "D dan E", "text": "Bersyarat (\"dalam kondisi tertentu\", \"jika menguntungkan\"), bertentangan dengan sifat tidak formalistis." }
+                  ]
+                },
+                { "type": "paragraph", "text": "*Catatan:* pembahasan di PDF referensi menulis \"Opsi B lebih lengkap\", padahal kuncinya C. Yang dimaksud adalah opsi C." }
+              ]
+            },
+            {
+              "id": "twk-bti-03",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Perhatikan poin-poin berikut ini!" },
+                {
+                  "type": "list",
+                  "ordered": true,
+                  "items": ["Tidak memaksakan agama", "Saling menghormati dan mengerti satu sama lain", "Ikut serta dalam kegiatan gotong royong", "Bersikap tenggang rasa dan tepa selira", "Mengedepankan musyawarah mufakat", "Tidak melanggar hak orang lain"]
+                },
+                { "type": "paragraph", "text": "Sikap toleransi terdapat pada poin…." }
+              ],
+              "opsi": {
+                "A": "1, 2, dan 3",
+                "B": "1, 2, dan 6",
+                "C": "2, 3, dan 5",
+                "D": "3, 4, dan 6",
+                "E": "2, 5, dan 6"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Toleransi adalah sikap saling menghargai, menghormati, dan menerima perbedaan keyakinan, pendapat, atau kepercayaan. Unsur-unsurnya:" },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Memberi kebebasan", "text": "Setiap orang bebas berpikir dan memilih agama atau kepercayaannya, maka tidak boleh memaksakan agama (poin 1)." },
+                    { "label": "Mengakui hak setiap orang", "text": "Setiap orang berhak menentukan sikapnya sendiri selama tidak melanggar hak orang lain (poin 6)." },
+                    { "label": "Menghormati keyakinan orang lain", "text": "Tidak memaksakan keyakinan kepada orang lain." },
+                    { "label": "Saling mengerti", "text": "Saling memahami dan menghormati satu sama lain (poin 2)." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Poin 3 (gotong royong) adalah wujud kerja sama, dan poin 5 (musyawarah) wujud sila keempat. Poin 4 (tenggang rasa) memang dekat dengan toleransi, tetapi satu-satunya opsi yang semua nomornya sikap toleransi adalah B." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "integrasi-nasional",
+          "judul": "Integrasi Nasional",
+          "subjudul": "Makna, tujuan, dan syarat terbentuknya integrasi nasional, serta cara menyelesaikan konflik tanpa kekerasan",
+          "referensi": [
+            { "judul": "Materi TWK NKRI & Bhinneka Tunggal Ika (PDF)", "url": "https://drive.google.com/file/d/1xN89qLyGsmrRJrXqmYVWsQmRyex69hpL/view?usp=sharing" }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Makna Integrasi Nasional" },
+            { "type": "paragraph", "text": "Integrasi nasional adalah **proses penyatuan** berbagai suku, agama, budaya, dan daerah yang berbeda-beda menjadi satu kesatuan bangsa Indonesia yang utuh dan berdaulat." },
+            { "type": "paragraph", "text": "Tujuannya **mempertahankan keutuhan dan keberlangsungan** bangsa Indonesia sebagai negara yang berdaulat dan mandiri." },
+            { "type": "paragraph", "text": "Integrasi nasional mencakup upaya pemerintah dan seluruh masyarakat untuk memperkuat persatuan, menghormati keberagaman budaya dan agama, serta menumbuhkan cinta tanah air. Integrasi yang kuat memudahkan pembangunan, menjaga stabilitas politik, sosial, dan ekonomi, serta memperkuat posisi Indonesia di mata dunia internasional." },
+            { "type": "heading", "level": 2, "text": "Syarat Terbentuknya Integrasi Nasional" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": ["Persamaan hak bagi setiap warga negara, sehingga tidak ada diskriminasi antarwarga negara.", "Jaminan keadilan bagi setiap warga negara dalam pemenuhan hak dan kewajiban.", "Partisipasi masyarakat dalam penyelenggaraan negara, sehingga tumbuh kesadaran dan tanggung jawab bersama membangun negara.", "Sikap keterbukaan yang menumbuhkan saling pengertian, menghormati, dan kerja sama antarkelompok sosial dan budaya.", "Masyarakat dapat menemukan dan menyepakati nilai-nilai fundamental yang menjadi rujukan bersama.", "Masyarakat terhimpun dalam unit sosial sekaligus menjadi anggota berbagai kesatuan sosial, sehingga menghasilkan **loyalitas ganda** (*cross-cutting loyalties*).", "Masyarakat saling bergantung dalam pemenuhan kebutuhan ekonomi."]
+            },
+            { "type": "heading", "level": 2, "text": "Menyelesaikan Konflik Tanpa Kekerasan" },
+            { "type": "paragraph", "text": "Masyarakat yang heterogen rentan konflik, tetapi penyelesaiannya tidak boleh dengan kekerasan. Istilah berikut sering muncul di soal:" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Akomodasi", "text": "Istilah umum untuk usaha meredakan pertentangan agar tercapai kestabilan. Mediasi, kompromi, dan ajudikasi termasuk bentuk akomodasi." },
+                { "label": "Mediasi", "text": "Penyelesaian konflik dengan melibatkan **pihak ketiga** yang netral sebagai penengah." },
+                { "label": "Kompromi", "text": "Menurut KBBI, persetujuan dengan **jalan damai** atau saling mengurangi tuntutan." },
+                { "label": "Ajudikasi", "text": "Penyelesaian perkara atau sengketa melalui **pengadilan**." }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-bti-04",
+              "pertanyaan": "Persatuan sangat penting dalam terciptanya lingkungan yang kondusif. Wujud persatuan dapat berupa….",
+              "opsi": {
+                "A": "Menjunjung tinggi nasionalisme",
+                "B": "Tidak membeda-bedakan suku, agama, dan ras",
+                "C": "Mendorong terbentuknya integrasi nasional dan menghindari konflik",
+                "D": "Menghormati simbol negara Indonesia",
+                "E": "Menghargai keberagaman yang ada"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Fungsi utama integrasi nasional adalah **menjamin kesatuan negara** di tengah banyaknya perbedaan yang dapat menimbulkan konflik. Negara hanya bisa maju dan sejahtera jika warganya bersatu dan bekerja sama menuju tujuan bersama, sehingga terciptalah masyarakat yang harmonis." },
+                { "type": "paragraph", "text": "Integrasi nasional tidak mudah dicapai karena ada perbedaan etnis, bahasa, dan budaya yang dapat memicu ketegangan, ditambah ekstremisme, kebencian, kemiskinan, dan pengangguran. Opsi A, B, D, dan E adalah sikap yang mendukung persatuan, tetapi masing-masing hanya sebagian; opsi C menggambarkan wujud persatuan secara utuh: terbentuknya integrasi dan terhindarnya konflik." }
+              ]
+            },
+            {
+              "id": "twk-bti-05",
+              "pertanyaan": "Konflik dapat terjadi di masyarakat yang heterogen. Meski demikian, penyelesaian konflik tidak boleh dengan cara-cara kekerasan. Konflik dapat diselesaikan dengan kompromi, yaitu….",
+              "opsi": {
+                "A": "Penyelesaian konflik dengan cara mengakomodasi kepentingan pihak yang berkonflik",
+                "B": "Penyelesaian konflik melalui jalur hukum di persidangan",
+                "C": "Penyelesaian konflik dengan melibatkan pihak ketiga",
+                "D": "Penyelesaian konflik dengan jalan damai",
+                "E": "Penyelesaian konflik dengan musyawarah mufakat dan jika tidak berhasil melalui voting"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "KBBI mengartikan kompromi sebagai **persetujuan dengan jalan damai** atau saling mengurangi tuntutan." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "Menggambarkan akomodasi secara umum, yaitu istilah payung yang mencakup kompromi, mediasi, dan ajudikasi." },
+                    { "label": "B", "text": "Ajudikasi: penyelesaian melalui pengadilan." },
+                    { "label": "C", "text": "Mediasi: melibatkan pihak ketiga." },
+                    { "label": "E", "text": "Tata cara pengambilan keputusan (sila keempat), bukan pengertian kompromi." }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "faktor-integrasi",
+          "judul": "Pendorong dan Penghambat Integrasi",
+          "subjudul": "Faktor yang memperkuat dan melemahkan integrasi nasional, beserta rangkuman yang sering keluar di soal",
+          "referensi": [
+            { "judul": "Materi TWK NKRI & Bhinneka Tunggal Ika (PDF)", "url": "https://drive.google.com/file/d/1xN89qLyGsmrRJrXqmYVWsQmRyex69hpL/view?usp=sharing" }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Faktor Pendorong Integrasi Nasional" },
+            {
+              "type": "table",
+              "columns": ["Faktor", "Penjelasan"],
+              "rows": [
+                ["Sejarah perjuangan kemerdekaan", "Seluruh elemen masyarakat pernah bersatu padu untuk merebut dan mempertahankan kemerdekaan."],
+                ["Kebijakan pemerintah", "Kebijakan yang mengedepankan kesatuan, seperti Pancasila dan Bhinneka Tunggal Ika, serta pembangunan infrastruktur dan pengentasan kemiskinan."],
+                ["Identitas nasional", "Kesadaran akan identitas nasional menjaga kebersamaan dalam keragaman suku, agama, dan budaya."],
+                ["Pendidikan", "Membentuk kesadaran nasional, pemahaman identitas nasional, dan rasa cinta tanah air."],
+                ["Sosial budaya", "Keberagaman budaya dan agama adalah potensi besar persatuan bila kerukunan dan kebersamaan terus dipupuk."],
+                ["Ekonomi", "Kesempatan yang sama bagi semua lapisan masyarakat dalam mengakses sumber daya dan peluang ekonomi, distribusi kekayaan yang adil, pembangunan yang merata, dan penguatan industri dalam negeri."],
+                ["Pertahanan dan keamanan", "Negara menjaga keamanan dan melindungi seluruh rakyat dari ancaman dalam maupun luar negeri, dengan tetap menghormati HAM."]
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Faktor Penghambat Integrasi Nasional" },
+            {
+              "type": "table",
+              "columns": ["Faktor", "Penjelasan"],
+              "rows": [
+                ["Keberagaman kesukubangsaan", "Perbedaan suku, bahasa, dan budaya menyulitkan tercapainya pemahaman dan solidaritas yang merata."],
+                ["Geografi yang kompleks", "Ribuan pulau yang dipisahkan lautan membuat transportasi dan komunikasi antardaerah sulit."],
+                ["Ancaman dalam dan luar negeri", "Konflik internal maupun tekanan eksternal dapat merusak keutuhan nasional."],
+                ["Ketidakmerataan pembangunan", "Kesenjangan ekonomi dan sosial antardaerah menimbulkan ketidakpuasan yang memecah solidaritas."],
+                ["Etnosentrisme", "Suku tertentu merasa lebih unggul dan merendahkan suku lain."],
+                ["Kurangnya kesadaran nasional", "Lemahnya kesadaran akan pentingnya persatuan untuk mencapai tujuan bersama."],
+                ["Konflik SARA", "Perlakuan yang tidak selaras dan prasangka negatif terhadap kelompok suku, agama, ras, atau antargolongan tertentu."],
+                ["Separatisme dan kedaerahan", "Tuntutan otonomi yang berlebihan atau keinginan memisahkan diri dari NKRI."],
+                ["Demonstrasi yang tidak terkendali", "Unjuk rasa yang tidak terkendali menciptakan ketegangan sosial dan perpecahan."],
+                ["Kurangnya penghargaan terhadap kemajemukan", "Mengabaikan atau menekan perbedaan, padahal kemajemukan adalah ciri khas bangsa."]
+              ]
+            },
+            {
+              "type": "callout",
+              "title": "Contoh disintegrasi di awal kemerdekaan",
+              "content": [
+                { "type": "paragraph", "text": "Perbedaan pandangan ideologi pernah memicu disintegrasi, misalnya **Pemberontakan PKI Madiun (1948)** yang ingin mengganti Pancasila dengan komunisme, dan gerakan **DI/TII** pimpinan Kartosoewirjo yang memproklamasikan Negara Islam Indonesia pada **7 Agustus 1949**." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Rangkuman Penting" },
+            { "type": "heading", "level": 3, "text": "Faktor pendorong" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": ["Rasa senasib dan seperjuangan akibat faktor sejarah.", "Ideologi nasional yang tercermin dalam simbol negara, yaitu Garuda Pancasila dan semboyan Bhinneka Tunggal Ika.", "Tekad dan keinginan untuk bersatu, seperti dinyatakan dalam Sumpah Pemuda.", "Ancaman dari luar yang memunculkan semangat nasionalisme."]
+            },
+            { "type": "heading", "level": 3, "text": "Faktor penghambat" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": ["Kurangnya penghargaan terhadap kemajemukan masyarakat yang heterogen.", "Kurangnya toleransi antargolongan.", "Kurangnya kesadaran masyarakat terhadap ancaman dan gangguan dari luar.", "Ketidakpuasan terhadap ketimpangan dan ketidakmerataan hasil pembangunan."]
+            },
+            { "type": "heading", "level": 3, "text": "Faktor pendukung" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": ["Penggunaan bahasa Indonesia.", "Semangat persatuan dan kesatuan dalam bangsa, bahasa, dan tanah air Indonesia.", "Kepribadian dan pandangan hidup kebangsaan yang sama, yaitu Pancasila.", "Jiwa dan semangat gotong royong, solidaritas, serta toleransi keagamaan yang kuat.", "Rasa senasib sepenanggungan akibat penderitaan penjajahan."]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-bti-06",
+              "pertanyaan": "Disintegrasi bangsa pernah terjadi bahkan sejak awal kemerdekaan Indonesia. Faktor disintegrasi pada awal kemerdekaan adalah….",
+              "opsi": {
+                "A": "Kemajuan yang tidak merata",
+                "B": "Konflik antardaerah yang masih sering terjadi",
+                "C": "Kurangnya toleransi antaragama",
+                "D": "Perbedaan pandangan ideologi",
+                "E": "Masih adanya ancaman kolonialisme dari Belanda yang ingin kembali menjajah Indonesia"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Pada awal kemerdekaan, faktor utama disintegrasi adalah **perbedaan ideologi**. Contohnya **Pemberontakan PKI Madiun (1948)** yang menolak Pancasila dan ingin menjadikan komunisme sebagai ideologi negara, serta **DI/TII** pimpinan Kartosoewirjo yang memproklamasikan Negara Islam Indonesia pada **7 Agustus 1949**." },
+                { "type": "paragraph", "text": "Ancaman Belanda (E) adalah ancaman dari luar yang justru menyatukan rakyat, bukan faktor disintegrasi dari dalam." },
+                { "type": "paragraph", "text": "*Catatan:* pembahasan di PDF referensi menyebut DI/TII mendirikan Negara Islam Indonesia pada 1946. Proklamasi NII terjadi pada 7 Agustus 1949." }
+              ]
+            },
+            {
+              "id": "twk-bti-07",
+              "pertanyaan": "Masyarakat Indonesia yang beragam suku, agama, ras, warna kulit, dan bahasa merupakan kekayaan sekaligus ancaman. Oleh sebab itu, rakyat Indonesia harus memiliki sikap untuk mempersiapkan diri dalam menghadapi berbagai ancaman terhadap integrasi nasional, di antaranya….",
+              "opsi": {
+                "A": "Membangun kesadaran bela negara",
+                "B": "Membangun semangat kesadaran berbangsa dan bernegara",
+                "C": "Menumbuhkan sikap cinta tanah air dan rela berkorban",
+                "D": "Patuh dan setia kepada Pancasila dan UUD 1945",
+                "E": "Menjaga keamanan lingkungan tempat tinggal"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Kata kunci soal adalah **mempersiapkan diri menghadapi ancaman**. Bentuk persiapan diri yang tepat adalah membangun **kesadaran bela negara**, karena bela negara sudah mencakup sadar berbangsa dan bernegara (B), cinta tanah air dan rela berkorban (C), serta setia pada Pancasila (D)." },
+                { "type": "paragraph", "text": "Opsi E terlalu sempit karena hanya menyangkut keamanan lingkungan sekitar." }
               ]
             }
           ]

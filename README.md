@@ -100,7 +100,7 @@ File JSON dibaca ulang otomatis saat berubah (mode dev), jadi materi baru langsu
 
 ## Menambah materi
 
-Materi disusun mengikuti kisi-kisi. Setiap bab di `materi/<subtes>.json` wajib punya `topik` berisi `id` poin kisi-kisi di `materi/kisi-kisi.json`. Nomor bab dihitung otomatis menjadi `<nomor poin>.<urutan bab di poin itu>`, misalnya Pancasila (`"topik": "4-konsensus"`) menjadi **4.1**. Jangan menulis nomor bab sendiri. Untuk menambah bab UUD 1945, cukup tulis `"topik": "4-konsensus"` dan letakkan setelah Pancasila; nomornya otomatis 4.2. Bab yang `topik`-nya tidak cocok tampil di "Materi lainnya".
+Materi disusun mengikuti kisi-kisi. Setiap bab di `materi/<subtes>.json` wajib punya `topik` berisi `id` poin kisi-kisi di `materi/kisi-kisi.json`. Nomor bab dihitung otomatis menjadi `<nomor poin>.<urutan bab di poin itu>`, misalnya Pancasila (`"topik": "4-konsensus"`) menjadi **4.1**. Jangan menulis nomor bab sendiri. Bab baru di poin yang sama cukup ditulis `"topik": "4-konsensus"` dan diletakkan sesuai urutan; nomornya mengikuti urutan di berkas (saat ini UUD 1945 = 4.2, Lembaga Negara = 4.3, NKRI = 4.4, Bhinneka Tunggal Ika = 4.5). Bab yang `topik`-nya tidak cocok tampil di "Materi lainnya".
 
 Pengecualian: jika satu poin hanya berisi **satu bab yang judulnya sama dengan nama poin** (mis. bab "Nasionalisme" di poin Nasionalisme), bab itu tidak diberi nomor dan subbabnya langsung tampil di bawah poin, tanpa baris "1.1 Nasionalisme" yang hanya mengulang nama poin. Begitu poin itu mendapat bab kedua, semua babnya kembali bernomor (`1.1`, `1.2`). Aturannya ada di `strukturKisi()` di `server/helpers.js`.
 
