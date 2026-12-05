@@ -43,7 +43,7 @@
   </ul>
 </section>
 <% } %>
-<a href="#isi" class="sr-only z-50 rounded bg-korpri-700 px-4 py-2 font-bold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Lewati ke konten</a>
+<a href="#isi" class="sr-only z-50 rounded bg-korpri-700 px-4 py-2 font-display font-bold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Lewati ke konten</a>
 
 <%~ include('./partials/header', { aktif: subtes.id, tombolKisi: true, kisiSubtes: subtes.id, drawer: adaBab }) %>
 
@@ -70,7 +70,7 @@
           <p class="mt-3 text-sm leading-relaxed text-slate-600"><%= it.statistik %></p>
 <% } %>
 <% if (pertamaIsi) { %>
-          <a href="<%= h.url.subbab(subtes.id, pertamaIsi.bab.id, pertamaIsi.sub.id) %>" class="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded bg-korpri-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-korpri-800 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-300"><span>Mulai dari <%= pertamaIsi.bab.judul %>: <%= pertamaIsi.sub.judul %></span><%~ h.ICON.panahKanan('h-4 w-4 shrink-0') %></a>
+          <a href="<%= h.url.subbab(subtes.id, pertamaIsi.bab.id, pertamaIsi.sub.id) %>" class="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded bg-korpri-700 px-4 py-2 font-display text-sm font-bold text-white transition hover:bg-korpri-800 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-300"><span>Mulai dari <%= pertamaIsi.bab.judul %>: <%= pertamaIsi.sub.judul %></span><%~ h.ICON.panahKanan('h-4 w-4 shrink-0') %></a>
 <% } %>
         </header>
 <% if (adaBab) { %>
@@ -87,7 +87,7 @@
               <%/* Batang garis cabang: turun dari bawah ubin nomor ke kartu bab pertama */%>
               <span class="absolute -bottom-4 left-[15px] top-8 w-0.5 bg-korpri-200" aria-hidden="true"></span>
 <%     } %>
-              <span class="grid h-8 w-8 shrink-0 place-items-center rounded font-extrabold tabular-nums <%= ada ? 'bg-korpri-700 text-emas-300' : 'bg-slate-200 text-slate-600' %>" aria-hidden="true"><%= p.no %></span>
+              <span class="grid h-8 w-8 shrink-0 place-items-center rounded font-display font-extrabold tabular-nums <%= ada ? 'bg-korpri-700 text-emas-300' : 'bg-slate-200 text-slate-600' %>" aria-hidden="true"><%= p.no %></span>
               <div class="min-w-0 flex-1">
                 <h2 id="judul-poin-<%= t.id %>" class="text-xl font-extrabold leading-8 tracking-tight <%= ada ? 'text-korpri-900' : 'text-slate-700' %>"><span class="sr-only">Poin <%= p.no %> kisi-kisi: </span><%= nama %></h2>
                 <p class="text-sm leading-snug text-slate-600"><span class="font-semibold <%= a.teks %>">±<%= t.jumlah %> soal di ujian</span> · Bentuk soal: <%= t.bentuk.join('; ') %></p>
@@ -129,7 +129,7 @@
               <p class="mt-4 text-sm font-semibold text-slate-800">Materi yang sudah bisa dipelajari:</p>
               <div class="mt-2 flex flex-wrap gap-2">
 <%     for (const s of it.subtesLain) { %>
-                <a href="<%= h.url.subtes(s.id) %>" class="inline-flex min-h-[44px] items-center gap-2 rounded bg-korpri-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-korpri-800 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-300"><%= s.kode %>: <%= s.nama %> <%~ h.ICON.panahKanan('h-4 w-4 shrink-0') %></a>
+                <a href="<%= h.url.subtes(s.id) %>" class="inline-flex min-h-[44px] items-center gap-2 rounded bg-korpri-700 px-4 py-2 font-display text-sm font-bold text-white transition hover:bg-korpri-800 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-300"><%= s.kode %>: <%= s.nama %> <%~ h.ICON.panahKanan('h-4 w-4 shrink-0') %></a>
 <%     } %>
               </div>
 <%   } %>

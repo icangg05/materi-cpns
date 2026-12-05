@@ -9,7 +9,7 @@
     <h1 class="flex items-center gap-2 text-lg font-bold"><%~ h.ICON.penting('h-5 w-5 shrink-0') %> <%= it.judulGalat %></h1>
     <p class="mt-1"><%= it.pesan %></p>
     <div class="mt-4 flex flex-wrap gap-2">
-      <a href="" class="inline-flex min-h-[44px] items-center gap-2 rounded bg-red-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-red-800 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-red-300">Coba lagi</a>
+      <a href="" class="inline-flex min-h-[44px] items-center gap-2 rounded bg-red-700 px-4 py-2 font-display text-sm font-bold text-white transition hover:bg-red-800 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-red-300">Coba lagi</a>
       <a href="/" class="inline-flex min-h-[44px] items-center rounded px-3 text-sm font-semibold text-red-800 underline-offset-4 hover:underline">Ke beranda</a>
     </div>
 <% if (it.detail) { %>
@@ -26,7 +26,7 @@
 <% if (it.pilihan) { %>
     <div class="mt-6 grid gap-3 sm:grid-cols-3">
 <%   for (const s of it.pilihan) { %>
-      <a href="<%= h.url.subtes(s.id) %>" class="inline-flex min-h-[48px] items-center justify-center rounded px-4 font-bold <%= h.aksen(s.id).tombol %>"><%= s.kode %></a>
+      <a href="<%= h.url.subtes(s.id) %>" class="inline-flex min-h-[48px] items-center justify-center rounded px-4 font-display font-bold <%= h.aksen(s.id).tombol %>"><%= s.kode %></a>
 <%   } %>
     </div>
 <% } %>

@@ -8,8 +8,8 @@
   const sel = 'border border-slate-600 px-1.5 py-2 sm:px-3';
   const tanpaPotong = (t) => `<span class="whitespace-nowrap">${t}</span>`;
   const BADGE = {
-    berlangsung: '<span class="ml-1 inline-block whitespace-nowrap bg-green-700 px-1.5 py-px align-[1px] text-[11px] font-bold uppercase tracking-wide text-white">Berlangsung</span>',
-    skd: '<span class="ml-1 inline-block whitespace-nowrap bg-emas-500 px-1.5 py-px align-[1px] text-[11px] font-bold uppercase tracking-wide text-korpri-950">SKD</span>',
+    berlangsung: '<span class="ml-1 inline-block whitespace-nowrap bg-green-700 px-1.5 py-px align-[1px] font-display text-[11px] font-bold uppercase tracking-wide text-white">Berlangsung</span>',
+    skd: '<span class="ml-1 inline-block whitespace-nowrap bg-emas-500 px-1.5 py-px align-[1px] font-display text-[11px] font-bold uppercase tracking-wide text-korpri-950">SKD</span>',
   };
   const keterangan = [
     catatan ? h.esc(catatan) : '',
@@ -20,7 +20,7 @@
   <div class="flex h-full flex-col">
     <header class="shrink-0 border-b border-slate-200 bg-white pt-[env(safe-area-inset-top)]">
       <div class="mx-auto flex max-w-3xl items-center gap-3 px-3 py-2.5 sm:px-6">
-        <span class="grid h-11 min-w-11 shrink-0 place-items-center rounded bg-korpri-700 px-2 text-emas-300 <%= ringkas.angka ? 'text-xl font-extrabold tabular-nums' : '' %>" aria-hidden="true" data-hm="angka-kecil"><%~ ringkas.angka ? h.esc(ringkas.angka) : h.ICON.kalender('h-6 w-6') %></span>
+        <span class="grid h-11 min-w-11 shrink-0 place-items-center rounded bg-korpri-700 px-2 font-display text-emas-300 <%= ringkas.angka ? 'text-xl font-extrabold tabular-nums' : '' %>" aria-hidden="true" data-hm="angka-kecil"><%~ ringkas.angka ? h.esc(ringkas.angka) : h.ICON.kalender('h-6 w-6') %></span>
         <div class="min-w-0 flex-1">
           <p class="font-bold leading-tight text-korpri-900"><% if (ringkas.angka) { %><span class="sr-only" data-hm="angka-sr"><%= ringkas.angka %> </span><% } %><%= ringkas.judul %></p>
           <p class="text-sm leading-snug text-slate-600"><%= ringkas.ket %></p>
@@ -39,7 +39,7 @@
           <h2 id="jadwal-dialog-judul" class="text-center text-[15px] font-extrabold uppercase leading-snug tracking-[0.06em] text-slate-900 [text-wrap:balance] sm:text-lg/[1.575rem]"><%= judul %></h2>
           <table class="mt-5 w-full border-collapse border border-slate-600 text-left text-[13.5px] leading-snug sm:mt-7 sm:text-[15px]">
             <caption class="sr-only"><%= judul %></caption>
-            <thead class="bg-slate-100 text-xs uppercase tracking-wide text-slate-900 sm:text-[13px]">
+            <thead class="bg-slate-100 font-display text-xs uppercase tracking-wide text-slate-900 sm:text-[13px]">
               <tr>
                 <th scope="col" class="<%= sel %> w-9 text-center font-bold sm:w-12">No</th>
                 <th scope="col" class="<%= sel %> text-center font-bold">Kegiatan</th>

@@ -32,10 +32,8 @@
   <link rel="manifest" href="/site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="Materi SKD">
 
-  <link rel="preload" href="/assets/fonts/urbanist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<% if (it.fontBaca) { %>
-  <link rel="preload" href="/assets/fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
-<% } %>
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/app.css?v=<%= h.VERSI_ASET %>">
 <% if (it.skrip !== false) { %>
   <script type="module" src="/assets/js/<%= it.skrip || 'app' %>.js?v=<%= h.VERSI_ASET %>"></script>

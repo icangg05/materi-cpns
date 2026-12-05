@@ -1,5 +1,5 @@
 <%
-  layout('./layout', { halaman: 'subtes', fontBaca: true, kelasBody: 'min-h-screen bg-slate-50 font-sans text-[15.3px] text-slate-800 antialiased' });
+  layout('./layout', { halaman: 'subtes', kelasBody: 'min-h-screen bg-slate-50 font-sans text-[15.3px] text-slate-800 antialiased' });
   const { subtes, b, s, nSoal, poin, referensi, tombolCepat, prev, next, pertamaIsi } = it;
   const kisiTopik = poin?.topik.id || '';
   const BARU = '<span class="sr-only"> (membuka tab baru)</span>';
@@ -14,7 +14,7 @@
 <% const tombolSumber = (r) => {
      // Referensi: tampilan mengikuti sumbernya (YouTube merah + thumbnail, Google Drive putih + logo)
      const { jenis, aksi } = r.info;
-     const dasar = `inline-flex min-h-[44px] items-center gap-2 rounded px-3.5 py-1 text-sm font-bold transition ${fokusRing}`; %>
+     const dasar = `inline-flex min-h-[44px] items-center gap-2 rounded px-3.5 py-1 font-display text-sm font-bold transition ${fokusRing}`; %>
 <% if (jenis === 'youtube') { %>
 <a href="<%= r.url %>" target="_blank" rel="noopener noreferrer" class="<%= dasar %> bg-[#CC0000] text-white hover:bg-[#A80000] focus-visible:ring-red-200"><%~ h.ikonYouTube('h-4 w-[1.4rem] shrink-0', { putih: true }) %><%= aksi %><%~ BARU %></a>
 <% } else if (jenis === 'drive') { %>
@@ -34,11 +34,11 @@
   <span class="grid h-10 w-10 shrink-0 place-items-center rounded bg-korpri-50 text-korpri-700 transition group-hover:bg-korpri-700 group-hover:text-white"><%~ kanan ? h.ICON.panahKanan('h-5 w-5') : h.ICON.panahKiri('h-5 w-5') %></span>
   <span class="min-w-0 flex-1">
     <span class="block text-sm text-slate-600"><%= label %></span>
-    <span class="mt-0.5 line-clamp-2 font-bold leading-snug <%= isi ? 'text-slate-900' : 'text-slate-600' %>"><%= u.sub.judul %><% if (!isi) { %> <span class="font-semibold text-slate-600">· Segera hadir</span><% } %></span>
+    <span class="mt-0.5 line-clamp-2 font-display font-bold leading-snug <%= isi ? 'text-slate-900' : 'text-slate-600' %>"><%= u.sub.judul %><% if (!isi) { %> <span class="font-semibold text-slate-600">· Segera hadir</span><% } %></span>
   </span>
 </a>
 <% } %>
-<a href="#isi" class="sr-only z-50 rounded bg-korpri-700 px-4 py-2 font-bold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Lewati ke konten</a>
+<a href="#isi" class="sr-only z-50 rounded bg-korpri-700 px-4 py-2 font-display font-bold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Lewati ke konten</a>
 
 <%/* Di HP, "Daftar Materi" ada di header yang menempel, jadi selalu terjangkau saat membaca */%>
 <%~ include('./partials/header', { aktif: subtes.id, tombolKisi: true, kisiSubtes: subtes.id, kisiTopik, drawer: true }) %>
@@ -69,7 +69,7 @@
 <% } %>
 <% for (const r of tombolCepat) tombolSumber(r) %>
 <% if (nSoal) { %>
-              <a href="#latihan" class="inline-flex min-h-[44px] items-center gap-1.5 rounded bg-emas-100 px-3 py-1 text-sm font-bold text-emas-800 ring-1 ring-emas-200 hover:bg-emas-200"><%~ h.ICON.soal('h-4 w-4') %> <%= nSoal %> latihan soal</a>
+              <a href="#latihan" class="inline-flex min-h-[44px] items-center gap-1.5 rounded bg-emas-100 px-3 py-1 font-display text-sm font-bold text-emas-800 ring-1 ring-emas-200 hover:bg-emas-200"><%~ h.ICON.soal('h-4 w-4') %> <%= nSoal %> latihan soal</a>
 <% } %>
             </div>
           </header>
@@ -81,7 +81,7 @@
             <h2 class="flex items-center gap-2 text-lg font-bold text-slate-900"><%~ h.ICON.buku('h-5 w-5 shrink-0 text-emas-700') %> Materi <%= s.judul %> segera hadir</h2>
             <p class="mt-1 text-slate-700">Bagian ini belum memiliki rangkuman dan latihan soal.</p>
 <%   if (pertamaIsi) { %>
-            <a href="<%= h.url.subbab(subtes.id, pertamaIsi.bab.id, pertamaIsi.sub.id) %>" class="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded bg-korpri-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-korpri-800 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-300">Buka materi yang tersedia: <%= pertamaIsi.sub.judul %> <%~ h.ICON.panahKanan('h-4 w-4') %></a>
+            <a href="<%= h.url.subbab(subtes.id, pertamaIsi.bab.id, pertamaIsi.sub.id) %>" class="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded bg-korpri-700 px-4 py-2 font-display text-sm font-bold text-white transition hover:bg-korpri-800 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-300">Buka materi yang tersedia: <%= pertamaIsi.sub.judul %> <%~ h.ICON.panahKanan('h-4 w-4') %></a>
 <%   } %>
           </div>
 <% } %>
@@ -103,7 +103,7 @@
                     <span class="absolute inset-0 grid place-items-center"><%~ h.ikonYouTube('h-6 w-[2.1rem] opacity-90 transition group-hover:opacity-100') %></span>
                   </span>
                   <span class="min-w-0 flex-1 py-0.5">
-                    <span class="line-clamp-3 font-bold leading-snug text-slate-900"><%= r.judul || r.url %></span>
+                    <span class="line-clamp-3 font-display font-bold leading-snug text-slate-900"><%= r.judul || r.url %></span>
                     <span class="mt-1.5 flex items-center gap-1.5 text-sm text-slate-600"><%~ h.ikonYouTube('h-3 w-[1.05rem] shrink-0') %> YouTube <%~ h.ICON.luar('h-3.5 w-3.5 shrink-0 text-slate-500') %><%~ BARU %></span>
                   </span>
                 </a>
@@ -111,7 +111,7 @@
                 <a href="<%= r.url %>" target="_blank" rel="noopener noreferrer" class="<%= kartuCls %> min-h-[64px] items-center gap-3 px-3 py-2.5">
                   <%~ ikonRef(jenis) %>
                   <span class="min-w-0 flex-1">
-                    <span class="block font-bold leading-snug text-slate-900"><%= r.judul || r.url %></span>
+                    <span class="block font-display font-bold leading-snug text-slate-900"><%= r.judul || r.url %></span>
                     <span class="mt-0.5 block text-sm text-slate-600"><%= ket %><%~ BARU %></span>
                   </span>
                   <%~ h.ICON.luar('h-4 w-4 shrink-0 text-slate-500') %>

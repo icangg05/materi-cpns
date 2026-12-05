@@ -12,7 +12,7 @@
 <% if (Array.isArray(soal.pertanyaan)) { %>
     <%~ include('./bloks', { blocks: soal.pertanyaan }) %>
 <% } else { %>
-    <p class="max-w-baca font-baca leading-relaxed"><%~ h.fmt(soal.pertanyaan) %></p>
+    <p class="max-w-baca leading-relaxed"><%~ h.fmt(soal.pertanyaan) %></p>
 <% } %>
   </div>
   <div class="mt-5 space-y-2.5" role="radiogroup" aria-label="Pilihan jawaban soal <%= nomor %>">
@@ -20,7 +20,7 @@
     <button type="button" data-opsi="<%= k %>" role="radio" aria-checked="false"
       class="opsi flex min-h-[48px] w-full items-start gap-3 rounded border border-slate-200 bg-white p-3 text-left hover:border-korpri-300 hover:bg-korpri-50/40 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400 focus-visible:ring-offset-1">
       <span class="opsi-key grid h-8 w-8 shrink-0 place-items-center rounded border border-slate-300 bg-white text-sm font-bold text-slate-700"><%= k %></span>
-      <span class="min-w-0 flex-1 pt-1 font-baca leading-relaxed text-slate-800"><%~ h.fmt(soal.opsi[k]) %></span>
+      <span class="min-w-0 flex-1 pt-1 font-sans leading-relaxed text-slate-800"><%~ h.fmt(soal.opsi[k]) %></span>
       <span class="opsi-tanda hidden shrink-0 pt-1"></span>
     </button>
 <% } %>
@@ -35,7 +35,7 @@
     <span class="soal-hint text-center text-sm text-slate-600 sm:text-left">Pilih jawabanmu dulu, lalu cek.</span>
   </div>
   <div id="<%= pid %>" class="pembahasan mt-5 border-t border-slate-200 pt-4" hidden>
-    <p class="text-sm font-bold text-korpri-800">Pembahasan</p>
+    <p class="font-display text-sm font-bold text-korpri-800">Pembahasan</p>
     <div class="mt-1 [&>*:last-child]:mb-0"><%~ include('./bloks', { blocks: soal.pembahasan || [] }) %></div>
   </div>
 </article>

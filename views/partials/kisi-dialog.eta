@@ -33,7 +33,7 @@
             <h3 class="text-base font-extrabold leading-snug text-korpri-900 sm:text-lg/[1.575rem]"><%= s.nama %></h3>
             <p class="text-sm text-slate-600"><%= s.topik.length %> poin kisi-kisi · <%= h.totalSoal(s) %> soal</p>
           </div>
-          <a href="<%= h.url.subtes(s.id) %>" class="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded px-3 py-2 text-sm font-bold transition focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-200 <%= a.tombol %>">
+          <a href="<%= h.url.subtes(s.id) %>" class="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded px-3 py-2 font-display text-sm font-bold transition focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-200 <%= a.tombol %>">
             Pelajari <%= s.kode %> <%~ h.ICON.panahKanan('h-4 w-4') %>
           </a>
         </div>

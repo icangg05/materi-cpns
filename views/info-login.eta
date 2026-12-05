@@ -24,12 +24,12 @@
   <div class="mx-auto flex h-16 max-w-5xl items-center gap-3 px-4 sm:px-6">
     <a href="/" class="mr-auto flex items-center gap-2.5 rounded focus:outline-hidden focus-visible:ring-2 focus-visible:ring-emas-300" aria-label="Materi SKD CPNS 2026 — Beranda">
       <img src="/assets/img/logo-pns.webp" alt="" width="44" height="44" class="h-11 w-11 shrink-0 drop-shadow">
-      <span class="leading-tight">
+      <span class="font-display leading-tight">
         <span class="block text-base font-extrabold text-white">Materi SKD</span>
         <span class="block text-xs font-bold tracking-wide text-emas-300">CPNS 2026</span>
       </span>
     </a>
-    <a href="<%= it.pengguna ? '/' : '/masuk' %>" class="inline-flex min-h-[44px] items-center gap-2 rounded bg-emas-300 px-4 py-2 text-sm font-bold text-korpri-950 shadow-[0_6px_16px_-6px_rgb(0_0_0/0.5)] transition hover:bg-emas-200 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-emas-300/50"><% if (it.pengguna) { %>Lanjut belajar <%~ h.ICON.panahKanan('h-4 w-4') %><% } else { %>Masuk<% } %></a>
+    <a href="<%= it.pengguna ? '/' : '/masuk' %>" class="inline-flex min-h-[44px] items-center gap-2 rounded bg-emas-300 px-4 py-2 font-display text-sm font-bold text-korpri-950 shadow-[0_6px_16px_-6px_rgb(0_0_0/0.5)] transition hover:bg-emas-200 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-emas-300/50"><% if (it.pengguna) { %>Lanjut belajar <%~ h.ICON.panahKanan('h-4 w-4') %><% } else { %>Masuk<% } %></a>
   </div>
 </header>
 <main class="flex-1 px-4 pb-14 pt-8 sm:px-6 sm:pb-20 sm:pt-12">
@@ -47,7 +47,7 @@
      const terakhir = a.masuk[0]; %>
       <section class="break-inside-avoid rounded border border-white/15 bg-korpri-950/60 shadow-[0_24px_48px_-24px_rgb(0_0_0/0.7)] lg:mb-5" aria-labelledby="akun-<%= a.id %>">
         <div class="flex items-center gap-3.5 border-b border-white/10 px-4 py-4 sm:px-5">
-          <span class="grid h-12 w-12 shrink-0 place-items-center rounded bg-emas-300 text-xl font-extrabold text-korpri-950" aria-hidden="true"><%= a.nama.charAt(0) %></span>
+          <span class="grid h-12 w-12 shrink-0 place-items-center rounded bg-emas-300 font-display text-xl font-extrabold text-korpri-950" aria-hidden="true"><%= a.nama.charAt(0) %></span>
           <div class="min-w-0 flex-1">
             <h2 id="akun-<%= a.id %>" class="text-xl font-extrabold leading-tight text-white"><%= a.nama %></h2>
 <% if (a.aktif) { %>
@@ -78,9 +78,9 @@
               <span class="absolute bottom-[-1.5rem] left-[4.5px] top-5 w-px bg-white/15 group-last:hidden" aria-hidden="true"></span>
               <span class="absolute left-0 top-[0.55rem]" aria-hidden="true"><%~ titik(s.titik, p.status === 'aktif') %></span>
               <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                <%~ waktu(p.t, 'jam', `text-xl font-extrabold tabular-nums leading-none ${redup ? 'text-korpri-50' : 'text-white'}`) %>
+                <%~ waktu(p.t, 'jam', `font-display text-xl font-extrabold tabular-nums leading-none ${redup ? 'text-korpri-50' : 'text-white'}`) %>
                 <%~ waktu(p.t, 'tanggal', 'text-sm text-korpri-200') %>
-                <span class="ml-auto shrink-0 self-center rounded px-2 py-0.5 text-xs font-bold ring-1 <%= s.badge %>"><%= s.label %></span>
+                <span class="ml-auto shrink-0 self-center rounded px-2 py-0.5 font-display text-xs font-bold ring-1 <%= s.badge %>"><%= s.label %></span>
               </div>
               <p class="mt-2 flex items-start gap-2 break-words font-semibold <%= redup ? 'text-korpri-50' : 'text-white' %>"><%~ p.seluler ? h.ICON.hp('mt-0.5 h-4 w-4 shrink-0 text-emas-300') : h.ICON.laptop('mt-0.5 h-4 w-4 shrink-0 text-emas-300') %><span class="min-w-0"><%= p.perangkat || 'Perangkat tidak dikenal' %></span></p>
               <p class="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-sm text-korpri-200">

@@ -12,7 +12,8 @@ const SIAPKAN = [
   HALAMAN_OFFLINE,
   `/assets/css/app.css?v=${VERSI}`,
   '/assets/img/logo-pns.webp',
-  '/assets/fonts/urbanist-latin.woff2',
+  '/assets/fonts/inter-latin.woff2',
+  '/assets/fonts/jakarta-latin.woff2',
   '/site.webmanifest',
   '/favicon.ico',
 ];

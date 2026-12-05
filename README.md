@@ -147,7 +147,7 @@ Latihan soal ditampilkan satu per satu dengan deret nomor soal dan tombol Sebelu
 
 ## Font
 
-Urbanist untuk antarmuka dan judul, Atkinson Hyperlegible Next untuk teks bacaan materi. Keduanya variable font yang di-host sendiri di `public/assets/fonts/` (`@font-face` dan nama keluarga `--font-sans`/`--font-baca` di `src/css/app.css`).
+Mengikuti pemakaian font di cpnslab.id: **Inter** untuk semua teks biasa (paragraf materi, soal, opsi, pembahasan, label), **Plus Jakarta Sans** untuk judul `h1`–`h4`, tombol, logo, lencana, label kapital kecil, dan angka besar. Judul dan `<button>` otomatis memakai Plus Jakarta Sans (layer base di `src/css/app.css`); elemen lain diberi kelas `font-display`, dan teks deskripsi di dalam tombol diberi `font-sans` agar kembali ke Inter. Keduanya variable font (400–800) yang di-host sendiri di `public/assets/fonts/` (subset latin dan latin-ext, Inter juga versi miring); `@font-face` dan token `--font-sans`/`--font-display` ada di `src/css/app.css`.
 
 ## Jadwal CPNS
 

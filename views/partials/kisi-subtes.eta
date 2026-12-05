@@ -12,7 +12,7 @@
   const nBuka = st.poin.filter((p) => p.bab.length).length;
 
   const jumlah = (t) => `<span class="shrink-0 pt-px font-bold tabular-nums ${a.teks}"><span aria-hidden="true">±</span><span class="sr-only">sekitar </span>${t.jumlah}<span class="sr-only"> soal</span></span>`;
-  const nomor = (p, ada) => `<span class="grid h-7 w-7 shrink-0 place-items-center rounded text-sm font-extrabold tabular-nums ${ada ? 'bg-korpri-700 text-emas-300' : 'bg-slate-100 text-slate-600'}" aria-hidden="true">${p.no}</span>`;
+  const nomor = (p, ada) => `<span class="grid h-7 w-7 shrink-0 place-items-center rounded font-display text-sm font-extrabold tabular-nums ${ada ? 'bg-korpri-700 text-emas-300' : 'bg-slate-100 text-slate-600'}" aria-hidden="true">${p.no}</span>`;
 %>
 <% const barisSub = (bab, s) => { const kunci = `${bab.id}/${s.id}`; const on = kunci === aktif; const isi = h.adaIsi(s); const n = s.soal?.length || 0; %>
 <li>
@@ -82,7 +82,7 @@
           <ul role="list" class="space-y-0.5"><% for (const sb of p.bab[0].bab.subbab || []) barisSub(p.bab[0].bab, sb) %></ul>
 <%     } else { for (const { bab } of p.bab) { %>
           <div>
-            <a href="<%= h.url.bab(subtes.id, bab.id) %>" class="inline-flex min-h-[44px] items-center gap-2 rounded px-2.5 font-bold text-korpri-900 underline-offset-4 hover:underline focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400">
+            <a href="<%= h.url.bab(subtes.id, bab.id) %>" class="inline-flex min-h-[44px] items-center gap-2 rounded px-2.5 font-display font-bold text-korpri-900 underline-offset-4 hover:underline focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400">
               <%~ h.ICON.buku('h-4 w-4 shrink-0 text-korpri-600') %> <%= bab.judul %>
             </a>
             <ul role="list" class="ml-2.5 space-y-0.5 border-l border-slate-200 pl-1.5"><% for (const sb of bab.subbab || []) barisSub(bab, sb) %></ul>

@@ -28,12 +28,12 @@
     </button>
   </div>
   <section class="paket-rekap no-print mt-6 rounded border border-korpri-200 bg-korpri-50 p-4 sm:p-5" aria-label="Rekap latihan" hidden>
-    <p class="paket-rekap-angka text-lg font-extrabold tabular-nums text-korpri-900"></p>
+    <p class="paket-rekap-angka font-display text-lg font-extrabold tabular-nums text-korpri-900"></p>
     <p class="paket-rekap-rinci mt-0.5 text-sm text-slate-700"></p>
     <div class="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
       <button type="button" data-aksi="ulangi" class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded border border-korpri-300 bg-white px-4 py-2 text-sm font-bold text-korpri-800 transition hover:bg-korpri-100 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-200"><%~ h.ICON.ulang('h-4 w-4 shrink-0') %><span class="paket-ulangi-teks">Ulangi yang belum benar</span></button>
 <% if (it.lanjut) { %>
-      <a href="<%= it.lanjut.href %>" class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded bg-korpri-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-korpri-800 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-300">Latihan berikutnya: <%= it.lanjut.label %> <%~ h.ICON.panahKanan('h-4 w-4 shrink-0') %></a>
+      <a href="<%= it.lanjut.href %>" class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded bg-korpri-700 px-4 py-2 font-display text-sm font-bold text-white transition hover:bg-korpri-800 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-300">Latihan berikutnya: <%= it.lanjut.label %> <%~ h.ICON.panahKanan('h-4 w-4 shrink-0') %></a>
 <% } %>
     </div>
   </section>

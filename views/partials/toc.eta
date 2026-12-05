@@ -16,7 +16,7 @@
   const ringkasanOn = aktifKey === 'ringkasan';
   const babAktif = aktifKey.includes('/') ? aktifKey.split('/')[0] : '';
   // Ubin nomor poin kisi-kisi; abu-abu bila poinnya belum punya materi
-  const ubinPoin = (no, ada) => `<span class="grid h-6 w-6 shrink-0 place-items-center rounded text-xs font-bold tabular-nums ${ada ? 'bg-korpri-700 text-emas-300' : 'bg-slate-200 text-slate-700'}" aria-hidden="true">${no}</span>`;
+  const ubinPoin = (no, ada) => `<span class="grid h-6 w-6 shrink-0 place-items-center rounded font-display text-xs font-bold tabular-nums ${ada ? 'bg-korpri-700 text-emas-300' : 'bg-slate-200 text-slate-700'}" aria-hidden="true">${no}</span>`;
 %>
 <% const itemSub = (b, s) => {
      const key = `${b.id}/${s.id}`;
@@ -45,7 +45,7 @@
      const aktif = b.id === babAktif;
      const n = (b.subbab || []).length; %>
 <details class="toc-bab group" data-bab="<%= b.id %>"<%~ aktif ? ' open data-aktif' : '' %>>
-  <summary class="flex min-h-10 cursor-pointer items-center gap-2 rounded px-3 py-1.5 font-bold lg:min-h-9 leading-snug transition hover:bg-slate-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400 <%= aktif ? 'text-korpri-900' : 'text-slate-900' %>">
+  <summary class="flex min-h-10 cursor-pointer items-center gap-2 rounded px-3 py-1.5 font-display font-bold lg:min-h-9 leading-snug transition hover:bg-slate-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400 <%= aktif ? 'text-korpri-900' : 'text-slate-900' %>">
     <%~ tunggal ? ubinPoin(poin.no, true) : '' %>
     <span class="min-w-0 flex-1"><% if (tunggal) { %><span class="sr-only">Poin <%= poin.no %> kisi-kisi: </span><% } %><%= b.judul %><% if (aktif) { %><span class="sr-only"> (sedang dibaca)</span><% } %></span>
     <span class="shrink-0 text-xs font-normal text-slate-600"><%= n %> subbab</span>
@@ -61,7 +61,7 @@
      // group/poin, supaya chevron bab di dalamnya tidak ikut berputar saat poin dibuka).
      const aktif = daftarBab.some((e) => e.bab.id === babAktif); %>
 <details class="toc-poin group/poin" data-poin="<%= kunci %>"<%~ aktif ? ' open data-aktif' : '' %>>
-  <summary class="flex min-h-10 cursor-pointer items-center gap-2 rounded px-3 py-1.5 font-bold lg:min-h-9 leading-snug transition hover:bg-slate-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400 <%= aktif ? 'text-korpri-900' : 'text-slate-900' %>">
+  <summary class="flex min-h-10 cursor-pointer items-center gap-2 rounded px-3 py-1.5 font-display font-bold lg:min-h-9 leading-snug transition hover:bg-slate-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400 <%= aktif ? 'text-korpri-900' : 'text-slate-900' %>">
     <%~ no ? ubinPoin(no, true) : '' %>
     <span class="min-w-0 flex-1"><% if (no) { %><span class="sr-only">Poin <%= no %> kisi-kisi: </span><% } %><%= nama %></span>
     <span class="shrink-0 text-xs font-normal text-slate-600"><%= daftarBab.length %> bab</span>
@@ -74,7 +74,7 @@
 <% } %>
 <% const labelPoin = (no, nama, ada) => {
      // Poin tanpa materi: baris biasa (ubin nomor abu-abu + nama + Segera hadir). %>
-<p class="flex min-h-10 items-center gap-2 px-3 py-1.5 font-bold lg:min-h-9 leading-snug <%= ada ? 'text-slate-900' : 'text-slate-600' %>">
+<p class="flex min-h-10 items-center gap-2 px-3 py-1.5 font-display font-bold lg:min-h-9 leading-snug <%= ada ? 'text-slate-900' : 'text-slate-600' %>">
   <%~ no ? ubinPoin(no, ada) : '' %>
   <span class="min-w-0 flex-1"><% if (no) { %><span class="sr-only">Poin <%= no %> kisi-kisi: </span><% } %><%= nama %></span>
 <% if (!ada) { %>

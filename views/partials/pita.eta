@@ -42,9 +42,9 @@
     <% breadcrumb() %>
     <div class="mt-3 flex items-center justify-between gap-3">
       <div class="flex min-w-0 items-center gap-3">
-        <span class="grid h-12 w-12 shrink-0 place-items-center rounded text-base font-extrabold shadow-xs <%= a.badge %> ring-1 ring-white/20"><%= subtes.kode %></span>
+        <span class="grid h-12 w-12 shrink-0 place-items-center rounded font-display text-base font-extrabold shadow-xs <%= a.badge %> ring-1 ring-white/20"><%= subtes.kode %></span>
         <div class="min-w-0">
-          <p class="text-lg font-extrabold leading-tight sm:text-xl/[1.575rem]"><%= subtes.nama %></p>
+          <p class="font-display text-lg font-extrabold leading-tight tracking-tight sm:text-xl/[1.575rem]"><%= subtes.nama %></p>
           <p class="text-sm text-korpri-100"><%= h.totalSoal(subtes) %> soal di ujian · <%= subtes.topik.length %> poin kisi-kisi</p>
         </div>
       </div>
