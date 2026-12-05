@@ -32,10 +32,13 @@ export const PATH_IKON = {
   lokasi: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
   // Materi khusus (di luar poin kisi-kisi)
   bintang: '<path d="m12 3 2.8 5.6 6.2.9-4.5 4.4 1.1 6.1L12 17.1 6.4 20l1.1-6.1L3 9.5l6.2-.9z"/>',
-  // Navigasi bawah HP: TWK (wawasan kebangsaan), TIU (intelegensia), TKP (karakteristik pribadi)
+  // Navigasi bawah HP (hanya ikon): Beranda, TWK (wawasan kebangsaan → bendera), TIU (intelegensia
+  // → otak), TKP (karakteristik pribadi → profil), Kisi-Kisi (papan klip berdaftar)
+  beranda: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9"/>',
   bendera: '<path d="M5 21V4"/><path d="M5 4h13l-2.5 4.5L18 13H5"/>',
-  lampu: '<path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2v2h5v-2c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/>',
-  orang: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  otak: '<path d="M12 18V5"/><path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4"/><path d="M17.6 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.6 1.5"/><path d="M18 5.13a4 4 0 0 1 2.52 5.77"/><path d="M18 18a4 4 0 0 0 2-7.46"/><path d="M19.97 17.48A4 4 0 1 1 12 18a4 4 0 1 1-7.97-.52"/><path d="M6 18a4 4 0 0 1-2-7.46"/><path d="M6 5.13a4 4 0 0 0-2.52 5.77"/>',
+  profil: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="4"/><path d="M18 20a6 6 0 0 0-12 0"/>',
+  papanKlip: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>',
 };
 
 // ---------- Ikon merek untuk tautan referensi (warna asli, bukan currentColor) ----------

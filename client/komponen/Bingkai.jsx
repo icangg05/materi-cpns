@@ -26,43 +26,41 @@ export function LewatiKonten({ ke }) {
 }
 
 const NAV = [
-  { id: 'beranda', label: 'Beranda', href: '/', ikon: 'rumah' },
-  { id: 'twk', label: 'TWK', href: url.subtes('twk'), ikon: 'bendera' },
-  { id: 'tiu', label: 'TIU', href: url.subtes('tiu'), ikon: 'lampu' },
-  { id: 'tkp', label: 'TKP', href: url.subtes('tkp'), ikon: 'orang' },
+  { id: 'beranda', label: 'Beranda', nama: 'Beranda', href: '/', ikon: 'beranda' },
+  { id: 'twk', label: 'TWK', nama: 'TWK: Tes Wawasan Kebangsaan', href: url.subtes('twk'), ikon: 'bendera' },
+  { id: 'tiu', label: 'TIU', nama: 'TIU: Tes Intelegensia Umum', href: url.subtes('tiu'), ikon: 'otak' },
+  { id: 'tkp', label: 'TKP', nama: 'TKP: Tes Karakteristik Pribadi', href: url.subtes('tkp'), ikon: 'profil' },
 ];
 
 /**
- * Navigasi bawah di HP (di bawah md), seperti aplikasi: Beranda, tiga subtes, dan Kisi-Kisi. Biru
- * korpri-800 (sama dengan theme-color & pita batik), tab aktif ditandai pil emas.
- * Di layar md ke atas menu yang sama ada di header. Tinggi bar (3.5rem + garis + area aman
- * bawah iPhone) dicadangkan di bawah halaman lewat CSS (.nav-bawah di src/css/app.css), dan
- * tombol mengambang "Isi halaman" dinaikkan di atasnya.
+ * Navigasi bawah di HP (di bawah md), seperti aplikasi: Beranda, tiga subtes, dan Kisi-Kisi.
+ * Pil biru korpri-800 yang mengambang di atas halaman, hanya ikon (nama lengkap ada di aria-label);
+ * menu aktif ditandai lingkaran emas transparan bercincin. Di layar md ke atas menu yang sama ada
+ * di header. Ruang bar (pil 3.5rem + jarak 0.75rem dari bawah + area aman iPhone) dicadangkan di
+ * bawah halaman lewat CSS (.nav-bawah di src/css/app.css), dan tombol mengambang "Isi halaman"
+ * dinaikkan di atasnya.
  */
 function NavBawah({ aktif, onKisi }) {
-  // Tinggi tetap h-14 (3.5rem): sama dengan tinggi yang dicadangkan CSS untuk bar ini
-  const item = 'group flex h-14 w-full flex-col items-center justify-center gap-1 font-display text-xs font-bold leading-none transition focus:outline-hidden focus-visible:bg-white/10';
-  const isi = (ikon, label, on) => (
-    <>
-      <span className={`grid h-7 w-12 place-items-center rounded-full transition ${on ? 'bg-emas-300 text-korpri-950' : 'text-korpri-200 group-hover:bg-white/10 group-hover:text-white'}`}>
-        <Ikon n={ikon} className="h-5 w-5" />
-      </span>
-      <span className={on ? 'text-white' : 'text-korpri-100'}>{label}</span>
-    </>
+  // Tinggi pil 3.5rem: tombol h-11 + padding p-1.5, sama dengan --tinggi-nav-bawah di CSS
+  const item = 'group grid h-11 w-full place-items-center rounded-full transition focus:outline-hidden focus-visible:ring-2 focus-visible:ring-emas-300';
+  const isi = (ikon, on) => (
+    <span className={`grid h-10 w-10 place-items-center rounded-full transition ${on ? 'bg-emas-300/15 text-emas-300 ring-1 ring-emas-300/60' : 'text-korpri-200 group-hover:bg-white/10 group-hover:text-white group-active:bg-white/15'}`}>
+      <Ikon n={ikon} className="h-[22px] w-[22px]" />
+    </span>
   );
   return (
-    <nav aria-label="Navigasi utama" className="nav-bawah no-print fixed inset-x-0 bottom-0 z-40 border-t border-korpri-950/50 bg-korpri-800 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_-12px_rgb(14_30_54/0.45)] md:hidden">
-      <ul role="list" className="mx-auto grid max-w-lg grid-cols-5">
+    <nav aria-label="Navigasi utama" className="nav-bawah no-print fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+0.75rem)] z-40 mx-auto max-w-sm rounded-full bg-korpri-800 p-1.5 shadow-[0_12px_32px_-8px_rgb(14_30_54/0.55)] ring-1 ring-white/10 md:hidden">
+      <ul role="list" className="grid grid-cols-5">
         {NAV.map((n) => {
           const on = n.id === aktif;
           return (
             <li key={n.id}>
-              <Link to={n.href} aria-current={on ? 'page' : undefined} className={item}>{isi(n.ikon, n.label, on)}</Link>
+              <Link to={n.href} aria-label={n.nama} title={n.nama} aria-current={on ? 'page' : undefined} className={item}>{isi(n.ikon, on)}</Link>
             </li>
           );
         })}
         <li>
-          <button type="button" onClick={onKisi} aria-haspopup="dialog" className={item}>{isi('tabel', 'Kisi-Kisi', false)}</button>
+          <button type="button" onClick={onKisi} aria-haspopup="dialog" aria-label="Kisi-Kisi SKD CPNS 2026" title="Kisi-Kisi SKD CPNS 2026" className={item}>{isi('papanKlip', false)}</button>
         </li>
       </ul>
     </nav>

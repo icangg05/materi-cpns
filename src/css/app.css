@@ -365,10 +365,10 @@ body:has(.tombol-isi) #site-footer {
 }
 
 /* ---------- Navigasi bawah HP (client/komponen/Bingkai.jsx → NavBawah, tampil di bawah md) ----------
-   Tingginya (baris 3.5rem + garis 1px + area aman bawah iPhone) dicadangkan di bawah halaman,
-   dan tombol "Isi halaman" beserta panelnya naik ke atas bar. */
+   Pil mengambang: ruangnya (pil 3.5rem + jarak 0.75rem dari bawah + area aman iPhone) dicadangkan
+   di bawah halaman, dan tombol "Isi halaman" beserta panelnya naik ke atas pil. */
 :root {
-  --tinggi-nav-bawah: calc(3.5rem + 1px + env(safe-area-inset-bottom));
+  --tinggi-nav-bawah: calc(3.5rem + 0.75rem + env(safe-area-inset-bottom)); /* pil + jarak bawah */
 }
 
 @media (width < 48rem) {
