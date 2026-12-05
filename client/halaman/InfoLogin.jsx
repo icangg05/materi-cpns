@@ -1,7 +1,7 @@
 // Riwayat masuk semua akun (/info-login). Bisa dibuka tanpa masuk, jadi isinya hanya waktu, nama
 // perangkat, dan kota perkiraan (tanpa alamat IP). Tampilan "malam batik": seluruh halaman biru batik
 // seperti halaman masuk, aksen emas, panel per akun berisi status sekarang, akses terakhir (halaman
-// apa dan kapan), lalu 3 login terbaru; riwayat lengkapnya di modal. Data dimuat ulang tiap 10 detik
+// apa dan kapan), lalu 3 login terbaru; riwayat lengkapnya di modal. Data dimuat ulang tiap menit
 // selama halaman terlihat, jadi status online tetap baru. Dua hal dibedakan: status login perangkat
 // ("Masih login", titik diam) dan aktivitas ("Sedang membuka aplikasi"). Satu-satunya gerak: denyut titik
 // hijau di kotak Aktivitas, hanya saat aplikasinya sedang dibuka. Halaman ini sendiri tidak dihitung
@@ -40,7 +40,7 @@ function Titik({ kelas, denyut }) {
 // menit), jadi akses dalam 3 menit terakhir berarti halamannya masih terbuka sekarang
 const BATAS_ONLINE_MS = 3 * 60 * 1000;
 /** Jeda polling data halaman ini. */
-const MUAT_ULANG_MS = 10 * 1000;
+const MUAT_ULANG_MS = 60 * 1000;
 /** Login yang tampil langsung di panel; sisanya di modal "Lihat semua". */
 const TAMPIL_AWAL = 3;
 /** Akses ini masih baru: aplikasinya sedang terbuka. */
@@ -191,7 +191,7 @@ function PanelAkun({ a, no }) {
 export default function InfoLogin() {
   const { masuk, akun, tersedia } = useLoaderData();
   useJudul(`Riwayat Masuk | ${SITUS}`, BODY_BATIK);
-  // Polling: muat ulang data tiap 10 detik selama tab terlihat dan saat tab dibuka lagi (tanpa bilah
+  // Polling: muat ulang data tiap menit selama tab terlihat dan saat tab dibuka lagi (tanpa bilah
   // muat; posisi gulir tetap). Tiap muat ulang ±3 perintah Redis per akun.
   const { revalidate } = useRevalidator();
   const muatUlang = useRef(revalidate);
@@ -243,7 +243,11 @@ export default function InfoLogin() {
           <div className="mt-8 space-y-5 sm:mt-10 lg:columns-2 lg:gap-5 lg:space-y-0">
             {akun.map((a, i) => <PanelAkun key={i} a={a} no={i + 1} />)}
           </div>
-          <p className="mt-8 max-w-2xl text-sm text-korpri-200"><strong className="font-semibold text-korpri-100">Masih login</strong> berarti perangkat itu belum keluar dan sesinya belum berakhir, walau aplikasinya sedang tidak dibuka. <strong className="font-semibold text-korpri-100">Sedang membuka aplikasi</strong> berarti aplikasi tercatat terbuka di layar dalam 3 menit terakhir; aktivitas dicatat saat pindah halaman dan tiap menit. Membuka halaman riwayat ini tidak dihitung, dan halaman ini memperbarui datanya sendiri tiap 10 detik. Lokasi adalah perkiraan dari jaringan internet dan bisa meleset, terutama di data seluler. Waktu ditampilkan sesuai jam di perangkatmu.</p>
+          <p className="mt-8 max-w-2xl text-sm text-korpri-200">
+            <strong className="font-semibold text-korpri-100">Masih login</strong>: perangkat belum keluar.{' '}
+            <strong className="font-semibold text-korpri-100">Sedang membuka aplikasi</strong>: aplikasi terbuka di layar dalam 3 menit terakhir (halaman ini tidak dihitung).
+            Data diperbarui tiap menit; lokasi hanya perkiraan, waktu mengikuti jam perangkatmu.
+          </p>
         </div>
       </main>
     </div>
