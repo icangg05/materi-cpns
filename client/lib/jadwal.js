@@ -18,20 +18,18 @@ export function hariIniISO() {
 const dd = (d) => String(d.getUTCDate()).padStart(2, '0');
 export const tgl = (d, tahun = true) => `${dd(d)} ${BULAN[d.getUTCMonth()]}${tahun ? ` ${d.getUTCFullYear()}` : ''}`;
 
-const bulan3 = (d) => BULAN[d.getUTCMonth()].slice(0, 3);
-
 /**
- * Rentang tanggal ringkas untuk kolom Tanggal di tabel jadwal: "02 Feb 2027", "05–08 Jan 2027",
- * "25 Nov – 09 Des 2026", "27 Nov 2026 – 04 Jan 2027". Hasilnya potongan berurutan; potongan
- * berbentuk {utuh} tidak boleh terpotong baris, jadi di sel sempit baris hanya patah setelah "–".
+ * Rentang tanggal gaya lampiran pengumuman: "05 s.d. 08 Januari 2027", "25 November s.d. 09 Desember
+ * 2026", "27 November 2026 s.d. 04 Januari 2027". Hasilnya potongan berurutan; potongan {utuh} tidak
+ * boleh terpotong baris dan "s.d." ikut potongan pertama, jadi di sel sempit (HP) rentang patah rapi
+ * menjadi dua baris: "25 November s.d." / "09 Desember 2026".
  * @returns {Array<string | {utuh: string}>}
  */
-export function rentangPendek(a, b) {
-  const pendek = (d, tahun = true) => `${dd(d)} ${bulan3(d)}${tahun ? ` ${d.getUTCFullYear()}` : ''}`;
-  if (+a === +b) return [{ utuh: pendek(a) }];
-  if (a.getUTCFullYear() !== b.getUTCFullYear()) return [{ utuh: `${pendek(a)} –` }, ' ', { utuh: pendek(b) }];
-  if (a.getUTCMonth() !== b.getUTCMonth()) return [{ utuh: `${pendek(a, false)} –` }, ' ', { utuh: pendek(b) }];
-  return [{ utuh: `${dd(a)}–${pendek(b)}` }];
+export function rentang(a, b) {
+  if (+a === +b) return [{ utuh: tgl(a) }];
+  if (a.getUTCFullYear() !== b.getUTCFullYear()) return [{ utuh: `${tgl(a)} s.d.` }, ' ', { utuh: tgl(b) }];
+  if (a.getUTCMonth() !== b.getUTCMonth()) return [{ utuh: `${tgl(a, false)} s.d.` }, ' ', { utuh: tgl(b) }];
+  return [{ utuh: `${dd(a)} s.d.` }, ' ', { utuh: tgl(b) }];
 }
 
 /** Kegiatan dengan tanggal & status (selesai | berlangsung | nanti) per hari ini. */

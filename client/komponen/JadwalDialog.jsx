@@ -1,23 +1,27 @@
-// Modal jadwal layar penuh: pita batik berisi judul dan hitung mundur SKD, lalu satu tabel semua
-// tahap seleksi (No, Tahapan, Tanggal) supaya seluruh jadwal terlihat sekilas (dipilih pengguna
-// 2026-12-06, menggantikan linimasa per bulan). Status tidak bergantung warna saja: baris berjalan
-// dan baris SKD diberi warna latar plus label teks "Berlangsung"/"SKD", tahap yang lewat diredupkan
-// dengan label "Selesai" bertanda centang.
+// Modal jadwal layar penuh: pita batik berisi judul dan hitung mundur SKD, lalu tabel jadwal yang
+// meniru lampiran pengumuman resmi (garis kotak penuh, kolom No | Kegiatan | Jadwal, tanggal lengkap
+// "25 November s.d. 09 Desember 2026"). Dipilih pengguna 2026-12-06. Harus muat di HP tanpa geser
+// ke samping: teks 12px, kolom Jadwal patah rapi di "s.d.". Penanda status dibuat ringan agar tetap
+// mirip lampiran: baris berjalan hijau muda dan baris SKD emas muda (dengan keterangan warna di bawah
+// tabel dan teks status untuk pembaca layar), tahap yang lewat diredupkan.
 import { useRef } from 'react';
 import { Ikon } from './Ikon.jsx';
 import { Dialog } from './Dialog.jsx';
-import { rentangPendek } from '../lib/jadwal.js';
+import { rentang } from '../lib/jadwal.js';
 import { KACA_TERANG } from '../lib/halaman.js';
 
-const LABEL = 'inline-flex items-center gap-1 whitespace-nowrap rounded-full py-px font-display text-xs font-bold';
+/** Garis sel tabel: kanan + bawah (kiri & atas dari tabel/kepala), supaya kepala menempel tetap bergaris. */
+const SEL = 'border-b border-r border-slate-400 px-1.5 py-1.5 align-middle sm:px-2.5 sm:py-2';
 
 /** @param {{jadwal: ReturnType<import('../lib/jadwal.js').jadwalBeranda>, dialog: ReturnType<import('./Dialog.jsx').useDialog>}} p */
 export function JadwalDialog({ jadwal, dialog }) {
   const { judul, catatan, kegiatan, skd, ringkas } = jadwal;
+  const adaBerjalan = kegiatan.some((k) => k.status === 'berlangsung');
+  const adaSelesai = kegiatan.some((k) => k.status === 'selesai');
   const isi = useRef(null);
 
   function saatBuka(dlg) {
-    // Gulir ke tahap yang sedang/akan berjalan bila sudah jauh dari atas (kepala tabel menempel ±40px)
+    // Gulir ke tahap yang sedang/akan berjalan bila sudah jauh dari atas (kepala tabel menempel ±32px)
     const w = isi.current;
     const baris = [...dlg.querySelectorAll('tr[data-status]')];
     const idx = baris.findIndex((r) => r.dataset.status !== 'selesai');
@@ -61,51 +65,58 @@ export function JadwalDialog({ jadwal, dialog }) {
 
         <div ref={isi} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
           <div className="mx-auto max-w-3xl px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-4 sm:px-6">
-            {/* overflow-clip (bukan hidden) agar sudut membulat tanpa mematikan kepala tabel yang menempel */}
-            <div className="overflow-clip rounded-2xl border border-slate-300 bg-white shadow-xs">
-              <table className="w-full border-separate border-spacing-0 text-left text-sm">
-                <caption className="sr-only">Tahapan {judul}</caption>
-                <thead>
-                  <tr className="font-display text-xs font-bold text-slate-600">
-                    <th scope="col" className="sticky top-0 z-10 w-10 border-b border-slate-300 bg-slate-50 py-2.5 pl-3 pr-1 text-center sm:w-12">No</th>
-                    <th scope="col" className="sticky top-0 z-10 border-b border-slate-300 bg-slate-50 px-3 py-2.5">Tahapan</th>
-                    <th scope="col" className="sticky top-0 z-10 border-b border-slate-300 bg-slate-50 py-2.5 pl-1 pr-3 sm:pl-3">Tanggal</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {kegiatan.map((k, i) => {
-                    const isSkd = skd && k.no === skd.no;
-                    const selesai = k.status === 'selesai';
-                    const berjalan = k.status === 'berlangsung';
-                    const latar = isSkd ? 'bg-emas-50' : berjalan ? 'bg-green-50' : '';
-                    const garis = i ? 'border-t border-slate-200' : '';
-                    const teks = selesai ? 'text-slate-500' : 'text-slate-900';
-                    return (
-                      <tr key={k.no} data-status={k.status} className={`align-top ${latar}`}>
-                        <td className={`${garis} py-2.5 pl-3 pr-1 text-center font-display font-bold tabular-nums ${selesai ? 'text-slate-500' : 'text-korpri-800'}`}>{k.no}</td>
-                        <td className={`${garis} px-3 py-2.5`}>
-                          <p className={`font-medium leading-snug ${teks}`}>{k.nama}</p>
-                          {(isSkd || berjalan || selesai) && (
-                            <p className="mt-1 flex flex-wrap gap-1">
-                              {isSkd && <span className={`${LABEL} bg-emas-500 px-1.5 text-korpri-950`}>SKD</span>}
-                              {berjalan && <span className={`${LABEL} bg-green-700 px-1.5 text-white`}>Berlangsung</span>}
-                              {selesai && (
-                                <span className={`${LABEL} text-slate-500`}>
-                                  <Ikon n="cek" className="h-3.5 w-3.5" /> Selesai
-                                </span>
-                              )}
-                            </p>
-                          )}
-                        </td>
-                        <td className={`${garis} py-2.5 pl-1 pr-3 leading-snug tabular-nums sm:whitespace-nowrap sm:pl-3 ${selesai ? 'text-slate-500' : 'text-slate-700'}`}>
-                          {rentangPendek(k.awal, k.akhir).map((p, j) => (typeof p === 'string' ? p : <span key={j} className="whitespace-nowrap">{p.utuh}</span>))}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
+            <h3 className="mb-2.5 text-center font-display text-sm font-bold leading-snug text-slate-900 sm:text-base">
+              Jadwal Seleksi Pengadaan Calon Pegawai Negeri Sipil TA 2026
+            </h3>
+            <table className="w-full border-separate border-spacing-0 border-l border-slate-400 bg-white text-left text-xs leading-snug text-slate-900 sm:text-sm">
+              <caption className="sr-only">{judul}</caption>
+              <thead>
+                <tr className="font-bold">
+                  <th scope="col" className={`${SEL} sticky top-0 z-10 w-8 border-t bg-slate-200 text-center sm:w-11`}>No</th>
+                  <th scope="col" className={`${SEL} sticky top-0 z-10 border-t bg-slate-200 text-center`}>Kegiatan</th>
+                  <th scope="col" className={`${SEL} sticky top-0 z-10 border-t bg-slate-200 text-center`}>Jadwal</th>
+                </tr>
+              </thead>
+              <tbody>
+                {kegiatan.map((k) => {
+                  const isSkd = skd && k.no === skd.no;
+                  const selesai = k.status === 'selesai';
+                  const berjalan = k.status === 'berlangsung';
+                  const latar = isSkd ? 'bg-emas-100' : berjalan ? 'bg-green-50' : '';
+                  return (
+                    <tr key={k.no} data-status={k.status} className={`${latar} ${selesai ? 'text-slate-500' : ''}`}>
+                      <td className={`${SEL} text-center tabular-nums`}>{k.no}</td>
+                      <td className={`${SEL} ${isSkd ? 'font-bold' : ''}`}>
+                        {k.nama}
+                        <span className="sr-only">{isSkd ? ' (pelaksanaan SKD)' : ''}{berjalan ? ' (sedang berlangsung)' : selesai ? ' (sudah lewat)' : ''}</span>
+                      </td>
+                      <td className={`${SEL} tabular-nums sm:whitespace-nowrap`}>
+                        {rentang(k.awal, k.akhir).map((p, j) => (typeof p === 'string' ? p : <span key={j} className="whitespace-nowrap">{p.utuh}</span>))}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+
+            {/* Keterangan warna baris (bagian dari tampilan, pembaca layar sudah dapat teks status di sel) */}
+            <p className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600" aria-hidden="true">
+              {adaBerjalan && (
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-3 w-3 border border-slate-400 bg-green-50" /> Sedang berlangsung
+                </span>
+              )}
+              {skd && (
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-3 w-3 border border-slate-400 bg-emas-100" /> Pelaksanaan SKD
+                </span>
+              )}
+              {adaSelesai && (
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="font-semibold text-slate-500">Teks abu-abu</span> sudah lewat
+                </span>
+              )}
+            </p>
 
             {catatan && (
               <p className="mt-4 flex gap-2.5 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm leading-relaxed text-slate-700 shadow-xs">
