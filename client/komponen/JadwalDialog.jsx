@@ -13,6 +13,12 @@ import { KACA_TERANG } from '../lib/halaman.js';
 /** Garis sel tabel: kanan + bawah (kiri & atas dari tabel/kepala), supaya kepala menempel tetap bergaris. */
 const SEL = 'border-b border-r border-slate-400 px-1.5 py-1.5 align-middle sm:px-2.5 sm:py-2';
 
+// Teks bagian tabel = 0,85 × ukuran biasa (dipilih pengguna 2026-12-06, agar tabel lebih ringkas
+// seperti lampiran cetak): 12px → 10,2px dan 14px → 11,9px; judul 14/15px → 11,9/12,75px.
+const T_KECIL = 'text-[length:calc(0.75rem*0.85)]';
+const T_TABEL = 'text-[length:calc(0.75rem*0.85)] sm:text-[length:calc(0.875rem*0.85)]';
+const T_JUDUL = 'text-[length:calc(0.875rem*0.85)] sm:text-[length:calc(0.9375rem*0.85)]';
+
 /** @param {{jadwal: ReturnType<import('../lib/jadwal.js').jadwalBeranda>, dialog: ReturnType<import('./Dialog.jsx').useDialog>}} p */
 export function JadwalDialog({ jadwal, dialog }) {
   const { judul, catatan, kegiatan, skd, ringkas } = jadwal;
@@ -65,10 +71,10 @@ export function JadwalDialog({ jadwal, dialog }) {
 
         <div ref={isi} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
           <div className="mx-auto max-w-3xl px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-4 sm:px-6">
-            <h3 className="mb-2.5 text-center font-display text-sm font-bold leading-snug text-slate-900 sm:text-base">
+            <h3 className={`mb-2 text-center font-display font-bold leading-snug text-slate-900 ${T_JUDUL}`}>
               Jadwal Seleksi Pengadaan Calon Pegawai Negeri Sipil TA 2026
             </h3>
-            <table className="w-full border-separate border-spacing-0 border-l border-slate-400 bg-white text-left text-xs leading-snug text-slate-900 sm:text-sm">
+            <table className={`w-full border-separate border-spacing-0 border-l border-slate-400 bg-white text-left leading-snug text-slate-900 ${T_TABEL}`}>
               <caption className="sr-only">{judul}</caption>
               <thead>
                 <tr className="font-bold">
@@ -100,15 +106,15 @@ export function JadwalDialog({ jadwal, dialog }) {
             </table>
 
             {/* Keterangan warna baris (bagian dari tampilan, pembaca layar sudah dapat teks status di sel) */}
-            <p className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600" aria-hidden="true">
+            <p className={`mt-2 flex flex-wrap gap-x-4 gap-y-1 leading-snug text-slate-600 ${T_KECIL}`} aria-hidden="true">
               {adaBerjalan && (
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-3 w-3 border border-slate-400 bg-green-50" /> Sedang berlangsung
+                  <span className="h-2.5 w-2.5 border border-slate-400 bg-green-50" /> Sedang berlangsung
                 </span>
               )}
               {skd && (
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-3 w-3 border border-slate-400 bg-emas-100" /> Pelaksanaan SKD
+                  <span className="h-2.5 w-2.5 border border-slate-400 bg-emas-100" /> Pelaksanaan SKD
                 </span>
               )}
               {adaSelesai && (
@@ -119,8 +125,8 @@ export function JadwalDialog({ jadwal, dialog }) {
             </p>
 
             {catatan && (
-              <p className="mt-4 flex gap-2.5 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm leading-relaxed text-slate-700 shadow-xs">
-                <Ikon n="info" className="mt-0.5 h-4 w-4 shrink-0 text-korpri-700" />
+              <p className={`mt-4 flex items-start gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2.5 leading-relaxed text-slate-700 shadow-xs ${T_TABEL}`}>
+                <Ikon n="info" className="mt-px h-3.5 w-3.5 shrink-0 text-korpri-700" />
                 {catatan}
               </p>
             )}
