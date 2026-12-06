@@ -190,9 +190,9 @@ Latihan soal ditampilkan satu per satu dengan deret nomor soal dan tombol Sebelu
 
 Daftar bagian halaman subbab (judul materi, Referensi Materi, Latihan Soal) tidak ada di sidebar. Daftar itu dibuka lewat tombol **Isi halaman** yang mengambang di kanan bawah (`client/komponen/IsiHalaman.jsx`). Panel ini tidak memakai titik poin. Bagian materi diberi nomor 01, 02, dan seterusnya dalam kotak kecil: yang sudah dilewati berwarna biru muda, yang sedang dibaca biru penuh dan disorot. Di bawah judul panel ada keterangan "Sampai bagian N dari M" dan garis kemajuan baca. Referensi Materi dan Latihan Soal dipisah di bawahnya dengan ikon buku dan tanda tanya, dan Latihan Soal diberi lencana jumlah soal.
 
-## Header menyingkir saat membaca
+## Header selalu tampil
 
-Header menyingkir ke atas saat halaman digulir ke bawah, agar ruang baca lebih luas, dan muncul lagi saat digulir ke atas. Yang dihitung adalah jarak gulir searah: header menyingkir setelah turun 12px, tetapi baru muncul lagi setelah naik terus 72px. Jadi gulir HP yang turun sedikit-sedikit (tiap usapan ada sentakan kecil ke atas) tidak membuat header muncul-hilang. Pantulan karet di puncak dan dasar halaman (iPhone) juga tidak dihitung. Header tetap tampil di dekat puncak halaman, saat menu akun terbuka, dan saat fokus keyboard ada di dalamnya. Di desktop, sidebar daftar materi ikut naik mengisi ruang header. Animasinya mati bila pengguna memilih gerak dikurangi.
+Header menempel di atas dan tetap tampil saat halaman digulir (dulu menyingkir saat digulir ke bawah; diubah atas permintaan pengguna). Setelah hero batik lewat, `useLewatHero` di `client/komponen/Bingkai.jsx` memberi tanda `data-lewat-hero`, dan CSS memunculkan pudaran warna latar di belakang pil.
 
 ## Latar dan kartu
 
@@ -219,7 +219,7 @@ Mengikuti pemakaian font di cpnslab.id: **Inter** untuk semua teks biasa (paragr
 
 ## Jadwal CPNS
 
-`materi/jadwal.json` berisi daftar kegiatan (`no`, `nama`, `mulai`, `selesai` dalam format `YYYY-MM-DD`) dan `skd` = nomor kegiatan pelaksanaan SKD. Beranda menghitung mundur ke tanggal `mulai` kegiatan itu. Modal jadwal (`client/komponen/JadwalDialog.jsx`) mengikuti tema aplikasi. Di atasnya ada pita batik berisi judul dan hitung mundur, lalu kartu kemajuan ("Tahap 1–3 dari 27 sedang berjalan" atau "5 dari 27 tahap selesai", garis kemajuan menurut tanggal hari ini antara awal tahap pertama dan akhir tahap terakhir, dan daftar tahap yang sedang berlangsung). Di bawahnya linimasa tahap yang dikelompokkan per bulan tanggal mulai; judul bulan menempel saat digulir. Tiap tahap berupa ubin tanggal mulai, nama, rentang tanggal, nomor tahap, dan lama (hari). Tahap selesai diredupkan dan diberi centang, tahap berjalan berlencana hijau **Berlangsung**, dan pelaksanaan SKD berlencana emas **SKD**. Status "Berlangsung" dihitung otomatis di browser dari tanggal hari ini di HP (jadi tetap benar di WITA/WIT lewat tengah malam). Jika jadwal resmi berubah, cukup ubah tanggalnya di file ini.
+`materi/jadwal.json` berisi daftar kegiatan (`no`, `nama`, `mulai`, `selesai` dalam format `YYYY-MM-DD`) dan `skd` = nomor kegiatan pelaksanaan SKD. Beranda menghitung mundur ke tanggal `mulai` kegiatan itu. Modal jadwal (`client/komponen/JadwalDialog.jsx`) berisi pita batik dengan judul dan hitung mundur, lalu satu tabel semua tahap: **No**, **Tahapan**, dan **Tanggal** (format ringkas "25 Nov – 09 Des 2026", `rentangPendek` di `client/lib/jadwal.js`). Kepala tabel menempel saat digulir, dan saat dibuka modal langsung menggulir ke tahap yang sedang/akan berjalan. Baris tahap berjalan berlatar hijau muda dengan label **Berlangsung**, baris pelaksanaan SKD berlatar emas muda dengan label **SKD**, dan tahap yang sudah lewat diredupkan dengan label **Selesai** bertanda centang. Status "Berlangsung" dihitung otomatis di browser dari tanggal hari ini di HP (jadi tetap benar di WITA/WIT lewat tengah malam). Jika jadwal resmi berubah, cukup ubah tanggalnya di file ini.
 
 ## Pratinjau tautan & ikon
 

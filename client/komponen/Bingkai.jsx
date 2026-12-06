@@ -73,7 +73,7 @@ const PIL_DIAM = 'bg-white/10 text-korpri-100 ring-1 ring-inset ring-white/15 ho
  * src/css/app.css), dan tombol mengambang "Isi halaman" dinaikkan di atasnya.
  *
  * Di halaman subtes, mengetuk pil subtes yang sedang aktif membuka Daftar Materi (`onDaftar`), seperti
- * aplikasi native: daftar materi selalu terjangkau jempol walau header sedang menyingkir.
+ * aplikasi native: daftar materi selalu terjangkau jempol, tanpa meraih tombol di header.
  * Dirender lewat portal di akhir <body>, jadi urutan Tab: isi halaman dulu, bar ini setelahnya.
  */
 function NavBawah({ aktif, onKisi, onDaftar }) {
@@ -202,68 +202,36 @@ function MenuAkun({ pengguna }) {
  * @param {() => void} [p.onDaftar] tampilkan tombol "Daftar Materi" (di bawah lg) yang membuka drawer
  */
 /**
- * Header menyingkir saat halaman digulir ke bawah (ruang baca lebih luas) dan kembali saat digulir
- * ke atas. Tetap tampil di dekat puncak halaman, saat menu akun terbuka, dan saat fokus keyboard ada
- * di dalamnya.
- *
- * Yang dihitung jarak tempuh searah: menyingkir setelah turun 12px, tetapi baru kembali setelah naik
- * terus-menerus 72px. Gulir HP yang turun sedikit-sedikit (tiap usapan jari ada sentakan kecil ke atas)
- * jadi tidak membuat header muncul-hilang. Posisi di luar batas halaman (pantulan karet di puncak atau
- * dasar halaman iPhone) dipotong ke batasnya, jadi pantulan juga tidak dihitung.
+ * Header selalu tampil (dipilih pengguna 2026-12-06; sebelumnya menyingkir saat digulir ke bawah).
+ * Hook ini hanya menandai kapan hero batik sudah lewat di belakang pil, supaya CSS memberi latar
+ * memudar di belakangnya (data-lewat-hero).
  */
-const AMBANG_TURUN = 12;
-const AMBANG_NAIK = 72;
-function useSembunyiSaatGulir(ref) {
-  const [sembunyi, setSembunyi] = useState(false);
-  // Pil sudah di atas konten terang (hero batik sudah lewat): CSS memberi latar memudar di belakangnya
+function useLewatHero(ref) {
   const [lewatHero, setLewatHero] = useState(false);
   useEffect(() => {
-    const posisi = () => Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight));
-    let lalu = posisi();
-    let arah = 0; // 1 turun, -1 naik
-    let jarak = 0; // jarak tempuh searah arah sekarang
     let jadwal = 0;
     const periksa = () => {
       jadwal = 0;
-      const y = posisi();
-      const dy = y - lalu;
-      lalu = y;
       const hero = document.querySelector('.hero-atas');
-      setLewatHero(hero ? hero.getBoundingClientRect().bottom < (ref.current?.offsetHeight || 64) : y > 0);
-      // Fokus keyboard (bukan sisa klik/fokus yang dikembalikan dialog) atau menu akun yang terbuka
-      const tahan = ref.current?.querySelector(':focus-visible, details[open]');
-      if (y < 80 || tahan) {
-        setSembunyi(false);
-        arah = 0;
-        jarak = 0;
-        return;
-      }
-      if (!dy) return;
-      const a = dy > 0 ? 1 : -1;
-      if (a !== arah) {
-        arah = a;
-        jarak = 0;
-      }
-      jarak += Math.abs(dy);
-      if (arah > 0 && jarak >= AMBANG_TURUN) setSembunyi(true);
-      else if (arah < 0 && jarak >= AMBANG_NAIK) setSembunyi(false);
+      setLewatHero(hero ? hero.getBoundingClientRect().bottom < (ref.current?.offsetHeight || 64) : scrollY > 0);
     };
     const saatGulir = () => {
       if (!jadwal) jadwal = requestAnimationFrame(periksa);
     };
+    periksa();
     addEventListener('scroll', saatGulir, { passive: true });
     return () => {
       removeEventListener('scroll', saatGulir);
       cancelAnimationFrame(jadwal);
     };
   }, [ref]);
-  return [sembunyi, setSembunyi, lewatHero];
+  return lewatHero;
 }
 
 export function Header({ aktif = '', kisiSubtes, kisiTopik = '', onDaftar }) {
   const { pengguna, kisi } = useAwal();
   const refHeader = useRef(null);
-  const [sembunyi, setSembunyi, lewatHero] = useSembunyiSaatGulir(refHeader);
+  const lewatHero = useLewatHero(refHeader);
   const tampil = useMenuBergerak(aktif);
   const bukaKisi = useBukaKisi();
   const kisiAwal = () => bukaKisi(kisiSubtes || kisi.subtes[0].id, { topik: kisiTopik });
@@ -272,15 +240,12 @@ export function Header({ aktif = '', kisiSubtes, kisiTopik = '', onDaftar }) {
     <>
       {/* Pil kaca mengambang seperti bar bawah: setinggi 3.5rem (tombol h-11 + p-1.5), berjarak dari tepi
           layar. Pembungkusnya transparan dan tembus klik; hero batik di bawahnya (.hero-atas) ditarik
-          naik ke belakang pil. Menyingkir ke atas saat digulir ke bawah (useSembunyiSaatGulir);
-          data-sembunyi dipakai CSS sidebar desktop. */}
+          naik ke belakang pil. Selalu tampil saat digulir. */}
       <header
         id="site-header"
         ref={refHeader}
-        data-sembunyi={sembunyi ? '' : undefined}
         data-lewat-hero={lewatHero ? '' : undefined}
-        onFocusCapture={() => setSembunyi(false)}
-        className={`pointer-events-none sticky top-0 z-40 px-2.5 pt-2 transition-transform duration-300 ease-out motion-reduce:transition-none sm:px-4 md:pt-3 lg:px-6 ${sembunyi ? '-translate-y-[calc(100%+2.5rem)]' : ''}`}
+        className="pointer-events-none sticky top-0 z-40 px-2.5 pt-2 sm:px-4 md:pt-3 lg:px-6"
       >
         <div className={`pointer-events-auto mx-auto flex h-14 max-w-[69rem] items-center gap-1.5 p-1.5 ${KACA}`}>
           <Link to="/" className={`mr-auto flex min-w-0 items-center gap-2.5 rounded-full pr-2 ${FOKUS_GELAP}`} aria-label="Materi SKD CPNS 2026 — Beranda">
@@ -334,7 +299,7 @@ export function Header({ aktif = '', kisiSubtes, kisiTopik = '', onDaftar }) {
 export function Footer() {
   return (
     <footer id="site-footer" className="border-t border-slate-200 bg-white">
-      <div className="mx-auto max-w-6xl px-4 py-8 text-center text-sm text-slate-600 sm:px-6">
+      <div className="mx-auto max-w-6xl px-4 py-4 text-center text-xs text-slate-600 sm:px-6 sm:text-sm">
         <p>
           <span className="font-bold text-korpri-800">Materi SKD CPNS 2026</span> · Dikembangkan oleh <span className="font-semibold text-slate-800">Ilmi Faizan</span>
         </p>

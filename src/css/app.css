@@ -367,11 +367,6 @@ dialog.isi-halaman::backdrop {
   backdrop-filter: none;
 }
 
-/* Footer tidak tertutup tombol saat halaman digulir sampai bawah */
-body:has(.tombol-isi) #site-footer {
-  padding-bottom: 4.5rem;
-}
-
 /* ---------- Header pil mengambang (client/komponen/Bingkai.jsx → Header) ----------
    Header menempel setinggi --tinggi-header (jarak atas pt-2/md:pt-3 + pil 3.5rem) dengan pembungkus
    transparan. Hero batik tepat di bawahnya (beranda, pita subtes: .hero-atas) ditarik naik ke belakang
@@ -391,7 +386,7 @@ body:has(.tombol-isi) #site-footer {
 }
 
 /* Setelah hero batik lewat, pil header melayang di atas konten terang. Latar memudar di belakangnya
-   (data-lewat-hero dari useSembunyiSaatGulir) supaya teks yang digulir tidak terlihat terpotong di celah
+   (data-lewat-hero dari useLewatHero) supaya teks yang digulir tidak terlihat terpotong di celah
    atas pil dan tidak menembus pil kaca. */
 #site-header::before {
   content: "";
@@ -410,25 +405,6 @@ body:has(.tombol-isi) #site-footer {
 
 @media (prefers-reduced-motion: reduce) {
   #site-header::before {
-    transition: none;
-  }
-}
-
-/* ---------- Header menyingkir saat digulir ke bawah (client/komponen/Bingkai.jsx → useSembunyiSaatGulir):
-   di desktop, sidebar daftar materi ikut naik mengisi ruang header ---------- */
-@media (width >= 64rem) {
-  [data-toc-gulir="sidebar"] {
-    transition: top 0.3s ease-out, max-height 0.3s ease-out;
-  }
-
-  body:has(#site-header[data-sembunyi]) [data-toc-gulir="sidebar"] {
-    top: 1.5rem;
-    max-height: calc(100vh - 3rem);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [data-toc-gulir="sidebar"] {
     transition: none;
   }
 }
@@ -473,8 +449,17 @@ body:has(.tombol-isi) #site-footer {
     padding-bottom: var(--tinggi-nav-bawah);
   }
 
-  body:has(.nav-bawah):has(.tombol-isi) #site-footer {
-    padding-bottom: calc(var(--tinggi-nav-bawah) + 4.5rem);
+  /* Tombol "Isi halaman" (kanan, tepat di atas bar) sejajar dengan teks footer saat halaman digulir
+     sampai bawah: teks diberi jarak samping selebar tombol + celah (right-4 + 48px; sm: right-6 + 56px),
+     bukan footer yang ditinggikan. Mulai md teks di tengah sudah jauh dari tombol. */
+  body:has(.nav-bawah):has(.tombol-isi) #site-footer > div {
+    padding-inline: 4.5rem;
+  }
+
+  @media (width >= 40rem) {
+    body:has(.nav-bawah):has(.tombol-isi) #site-footer > div {
+      padding-inline: 5.5rem;
+    }
   }
 
   /* Fokus keyboard / scrollIntoView tidak berhenti di belakang bar */

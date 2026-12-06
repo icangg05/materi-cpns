@@ -18,24 +18,20 @@ export function hariIniISO() {
 const dd = (d) => String(d.getUTCDate()).padStart(2, '0');
 export const tgl = (d, tahun = true) => `${dd(d)} ${BULAN[d.getUTCMonth()]}${tahun ? ` ${d.getUTCFullYear()}` : ''}`;
 
-/** Untuk ubin tanggal dan judul kelompok bulan di modal jadwal: "02", "Feb", "Februari 2027". */
-export const tglAngka = dd;
-export const bulanPendek = (d) => BULAN[d.getUTCMonth()].slice(0, 3);
-export const bulanTahun = (d) => `${BULAN[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
-
-/** Lama tahap dalam hari, termasuk hari pertama dan terakhir. */
-export const lamaHari = (a, b) => Math.round((b - a) / HARI_MS) + 1;
+const bulan3 = (d) => BULAN[d.getUTCMonth()].slice(0, 3);
 
 /**
- * Rentang tanggal gaya pengumuman: "05 s.d. 08 Januari 2027", "27 November 2026 s.d. 04 Januari 2027".
- * Hasilnya potongan berurutan; potongan berbentuk {utuh} tidak boleh terpotong baris (sel tabel sempit).
+ * Rentang tanggal ringkas untuk kolom Tanggal di tabel jadwal: "02 Feb 2027", "05–08 Jan 2027",
+ * "25 Nov – 09 Des 2026", "27 Nov 2026 – 04 Jan 2027". Hasilnya potongan berurutan; potongan
+ * berbentuk {utuh} tidak boleh terpotong baris, jadi di sel sempit baris hanya patah setelah "–".
  * @returns {Array<string | {utuh: string}>}
  */
-export function rentang(a, b) {
-  if (+a === +b) return [{ utuh: tgl(a) }];
-  if (a.getUTCFullYear() !== b.getUTCFullYear()) return [{ utuh: tgl(a) }, ' s.d. ', { utuh: tgl(b) }];
-  if (a.getUTCMonth() !== b.getUTCMonth()) return [{ utuh: tgl(a, false) }, ' s.d. ', { utuh: tgl(b) }];
-  return [{ utuh: `${dd(a)} s.d.` }, ' ', { utuh: tgl(b) }];
+export function rentangPendek(a, b) {
+  const pendek = (d, tahun = true) => `${dd(d)} ${bulan3(d)}${tahun ? ` ${d.getUTCFullYear()}` : ''}`;
+  if (+a === +b) return [{ utuh: pendek(a) }];
+  if (a.getUTCFullYear() !== b.getUTCFullYear()) return [{ utuh: `${pendek(a)} –` }, ' ', { utuh: pendek(b) }];
+  if (a.getUTCMonth() !== b.getUTCMonth()) return [{ utuh: `${pendek(a, false)} –` }, ' ', { utuh: pendek(b) }];
+  return [{ utuh: `${dd(a)}–${pendek(b)}` }];
 }
 
 /** Kegiatan dengan tanggal & status (selesai | berlangsung | nanti) per hari ini. */
