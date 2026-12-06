@@ -115,7 +115,7 @@ export function KisiSubtes({ subtes, materi, aktif = '', bukaTopik = '', sinyal 
     const n = jumlahSoal(s);
     const teks = (
       <span className="min-w-0 flex-1">
-        <span className={`block text-sm font-semibold leading-snug ${on ? 'text-korpri-800' : isi ? 'text-slate-900' : 'text-slate-600'}`}>
+        <span className={`block text-sm font-medium leading-snug ${on ? 'font-semibold text-korpri-800' : isi ? 'text-slate-900' : 'text-slate-600'}`}>
           {s.judul}
           {on && <span className="sr-only"> (sedang dibaca)</span>}
         </span>
@@ -168,11 +168,17 @@ export function KisiSubtes({ subtes, materi, aktif = '', bukaTopik = '', sinyal 
               <ul role="list" className="space-y-0.5">{(p.bab[0].bab.subbab || []).map((sb) => barisSub(p.bab[0].bab, sb))}</ul>
             ) : (
               p.bab.map(({ bab }) => (
+                // Judul bab sebagai kepala kelompok (ubin buku, huruf tebal, jumlah subbab); subbabnya
+                // bercabang di bawah lewat garis dari tengah ubin (px-2.5 + 12px = 22px)
                 <div key={bab.id}>
-                  <Link to={url.bab(subtes.id, bab.id)} className="inline-flex min-h-[44px] items-center gap-2 rounded-lg px-2.5 font-display font-bold text-korpri-900 underline-offset-4 hover:underline focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400">
-                    <Ikon n="buku" className="h-4 w-4 shrink-0 text-korpri-600" /> {bab.judul}
+                  <Link to={url.bab(subtes.id, bab.id)} className="flex min-h-[44px] items-center gap-2 rounded-lg px-2.5 py-1 font-display font-extrabold text-korpri-900 underline-offset-4 hover:underline focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400">
+                    <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-korpri-100 text-korpri-700 ring-1 ring-inset ring-korpri-200" aria-hidden="true">
+                      <Ikon n="buku" className="h-3.5 w-3.5" />
+                    </span>
+                    <span className="min-w-0 flex-1">{bab.judul}</span>
+                    <span className="shrink-0 font-sans text-xs font-normal text-slate-600">{(bab.subbab || []).length} subbab</span>
                   </Link>
-                  <ul role="list" className="ml-2.5 space-y-0.5 border-l border-slate-200 pl-1.5">{(bab.subbab || []).map((sb) => barisSub(bab, sb))}</ul>
+                  <ul role="list" className="mb-1 ml-[1.375rem] space-y-0.5 border-l border-slate-300 pl-2">{(bab.subbab || []).map((sb) => barisSub(bab, sb))}</ul>
                 </div>
               ))
             )}

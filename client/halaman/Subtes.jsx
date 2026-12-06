@@ -210,7 +210,7 @@ function TataLetakSubtes({ subtes }) {
       <main>
         <Pita subtes={subtes} jejak={jejak} />
         <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:py-10">
-          <div className={adaBab ? 'lg:grid lg:grid-cols-[16.5rem_minmax(0,1fr)] lg:gap-10' : ''}>
+          <div className={adaBab ? 'lg:grid lg:grid-cols-[16.5rem_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[18.5rem_minmax(0,1fr)]' : ''}>
             {adaBab && (
               <aside className="hidden lg:block" aria-label="Daftar materi">
                 <div ref={sidebar} data-toc-gulir="sidebar" onScroll={catatGulir} className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 bg-white p-2 shadow-xs">
@@ -401,21 +401,34 @@ export function Ringkasan() {
   ];
   const semuaBuka = bisaBuka.length > 0 && bisaBuka.every((k) => buka.has(k));
 
-  // Baris subbab menjorok sejajar nama poin (setelah ubin nomor) di layar sm ke atas.
-  // Subbab yang belum berisi bukan tautan: tidak ada halaman kosong untuk dibuka.
-  const barisSub = (b, s) => {
+  // Baris subbab. Poin tunggal: menjorok sejajar nama poin (setelah ubin nomor) di layar sm ke atas.
+  // Subbab di dalam bab (poin berisi beberapa bab, mis. Empat Konsensus → Pancasila): menjorok lebih
+  // dalam, sejajar judul bab, dengan garis cabang dari ubin bab, supaya jelas mana judul bab dan mana
+  // isinya. Subbab yang belum berisi bukan tautan: tidak ada halaman kosong untuk dibuka.
+  const barisSub = (b, s, cabang = null) => {
     const isi = adaIsi(s);
     const nSoal = jumlahSoal(s);
     const teks = (
       <div className="min-w-0 flex-1">
-        <p className={`font-semibold ${isi ? 'text-slate-900' : 'text-slate-600'}`}>{s.judul}</p>
+        <p className={`leading-snug ${cabang ? 'font-medium' : 'font-semibold'} ${isi ? 'text-slate-900' : 'text-slate-600'}`}>{s.judul}</p>
         {s.subjudul && <p className="line-clamp-2 text-sm leading-snug text-slate-600">{s.subjudul}</p>}
       </div>
     );
-    const tata = 'flex min-h-[56px] items-center gap-3 px-4 py-2.5 sm:pl-16 sm:pr-5';
+    // Garis cabang: tegak di tengah ubin bab (30px; sm 78px), dengan cabang mendatar ke tiap baris;
+    // baris terakhir hanya setengah tinggi (└). Pemisah antarbaris mulai dari kolom teks.
+    const garis = cabang && (
+      <>
+        <span className={`absolute left-[1.875rem] top-0 w-px bg-slate-300 sm:left-[4.875rem] ${cabang.akhir ? 'h-1/2' : 'bottom-0'}`} aria-hidden="true" />
+        <span className="absolute left-[1.875rem] top-1/2 h-px w-3 bg-slate-300 sm:left-[4.875rem]" aria-hidden="true" />
+      </>
+    );
+    const tata = cabang
+      ? `relative flex min-h-[52px] items-center gap-3 py-2.5 pl-[3.375rem] pr-4 sm:pl-[6.375rem] sm:pr-5 ${cabang.awal ? '' : 'after:absolute after:left-[3.375rem] after:right-0 after:top-0 after:h-px after:bg-slate-100 sm:after:left-[6.375rem]'}`
+      : 'flex min-h-[56px] items-center gap-3 px-4 py-2.5 sm:pl-16 sm:pr-5';
     if (!isi) {
       return (
         <li key={s.id} className={`${tata} bg-slate-50/60`}>
+          {garis}
           {teks}
           <SegeraHadir />
         </li>
@@ -424,6 +437,7 @@ export function Ringkasan() {
     return (
       <li key={s.id}>
         <Link to={url.subbab(subtes.id, b.id, s.id)} className={`${tata} transition hover:bg-slate-50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-korpri-400`}>
+          {garis}
           {teks}
           {nSoal > 0 && <span className="shrink-0 text-sm tabular-nums text-slate-600">{nSoal} soal</span>}
           <Ikon n="chevron" className="h-4 w-4 shrink-0 text-slate-500" />
@@ -433,22 +447,39 @@ export function Ringkasan() {
   };
 
   // Satu bab di dalam kartu poin. Poin tunggal: judul poin sudah menjadi judul materinya, jadi
-  // langsung deskripsi lalu subbab (materi khusus: deskripsinya sudah tampil di baris kartu)
-  const blokBab = (b, tunggal, idJudulPoin, khusus) => (
-    <section key={b.id} id={`bab-${b.id}`} className="kartu-sorot scroll-mt-24 border-t border-slate-200" aria-labelledby={tunggal ? idJudulPoin : `judul-bab-${b.id}`}>
-      {tunggal ? (
-        !khusus && b.deskripsi && <p className="border-b border-slate-100 px-4 py-3 text-sm text-slate-700 sm:pl-16 sm:pr-5" dangerouslySetInnerHTML={html(b.deskripsi)} />
-      ) : (
-        <div className="border-b border-slate-100 bg-slate-50 px-4 py-3 sm:pl-16 sm:pr-5">
-          <h4 id={`judul-bab-${b.id}`} className="flex items-center gap-2 font-bold leading-6 text-korpri-900">
-            <Ikon n="buku" className="h-4 w-4 shrink-0 text-korpri-600" /> {b.judul}
-          </h4>
-          {b.deskripsi && <p className="mt-0.5 text-sm text-slate-700" dangerouslySetInnerHTML={html(b.deskripsi)} />}
-        </div>
-      )}
-      <ul role="list" className="divide-y divide-slate-100">{(b.subbab || []).map((s) => barisSub(b, s))}</ul>
-    </section>
-  );
+  // langsung deskripsi lalu subbab (materi khusus: deskripsinya sudah tampil di baris kartu).
+  // Poin berisi beberapa bab: judul bab tampil sebagai kepala kelompok (latar biru muda, ubin buku,
+  // huruf tebal, jumlah subbab) dan subbabnya bercabang di bawahnya.
+  const blokBab = (b, tunggal, idJudulPoin, khusus) => {
+    const subs = b.subbab || [];
+    return (
+      <section key={b.id} id={`bab-${b.id}`} className="kartu-sorot scroll-mt-24 border-t border-slate-200" aria-labelledby={tunggal ? idJudulPoin : `judul-bab-${b.id}`}>
+        {tunggal ? (
+          !khusus && b.deskripsi && <p className="border-b border-slate-100 px-4 py-3 text-sm text-slate-700 sm:pl-16 sm:pr-5" dangerouslySetInnerHTML={html(b.deskripsi)} />
+        ) : (
+          <div className="relative bg-korpri-50 py-3 pl-4 pr-4 sm:pl-16 sm:pr-5">
+            {/* Sambungan garis cabang dari bawah ubin bab ke subbab pertama */}
+            {subs.length > 0 && <span className="absolute bottom-0 left-[1.875rem] top-10 w-px bg-slate-300 sm:left-[4.875rem]" aria-hidden="true" />}
+            <div className="flex items-start gap-2.5">
+              <span className="relative grid h-7 w-7 shrink-0 place-items-center rounded-md bg-korpri-100 text-korpri-700 ring-1 ring-inset ring-korpri-200" aria-hidden="true">
+                <Ikon n="buku" className="h-4 w-4" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-start justify-between gap-3">
+                  <h4 id={`judul-bab-${b.id}`} className="font-display text-base font-extrabold leading-7 text-korpri-900">{b.judul}</h4>
+                  <span className="shrink-0 pt-1 text-xs text-slate-600">{subs.length} subbab</span>
+                </div>
+                {b.deskripsi && <p className="mt-0.5 text-sm text-slate-700" dangerouslySetInnerHTML={html(b.deskripsi)} />}
+              </div>
+            </div>
+          </div>
+        )}
+        <ul role="list" className={tunggal ? 'divide-y divide-slate-100' : 'pb-1'}>
+          {subs.map((s, i) => barisSub(b, s, tunggal ? null : { awal: i === 0, akhir: i === subs.length - 1 }))}
+        </ul>
+      </section>
+    );
+  };
 
   /**
    * Kartu satu poin kisi-kisi. Isi barisnya sama dengan modal kisi-kisi (IsiPoin): ubin nomor, nama,

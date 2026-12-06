@@ -52,23 +52,24 @@ export function Toc({ subtes, struktur, aktifKey, buka, onUbah, langsung, refere
           aria-current={on ? 'page' : undefined}
           onPointerEnter={siapkan}
           onFocus={siapkan}
-          className={`flex min-h-10 items-center justify-between gap-3 rounded-lg px-3 py-1.5 leading-snug transition lg:min-h-8 ${on ? 'bg-korpri-700 font-semibold text-white' : isi ? 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' : 'text-slate-600 hover:bg-slate-100'}`}
+          className={`flex min-h-10 items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[0.8125rem] leading-snug transition lg:min-h-8 lg:text-xs ${on ? 'bg-korpri-700 font-semibold text-white' : isi ? 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' : 'text-slate-600 hover:bg-slate-100'}`}
         >
           <span className="min-w-0">{s.judul}</span>
           {!isi ? (
             <SegeraHadir />
           ) : nSoal ? (
-            <span className={`shrink-0 text-xs tabular-nums ${on ? 'text-korpri-100' : 'text-slate-600'}`}>{nSoal} soal</span>
+            <span className={`shrink-0 text-xs tabular-nums lg:text-[0.6875rem] ${on ? 'text-korpri-100' : 'text-slate-600'}`}>{nSoal} soal</span>
           ) : null}
         </Link>
       </li>
     );
   };
 
-  // Poin tunggal (lihat strukturKisi): baris bab memakai ubin nomor poin dan daftar subbab menjorok
-  // pl-8 sehingga teksnya sejajar dengan nama bab (setelah ubin). Bab materi khusus sama, dengan
-  // ubin bintang. Bab di dalam poin tanpa ubin: subbab cukup menjorok pl-4 dari nama bab, hemat
-  // lebar sidebar.
+  // Poin tunggal (lihat strukturKisi): baris bab memakai ubin nomor poin dan daftar subbab bergaris
+  // cabang dari tengah ubin (ml-6), teksnya kira-kira sejajar nama bab. Bab materi khusus sama, dengan
+  // ubin bintang. Bab di dalam poin tanpa ubin: garis cabang mulai ml-3, hemat lebar sidebar.
+  // Subbab berhuruf lebih kecil (13px; sidebar desktop 12px) dari judul bab supaya judul panjang
+  // tetap muat dan jelas mana judul bab, mana isinya.
   const grupBab = ({ bab: b, poin, khusus }) => {
     const tunggal = poin?.tunggal;
     const berubin = tunggal || khusus;
@@ -85,7 +86,7 @@ export function Toc({ subtes, struktur, aktifKey, buka, onUbah, langsung, refere
           <span className="shrink-0 text-xs font-normal text-slate-600">{(b.subbab || []).length} subbab</span>
           <Ikon n="chevronBawah" className="h-4 w-4 shrink-0 text-slate-500 transition-transform duration-200 group-open:rotate-180" />
         </summary>
-        <ul role="list" className={`mt-px space-y-px pb-1 ${berubin ? 'pl-8' : 'pl-4'}`}>{(b.subbab || []).map((s) => itemSub(b, s))}</ul>
+        <ul role="list" className={`mb-1 mt-px space-y-px border-l border-slate-200 ${berubin ? 'ml-6 pl-2' : 'ml-3 pl-1'}`}>{(b.subbab || []).map((s) => itemSub(b, s))}</ul>
       </details>
     );
   };
