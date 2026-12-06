@@ -7,8 +7,9 @@ import { useRef } from 'react';
 import { Ikon } from './Ikon.jsx';
 import { Dialog } from './Dialog.jsx';
 import { tgl, rentang, tglAngka, bulanPendek, bulanTahun, lamaHari } from '../lib/jadwal.js';
+import { KACA_TERANG } from '../lib/halaman.js';
 
-const LENCANA = 'ml-1.5 inline-block whitespace-nowrap rounded-full px-2 py-px align-[2px] font-display text-[11px] font-bold uppercase tracking-wide';
+const LENCANA = 'shrink-0 whitespace-nowrap rounded-full px-2 py-px font-display text-xs font-bold uppercase tracking-wide';
 
 /** Warna ubin tanggal dan kartu per status (SKD didahulukan). */
 function gayaTahap(k, isSkd) {
@@ -20,10 +21,20 @@ function gayaTahap(k, isSkd) {
 
 /** @param {{jadwal: ReturnType<import('../lib/jadwal.js').jadwalBeranda>, dialog: ReturnType<import('./Dialog.jsx').useDialog>}} p */
 export function JadwalDialog({ jadwal, dialog }) {
-  const { judul, catatan, kegiatan, skd, ringkas } = jadwal;
+  const { judul, catatan, kegiatan, skd, ringkas, kini } = jadwal;
   const isi = useRef(null);
   const berjalan = kegiatan.filter((k) => k.status === 'berlangsung');
   const nSelesai = kegiatan.filter((k) => k.status === 'selesai').length;
+  // Kemajuan seleksi menurut tanggal (bukan kemajuan belajar): bar terisi sampai hari ini, dan
+  // judulnya menyebut tahap yang sedang berjalan, bukan "0 tahap selesai" yang terbaca seperti nol
+  const mulai = kegiatan[0]?.awal;
+  const akhir = kegiatan.reduce((m, k) => (k.akhir > m ? k.akhir : m), mulai);
+  const persen = mulai && akhir > mulai ? Math.min(100, Math.max(0, ((kini - mulai) / (akhir - mulai)) * 100)) : 0;
+  const noBerjalan = berjalan.map((k) => k.no);
+  const urut = noBerjalan.length > 1 && noBerjalan.every((n, i) => !i || n === noBerjalan[i - 1] + 1);
+  const teksKemajuan = berjalan.length
+    ? `Tahap ${urut ? `${noBerjalan[0]}–${noBerjalan.at(-1)}` : noBerjalan.join(', ')} dari ${kegiatan.length} sedang berjalan`
+    : `${nSelesai} dari ${kegiatan.length} tahap selesai`;
 
   // Kelompok per bulan tanggal mulai (urutan tahap tetap seperti di jadwal)
   const grup = [];
@@ -58,7 +69,7 @@ export function JadwalDialog({ jadwal, dialog }) {
                 <span className="hidden sm:inline">Tutup</span>
               </button>
             </div>
-            <div className="mt-3 flex items-center gap-4 rounded-2xl bg-white/10 px-4 py-3 ring-1 ring-inset ring-white/15">
+            <div className={`mt-3 flex items-center gap-4 rounded-2xl px-4 py-3 ${KACA_TERANG}`}>
               {ringkas.angka ? (
                 <span className="font-display text-4xl font-extrabold tabular-nums leading-none text-emas-300" aria-hidden="true">{ringkas.angka}</span>
               ) : (
@@ -69,7 +80,9 @@ export function JadwalDialog({ jadwal, dialog }) {
                   {ringkas.angka && <span className="sr-only">{ringkas.angka} </span>}
                   {ringkas.judul}
                 </p>
-                <p className="mt-0.5 text-sm leading-snug text-korpri-100">{ringkas.ket}</p>
+                <p className="mt-0.5 text-sm leading-snug text-korpri-100">
+                  {ringkas.ket} {ringkas.tanggal && <span className="whitespace-nowrap">{ringkas.tanggal}</span>}
+                </p>
               </div>
             </div>
           </div>
@@ -80,11 +93,15 @@ export function JadwalDialog({ jadwal, dialog }) {
             {/* Kemajuan seleksi + tahap yang berjalan hari ini */}
             <section aria-label="Kemajuan seleksi" className="mt-4 rounded-2xl border border-slate-300 bg-white p-4 shadow-xs">
               <div className="flex items-baseline justify-between gap-3 text-sm">
-                <p className="font-semibold text-slate-900">{nSelesai} dari {kegiatan.length} tahap selesai</p>
+                <p className="font-semibold text-slate-900">{teksKemajuan}</p>
                 {skd && <p className="shrink-0 text-slate-600">SKD: tahap {skd.no}</p>}
               </div>
               <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-200" aria-hidden="true">
-                <div className="h-full rounded-full bg-korpri-600" style={{ width: `${(nSelesai / Math.max(1, kegiatan.length)) * 100}%` }} />
+                <div className="h-full rounded-full bg-korpri-600" style={{ width: `${persen}%` }} />
+              </div>
+              <div className="mt-1 flex justify-between text-xs text-slate-600" aria-hidden="true">
+                <span>{mulai && tgl(mulai)}</span>
+                <span>{akhir && tgl(akhir)}</span>
               </div>
               {berjalan.length > 0 && (
                 <div className="mt-3 border-t border-slate-200 pt-3">
@@ -94,7 +111,7 @@ export function JadwalDialog({ jadwal, dialog }) {
                   <ul role="list" className="mt-1.5 space-y-1 text-sm leading-snug">
                     {berjalan.map((k) => (
                       <li key={k.no}>
-                        <span className="font-semibold text-slate-900">{k.nama}</span> <span className="text-slate-600">· s.d. {tgl(k.akhir)}</span>
+                        <span className="font-semibold text-slate-900">{k.nama}</span> <span className="whitespace-nowrap text-slate-600">· s.d. {tgl(k.akhir)}</span>
                       </li>
                     ))}
                   </ul>
@@ -104,7 +121,7 @@ export function JadwalDialog({ jadwal, dialog }) {
 
             {grup.map((g) => (
               <section key={g.kunci} aria-labelledby={`jadwal-bulan-${g.kunci}`}>
-                <h3 id={`jadwal-bulan-${g.kunci}`} className="sticky top-0 z-20 -mx-4 bg-latar/95 px-4 pb-2 pt-5 font-display text-xs font-bold uppercase tracking-wider text-slate-600 backdrop-blur-sm sm:-mx-6 sm:px-6">
+                <h3 id={`jadwal-bulan-${g.kunci}`} className="sticky top-0 z-20 -mx-4 bg-latar px-4 pb-2 pt-5 font-display text-xs font-bold uppercase tracking-wider text-slate-600 sm:-mx-6 sm:px-6">
                   {g.label}
                 </h3>
                 <ol role="list">
@@ -117,13 +134,16 @@ export function JadwalDialog({ jadwal, dialog }) {
                         {/* Garis linimasa ke tahap berikutnya di bulan yang sama */}
                         {i < g.isi.length - 1 && <span className="absolute bottom-0 left-[21px] top-12 w-0.5 bg-slate-300" aria-hidden="true" />}
                         <span className={`relative flex h-12 w-11 shrink-0 flex-col items-center justify-center rounded-xl font-display leading-none ${gaya.ubin}`} aria-hidden="true">
-                          <span className="text-[17px] font-extrabold tabular-nums">{tglAngka(k.awal)}</span>
-                          <span className="mt-1 text-[10px] font-bold uppercase tracking-wide">{bulanPendek(k.awal)}</span>
+                          <span className="text-lg font-extrabold tabular-nums">{tglAngka(k.awal)}</span>
+                          <span className="mt-0.5 text-xs font-bold uppercase">{bulanPendek(k.awal)}</span>
                         </span>
                         <div className={`min-w-0 flex-1 rounded-xl border px-3.5 py-2.5 shadow-xs ${gaya.kartu}`}>
-                          <p className={`font-display font-bold leading-snug ${selesai ? 'text-slate-600' : 'text-slate-900'}`}>
-                            {k.nama}
-                            {selesai && <span className="sr-only"> (sudah lewat)</span>}
+                          {/* Lencana ikut membungkus: bila turun baris, rata kiri dengan nama (tanpa jorokan) */}
+                          <p className={`flex flex-wrap items-center gap-x-1.5 gap-y-1 font-display font-bold leading-snug ${selesai ? 'text-slate-600' : 'text-slate-900'}`}>
+                            <span>
+                              {k.nama}
+                              {selesai && <span className="sr-only"> (sudah lewat)</span>}
+                            </span>
                             {isSkd && <span className={`${LENCANA} bg-emas-500 text-korpri-950`}>SKD</span>}
                             {k.status === 'berlangsung' && <span className={`${LENCANA} bg-green-700 text-white`}>Berlangsung</span>}
                           </p>

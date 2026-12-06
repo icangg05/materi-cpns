@@ -21,6 +21,46 @@ export function statsMateri(materi) {
 }
 
 /**
+ * Bagian teks jumlah materi, sama di semua halaman (beranda, ringkasan, kisi-kisi):
+ * ["5 bab", "26 subbab", "81 latihan soal"]. `bab` diisi hanya bila jumlah bab perlu disebut.
+ * Ditampilkan per bagian (tiap bagian tidak terpotong di tengah), dipisah " · ".
+ */
+export function bagianJumlah(st, { bab = 0 } = {}) {
+  return [
+    bab ? `${bab} bab` : '',
+    st.tersedia < st.subbab ? `${st.tersedia} dari ${st.subbab} subbab` : `${st.subbab} subbab`,
+    st.soal ? `${st.soal} latihan soal` : '',
+  ].filter(Boolean);
+}
+
+/**
+ * Poin kisi-kisi berurutan dikelompokkan menurut `kelompok` di kisi-kisi.json (mis. TIU: Verbal,
+ * Numerik, Figural). Poin tanpa kelompok membentuk satu grup berlabel kosong.
+ * @returns {Array<{kelompok: string, poin: any[], soal: number}>}
+ */
+export function kelompokkanPoin(poin) {
+  const grup = [];
+  for (const p of poin) {
+    const k = p.topik.kelompok || '';
+    let g = grup.at(-1);
+    if (!g || g.kelompok !== k) grup.push((g = { kelompok: k, poin: [], soal: 0 }));
+    g.poin.push(p);
+    g.soal += Number(p.topik.jumlah) || 0;
+  }
+  return grup;
+}
+
+/**
+ * Nama poin kisi-kisi untuk tampilan: `label` di kisi-kisi.json bila ada (mis. "Empat Konsensus
+ * Kebangsaan", supaya tidak terbaca "4 4 konsensus" di samping ubin nomor), selain itu tiap kata
+ * berhuruf kapital ("Bela negara" → "Bela Negara"), sama dengan ejaan judul bab.
+ */
+export function namaPoin(topik) {
+  if (topik?.label) return topik.label;
+  return String(topik?.nama || '').replace(/(^|[\s-])(\p{Ll})/gu, (_, a, b) => a + b.toUpperCase());
+}
+
+/**
  * Jenis tautan referensi untuk halaman Referensi: `video` (YouTube, atau Google Drive bertanda
  * "video": true) atau `teks` (PDF, dokumen, dan tautan bacaan lain).
  */
@@ -129,6 +169,8 @@ export const url = {
 export const AKSEN = {
   twk: {
     badge: 'bg-korpri-700 text-white',
+    // Lencana di pita batik: korpri-700 nyaris tak terlihat di atas batik (1,16:1), jadi dibalik putih
+    pita: 'bg-white text-korpri-800',
     soft: 'bg-korpri-50 text-korpri-800 ring-korpri-200',
     bar: 'bg-korpri-500',
     garis: 'border-t-korpri-600',
@@ -137,6 +179,7 @@ export const AKSEN = {
   },
   tiu: {
     badge: 'bg-emas-500 text-korpri-950',
+    pita: 'bg-emas-500 text-korpri-950',
     soft: 'bg-emas-50 text-emas-800 ring-emas-200',
     bar: 'bg-emas-500',
     garis: 'border-t-emas-500',
@@ -145,6 +188,7 @@ export const AKSEN = {
   },
   tkp: {
     badge: 'bg-khaki-500 text-korpri-950',
+    pita: 'bg-khaki-400 text-korpri-950',
     soft: 'bg-khaki-50 text-khaki-800 ring-khaki-300',
     bar: 'bg-khaki-500',
     garis: 'border-t-khaki-500',

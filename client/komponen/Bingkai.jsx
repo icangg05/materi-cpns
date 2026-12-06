@@ -1,10 +1,12 @@
 // Bingkai halaman: header, footer, pita subtes (breadcrumb), dan tautan lewati ke konten.
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router';
 import { Ikon } from './Ikon.jsx';
 import { useAwal } from '../data.js';
 import { usePwa } from '../lib/pwa.js';
 import { useBukaKisi } from './KisiDialog.jsx';
+import { Rangkai } from './Label.jsx';
 import { url, aksen, totalSoal } from '../../shared/materi.js';
 
 /** Lewati ke konten: memindah fokus tanpa menambah entri riwayat. */
@@ -69,8 +71,12 @@ const PIL_DIAM = 'bg-white/10 text-korpri-100 ring-1 ring-inset ring-white/15 ho
  * Di layar md ke atas menu yang sama ada di header. Ruang bar (pil 3.5rem + jarak 0.75rem dari
  * bawah + area aman iPhone) dicadangkan di bawah halaman lewat CSS (.nav-bawah di
  * src/css/app.css), dan tombol mengambang "Isi halaman" dinaikkan di atasnya.
+ *
+ * Di halaman subtes, mengetuk pil subtes yang sedang aktif membuka Daftar Materi (`onDaftar`), seperti
+ * aplikasi native: daftar materi selalu terjangkau jempol walau header sedang menyingkir.
+ * Dirender lewat portal di akhir <body>, jadi urutan Tab: isi halaman dulu, bar ini setelahnya.
  */
-function NavBawah({ aktif, onKisi }) {
+function NavBawah({ aktif, onKisi, onDaftar }) {
   const tampil = useMenuBergerak(aktif);
 
   // Tinggi pil 3.5rem: tombol h-11 + padding p-1.5 (di bawah 360px: h-10 + p-2 agar label menu aktif
@@ -84,12 +90,34 @@ function NavBawah({ aktif, onKisi }) {
       <ul role="list" className={`flex items-center gap-1.5 max-[359px]:gap-1 ${adaAktif ? '' : 'justify-between'}`}>
         {NAV.map((n) => {
           const on = n.id === tampil;
+          const daftar = onDaftar && n.id === aktif;
           return (
             <li key={n.id} className={sel(on)}>
-              <Link to={n.href} aria-label={n.nama} title={n.nama} aria-current={n.id === aktif ? 'page' : undefined} className={tombol(on)}>
+              <Link
+                to={n.href}
+                aria-label={daftar ? `${n.nama}: buka daftar materi` : n.nama}
+                title={daftar ? 'Daftar Materi' : n.nama}
+                aria-current={n.id === aktif ? 'page' : undefined}
+                aria-haspopup={daftar ? 'dialog' : undefined}
+                onClick={
+                  daftar
+                    ? (e) => {
+                        e.preventDefault();
+                        onDaftar();
+                      }
+                    : undefined
+                }
+                className={tombol(on)}
+              >
                 <Ikon n={n.ikon} className="h-[22px] w-[22px] shrink-0" />
                 {/* Label selalu ada (agar bisa memudar masuk/keluar); nama aksesibel dari aria-label */}
                 <span aria-hidden="true" className={`label-nav overflow-hidden whitespace-nowrap transition-[max-width,margin,opacity] ${GERAK} ${on ? 'ml-2 max-w-24 opacity-100 max-[359px]:ml-1.5' : 'ml-0 max-w-0 opacity-0'}`}>{n.label}</span>
+                {/* Penanda bahwa pil aktif membuka daftar materi */}
+                {daftar && (
+                  <span aria-hidden="true" className={`flex shrink-0 overflow-hidden transition-[max-width,margin,opacity] ${GERAK} ${on ? 'ml-1.5 max-w-6 opacity-100' : 'ml-0 max-w-0 opacity-0'}`}>
+                    <Ikon n="daftar" className="h-4 w-4 shrink-0 text-korpri-500" />
+                  </span>
+                )}
               </Link>
             </li>
           );
@@ -187,6 +215,8 @@ const AMBANG_TURUN = 12;
 const AMBANG_NAIK = 72;
 function useSembunyiSaatGulir(ref) {
   const [sembunyi, setSembunyi] = useState(false);
+  // Pil sudah di atas konten terang (hero batik sudah lewat): CSS memberi latar memudar di belakangnya
+  const [lewatHero, setLewatHero] = useState(false);
   useEffect(() => {
     const posisi = () => Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight));
     let lalu = posisi();
@@ -198,6 +228,8 @@ function useSembunyiSaatGulir(ref) {
       const y = posisi();
       const dy = y - lalu;
       lalu = y;
+      const hero = document.querySelector('.hero-atas');
+      setLewatHero(hero ? hero.getBoundingClientRect().bottom < (ref.current?.offsetHeight || 64) : y > 0);
       // Fokus keyboard (bukan sisa klik/fokus yang dikembalikan dialog) atau menu akun yang terbuka
       const tahan = ref.current?.querySelector(':focus-visible, details[open]');
       if (y < 80 || tahan) {
@@ -225,13 +257,13 @@ function useSembunyiSaatGulir(ref) {
       cancelAnimationFrame(jadwal);
     };
   }, [ref]);
-  return [sembunyi, setSembunyi];
+  return [sembunyi, setSembunyi, lewatHero];
 }
 
 export function Header({ aktif = '', kisiSubtes, kisiTopik = '', onDaftar }) {
   const { pengguna, kisi } = useAwal();
   const refHeader = useRef(null);
-  const [sembunyi, setSembunyi] = useSembunyiSaatGulir(refHeader);
+  const [sembunyi, setSembunyi, lewatHero] = useSembunyiSaatGulir(refHeader);
   const tampil = useMenuBergerak(aktif);
   const bukaKisi = useBukaKisi();
   const kisiAwal = () => bukaKisi(kisiSubtes || kisi.subtes[0].id, { topik: kisiTopik });
@@ -246,6 +278,7 @@ export function Header({ aktif = '', kisiSubtes, kisiTopik = '', onDaftar }) {
         id="site-header"
         ref={refHeader}
         data-sembunyi={sembunyi ? '' : undefined}
+        data-lewat-hero={lewatHero ? '' : undefined}
         onFocusCapture={() => setSembunyi(false)}
         className={`pointer-events-none sticky top-0 z-40 px-2.5 pt-2 transition-transform duration-300 ease-out motion-reduce:transition-none sm:px-4 md:pt-3 lg:px-6 ${sembunyi ? '-translate-y-[calc(100%+2.5rem)]' : ''}`}
       >
@@ -256,8 +289,8 @@ export function Header({ aktif = '', kisiSubtes, kisiTopik = '', onDaftar }) {
             </span>
             {/* Di HP sempit yang ada tombol Daftar Materi, nama situs cukup untuk pembaca layar */}
             <span className={`font-display leading-tight ${onDaftar ? 'max-[389px]:sr-only' : ''}`}>
-              <span className="block text-[15px] font-extrabold text-white md:text-base">Materi SKD</span>
-              <span className="block text-[11px] font-bold tracking-wide text-emas-300 md:text-xs">CPNS 2026</span>
+              <span className="block text-base font-extrabold text-white">Materi SKD</span>
+              <span className="block text-xs font-bold tracking-wide text-emas-300">CPNS 2026</span>
             </span>
           </Link>
           {/* md–lg: pola bar bawah (lingkaran ikon, menu aktif pil putih berlabel); lg ke atas semua berlabel.
@@ -281,9 +314,9 @@ export function Header({ aktif = '', kisiSubtes, kisiTopik = '', onDaftar }) {
           </nav>
           <span className="mx-1 hidden h-6 w-px bg-white/15 md:block" aria-hidden="true" />
           {onDaftar && (
-            <button type="button" onClick={onDaftar} title="Daftar Materi" className={`inline-flex h-11 items-center justify-center gap-2 rounded-full bg-white/10 px-3.5 font-display text-sm font-bold text-white ring-1 ring-inset ring-white/15 transition-colors hover:bg-white/20 md:w-11 md:px-0 lg:hidden ${FOKUS_GELAP}`} aria-haspopup="dialog">
+            <button type="button" onClick={onDaftar} className={`inline-flex h-11 items-center justify-center gap-2 rounded-full bg-white/10 px-3.5 font-display text-sm font-bold text-white ring-1 ring-inset ring-white/15 transition-colors hover:bg-white/20 lg:hidden ${FOKUS_GELAP}`} aria-haspopup="dialog">
               <Ikon n="daftar" className="h-4 w-4 shrink-0" />
-              <span className="md:sr-only">Daftar Materi</span>
+              <span>Daftar Materi</span>
             </button>
           )}
           <button type="button" onClick={kisiAwal} className={`hidden h-11 items-center gap-2 rounded-full bg-emas-400 px-4 font-display text-sm font-bold text-korpri-950 shadow-[0_6px_16px_-8px_rgb(0_0_0/0.5)] transition-colors hover:bg-emas-300 md:inline-flex ${FOKUS_GELAP}`} aria-haspopup="dialog">
@@ -293,7 +326,7 @@ export function Header({ aktif = '', kisiSubtes, kisiTopik = '', onDaftar }) {
           <MenuAkun pengguna={pengguna} />
         </div>
       </header>
-      <NavBawah aktif={aktif} onKisi={kisiAwal} />
+      {createPortal(<NavBawah aktif={aktif} onKisi={kisiAwal} onDaftar={onDaftar} />, document.body)}
     </>
   );
 }
@@ -311,13 +344,17 @@ export function Footer() {
 }
 
 /**
- * Pita subtes. Ringkasan: identitas subtes + tombol Kisi-Kisi. Subbab: satu baris breadcrumb +
- * Kisi-Kisi, supaya layar pertama di HP langsung berisi materi.
+ * Pita subtes di atas batik.
+ * - Ringkasan (jejak kosong): satu blok identitas: kode, nama subtes sebagai h1 halaman, jumlah soal &
+ *   poin, dan deskripsi (sm+). Di HP breadcrumb disembunyikan (logo & bar bawah sudah ke beranda),
+ *   supaya poin kisi-kisi pertama cepat terlihat.
+ * - Subbab & referensi: satu baris breadcrumb, supaya layar pertama di HP langsung berisi materi.
+ * Tombol Kisi-Kisi sengaja tidak ada di sini: di HP sudah ada di bar bawah, di md+ di header (keduanya
+ * langsung membuka poin yang sedang dibaca).
  * @param {object} p
  * @param {Array<{label: string, href?: string}>} p.jejak setelah "Beranda › KODE"; kosong = ringkasan
  */
-export function Pita({ subtes, adaBab, jejak = [], kisiTopik = '' }) {
-  const bukaKisi = useBukaKisi();
+export function Pita({ subtes, jejak = [] }) {
   const a = aksen(subtes.id);
   const ringkas = jejak.length > 0;
   const crumbs = [{ label: 'Beranda', href: '/' }, { label: subtes.kode, href: ringkas ? url.subtes(subtes.id) : null }, ...jejak];
@@ -347,34 +384,23 @@ export function Pita({ subtes, adaBab, jejak = [], kisiTopik = '' }) {
     </nav>
   );
 
-  // display & padding datang dari pemanggil: di Tailwind v4 kelas yang bertabrakan tidak bisa saling timpa lewat urutan
-  const tombolKisi = (cls) => adaBab && (
-    <button type="button" onClick={() => bukaKisi(subtes.id, { topik: kisiTopik })} className={`min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-full bg-emas-500 py-2 text-sm font-bold text-korpri-950 transition hover:bg-emas-400 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-emas-200 ${cls}`} aria-haspopup="dialog">
-      <Ikon n="tabel" className="h-4 w-4" /> Kisi-Kisi<span className="sr-only"> {subtes.kode}</span>
-    </button>
-  );
-
   return (
     <section id="pita" className="hero-atas bg-batik text-white">
       {ringkas ? (
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
-          {breadcrumb}
-          {tombolKisi('inline-flex px-3')}
-        </div>
+        <div className="mx-auto max-w-6xl px-4 py-2.5 sm:px-6">{breadcrumb}</div>
       ) : (
-        <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6 sm:py-6">
-          {breadcrumb}
-          <div className="mt-3 flex items-center justify-between gap-3">
-            <div className="flex min-w-0 items-center gap-3">
-              <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-lg font-display text-base font-extrabold shadow-xs ${a.badge} ring-1 ring-white/20`}>{subtes.kode}</span>
-              <div className="min-w-0">
-                <p className="font-display text-lg font-extrabold leading-tight tracking-tight sm:text-xl/[1.575rem]">{subtes.nama}</p>
-                <p className="text-sm text-korpri-100">{totalSoal(subtes)} soal di ujian · {subtes.topik.length} poin kisi-kisi</p>
-              </div>
+        <div className="mx-auto max-w-6xl px-4 pb-6 pt-3 sm:px-6 sm:pb-8 sm:pt-4">
+          <div className="mb-3 hidden sm:block">{breadcrumb}</div>
+          <div className="flex items-center gap-3.5">
+            <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-lg font-display text-base font-extrabold shadow-xs ${a.pita}`} aria-hidden="true">{subtes.kode}</span>
+            <div className="min-w-0">
+              <h1 tabIndex={-1} className="text-2xl font-extrabold leading-tight tracking-tight focus:outline-hidden sm:text-4xl">{subtes.nama}</h1>
+              <p className="mt-1 text-sm text-korpri-100">
+                <Rangkai bagian={[`${totalSoal(subtes)} soal di ujian`, `${subtes.topik.length} poin kisi-kisi`]} />
+              </p>
             </div>
-            {tombolKisi('hidden px-4 sm:inline-flex')}
           </div>
-          {tombolKisi('mt-4 inline-flex w-full px-4 sm:hidden')}
+          {subtes.deskripsi && <p className="mt-4 hidden max-w-baca text-korpri-100 sm:block">{subtes.deskripsi}</p>}
         </div>
       )}
     </section>

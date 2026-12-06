@@ -41,7 +41,7 @@ function Tabel({ b }) {
     <>
       {/* Layar lebar: tabel. HP: tiap baris menjadi kartu. */}
       <div className="my-6 hidden overflow-hidden rounded-xl border border-slate-200 shadow-xs md:block">
-        <table className="w-full border-collapse text-left text-[13.5px] leading-relaxed">
+        <table className="w-full border-collapse text-left text-sm leading-relaxed">
           {b.caption && <caption className="sr-only">{b.caption}</caption>}
           <thead className="bg-korpri-800 text-white">
             <tr>

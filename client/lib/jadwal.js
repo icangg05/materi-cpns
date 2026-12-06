@@ -49,18 +49,21 @@ export function siapkanJadwal(data, kiniISO = hariIniISO()) {
   });
   const skd = kegiatan.find((k) => k.no === data?.skd) || null;
   const info = skd ? { ...skd, hari: Math.round((skd.awal - kini) / HARI_MS) } : null;
-  return { kegiatan, skd, info };
+  return { kegiatan, skd, info, kini };
 }
 
-/** Isi kartu hitung mundur SKD. */
+/**
+ * Isi kartu hitung mundur SKD. `tanggal` dipisah dari `ket` supaya bisa ditampilkan tanpa terpotong
+ * di tengah ("02 / Februari 2027").
+ */
 export function teksHitungMundur(info) {
   if (info.status === 'nanti' && info.hari > 0) {
-    return { angka: String(info.hari), judul: 'hari menuju SKD', ket: `Pelaksanaan SKD mulai ${tgl(info.awal)}` };
+    return { angka: String(info.hari), judul: 'hari menuju SKD', ket: 'Pelaksanaan SKD mulai', tanggal: tgl(info.awal) };
   }
   if (info.status !== 'selesai') {
-    return { angka: null, judul: 'SKD sedang berlangsung', ket: `Pelaksanaan SKD s.d. ${tgl(info.akhir)}` };
+    return { angka: null, judul: 'SKD sedang berlangsung', ket: 'Pelaksanaan SKD s.d.', tanggal: tgl(info.akhir) };
   }
-  return { angka: null, judul: 'SKD sudah selesai', ket: 'Lihat tahap seleksi berikutnya' };
+  return { angka: null, judul: 'SKD sudah selesai', ket: 'Lihat tahap seleksi berikutnya', tanggal: '' };
 }
 
 /** Jadwal siap tampil (beranda), atau null bila jadwal kosong/tanpa SKD. */

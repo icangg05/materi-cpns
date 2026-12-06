@@ -1,5 +1,6 @@
-// Beranda: hitung mundur SKD (→ modal jadwal), dokumen strategi (PDF, tab baru), kartu pilihan subtes,
-// dan kartu kisi-kisi.
+// Beranda: hitung mundur SKD sebagai judul utama (→ modal jadwal), dokumen strategi (PDF, tab baru),
+// kartu subtes (besar bila sudah berisi, ringkas bila "Segera hadir"), dan kartu kisi-kisi.
+// Ilustrasi garis tiap kartu punya tempat sendiri di tata letak (tidak menjadi latar di bawah teks).
 import { useEffect, useMemo } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { Ikon } from '../komponen/Ikon.jsx';
@@ -7,11 +8,63 @@ import { Header, Footer, LewatiKonten } from '../komponen/Bingkai.jsx';
 import { JadwalDialog } from '../komponen/JadwalDialog.jsx';
 import { useDialog } from '../komponen/Dialog.jsx';
 import { useBukaKisi } from '../komponen/KisiDialog.jsx';
+import { SegeraHadir, Rangkai } from '../komponen/Label.jsx';
 import { useAwal } from '../data.js';
-import { useJudul, SITUS } from '../lib/halaman.js';
+import { useJudul, SITUS, KACA_TERANG } from '../lib/halaman.js';
 import { jadwalBeranda } from '../lib/jadwal.js';
-import { url, aksen, totalSoal, statsMateri } from '../../shared/materi.js';
+import { url, aksen, totalSoal, statsMateri, bagianJumlah } from '../../shared/materi.js';
 import { DOKUMEN, urlDokumen } from '../../shared/dokumen.js';
+
+const FOKUS_KARTU = 'focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-300';
+
+/** Kartu subtes yang sudah berisi: kode, ilustrasi di sampingnya, lalu nama dan jumlah materi. */
+function KartuBesar({ k, kelas }) {
+  const { s, gagal, info } = k;
+  const a = aksen(s.id);
+  return (
+    <Link
+      to={url.subtes(s.id)}
+      data-latar={s.id}
+      className={`kartu-latar group flex flex-col rounded-2xl border border-slate-300 bg-white p-4 shadow-xs transition hover:-translate-y-0.5 hover:border-korpri-300 hover:shadow-md motion-reduce:hover:translate-y-0 sm:p-5 ${FOKUS_KARTU} ${kelas}`}
+    >
+      <span className="flex items-start justify-between gap-3">
+        <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-lg font-display text-base font-extrabold ${a.badge}`}>{s.kode}</span>
+        <img src={`/assets/img/latar-${s.id}.svg`} alt="" width="100" height="120" className="-mr-1 -mt-1 h-18 w-auto shrink-0 md:h-28" />
+      </span>
+      <span className="mt-auto flex items-end gap-3 pt-1">
+        <span className="min-w-0 flex-1">
+          <span className="block font-display text-lg font-bold leading-snug text-slate-900">{s.nama}</span>
+          {/* md+: kartu setinggi dua kartu ringkas, jadi ada ruang untuk deskripsi subtes */}
+          {s.deskripsi && <span className="mt-1.5 hidden max-w-sm text-sm text-slate-600 md:block">{s.deskripsi}</span>}
+          <span className="mt-1 block text-sm text-slate-700 md:mt-3"><Rangkai bagian={info} /></span>
+          {gagal && <span className="mt-2 inline-flex rounded-full bg-red-50 px-2 py-0.5 font-display text-xs font-bold text-red-800 ring-1 ring-inset ring-red-200">Gagal dimuat</span>}
+        </span>
+        <span className="inline-flex shrink-0 items-center gap-1 pb-0.5 font-display text-sm font-bold text-korpri-700 transition-[gap] group-hover:gap-2">
+          <span className="hidden md:inline">Pelajari</span>
+          <Ikon n="panahKanan" className="h-5 w-5 md:h-4 md:w-4" />
+        </span>
+      </span>
+    </Link>
+  );
+}
+
+/** Kartu subtes yang belum berisi: ringkas, bergaris putus-putus, dengan pil "Segera hadir". */
+function KartuRingkas({ k, kelas }) {
+  const { s, info } = k;
+  return (
+    <Link
+      to={url.subtes(s.id)}
+      className={`group flex flex-col rounded-2xl border border-dashed border-slate-300 bg-white p-3.5 transition hover:border-slate-400 hover:bg-slate-50 sm:p-4 ${FOKUS_KARTU} ${kelas}`}
+    >
+      <span className="flex items-center justify-between gap-2">
+        <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-lg font-display text-sm font-extrabold ${aksen(s.id).badge}`}>{s.kode}</span>
+        <SegeraHadir />
+      </span>
+      <span className="mt-2.5 block font-display text-base font-bold leading-snug text-slate-800">{s.nama}</span>
+      <span className="mt-0.5 block text-sm text-slate-600">{info[0]}</span>
+    </Link>
+  );
+}
 
 export default function Beranda() {
   useJudul(`${SITUS} | Kisi-Kisi & Latihan Soal`);
@@ -27,12 +80,17 @@ export default function Beranda() {
     const m = materi[s.id];
     const st = statsMateri(m);
     const siap = st.tersedia > 0;
-    const info = [`${totalSoal(s)} soal di ujian`];
-    if (siap) info.push(`${st.tersedia} materi`, ...(st.soal ? [`${st.soal} latihan`] : []));
-    return { s, siap, gagal: Boolean(m?.gagal), info: info.join(' · ') };
+    const info = [`${totalSoal(s)} soal di ujian`, ...(siap ? bagianJumlah(st) : [])];
+    return { s, siap, gagal: Boolean(m?.gagal), info };
   });
   const adaGagal = kartu.some((k) => k.gagal);
   const totalSemua = kisi.subtes.reduce((n, s) => n + totalSoal(s), 0);
+  // Subtes yang sudah berisi (atau gagal dimuat) tampil sebagai kartu besar; yang belum berisi sebagai
+  // kartu ringkas "Segera hadir". Bila hanya satu yang berisi, di md+ kartunya selebar dua kolom dan
+  // kartu ringkas bertumpuk di kolom ketiga, supaya Kisi-Kisi tetap masuk layar pertama.
+  const besar = kartu.filter((k) => k.siap || k.gagal);
+  const ringkas = kartu.filter((k) => !k.siap && !k.gagal);
+  const asimetris = besar.length === 1 && ringkas.length > 0;
 
   // Tautan lama ke /#kisi-kisi → buang hash-nya, lalu buka modal di entri riwayat baru
   // (Kembali menutup modal dan tetap di beranda)
@@ -53,38 +111,37 @@ export default function Beranda() {
       <Header aktif="beranda" kisiSubtes={kisi.subtes[0].id} />
 
       <main id="konten" tabIndex={-1} className="flex-1 focus:outline-hidden">
+        {/* Nama situs sudah ada di header, jadi judul halaman hanya untuk pembaca layar; yang pertama
+            terlihat adalah hitung mundur SKD dan kartu subtes */}
         <section className="hero-atas bg-batik text-white">
-          <div className="mx-auto max-w-5xl px-4 pb-20 pt-10 text-center sm:px-6 sm:pb-24 sm:pt-14">
-            <h1 tabIndex={-1} className="text-[1.8rem] font-extrabold leading-tight tracking-tight focus:outline-hidden sm:text-4xl/9">
-              Materi Persiapan <span className="text-emas-300">CPNS 2026</span>
-            </h1>
-            <p className="mt-3 text-base text-korpri-100 sm:text-lg">Pilih subtes untuk mulai belajar.</p>
+          <div className="mx-auto max-w-5xl px-4 pb-16 pt-5 sm:px-6 sm:pb-20 sm:pt-10">
+            <h1 tabIndex={-1} className="sr-only">{SITUS}</h1>
             {t && (
-              <div className="mt-5">
-                <button
-                  type="button"
-                  onClick={() => dialogJadwal.buka()}
-                  aria-haspopup="dialog"
-                  className="mx-auto flex w-full max-w-sm items-center gap-4 rounded-2xl border border-white/25 bg-white/10 px-4 py-3 text-left transition hover:bg-white/15 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-emas-300"
-                >
-                  {t.angka ? (
-                    <span className="text-4xl font-extrabold tabular-nums leading-none text-emas-300">{t.angka}</span>
-                  ) : (
-                    <Ikon n="kalender" className="h-8 w-8 shrink-0 text-emas-300" />
-                  )}
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-bold text-white">{t.judul}</span>
-                    <span className="block font-sans text-sm text-korpri-100">{t.ket}</span>
+              <button
+                type="button"
+                onClick={() => dialogJadwal.buka()}
+                aria-haspopup="dialog"
+                className={`mx-auto flex w-full max-w-md items-center gap-4 rounded-2xl px-5 py-4 text-left transition hover:bg-white/15 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-emas-300 ${KACA_TERANG}`}
+              >
+                {t.angka ? (
+                  <span className="font-display text-5xl font-extrabold tabular-nums tracking-tight text-emas-300">{t.angka}</span>
+                ) : (
+                  <Ikon n="kalender" className="h-9 w-9 shrink-0 text-emas-300" />
+                )}
+                <span className="min-w-0 flex-1">
+                  <span className="block font-display text-lg font-bold leading-snug text-white">{t.judul}</span>
+                  <span className="mt-0.5 block font-sans text-sm text-korpri-100">
+                    {t.ket} {t.tanggal && <span className="whitespace-nowrap">{t.tanggal}</span>}
                   </span>
-                  <span className="inline-flex shrink-0 items-center gap-1 text-sm font-bold text-emas-300">
-                    Jadwal <Ikon n="panahKanan" className="h-4 w-4" />
-                  </span>
-                </button>
-              </div>
+                </span>
+                <span className="inline-flex shrink-0 items-center gap-1 self-center font-display text-sm font-bold text-emas-300">
+                  {/* Di layar sempit cukup panah, supaya keterangan tanggal tidak terpotong jadi tiga baris */}
+                  <span className="max-[389px]:sr-only">Jadwal</span> <Ikon n="panahKanan" className="h-4 w-4" />
+                </span>
+              </button>
             )}
-            {/* Dokumen PDF: tombol kecil bersampul miniatur PDF (tegak, di dalam lengkung pil), badge PDF merah,
-                dan latar ilustrasi (.tombol-strategi di src/css/app.css); dibuka di tab baru dan ditampilkan
-                browser (server mengirimnya "inline") */}
+            {/* Dokumen PDF: pil emas bersampul miniatur PDF dan lencana PDF merah; dibuka di tab baru dan
+                ditampilkan browser (server mengirimnya "inline") */}
             <div className="mt-3 flex flex-wrap justify-center gap-2">
               {DOKUMEN.map((d) => (
                 <a
@@ -92,12 +149,11 @@ export default function Beranda() {
                   href={urlDokumen(d)}
                   target="_blank"
                   rel="noopener"
-                  className="tombol-strategi inline-flex min-h-12 items-center gap-2.5 overflow-hidden rounded-full py-1 pl-3 pr-4 font-display text-sm font-bold text-korpri-950 shadow-[0_8px_20px_-10px_rgb(0_0_0/0.6)] ring-1 ring-inset ring-white/40 transition hover:brightness-105 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-white/60"
+                  className="tombol-strategi inline-flex min-h-12 items-center gap-2.5 rounded-full py-1 pl-2 pr-4 font-display text-sm font-bold text-korpri-950 shadow-[0_8px_20px_-10px_rgb(0_0_0/0.6)] ring-1 ring-inset ring-white/40 transition hover:brightness-105 focus:outline-hidden focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   <img src={d.sampul} alt="" width="120" height="170" className="h-9 w-[26px] shrink-0 rounded-[3px] bg-white object-cover object-top shadow-[0_1px_3px_rgb(0_0_0/0.3)] ring-1 ring-korpri-950/10" />
                   {d.label}
-                  <span className="rounded-[4px] bg-red-600 px-1.5 py-px text-[11px] font-extrabold leading-4 tracking-wide text-white shadow-[0_1px_2px_rgb(0_0_0/0.25)]">PDF</span>
-                  <Ikon n="luar" className="h-3.5 w-3.5 shrink-0" />
+                  <span className="rounded-[4px] bg-red-600 px-1.5 py-px text-xs font-extrabold tracking-wide text-white shadow-[0_1px_2px_rgb(0_0_0/0.25)]">PDF</span>
                   <span className="sr-only"> (membuka tab baru)</span>
                 </a>
               ))}
@@ -105,66 +161,52 @@ export default function Beranda() {
           </div>
         </section>
 
-        <section aria-labelledby="judul-pilih" className="relative mx-auto -mt-12 max-w-5xl px-4 pb-14 sm:px-6">
+        <section aria-labelledby="judul-pilih" className="relative mx-auto -mt-10 max-w-5xl px-4 pb-14 sm:px-6">
           <h2 id="judul-pilih" className="sr-only">Pilih subtes</h2>
-          <div className="grid gap-3 sm:gap-4 md:grid-cols-3">
-            {adaGagal && (
-              // Materi yang gagal dimuat dibedakan dari materi yang memang belum ada
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-red-900 md:col-span-3" role="alert">
-                <p className="flex items-center gap-2 font-semibold">
-                  <Ikon n="penting" className="h-5 w-5 shrink-0" /> Sebagian materi gagal dimuat. File materinya perlu diperiksa.
-                </p>
-              </div>
-            )}
-            {kartu.map(({ s, siap, gagal, info }) => {
-              const a = aksen(s.id);
-              return (
-                <Link
-                  key={s.id}
-                  to={url.subtes(s.id)}
-                  data-latar={s.id}
-                  className="kartu-latar group flex items-center gap-4 rounded-2xl border border-slate-300 bg-white p-4 shadow-xs transition hover:-translate-y-0.5 hover:border-korpri-300 hover:shadow-md focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-300 sm:p-5 md:flex-col md:items-start"
-                >
-                  <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-lg font-display text-base font-extrabold ${a.badge} ${siap ? '' : 'opacity-70'}`}>{s.kode}</span>
-                  <span className="min-w-0 flex-1">
-                    <span className={`block font-display text-lg font-bold leading-snug ${siap ? 'text-slate-900' : 'text-slate-700'}`}>{s.nama}</span>
-                    <span className="mt-0.5 block text-sm text-slate-700">{info}</span>
-                    {gagal ? (
-                      <span className="mt-1.5 inline-block rounded-full bg-red-50 px-2 py-0.5 text-xs font-semibold text-red-800 ring-1 ring-red-200">Gagal dimuat</span>
-                    ) : !siap ? (
-                      <span className="mt-1.5 inline-block rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">Segera hadir</span>
-                    ) : null}
-                  </span>
-                  <span className={`inline-flex shrink-0 items-center gap-1 font-display text-sm font-bold ${siap ? 'text-korpri-700' : 'text-slate-500'} transition-all group-hover:gap-2 md:mt-1`}>
-                    <span className="hidden md:inline">{siap ? 'Pelajari' : 'Lihat'}</span>
-                    <Ikon n="panahKanan" className="h-5 w-5 md:h-4 md:w-4" />
-                  </span>
-                </Link>
-              );
-            })}
+          {adaGagal && (
+            // Materi yang gagal dimuat dibedakan dari materi yang memang belum ada
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-red-900" role="alert">
+              <p className="flex min-w-0 items-start gap-2">
+                <Ikon n="penting" className="mt-0.5 h-5 w-5 shrink-0" />
+                <span><span className="font-semibold">Sebagian materi gagal dimuat.</span> Coba muat ulang; kalau masih gagal, file materinya perlu diperiksa.</span>
+              </p>
+              <button type="button" onClick={() => window.location.reload()} className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-white px-4 text-sm font-bold text-red-800 ring-1 ring-inset ring-red-300 transition hover:bg-red-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-red-400">
+                <Ikon n="ulang" className="h-4 w-4" /> Muat ulang
+              </button>
+            </div>
+          )}
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
+            {besar.map((k) => (
+              <KartuBesar key={k.s.id} k={k} kelas={asimetris ? `col-span-2 ${ringkas.length > 1 ? 'md:row-span-2' : ''}` : 'col-span-2 md:col-span-1'} />
+            ))}
+            {ringkas.map((k, i) => (
+              // Kartu ringkas berdua satu baris di HP; yang tersisa sendirian selebar baris
+              <KartuRingkas key={k.s.id} k={k} kelas={ringkas.length % 2 && i === ringkas.length - 1 ? 'col-span-2 md:col-span-1' : ''} />
+            ))}
           </div>
 
-          <div className="mt-3 sm:mt-4">
-            <button
-              type="button"
-              onClick={() => bukaKisi(kisi.subtes[0].id)}
-              aria-haspopup="dialog"
-              data-latar="kisi"
-              className="kartu-latar group flex w-full items-center gap-4 rounded-2xl border border-emas-300 bg-emas-50 p-4 text-left shadow-xs transition hover:bg-emas-100 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-emas-200 sm:p-5"
-            >
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-emas-500 text-korpri-950">
-                <Ikon n="tabel" className="h-6 w-6" />
+          <button
+            type="button"
+            onClick={() => bukaKisi(kisi.subtes[0].id)}
+            aria-haspopup="dialog"
+            data-latar="kisi"
+            className="kartu-latar group mt-3 flex w-full items-center gap-4 rounded-2xl border border-emas-300 bg-emas-50 p-4 text-left shadow-xs transition hover:bg-emas-100 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-emas-200 sm:mt-4 sm:p-5"
+          >
+            <span className="hidden h-12 w-12 shrink-0 place-items-center rounded-lg bg-emas-500 text-korpri-950 sm:grid">
+              <Ikon n="tabel" className="h-6 w-6" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-lg font-bold leading-snug text-slate-900">{kisi.judul}</span>
+              <span className="mt-0.5 block font-sans text-sm text-slate-700">
+                <Rangkai bagian={[`${totalSemua} soal`, 'poin dan bentuk soal', 'daftar materi']} />
               </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-lg font-bold leading-snug text-slate-900">{kisi.judul}</span>
-                <span className="mt-0.5 block font-sans text-sm text-slate-700">{totalSemua} soal · poin, bentuk soal, dan daftar materinya</span>
-              </span>
-              <span className="inline-flex shrink-0 items-center gap-1 text-sm font-bold text-emas-800 transition-all group-hover:gap-2">
-                <span className="hidden sm:inline">Lihat</span>
-                <Ikon n="panahKanan" className="h-5 w-5 sm:h-4 sm:w-4" />
-              </span>
-            </button>
-          </div>
+            </span>
+            <img src="/assets/img/latar-kisi.svg" alt="" width="100" height="120" className="h-16 w-auto shrink-0 md:h-20" />
+            <span className="inline-flex shrink-0 items-center gap-1 font-display text-sm font-bold text-emas-800 transition-[gap] group-hover:gap-2">
+              <span className="hidden md:inline">Lihat</span>
+              <Ikon n="panahKanan" className="h-5 w-5 md:h-4 md:w-4" />
+            </span>
+          </button>
         </section>
       </main>
 

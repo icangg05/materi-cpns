@@ -10,7 +10,7 @@ import { KartuReferensi } from '../komponen/KartuReferensi.jsx';
 import { useSubtes } from './Subtes.jsx';
 import { useJudul, SITUS } from '../lib/halaman.js';
 import { infoTautan } from '../lib/tautan.js';
-import { url } from '../../shared/materi.js';
+import { url, namaPoin } from '../../shared/materi.js';
 
 const TAB = [
   { id: 'video', label: 'Video', ikon: 'video', kosong: 'Belum ada video referensi.' },
@@ -99,7 +99,7 @@ export default function Referensi() {
   return (
     <>
       <header className="mb-6">
-        <h1 className="text-[1.575rem] font-extrabold leading-tight tracking-tight text-korpri-900 focus:outline-hidden sm:text-4xl/9" tabIndex={-1}>Referensi {subtes.kode}</h1>
+        <h1 className="text-2xl font-extrabold leading-tight tracking-tight text-korpri-900 focus:outline-hidden sm:text-4xl" tabIndex={-1}>Referensi {subtes.kode}</h1>
         <p className="mt-2 max-w-baca leading-relaxed text-slate-700">
           Video dan PDF/materi teks yang dipakai di subbab {subtes.kode}, dikelompokkan per materi. Tautan dibuka di tab baru.
         </p>
@@ -141,7 +141,7 @@ export default function Referensi() {
             ) : (
               daftar.map((g) => {
                 const p = g.e.poin;
-                const ket = p ? `Poin ${p.no} kisi-kisi${p.tunggal ? '' : ` · ${p.topik.nama}`}` : g.e.khusus ? 'Materi khusus' : 'Materi lainnya';
+                const ket = p ? `Poin ${p.no} kisi-kisi${p.tunggal ? '' : ` · ${namaPoin(p.topik)}`}` : g.e.khusus ? 'Materi khusus' : 'Materi lainnya';
                 return (
                   <section key={g.e.bab.id} aria-labelledby={`ref-${tab}-${g.e.bab.id}`}>
                     <div className="mb-3 flex items-center gap-2.5">

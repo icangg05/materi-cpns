@@ -1,7 +1,7 @@
 <%
   // Ditampilkan service worker (views/sw.js) saat membuka halaman tanpa jaringan. Disimpan di cache
   // saat pemasangan, jadi tidak boleh bergantung pada sesi atau data materi. Tanpa skrip.
-  layout('./layout', { skrip: false, kelasBody: 'bg-batik font-sans text-[15.3px] text-slate-800 antialiased' });
+  layout('./layout', { skrip: false, kelasBody: 'bg-batik font-sans text-base text-slate-800 antialiased' });
 %>
 <main class="flex min-h-svh items-center justify-center px-4 py-8">
   <div class="w-full max-w-sm text-center text-white">

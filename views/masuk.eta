@@ -1,7 +1,7 @@
 <%
   // Halaman masuk. Form dikirim ke POST /masuk (server/app.js); tanpa JavaScript pun tetap jalan.
   // masuk.js hanya menambah tombol lihat/sembunyikan sandi, status "Memeriksa…", dan hitung mundur saat dikunci.
-  layout('./layout', { skrip: 'masuk', kelasBody: 'bg-batik font-sans text-[15.3px] text-slate-800 antialiased' });
+  layout('./layout', { skrip: 'masuk', kelasBody: 'bg-batik font-sans text-base text-slate-800 antialiased' });
   const terkunci = it.sampai > Date.now();
   const detik = terkunci ? Math.ceil((it.sampai - Date.now()) / 1000) : 0;
   const pesan = terkunci

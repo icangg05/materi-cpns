@@ -10,7 +10,8 @@
 import { Link } from 'react-router';
 import { Ikon } from './Ikon.jsx';
 import { siapkanSubbab } from '../data.js';
-import { url, adaIsi, jumlahSoal } from '../../shared/materi.js';
+import { SegeraHadir } from './Label.jsx';
+import { url, adaIsi, jumlahSoal, namaPoin } from '../../shared/materi.js';
 
 /** Ubin nomor poin kisi-kisi; abu-abu bila poinnya belum punya materi. */
 const ubinPoin = (no, ada) => (
@@ -55,7 +56,7 @@ export function Toc({ subtes, struktur, aktifKey, buka, onUbah, langsung, refere
         >
           <span className="min-w-0">{s.judul}</span>
           {!isi ? (
-            <span className="shrink-0 text-xs text-slate-600">Segera hadir</span>
+            <SegeraHadir />
           ) : nSoal ? (
             <span className={`shrink-0 text-xs tabular-nums ${on ? 'text-korpri-100' : 'text-slate-600'}`}>{nSoal} soal</span>
           ) : null}
@@ -113,7 +114,7 @@ export function Toc({ subtes, struktur, aktifKey, buka, onUbah, langsung, refere
   };
 
   return (
-    <nav aria-label={`Daftar materi ${subtes.kode}`} className={`divide-y divide-slate-200 text-[13.5px] ${langsung ? 'toc-langsung' : ''}`}>
+    <nav aria-label={`Daftar materi ${subtes.kode}`} className={`divide-y divide-slate-200 text-sm ${langsung ? 'toc-langsung' : ''}`}>
       <div className="pb-1">
         <Link to={url.subtes(subtes.id)} aria-current={ringkasanOn ? 'page' : undefined} className={`flex min-h-10 items-center gap-2 rounded-lg px-3 py-1.5 font-semibold transition lg:min-h-9 ${ringkasanOn ? 'bg-korpri-700 text-white' : 'text-slate-700 hover:bg-slate-100'}`}>
           <span className="grid w-6 shrink-0 place-items-center"><Ikon n="rumah" className="h-4 w-4" /></span>
@@ -132,13 +133,13 @@ export function Toc({ subtes, struktur, aktifKey, buka, onUbah, langsung, refere
           {p.tunggal ? (
             grupBab(p.bab[0])
           ) : p.bab.length ? (
-            grupPoin(p.topik.id, p.no, p.topik.nama, p.bab)
+            grupPoin(p.topik.id, p.no, namaPoin(p.topik), p.bab)
           ) : (
             // Poin tanpa materi: baris biasa (ubin nomor abu-abu + nama + Segera hadir)
             <p className="flex min-h-10 items-center gap-2 px-3 py-1.5 font-display font-bold leading-snug text-slate-600 lg:min-h-9">
               {ubinPoin(p.no, false)}
-              <span className="min-w-0 flex-1"><span className="sr-only">Poin {p.no} kisi-kisi: </span>{p.topik.nama}</span>
-              <span className="shrink-0 text-xs font-normal text-slate-600">Segera hadir</span>
+              <span className="min-w-0 flex-1"><span className="sr-only">Poin {p.no} kisi-kisi: </span>{namaPoin(p.topik)}</span>
+              <SegeraHadir />
             </p>
           )}
         </div>

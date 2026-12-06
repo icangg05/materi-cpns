@@ -12,8 +12,9 @@ import { KartuReferensi } from '../komponen/KartuReferensi.jsx';
 import { siapkanSubbab } from '../data.js';
 import { useJudul, SITUS } from '../lib/halaman.js';
 import { siapkanJudul } from '../lib/teks.js';
+import { tulisTerakhir } from '../lib/penyimpanan.js';
 import { infoTautan } from '../lib/tautan.js';
-import { url, adaIsi } from '../../shared/materi.js';
+import { url, adaIsi, namaPoin } from '../../shared/materi.js';
 
 const BARU = <span className="sr-only"> (membuka tab baru)</span>;
 const FOKUS = 'focus:outline-hidden focus-visible:ring-4';
@@ -91,6 +92,11 @@ function IsiSubbab({ s }) {
   const l = urutan.slice(idx + 1).find((u) => u.sub.nSoal);
   const lanjut = l ? { href: url.subbab(subtes.id, l.bab.id, l.sub.id), label: l.sub.judul } : null;
 
+  // Penanda "Lanjutkan" di ringkasan subtes: subbab berisi yang terakhir dibuka di perangkat ini
+  useEffect(() => {
+    if (adaIsi(s)) tulisTerakhir(subtes.id, b.id, s.id);
+  }, [subtes.id, b.id, s]);
+
   // Subbab sebelum & sesudahnya diambil lebih dulu, supaya tombol navigasi langsung membuka isinya
   useEffect(() => {
     for (const u of [next, prev]) if (u && adaIsi(u.sub)) siapkanSubbab(subtes.id, u.bab.id, u.sub.id);
@@ -99,14 +105,14 @@ function IsiSubbab({ s }) {
   return (
     <article>
       <header className="mb-8 border-b border-slate-200 pb-6">
-        <h1 className="text-[1.575rem] font-extrabold leading-tight tracking-tight text-korpri-900 focus:outline-hidden sm:text-4xl/9" tabIndex={-1}>{s.judul}</h1>
+        <h1 className="text-2xl font-extrabold leading-tight tracking-tight text-korpri-900 focus:outline-hidden sm:text-4xl" tabIndex={-1}>{s.judul}</h1>
         {s.subjudul && <p className="mt-2 text-lg leading-snug text-slate-700">{s.subjudul}</p>}
         {s.lambang && <p className="mt-2 text-sm text-slate-600">Lambang: <span className="font-semibold text-slate-800">{s.lambang}</span></p>}
         <div className="mt-4 flex flex-wrap gap-2">
           {poin && (
             <button type="button" onClick={() => bukaKisi(subtes.id, { topik: poin.topik.id })} aria-haspopup="dialog" className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-white px-3 py-1 text-left text-sm font-semibold text-slate-700 shadow-xs ring-1 ring-slate-300 transition hover:bg-slate-50 hover:ring-slate-400 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400">
               <Ikon n="tabel" className="h-4 w-4 shrink-0 text-korpri-700" />
-              <span>Kisi-kisi {subtes.kode}: {poin.tunggal ? b.judul : poin.topik.nama}</span>
+              <span>Kisi-kisi {subtes.kode}: {poin.tunggal ? b.judul : namaPoin(poin.topik)}</span>
             </button>
           )}
           {tombolCepat.map((r) => <TombolSumber key={r.url} r={r} />)}

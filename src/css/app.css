@@ -39,25 +39,28 @@
   --font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-display: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
 
-  /* Skala font = 0,9 × ukuran bawaan Tailwind (tampilan lebih lega),
-     kecuali xs/sm yang dinaikkan agar teks fungsional tidak di bawah 12px di HP. */
+  /* Skala font tetap (tanpa ukuran lepas text-[..px]): 12 / 14 / 15 / 17 / 20 / 24 / 28 / 32 / 40px.
+     - xs 12px hanya untuk lencana & pil tebal (Segera hadir, PDF, SKD).
+     - sm 14px untuk keterangan dan status, supaya tetap terbaca di HP saat di jalan.
+     - base 15px = teks badan (body memakai text-base, jadi "text-base" tidak lagi lebih kecil dari teks biasa).
+     Pengecualian yang disengaja: input halaman masuk 16px agar iPhone tidak memperbesar halaman. */
   --text-xs: 0.75rem;
   --text-xs--line-height: 1rem;
-  --text-sm: 0.8125rem;
-  --text-sm--line-height: 1.2rem;
-  --text-base: 0.9rem;
-  --text-base--line-height: 1.35rem;
-  --text-lg: 1.0125rem;
-  --text-lg--line-height: 1.575rem;
-  --text-xl: 1.125rem;
-  --text-xl--line-height: 1.575rem;
-  --text-2xl: 1.35rem;
-  --text-2xl--line-height: 1.8rem;
-  --text-3xl: 1.6875rem;
-  --text-3xl--line-height: 2.025rem;
-  --text-4xl: 2.025rem;
-  --text-4xl--line-height: 2.25rem;
-  --text-5xl: 2.7rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 0.9375rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1.0625rem;
+  --text-lg--line-height: 1.5rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 1.875rem;
+  --text-3xl: 1.75rem;
+  --text-3xl--line-height: 2.125rem;
+  --text-4xl: 2rem;
+  --text-4xl--line-height: 2.375rem;
+  --text-5xl: 2.5rem;
   --text-5xl--line-height: 1;
 
   --color-korpri-50: #EEF4FB;
@@ -387,6 +390,30 @@ body:has(.tombol-isi) #site-footer {
   border-top: var(--tinggi-header) solid transparent;
 }
 
+/* Setelah hero batik lewat, pil header melayang di atas konten terang. Latar memudar di belakangnya
+   (data-lewat-hero dari useSembunyiSaatGulir) supaya teks yang digulir tidak terlihat terpotong di celah
+   atas pil dan tidak menembus pil kaca. */
+#site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -1rem;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--color-latar) 60%, color-mix(in srgb, var(--color-latar) 0%, transparent));
+  opacity: 0;
+  transition: opacity 0.2s ease-out;
+}
+
+#site-header[data-lewat-hero]::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #site-header::before {
+    transition: none;
+  }
+}
+
 /* ---------- Header menyingkir saat digulir ke bawah (client/komponen/Bingkai.jsx → useSembunyiSaatGulir):
    di desktop, sidebar daftar materi ikut naik mengisi ruang header ---------- */
 @media (width >= 64rem) {
@@ -407,45 +434,23 @@ body:has(.tombol-isi) #site-footer {
 }
 
 /* ---------- Tombol PDF "Strategi 60 Hari SKD" di beranda (client/halaman/Beranda.jsx) ----------
-   Gradasi emas + ilustrasi kalender & target di kanan (public/assets/img/latar-strategi.svg, memudar
-   ke kiri). Teks korpri-950 di atas emas tetap di atas 9:1. */
+   Gradasi emas polos (tanpa ilustrasi) agar sampul, label, dan lencana PDF merah tidak berebut.
+   Teks korpri-950 di atas emas tetap di atas 9:1. */
 .tombol-strategi {
   background-color: var(--color-emas-300);
-  background-image:
-    url("/assets/img/latar-strategi.svg?v=2"),
-    linear-gradient(100deg, var(--color-emas-200) 0%, var(--color-emas-300) 50%, var(--color-emas-400) 100%);
-  background-repeat: no-repeat;
-  background-position: right center, 0 0;
-  background-size: auto 100%, 100% 100%;
+  background-image: linear-gradient(100deg, var(--color-emas-200) 0%, var(--color-emas-300) 55%, var(--color-emas-400) 100%);
 }
 
-/* ---------- Kartu beranda: latar ilustrasi per subtes & kisi-kisi (client/halaman/Beranda.jsx) ----------
-   Dua lapis: ilustrasi garis public/assets/img/latar-<twk|tiu|tkp|kisi>.svg (memudar ke kiri & bawah)
-   dan cahaya warna aksen di pojok kanan atas. Ilustrasi diletakkan di sebelah kiri panah/"Lihat" agar
-   tidak tertimpa; di md+ (kartu subtes tegak) di pojok kanan atas, sejajar kotak kode.
-   Warna dasar kartu (bg-white / bg-emas-50) tetap dari utility. */
+/* ---------- Kartu beranda (client/halaman/Beranda.jsx) ----------
+   Ilustrasi garis public/assets/img/latar-<twk|tiu|tkp|kisi>.svg tidak lagi jadi latar di bawah teks:
+   ia punya tempat sendiri di tata letak kartu (<img>), jadi tidak pernah menimpa judul atau keterangan.
+   Kelas ini hanya menambah cahaya warna aksen di pojok kanan atas; warna dasar kartu dari utility. */
 .kartu-latar {
   --cahaya: var(--color-korpri-400);
-  --kuat: 16%;
-  background-image: var(--ilustrasi), radial-gradient(circle at 100% 0, color-mix(in srgb, var(--cahaya) var(--kuat), transparent), transparent 65%);
-  background-repeat: no-repeat;
-  background-position: right 2.75rem center, 0 0;
-  background-size: auto 5.25rem, 100% 100%;
+  --kuat: 14%;
+  background-image: radial-gradient(circle at 100% 0, color-mix(in srgb, var(--cahaya) var(--kuat), transparent), transparent 60%);
 }
-.kartu-latar[data-latar="twk"] { --ilustrasi: url("/assets/img/latar-twk.svg?v=3"); }
-.kartu-latar[data-latar="tiu"] { --ilustrasi: url("/assets/img/latar-tiu.svg?v=3"); --cahaya: var(--color-emas-400); --kuat: 22%; }
-.kartu-latar[data-latar="tkp"] { --ilustrasi: url("/assets/img/latar-tkp.svg?v=3"); --cahaya: var(--color-khaki-400); --kuat: 26%; }
-.kartu-latar[data-latar="kisi"] { --ilustrasi: url("/assets/img/latar-kisi.svg?v=3"); --cahaya: var(--color-emas-300); --kuat: 45%; }
-@media (width >= 40rem) {
-  /* Kartu Kisi-Kisi: mulai sm tombolnya bertulisan "Lihat" → ilustrasi bergeser lebih ke kiri */
-  .kartu-latar[data-latar="kisi"] { background-position: right 5.75rem center, 0 0; }
-}
-@media (width >= 48rem) {
-  a.kartu-latar {
-    background-position: right 1rem top 0.75rem, 0 0;
-    background-size: auto 7.5rem, 100% 100%;
-  }
-}
+.kartu-latar[data-latar="kisi"] { --cahaya: var(--color-emas-300); --kuat: 45%; }
 
 /* ---------- Navigasi bawah HP (client/komponen/Bingkai.jsx → NavBawah, tampil di bawah md) ----------
    Pil mengambang: ruangnya (pil 3.5rem + jarak 0.75rem dari bawah + area aman iPhone) dicadangkan
@@ -457,6 +462,19 @@ body:has(.tombol-isi) #site-footer {
 @media (width < 48rem) {
   body:has(.nav-bawah) {
     padding-bottom: var(--tinggi-nav-bawah);
+  }
+
+  /* Halaman berfooter: ruang bar masuk ke footer putih, jadi tidak ada pita abu-abu di bawah footer */
+  body:has(.nav-bawah):has(#site-footer) {
+    padding-bottom: 0;
+  }
+
+  body:has(.nav-bawah) #site-footer {
+    padding-bottom: var(--tinggi-nav-bawah);
+  }
+
+  body:has(.nav-bawah):has(.tombol-isi) #site-footer {
+    padding-bottom: calc(var(--tinggi-nav-bawah) + 4.5rem);
   }
 
   /* Fokus keyboard / scrollIntoView tidak berhenti di belakang bar */
