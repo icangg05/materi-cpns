@@ -11,6 +11,7 @@ const HALAMAN_OFFLINE = '/offline';
 const SIAPKAN = [
   HALAMAN_OFFLINE,
   `/assets/css/app.css?v=${VERSI}`,
+  `/assets/js/ukuran-teks.js?v=${VERSI}`,
   '/assets/img/logo-pns.webp',
   '/assets/fonts/inter-latin.woff2',
   '/assets/fonts/jakarta-latin.woff2',

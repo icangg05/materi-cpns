@@ -1,7 +1,7 @@
 // Beranda: hitung mundur SKD sebagai judul utama (→ modal jadwal), dokumen strategi (PDF, tab baru),
 // kartu subtes (besar bila sudah berisi, ringkas bila "Segera hadir"), dan kartu kisi-kisi.
 // Ilustrasi garis tiap kartu punya tempat sendiri di tata letak (tidak menjadi latar di bawah teks).
-import { useEffect, useMemo } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { Ikon } from '../komponen/Ikon.jsx';
 import { Header, Footer, LewatiKonten } from '../komponen/Bingkai.jsx';
@@ -12,10 +12,54 @@ import { SegeraHadir, Rangkai } from '../komponen/Label.jsx';
 import { useAwal } from '../data.js';
 import { useJudul, SITUS, KACA_TERANG } from '../lib/halaman.js';
 import { jadwalBeranda } from '../lib/jadwal.js';
+import { useUkuranTeks } from '../lib/ukuranTeks.js';
 import { url, aksen, totalSoal, statsMateri, bagianJumlah } from '../../shared/materi.js';
 import { DOKUMEN, urlDokumen } from '../../shared/dokumen.js';
 
 const FOKUS_KARTU = 'focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-300';
+
+// Tingkat perapat beranda di HP, dari paling longgar: nilai data-hp yang menyalakan varian hp-* (lihat
+// src/css/app.css). Tingkat menurut tinggi layar (media query) sudah cukup pada ukuran teks bawaan.
+const TINGKAT_HP = ['', 'rapat', 'rapat padat', 'rapat padat pendek', 'rapat padat pendek mini'];
+const LEBAR_HP = 768; // di bawah md
+
+/**
+ * Beranda di HP muat satu layar juga saat teks diperbesar di menu akun (atau di HP yang sedikit berbeda
+ * dari ukuran uji). Setelah digambar, pembungkus beranda diukur: selama isinya lebih tinggi dari layar
+ * (tingginya melebihi min-height 100dvh), tingkat perapat dinaikkan satu, sebelum sempat tampil. Diukur
+ * ulang dari tingkat terlonggar saat ukuran layar, ukuran teks, atau font berubah. Di tingkat terakhir
+ * halaman dibiarkan bisa digulir.
+ * @returns {[import('react').RefObject<HTMLDivElement>, string | undefined]} ref pembungkus dan nilai data-hp
+ */
+function useMuatSatuLayar() {
+  const ref = useRef(null);
+  const ukuranTeks = useUkuranTeks();
+  const [ulang, setUlang] = useState(0);
+  const kunci = `${ukuranTeks}/${ulang}`;
+  const [naik, setNaik] = useState({ kunci, tingkat: 0 });
+  // Pemicu berubah → mulai lagi dari tingkat terlonggar (tanpa menunggu state)
+  const tingkat = naik.kunci === kunci ? naik.tingkat : 0;
+
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || innerWidth >= LEBAR_HP || tingkat >= TINGKAT_HP.length - 1) return;
+    const tinggiLayar = parseFloat(getComputedStyle(el).minHeight) || innerHeight;
+    if (el.getBoundingClientRect().height > tinggiLayar + 0.5) setNaik({ kunci, tingkat: tingkat + 1 });
+  }, [kunci, tingkat]);
+
+  useEffect(() => {
+    let hidup = true;
+    const ukurUlang = () => hidup && setUlang((n) => n + 1);
+    addEventListener('resize', ukurUlang);
+    document.fonts?.ready.then(ukurUlang);
+    return () => {
+      hidup = false;
+      removeEventListener('resize', ukurUlang);
+    };
+  }, []);
+
+  return [ref, TINGKAT_HP[tingkat] || undefined];
+}
 
 /**
  * Kartu subtes yang sudah berisi: kode, ilustrasi di sampingnya, lalu nama dan jumlah materi.
@@ -34,7 +78,7 @@ function KartuBesar({ k, kelas }) {
       className={`kartu-latar group relative flex flex-col rounded-2xl border border-slate-300 bg-white p-4 shadow-xs transition hover:-translate-y-0.5 hover:border-korpri-300 hover:shadow-md motion-reduce:hover:translate-y-0 sm:p-5 hp-padat:flex-row hp-padat:items-center hp-padat:gap-3 hp-padat:p-3.5 ${FOKUS_KARTU} ${kelas}`}
     >
       <span className="flex items-start justify-between gap-3 hp-padat:contents">
-        <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-lg font-display text-base font-extrabold hp-padat:h-11 hp-padat:w-11 ${a.badge}`}>{s.kode}</span>
+        <span className={`teks-bawaan grid h-12 w-12 shrink-0 place-items-center rounded-lg font-display text-base font-extrabold hp-padat:h-11 hp-padat:w-11 ${a.badge}`}>{s.kode}</span>
         <img src={`/assets/img/latar-${s.id}.svg`} alt="" width="100" height="120" className="-mr-1 -mt-1 h-28 w-auto shrink-0 max-md:absolute max-md:right-3 max-md:top-3 max-md:m-0 max-md:h-18 hp-padat:hidden" />
       </span>
       <span className="mt-auto flex items-end gap-3 pt-1 max-md:pt-2.5 hp-padat:mt-0 hp-padat:min-w-0 hp-padat:flex-1 hp-padat:items-center hp-padat:pt-0">
@@ -64,7 +108,7 @@ function KartuRingkas({ k, kelas }) {
       className={`group flex flex-col rounded-2xl border border-dashed border-slate-300 bg-white p-3.5 transition hover:border-slate-400 hover:bg-slate-50 sm:p-4 hp-padat:p-3 ${FOKUS_KARTU} ${kelas}`}
     >
       <span className="flex items-center justify-between gap-2">
-        <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-lg font-display text-sm font-extrabold hp-padat:h-9 hp-padat:w-9 ${aksen(s.id).badge}`}>{s.kode}</span>
+        <span className={`teks-bawaan grid h-10 w-10 shrink-0 place-items-center rounded-lg font-display text-sm font-extrabold hp-padat:h-9 hp-padat:w-9 ${aksen(s.id).badge}`}>{s.kode}</span>
         <SegeraHadir />
       </span>
       {/* Di HP dua kartu ringkas sebaris sama tinggi; bila nama salah satunya dua baris, nama menempel di bawah */}
@@ -85,6 +129,7 @@ export default function Beranda() {
   const navigate = useNavigate();
   // Status jadwal & hitung mundur menurut tanggal di perangkat (mis. WITA/WIT lewat tengah malam)
   const jadwal = useMemo(() => jadwalBeranda(dataJadwal), [dataJadwal]);
+  const [refHalaman, tingkatHp] = useMuatSatuLayar();
 
   const kartu = kisi.subtes.map((s) => {
     const m = materi[s.id];
@@ -115,8 +160,8 @@ export default function Beranda() {
   const t = jadwal?.ringkas;
   return (
     // min-h-dvh (bukan 100vh): di HP tinggi halaman mengikuti area yang benar-benar terlihat, jadi bilah
-    // alamat browser tidak membuat halaman bisa digulir
-    <div className="flex min-h-dvh flex-col">
+    // alamat browser tidak membuat halaman bisa digulir. data-hp: tingkat perapat tambahan (useMuatSatuLayar)
+    <div ref={refHalaman} data-hp={tingkatHp} className="flex min-h-dvh flex-col">
       <LewatiKonten ke="konten" />
       {/* Tombol Kisi-Kisi di header sama seperti halaman lain (membuka tab subtes pertama), selain kartu Kisi-Kisi di bawah */}
       <Header aktif="beranda" kisiSubtes={kisi.subtes[0].id} />

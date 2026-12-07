@@ -107,7 +107,8 @@ client/                  Aplikasi React (SPA), dibuild Vite ke public/assets/spa
 ├── halaman/             Halaman: Akar (kerangka + galat), Beranda, Subtes (ringkasan), Subbab, InfoLogin
 ├── komponen/            Header/footer/pita, daftar materi, modal kisi-kisi & jadwal, blok materi,
 │                        latihan soal, panel Isi halaman, pengelola posisi gulir
-└── lib/                 Format teks & judul, jadwal, tautan referensi, sesi, PWA, sessionStorage
+└── lib/                 Format teks & judul, jadwal, tautan referensi, sesi, PWA, sessionStorage,
+                         ukuran teks pilihan pengguna
 shared/                  Dipakai server dan React: ikon SVG, struktur kisi-kisi & statistik materi, pola URL
 server/
 ├── app.js               Aplikasi Express: keamanan, masuk/keluar, gerbang, rute halaman & data
@@ -205,7 +206,9 @@ Di bawah 768px beranda muat satu layar tanpa digulir. Pembungkus halaman setingg
 | `hp-pendek` | tinggi < 680px | teks footer disembunyikan, keterangan hitung mundur tinggal tanggalnya |
 | `hp-mini` | tinggi < 612px | baris keterangan kartu ringkas dan Kisi-Kisi disembunyikan |
 
-Di luar `hp-padat`, ilustrasi kartu besar (72px) menempel di pojok kanan atas kartu, di samping ubin kode dan nama subtes; nama diberi jarak kanan sehingga tidak pernah tertimpa. Deskripsi subtes hanya tampil mulai 768px. Tidak ada isi yang terpotong: di layar di bawah ±545px halaman cukup bisa digulir sedikit. Ambang tinggi di tabel diukur pada `--skala-teks` 0,9; bila skala teks dinaikkan, ambangnya perlu ikut naik.
+Di luar `hp-padat`, ilustrasi kartu besar (72px) menempel di pojok kanan atas kartu, di samping ubin kode dan nama subtes; nama diberi jarak kanan sehingga tidak pernah tertimpa. Deskripsi subtes hanya tampil mulai 768px. Tidak ada isi yang terpotong: di layar di bawah ±545px halaman cukup bisa digulir sedikit. Ambang tinggi di tabel diukur pada ukuran teks bawaan (`--skala-bawaan` 0,9); bila skala bawaan dinaikkan, ambangnya perlu ikut naik.
+
+Tiap varian juga bisa dinyalakan lewat atribut `data-hp` di pembungkus beranda, tanpa melihat tinggi layar. `useMuatSatuLayar` di `Beranda.jsx` mengukur pembungkus itu setelah digambar: selama isinya masih lebih tinggi dari layar, tingkat perapat dinaikkan satu (`rapat` → `padat` → `pendek` → `mini`) sebelum sempat tampil. Ini yang membuat beranda tetap muat saat pengguna memperbesar teks di menu akun, atau di HP yang sedikit berbeda dari ukuran uji. Pengukuran diulang dari tingkat terlonggar saat ukuran layar, ukuran teks, atau font berubah. Pada ukuran teks bawaan tingkat dari tinggi layar sudah cukup, jadi `data-hp` kosong.
 
 ## Latar dan kartu
 
@@ -230,7 +233,16 @@ Skala sudut mengikuti cpnslab.id: tombol dan pil bulat penuh, kartu besar membul
 
 Mengikuti pemakaian font di cpnslab.id: **Inter** untuk semua teks biasa (paragraf materi, soal, opsi, pembahasan, label), **Plus Jakarta Sans** untuk judul `h1`–`h4`, tombol, logo, lencana, label kapital kecil, dan angka besar. Judul dan `<button>` otomatis memakai Plus Jakarta Sans (layer base di `src/css/app.css`); elemen lain diberi kelas `font-display`, dan teks deskripsi di dalam tombol diberi `font-sans` agar kembali ke Inter. Keduanya variable font (400–800) yang di-host sendiri di `public/assets/fonts/` (subset latin dan latin-ext, Inter juga versi miring); `@font-face` dan token `--font-sans`/`--font-display` ada di `src/css/app.css`.
 
-Ukuran teks memakai skala tetap di `@theme` (`text-xs` sampai `text-5xl`), dan tiap ukuran dikalikan `--skala-teks` (0,9; di `:root` tepat di bawah `@theme`): dasar 12 / 14 / 15 / 17 / 20 / 24 / 28 / 32 / 40px menjadi 10,8 / 12,6 / 13,5 / 15,3 / 18 / 21,6 / 25,2 / 28,8 / 36px. Mengubah satu angka itu memperbesar atau memperkecil seluruh teks situs; lebar kolom baca (`max-w-baca`) ikut pengali yang sama. Yang tidak ikut: input halaman masuk (16px, agar iPhone tidak memperbesar halaman) dan tabel modal jadwal (sudah 0,85 × ukuran dasar).
+Ukuran teks memakai skala tetap di `@theme` (`text-xs` sampai `text-5xl`), dan tiap ukuran dikalikan `--skala-teks` (di `:root` tepat di bawah `@theme`). `--skala-teks` = `--skala-bawaan` (0,9, ukuran bawaan situs) × `--ukuran-teks` (pilihan pengguna, lihat di bawah). Pada ukuran bawaan, dasar 12 / 14 / 15 / 17 / 20 / 24 / 28 / 32 / 40px menjadi 10,8 / 12,6 / 13,5 / 15,3 / 18 / 21,6 / 25,2 / 28,8 / 36px. Mengubah `--skala-bawaan` memperbesar atau memperkecil seluruh teks situs bagi semua orang; lebar kolom baca (`max-w-baca`) ikut pengali yang sama. Yang tidak ikut: input halaman masuk (16px, agar iPhone tidak memperbesar halaman) dan tabel modal jadwal (sudah 0,85 × ukuran dasar).
+
+### Ukuran teks pilihan pengguna
+
+Menu akun (avatar di header) punya pengatur **Ukuran teks**: tombol perkecil, nilai sekarang, tombol perbesar, dan "Atur ulang". Rentangnya 50%–150% dengan langkah 5%; 100% = ukuran bawaan situs. Pilihannya disimpan per perangkat di `localStorage` (`cpns2026.ukuranTeks`, hanya bila bukan 100%), tidak ikut akun.
+
+- `client/lib/ukuranTeks.js`: batas dan langkah (`UKURAN_TEKS`), `aturUkuranTeks()`, dan hook `useUkuranTeks()`. Mengubah nilai memasang `--ukuran-teks` (0,5–1,5) di `<html>`; tab lain yang terbuka ikut berubah.
+- `public/assets/js/ukuran-teks.js`: skrip kecil di `<head>` (`views/layout.eta`) yang memasang nilai tersimpan sebelum halaman digambar, di semua halaman termasuk masuk, offline, dan galat. Ikut disimpan service worker. Kunci dan batasnya harus sama dengan file di atas.
+- Yang tidak ikut berubah (kelas `.teks-bawaan` di `src/css/app.css`): header beserta panel menu akun, bar bawah, header halaman riwayat masuk, dan ubin kode subtes di beranda. Kotaknya bertinggi tetap, dan pengaturnya harus tetap terbaca di 50% serta tidak bergeser saat ditekan berulang. Tabel modal jadwal juga tetap.
+- Beranda di HP merapat sendiri bila teks diperbesar (lihat "Beranda satu layar di HP").
 
 ## Jadwal CPNS
 

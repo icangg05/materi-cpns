@@ -5,6 +5,7 @@ import { Link, useLocation } from 'react-router';
 import { Ikon } from './Ikon.jsx';
 import { useAwal } from '../data.js';
 import { usePwa } from '../lib/pwa.js';
+import { UKURAN_TEKS, aturUkuranTeks, useUkuranTeks } from '../lib/ukuranTeks.js';
 import { useBukaKisi } from './KisiDialog.jsx';
 import { Rangkai } from './Label.jsx';
 import { url, totalSoal } from '../../shared/materi.js';
@@ -86,7 +87,7 @@ function NavBawah({ aktif, onKisi, onDaftar }) {
   const sel = (on) => `min-w-0 shrink-0 basis-11 transition-[flex-grow] max-[359px]:basis-10 ${GERAK} ${on ? 'grow' : 'grow-0'}`;
   const adaAktif = NAV.some((n) => n.id === tampil);
   return (
-    <nav aria-label="Navigasi utama" className={`nav-bawah no-print fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+0.75rem)] z-40 mx-auto max-w-sm p-1.5 max-[359px]:inset-x-2 max-[359px]:p-2 md:hidden ${KACA}`}>
+    <nav aria-label="Navigasi utama" className={`nav-bawah teks-bawaan no-print fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+0.75rem)] z-40 mx-auto max-w-sm p-1.5 max-[359px]:inset-x-2 max-[359px]:p-2 md:hidden ${KACA}`}>
       <ul role="list" className={`flex items-center gap-1.5 max-[359px]:gap-1 ${adaAktif ? '' : 'justify-between'}`}>
         {NAV.map((n) => {
           const on = n.id === tampil;
@@ -132,6 +133,49 @@ function NavBawah({ aktif, onKisi, onDaftar }) {
   );
 }
 
+/**
+ * Pengatur ukuran teks seluruh situs di menu akun: perkecil, nilai sekarang, perbesar (langkah 5%, dari
+ * 50% sampai 150%; 100% = ukuran bawaan). Tersimpan di perangkat ini (lib/ukuranTeks.js). Header dan
+ * panel menu ini tidak ikut berubah ukuran (.teks-bawaan), jadi tombolnya tidak bergeser saat ditekan
+ * berulang dan tetap terbaca di 50%.
+ */
+function PengaturUkuranTeks() {
+  const persen = useUkuranTeks();
+  const refBesar = useRef(null);
+  const { min, maks, langkah, bawaan } = UKURAN_TEKS;
+  // Di batas, tombol tetap bisa difokus (aria-disabled, bukan disabled) supaya fokus papan ketik tidak hilang
+  const tombol = 'grid h-11 w-12 shrink-0 place-items-center text-korpri-800 transition-colors hover:bg-korpri-50 active:bg-korpri-100 aria-disabled:text-slate-400 aria-disabled:hover:bg-transparent aria-disabled:active:bg-transparent focus:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-korpri-400';
+  return (
+    <div role="group" aria-labelledby="label-ukuran-teks" className="mt-4">
+      <div className="flex items-center justify-between gap-2">
+        <p id="label-ukuran-teks" className="font-display text-xs font-semibold uppercase tracking-wide text-slate-600">Ukuran teks</p>
+        {/* Selalu ada di DOM (disembunyikan di 100%): baris tidak berubah tinggi, dan klik pada tombol yang
+            lalu hilang tidak dianggap klik di luar menu */}
+        <button
+          type="button"
+          onClick={() => {
+            aturUkuranTeks(bawaan);
+            refBesar.current?.focus();
+          }}
+          aria-label="Kembalikan ukuran teks ke 100%"
+          className={`-my-1 inline-flex min-h-[32px] items-center rounded-md text-xs font-semibold text-korpri-700 underline-offset-4 hover:underline focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-300 ${persen === bawaan ? 'invisible' : ''}`}
+        >
+          Atur ulang
+        </button>
+      </div>
+      <div className="mt-1.5 flex overflow-hidden rounded-full border border-slate-300 bg-white">
+        <button type="button" onClick={() => aturUkuranTeks(persen - langkah)} aria-disabled={persen <= min} aria-label="Perkecil teks" title="Perkecil teks" className={tombol}>
+          <Ikon n="hurufA" className="h-3.5 w-3.5" />
+        </button>
+        <output className="grid flex-1 place-items-center border-x border-slate-200 font-display text-sm font-bold tabular-nums text-slate-900">{persen}%</output>
+        <button ref={refBesar} type="button" onClick={() => aturUkuranTeks(persen + langkah)} aria-disabled={persen >= maks} aria-label="Perbesar teks" title="Perbesar teks" className={tombol}>
+          <Ikon n="hurufA" className="h-[22px] w-[22px]" />
+        </button>
+      </div>
+    </div>
+  );
+}
+
 /** Menu akun: <details> yang tertutup saat klik di luar, Esc, atau pindah halaman. */
 function MenuAkun({ pengguna }) {
   const [buka, setBuka] = useState(false);
@@ -163,7 +207,8 @@ function MenuAkun({ pengguna }) {
         <span className="hidden text-sm font-semibold text-white lg:block">{pengguna.nama}</span>
         <Ikon n="chevronBawah" className="hidden h-4 w-4 text-korpri-200 lg:block" />
       </summary>
-      <div className="absolute right-0 top-full z-50 mt-3 w-64 rounded-xl border border-slate-200 bg-white p-4 shadow-xl">
+      {/* Di layar pendek (HP mendatar) panel digulir di dalam, tidak terpotong tepi bawah layar */}
+      <div className="absolute right-0 top-full z-50 mt-3 max-h-[calc(100dvh-5.5rem)] w-64 overflow-y-auto overscroll-contain rounded-xl border border-slate-200 bg-white p-4 shadow-xl">
         <p className="font-display text-xs font-semibold uppercase tracking-wide text-slate-600">Masuk sebagai</p>
         <p className="mt-0.5 text-base font-bold text-slate-900">{pengguna.nama}</p>
         <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-600">
@@ -172,14 +217,15 @@ function MenuAkun({ pengguna }) {
         <Link to="/info-login" className="mt-3 inline-flex min-h-[32px] items-center gap-1 text-sm font-semibold text-korpri-700 underline-offset-4 hover:underline focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-300">
           Lihat riwayat masuk <Ikon n="chevron" className="h-4 w-4" />
         </Link>
+        <PengaturUkuranTeks />
         {/* Muncul bila browser bisa memasang situs ini sebagai aplikasi (lib/pwa.js) */}
         {pwa.bisaPasang && (
-          <button type="button" onClick={pwa.pasang} className="mt-3 inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-full border border-korpri-300 bg-korpri-50 px-3 py-2 text-sm font-bold text-korpri-800 hover:bg-korpri-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-300">
+          <button type="button" onClick={pwa.pasang} className="mt-4 inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-full border border-korpri-300 bg-korpri-50 px-3 py-2 text-sm font-bold text-korpri-800 hover:bg-korpri-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-300">
             <Ikon n="unduh" className="h-4 w-4" /> Pasang aplikasi
           </button>
         )}
         {pwa.petunjukIos && (
-          <p className="mt-3 rounded-lg bg-korpri-50 px-3 py-2 text-xs leading-snug text-korpri-800 ring-1 ring-korpri-200">
+          <p className="mt-4 rounded-lg bg-korpri-50 px-3 py-2 text-xs leading-snug text-korpri-800 ring-1 ring-korpri-200">
             Pasang sebagai aplikasi: di Safari, ketuk <strong className="font-bold">Bagikan</strong> lalu <strong className="font-bold">Tambahkan ke Layar Utama</strong>.
           </p>
         )}
@@ -240,12 +286,13 @@ export function Header({ aktif = '', kisiSubtes, kisiTopik = '', onDaftar }) {
     <>
       {/* Pil kaca mengambang seperti bar bawah: setinggi 3.5rem (tombol h-11 + p-1.5), berjarak dari tepi
           layar. Pembungkusnya transparan dan tembus klik; hero batik di bawahnya (.hero-atas) ditarik
-          naik ke belakang pil. Selalu tampil saat digulir. */}
+          naik ke belakang pil. Selalu tampil saat digulir. Tingginya tetap, jadi teksnya (termasuk panel
+          menu akun) tidak ikut ukuran teks pilihan pengguna (.teks-bawaan), sama seperti bar bawah. */}
       <header
         id="site-header"
         ref={refHeader}
         data-lewat-hero={lewatHero ? '' : undefined}
-        className="pointer-events-none sticky top-0 z-40 px-2.5 pt-2 sm:px-4 md:pt-3 lg:px-6"
+        className="teks-bawaan pointer-events-none sticky top-0 z-40 px-2.5 pt-2 sm:px-4 md:pt-3 lg:px-6"
       >
         <div className={`pointer-events-auto mx-auto flex h-14 max-w-[69rem] items-center gap-1.5 p-1.5 ${KACA}`}>
           <Link to="/" className={`mr-auto flex min-w-0 items-center gap-2.5 rounded-full pr-2 ${FOKUS_GELAP}`} aria-label="Materi SKD CPNS 2026 — Beranda">

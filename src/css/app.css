@@ -20,15 +20,43 @@
    - hp-mini   (tinggi < 612px, mis. iPhone SE di Safari): baris keterangan kartu ringkas dan Kisi-Kisi
      disembunyikan
    Di bawah ±545px halaman tetap bisa digulir sedikit; tidak ada isi yang terpotong.
-   Ambang ini diukur pada --skala-teks 0,9: bila skala teks dinaikkan lagi, ambangnya perlu ikut naik. */
-@custom-variant hp-rapat (@media (width < 48rem) and (height < 51.25rem));
+   Ambang ini diukur pada ukuran teks bawaan (--skala-bawaan 0,9, ukuran teks pengguna 100%): bila skala
+   bawaan dinaikkan lagi, ambangnya perlu ikut naik.
+   Selain lewat tinggi layar, tiap tingkat juga bisa dinyalakan lewat data-hp di pembungkus beranda: bila
+   isinya ternyata belum muat (ukuran teks diperbesar di menu akun, atau HP yang sedikit berbeda dari ukuran
+   uji), Beranda.jsx mengukurnya dan menaikkan tingkat satu per satu sampai muat. */
+@custom-variant hp-rapat {
+  @media (width < 48rem) and (height < 51.25rem) {
+    @slot;
+  }
+  &:where([data-hp~="rapat"] *) {
+    @slot;
+  }
+}
 @custom-variant hp-padat {
   @media (width < 26.875rem) and (height < 47.25rem), (26.875rem <= width < 48rem) and (height < 44.375rem) {
     @slot;
   }
+  &:where([data-hp~="padat"] *) {
+    @slot;
+  }
 }
-@custom-variant hp-pendek (@media (width < 48rem) and (height < 42.5rem));
-@custom-variant hp-mini (@media (width < 48rem) and (height < 38.25rem));
+@custom-variant hp-pendek {
+  @media (width < 48rem) and (height < 42.5rem) {
+    @slot;
+  }
+  &:where([data-hp~="pendek"] *) {
+    @slot;
+  }
+}
+@custom-variant hp-mini {
+  @media (width < 48rem) and (height < 38.25rem) {
+    @slot;
+  }
+  &:where([data-hp~="mini"] *) {
+    @slot;
+  }
+}
 
 /* Palet diambil dari seragam PNS: biru batik Korpri, emas lambang Korpri, khaki PDH. */
 @theme {
@@ -125,10 +153,29 @@
   --container-baca: calc(34rem * var(--skala-teks));
 }
 
-/* Pengali semua ukuran teks di skala font (lihat @theme di atas). Ubah angka ini untuk memperbesar atau
-   memperkecil seluruh teks situs sekaligus: 1 = ukuran dasar. */
+/* Pengali semua ukuran teks di skala font (lihat @theme di atas): 1 = ukuran dasar.
+   - --skala-bawaan: ukuran bawaan situs. Ubah angka ini untuk memperbesar atau memperkecil seluruh teks
+     bagi semua orang (ambang hp-* di atas diukur pada angka ini).
+   - --ukuran-teks: pilihan pengguna di menu akun, 0,5–1,5 (1 = bawaan, ditampilkan sebagai 100%). Dipasang
+     di <html> oleh public/assets/js/ukuran-teks.js saat halaman dimuat dan client/lib/ukuranTeks.js saat
+     diubah. */
 :root {
-  --skala-teks: 0.9;
+  --skala-bawaan: 0.9;
+  --skala-teks: calc(var(--skala-bawaan) * var(--ukuran-teks, 1));
+}
+
+/* Bingkai aplikasi tidak ikut ukuran teks pilihan pengguna: header (beserta panel menu akun), bar bawah,
+   dan ubin kode subtes di beranda. Kotaknya bertinggi tetap, jadi teks yang membesar akan meluber; dan
+   pengatur ukuran teks di menu akun tetap terbaca di 50% serta tidak bergeser di bawah jari saat ditekan.
+   Hanya ukuran yang dipakai di sana (xs, sm, base) yang dikembalikan ke bawaan; angka rem-nya sama dengan
+   @theme di atas. */
+.teks-bawaan {
+  --text-xs: calc(0.75rem * var(--skala-bawaan));
+  --text-xs--line-height: calc(1rem * var(--skala-bawaan));
+  --text-sm: calc(0.875rem * var(--skala-bawaan));
+  --text-sm--line-height: calc(1.25rem * var(--skala-bawaan));
+  --text-base: calc(0.9375rem * var(--skala-bawaan));
+  --text-base--line-height: calc(1.5rem * var(--skala-bawaan));
 }
 
 /* Motif batik (kawung sederhana) untuk latar hero, pita subtes, dan halaman masuk */

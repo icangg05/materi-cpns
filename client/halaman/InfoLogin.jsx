@@ -210,8 +210,9 @@ export default function InfoLogin() {
   const tombol = 'inline-flex min-h-10 items-center gap-2 rounded-full bg-emas-300 px-4 py-2 md:min-h-[44px] font-display text-sm font-bold text-korpri-950 shadow-[0_6px_16px_-6px_rgb(0_0_0/0.5)] transition hover:bg-emas-200 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-emas-300/50';
   return (
     <div className="flex min-h-screen flex-col">
-      {/* Header gelap sendiri (bukan Header putih), sama untuk yang sudah maupun belum masuk */}
-      <header>
+      {/* Header gelap sendiri (bukan Header putih), sama untuk yang sudah maupun belum masuk. Tingginya
+          tetap, jadi teksnya tidak ikut ukuran teks pilihan pengguna (.teks-bawaan). */}
+      <header className="teks-bawaan">
         <div className="mx-auto flex h-14 max-w-5xl items-center gap-3 px-4 sm:px-6 md:h-16">
           {masuk ? (
             <Link to="/" className="mr-auto flex items-center gap-2.5 rounded-lg focus:outline-hidden focus-visible:ring-2 focus-visible:ring-emas-300" aria-label="Materi SKD CPNS 2026 — Beranda">

@@ -11,6 +11,8 @@ export const PATH_IKON = {
   // Isi halaman: baris teks berbeda panjang (daftar bagian), beda dengan ikon `daftar` (Daftar Materi)
   isiHalaman: '<path d="M21 5H3"/><path d="M15 12H3"/><path d="M17 19H3"/>',
   tutup: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  // Huruf A: pengatur ukuran teks di menu akun (digambar kecil = perkecil, besar = perbesar)
+  hurufA: '<path d="m5 19 7-14 7 14"/><path d="M7.5 14h9"/>',
   cek: '<path d="m5 12 5 5 9-10"/>',
   ulang: '<path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/>',
   silang: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
