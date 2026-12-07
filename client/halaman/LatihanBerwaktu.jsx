@@ -134,17 +134,23 @@ function Pewaktu({ batas, onHabis }) {
 }
 
 /**
- * Riwayat pengerjaan satu latihan (halaman persiapan): terbaru dulu, paling banyak MAKS_RIWAYAT. Tiap
- * baris berisi waktu selesai, skor (berwarna menurut ambang batas), dan total waktu pengerjaan
- * ("18 menit 25 detik", atau durasinya bila waktu habis); mengetuknya membuka hasil pengerjaan itu, dan tautan di sampingnya
- * langsung ke pembahasannya. Pengerjaan yang soalnya sudah diubah sejak dikerjakan (`utuh` = false)
- * tampil tanpa tautan: jawabannya tidak lagi bisa dipasangkan dengan soal sekarang.
- * Bila daftarnya sempit (HP kecil atau teks diperbesar; batasnya em, jadi ikut ukuran teks pilihan
- * pengguna), tautan pembahasan turun ke bawah barisnya supaya isi baris tidak terjepit.
+ * Riwayat pengerjaan satu latihan (halaman persiapan): terbaru dulu, paling banyak MAKS_RIWAYAT.
+ * Susunan satu kartu (diminta pengguna 2026-12-07): waktu selesai dengan skor di sampingnya (berwarna
+ * menurut ambang batas), lalu di bawahnya hanya durasi pengerjaan dan durasi yang dipilih
+ * ("18 menit 25 detik dari 20 menit"; "Waktu habis · 20 menit" bila waktunya habis), dan tombol
+ * Pembahasan. Mengetuk kartu di luar tombol itu membuka hasil pengerjaannya: tautan hasil direntangkan
+ * ke seluruh kartu (::after), dan tombol Pembahasan berada di atasnya.
+ * Pengerjaan yang soalnya sudah diubah sejak dikerjakan (`utuh` = false) tampil tanpa tautan dan
+ * berlabel "Soal versi lama": jawabannya tidak lagi bisa dipasangkan dengan soal sekarang.
+ * Tata letak ikut lebar daftar (batas em, jadi ikut ukuran teks pilihan pengguna), dan sama untuk
+ * semua kartu pada satu lebar supaya tingginya seragam:
+ * - HP: dua baris, skor dan tombol rata kanan. Di bawah 24em tombol turun ke barisnya sendiri, dan di
+ *   bawah 21em skor juga turun ke bawah waktu;
+ * - mulai 32em: skor tepat di samping waktu, tombol di kanan setinggi kartu (kedua baris melebur ke
+ *   grid kartu lewat `contents`).
  */
 function Riwayat({ subtes, latihan, riwayat }) {
-  // Lebar tetap (em, ikut ukuran teks) supaya garis pemisah kolom sejajar di semua baris
-  const samping = 'flex w-[9.5em] shrink-0 items-center justify-center border-l border-slate-200 px-2 text-center text-sm @max-[22em]:min-h-[44px] @max-[22em]:w-auto @max-[22em]:justify-start @max-[22em]:border-l-0 @max-[22em]:border-t @max-[22em]:border-dashed @max-[22em]:px-4 @max-[22em]:text-left';
+  const aksi = '@min-[32em]:col-start-4 @min-[32em]:row-span-2 @min-[32em]:row-start-1 @min-[32em]:justify-self-end';
   return (
     <section className="mt-6" aria-labelledby="judul-riwayat">
       <h2 id="judul-riwayat" className="text-xl font-extrabold tracking-tight text-korpri-900">Riwayat pengerjaan</h2>
@@ -154,40 +160,53 @@ function Riwayat({ subtes, latihan, riwayat }) {
           const status = statusAmbang(r.skor, ambang);
           const w = WARNA_AMBANG[status];
           const kapan = TEKS_WAKTU.waktu(r.selesai);
-          const isi = (
-            <>
-              <span className="block font-semibold leading-snug text-slate-900">{kapan}</span>
-              <span className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 font-display text-xs font-bold tabular-nums ring-1 ring-inset ${w.pil}`}>
+          return (
+            <li
+              key={r.id}
+              className={`relative px-4 py-3 sm:px-5 @min-[32em]:grid @min-[32em]:grid-cols-[auto_auto_minmax(0,1fr)_auto] @min-[32em]:items-center @min-[32em]:gap-x-3 @min-[32em]:gap-y-1.5 ${r.utuh ? 'transition hover:bg-slate-50' : ''}`}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 @max-[21em]:flex-col @max-[21em]:items-start @min-[32em]:contents">
+                {r.utuh ? (
+                  <Link
+                    to={url.hasilLatihan(subtes.id, latihan.no, r.id)}
+                    className="font-semibold leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-hidden focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-korpri-400"
+                  >
+                    <span className="sr-only">Hasil pengerjaan </span>{kapan}
+                  </Link>
+                ) : (
+                  <span className="font-semibold leading-snug text-slate-900">{kapan}</span>
+                )}
+                <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 font-display text-xs font-bold tabular-nums ring-1 ring-inset @min-[32em]:justify-self-start ${w.pil}`}>
                   <Ikon n={w.ikon} className="h-3.5 w-3.5 shrink-0" />
                   <span><span className="sr-only">Skor </span>{r.skor} dari {r.maks}{status && <span className="sr-only">, {teksAmbang(status, ambang)}</span>}</span>
                 </span>
-                {/* Di bawah 32em waktu selalu di barisnya sendiri, supaya tinggi baris tidak bergantung pada panjang teksnya */}
-                <span className="inline-flex items-center gap-1.5 text-sm tabular-nums text-slate-600 @max-[32em]:basis-full">
-                  <Ikon n="jam" className="h-3.5 w-3.5 shrink-0" />
-                  <span><span className="sr-only">Waktu pengerjaan </span>{r.habis ? `${r.durasi} menit, waktu habis` : waktuTerbaca(r.pakai)}</span>
+              </div>
+              <div className="mt-1.5 flex items-center justify-between gap-x-2 gap-y-2 @max-[24em]:flex-col @max-[24em]:items-start @min-[32em]:contents">
+                {/* Dua bagian yang tidak terpotong di tengah: bila tetap tidak muat, patahnya di antara keduanya */}
+                <span className="min-w-0 text-sm tabular-nums text-slate-600 @min-[32em]:col-span-3">
+                  <span className="sr-only">Durasi pengerjaan </span>
+                  {r.habis ? (
+                    <Rangkai bagian={['Waktu habis', `${r.durasi} menit`]} />
+                  ) : (
+                    <>
+                      <span className="whitespace-nowrap">{waktuTerbaca(r.pakai)}</span>{' '}
+                      <span className="whitespace-nowrap">dari {r.durasi} menit</span>
+                    </>
+                  )}
                 </span>
-              </span>
-            </>
-          );
-          return (
-            <li key={r.id} className="flex items-stretch @max-[22em]:flex-col">
-              {r.utuh ? (
-                <>
-                  <Link to={url.hasilLatihan(subtes.id, latihan.no, r.id)} className="min-w-0 flex-1 px-4 py-3 transition hover:bg-slate-50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-korpri-400 sm:px-5">
-                    <span className="sr-only">Hasil pengerjaan </span>
-                    {isi}
-                  </Link>
-                  <Link to={url.pembahasan(subtes.id, latihan.no, r.id)} aria-label={`Pembahasan pengerjaan ${kapan}`} className={`${samping} font-display font-bold text-korpri-700 transition hover:bg-korpri-50 hover:text-korpri-900 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-korpri-400`}>
+                {r.utuh ? (
+                  // after: memperluas bidang sentuh ke ±44px tanpa membesarkan tombolnya
+                  <Link
+                    to={url.pembahasan(subtes.id, latihan.no, r.id)}
+                    aria-label={`Pembahasan pengerjaan ${kapan}`}
+                    className={`${aksi} relative z-10 inline-flex shrink-0 items-center rounded-full border border-korpri-300 bg-korpri-50 px-2.5 py-1.5 font-display text-xs font-bold text-korpri-800 transition after:absolute after:-inset-x-2 after:-inset-y-2.5 hover:border-korpri-400 hover:bg-korpri-100 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-200 @min-[32em]:px-4 @min-[32em]:py-2 @min-[32em]:text-sm`}
+                  >
                     Pembahasan
                   </Link>
-                </>
-              ) : (
-                <>
-                  <div className="min-w-0 flex-1 px-4 py-3 sm:px-5">{isi}</div>
-                  <p className={`${samping} text-slate-600`}>Soal versi lama</p>
-                </>
-              )}
+                ) : (
+                  <span className={`${aksi} inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-slate-200 bg-slate-100 px-2.5 py-1.5 font-display text-xs font-bold text-slate-700`}>Soal versi lama</span>
+                )}
+              </div>
             </li>
           );
         })}
