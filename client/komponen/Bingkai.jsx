@@ -377,7 +377,10 @@ export function PitaJudul({ judul, ket }) {
  * - Ringkasan (jejak kosong): satu blok identitas: nama subtes sebagai h1 halaman, jumlah soal & poin,
  *   dan deskripsi (sm+), tanpa lencana singkatan (TWK/TIU/TKP). Di HP breadcrumb disembunyikan (logo &
  *   bar bawah sudah ke beranda), supaya poin kisi-kisi pertama cepat terlihat.
- * - Subbab & referensi: satu baris breadcrumb, supaya layar pertama di HP langsung berisi materi.
+ * - Halaman lain: satu baris breadcrumb, supaya layar pertama di HP langsung berisi isinya. Di HP
+ *   remah terakhir (halaman ini sendiri) disembunyikan bila jejaknya lebih dari satu, karena sudah
+ *   menjadi h1; halaman yang jejaknya satu saja (Mini Tryout, Referensi) tetap menampilkannya, supaya
+ *   terbaca "TWK › Mini Tryout", bukan "TWK" saja.
  * Tombol Kisi-Kisi sengaja tidak ada di sini: di md+ ada di header (langsung membuka poin yang sedang
  * dibaca); di HP kisi-kisi dibuka dari kartu beranda dan chip kisi-kisi di halaman subbab.
  * @param {object} p
@@ -394,8 +397,9 @@ export function Pita({ subtes, jejak = [] }) {
         {crumbs.map((c, i) => {
           const last = i === crumbs.length - 1;
           // Di pita ringkas (HP), "Beranda" disembunyikan agar jejak muat satu baris (logo tetap ke beranda),
-          // dan judul subbab hanya untuk pembaca layar karena sudah menjadi h1 tepat di bawahnya
-          const sembunyi = ringkas && i === 0 ? 'hidden sm:flex' : ringkas && last ? 'sr-only sm:not-sr-only sm:flex' : 'flex';
+          // dan judul halaman di ujung jejak yang panjang (mis. judul subbab) hanya untuk pembaca layar
+          // karena sudah menjadi h1 tepat di bawahnya
+          const sembunyi = ringkas && i === 0 ? 'hidden sm:flex' : ringkas && last && jejak.length > 1 ? 'sr-only sm:not-sr-only sm:flex' : 'flex';
           const pemisah = i && !(ringkas && i === 1) ? chev : i ? <span className="hidden sm:inline">{chev}</span> : null;
           return (
             <li key={i} className={`${sembunyi} items-center gap-1.5`}>

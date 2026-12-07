@@ -6,22 +6,25 @@
 //    tanda ragu-ragu, peta nomor soal. Waktu habis → jawaban dikumpulkan otomatis. Selama tahap ini
 //    memuat ulang/menutup tab memunculkan peringatan browser, dan pindah halaman di dalam aplikasi
 //    (tombol Kembali, tautan) meminta konfirmasi, karena jawaban yang sedang dikerjakan tidak disimpan.
-// 3. Hasil: total skor (hijau bila mencapai ambang batas subtes, merah bila di bawahnya), jumlah
-//    benar/salah/tidak dijawab, rincian per poin kisi-kisi, tautan pembahasan.
-// Hasil yang sudah selesai disimpan di sessionStorage (lib/penyimpanan.js), jadi tetap ada saat dimuat
-// ulang atau kembali dari halaman pembahasan.
+// 3. Hasil (?hasil=<id>): total skor (hijau bila mencapai ambang batas subtes, merah bila di bawahnya),
+//    jumlah benar/salah/tidak dijawab, rincian per poin kisi-kisi, tautan pembahasan.
+// Tiap pengerjaan yang selesai masuk riwayat di perangkat ini (lib/penyimpanan.js, 5 terakhir per
+// latihan). Halaman persiapan menampilkan riwayat itu; tiap entri membuka hasilnya (?hasil=<id>) dan
+// pembahasannya, jadi keduanya tetap ada setelah halaman dimuat ulang atau aplikasi ditutup. Entri
+// yang soalnya sudah diubah sejak dikerjakan hanya menampilkan ringkasannya (riwayatCocok di Ujian.jsx).
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Link, Navigate, useBlocker, useLoaderData, useLocation, useParams } from 'react-router';
+import { Link, Navigate, useBlocker, useLoaderData, useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
 import { Ikon } from '../komponen/Ikon.jsx';
 import { Header, Footer, Pita, LewatiKonten } from '../komponen/Bingkai.jsx';
 import { Dialog, useDialog } from '../komponen/Dialog.jsx';
 import { Rangkai } from '../komponen/Label.jsx';
-import { TOMBOL, IsiSoal, PilihanJawaban, PetaSoal, AlokasiWaktu, ringkasAlokasi, RekapJawaban, RincianTopik, WARNA_AMBANG, teksAmbang } from '../komponen/Ujian.jsx';
+import { TOMBOL, IsiSoal, PilihanJawaban, PetaSoal, AlokasiWaktu, ringkasAlokasi, RekapJawaban, RincianTopik, WARNA_AMBANG, teksAmbang, riwayatCocok } from '../komponen/Ujian.jsx';
 import { useAwal } from '../data.js';
 import { useJudul, SITUS } from '../lib/halaman.js';
-import { bacaHasilLatihan, tulisHasilLatihan, kurangiGerak } from '../lib/penyimpanan.js';
+import { tambahRiwayatLatihan, MAKS_RIWAYAT, kurangiGerak } from '../lib/penyimpanan.js';
+import { TEKS_WAKTU } from '../lib/waktu.js';
 import { url } from '../../shared/materi.js';
-import { NILAI_BENAR, pilihanDurasi, rekapHasil, ambangLatihan, statusAmbang, formatWaktu, waktuTerbaca } from '../../shared/latihan.js';
+import { NILAI_BENAR, pilihanDurasi, rekapHasil, ambangLatihan, statusAmbang, sidikSoal, formatWaktu, waktuTerbaca } from '../../shared/latihan.js';
 
 /** Tautan teks ke daftar latihan (atas dan bawah halaman persiapan, bawah halaman hasil). */
 const TAUTAN_DAFTAR = 'inline-flex min-h-[44px] items-center gap-1.5 rounded-full text-sm font-bold text-korpri-700 underline-offset-4 hover:text-korpri-900 hover:underline focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400';
@@ -124,8 +127,78 @@ function Pewaktu({ batas, onHabis }) {
   );
 }
 
+/**
+ * Riwayat pengerjaan satu latihan (halaman persiapan): terbaru dulu, paling banyak MAKS_RIWAYAT. Tiap
+ * baris berisi waktu selesai, skor (berwarna menurut ambang batas), dan lama pengerjaan (sama dengan
+ * durasinya bila waktu habis); mengetuknya membuka hasil pengerjaan itu, dan tautan di sampingnya
+ * langsung ke pembahasannya. Pengerjaan yang soalnya sudah diubah sejak dikerjakan (`utuh` = false)
+ * tampil tanpa tautan: jawabannya tidak lagi bisa dipasangkan dengan soal sekarang.
+ * Bila daftarnya sempit (HP kecil atau teks diperbesar; batasnya em, jadi ikut ukuran teks pilihan
+ * pengguna), tautan pembahasan turun ke bawah barisnya supaya isi baris tidak terjepit.
+ */
+function Riwayat({ subtes, latihan, riwayat }) {
+  // Lebar tetap (em, ikut ukuran teks) supaya garis pemisah kolom sejajar di semua baris
+  const samping = 'flex w-[9.5em] shrink-0 items-center justify-center border-l border-slate-200 px-2 text-center text-sm @max-[22em]:min-h-[44px] @max-[22em]:w-auto @max-[22em]:justify-start @max-[22em]:border-l-0 @max-[22em]:border-t @max-[22em]:border-dashed @max-[22em]:px-4 @max-[22em]:text-left';
+  return (
+    <section className="mt-6" aria-labelledby="judul-riwayat">
+      <h2 id="judul-riwayat" className="text-xl font-extrabold tracking-tight text-korpri-900">Riwayat pengerjaan</h2>
+      <ol role="list" className="@container mt-3 divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+        {riwayat.map((r) => {
+          const ambang = ambangLatihan(subtes, r.maks);
+          const status = statusAmbang(r.skor, ambang);
+          const w = WARNA_AMBANG[status];
+          const kapan = TEKS_WAKTU.waktu(r.selesai);
+          const isi = (
+            <>
+              <span className="block font-semibold leading-snug text-slate-900">{kapan}</span>
+              <span className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 font-display text-xs font-bold tabular-nums ring-1 ring-inset ${w.pil}`}>
+                  <Ikon n={w.ikon} className="h-3.5 w-3.5 shrink-0" />
+                  <span><span className="sr-only">Skor </span>{r.skor} dari {r.maks}{status && <span className="sr-only">, {teksAmbang(status, ambang)}</span>}</span>
+                </span>
+                <span className="inline-flex items-center gap-1 text-sm tabular-nums text-slate-600">
+                  <Ikon n="jam" className="h-3.5 w-3.5 shrink-0" />
+                  <span className="sr-only">{r.habis ? `Waktu ${r.durasi} menit habis` : `Selesai dalam ${waktuTerbaca(r.pakai)}`}</span>
+                  <span aria-hidden="true">{formatWaktu(r.pakai)}</span>
+                </span>
+              </span>
+            </>
+          );
+          return (
+            <li key={r.id} className="flex items-stretch @max-[22em]:flex-col">
+              {r.utuh ? (
+                <>
+                  <Link to={url.hasilLatihan(subtes.id, latihan.no, r.id)} className="min-w-0 flex-1 px-4 py-3 transition hover:bg-slate-50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-korpri-400 sm:px-5">
+                    <span className="sr-only">Hasil pengerjaan </span>
+                    {isi}
+                  </Link>
+                  <Link to={url.pembahasan(subtes.id, latihan.no, r.id)} aria-label={`Pembahasan pengerjaan ${kapan}`} className={`${samping} font-display font-bold text-korpri-700 transition hover:bg-korpri-50 hover:text-korpri-900 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-korpri-400`}>
+                    Pembahasan
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <div className="min-w-0 flex-1 px-4 py-3 sm:px-5">{isi}</div>
+                  <p className={`${samping} text-slate-600`}>Soal versi lama</p>
+                </>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+      <p className="mt-2 max-w-baca text-sm text-slate-600">
+        Tersimpan di perangkat ini, paling banyak {MAKS_RIWAYAT} pengerjaan terakhir.
+        {riwayat.some((r) => !r.utuh) && ' Soal latihan ini sudah diperbarui sejak pengerjaan bertanda "Soal versi lama", jadi rincian dan pembahasannya tidak bisa dibuka lagi.'}
+      </p>
+    </section>
+  );
+}
+
 function Sesi({ subtes, latihan }) {
-  const { kisi } = useAwal();
+  const { kisi, pengguna } = useAwal();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [params] = useSearchParams();
   const soal = latihan.soal;
   const n = soal.length;
   const nama = `${latihan.judul} ${subtes.kode}`;
@@ -135,9 +208,17 @@ function Sesi({ subtes, latihan }) {
     return p.length ? p : [Math.max(1, n)];
   }, [subtes.waktu, n]);
 
-  const [tersimpan, setTersimpan] = useState(() => bacaHasilLatihan(subtes.id, latihan.no, n));
-  const [fase, setFase] = useState(tersimpan ? 'hasil' : 'siap'); // 'siap' | 'ujian' | 'hasil'
-  const [durasi, setDurasi] = useState(() => (tersimpan && pilihan.includes(tersimpan.durasi) ? tersimpan.durasi : pilihan[0]));
+  const [riwayat, setRiwayat] = useState(() => riwayatCocok(pengguna.nama, subtes, latihan));
+  const [ujian, setUjian] = useState(false);
+  // Pengerjaan yang baru selesai: hasilnya tampil saat itu juga, tanpa menunggu alamatnya (?hasil=<id>)
+  // menyusul. Begitu alamat berganti (ke mana pun), alamatlah yang menentukan lagi.
+  const [idBaru, setIdBaru] = useState('');
+  useEffect(() => setIdBaru(''), [location.key]);
+  const idAlamat = params.get('hasil') || '';
+  const dilihat = ujian ? null : riwayat.find((r) => r.utuh && r.id === (idBaru || idAlamat)) || null;
+  const fase = ujian ? 'ujian' : dilihat ? 'hasil' : 'siap';
+  // Durasi awal: yang dipakai di pengerjaan terakhir
+  const [durasi, setDurasi] = useState(() => (riwayat[0] && pilihan.includes(riwayat[0].durasi) ? riwayat[0].durasi : pilihan[0]));
   const [jawab, setJawab] = useState(() => soal.map(() => ''));
   const [ragu, setRagu] = useState(() => soal.map(() => false));
   const [aktif, setAktif] = useState(0);
@@ -171,13 +252,14 @@ function Sesi({ subtes, latihan }) {
     else blocker.reset();
   }, [blocker]);
 
-  // ---- Pindah tahap / pindah soal: mulai dari atas, fokus ke judulnya ----
-  const tahapPertama = useRef(true);
+  // ---- Masuk/keluar mode ujian, pindah soal: mulai dari atas, fokus ke judulnya ----
+  // Persiapan ↔ hasil berpindah lewat alamat, jadi gulir dan fokusnya diurus PengelolaGulir
+  // (termasuk memulihkan posisi saat Kembali).
+  const faseLalu = useRef(fase);
   useLayoutEffect(() => {
-    if (tahapPertama.current) {
-      tahapPertama.current = false;
-      return;
-    }
+    const lalu = faseLalu.current;
+    faseLalu.current = fase;
+    if (lalu === fase || (lalu !== 'ujian' && fase !== 'ujian')) return;
     window.scrollTo({ top: 0, behavior: 'instant' });
     document.querySelector('[data-fokus-tahap]')?.focus({ preventScroll: true });
   }, [fase]);
@@ -197,7 +279,7 @@ function Sesi({ subtes, latihan }) {
     setAktif(0);
     const kiniMs = Date.now();
     waktu.current = { mulai: kiniMs, batas: kiniMs + durasi * 60 * 1000 };
-    setFase('ujian');
+    setUjian(true);
   }
 
   function selesaikan(habis) {
@@ -205,12 +287,13 @@ function Sesi({ subtes, latihan }) {
     const total = durasi * 60;
     const pakai = habis ? total : Math.min(total, Math.max(0, Math.round((Date.now() - waktu.current.mulai) / 1000)));
     const rekap = rekapHasil(soal, j);
-    const hasil = { durasi, jawab: j, ragu: r, pakai, habis, skor: rekap.skor, maks: rekap.maks };
-    tulisHasilLatihan(subtes.id, latihan.no, hasil);
-    setTersimpan(hasil);
-    // Dialog konfirmasi yang masih terbuka: buang entri riwayatnya
-    if (tutupDlg.current.terbuka) tutupDlg.current.tutup();
-    setFase('hasil');
+    const idEntri = tambahRiwayatLatihan(pengguna.nama, subtes.id, latihan.no, { durasi, pakai, habis, skor: rekap.skor, maks: rekap.maks, sidik: soal.map(sidikSoal), jawab: j, ragu: r });
+    setRiwayat(riwayatCocok(pengguna.nama, subtes, latihan));
+    setIdBaru(idEntri);
+    setUjian(false);
+    // Alamat hasil: menggantikan entri dialog konfirmasi bila masih terbuka; bila tidak (waktu habis),
+    // menjadi entri baru. Dua-duanya berakhir sama: Kembali dari hasil → halaman persiapan latihan ini.
+    navigate(url.hasilLatihan(subtes.id, latihan.no, idEntri), { replace: tutupDlg.current.terbuka });
   }
 
   const tampilkan = (ke) => {
@@ -347,10 +430,15 @@ function Sesi({ subtes, latihan }) {
     );
   }
 
+  // Alamat menunjuk pengerjaan yang tidak bisa dibuka: sudah terbuang dari riwayat, dari perangkat
+  // lain, atau soalnya sudah diubah sejak dikerjakan
+  if (idAlamat && !dilihat) return <Navigate replace to={url.latihanNo(subtes.id, latihan.no)} />;
+
   const jejak = [{ label: 'Mini Tryout', href: url.latihan(subtes.id) }, { label: latihan.judul }];
 
   // =============== Tahap hasil ===============
-  if (fase === 'hasil' && tersimpan) {
+  if (dilihat) {
+    const tersimpan = dilihat;
     const rekap = rekapHasil(soal, tersimpan.jawab);
     const tkp = soal.some((q) => q.skor);
     // Ambang batas subtes (disesuaikan dengan nilai maksimal latihan ini): hijau bila tercapai, merah bila tidak
@@ -358,9 +446,12 @@ function Sesi({ subtes, latihan }) {
     const status = statusAmbang(rekap.skor, ambang);
     const warna = WARNA_AMBANG[status];
     return (
-      <BingkaiLatihan subtes={subtes} jejak={jejak}>
+      <BingkaiLatihan subtes={subtes} jejak={[jejak[0], { label: latihan.judul, href: url.latihanNo(subtes.id, latihan.no) }, { label: 'Hasil' }]}>
         <h1 tabIndex={-1} data-fokus-tahap className="text-2xl font-extrabold leading-tight tracking-tight text-korpri-900 focus:outline-hidden sm:text-4xl">Hasil {nama}</h1>
-        <p className="mt-2 text-slate-700">
+        <p className="mt-2 flex items-center gap-1.5 text-sm font-semibold text-slate-600">
+          <Ikon n="jam" className="h-4 w-4 shrink-0" /> <span><span className="sr-only">Dikerjakan </span>{TEKS_WAKTU.waktu(tersimpan.selesai)}</span>
+        </p>
+        <p className="mt-1 text-slate-700">
           {tersimpan.habis
             ? `Waktu ${tersimpan.durasi} menit habis, jadi jawabanmu dikumpulkan otomatis.`
             : `Selesai dalam ${waktuTerbaca(tersimpan.pakai)} dari ${tersimpan.durasi} menit yang dipilih.`}
@@ -400,12 +491,13 @@ function Sesi({ subtes, latihan }) {
         )}
 
         <div className="mt-8 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
-          <Link to={url.pembahasan(subtes.id, latihan.no)} className={`${TOMBOL.besar} ${TOMBOL.utama}`}>
+          <Link to={url.pembahasan(subtes.id, latihan.no, tersimpan.id)} className={`${TOMBOL.besar} ${TOMBOL.utama}`}>
             Lihat pembahasan <Ikon n="panahKanan" className="h-4 w-4 shrink-0" />
           </Link>
-          <button type="button" onClick={() => setFase('siap')} className={`${TOMBOL.besar} ${TOMBOL.garis}`}>
+          {/* Ke halaman persiapan: pilih durasi lagi, riwayat pengerjaan ada di sana */}
+          <Link to={url.latihanNo(subtes.id, latihan.no)} className={`${TOMBOL.besar} ${TOMBOL.garis}`}>
             <Ikon n="ulang" className="h-4 w-4 shrink-0" /> Ulangi latihan
-          </button>
+          </Link>
           <Link to={url.latihan(subtes.id)} className={`${TAUTAN_DAFTAR} justify-center px-3`}>
             Latihan lain
           </Link>
@@ -426,8 +518,6 @@ function Sesi({ subtes, latihan }) {
     document.getElementById(`durasi-${m}`)?.focus();
   };
   const alokasi = ringkasAlokasi(kisi);
-  const ambangLalu = tersimpan ? ambangLatihan(subtes, tersimpan.maks) : 0;
-  const statusLalu = tersimpan ? statusAmbang(tersimpan.skor, ambangLalu) : '';
   return (
     <BingkaiLatihan subtes={subtes} jejak={jejak}>
       <Link to={url.latihan(subtes.id)} className={`${TAUTAN_DAFTAR} -mt-2 mb-2 pr-2`}>
@@ -439,16 +529,7 @@ function Sesi({ subtes, latihan }) {
       </p>
       {latihan.sumber && <p className="mt-1 max-w-baca text-sm leading-relaxed text-slate-600">{latihan.sumber}</p>}
 
-      {tersimpan && (
-        <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm text-slate-700 shadow-xs">
-          <span className="min-w-0 flex-1">
-            Skor terakhir{' '}
-            <strong className={`font-display text-base font-extrabold tabular-nums ${WARNA_AMBANG[statusLalu].teks}`}>{tersimpan.skor}</strong> dari {tersimpan.maks}
-            {statusLalu && <>, {teksAmbang(statusLalu, ambangLalu)}</>}.
-          </span>
-          <button type="button" onClick={() => setFase('hasil')} className="inline-flex min-h-[44px] items-center font-bold text-korpri-700 underline underline-offset-4 hover:text-korpri-900 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400">Lihat hasil</button>
-        </p>
-      )}
+      {riwayat.length > 0 && <Riwayat subtes={subtes} latihan={latihan} riwayat={riwayat} />}
 
       <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6" aria-labelledby="judul-durasi">
         <h2 id="judul-durasi" className="text-xl font-extrabold tracking-tight text-korpri-900">Pilih durasi</h2>

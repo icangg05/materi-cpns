@@ -1,6 +1,6 @@
-// Mini Tryout satu subtes (/subtes/:id/latihan): cukup daftar latihan yang tersedia (Latihan 1, 2, 3,
-// dan seterusnya, satu per file materi/latihan/<subtes>-<nomor>.json). Keterangan manajemen waktu
-// tampil di halaman latihannya (LatihanBerwaktu.jsx), jadi tidak diulang di sini. Subtes yang belum
+// Mini Tryout satu subtes (/subtes/:id/latihan): keterangan singkat dan daftar latihan yang tersedia
+// (Latihan 1, 2, 3, dan seterusnya, satu per file materi/latihan/<subtes>-<nomor>.json). Keterangan
+// manajemen waktu tampil di halaman latihannya (LatihanBerwaktu.jsx), jadi tidak diulang di sini. Subtes yang belum
 // punya latihan menampilkan "Segera hadir" dan tautan ke subtes yang sudah ada latihannya.
 import { Link } from 'react-router';
 import { Ikon } from '../komponen/Ikon.jsx';
@@ -21,7 +21,10 @@ export default function DaftarLatihan() {
 
   return (
     <>
-      <h1 id="judul-tryout" tabIndex={-1} className="mb-5 text-2xl font-extrabold leading-tight tracking-tight text-korpri-900 focus:outline-hidden sm:text-4xl">Mini Tryout {subtes.kode}</h1>
+      <h1 id="judul-tryout" tabIndex={-1} className="text-2xl font-extrabold leading-tight tracking-tight text-korpri-900 focus:outline-hidden sm:text-4xl">Mini Tryout {subtes.kode}</h1>
+      <p className="mb-5 mt-2 max-w-baca text-slate-700">
+        Latihan {subtes.kode} berwaktu yang dinilai seperti SKD. Skor dan pembahasannya tampil begitu latihan selesai.
+      </p>
       {daftar.length ? (
         <DaftarLatihanSubtes subtes={subtes} daftar={daftar} label={`Latihan ${subtes.kode} yang tersedia`} />
       ) : (

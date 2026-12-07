@@ -70,8 +70,8 @@ Semua alamat di bawah (kecuali `/masuk`) menyajikan kerangka HTML yang sama (`vi
 | `/subtes/twk/<bab>/<subbab>` | Materi + latihan soal satu subbab |
 | `/tryout` | Mini Tryout: semua latihan berwaktu, dikelompokkan per subtes, beserta skor terakhirnya |
 | `/subtes/twk/latihan` | Mini Tryout TWK: daftar latihan berwaktu subtes itu (Latihan 1, 2, …) |
-| `/subtes/twk/latihan/<nomor>` | Satu latihan berwaktu: pilih durasi → konfirmasi → mode ujian → hasil |
-| `/subtes/twk/latihan/<nomor>/pembahasan` | Kunci dan pembahasan tiap soal latihan itu |
+| `/subtes/twk/latihan/<nomor>` | Satu latihan berwaktu: riwayat pengerjaan, pilih durasi → konfirmasi → mode ujian. `?hasil=<id>` = hasil satu pengerjaan |
+| `/subtes/twk/latihan/<nomor>/pembahasan` | Kunci dan pembahasan tiap soal latihan itu (`?hasil=<id>` = dengan jawaban pengerjaan itu; tanpa itu pengerjaan terbaru) |
 | `/masuk` | Halaman masuk (`?lanjut=` = alamat tujuan setelah masuk) |
 | `/info-login` | Riwayat masuk semua akun (bisa dibuka tanpa masuk) |
 
@@ -114,8 +114,8 @@ client/                  Aplikasi React (SPA), dibuild Vite ke public/assets/spa
 ├── komponen/            Header/footer/pita, daftar materi, modal kisi-kisi & jadwal, blok materi,
 │                        latihan soal, bagian bersama latihan berwaktu (Ujian), panel Isi halaman,
 │                        pengelola posisi gulir
-└── lib/                 Format teks & judul, jadwal, tautan referensi, sesi, PWA, sessionStorage,
-                         ukuran teks pilihan pengguna
+└── lib/                 Format teks & judul, jadwal, tautan referensi, sesi, PWA, penyimpanan browser
+                         (termasuk riwayat Mini Tryout), ukuran teks pilihan pengguna
 shared/                  Dipakai server dan React: ikon SVG, struktur kisi-kisi & statistik materi, pola URL,
                          penilaian, ambang batas & pilihan durasi latihan berwaktu
 server/
@@ -202,32 +202,44 @@ Daftar bagian halaman subbab (judul materi, Referensi Materi, Latihan Soal) tida
 
 ## Mini Tryout (latihan berwaktu)
 
-Di layar, latihan berwaktu bernama **Mini Tryout**. Daftarnya ada di dua tempat, dan keduanya hanya berisi daftar latihan (nomor, judul, jumlah soal, pilihan durasi, skor terakhir), tanpa penjelasan lain:
+Di layar, latihan berwaktu bernama **Mini Tryout**. Daftarnya ada di dua tempat. Keduanya berisi daftar latihan (nomor, judul, jumlah soal, pilihan durasi, skor terakhir) dan satu keterangan singkat saja; tidak ada penjelasan warna skor atau manajemen waktu di sini:
 
-- `/tryout` (`client/halaman/MiniTryout.jsx`): semua subtes dalam satu halaman, dibuka dari menu **Tryout** di bar bawah dan header.
-- `/subtes/<id>/latihan` (`client/halaman/DaftarLatihan.jsx`): "Mini Tryout TWK/TIU/TKP", dibuka dari kartu bernama sama di ringkasan subtes atau menu **Mini Tryout** di daftar materi.
+- `/tryout` (`client/halaman/MiniTryout.jsx`): semua subtes dalam satu halaman, dibuka dari menu **Tryout** di bar bawah dan header. Keterangannya ada di pita judul.
+- `/subtes/<id>/latihan` (`client/halaman/DaftarLatihan.jsx`): "Mini Tryout TWK/TIU/TKP", dibuka dari kartu bernama sama di ringkasan subtes atau menu **Mini Tryout** di daftar materi. Keterangannya satu kalimat di bawah judul, dan breadcrumb-nya "TWK › Mini Tryout" (juga di HP; lihat `Pita` di `client/komponen/Bingkai.jsx`).
 
 Subtes yang belum punya latihan menampilkan "Segera hadir". Barisnya dipakai bersama (`DaftarLatihanSubtes` di `client/komponen/Ujian.jsx`). Alur satu latihan ada di `client/halaman/LatihanBerwaktu.jsx`:
 
-1. **Persiapan.** Di atas dan di bawah ada tautan **Kembali ke daftar latihan**. Pilih durasi, baca aturannya, lalu tekan **Mulai latihan**; modal konfirmasi menyebut jumlah soal dan durasi, dan waktu baru berjalan setelah **Mulai sekarang**. Pilihan durasi adalah tiap menit dari `waktu.ideal` sampai `waktu.maks` subtes itu di `materi/kisi-kisi.json`: TWK 20–25, TIU 45–50, TKP 30–35 menit. Manajemen waktu yang disarankan (TWK 20 menit, TIU 45 menit, TKP 30 menit, dan sisa 5 menit dari `waktu.cek` untuk mengecek soal, total 100 menit) hanya tampil di halaman ini, tidak di daftar.
+1. **Persiapan.** Di atas dan di bawah ada tautan **Kembali ke daftar latihan**. Bila latihan ini pernah dikerjakan, **Riwayat pengerjaan** tampil di bawah judul (lihat **Riwayat pengerjaan**). Pilih durasi, baca aturannya, lalu tekan **Mulai latihan**; modal konfirmasi menyebut jumlah soal dan durasi, dan waktu baru berjalan setelah **Mulai sekarang**. Pilihan durasi adalah tiap menit dari `waktu.ideal` sampai `waktu.maks` subtes itu di `materi/kisi-kisi.json`: TWK 20–25, TIU 45–50, TKP 30–35 menit. Manajemen waktu yang disarankan (TWK 20 menit, TIU 45 menit, TKP 30 menit, dan sisa 5 menit dari `waktu.cek` untuk mengecek soal, total 100 menit) hanya tampil di halaman ini, tidak di daftar.
 2. **Mode ujian.** Header dan menu situs disembunyikan. Di atas ada hitung mundur (kuning saat sisa 5 menit, merah saat sisa 1 menit; keduanya diumumkan ke pembaca layar), lalu satu soal per layar dengan tombol Sebelumnya/Berikutnya, tanda **Ragu-ragu**, dan peta nomor soal. Jawaban bisa diubah sampai latihan diselesaikan, dan mengetuk pilihan yang sama membatalkannya. Saat waktu habis, jawaban dikumpulkan otomatis.
-3. **Hasil.** Total skor, jumlah soal benar, salah, dan tidak dijawab, serta rincian per poin kisi-kisi. Skor berwarna hijau bila mencapai ambang batas dan merah bila di bawahnya (lihat **Ambang batas**).
-4. **Pembahasan** (`/subtes/<id>/latihan/<nomor>/pembahasan`, `client/halaman/PembahasanLatihan.jsx`). Tiap soal tampil dengan pilihanmu, kuncinya, dan pembahasannya, dan bisa disaring: Salah, Tidak dijawab, Benar. Bila latihan belum dikerjakan, halaman ini menawarkan mengerjakan dulu atau langsung melihat pembahasan.
+3. **Hasil** (`?hasil=<id>` di alamat latihan). Waktu pengerjaan, total skor, jumlah soal benar, salah, dan tidak dijawab, serta rincian per poin kisi-kisi. Skor berwarna hijau bila mencapai ambang batas dan merah bila di bawahnya (lihat **Ambang batas**). **Ulangi latihan** kembali ke halaman persiapan.
+4. **Pembahasan** (`/subtes/<id>/latihan/<nomor>/pembahasan?hasil=<id>`, `client/halaman/PembahasanLatihan.jsx`). Tiap soal tampil dengan pilihanmu di pengerjaan itu, kuncinya, dan pembahasannya, dan bisa disaring: Salah, Tidak dijawab, Benar. Tanpa `?hasil` dipakai pengerjaan terbaru. Bila latihan belum pernah dikerjakan, halaman ini menawarkan mengerjakan dulu atau langsung melihat pembahasan.
 
 Selama mode ujian, jawaban hanya ada di memori halaman. Karena itu ada dua peringatan:
 
 - Memuat ulang atau menutup tab memunculkan konfirmasi bawaan browser (`beforeunload`). Teksnya ditentukan browser dan tidak bisa diganti, dan sebagian browser HP (terutama Safari di iPhone) tidak menampilkannya.
 - Pindah halaman di dalam aplikasi, termasuk tombol Kembali, memunculkan `confirm` yang menyebut jawaban akan hilang (`useBlocker` React Router).
 
-Hasil pengerjaan yang sudah selesai disimpan di sessionStorage (`cpns2026.latihan`, satu hasil per latihan), jadi halaman hasil, pembahasan, dan label "Skor terakhir" di daftar tetap ada saat dimuat ulang dan hilang saat tab ditutup (halaman tidak lagi menuliskan hal ini). Tidak ada riwayat nilai. Penilaian dilakukan di browser (`shared/latihan.js`): soal ber-`jawaban` bernilai 5 bila benar dan 0 bila salah atau kosong; soal ber-`skor` (TKP) memakai nilai opsi yang dipilih.
+Penilaian dilakukan di browser (`shared/latihan.js`): soal ber-`jawaban` bernilai 5 bila benar dan 0 bila salah atau kosong; soal ber-`skor` (TKP) memakai nilai opsi yang dipilih.
 
 Bilah tindakan ujian dan baris Sebelumnya/Berikutnya di pembahasan menyembunyikan label yang tidak muat lewat container query berbatas `em` (mis. `@max-[max(26.6em,21rem)]:sr-only`), bukan lewat lebar layar. Jadi tata letaknya ikut ukuran teks pilihan pengguna (50%–150%), dan sudah diuji dari lebar 320px.
+
+### Riwayat pengerjaan
+
+Tiap pengerjaan yang selesai dicatat di localStorage perangkat itu (`cpns2026.riwayatLatihan`, lewat `client/lib/penyimpanan.js`), paling banyak **5 pengerjaan terakhir per latihan** (`MAKS_RIWAYAT`); pengerjaan keenam membuang yang tertua. Tiap entri menyimpan ringkasannya (waktu selesai, durasi, lama pengerjaan, skor) dan seluruh jawabannya, jadi hasil dan pembahasan tiap pengerjaan bisa dibuka lagi setelah halaman dimuat ulang atau aplikasi ditutup.
+
+- **Halaman persiapan** menampilkan daftarnya, terbaru dulu: waktu selesai, skor berwarna menurut ambang batas, dan lama pengerjaan. Mengetuk baris membuka hasil pengerjaan itu (`?hasil=<id>`); tautan **Pembahasan** di sampingnya langsung ke pembahasannya. Di daftar yang sempit (HP kecil atau teks diperbesar) tautan itu turun ke bawah barisnya.
+- **Label "Skor terakhir"** di kedua daftar latihan memakai pengerjaan terbaru.
+- `id` entri adalah waktu selesainya (basis 36). Alamat ber-`?hasil` yang entrinya sudah terbuang dialihkan ke alamat tanpa `?hasil`.
+- Setelah latihan selesai, alamat berganti ke `?hasil=<id>` sebagai entri riwayat browser di atas halaman persiapan, jadi tombol Kembali dari hasil membuka halaman persiapan (bukan mode ujian).
+- Riwayat **tidak disimpan di server**: tidak ikut ke perangkat lain dan hilang bila data situs di browser dihapus. Riwayat dipisah per akun (nama pengguna), supaya dua akun di satu perangkat tidak saling melihat. Bila localStorage tidak bisa ditulis (mode privat, penuh), riwayat hanya bertahan sampai halaman dimuat ulang.
+- **Jawaban dipasangkan dengan soalnya lewat sidik isi soal**, bukan lewat nomor urut atau `id` (keduanya berubah saat soal dipindah ke nomor lain). `sidikSoal` di `shared/latihan.js` membuat sidik dari pertanyaan, opsi, dan kunci/skor; tiap entri menyimpan sidik semua soalnya, dan `cocokkanJawaban` menyusun ulang jawaban menurut urutan soal sekarang. Jadi memindah urutan soal atau mengubah pembahasan tidak merusak riwayat.
+- Bila ada soal yang isinya diubah, ditambah, atau dihapus sejak pengerjaan itu, entri tersebut tampil dengan ringkasannya saja dan bertanda **Soal versi lama**: hasil rinci dan pembahasannya tidak bisa dibuka, karena jawabannya tidak lagi bisa dipasangkan dengan benar. Label "Skor terakhir" di daftar tetap memakai ringkasan tersimpan.
 
 ### Ambang batas
 
 Tiap subtes di `materi/kisi-kisi.json` punya `ambang`: TWK 65, TIU 80, TKP 166. Angka ini nilai ambang batas SKD 2024 (Kepmenpan-RB 321/2024), dipakai karena ambang SKD 2026 belum terbit; `acuanAmbang` ("SKD 2024") adalah keterangan yang ditampilkan di samping angkanya. Bila ambang 2026 terbit, cukup ubah kedua nilai itu.
 
-Ambang berlaku untuk subtes penuh (TWK 30 soal = 150). Untuk latihan yang jumlah soalnya berbeda, `ambangLatihan` di `shared/latihan.js` menskalakannya sebanding dengan skor maksimum latihan itu dan membulatkannya ke atas. Statusnya (`statusAmbang`) menentukan warna: hijau bila skor mencapai ambang, merah bila di bawahnya, dan warna biasa bila subtes tidak punya `ambang`. Warna selalu disertai ikon dan teks ("Mencapai ambang batas 65", "Di bawah ambang batas 65"), jadi tidak bergantung pada warna saja. Tempat tampilnya: angka skor di halaman hasil, banner skor terakhir di halaman persiapan, dan pil "Skor terakhir" di kedua daftar.
+Ambang berlaku untuk subtes penuh (TWK 30 soal = 150). Untuk latihan yang jumlah soalnya berbeda, `ambangLatihan` di `shared/latihan.js` menskalakannya sebanding dengan skor maksimum latihan itu dan membulatkannya ke atas. Statusnya (`statusAmbang`) menentukan warna: hijau bila skor mencapai ambang, merah bila di bawahnya, dan warna biasa bila subtes tidak punya `ambang`. Warna selalu disertai ikon dan teks ("Mencapai ambang batas 65", "Di bawah ambang batas 65"), jadi tidak bergantung pada warna saja. Tempat tampilnya: angka skor di halaman hasil, pil skor tiap baris riwayat di halaman persiapan, dan pil "Skor terakhir" di kedua daftar. Keterangan "Ambang … mengikuti SKD 2024" hanya ada di halaman hasil.
 
 ### Menambah latihan
 
@@ -254,6 +266,7 @@ Satu latihan adalah satu file `materi/latihan/<subtes>-<nomor>.json`, misalnya `
 
 - `judul` boleh dikosongkan (menjadi "Latihan <nomor>"). `deskripsi` (opsional) hanya catatan penyusun tentang komposisi soal dan tidak ditampilkan di situs. `sumber` (opsional) menjelaskan asal soal dan hanya tampil di halaman persiapan.
 - Format soal sama dengan soal subbab. `pertanyaan` boleh berupa teks atau deretan blok (`paragraph`, `list`, `table`) untuk soal berbacaan, berdaftar pernyataan, atau bertabel. Tabel di dalam soal tetap tampil sebagai tabel di HP, dengan kolom angka rata kanan (blok tabel materi berubah menjadi kartu per baris).
+- Mengubah pertanyaan, opsi, atau kunci soal yang sudah tayang membuat pengerjaan lama di riwayat pengguna bertanda "Soal versi lama" (lihat **Riwayat pengerjaan**). Memindah urutan soal atau mengubah `pembahasan`, `topik`, dan `id` tidak berpengaruh.
 - `topik` = `id` poin kisi-kisi, dipakai untuk rincian hasil per poin; soal tanpa `topik` masuk "Lainnya". `tipe` (`hots` atau `konsep`) hanya catatan penyusun dan tidak ditampilkan.
 - Soal TKP memakai `"skor": { "A": 5, "B": 4, … }` sebagai ganti `jawaban`.
 - Soal tampil menurut urutan di file. Di latihan TWK, soal Bahasa Indonesia selalu ditaruh paling akhir (dengan 30 soal: nomor 26–30), seperti di ujian; poin lainnya boleh berselang-seling.

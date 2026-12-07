@@ -81,6 +81,46 @@ export function rekapHasil(soal, jawab) {
 }
 
 /**
+ * Sidik isi satu soal (pertanyaan, opsi, dan kunci/skor; tanpa pembahasan): teks pendek yang sama
+ * selama isi soalnya sama. Riwayat pengerjaan menyimpan sidik tiap soal, karena nomor urut dan `id`
+ * soal bukan pengenal yang tetap: soal bisa dipindah ke nomor lain dan id-nya ikut dinomori ulang.
+ */
+export function sidikSoal(q) {
+  const teks = JSON.stringify([q?.pertanyaan ?? '', q?.opsi ?? {}, q?.skor ?? q?.jawaban ?? '']);
+  // FNV-1a 32-bit: cukup untuk membedakan puluhan soal dalam satu latihan
+  let h = 0x811c9dc5;
+  for (let i = 0; i < teks.length; i++) {
+    h ^= teks.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return (h >>> 0).toString(36);
+}
+
+/**
+ * Cocokkan satu pengerjaan lama dengan soal sekarang lewat sidiknya, supaya jawaban tetap menempel
+ * pada soalnya walaupun urutan soal berubah.
+ * @param {{sidik: string[], jawab: string[], ragu: boolean[]}} entri pengerjaan tersimpan
+ * @param {string[]} sidikKini sidik soal sekarang, menurut urutan soal
+ * @returns {{jawab: string[], ragu: boolean[]} | null} menurut urutan soal sekarang; null bila soalnya
+ *   sudah tidak sama (ada yang diubah, ditambah, atau dihapus), jadi rinciannya tidak bisa dipercaya
+ */
+export function cocokkanJawaban(entri, sidikKini) {
+  const lama = entri?.sidik;
+  if (!Array.isArray(lama) || lama.length !== sidikKini.length || entri.jawab?.length !== lama.length) return null;
+  const letak = new Map();
+  lama.forEach((s, i) => letak.set(s, [...(letak.get(s) || []), i]));
+  const jawab = [];
+  const ragu = [];
+  for (const s of sidikKini) {
+    const i = letak.get(s)?.shift();
+    if (i === undefined) return null;
+    jawab.push(entri.jawab[i] || '');
+    ragu.push(Boolean(entri.ragu?.[i]));
+  }
+  return { jawab, ragu };
+}
+
+/**
  * Nilai ambang batas (passing grade) untuk latihan bernilai maksimal `maks`. `ambang` subtes di
  * kisi-kisi.json berlaku untuk subtes penuh (mis. TWK 65 dari 150); latihan yang jumlah soalnya berbeda
  * memakai perbandingan yang sama, dibulatkan ke atas. 0 = subtes tanpa ambang.

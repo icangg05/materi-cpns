@@ -1,19 +1,21 @@
 // Pembahasan satu latihan Mini Tryout (/subtes/:id/latihan/:no/pembahasan): tiap soal dengan jawabanmu,
-// kuncinya, dan pembahasan. Terbuka setelah latihan diselesaikan (hasil di sessionStorage). Dibuka
-// langsung tanpa hasil → diminta mengerjakan dulu; pembahasan tetap bisa dibuka tanpa mengerjakan,
-// tetapi harus dipilih sendiri (sama seperti "Lihat kunci tanpa menjawab" di latihan soal subbab).
+// kuncinya, dan pembahasan. Jawaban diambil dari riwayat pengerjaan di perangkat ini: ?hasil=<id>
+// memilih satu pengerjaan, tanpa itu pengerjaan terbaru (yang soalnya masih sama dengan sekarang).
+// Belum pernah mengerjakan → diminta
+// mengerjakan dulu; pembahasan tetap bisa dibuka tanpa mengerjakan, tetapi harus dipilih sendiri
+// (sama seperti "Lihat kunci tanpa menjawab" di latihan soal subbab).
 // Soal bisa disaring (salah, tidak dijawab, benar); peta nomor dan tombol Sebelumnya/Berikutnya
 // mengikuti saringan itu.
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Link, Navigate, useLoaderData, useLocation, useNavigate, useParams } from 'react-router';
+import { Link, Navigate, useLoaderData, useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
 import { Ikon } from '../komponen/Ikon.jsx';
 import { Bloks } from '../komponen/Blok.jsx';
 import { Rangkai } from '../komponen/Label.jsx';
-import { TOMBOL, IsiSoal, PilihanJawaban, PetaSoal } from '../komponen/Ujian.jsx';
+import { TOMBOL, IsiSoal, PilihanJawaban, PetaSoal, riwayatCocok } from '../komponen/Ujian.jsx';
 import { BingkaiLatihan, LatihanTidakAda } from './LatihanBerwaktu.jsx';
 import { useAwal } from '../data.js';
 import { useJudul, SITUS } from '../lib/halaman.js';
-import { bacaHasilLatihan } from '../lib/penyimpanan.js';
+import { TEKS_WAKTU } from '../lib/waktu.js';
 import { url, namaPoin } from '../../shared/materi.js';
 import { rekapHasil, nilaiSoal, nilaiMaks, opsiTerbaik } from '../../shared/latihan.js';
 
@@ -40,12 +42,17 @@ export default function PembahasanLatihan() {
 }
 
 function Tinjau({ subtes, latihan }) {
+  const { pengguna } = useAwal();
+  const [params] = useSearchParams();
   const soal = latihan.soal;
   const n = soal.length;
   const nama = `${latihan.judul} ${subtes.kode}`;
   const location = useLocation();
   const navigate = useNavigate();
-  const [hasil] = useState(() => bacaHasilLatihan(subtes.id, latihan.no, n));
+  // Hanya pengerjaan yang soalnya masih sama: jawabannya bisa dipasangkan dengan soal sekarang
+  const [riwayat] = useState(() => riwayatCocok(pengguna.nama, subtes, latihan).filter((r) => r.utuh));
+  const idAlamat = params.get('hasil') || '';
+  const hasil = (idAlamat ? riwayat.find((r) => r.id === idAlamat) : riwayat[0]) || null;
   // Dibuka tanpa mengerjakan: hanya kunci dan pembahasan, tanpa jawaban dan saringan
   const intip = !hasil && location.state?.intip === true;
   const rekap = useMemo(() => rekapHasil(soal, hasil?.jawab || []), [soal, hasil]);
@@ -76,6 +83,10 @@ function Tinjau({ subtes, latihan }) {
     { label: 'Pembahasan' },
   ];
   const kelasJudul = 'text-2xl font-extrabold leading-tight tracking-tight text-korpri-900 focus:outline-hidden sm:text-4xl';
+
+  // Alamat menunjuk pengerjaan yang tidak bisa dibuka (terbuang, atau soalnya sudah diubah): pakai
+  // yang terbaru (atau gerbang)
+  if (idAlamat && !hasil) return <Navigate replace to={url.pembahasan(subtes.id, latihan.no)} state={location.state} />;
 
   if (!hasil && !intip) {
     return (
@@ -145,7 +156,7 @@ function Tinjau({ subtes, latihan }) {
           {intip ? (
             `${n} soal dengan kunci dan pembahasan. Kamu belum mengerjakan latihan ini.`
           ) : (
-            <Rangkai bagian={[`Skor ${rekap.skor} dari ${rekap.maks}`, `${rekap.benar} benar`, `${rekap.salah} salah`, `${rekap.kosong} tidak dijawab`]} />
+            <Rangkai bagian={[`Pengerjaan ${TEKS_WAKTU.waktu(hasil.selesai)}`, `Skor ${rekap.skor} dari ${rekap.maks}`, `${rekap.benar} benar`, `${rekap.salah} salah`, `${rekap.kosong} tidak dijawab`]} />
           )}
         </p>
       </header>
@@ -220,7 +231,7 @@ function Tinjau({ subtes, latihan }) {
       </div>
 
       <div className="no-print mt-8 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
-        <Link to={url.latihanNo(subtes.id, latihan.no)} className={`${TOMBOL.dasar} ${TOMBOL.garis}`}>
+        <Link to={hasil ? url.hasilLatihan(subtes.id, latihan.no, hasil.id) : url.latihanNo(subtes.id, latihan.no)} className={`${TOMBOL.dasar} ${TOMBOL.garis}`}>
           {hasil ? <><Ikon n="panahKiri" className="h-4 w-4 shrink-0" /> Kembali ke hasil</> : <>Kerjakan {latihan.judul} <Ikon n="panahKanan" className="h-4 w-4 shrink-0" /></>}
         </Link>
         <Link to={url.latihan(subtes.id)} className="inline-flex min-h-[44px] items-center justify-center rounded-full px-3 text-sm font-bold text-korpri-700 underline-offset-4 hover:text-korpri-900 hover:underline focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400">

@@ -1,7 +1,8 @@
 // Mini Tryout (/tryout): halaman khusus di bar bawah HP (di tempat yang dulu Kisi-Kisi) dan di menu
 // header. Semua latihan berwaktu dikelompokkan per subtes, dengan pilihan durasi, ambang batas, dan
-// skor terakhir tiap latihan (hijau bila mencapai ambang batas, merah bila di bawahnya). Memilih satu
-// latihan membuka halaman latihannya di bawah subtesnya (/subtes/<id>/latihan/<nomor>).
+// skor terakhir tiap latihan (hijau bila mencapai ambang batas, merah bila di bawahnya; warnanya tidak
+// dijelaskan lagi di halaman ini, atas permintaan pengguna). Memilih satu latihan membuka halaman
+// latihannya di bawah subtesnya (/subtes/<id>/latihan/<nomor>).
 import { Header, Footer, LewatiKonten, PitaJudul } from '../komponen/Bingkai.jsx';
 import { SegeraHadir, Rangkai } from '../komponen/Label.jsx';
 import { DaftarLatihanSubtes } from '../komponen/Ujian.jsx';
@@ -14,7 +15,6 @@ export default function MiniTryout() {
   const { kisi, latihan } = useAwal();
   useJudul(`Mini Tryout · ${SITUS}`);
   const jumlah = kisi.subtes.reduce((n, s) => n + (latihan?.[s.id] || []).length, 0);
-  const adaAmbang = kisi.subtes.some((s) => s.ambang);
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -45,12 +45,6 @@ export default function MiniTryout() {
               </section>
             );
           })}
-          {adaAmbang && (
-            <p className="max-w-baca text-sm leading-relaxed text-slate-600">
-              Skor berwarna hijau bila mencapai ambang batas dan merah bila di bawahnya.
-              {kisi.acuanAmbang ? ` Ambang batas mengikuti ${kisi.acuanAmbang}, karena ambang SKD 2026 belum terbit.` : ''}
-            </p>
-          )}
         </div>
       </main>
       <Footer />

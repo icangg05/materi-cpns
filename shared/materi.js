@@ -168,7 +168,9 @@ export const url = {
   tryout: () => '/tryout',
   latihan: (id) => `/subtes/${enc(id)}/latihan`,
   latihanNo: (id, no) => `/subtes/${enc(id)}/latihan/${enc(no)}`,
-  pembahasan: (id, no) => `/subtes/${enc(id)}/latihan/${enc(no)}/pembahasan`,
+  // Dengan `hasil` (id satu pengerjaan di riwayat perangkat): hasil/pembahasan pengerjaan itu
+  hasilLatihan: (id, no, hasil) => `/subtes/${enc(id)}/latihan/${enc(no)}?hasil=${enc(hasil)}`,
+  pembahasan: (id, no, hasil) => `/subtes/${enc(id)}/latihan/${enc(no)}/pembahasan${hasil ? `?hasil=${enc(hasil)}` : ''}`,
 };
 
 // ---------- Aksen warna per subtes (nama kelas ditulis lengkap agar terbaca Tailwind) ----------
