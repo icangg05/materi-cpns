@@ -6,6 +6,7 @@ import { tersedia as riwayatTersedia } from './sesi.js';
 import { render } from './views.js';
 import { SITUS } from './config.js';
 import { ringkasMateri, kumpulkanReferensi } from '../shared/materi.js';
+import { ringkasLatihan } from '../shared/latihan.js';
 
 const DESKRIPSI = 'Rangkuman materi, latihan soal dengan pembahasan, dan jadwal SKD CPNS 2026 untuk TWK, TIU, dan TKP sesuai kisi-kisi.';
 
@@ -29,13 +30,30 @@ function ringkas(materi) {
 }
 
 /**
+ * Daftar latihan berwaktu satu subtes (tanpa soal). File latihan yang rusak dilewati (dicatat di
+ * log), supaya satu file tidak menjatuhkan aplikasi.
+ */
+function daftarLatihan(id) {
+  const hasil = [];
+  for (const no of data.nomorLatihan(id)) {
+    try {
+      hasil.push(ringkasLatihan(data.latihan(id, no)));
+    } catch (e) {
+      console.error(e);
+    }
+  }
+  return hasil;
+}
+
+/**
  * GET /data/awal: semua yang dibutuhkan sebelum halaman pertama tampil: pengguna, kisi-kisi,
- * kerangka materi tiap subtes (tanpa isi), dan jadwal. Satu file materi yang rusak tidak
- * menjatuhkan aplikasi: subtes itu ditandai `gagal` dan tampil tanpa daftar isi.
+ * kerangka materi tiap subtes (tanpa isi), daftar latihan berwaktu, dan jadwal. Satu file materi
+ * yang rusak tidak menjatuhkan aplikasi: subtes itu ditandai `gagal` dan tampil tanpa daftar isi.
  */
 export function awal(req, res) {
   const kisi = data.kisiKisi();
   const materi = {};
+  const latihan = {};
   for (const s of kisi.subtes) {
     try {
       materi[s.id] = ringkas(data.materiSubtes(s.id));
@@ -43,6 +61,7 @@ export function awal(req, res) {
       console.error(e);
       materi[s.id] = { bab: [], gagal: true };
     }
+    latihan[s.id] = daftarLatihan(s.id);
   }
   // Jadwal rusak/kosong: kartu hitung mundur cukup tidak tampil
   let jadwal = null;
@@ -57,10 +76,13 @@ export function awal(req, res) {
     kisi: {
       judul: kisi.judul,
       catatan: kisi.catatan,
+      // Alokasi waktu SKD (total & cek ulang); waktu tiap subtes ikut di `subtes[].waktu`
+      waktu: kisi.waktu || null,
       // Path file materi tidak perlu diketahui browser
       subtes: kisi.subtes.map(({ materi: _file, ...s }) => s),
     },
     materi,
+    latihan,
     jadwal,
   });
 }
@@ -81,10 +103,29 @@ export function referensi(req, res) {
   res.json({ referensi: kumpulkanReferensi(m) });
 }
 
+/**
+ * GET /data/latihan/:id/:no: satu latihan berwaktu lengkap (soal, kunci, pembahasan). Penilaian
+ * dilakukan di browser, jadi pengerjaan tidak bergantung pada jaringan setelah soal dimuat.
+ */
+export function latihan(req, res) {
+  if (!data.kisiKisi().subtes.some((s) => s.id === req.params.id)) return res.status(404).json({ pesan: 'Subtes tidak ditemukan.' });
+  const l = data.latihan(req.params.id, req.params.no);
+  if (!l) return res.status(404).json({ pesan: 'Latihan tidak ditemukan.' });
+  res.json({ ...ringkasLatihan(l), sumber: l.sumber || '', subtes: l.subtes, soal: l.soal || [] });
+}
+
 /** Nama halaman yang mudah dibaca dari path aplikasi, mis. "TWK › Pancasila › Sila ke-1". */
 function namaHalaman(hal) {
   if (hal === '/') return 'Beranda';
   if (hal === '/info-login') return 'Riwayat masuk';
+  // Latihan berwaktu: /subtes/<id>/latihan[/<no>[/pembahasan]]
+  const lat = String(hal).match(/^\/subtes\/([^/]+)\/latihan(?:\/(\d+)(?:\/(pembahasan))?)?\/?$/);
+  if (lat) {
+    const st = data.kisiKisi().subtes.find((x) => x.id === lat[1].toLowerCase());
+    if (!st) return 'Halaman lain';
+    if (!lat[2]) return `Latihan berwaktu ${st.kode}`;
+    return [st.kode, `Latihan ${Number(lat[2])}`, lat[3] ? 'Pembahasan' : ''].filter(Boolean).join(' › ');
+  }
   const [, id, bab, sub] = String(hal).match(/^\/subtes\/([^/]+)(?:\/([^/]+))?(?:\/([^/]+))?\/?$/) || [];
   const st = id && data.kisiKisi().subtes.find((x) => x.id === id.toLowerCase());
   if (!st) return 'Halaman lain';

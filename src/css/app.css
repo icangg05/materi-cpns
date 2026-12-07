@@ -745,16 +745,40 @@ dialog.isi-halaman::backdrop {
 
 .nomor-soal[data-status="intip"],
 .nomor-soal[data-status="dicek"],
-.nomor-contoh[data-status="intip"] {
+.nomor-soal[data-status="lewat"],
+.nomor-contoh[data-status="intip"],
+.nomor-contoh[data-status="lewat"] {
   border-color: #cbd5e1;
   background-color: #f1f5f9; /* slate-100 */
   color: #475569; /* slate-600 */
 }
 
-/* Status tidak hanya dibedakan warna (buta warna, layar redup): benar dan kurang tepat diberi ikon
-   di pojok, kunci dilihat diberi garis putus-putus. Ikon = path yang sama dengan ICON.cek/silang. */
+/* Peta nomor latihan berwaktu: kolom sama lebar yang memenuhi kartu (tiap nomor minimal 44px) */
+.peta-nomor {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr));
+  gap: 0.375rem;
+}
+
+.peta-nomor .nomor-soal {
+  width: 100%;
+}
+
+/* Latihan berwaktu: soal yang ditandai ragu-ragu (kuning, seperti di CAT) */
+.nomor-soal[data-status="ragu"],
+.nomor-contoh[data-status="ragu"] {
+  border-color: #f59e0b; /* amber-500 */
+  background-color: #fef3c7; /* amber-100 */
+  color: #78350f; /* amber-900 */
+}
+
+/* Status tidak hanya dibedakan warna (buta warna, layar redup): benar, kurang tepat, dan ragu-ragu
+   diberi ikon di pojok; kunci dilihat dan soal yang tidak dijawab (pembahasan latihan berwaktu) diberi
+   garis putus-putus. Ikon = path yang sama dengan ICON.cek/silang/bendera. */
 .nomor-soal[data-status="intip"],
-.nomor-contoh[data-status="intip"] {
+.nomor-soal[data-status="lewat"],
+.nomor-contoh[data-status="intip"],
+.nomor-contoh[data-status="lewat"] {
   border-style: dashed;
   border-color: #64748b; /* slate-500 */
 }
@@ -769,10 +793,17 @@ dialog.isi-halaman::backdrop {
   --ikon-status: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E");
 }
 
+.nomor-soal[data-status="ragu"],
+.nomor-contoh[data-status="ragu"] {
+  --ikon-status: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 21V4'/%3E%3Cpath d='M5 4h13l-2.5 4.5L18 13H5'/%3E%3C/svg%3E");
+}
+
 .nomor-soal[data-status="benar"]::after,
 .nomor-soal[data-status="salah"]::after,
+.nomor-soal[data-status="ragu"]::after,
 .nomor-contoh[data-status="benar"]::after,
-.nomor-contoh[data-status="salah"]::after {
+.nomor-contoh[data-status="salah"]::after,
+.nomor-contoh[data-status="ragu"]::after {
   content: "";
   position: absolute;
   background-color: currentColor;

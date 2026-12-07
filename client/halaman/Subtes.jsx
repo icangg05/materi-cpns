@@ -15,6 +15,7 @@ import { useJudul, SITUS } from '../lib/halaman.js';
 import { bacaSesi, tulisSesi, bacaTerakhir } from '../lib/penyimpanan.js';
 import { html } from '../lib/teks.js';
 import { url, aksen, adaIsi, jumlahSoal, strukturKisi, statsMateri, bagianJumlah, namaPoin, kelompokkanPoin } from '../../shared/materi.js';
+import { rentangDurasi } from '../../shared/latihan.js';
 
 const KUNCI_TOC = 'cpns2026.toc'; // { buka: {idBab | "poin:<id>": bool}, gulir: {sidebar|drawer: {atas}} }
 
@@ -76,7 +77,7 @@ function SubtesTidakAda() {
 }
 
 function TataLetakSubtes({ subtes }) {
-  const { materi } = useAwal();
+  const { materi, latihan } = useAwal();
   const params = useParams();
   const m = materi[subtes.id];
   const gagal = Boolean(m?.gagal);
@@ -91,9 +92,11 @@ function TataLetakSubtes({ subtes }) {
   const b = params.bab ? (m?.bab || []).find((x) => x.id === params.bab) : null;
   const s = b && params.sub ? (b.subbab || []).find((x) => x.id === params.sub) : null;
   const tidakDitemukan = Boolean(params.bab) && (params.sub ? !s : !b);
-  // /subtes/<id>/referensi (rute tetap, bukan :bab)
-  const diReferensi = useLocation().pathname.replace(/\/+$/, '') === url.referensi(subtes.id);
-  const aktifKey = s ? `${b.id}/${s.id}` : diReferensi ? 'referensi' : 'ringkasan';
+  // /subtes/<id>/referensi dan /subtes/<id>/latihan (rute tetap, bukan :bab)
+  const jalur = useLocation().pathname.replace(/\/+$/, '');
+  const diReferensi = jalur === url.referensi(subtes.id);
+  const diLatihan = jalur === url.latihan(subtes.id);
+  const aktifKey = s ? `${b.id}/${s.id}` : diReferensi ? 'referensi' : diLatihan ? 'latihan' : 'ringkasan';
   const poin = s ? struktur.info(b)?.poin || null : null;
   const kisiTopik = poin?.topik.id || '';
 
@@ -199,8 +202,8 @@ function TataLetakSubtes({ subtes }) {
   }, []);
 
   const konteks = { subtes, materi: m, gagal, struktur, urutan, pertamaIsi, adaBab, b, s, poin, tidakDitemukan };
-  const tocProps = { subtes, struktur, aktifKey, buka, onUbah: ubahToc, langsung, referensi: m?.referensi };
-  const jejak = s ? [{ label: b.judul, href: url.bab(subtes.id, b.id) }, { label: s.judul }] : diReferensi ? [{ label: 'Referensi' }] : [];
+  const tocProps = { subtes, struktur, aktifKey, buka, onUbah: ubahToc, langsung, referensi: m?.referensi, nLatihan: (latihan?.[subtes.id] || []).length };
+  const jejak = s ? [{ label: b.judul, href: url.bab(subtes.id, b.id) }, { label: s.judul }] : diReferensi ? [{ label: 'Referensi' }] : diLatihan ? [{ label: 'Latihan Berwaktu' }] : [];
 
   return (
     <div className="min-h-screen">
@@ -313,7 +316,7 @@ function poinDariHash(hash, struktur) {
  */
 export function Ringkasan() {
   const { subtes, materi, gagal, struktur, pertamaIsi, adaBab, tidakDitemukan } = useSubtes();
-  const { kisi, materi: semua } = useAwal();
+  const { kisi, materi: semua, latihan } = useAwal();
   const location = useLocation();
   const navigate = useNavigate();
   useJudul(`${subtes.kode} | ${subtes.nama} · ${SITUS}`);
@@ -544,6 +547,23 @@ export function Ringkasan() {
   const grup = kelompokkanPoin(struktur.poin);
   const adaReferensi = (materi?.referensi?.video || 0) + (materi?.referensi?.teks || 0) > 0;
 
+  // Pintu ke latihan berwaktu subtes ini (daftar Latihan 1, 2, ...). Tampil juga saat belum ada
+  // latihannya (berlabel Segera hadir), supaya fiturnya tetap ditemukan dari tiap subtes.
+  const nLatihan = (latihan?.[subtes.id] || []).length;
+  const durasiLatihan = rentangDurasi(subtes.waktu);
+  const kartuLatihan = (
+    <Link to={url.latihan(subtes.id)} className="group flex w-full max-w-md items-center gap-3 rounded-xl border border-slate-200 bg-white py-3 pl-3 pr-4 shadow-xs transition hover:border-korpri-300 hover:shadow-md focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-200">
+      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-korpri-50 text-korpri-700 ring-1 ring-inset ring-korpri-200" aria-hidden="true">
+        <Ikon n="jam" className="h-5 w-5" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="flex flex-wrap items-center gap-x-2 gap-y-1 font-display font-bold leading-snug text-slate-900">Latihan berwaktu {!nLatihan && <SegeraHadir />}</span>
+        <span className="block text-sm text-slate-600"><Rangkai bagian={[nLatihan ? `${nLatihan} latihan` : '', durasiLatihan].filter(Boolean)} /></span>
+      </span>
+      <Ikon n="panahKanan" className="h-5 w-5 shrink-0 text-korpri-700 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
+    </Link>
+  );
+
   return (
     <>
       {tidakDitemukan && (
@@ -573,6 +593,7 @@ export function Ringkasan() {
               )}
             </div>
           )}
+          <div className="mt-3">{kartuLatihan}</div>
         </div>
       )}
       {adaBab ? (
@@ -641,6 +662,7 @@ export function Ringkasan() {
         </div>
       ) : (
         <div className="space-y-6">
+          {kartuLatihan}
           <section aria-labelledby="judul-kosong">
             <div className="rounded-xl border border-dashed border-slate-300 bg-white px-4 py-4 sm:px-5">
               <h2 id="judul-kosong" className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-lg font-bold text-slate-900">

@@ -42,3 +42,38 @@ export function materiSubtes(id) {
   if (!subtes) return null;
   return subtes.materi ? bacaJSON(subtes.materi) : { bab: [] };
 }
+
+// ---------- Latihan berwaktu: materi/latihan/<subtes>-<nomor>.json ----------
+const DIR_LATIHAN = 'materi/latihan';
+const POLA_LATIHAN = /^([a-z0-9]+)-([1-9]\d*)\.json$/; // <subtes>-<nomor>.json, nomor tanpa nol di depan
+let daftarLatihan = null; // produksi: isi folder tidak berubah selama instance hidup
+
+/** Nomor latihan yang filenya ada untuk satu subtes, urut naik. Folder belum ada → kosong. */
+export function nomorLatihan(id) {
+  let nama = PROD ? daftarLatihan : null;
+  if (!nama) {
+    try {
+      nama = fs.readdirSync(path.join(ROOT, DIR_LATIHAN));
+    } catch {
+      nama = [];
+    }
+    if (PROD) daftarLatihan = nama;
+  }
+  return nama
+    .map((n) => n.match(POLA_LATIHAN))
+    .filter((m) => m && m[1] === id)
+    .map((m) => Number(m[2]))
+    .sort((a, b) => a - b);
+}
+
+/**
+ * Isi satu latihan (dengan `subtes` dan `nomor` dari nama filenya), atau null bila subtes/nomornya
+ * tidak ada. File rusak melempar galat seperti file materi.
+ */
+export function latihan(id, no) {
+  // Hanya bentuk baku ("1", bukan "01" atau "1.0"), supaya satu latihan punya satu alamat
+  if (!/^[1-9]\d*$/.test(String(no))) return null;
+  const n = Number(no);
+  if (!nomorLatihan(id).includes(n)) return null;
+  return { ...bacaJSON(`${DIR_LATIHAN}/${id}-${n}.json`), subtes: id, nomor: n };
+}

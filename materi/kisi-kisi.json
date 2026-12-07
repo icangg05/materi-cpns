@@ -1,6 +1,7 @@
 {
   "judul": "Kisi-Kisi SKD CPNS 2026",
   "catatan": "Jumlah soal per topik merupakan perkiraan.",
+  "waktu": { "total": 100, "cek": 5 },
   "subtes": [
     {
       "id": "twk",
@@ -8,6 +9,7 @@
       "nama": "Tes Wawasan Kebangsaan",
       "deskripsi": "Mengukur pemahaman nasionalisme, bela negara, integritas, empat konsensus kebangsaan, dan Bahasa Indonesia.",
       "materi": "materi/twk.json",
+      "waktu": { "ideal": 20, "maks": 25 },
       "topik": [
         { "id": "nasionalisme", "nama": "Nasionalisme", "jumlah": 6, "bentuk": ["Studi kasus implementasi tantangan era digital"] },
         { "id": "bela-negara", "nama": "Bela negara", "jumlah": 5, "bentuk": ["Sikap dasar bela negara"] },
@@ -22,6 +24,7 @@
       "nama": "Tes Intelegensia Umum",
       "deskripsi": "Mengukur kemampuan verbal, numerik, dan figural: silogisme, berhitung, deret, hingga penalaran gambar.",
       "materi": "materi/tiu.json",
+      "waktu": { "ideal": 45, "maks": 50 },
       "topik": [
         { "id": "silogisme", "kelompok": "Verbal", "nama": "Silogisme", "jumlah": 3, "bentuk": ["2–3 premis"] },
         { "id": "penalaran-induktif", "kelompok": "Verbal", "nama": "Penalaran induktif", "jumlah": 3, "bentuk": ["Kemungkinan kesimpulan"] },
@@ -41,6 +44,7 @@
       "nama": "Tes Karakteristik Pribadi",
       "deskripsi": "Mengukur sikap kerja: pelayanan publik, profesionalisme, jejaring kerja, sosial budaya, adaptasi TIK, dan anti radikalisme.",
       "materi": "materi/tkp.json",
+      "waktu": { "ideal": 30, "maks": 35 },
       "topik": [
         { "id": "pelayanan-publik", "nama": "Pelayanan publik", "jumlah": 8, "bentuk": ["Studi kasus sebagai pemimpin, karyawan, empati, solutif"] },
         { "id": "profesional", "nama": "Profesional", "jumlah": 8, "bentuk": ["Tanggung jawab, disiplin sesuai SOP"] },

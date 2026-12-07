@@ -15,6 +15,9 @@ export default defineConfig(({ mode }) => ({
     target: 'es2022',
     minify: mode === 'production',
     sourcemap: mode !== 'production',
+    // Satu file memang disengaja (lihat atas), jadi ambang peringatan ukuran dinaikkan dari 500 kB.
+    // Bila app.js melewati angka ini, pertimbangkan memecah halaman yang jarang dibuka.
+    chunkSizeWarningLimit: 600,
     rollupOptions: {
       input: 'client/main.jsx',
       output: {

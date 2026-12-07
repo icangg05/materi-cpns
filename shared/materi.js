@@ -163,6 +163,10 @@ export const url = {
   bab: (id, bab) => `/subtes/${enc(id)}#bab-${enc(bab)}`,
   referensi: (id) => `/subtes/${enc(id)}/referensi`,
   poin: (id, topik) => `/subtes/${enc(id)}#poin-${enc(topik)}`,
+  // Latihan berwaktu: daftar per subtes, satu latihan (persiapan → ujian → hasil), dan pembahasannya
+  latihan: (id) => `/subtes/${enc(id)}/latihan`,
+  latihanNo: (id, no) => `/subtes/${enc(id)}/latihan/${enc(no)}`,
+  pembahasan: (id, no) => `/subtes/${enc(id)}/latihan/${enc(no)}/pembahasan`,
 };
 
 // ---------- Aksen warna per subtes (nama kelas ditulis lengkap agar terbaca Tailwind) ----------

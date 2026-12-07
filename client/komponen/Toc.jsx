@@ -25,13 +25,14 @@ const ubinKhusus = (
 
 /**
  * @param {object} p
- * @param {string} p.aktifKey   'ringkasan' | 'referensi' | "<bab>/<subbab>"
+ * @param {string} p.aktifKey   'ringkasan' | 'referensi' | 'latihan' | "<bab>/<subbab>"
  * @param {{video: number, teks: number}} [p.referensi] jumlah referensi (menu Referensi tampil bila ada)
+ * @param {number} [p.nLatihan] jumlah latihan berwaktu subtes ini (menunya selalu tampil)
  * @param {Record<string, boolean>} p.buka  kunci bab (id) / poin ("poin:<id>") → terbuka
  * @param {(kunci: string, summary: HTMLElement) => void} p.onUbah
  * @param {boolean} p.langsung  buka-tutup tanpa animasi (perubahan otomatis saat pindah subbab)
  */
-export function Toc({ subtes, struktur, aktifKey, buka, onUbah, langsung, referensi }) {
+export function Toc({ subtes, struktur, aktifKey, buka, onUbah, langsung, referensi, nLatihan = 0 }) {
   const ringkasanOn = aktifKey === 'ringkasan';
   const babAktif = aktifKey.includes('/') ? aktifKey.split('/')[0] : '';
   const ringkasan = (k) => (e) => {
@@ -128,6 +129,11 @@ export function Toc({ subtes, struktur, aktifKey, buka, onUbah, langsung, refere
             <span className={`shrink-0 text-xs font-normal ${aktifKey === 'referensi' ? 'text-korpri-100' : 'text-slate-600'}`}>{referensi.video + referensi.teks}</span>
           </Link>
         )}
+        <Link to={url.latihan(subtes.id)} aria-current={aktifKey === 'latihan' ? 'page' : undefined} className={`mt-px flex min-h-10 items-center gap-2 rounded-lg px-3 py-1.5 font-semibold transition lg:min-h-9 ${aktifKey === 'latihan' ? 'bg-korpri-700 text-white' : 'text-slate-700 hover:bg-slate-100'}`}>
+          <span className="grid w-6 shrink-0 place-items-center"><Ikon n="jam" className="h-4 w-4" /></span>
+          <span className="min-w-0 flex-1">Latihan berwaktu</span>
+          {nLatihan > 0 && <span className={`shrink-0 text-xs font-normal ${aktifKey === 'latihan' ? 'text-korpri-100' : 'text-slate-600'}`}>{nLatihan}</span>}
+        </Link>
       </div>
       {struktur.poin.map((p) => (
         <div key={p.topik.id} className="py-1">

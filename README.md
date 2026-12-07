@@ -68,6 +68,9 @@ Semua alamat di bawah (kecuali `/masuk`) menyajikan kerangka HTML yang sama (`vi
 | `/` | Beranda: hitung mundur SKD, kartu subtes, kisi-kisi |
 | `/subtes/twk` | Ringkasan subtes per poin kisi-kisi (`#bab-<id>` menyorot satu bab) |
 | `/subtes/twk/<bab>/<subbab>` | Materi + latihan soal satu subbab |
+| `/subtes/twk/latihan` | Daftar latihan berwaktu subtes (Latihan 1, 2, …) dan alokasi waktu SKD |
+| `/subtes/twk/latihan/<nomor>` | Satu latihan berwaktu: pilih durasi → mode ujian → hasil |
+| `/subtes/twk/latihan/<nomor>/pembahasan` | Kunci dan pembahasan tiap soal latihan itu |
 | `/masuk` | Halaman masuk (`?lanjut=` = alamat tujuan setelah masuk) |
 | `/info-login` | Riwayat masuk semua akun (bisa dibuka tanpa masuk) |
 
@@ -85,9 +88,10 @@ Data diambil React dari endpoint JSON berikut (semua butuh masuk, kecuali riwaya
 
 | Endpoint | Isi |
 | --- | --- |
-| `GET /data/awal` | Pengguna, kisi-kisi, kerangka materi semua subtes (bab → subbab tanpa isi), jadwal. Dimuat sekali saat aplikasi dibuka |
+| `GET /data/awal` | Pengguna, kisi-kisi (termasuk alokasi waktu), kerangka materi semua subtes (bab → subbab tanpa isi), daftar latihan berwaktu per subtes (tanpa soal), jadwal. Dimuat sekali saat aplikasi dibuka |
 | `GET /data/referensi/<subtes>` | Semua tautan referensi satu subtes tanpa duplikat (judul, URL, jenis `video`/`teks`, daftar subbab yang memakainya), untuk halaman Referensi |
 | `GET /data/subbab/<subtes>/<bab>/<subbab>` | Isi lengkap satu subbab (konten, soal, referensi). Diambil lebih dulu saat tautannya disentuh atau difokuskan, juga subbab sebelum/sesudahnya |
+| `GET /data/latihan/<subtes>/<nomor>` | Satu latihan berwaktu lengkap (soal, kunci, pembahasan). Nomor harus berbentuk baku (`1`, bukan `01`) |
 | `GET /data/info-login` | Riwayat masuk (tanpa alamat IP dan id sesi) |
 
 Hasilnya disimpan di memori selama tab terbuka, jadi membuka lagi subbab yang sudah dibaca tidak menunggu jaringan (juga saat offline). Muat ulang halaman untuk mengambil materi terbaru.
@@ -104,12 +108,15 @@ Kode situs dan isi materi dipisah: semua materi ada di folder `materi/`.
 client/                  Aplikasi React (SPA), dibuild Vite ke public/assets/spa/app.js
 ├── main.jsx             Daftar rute (React Router) & titik mulai
 ├── data.js              Loader: mengambil /data/... dan menyimpannya di memori
-├── halaman/             Halaman: Akar (kerangka + galat), Beranda, Subtes (ringkasan), Subbab, InfoLogin
+├── halaman/             Halaman: Akar (kerangka + galat), Beranda, Subtes (ringkasan), Subbab, InfoLogin,
+│                        latihan berwaktu (DaftarLatihan, LatihanBerwaktu, PembahasanLatihan)
 ├── komponen/            Header/footer/pita, daftar materi, modal kisi-kisi & jadwal, blok materi,
-│                        latihan soal, panel Isi halaman, pengelola posisi gulir
+│                        latihan soal, bagian bersama latihan berwaktu (Ujian), panel Isi halaman,
+│                        pengelola posisi gulir
 └── lib/                 Format teks & judul, jadwal, tautan referensi, sesi, PWA, sessionStorage,
                          ukuran teks pilihan pengguna
-shared/                  Dipakai server dan React: ikon SVG, struktur kisi-kisi & statistik materi, pola URL
+shared/                  Dipakai server dan React: ikon SVG, struktur kisi-kisi & statistik materi, pola URL,
+                         penilaian & pilihan durasi latihan berwaktu
 server/
 ├── app.js               Aplikasi Express: keamanan, masuk/keluar, gerbang, rute halaman & data
 ├── api.js               Endpoint /data/... dan kerangka HTML SPA
@@ -130,6 +137,7 @@ materi/
 ├── kisi-kisi.json       Daftar subtes & topik kisi-kisi
 ├── jadwal.json          Jadwal seleksi CPNS (modal + hitung mundur SKD di beranda)
 ├── twk.json, tiu.json, tkp.json   Materi per subtes: bab → subbab → konten + soal
+├── latihan/             Latihan berwaktu: satu file per latihan, <subtes>-<nomor>.json
 ├── gambar/              Gambar yang dipakai di materi
 └── sumber/              File sumber asli (PDF), tidak ikut di-deploy
 ```
@@ -191,6 +199,53 @@ Latihan soal ditampilkan satu per satu dengan deret nomor soal dan tombol Sebelu
 
 Daftar bagian halaman subbab (judul materi, Referensi Materi, Latihan Soal) tidak ada di sidebar. Daftar itu dibuka lewat tombol **Isi halaman** yang mengambang di kanan bawah (`client/komponen/IsiHalaman.jsx`). Panel ini tidak memakai titik poin. Bagian materi diberi nomor 01, 02, dan seterusnya dalam kotak kecil: yang sudah dilewati berwarna biru muda, yang sedang dibaca biru penuh dan disorot. Di bawah judul panel ada keterangan "Sampai bagian N dari M" dan garis kemajuan baca. Referensi Materi dan Latihan Soal dipisah di bawahnya dengan ikon buku dan tanda tanya, dan Latihan Soal diberi lencana jumlah soal.
 
+## Latihan berwaktu
+
+Tiap subtes punya daftar latihan berwaktu di `/subtes/<id>/latihan`: Latihan 1, 2, 3, dan seterusnya. Daftar ini dibuka lewat kartu **Latihan berwaktu** di ringkasan subtes atau menu bernama sama di daftar materi. Subtes yang belum punya latihan menampilkan "Segera hadir". Alurnya ada di `client/halaman/LatihanBerwaktu.jsx`, dengan bagian bersama di `client/komponen/Ujian.jsx`:
+
+1. **Persiapan.** Pilih durasi, baca aturannya, lalu tekan **Mulai latihan**. Pilihan durasi adalah tiap menit dari `waktu.ideal` sampai `waktu.maks` subtes itu di `materi/kisi-kisi.json`: TWK 20–25, TIU 45–50, TKP 30–35 menit. Di bawahnya tampil manajemen waktu yang disarankan: TWK 20 menit, TIU 45 menit, TKP 30 menit, dan sisa 5 menit (`waktu.cek`) untuk mengecek soal, total 100 menit.
+2. **Mode ujian.** Header dan menu situs disembunyikan. Di atas ada hitung mundur (kuning saat sisa 5 menit, merah saat sisa 1 menit; keduanya diumumkan ke pembaca layar), lalu satu soal per layar dengan tombol Sebelumnya/Berikutnya, tanda **Ragu-ragu**, dan peta nomor soal. Jawaban bisa diubah sampai latihan diselesaikan, dan mengetuk pilihan yang sama membatalkannya. Saat waktu habis, jawaban dikumpulkan otomatis.
+3. **Hasil.** Total skor, jumlah soal benar, salah, dan tidak dijawab, serta rincian per poin kisi-kisi.
+4. **Pembahasan** (`/subtes/<id>/latihan/<nomor>/pembahasan`, `client/halaman/PembahasanLatihan.jsx`). Tiap soal tampil dengan pilihanmu, kuncinya, dan pembahasannya, dan bisa disaring: Salah, Tidak dijawab, Benar. Bila latihan belum dikerjakan, halaman ini menawarkan mengerjakan dulu atau langsung melihat pembahasan.
+
+Selama mode ujian, jawaban hanya ada di memori halaman. Karena itu ada dua peringatan:
+
+- Memuat ulang atau menutup tab memunculkan konfirmasi bawaan browser (`beforeunload`). Teksnya ditentukan browser dan tidak bisa diganti, dan sebagian browser HP (terutama Safari di iPhone) tidak menampilkannya.
+- Pindah halaman di dalam aplikasi, termasuk tombol Kembali, memunculkan `confirm` yang menyebut jawaban akan hilang (`useBlocker` React Router).
+
+Hasil pengerjaan yang sudah selesai disimpan di sessionStorage (`cpns2026.latihan`, satu hasil per latihan), jadi halaman hasil dan pembahasan tetap ada saat dimuat ulang dan hilang saat tab ditutup. Tidak ada riwayat nilai. Penilaian dilakukan di browser (`shared/latihan.js`): soal ber-`jawaban` bernilai 5 bila benar dan 0 bila salah atau kosong; soal ber-`skor` (TKP) memakai nilai opsi yang dipilih.
+
+Bilah tindakan ujian dan baris Sebelumnya/Berikutnya di pembahasan menyembunyikan label yang tidak muat lewat container query berbatas `em` (mis. `@max-[max(26.6em,21rem)]:sr-only`), bukan lewat lebar layar. Jadi tata letaknya ikut ukuran teks pilihan pengguna (50%–150%), dan sudah diuji dari lebar 320px.
+
+### Menambah latihan
+
+Satu latihan adalah satu file `materi/latihan/<subtes>-<nomor>.json`, misalnya `twk-2.json`. Nomor dimulai dari 1 tanpa nol di depan, dan daftar diurutkan menurut nomor. Di mode dev, file baru langsung tampil setelah halaman dimuat ulang. Di Vercel folder ini ikut dibundel lewat `includeFiles` di `vercel.json`, jadi latihan baru tampil setelah deploy.
+
+```json
+{
+  "judul": "Latihan 2",
+  "deskripsi": "26 soal penalaran dan studi kasus, 4 soal pemahaman konsep.",
+  "sumber": "Disusun dari materi di situs ini dengan sebaran poin sesuai kisi-kisi, bukan soal asli ujian.",
+  "soal": [
+    {
+      "id": "twk-l2-01",
+      "topik": "nasionalisme",
+      "tipe": "hots",
+      "pertanyaan": "Teks soal…",
+      "opsi": { "A": "…", "B": "…", "C": "…", "D": "…", "E": "…" },
+      "jawaban": "B",
+      "pembahasan": [{ "type": "paragraph", "text": "Penjelasan…" }]
+    }
+  ]
+}
+```
+
+- `judul` boleh dikosongkan (menjadi "Latihan <nomor>"). `deskripsi` cukup satu kalimat pendek: tampil di daftar (paling banyak dua baris) dan di halaman persiapan. `sumber` (opsional) menjelaskan asal soal dan hanya tampil di halaman persiapan.
+- Format soal sama dengan soal subbab. `pertanyaan` boleh berupa teks atau deretan blok (`paragraph`, `list`, `table`) untuk soal berbacaan, berdaftar pernyataan, atau bertabel. Tabel di dalam soal tetap tampil sebagai tabel di HP, dengan kolom angka rata kanan (blok tabel materi berubah menjadi kartu per baris).
+- `topik` = `id` poin kisi-kisi, dipakai untuk rincian hasil per poin; soal tanpa `topik` masuk "Lainnya". `tipe` (`hots` atau `konsep`) hanya catatan penyusun dan tidak ditampilkan.
+- Soal TKP memakai `"skor": { "A": 5, "B": 4, … }` sebagai ganti `jawaban`.
+- Durasi tidak ditulis di file latihan; ubah `waktu` subtes di `materi/kisi-kisi.json` bila perlu.
+
 ## Header selalu tampil
 
 Header menempel di atas dan tetap tampil saat halaman digulir (dulu menyingkir saat digulir ke bawah; diubah atas permintaan pengguna). Setelah hero batik lewat, `useLewatHero` di `client/komponen/Bingkai.jsx` memberi tanda `data-lewat-hero`, dan CSS memunculkan pudaran warna latar di belakang pil.
@@ -243,6 +298,7 @@ Menu akun (avatar di header) punya pengatur **Ukuran teks**: tombol perkecil, ni
 - `public/assets/js/ukuran-teks.js`: skrip kecil di `<head>` (`views/layout.eta`) yang memasang nilai tersimpan sebelum halaman digambar, di semua halaman termasuk masuk, offline, dan galat. Ikut disimpan service worker. Kunci dan batasnya harus sama dengan file di atas.
 - Yang tidak ikut berubah (kelas `.teks-bawaan` di `src/css/app.css`): header beserta panel menu akun, bar bawah, header halaman riwayat masuk, dan ubin kode subtes di beranda. Kotaknya bertinggi tetap, dan pengaturnya harus tetap terbaca di 50% serta tidak bergeser saat ditekan berulang. Tabel modal jadwal juga tetap.
 - Beranda di HP merapat sendiri bila teks diperbesar (lihat "Beranda satu layar di HP").
+- Mode ujian latihan berwaktu tidak memakai header situs, jadi judul, hitung mundur, dan tombolnya ikut ukuran teks (lihat "Latihan berwaktu").
 
 ## Jadwal CPNS
 
@@ -269,7 +325,7 @@ Situs bisa dipasang sebagai aplikasi: di Chrome/Edge lewat tombol **Pasang aplik
 
 ## Deploy (Vercel)
 
-Push ke `main` otomatis di-deploy ke https://materi-skd.vercel.app/. Pengaturannya di `vercel.json`: `npm run build` membuat CSS dan JS (React) ke `public/`, file di `public/` dilayani langsung oleh CDN, dan semua alamat lain diteruskan ke fungsi `api/index.js` (Express). Template, JSON materi, gambar materi, dan `pengguna.json` ikut dibundel ke fungsi lewat `includeFiles`; `materi/sumber/` dikecualikan lewat `.vercelignore`. `vercel.json` juga memasang header `X-Robots-Tag: noindex, nofollow` untuk semua alamat, termasuk file statis.
+Push ke `main` otomatis di-deploy ke https://materi-skd.vercel.app/. Pengaturannya di `vercel.json`: `npm run build` membuat CSS dan JS (React) ke `public/`, file di `public/` dilayani langsung oleh CDN, dan semua alamat lain diteruskan ke fungsi `api/index.js` (Express). Template, JSON materi (termasuk `materi/latihan/`), gambar materi, dan `pengguna.json` ikut dibundel ke fungsi lewat `includeFiles`; `materi/sumber/` dikecualikan lewat `.vercelignore`. `vercel.json` juga memasang header `X-Robots-Tag: noindex, nofollow` untuk semua alamat, termasuk file statis.
 
 CSS dan JS (`/assets/css`, `/assets/js`, `/assets/spa`) diberi `?v=<commit>` dan cache 1 tahun, jadi tiap deploy otomatis memakai versi baru. Folder `client/` dan `shared/` tidak perlu `includeFiles`: `client/` sudah menjadi `app.js`, dan `shared/` ikut terbawa karena di-`import` server.
 

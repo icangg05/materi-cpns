@@ -98,5 +98,19 @@ export async function muatReferensi({ params, request }) {
   return denganSesi(simpanJanji(cache, `referensi:${params.id}`, () => ambil(`/data/referensi/${enc(params.id)}`)), request);
 }
 
+/**
+ * Loader satu latihan berwaktu (/subtes/:id/latihan/:no dan halaman pembahasannya). Latihan yang
+ * tidak ada di daftar (/data/awal) tidak diminta ke server: halamannya menampilkan "tidak ditemukan".
+ */
+export async function muatLatihan({ params, request }) {
+  const awal = await denganSesi(ambilAwal(), request);
+  const id = String(params.id).toLowerCase();
+  // Hanya bentuk baku ("1", bukan "01"), sama dengan server: satu latihan punya satu alamat
+  const no = /^[1-9]\d*$/.test(params.no) ? Number(params.no) : NaN;
+  if (!(awal.latihan?.[id] || []).some((l) => l.no === no)) return { tidakDitemukan: true };
+  const enc = encodeURIComponent;
+  return { latihan: await denganSesi(simpanJanji(cache, `latihan:${id}/${no}`, () => ambil(`/data/latihan/${enc(id)}/${no}`)), request) };
+}
+
 /** Loader riwayat masuk (/info-login); tidak butuh sesi. Selalu diambil baru. */
 export const muatInfoLogin = () => ambil('/data/info-login');
