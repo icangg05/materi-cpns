@@ -52,42 +52,32 @@ export function usePwa() {
 }
 
 // ---------- Saran pasang di beranda ----------
-// Saran muncul sendiri, tetapi jarang (diminta pengguna 2026-12-08: "jangan terlalu sering muncul"):
-// paling banyak tiga kali per perangkat, berjarak 7 lalu 30 hari dari kemunculan sebelumnya. Jeda
-// dihitung sejak saran TAMPIL, bukan sejak ditutup, supaya saran yang diabaikan pun tidak muncul lagi
-// di kunjungan berikutnya. Tombol di menu akun tetap ada kapan saja.
-const KUNCI_SARAN = 'cpns2026.saranPasang'; // { kali: jumlah tampil, terakhir: cap waktu tampil terakhir }
-const HARI = 24 * 60 * 60 * 1000;
-/** Jeda (hari) sebelum kemunculan ke-1, ke-2, dan ke-3. Sesudah itu saran tidak muncul lagi. */
-export const JEDA_SARAN = [0, 7, 30];
+// Saran muncul sekali setiap kali masuk (login). Diminta pengguna 2026-12-08, menggantikan aturan
+// pertama (paling banyak tiga kali per perangkat, berjarak 7 lalu 30 hari).
+// Halaman masuk (public/assets/js/masuk.js) menaruh tanda saat form masuk dikirim. Beranda menampilkan
+// saran bila tanda itu ada dan menghapusnya begitu saran tampil, jadi sampai masuk berikutnya saran
+// tidak muncul lagi, baik ditutup, diabaikan, maupun dipakai. Tombol di menu akun tetap ada kapan saja.
+// Kunci dan nilainya harus sama dengan di masuk.js.
+const KUNCI_SARAN = 'cpns2026.saranPasang';
+const TANDA_MASUK = 'masuk'; // baru masuk dan belum diberi saran
 
-/** Catatan kemunculan. Yang tidak terbaca atau rusak dianggap belum ada; catatSaranPasang yang menjaga. */
-function bacaSaran() {
-  let c = null;
+/** Apakah saran pasang boleh muncul sekarang: sudah masuk lagi sejak saran terakhir tampil. */
+export function bolehSaranPasang() {
   try {
-    c = JSON.parse(localStorage.getItem(KUNCI_SARAN));
+    return localStorage.getItem(KUNCI_SARAN) === TANDA_MASUK;
   } catch {
-    /* dianggap belum pernah tampil */
+    return false; // penyimpanan diblokir: tanda tidak terbaca, saran tidak ditampilkan
   }
-  return { kali: Math.max(0, Math.floor(Number(c?.kali)) || 0), terakhir: Number(c?.terakhir) || 0 };
-}
-
-/** Apakah saran pasang boleh muncul sekarang menurut catatan kemunculannya. */
-export function bolehSaranPasang(kini = Date.now()) {
-  const c = bacaSaran();
-  if (c.kali >= JEDA_SARAN.length) return false;
-  return kini - c.terakhir >= JEDA_SARAN[c.kali] * HARI;
 }
 
 /**
- * Catat satu kemunculan. Mengembalikan false bila tidak bisa disimpan (penyimpanan diblokir atau
- * penuh): saran lalu tidak ditampilkan, karena tanpa catatan ia akan muncul di setiap kunjungan.
+ * Catat bahwa saran sudah tampil untuk masuk kali ini. Mengembalikan false bila tandanya tidak bisa
+ * dihapus: saran lalu tidak ditampilkan, karena kalau tidak ia akan muncul di setiap kunjungan.
  */
-export function catatSaranPasang(kini = Date.now()) {
-  const c = bacaSaran();
+export function catatSaranPasang() {
   try {
-    localStorage.setItem(KUNCI_SARAN, JSON.stringify({ kali: c.kali + 1, terakhir: kini }));
-    return true;
+    localStorage.removeItem(KUNCI_SARAN);
+    return localStorage.getItem(KUNCI_SARAN) === null;
   } catch {
     return false;
   }

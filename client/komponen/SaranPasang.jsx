@@ -1,7 +1,7 @@
 // Saran memasang situs sebagai aplikasi (PWA). Muncul sendiri di beranda bila browser bisa memasangnya
 // dan situs belum terpasang, sebagai kartu mengambang yang tidak menghalangi halaman (bukan modal, dan
-// fokus tidak dipindahkan). Supaya tidak mengganggu, kemunculannya dibatasi lib/pwa.js: paling banyak
-// tiga kali per perangkat, berjarak 7 lalu 30 hari. Satu kemunculan dihitung begitu kartu tampil.
+// fokus tidak dipindahkan). Muncul sekali setiap kali masuk (login): tandanya ditaruh halaman masuk dan
+// dihapus lib/pwa.js begitu kartu tampil, jadi sampai masuk berikutnya kartu tidak muncul lagi.
 // - Chrome/Edge: tombol "Pasang" memanggil dialog pasang bawaan browser.
 // - iPhone/iPad: tidak ada dialog pasang, jadi kartunya berisi petunjuk Bagikan → Tambahkan ke Layar Utama.
 // Kartu hilang saat ditutup, saat dialog pasang selesai, atau saat pindah dari beranda. Tombol
@@ -24,6 +24,7 @@ export function SaranPasang() {
     if (!bisa || !bolehSaranPasang()) return undefined;
     const t = setTimeout(() => {
       // Diperiksa lagi saat akan tampil: tab lain bisa saja sudah menampilkannya lebih dulu
+      // (tandanya dipakai bersama semua tab)
       if (bolehSaranPasang() && catatSaranPasang()) setTampil(true);
     }, TUNDA);
     return () => clearTimeout(t);
