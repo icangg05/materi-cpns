@@ -28,9 +28,10 @@
   --radius-xl: 1rem;
   --radius-2xl: 1.5rem;
 
-  /* Latar halaman terang: putih, seperti halaman PDF sumber materi. Kartu juga putih, jadi terpisah dari
-     latar lewat garis tepi (border-slate-200/300) dan shadow-xs yang dipertegas di bawah. */
-  --color-latar: #FFFFFF;
+  /* Latar halaman terang: krem kekuningan seperti kertas PDF sumber materi (nilainya sama dengan khaki-50).
+     Kartu putih terpisah dari latar lewat garis tepi (border-slate-200/300) dan shadow-xs yang dipertegas
+     di bawah (kontras latar dengan putih 1.09:1; teks slate-600 di atasnya 6.9:1). */
+  --color-latar: #F8F5EC;
   --shadow-xs: 0 1px 2px 0 rgb(15 23 42 / 0.06), 0 2px 8px -2px rgb(15 23 42 / 0.08);
 
   /* Dua peran, mengikuti cpnslab.id: `sans` (Inter) untuk semua teks biasa: paragraf materi, soal, opsi,
