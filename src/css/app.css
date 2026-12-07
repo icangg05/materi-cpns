@@ -10,6 +10,22 @@
 /* Layar pendek (laptop dengan zoom, HP mendatar): halaman masuk dipadatkan agar tetap muat satu layar */
 @custom-variant pendek (@media (max-height: 720px));
 
+/* Beranda di HP (di bawah md) muat satu layar tanpa digulir, jadi tata letaknya mengikuti TINGGI layar
+   (client/halaman/Beranda.jsx). Urutan di bawah ini penting: varian yang ditulis belakangan menang.
+   - hp-lega   (tinggi ≥ 760px dan lebar ≥ 380px): deskripsi subtes tampil di kartu besar
+   - hp-rapat  (tinggi < 800px): jarak hero, kartu, dan footer dirapatkan
+   - hp-padat  (tinggi < 740px): kartu subtes besar menjadi satu baris tanpa ilustrasi, dan sisa ruang
+     dibagi ke baris kartu besar dan Kisi-Kisi
+   - hp-pendek (tinggi < 660px): teks footer disembunyikan dan keterangan hitung mundur dipersingkat
+   - hp-mini   (tinggi < 600px, mis. iPhone SE di Safari): baris keterangan kartu ringkas dan Kisi-Kisi
+     disembunyikan
+   Di bawah ±545px halaman tetap bisa digulir sedikit; tidak ada isi yang terpotong. */
+@custom-variant hp-lega (@media (23.75rem <= width < 48rem) and (height >= 47.5rem));
+@custom-variant hp-rapat (@media (width < 48rem) and (height < 50rem));
+@custom-variant hp-padat (@media (width < 48rem) and (height < 46.25rem));
+@custom-variant hp-pendek (@media (width < 48rem) and (height < 41.25rem));
+@custom-variant hp-mini (@media (width < 48rem) and (height < 37.5rem));
+
 /* Palet diambil dari seragam PNS: biru batik Korpri, emas lambang Korpri, khaki PDH. */
 @theme {
   /* Sudut membulat mengikuti cpnslab.id. Skala ini satu-satunya yang tersedia (ukuran bawaan Tailwind
@@ -41,28 +57,31 @@
   --font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-display: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
 
-  /* Skala font tetap (tanpa ukuran lepas text-[..px]): 12 / 14 / 15 / 17 / 20 / 24 / 28 / 32 / 40px.
-     - xs 12px hanya untuk lencana & pil tebal (Segera hadir, PDF, SKD).
-     - sm 14px untuk keterangan dan status, supaya tetap terbaca di HP saat di jalan.
-     - base 15px = teks badan (body memakai text-base, jadi "text-base" tidak lagi lebih kecil dari teks biasa).
-     Pengecualian yang disengaja: input halaman masuk 16px agar iPhone tidak memperbesar halaman. */
-  --text-xs: 0.75rem;
-  --text-xs--line-height: 1rem;
-  --text-sm: 0.875rem;
-  --text-sm--line-height: 1.25rem;
-  --text-base: 0.9375rem;
-  --text-base--line-height: 1.5rem;
-  --text-lg: 1.0625rem;
-  --text-lg--line-height: 1.5rem;
-  --text-xl: 1.25rem;
-  --text-xl--line-height: 1.75rem;
-  --text-2xl: 1.5rem;
-  --text-2xl--line-height: 1.875rem;
-  --text-3xl: 1.75rem;
-  --text-3xl--line-height: 2.125rem;
-  --text-4xl: 2rem;
-  --text-4xl--line-height: 2.375rem;
-  --text-5xl: 2.5rem;
+  /* Skala font tetap (tanpa ukuran lepas text-[..px]). Tiap ukuran = ukuran dasar × --skala-teks (0,8,
+     diatur di :root di bawah blok ini; dipilih pengguna 2026-12-07 agar layar lebih lega). Ukuran dasar
+     12 / 14 / 15 / 17 / 20 / 24 / 28 / 32 / 40px menjadi 9,6 / 11,2 / 12 / 13,6 / 16 / 19,2 / 22,4 / 25,6 / 32px.
+     - xs hanya untuk lencana & pil tebal (Segera hadir, PDF, SKD).
+     - sm untuk keterangan dan status.
+     - base = teks badan (body memakai text-base, jadi "text-base" tidak lebih kecil dari teks biasa).
+     Tidak ikut skala: input halaman masuk 16px (agar iPhone tidak memperbesar halaman) dan tabel modal
+     jadwal (sudah 0,85 × ukuran dasar, lihat client/komponen/JadwalDialog.jsx). */
+  --text-xs: calc(0.75rem * var(--skala-teks));
+  --text-xs--line-height: calc(1rem * var(--skala-teks));
+  --text-sm: calc(0.875rem * var(--skala-teks));
+  --text-sm--line-height: calc(1.25rem * var(--skala-teks));
+  --text-base: calc(0.9375rem * var(--skala-teks));
+  --text-base--line-height: calc(1.5rem * var(--skala-teks));
+  --text-lg: calc(1.0625rem * var(--skala-teks));
+  --text-lg--line-height: calc(1.5rem * var(--skala-teks));
+  --text-xl: calc(1.25rem * var(--skala-teks));
+  --text-xl--line-height: calc(1.75rem * var(--skala-teks));
+  --text-2xl: calc(1.5rem * var(--skala-teks));
+  --text-2xl--line-height: calc(1.875rem * var(--skala-teks));
+  --text-3xl: calc(1.75rem * var(--skala-teks));
+  --text-3xl--line-height: calc(2.125rem * var(--skala-teks));
+  --text-4xl: calc(2rem * var(--skala-teks));
+  --text-4xl--line-height: calc(2.375rem * var(--skala-teks));
+  --text-5xl: calc(2.5rem * var(--skala-teks));
   --text-5xl--line-height: 1;
 
   --color-korpri-50: #EEF4FB;
@@ -97,7 +116,14 @@
   --color-khaki-700: #7A6C45;
   --color-khaki-800: #5E5336;
 
-  --container-baca: 34rem;
+  /* Lebar kolom baca ikut skala teks, supaya panjang baris tetap ±72 karakter */
+  --container-baca: calc(34rem * var(--skala-teks));
+}
+
+/* Pengali semua ukuran teks di skala font (lihat @theme di atas). Ubah angka ini untuk memperbesar atau
+   memperkecil seluruh teks situs sekaligus: 1 = ukuran dasar. */
+:root {
+  --skala-teks: 0.8;
 }
 
 /* Motif batik (kawung sederhana) untuk latar hero, pita subtes, dan halaman masuk */
@@ -616,7 +642,7 @@ dialog.isi-halaman::backdrop {
   border-radius: var(--radius-md);
   background-color: #fff;
   color: #334155; /* slate-700 */
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;

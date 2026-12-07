@@ -296,10 +296,15 @@ export function Header({ aktif = '', kisiSubtes, kisiTopik = '', onDaftar }) {
   );
 }
 
-export function Footer() {
+/**
+ * @param {object} p
+ * @param {string} [p.className] kelas tambahan untuk <footer>
+ * @param {string} [p.kelasIsi]  kelas tambahan untuk pembungkus teksnya (beranda merapatkannya di HP)
+ */
+export function Footer({ className = '', kelasIsi = '' }) {
   return (
-    <footer id="site-footer" className="border-t border-slate-200 bg-white">
-      <div className="mx-auto max-w-6xl px-4 py-4 text-center text-xs text-slate-600 sm:px-6 sm:text-sm">
+    <footer id="site-footer" className={`border-t border-slate-200 bg-white ${className}`}>
+      <div className={`mx-auto max-w-6xl px-4 py-4 text-center text-xs text-slate-600 sm:px-6 sm:text-sm ${kelasIsi}`}>
         <p>
           <span className="font-bold text-korpri-800">Materi SKD CPNS 2026</span> · Dikembangkan oleh <span className="font-semibold text-slate-800">Ilmi Faizan</span>
         </p>

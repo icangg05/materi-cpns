@@ -52,13 +52,13 @@ export function Toc({ subtes, struktur, aktifKey, buka, onUbah, langsung, refere
           aria-current={on ? 'page' : undefined}
           onPointerEnter={siapkan}
           onFocus={siapkan}
-          className={`flex min-h-10 items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[0.8125rem] leading-snug transition lg:min-h-8 lg:text-xs ${on ? 'bg-korpri-700 font-semibold text-white' : isi ? 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' : 'text-slate-600 hover:bg-slate-100'}`}
+          className={`flex min-h-10 items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[length:calc(0.8125rem*var(--skala-teks))] leading-snug transition lg:min-h-8 lg:text-xs ${on ? 'bg-korpri-700 font-semibold text-white' : isi ? 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' : 'text-slate-600 hover:bg-slate-100'}`}
         >
           <span className="min-w-0">{s.judul}</span>
           {!isi ? (
             <SegeraHadir />
           ) : nSoal ? (
-            <span className={`shrink-0 text-xs tabular-nums lg:text-[0.6875rem] ${on ? 'text-korpri-100' : 'text-slate-600'}`}>{nSoal} soal</span>
+            <span className={`shrink-0 text-xs tabular-nums ${on ? 'text-korpri-100' : 'text-slate-600'}`}>{nSoal} soal</span>
           ) : null}
         </Link>
       </li>

@@ -11,8 +11,8 @@ const DESKRIPSI = 'Rangkuman materi, latihan soal dengan pembahasan, dan jadwal 
 
 /** Kelas <body> kerangka: sama dengan yang dipasang React, supaya warna latar tidak berkedip saat dimuat. */
 const BODY = {
-  terang: 'bg-slate-50 font-sans text-[15.3px] text-slate-800 antialiased',
-  batik: 'bg-batik font-sans text-[15.3px] text-white antialiased selection:bg-emas-300/35 selection:text-white',
+  terang: 'bg-latar font-sans text-base text-slate-800 antialiased',
+  batik: 'bg-batik font-sans text-base text-white antialiased selection:bg-emas-300/35 selection:text-white',
 };
 
 /** Kirim kerangka SPA (views/spa.eta). Isi halamannya dirender client/main.jsx sesuai alamat. */
