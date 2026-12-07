@@ -175,7 +175,7 @@ export default function Beranda() {
           </div>
         </section>
 
-        <section aria-labelledby="judul-pilih" className="relative mx-auto -mt-10 w-full max-w-5xl px-4 pb-5 sm:px-6 md:pb-14 hp-rapat:pb-3 hp-mini:pb-1.5">
+        <section aria-labelledby="judul-pilih" className="relative mx-auto -mt-10 w-full max-w-5xl px-4 pb-5 sm:px-6 md:pb-14 hp-rapat:pb-3 hp-mini:pb-1">
           <h2 id="judul-pilih" className="sr-only">Pilih subtes</h2>
           {adaGagal && (
             // Materi yang gagal dimuat dibedakan dari materi yang memang belum ada

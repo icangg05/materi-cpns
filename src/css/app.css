@@ -13,21 +13,22 @@
 /* Beranda di HP (di bawah md) muat satu layar tanpa digulir (client/halaman/Beranda.jsx). Kartu setinggi
    isinya; hero batik yang mengisi sisa tinggi layar. Agar tetap muat di layar pendek, isi dikurangi
    bertahap menurut TINGGI layar. Urutan di bawah ini penting: varian yang ditulis belakangan menang.
-   - hp-rapat  (tinggi < 800px): jarak hero, kartu, dan footer dirapatkan
-   - hp-padat  (tinggi < 740px; < 700px bila lebar ≥ 400px): kartu subtes besar menjadi satu baris tanpa
+   - hp-rapat  (tinggi < 820px): jarak hero, kartu, dan footer dirapatkan
+   - hp-padat  (tinggi < 756px; < 710px bila lebar ≥ 430px): kartu subtes besar menjadi satu baris tanpa
      ilustrasi
-   - hp-pendek (tinggi < 660px): teks footer disembunyikan dan keterangan hitung mundur dipersingkat
-   - hp-mini   (tinggi < 600px, mis. iPhone SE di Safari): baris keterangan kartu ringkas dan Kisi-Kisi
+   - hp-pendek (tinggi < 680px): teks footer disembunyikan dan keterangan hitung mundur dipersingkat
+   - hp-mini   (tinggi < 612px, mis. iPhone SE di Safari): baris keterangan kartu ringkas dan Kisi-Kisi
      disembunyikan
-   Di bawah ±540px halaman tetap bisa digulir sedikit; tidak ada isi yang terpotong. */
-@custom-variant hp-rapat (@media (width < 48rem) and (height < 50rem));
+   Di bawah ±545px halaman tetap bisa digulir sedikit; tidak ada isi yang terpotong.
+   Ambang ini diukur pada --skala-teks 0,9: bila skala teks dinaikkan lagi, ambangnya perlu ikut naik. */
+@custom-variant hp-rapat (@media (width < 48rem) and (height < 51.25rem));
 @custom-variant hp-padat {
-  @media (width < 25rem) and (height < 46.25rem), (25rem <= width < 48rem) and (height < 43.75rem) {
+  @media (width < 26.875rem) and (height < 47.25rem), (26.875rem <= width < 48rem) and (height < 44.375rem) {
     @slot;
   }
 }
-@custom-variant hp-pendek (@media (width < 48rem) and (height < 41.25rem));
-@custom-variant hp-mini (@media (width < 48rem) and (height < 37.5rem));
+@custom-variant hp-pendek (@media (width < 48rem) and (height < 42.5rem));
+@custom-variant hp-mini (@media (width < 48rem) and (height < 38.25rem));
 
 /* Palet diambil dari seragam PNS: biru batik Korpri, emas lambang Korpri, khaki PDH. */
 @theme {
@@ -60,10 +61,10 @@
   --font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-display: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
 
-  /* Skala font tetap (tanpa ukuran lepas text-[..px]). Tiap ukuran = ukuran dasar × --skala-teks (0,85,
+  /* Skala font tetap (tanpa ukuran lepas text-[..px]). Tiap ukuran = ukuran dasar × --skala-teks (0,9,
      diatur di :root di bawah blok ini; dipilih pengguna 2026-12-07 agar layar lebih lega). Ukuran dasar
-     12 / 14 / 15 / 17 / 20 / 24 / 28 / 32 / 40px menjadi 10,2 / 11,9 / 12,75 / 14,45 / 17 / 20,4 / 23,8 /
-     27,2 / 34px.
+     12 / 14 / 15 / 17 / 20 / 24 / 28 / 32 / 40px menjadi 10,8 / 12,6 / 13,5 / 15,3 / 18 / 21,6 / 25,2 /
+     28,8 / 36px.
      - xs hanya untuk lencana & pil tebal (Segera hadir, PDF, SKD).
      - sm untuk keterangan dan status.
      - base = teks badan (body memakai text-base, jadi "text-base" tidak lebih kecil dari teks biasa).
@@ -127,7 +128,7 @@
 /* Pengali semua ukuran teks di skala font (lihat @theme di atas). Ubah angka ini untuk memperbesar atau
    memperkecil seluruh teks situs sekaligus: 1 = ukuran dasar. */
 :root {
-  --skala-teks: 0.85;
+  --skala-teks: 0.9;
 }
 
 /* Motif batik (kawung sederhana) untuk latar hero, pita subtes, dan halaman masuk */
