@@ -256,6 +256,7 @@ Satu latihan adalah satu file `materi/latihan/<subtes>-<nomor>.json`, misalnya `
 - Format soal sama dengan soal subbab. `pertanyaan` boleh berupa teks atau deretan blok (`paragraph`, `list`, `table`) untuk soal berbacaan, berdaftar pernyataan, atau bertabel. Tabel di dalam soal tetap tampil sebagai tabel di HP, dengan kolom angka rata kanan (blok tabel materi berubah menjadi kartu per baris).
 - `topik` = `id` poin kisi-kisi, dipakai untuk rincian hasil per poin; soal tanpa `topik` masuk "Lainnya". `tipe` (`hots` atau `konsep`) hanya catatan penyusun dan tidak ditampilkan.
 - Soal TKP memakai `"skor": { "A": 5, "B": 4, … }` sebagai ganti `jawaban`.
+- Soal tampil menurut urutan di file. Di latihan TWK, soal Bahasa Indonesia selalu ditaruh paling akhir (dengan 30 soal: nomor 26–30), seperti di ujian; poin lainnya boleh berselang-seling.
 - Durasi tidak ditulis di file latihan; ubah `waktu` subtes di `materi/kisi-kisi.json` bila perlu.
 
 ## Header selalu tampil
