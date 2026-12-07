@@ -5958,6 +5958,35 @@
           ],
           "soal": [
             {
+              "id": "twk-bhs-08",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Cermati paragraf berikut!" },
+                { "type": "paragraph", "text": "Kualitas udara di sejumlah kota besar terus menurun dalam lima tahun terakhir. Pertumbuhan kendaraan bermotor yang pesat tidak diimbangi penambahan ruang terbuka hijau. Pembangunan kawasan industri di pinggir kota juga menambah beban pencemaran. Di sisi lain, penggunaan transportasi umum masih rendah karena layanannya belum merata." },
+                { "type": "paragraph", "text": "Simpulan yang tepat untuk paragraf tersebut adalah…" }
+              ],
+              "opsi": {
+                "A": "Pertumbuhan kendaraan bermotor merupakan satu-satunya penyebab pencemaran udara",
+                "B": "Pembangunan kawasan industri di pinggir kota sebaiknya segera dihentikan pemerintah",
+                "C": "Penurunan kualitas udara kota besar dipicu beberapa faktor yang saling berkaitan",
+                "D": "Layanan transportasi umum di kota besar sudah merata dan sangat memadai",
+                "E": "Ruang terbuka hijau tidak berpengaruh terhadap kualitas udara di perkotaan"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Simpulan adalah pernyataan yang merangkum keseluruhan isi paragraf, bukan mengulang satu kalimat saja dan bukan pula menambahkan informasi baru. Paragraf tersebut memuat beberapa hal sekaligus, yaitu penurunan kualitas udara, pertumbuhan kendaraan, minimnya ruang terbuka hijau, pembangunan kawasan industri, dan rendahnya penggunaan transportasi umum. Opsi C merangkum semuanya karena menyebut penurunan kualitas udara **dipicu beberapa faktor yang saling berkaitan**." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "Keliru karena memakai kata mutlak “satu-satunya”, padahal paragraf menyebut banyak faktor." },
+                    { "label": "B", "text": "Berupa saran atau solusi, bukan simpulan isi bacaan." },
+                    { "label": "D", "text": "Bertentangan dengan kalimat terakhir, yang justru menyebut layanan belum merata." },
+                    { "label": "E", "text": "Bertentangan dengan isi paragraf, yang menyoroti kurangnya ruang terbuka hijau." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Tips: curigai opsi yang bersifat mutlak dan opsi yang berisi saran." }
+              ]
+            },
+            {
               "id": "twk-bhs-04",
               "pertanyaan": [
                 { "type": "paragraph", "text": "Pelestarian kebudayaan daerah di tengah derasnya arus globalisasi bukan sekadar upaya romantisme masa lalu, melainkan strategi ketahanan nasional yang fundamental. Di era digital, nilai-nilai kearifan lokal sering kali terpinggirkan oleh budaya populer yang cenderung seragam dan konsumtif. Padahal, kekayaan budaya Nusantara merupakan modal sosial yang kuat dalam mempererat persatuan dan kesatuan bangsa di bawah payung Bhinneka Tunggal Ika. Pemerintah berupaya mengintegrasikan nilai-nilai tersebut ke dalam sistem pendidikan dan ruang publik digital agar tetap relevan. Namun, tantangan terbesarnya adalah menumbuhkan rasa kepemilikan dan kebanggaan pada generasi muda terhadap identitas budayanya sendiri tanpa harus menutup diri dari kemajuan teknologi. Oleh karena itu, diperlukan sinergi antara pelestarian nilai luhur dan inovasi kreatif agar budaya lokal tetap berdaya saing di kancah global." },
@@ -6050,6 +6079,34 @@
             }
           ],
           "soal": [
+            {
+              "id": "twk-bhs-09",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Cermati kalimat berikut!" },
+                { "type": "paragraph", "text": "Kepala Badan Kepegawaian Negara menegaskan bahwa seluruh pelamar wajib mengunggah dokumen persyaratan, seperti: ijazah, transkrip nilai, dan surat keterangan sehat sebelum masa pendaftaran ditutup." },
+                { "type": "paragraph", "text": "Perbaikan ejaan yang salah dalam kalimat tersebut adalah…" }
+              ],
+              "opsi": {
+                "A": "*Kepala Badan Kepegawaian Negara* seharusnya ditulis dengan huruf kecil",
+                "B": "*mengunggah* seharusnya ditulis *mengupload*",
+                "C": "*transkrip* seharusnya ditulis *transkip*",
+                "D": "Tanda titik dua (:) setelah kata *seperti* dihilangkan",
+                "E": "*ijazah* seharusnya ditulis *ijasah*"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Kesalahannya ada pada **tanda titik dua** setelah kata *seperti*. Tanda titik dua tidak dipakai bila perincian merupakan bagian dari kalimat itu sendiri, termasuk setelah kata *seperti, antara lain, meliputi,* dan *yaitu*. Perbaikannya: “… wajib mengunggah dokumen persyaratan, seperti ijazah, transkrip nilai, dan surat keterangan sehat sebelum masa pendaftaran ditutup.”" },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "Sudah benar. Nama jabatan yang diikuti nama instansi ditulis dengan huruf kapital: *Kepala Badan Kepegawaian Negara*." },
+                    { "label": "B", "text": "Sudah benar. *Mengunggah* adalah padanan baku untuk *upload*; *mengupload* tidak baku." },
+                    { "label": "C", "text": "Sudah benar. Bentuk bakunya *transkrip*, bukan *transkip*." },
+                    { "label": "E", "text": "Sudah benar. Bentuk bakunya *ijazah*, bukan *ijasah*." }
+                  ]
+                }
+              ]
+            },
             {
               "id": "twk-bhs-06",
               "pertanyaan": [
@@ -6147,7 +6204,34 @@
               ]
             }
           ],
-          "soal": []
+          "soal": [
+            {
+              "id": "twk-bhs-10",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Cermati paragraf berikut!" },
+                { "type": "paragraph", "text": "(1) Pemerintah daerah menggalakkan gerakan menanam pohon di sepanjang bantaran sungai. (2) Banyak para warga ikut serta dalam kegiatan tersebut sejak pagi hari. (3) Bibit pohon disediakan oleh dinas lingkungan hidup setempat. (4) Gerakan ini bertujuan mencegah erosi pada musim hujan. (5) Kegiatan itu akan dievaluasi setiap tiga bulan." },
+                { "type": "paragraph", "text": "Kalimat tidak efektif dalam paragraf tersebut adalah kalimat nomor…" }
+              ],
+              "opsi": {
+                "A": "(1)",
+                "B": "(2)",
+                "C": "(3)",
+                "D": "(4)",
+                "E": "(5)"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Kalimat (2) tidak efektif karena **pemborosan kata (pleonasme)**: *banyak* dan *para* sama-sama menyatakan jamak, jadi cukup dipakai salah satu. Perbaikannya: *Banyak warga ikut serta dalam kegiatan tersebut sejak pagi hari* atau *Para warga ikut serta dalam kegiatan tersebut sejak pagi hari*." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "(1), (3), dan (4)", "text": "Sudah efektif: unsur kalimatnya lengkap, hemat kata, dan logis. Kalimat (3) berbentuk pasif, tetapi itu bukan kesalahan." },
+                    { "label": "(5)", "text": "Sudah efektif. *Setiap tiga bulan* sudah hemat; yang boros adalah *setiap tiga bulan sekali*." }
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "nilai-cerpen",
@@ -6176,7 +6260,64 @@
               ]
             }
           ],
-          "soal": []
+          "soal": [
+            {
+              "id": "twk-bhs-11",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Cermati kutipan cerpen berikut!" },
+                { "type": "paragraph", "text": "Sejak pagi Pak Rahman menyapu halaman musala yang penuh daun selepas hujan semalam. Belum lama ia bekerja, Bu Sari datang membawakan segelas teh hangat. Tak lama kemudian, beberapa pemuda kampung berdatangan membawa sapu dan ember, lalu ikut membersihkan lantai dan tempat wudu. Menjelang siang, seorang ibu dari rumah seberang mengirim sepiring pisang goreng, padahal tidak ada yang memintanya." },
+                { "type": "paragraph", "text": "Nilai sosial dalam kutipan cerpen tersebut adalah…" }
+              ],
+              "opsi": {
+                "A": "Ketaatan beribadah harus diutamakan dalam keadaan apa pun",
+                "B": "Kejujuran perlu dijaga meskipun tidak ada orang yang melihat",
+                "C": "Kedisiplinan bangun pagi membuat pekerjaan cepat selesai",
+                "D": "Kepedulian dan kerja sama antarwarga meringankan pekerjaan bersama",
+                "E": "Orang yang lebih tua harus selalu dihormati oleh yang lebih muda"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Nilai sosial berkaitan dengan hubungan antarmanusia dalam kehidupan bermasyarakat, seperti tolong-menolong, gotong royong, kepedulian, dan tenggang rasa. Kutipan tersebut menampilkan Bu Sari yang membawakan teh untuk Pak Rahman, para pemuda yang datang membersihkan musala, serta seorang ibu yang mengirim pisang goreng tanpa diminta. Rangkaian peristiwa itu menggambarkan **kepedulian dan kerja sama antarwarga**." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A, B, dan C", "text": "Opsi A mengarah pada nilai agama, opsi B pada nilai moral, dan opsi C pada nilai pendidikan atau kedisiplinan pribadi. Ketiganya memang nilai positif, tetapi bukan yang menonjol pada kutipan." },
+                    { "label": "E", "text": "Tidak tergambar, karena tidak ada adegan yang secara khusus menunjukkan penghormatan kepada orang yang lebih tua." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Kunci pembedanya: nilai sosial selalu melibatkan interaksi antarorang, bukan sikap batin seorang tokoh." },
+                { "type": "paragraph", "text": "*Catatan:* kutipan dan opsi soal ini disusun ulang dari pembahasan di video, karena teks soal aslinya belum tersedia." }
+              ]
+            },
+            {
+              "id": "twk-bhs-12",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Cermati kutipan cerpen berikut!" },
+                { "type": "paragraph", "text": "Dompet itu tergeletak di bawah bangku halte, nyaris tertutup daun kering yang basah. Di dalamnya terselip beberapa lembar uang dan sebuah kartu identitas. Arif menimbang cukup lama, sebab uang sekolahnya belum terbayar sejak bulan lalu. Namun, terbayang wajah pemilik dompet yang mungkin sedang panik mencarinya. Arif menarik napas panjang, lalu menelepon nomor yang tertera pada kartu itu. Ia memilih tetap duduk menunggu, meski bus terakhir menuju rumahnya hampir berangkat." },
+                { "type": "paragraph", "text": "Nilai moral dalam kutipan cerpen tersebut adalah…" }
+              ],
+              "opsi": {
+                "A": "Kejujuran harus tetap dijaga meskipun sedang berada dalam kesulitan",
+                "B": "Kebutuhan pribadi boleh didahulukan ketika keadaan dirasa sangat mendesak",
+                "C": "Barang temuan sebaiknya disimpan sampai pemiliknya sendiri datang mencari",
+                "D": "Setiap orang wajib melaporkan barang temuan kepada petugas keamanan terdekat",
+                "E": "Menolong orang lain pasti akan mendatangkan keuntungan secara materi"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Nilai moral berkaitan dengan baik buruknya perilaku seseorang, seperti kejujuran, tanggung jawab, dan keberanian mengakui kesalahan. Arif berada dalam situasi sulit karena uang sekolahnya belum terbayar. Meski demikian, ia tetap menghubungi pemilik dompet dan memilih menunggu, bahkan dengan risiko tertinggal bus terakhir. Pilihan itu menunjukkan bahwa **kejujuran tetap dijaga meskipun keadaan sedang mendesak**." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "B", "text": "Justru bertentangan dengan perbuatan tokoh." },
+                    { "label": "C", "text": "Keliru karena Arif tidak menyimpan dompet tersebut, melainkan aktif menghubungi pemiliknya." },
+                    { "label": "D", "text": "Terdengar benar sebagai aturan umum, tetapi bukan tindakan yang dilakukan tokoh pada kutipan sehingga tidak dapat menjadi jawaban." },
+                    { "label": "E", "text": "Salah karena menempatkan imbalan materi sebagai motif, padahal nilai moral justru lahir dari ketulusan tanpa pamrih." }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     },
