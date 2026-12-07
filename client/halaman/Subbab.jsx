@@ -88,8 +88,8 @@ function IsiSubbab({ s }) {
   const idx = urutan.findIndex((u) => u.bab.id === b.id && u.sub.id === s.id);
   const prev = urutan[idx - 1] || null;
   const next = urutan[idx + 1] || null;
-  // Latihan berikutnya (tombol di rekap latihan): subbab sesudahnya yang punya soal
-  const l = urutan.slice(idx + 1).find((u) => u.sub.nSoal);
+  // Materi berikutnya (tombol di rekap latihan): subbab berisi sesudahnya, ada latihannya atau tidak
+  const l = urutan.slice(idx + 1).find((u) => adaIsi(u.sub));
   const lanjut = l ? { href: url.subbab(subtes.id, l.bab.id, l.sub.id), label: l.sub.judul } : null;
 
   // Penanda "Lanjutkan" di ringkasan subtes: subbab berisi yang terakhir dibuka di perangkat ini

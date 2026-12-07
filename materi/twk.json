@@ -5797,6 +5797,390 @@
       ]
     },
     {
+      "id": "bahasa-indonesia",
+      "judul": "Bahasa Indonesia",
+      "deskripsi": "Ide pokok dan kalimat utama, jenis paragraf, simpulan, makna kata, ejaan dan kata baku, kalimat efektif, serta nilai dalam kutipan cerpen, lengkap dengan latihan soal.",
+      "topik": "bahasa-indonesia",
+      "subbab": [
+        {
+          "id": "ide-pokok-paragraf",
+          "judul": "Ide Pokok dan Jenis Paragraf",
+          "subjudul": "Membedakan ide pokok, kalimat utama, dan kalimat penjelas, serta mengenali letak kalimat utama",
+          "referensi": [
+            { "judul": "Video pembahasan soal Bahasa Negara (Fokus TWK #45)", "url": "https://www.youtube.com/watch?v=41MxkEE4uSs" }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Ide Pokok, Kalimat Utama, dan Kalimat Penjelas" },
+            { "type": "paragraph", "text": "Ketiga istilah ini sering tertukar, padahal pertanyaannya berbeda. Kuncinya: ide pokok berwujud **gagasan**, kalimat utama berwujud **kalimat**, dan kalimat penjelas berwujud **rincian pendukung**. Di soal, ide pokok juga disebut *gagasan utama*, *gagasan pokok*, atau *pikiran utama*." },
+            {
+              "type": "table",
+              "columns": ["Istilah", "Pengertian dan Ciri"],
+              "rows": [
+                ["Ide pokok", "Inti persoalan yang dibicarakan; berwujud frasa atau gagasan, bukan kalimat lengkap. Jawaban soal berupa pernyataan singkat."],
+                ["Kalimat utama", "Kalimat lengkap tempat ide pokok berada; bersifat umum dan dapat berdiri sendiri. Jawaban soal berupa nomor kalimat."],
+                ["Kalimat penjelas", "Rincian, contoh, data, atau akibat; tidak dapat berdiri sendiri dan sering memuat kata rujukan."]
+              ]
+            },
+            {
+              "type": "callout",
+              "title": "Ciri cepat kalimat penjelas",
+              "content": [
+                { "type": "paragraph", "text": "Mengandung kata rujukan dan penghubung seperti *hal ini, kondisi tersebut, mereka, langkah itu, selain itu, misalnya, bahkan, sebaliknya*. Kalimat yang diawali kata-kata tersebut hampir pasti **bukan kalimat utama**." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Jenis Paragraf Berdasarkan Letak Kalimat Utama" },
+            {
+              "type": "table",
+              "columns": ["Jenis", "Letak Kalimat Utama", "Penanda"],
+              "rows": [
+                ["Deduktif", "Awal paragraf", "Kalimat pertama bersifat umum, kalimat berikutnya merinci."],
+                ["Induktif", "Akhir paragraf", "Diawali *jadi, oleh karena itu, dengan demikian, oleh sebab itu*."],
+                ["Campuran", "Awal dan akhir", "Kalimat akhir mengulang gagasan kalimat awal dengan kata berbeda."],
+                ["Ineratif", "Tengah paragraf", "Diawali ilustrasi, gagasan muncul di tengah, lalu dirinci kembali."]
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-bhs-01",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Cermati paragraf berikut!" },
+                { "type": "paragraph", "text": "Kebiasaan membaca di kalangan pelajar kini menghadapi tantangan baru. Waktu yang dahulu dipakai untuk membaca buku banyak tergeser oleh tayangan video berdurasi pendek. Akibatnya, daya tahan pelajar dalam mencerna bacaan panjang ikut menurun. Sejumlah guru melaporkan bahwa siswa cepat kehilangan fokus ketika diminta membaca artikel beberapa halaman. Kondisi tersebut mendorong sekolah mencari cara baru untuk menumbuhkan minat baca." },
+                { "type": "paragraph", "text": "Ide pokok paragraf tersebut adalah…" }
+              ],
+              "opsi": {
+                "A": "Tantangan baru kebiasaan membaca di kalangan pelajar saat ini",
+                "B": "Guru mengeluhkan siswa yang cepat kehilangan fokus saat membaca",
+                "C": "Tayangan video pendek lebih diminati daripada buku bacaan cetak",
+                "D": "Sekolah wajib melarang siswa menonton video yang berdurasi pendek",
+                "E": "Daya tahan membaca pelajar meningkat setelah mengakses media digital"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Ide pokok adalah inti persoalan yang dibicarakan dalam satu paragraf dan selalu terkandung di dalam kalimat utamanya. Kalimat pertama paragraf tersebut, yaitu “Kebiasaan membaca di kalangan pelajar kini menghadapi tantangan baru”, bersifat umum dan menaungi seluruh kalimat berikutnya. Karena itu, ide pokoknya adalah **tantangan baru yang dihadapi kebiasaan membaca pelajar**, sebagaimana dinyatakan pada opsi A." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "B dan C", "text": "Benar menurut isi bacaan, tetapi keduanya hanya rincian penjelas sehingga cakupannya terlalu sempit untuk menjadi ide pokok." },
+                    { "label": "D", "text": "Berupa saran yang tidak pernah disebutkan dalam paragraf." },
+                    { "label": "E", "text": "Bertentangan dengan isi bacaan, yang justru menyatakan daya tahan membaca menurun." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Perlu diingat, ide pokok berwujud inti gagasan, sedangkan kalimat utama berwujud kalimat lengkap tempat gagasan itu berada." }
+              ]
+            },
+            {
+              "id": "twk-bhs-02",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Cermati paragraf berikut!" },
+                { "type": "paragraph", "text": "(1) Sampah plastik sulit terurai dan dapat bertahan ratusan tahun di dalam tanah. (2) Limbah ini kerap menyumbat saluran air sehingga memicu banjir di permukiman warga. (3) Di laut, serpihan plastik termakan biota dan kembali ke tubuh manusia melalui rantai makanan. (4) Biaya pembersihannya pun membebani anggaran pemerintah daerah setiap tahun. (5) Oleh karena itu, pengurangan plastik sekali pakai perlu menjadi gerakan bersama." },
+                { "type": "paragraph", "text": "Kalimat utama paragraf tersebut terdapat pada kalimat nomor…" }
+              ],
+              "opsi": {
+                "A": "(1)",
+                "B": "(2)",
+                "C": "(3)",
+                "D": "(4)",
+                "E": "(5)"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Paragraf ini berpola **induktif**, yaitu kalimat utama berada di akhir. Kalimat (1) sampai (4) seluruhnya memaparkan fakta tentang dampak buruk sampah plastik: sulit terurai, menyumbat saluran air, mencemari laut melalui rantai makanan, dan membebani anggaran daerah. Keempatnya merupakan rincian yang kemudian disimpulkan pada kalimat (5), yaitu perlunya pengurangan plastik sekali pakai sebagai gerakan bersama." },
+                { "type": "paragraph", "text": "Penanda paling jelas adalah konjungsi “oleh karena itu” pada kalimat (5), yang menandai simpulan sekaligus gagasan pokok paragraf. Kata penghubung semacam “jadi”, “dengan demikian”, dan “oleh sebab itu” hampir selalu menjadi penanda kalimat utama pada paragraf induktif. Bandingkan dengan paragraf pada soal nomor 1 yang berpola deduktif agar terbiasa membedakan keduanya." }
+              ]
+            },
+            {
+              "id": "twk-bhs-03",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Pelestarian kebudayaan daerah di tengah derasnya arus globalisasi bukan sekadar upaya romantisme masa lalu, melainkan strategi ketahanan nasional yang fundamental. Di era digital, nilai-nilai kearifan lokal sering kali terpinggirkan oleh budaya populer yang cenderung seragam dan konsumtif. Padahal, kekayaan budaya Nusantara merupakan modal sosial yang kuat dalam mempererat persatuan dan kesatuan bangsa di bawah payung Bhinneka Tunggal Ika. Pemerintah berupaya mengintegrasikan nilai-nilai tersebut ke dalam sistem pendidikan dan ruang publik digital agar tetap relevan. Namun, tantangan terbesarnya adalah menumbuhkan rasa kepemilikan dan kebanggaan pada generasi muda terhadap identitas budayanya sendiri tanpa harus menutup diri dari kemajuan teknologi. Oleh karena itu, diperlukan sinergi antara pelestarian nilai luhur dan inovasi kreatif agar budaya lokal tetap berdaya saing di kancah global." },
+                { "type": "paragraph", "text": "*(Adaptasi dari tajuk rencana Kompas.id edisi Maret 2026 mengenai “Tantangan Budaya Lokal di Era Kecerdasan Buatan”.)*" },
+                { "type": "paragraph", "text": "Gagasan utama dari paragraf di atas adalah…" }
+              ],
+              "opsi": {
+                "A": "Strategi pemerintah dalam mengintegrasikan budaya dalam arus global",
+                "B": "Pentingnya inovasi kreatif bagi generasi muda di era digital",
+                "C": "Pelestarian budaya daerah sebagai strategi ketahanan nasional",
+                "D": "Pengaruh negatif budaya populer terhadap kearifan lokal Nusantara",
+                "E": "Peran Bhinneka Tunggal Ika dalam menghadapi arus globalisasi"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Kalimat utamanya adalah kalimat pertama: pelestarian kebudayaan daerah bukan sekadar romantisme masa lalu, melainkan **strategi ketahanan nasional yang fundamental**. Gagasan utamanya sesuai dengan opsi C." },
+                {
+                  "type": "list",
+                  "ordered": true,
+                  "items": [
+                    "Paragraf menekankan bahwa pelestarian budaya bukan sekadar romantisme masa lalu, melainkan bagian dari strategi fundamental untuk menjaga ketahanan bangsa.",
+                    "Isu lain, seperti integrasi ke pendidikan (A), inovasi kreatif (B), pengaruh budaya populer (D), dan peran Bhinneka Tunggal Ika (E), memang disebut, tetapi hanya sebagai penjelas atau pendukung.",
+                    "Fokus utamanya tetap pada pentingnya pelestarian."
+                  ]
+                },
+                { "type": "paragraph", "text": "Kalimat terakhir memang diawali *oleh karena itu*, tetapi isinya tindak lanjut (sinergi pelestarian dan inovasi), bukan gagasan yang menaungi seluruh paragraf. Jadi, kata penghubung saja belum cukup: periksa juga kalimat mana yang paling umum dan dijelaskan oleh kalimat lainnya." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "simpulan-makna-kata",
+          "judul": "Simpulan dan Makna Kata",
+          "subjudul": "Ciri simpulan yang benar, jawaban jebakan, dan cara menentukan makna kata dalam bacaan",
+          "referensi": [
+            { "judul": "Video pembahasan soal Bahasa Negara (Fokus TWK #45)", "url": "https://www.youtube.com/watch?v=41MxkEE4uSs" }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Simpulan Paragraf" },
+            { "type": "paragraph", "text": "Simpulan adalah pernyataan yang **merangkum keseluruhan isi bacaan**. Simpulan harus mencakup semua informasi penting, tidak boleh menambah hal baru, dan tidak boleh hanya mengulang satu kalimat." },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Ciri simpulan yang benar", "text": "Cakupannya luas, sejalan dengan isi, dan memakai kata seperti *dipicu, disebabkan, merupakan, menunjukkan*." },
+                { "label": "Ciri jawaban jebakan", "text": "Memakai kata mutlak (*satu-satunya, seluruh, hanya, pasti*), berisi saran atau solusi, atau bertentangan dengan isi bacaan." }
+              ]
+            },
+            {
+              "type": "callout",
+              "title": "Bila paragraf punya kalimat penutup",
+              "content": [
+                { "type": "paragraph", "text": "Paragraf yang ditutup dengan *oleh karena itu*, *jadi*, atau *dengan demikian* biasanya sudah memuat simpulannya di kalimat terakhir. Opsi yang benar adalah parafrasa kalimat itu yang tetap sejalan dengan seluruh isi. Saran yang menjadi jebakan adalah saran **baru** yang tidak ada di bacaan." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Makna Kata dalam Bacaan" },
+            { "type": "paragraph", "text": "Soal bacaan juga sering menanyakan kata yang tepat untuk menggantikan sebuah kata dalam teks. Yang dicari adalah kata yang **maknanya paling dekat dalam kalimat itu**, bukan sekadar kata yang terdengar mirip." },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                "Baca kalimat tempat kata itu berada, lalu tentukan maknanya di kalimat tersebut.",
+                "Masukkan tiap opsi ke dalam kalimat. Pilih yang tidak mengubah maksud kalimat.",
+                "Bila beberapa opsi maknanya berdekatan, pilih yang paling setara, bukan yang lebih umum atau yang bergeser penekanannya. Contoh: *fundamental* berarti mendasar; *penting* lebih umum, sedangkan *utama* menekankan prioritas."
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-bhs-04",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Pelestarian kebudayaan daerah di tengah derasnya arus globalisasi bukan sekadar upaya romantisme masa lalu, melainkan strategi ketahanan nasional yang fundamental. Di era digital, nilai-nilai kearifan lokal sering kali terpinggirkan oleh budaya populer yang cenderung seragam dan konsumtif. Padahal, kekayaan budaya Nusantara merupakan modal sosial yang kuat dalam mempererat persatuan dan kesatuan bangsa di bawah payung Bhinneka Tunggal Ika. Pemerintah berupaya mengintegrasikan nilai-nilai tersebut ke dalam sistem pendidikan dan ruang publik digital agar tetap relevan. Namun, tantangan terbesarnya adalah menumbuhkan rasa kepemilikan dan kebanggaan pada generasi muda terhadap identitas budayanya sendiri tanpa harus menutup diri dari kemajuan teknologi. Oleh karena itu, diperlukan sinergi antara pelestarian nilai luhur dan inovasi kreatif agar budaya lokal tetap berdaya saing di kancah global." },
+                { "type": "paragraph", "text": "*(Adaptasi dari tajuk rencana Kompas.id edisi Maret 2026 mengenai “Tantangan Budaya Lokal di Era Kecerdasan Buatan”.)*" },
+                { "type": "paragraph", "text": "Berdasarkan teks tersebut, simpulan yang paling tepat mengenai posisi budaya lokal di era modern adalah…" }
+              ],
+              "opsi": {
+                "A": "Budaya lokal akan hilang sepenuhnya oleh budaya populer yang cenderung seragam dan konsumtif",
+                "B": "Keberlanjutan budaya lokal bergantung pada kemampuan menyinergikan nilai luhur dengan inovasi terkini",
+                "C": "Globalisasi merupakan tantangan besar dalam mempererat persatuan dan kesatuan",
+                "D": "Kebanggaan generasi muda terhadap identitas budayanya semakin memudar",
+                "E": "Kearifan lokal Nusantara sudah tidak relevan lagi dengan kemajuan teknologi"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Simpulan sebuah paragraf biasanya merupakan inti dari solusi atau pernyataan penutup yang merangkum seluruh pesan. Kalimat terakhir teks secara eksplisit menyebutkan *“diperlukan sinergi antara pelestarian nilai luhur dan inovasi kreatif agar budaya lokal tetap berdaya saing”*. Opsi B memparafrasakan kalimat tersebut dengan kata **keberlanjutan** dan **menyinergikan**." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "Terlalu pesimistis dan ekstrem (“akan hilang sepenuhnya”). Teks justru membahas upaya untuk mencegah hal tersebut." },
+                    { "label": "C", "text": "Benar bahwa globalisasi adalah tantangan, tetapi ini hanya salah satu premis, bukan simpulan menyeluruh tentang posisi budaya lokal." },
+                    { "label": "D", "text": "Teks menyebut menumbuhkan rasa bangga sebagai “tantangan terbesar”, tetapi tidak menyatakan bahwa kebanggaan itu sudah memudar." },
+                    { "label": "E", "text": "Bertentangan dengan isi teks. Teks justru menyatakan pemerintah berupaya agar nilai-nilai tersebut “tetap relevan” di ruang publik digital." }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-bhs-05",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Pelestarian kebudayaan daerah di tengah derasnya arus globalisasi bukan sekadar upaya romantisme masa lalu, melainkan strategi ketahanan nasional yang **fundamental**. Di era digital, nilai-nilai kearifan lokal sering kali terpinggirkan oleh budaya populer yang cenderung seragam dan konsumtif. Padahal, kekayaan budaya Nusantara merupakan modal sosial yang kuat dalam mempererat persatuan dan kesatuan bangsa di bawah payung Bhinneka Tunggal Ika. Pemerintah berupaya mengintegrasikan nilai-nilai tersebut ke dalam sistem pendidikan dan ruang publik digital agar tetap relevan. Namun, tantangan terbesarnya adalah menumbuhkan rasa kepemilikan dan kebanggaan pada generasi muda terhadap identitas budayanya sendiri tanpa harus menutup diri dari kemajuan teknologi. Oleh karena itu, diperlukan sinergi antara pelestarian nilai luhur dan inovasi kreatif agar budaya lokal tetap berdaya saing di kancah global." },
+                { "type": "paragraph", "text": "*(Adaptasi dari tajuk rencana Kompas.id edisi Maret 2026 mengenai “Tantangan Budaya Lokal di Era Kecerdasan Buatan”.)*" },
+                { "type": "paragraph", "text": "Kata yang tepat untuk menggantikan kata “fundamental” dalam bacaan tersebut adalah…" }
+              ],
+              "opsi": {
+                "A": "Komplementer",
+                "B": "Sekunder",
+                "C": "Mendasar",
+                "D": "Penting",
+                "E": "Utama"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Kata *fundamental* dalam “strategi ketahanan nasional yang fundamental” bermakna bersifat pokok, inti, atau **mendasar**." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "*Komplementer* berarti pelengkap, bukan inti." },
+                    { "label": "B", "text": "*Sekunder* berarti bukan yang utama; sifatnya tambahan." },
+                    { "label": "D", "text": "*Penting* memang dekat maknanya, tetapi lebih umum dan tidak sekuat “mendasar”." },
+                    { "label": "E", "text": "*Utama* juga dekat, tetapi lebih menekankan prioritas, bukan sifat dasar atau inti." }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ejaan-kata-baku",
+          "judul": "Ejaan dan Kata Baku",
+          "subjudul": "Kaidah penulisan yang sering diuji: awalan dan kata depan, huruf kapital, partikel pun, tanda baca, dan kata baku",
+          "referensi": [
+            { "judul": "Video pembahasan soal Bahasa Negara (Fokus TWK #45)", "url": "https://www.youtube.com/watch?v=41MxkEE4uSs" }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Ejaan dan Kesalahan Penulisan" },
+            {
+              "type": "table",
+              "columns": ["Kaidah", "Penjelasan dan Contoh"],
+              "rows": [
+                ["Awalan *di-* dan *ke-*", "Digabung bila diikuti kata kerja: **dilaksanakan, dikirim**. Awalan *ke-* juga digabung: **ketua**. Uji dengan pertanyaan “di mana?”; bila tidak terjawab nama tempat, berarti awalan."],
+                ["Kata depan *di, ke, dari*", "Dipisah bila menunjuk tempat atau waktu: **di kantor, ke sekolah, dari pagi**."],
+                ["Huruf kapital pada jabatan", "Kapital bila diikuti nama orang, instansi, atau tempat: **Gubernur Sulawesi Selatan**. Huruf kecil bila berdiri sendiri: **gubernur itu**."],
+                ["Partikel *pun*", "Dipisah pada umumnya: **saya pun**. Digabung pada kata tertentu: **walaupun, meskipun, adapun, ataupun, bagaimanapun**."],
+                ["Tanda koma anak kalimat", "Dipakai bila anak kalimat mendahului induk: **Karena hujan, acara ditunda**. Tidak dipakai bila induk lebih dahulu: **Acara ditunda karena hujan**."],
+                ["Tanda titik dua", "Tidak dipakai setelah kata *seperti, antara lain, meliputi, yaitu* yang diikuti perincian dalam kalimat."]
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Kata Baku yang Sering Diujikan" },
+            {
+              "type": "table",
+              "columns": ["Baku", "Tidak Baku"],
+              "rows": [
+                ["analisis, aktivitas, apotek, atlet", "analisa, aktifitas, apotik, atlit"],
+                ["jadwal, izin, nasihat, hakikat", "jadual, ijin, nasehat, hakekat"],
+                ["karier, kualitas, risiko, praktik", "karir, kwalitas, resiko, praktek"],
+                ["konkret, ekstrem, komplet, sistem", "konkrit, ekstrim, komplit, sistim"],
+                ["provinsi, zaman, telur, mengubah", "propinsi, jaman, telor, merubah"]
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-bhs-06",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "“Sudah tiga minggu bang Dhedi dirawat di rumah sakit sumber waras, Yogyakarta.”" },
+                { "type": "paragraph", "text": "Penggunaan ejaan yang tepat pada kalimat tersebut adalah…" }
+              ],
+              "opsi": {
+                "A": "Sudah 3 minggu Bang Dhedi dirawat di Rumah sakit Sumber Waras, Yogyakarta.",
+                "B": "Sudah tiga Minggu Bang Dhedi dirawat di Rumah Sakit Sumber Waras, Yogyakarta.",
+                "C": "Sudah tiga Minggu bang Dhedi dirawat di Rumah Sakit Sumber Waras, Yogyakarta.",
+                "D": "Sudah tiga minggu Bang Dhedi dirawat di Rumah Sakit Sumber Waras, Yogyakarta.",
+                "E": "Sudah 3 minggu Bang Dhedi dirawat di Rumah Sakit Sumber Waras, Yogyakarta."
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "Salah. Bilangan *3* seharusnya ditulis dengan huruf (**tiga**), dan *Rumah sakit* seharusnya **Rumah Sakit** karena bagian dari nama lembaga." },
+                    { "label": "B", "text": "Salah. *Minggu* seharusnya **minggu** (huruf kecil) karena bermakna jangka waktu tujuh hari. Huruf kapital dipakai bila yang dimaksud nama hari, misalnya *hari Minggu*." },
+                    { "label": "C", "text": "Salah. Selain *Minggu*, kata *bang* seharusnya **Bang** (huruf kapital) karena merupakan sapaan yang diikuti nama orang." },
+                    { "label": "D", "text": "Benar. Bilangan ditulis dengan huruf, *minggu* berhuruf kecil, sedangkan *Bang Dhedi*, *Rumah Sakit Sumber Waras*, dan *Yogyakarta* berhuruf kapital." },
+                    { "label": "E", "text": "Salah. Bilangan *3* seharusnya ditulis dengan huruf (**tiga**)." }
+                  ]
+                },
+                { "type": "paragraph", "text": "*Catatan:* video menyebut “bilangan di bawah sepuluh ditulis dengan huruf”. Rumusan EYD lebih luas: bilangan yang dapat dinyatakan dengan **satu atau dua kata** ditulis dengan huruf (misalnya *tiga*, *dua puluh*, *seribu*), kecuali bila dipakai berurutan seperti dalam perincian." }
+              ]
+            },
+            {
+              "id": "twk-bhs-07",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "**Ibu membeli buah jeruk, apel dan melon.**" },
+                { "type": "paragraph", "text": "Perbaikan tanda baca yang tepat pada kalimat di atas adalah…" }
+              ],
+              "opsi": {
+                "A": "Ibu membeli buah Jeruk, Apel dan Melon.",
+                "B": "Ibu membeli buah; Jeruk, Apel dan Melon.",
+                "C": "Ibu membeli buah: jeruk, apel, dan melon.",
+                "D": "Ibu membeli buah: Jeruk, Apel, dan Melon.",
+                "E": "Ibu membeli buah; jeruk, apel dan melon."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                {
+                  "type": "list",
+                  "ordered": true,
+                  "items": [
+                    { "label": "Tanda titik dua (:)", "text": "Dipakai pada akhir suatu pernyataan lengkap yang diikuti pemerincian atau penjelasan. Dalam kalimat ini, kata *buah* berfungsi sebagai kelompok umum yang kemudian dirinci jenis-jenisnya." },
+                    { "label": "Huruf kapital", "text": "Nama buah (jeruk, apel, melon) adalah **kata benda umum**, bukan nama diri atau unsur geografi, sehingga ditulis dengan **huruf kecil**, kecuali di awal kalimat." },
+                    { "label": "Tanda koma (,) pada pemerincian", "text": "Untuk pemerincian yang terdiri atas tiga unsur atau lebih, tanda koma dipakai di antara unsur-unsurnya, termasuk **sebelum kata penghubung “dan”**." }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "Salah. *Jeruk, Apel,* dan *Melon* seharusnya berhuruf kecil, dan tidak ada koma sebelum “dan”." },
+                    { "label": "B", "text": "Salah. Tanda titik koma (;) seharusnya titik dua (:), nama buah seharusnya berhuruf kecil, dan tidak ada koma sebelum “dan”." },
+                    { "label": "C", "text": "Benar." },
+                    { "label": "D", "text": "Salah. *Jeruk, Apel,* dan *Melon* seharusnya berhuruf kecil." },
+                    { "label": "E", "text": "Salah. Tanda titik koma (;) seharusnya titik dua (:), dan sebelum “dan” seharusnya ada koma karena yang dirinci tiga unsur." }
+                  ]
+                },
+                { "type": "paragraph", "text": "**Titik dua atau titik koma?**" },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Titik dua (:)", "text": "Mengawali perincian setelah pernyataan lengkap. Contoh: *Mereka memerlukan perabot rumah tangga: kursi, meja, dan lemari.*" },
+                    { "label": "Titik koma (;)", "text": "Memisahkan bagian kalimat yang setara tetapi sudah mengandung koma, atau unsur perincian yang panjang dan kompleks. Contoh: *Peserta berasal dari Yogyakarta, Indonesia; Kuala Lumpur, Malaysia; dan Bangkok, Thailand.*" }
+                  ]
+                },
+                { "type": "paragraph", "text": "*Catatan:* contoh titik dua di video, “Saya membeli: buku, pensil, dan penghapus”, tidak sesuai EYD. “Saya membeli” belum menjadi pernyataan lengkap dan perinciannya adalah pelengkap kalimat, sehingga yang benar tanpa titik dua: *Saya membeli buku, pensil, dan penghapus.* Kalimat soal pun sudah benar tanpa titik dua asalkan diberi koma sebelum “dan” (*Ibu membeli buah jeruk, apel, dan melon.*), tetapi bentuk itu tidak ada di opsi." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kalimat-efektif",
+          "judul": "Kalimat Efektif",
+          "subjudul": "Syarat kalimat efektif dan penyebab kalimat menjadi tidak efektif",
+          "referensi": [],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Pengertian dan Syarat" },
+            { "type": "paragraph", "text": "Kalimat efektif adalah kalimat yang menyampaikan maksud secara **tepat, hemat, dan mudah dipahami**. Syarat utamanya adalah kesepadanan struktur, kehematan kata, kesejajaran bentuk, kelogisan, serta kepaduan gagasan." },
+            { "type": "heading", "level": 2, "text": "Penyebab Kalimat Tidak Efektif" },
+            {
+              "type": "table",
+              "columns": ["Penyebab Tidak Efektif", "Contoh Perbaikan"],
+              "rows": [
+                ["Pemborosan kata (pleonasme)", "*banyak para warga* → **banyak warga**"],
+                ["Makna ganda berulang", "*agar supaya, demi untuk, adalah merupakan* → pilih salah satu"],
+                ["Subjek ganda atau kabur", "*Bagi semua peserta harap hadir* → **Semua peserta harap hadir**"],
+                ["Bentuk tidak sejajar", "*menyusun, pelaksanaan, dan dievaluasi* → **menyusun, melaksanakan, dan mengevaluasi**"],
+                ["Kalimat tidak logis", "*Waktu dan tempat kami persilakan* → **Bapak Ahmad kami persilakan**"],
+                ["Keterangan berlebihan", "*setiap tiga bulan sekali, naik ke atas, sejak dari* → pilih salah satu"]
+              ]
+            }
+          ],
+          "soal": []
+        },
+        {
+          "id": "nilai-cerpen",
+          "judul": "Nilai dalam Kutipan Cerpen",
+          "subjudul": "Nilai moral, sosial, agama, budaya, dan pendidikan, serta cara membedakannya",
+          "referensi": [],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Jenis Nilai dan Fokusnya" },
+            {
+              "type": "table",
+              "columns": ["Jenis Nilai", "Fokus dan Contoh Perilaku Tokoh"],
+              "rows": [
+                ["Nilai moral", "Baik buruk perilaku pribadi: kejujuran, tanggung jawab, berani mengakui kesalahan, menepati janji."],
+                ["Nilai sosial", "Hubungan antarmanusia dalam masyarakat: gotong royong, tolong-menolong, kepedulian, tenggang rasa."],
+                ["Nilai agama", "Ajaran keagamaan: beribadah, berdoa, bersyukur, bertobat atas kesalahan."],
+                ["Nilai budaya", "Adat, tradisi, dan kebiasaan masyarakat: upacara adat, bahasa daerah, pakaian tradisional."],
+                ["Nilai pendidikan", "Pelajaran hidup dan semangat menuntut ilmu: kedisiplinan, kerja keras, pantang menyerah."]
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Pembeda paling cepat",
+              "content": [
+                { "type": "paragraph", "text": "Nilai moral menyoroti **sikap batin satu tokoh**, sedangkan nilai sosial menyoroti **interaksi antartokoh** dalam masyarakat. Bila kutipan menampilkan banyak orang saling membantu, jawabannya nilai sosial; bila menampilkan pergulatan batin seorang tokoh untuk berbuat benar, jawabannya nilai moral." }
+              ]
+            }
+          ],
+          "soal": []
+        }
+      ]
+    },
+    {
       "id": "strategi-twk",
       "judul": "Strategi Taklukkan TWK",
       "deskripsi": "Teknik belajar dan menjawab soal TWK, pola soal kasus, dan latihan soal berpembahasan. Disusun ulang dari materi Dhedi R Ghazali.",

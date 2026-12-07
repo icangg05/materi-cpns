@@ -1,5 +1,5 @@
 // Latihan soal: satu soal per layar, deret nomor gaya CAT, kunci tersembunyi sampai dibuka.
-// Setelah kunci semua soal terlihat, muncul rekap sesi (tidak disimpan) + tautan ke latihan berikutnya.
+// Setelah kunci semua soal terlihat, muncul rekap sesi (tidak disimpan) + tautan ke materi berikutnya.
 // Soal pilihan ganda biasa memakai `jawaban`; soal TKP memakai `skor` ({A:5, B:3, ...}).
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
@@ -134,7 +134,7 @@ function KartuSoal({ q, nomor, j, tersembunyi, judul, onPilih, onBuka }) {
  * Bagian Latihan Soal di subbab.
  * @param {object} p
  * @param {Array} p.daftar    soal subbab
- * @param {{href: string, label: string} | null} p.lanjut  latihan berikutnya (subbab sesudahnya yang punya soal)
+ * @param {{href: string, label: string} | null} p.lanjut  materi berikutnya (subbab berisi sesudahnya)
  * @param {Map} p.judul       id heading di soal (siapkanJudul)
  */
 export function Latihan({ daftar, lanjut, judul }) {
@@ -278,7 +278,7 @@ export function Latihan({ daftar, lanjut, judul }) {
               )}
               {lanjut && (
                 <Link to={lanjut.href} className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-korpri-700 px-4 py-2 font-display text-sm font-bold text-white transition hover:bg-korpri-800 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-300">
-                  Latihan berikutnya: {lanjut.label} <Ikon n="panahKanan" className="h-4 w-4 shrink-0" />
+                  Materi berikutnya: {lanjut.label} <Ikon n="panahKanan" className="h-4 w-4 shrink-0" />
                 </Link>
               )}
             </div>
