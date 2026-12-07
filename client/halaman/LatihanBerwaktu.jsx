@@ -135,11 +135,13 @@ function Pewaktu({ batas, onHabis }) {
 
 /**
  * Riwayat pengerjaan satu latihan (halaman persiapan): terbaru dulu, paling banyak MAKS_RIWAYAT.
- * Susunan satu kartu (diminta pengguna 2026-12-07): waktu selesai dengan skor di sampingnya (berwarna
- * menurut ambang batas), lalu di bawahnya hanya durasi pengerjaan dan durasi yang dipilih
- * ("18 menit 25 detik dari 20 menit"; "Waktu habis · 20 menit" bila waktunya habis), dan tombol
- * Pembahasan. Mengetuk kartu di luar tombol itu membuka hasil pengerjaannya: tautan hasil direntangkan
- * ke seluruh kartu (::after), dan tombol Pembahasan berada di atasnya.
+ * Susunan satu kartu (diminta pengguna 2026-12-07): waktu selesai dengan skor di sampingnya, lalu rapat
+ * di bawahnya hanya durasi pengerjaan dan durasi yang dipilih ("18 menit 25 detik dari 20 menit";
+ * "Waktu habis · 20 menit" bila waktunya habis), dan tombol Pembahasan. Skor ditulis seperti di halaman
+ * hasil: poin yang didapat besar dan berwarna menurut ambang batas (dengan ikon centang/silang),
+ * "dari <total>" kecil. Skor tanpa bingkai pil supaya kedua baris teks bisa rapat.
+ * Mengetuk kartu di luar tombol membuka hasil pengerjaannya: tautan hasil direntangkan ke seluruh
+ * kartu (::after), dan tombol Pembahasan berada di atasnya.
  * Pengerjaan yang soalnya sudah diubah sejak dikerjakan (`utuh` = false) tampil tanpa tautan dan
  * berlabel "Soal versi lama": jawabannya tidak lagi bisa dipasangkan dengan soal sekarang.
  * Tata letak ikut lebar daftar (batas em, jadi ikut ukuran teks pilihan pengguna), dan sama untuk
@@ -150,7 +152,7 @@ function Pewaktu({ batas, onHabis }) {
  *   grid kartu lewat `contents`).
  */
 function Riwayat({ subtes, latihan, riwayat }) {
-  const aksi = '@min-[32em]:col-start-4 @min-[32em]:row-span-2 @min-[32em]:row-start-1 @min-[32em]:justify-self-end';
+  const aksi = '@min-[32em]:col-start-4 @min-[32em]:row-span-2 @min-[32em]:row-start-1 @min-[32em]:self-center @min-[32em]:justify-self-end';
   return (
     <section className="mt-6" aria-labelledby="judul-riwayat">
       <h2 id="judul-riwayat" className="text-xl font-extrabold tracking-tight text-korpri-900">Riwayat pengerjaan</h2>
@@ -163,25 +165,28 @@ function Riwayat({ subtes, latihan, riwayat }) {
           return (
             <li
               key={r.id}
-              className={`relative px-4 py-3 sm:px-5 @min-[32em]:grid @min-[32em]:grid-cols-[auto_auto_minmax(0,1fr)_auto] @min-[32em]:items-center @min-[32em]:gap-x-3 @min-[32em]:gap-y-1.5 ${r.utuh ? 'transition hover:bg-slate-50' : ''}`}
+              className={`relative px-4 py-3 sm:px-5 @min-[32em]:grid @min-[32em]:grid-cols-[auto_auto_minmax(0,1fr)_auto] @min-[32em]:items-baseline @min-[32em]:gap-x-3 @min-[32em]:gap-y-0.5 ${r.utuh ? 'transition hover:bg-slate-50' : ''}`}
             >
-              <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 @max-[21em]:flex-col @max-[21em]:items-start @min-[32em]:contents">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 @max-[21em]:flex-col @max-[21em]:items-start @min-[32em]:contents">
                 {r.utuh ? (
                   <Link
                     to={url.hasilLatihan(subtes.id, latihan.no, r.id)}
-                    className="font-semibold leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-hidden focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-korpri-400"
+                    className="font-semibold leading-5 text-slate-900 after:absolute after:inset-0 focus:outline-hidden focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-korpri-400"
                   >
                     <span className="sr-only">Hasil pengerjaan </span>{kapan}
                   </Link>
                 ) : (
-                  <span className="font-semibold leading-snug text-slate-900">{kapan}</span>
+                  <span className="font-semibold leading-5 text-slate-900">{kapan}</span>
                 )}
-                <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 font-display text-xs font-bold tabular-nums ring-1 ring-inset @min-[32em]:justify-self-start ${w.pil}`}>
-                  <Ikon n={w.ikon} className="h-3.5 w-3.5 shrink-0" />
-                  <span><span className="sr-only">Skor </span>{r.skor} dari {r.maks}{status && <span className="sr-only">, {teksAmbang(status, ambang)}</span>}</span>
+                <span className={`inline-flex shrink-0 items-baseline gap-1 font-display tabular-nums ${w.teks}`}>
+                  <Ikon n={w.ikon} className="h-3.5 w-3.5 shrink-0 self-center" />
+                  <span className="sr-only">Skor </span>
+                  <span className="text-xl font-extrabold leading-5">{r.skor}</span>
+                  <span className="text-xs font-bold text-slate-600">dari {r.maks}</span>
+                  {status && <span className="sr-only">, {teksAmbang(status, ambang)}</span>}
                 </span>
               </div>
-              <div className="mt-1.5 flex items-center justify-between gap-x-2 gap-y-2 @max-[24em]:flex-col @max-[24em]:items-start @min-[32em]:contents">
+              <div className="mt-0.5 flex items-center justify-between gap-x-2 gap-y-1.5 @max-[24em]:flex-col @max-[24em]:items-start @min-[32em]:contents">
                 {/* Dua bagian yang tidak terpotong di tengah: bila tetap tidak muat, patahnya di antara keduanya */}
                 <span className="min-w-0 text-sm tabular-nums text-slate-600 @min-[32em]:col-span-3">
                   <span className="sr-only">Durasi pengerjaan </span>
@@ -195,16 +200,17 @@ function Riwayat({ subtes, latihan, riwayat }) {
                   )}
                 </span>
                 {r.utuh ? (
-                  // after: memperluas bidang sentuh ke ±44px tanpa membesarkan tombolnya
+                  // Tombol dibuat pendek supaya baris durasi tetap rapat dengan waktu selesai;
+                  // after: memperluas bidang sentuhnya ke ±44px
                   <Link
                     to={url.pembahasan(subtes.id, latihan.no, r.id)}
                     aria-label={`Pembahasan pengerjaan ${kapan}`}
-                    className={`${aksi} relative z-10 inline-flex shrink-0 items-center rounded-full border border-korpri-300 bg-korpri-50 px-2.5 py-1.5 font-display text-xs font-bold text-korpri-800 transition after:absolute after:-inset-x-2 after:-inset-y-2.5 hover:border-korpri-400 hover:bg-korpri-100 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-200 @min-[32em]:px-4 @min-[32em]:py-2 @min-[32em]:text-sm`}
+                    className={`${aksi} relative z-10 inline-flex shrink-0 items-center rounded-full border border-korpri-300 bg-korpri-50 px-2.5 py-0.75 font-display text-xs font-bold text-korpri-800 transition after:absolute after:-inset-x-2 after:-inset-y-3 hover:border-korpri-400 hover:bg-korpri-100 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-200 @min-[32em]:px-4 @min-[32em]:py-2 @min-[32em]:text-sm`}
                   >
                     Pembahasan
                   </Link>
                 ) : (
-                  <span className={`${aksi} inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-slate-200 bg-slate-100 px-2.5 py-1.5 font-display text-xs font-bold text-slate-700`}>Soal versi lama</span>
+                  <span className={`${aksi} inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-slate-200 bg-slate-100 px-2.5 py-0.75 font-display text-xs font-bold text-slate-700`}>Soal versi lama</span>
                 )}
               </div>
             </li>
