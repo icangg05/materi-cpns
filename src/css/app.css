@@ -10,19 +10,22 @@
 /* Layar pendek (laptop dengan zoom, HP mendatar): halaman masuk dipadatkan agar tetap muat satu layar */
 @custom-variant pendek (@media (max-height: 720px));
 
-/* Beranda di HP (di bawah md) muat satu layar tanpa digulir, jadi tata letaknya mengikuti TINGGI layar
-   (client/halaman/Beranda.jsx). Urutan di bawah ini penting: varian yang ditulis belakangan menang.
-   - hp-lega   (tinggi ≥ 760px dan lebar ≥ 380px): deskripsi subtes tampil di kartu besar
+/* Beranda di HP (di bawah md) muat satu layar tanpa digulir (client/halaman/Beranda.jsx). Kartu setinggi
+   isinya; hero batik yang mengisi sisa tinggi layar. Agar tetap muat di layar pendek, isi dikurangi
+   bertahap menurut TINGGI layar. Urutan di bawah ini penting: varian yang ditulis belakangan menang.
    - hp-rapat  (tinggi < 800px): jarak hero, kartu, dan footer dirapatkan
-   - hp-padat  (tinggi < 740px): kartu subtes besar menjadi satu baris tanpa ilustrasi, dan sisa ruang
-     dibagi ke baris kartu besar dan Kisi-Kisi
+   - hp-padat  (tinggi < 740px; < 700px bila lebar ≥ 400px): kartu subtes besar menjadi satu baris tanpa
+     ilustrasi
    - hp-pendek (tinggi < 660px): teks footer disembunyikan dan keterangan hitung mundur dipersingkat
    - hp-mini   (tinggi < 600px, mis. iPhone SE di Safari): baris keterangan kartu ringkas dan Kisi-Kisi
      disembunyikan
-   Di bawah ±545px halaman tetap bisa digulir sedikit; tidak ada isi yang terpotong. */
-@custom-variant hp-lega (@media (23.75rem <= width < 48rem) and (height >= 47.5rem));
+   Di bawah ±540px halaman tetap bisa digulir sedikit; tidak ada isi yang terpotong. */
 @custom-variant hp-rapat (@media (width < 48rem) and (height < 50rem));
-@custom-variant hp-padat (@media (width < 48rem) and (height < 46.25rem));
+@custom-variant hp-padat {
+  @media (width < 25rem) and (height < 46.25rem), (25rem <= width < 48rem) and (height < 43.75rem) {
+    @slot;
+  }
+}
 @custom-variant hp-pendek (@media (width < 48rem) and (height < 41.25rem));
 @custom-variant hp-mini (@media (width < 48rem) and (height < 37.5rem));
 
@@ -57,9 +60,10 @@
   --font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-display: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
 
-  /* Skala font tetap (tanpa ukuran lepas text-[..px]). Tiap ukuran = ukuran dasar × --skala-teks (0,8,
+  /* Skala font tetap (tanpa ukuran lepas text-[..px]). Tiap ukuran = ukuran dasar × --skala-teks (0,85,
      diatur di :root di bawah blok ini; dipilih pengguna 2026-12-07 agar layar lebih lega). Ukuran dasar
-     12 / 14 / 15 / 17 / 20 / 24 / 28 / 32 / 40px menjadi 9,6 / 11,2 / 12 / 13,6 / 16 / 19,2 / 22,4 / 25,6 / 32px.
+     12 / 14 / 15 / 17 / 20 / 24 / 28 / 32 / 40px menjadi 10,2 / 11,9 / 12,75 / 14,45 / 17 / 20,4 / 23,8 /
+     27,2 / 34px.
      - xs hanya untuk lencana & pil tebal (Segera hadir, PDF, SKD).
      - sm untuk keterangan dan status.
      - base = teks badan (body memakai text-base, jadi "text-base" tidak lebih kecil dari teks biasa).
@@ -123,7 +127,7 @@
 /* Pengali semua ukuran teks di skala font (lihat @theme di atas). Ubah angka ini untuk memperbesar atau
    memperkecil seluruh teks situs sekaligus: 1 = ukuran dasar. */
 :root {
-  --skala-teks: 0.8;
+  --skala-teks: 0.85;
 }
 
 /* Motif batik (kawung sederhana) untuk latar hero, pita subtes, dan halaman masuk */

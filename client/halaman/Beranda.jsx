@@ -19,11 +19,10 @@ const FOKUS_KARTU = 'focus:outline-hidden focus-visible:ring-4 focus-visible:rin
 
 /**
  * Kartu subtes yang sudah berisi: kode, ilustrasi di sampingnya, lalu nama dan jumlah materi.
- * Di HP kartu ini mengisi sisa tinggi layar (beranda muat satu layar), jadi isinya mengikuti tingginya:
+ * Di HP kartu setinggi isinya saja (tidak melar, tanpa ruang kosong di dalamnya):
  * - layar pendek (hp-padat): satu baris: ubin kode, nama + jumlah, panah; tanpa ilustrasi
- * - selain itu: ilustrasi setinggi ruang di atas nama (sebesar ubin kode sampai 112px), tidak ikut
- *   menentukan tinggi minimum kartu
- * - layar tinggi dan cukup lebar (hp-lega): deskripsi subtes ikut tampil, seperti di layar lebar
+ * - selain itu: ilustrasi 72px menempel di pojok kanan atas, di samping ubin kode dan nama (nama diberi
+ *   jarak kanan supaya tidak pernah tertimpa); deskripsi subtes hanya tampil di layar lebar
  */
 function KartuBesar({ k, kelas }) {
   const { s, gagal, info } = k;
@@ -32,18 +31,19 @@ function KartuBesar({ k, kelas }) {
     <Link
       to={url.subtes(s.id)}
       data-latar={s.id}
-      className={`kartu-latar group flex flex-col rounded-2xl border border-slate-300 bg-white p-4 shadow-xs transition hover:-translate-y-0.5 hover:border-korpri-300 hover:shadow-md motion-reduce:hover:translate-y-0 sm:p-5 hp-padat:flex-row hp-padat:items-center hp-padat:gap-3 hp-padat:p-3.5 ${FOKUS_KARTU} ${kelas}`}
+      className={`kartu-latar group relative flex flex-col rounded-2xl border border-slate-300 bg-white p-4 shadow-xs transition hover:-translate-y-0.5 hover:border-korpri-300 hover:shadow-md motion-reduce:hover:translate-y-0 sm:p-5 hp-padat:flex-row hp-padat:items-center hp-padat:gap-3 hp-padat:p-3.5 ${FOKUS_KARTU} ${kelas}`}
     >
-      <span className="flex items-start justify-between gap-3 max-md:relative max-md:flex-1 hp-padat:contents">
+      <span className="flex items-start justify-between gap-3 hp-padat:contents">
         <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-lg font-display text-base font-extrabold hp-padat:h-11 hp-padat:w-11 ${a.badge}`}>{s.kode}</span>
-        <img src={`/assets/img/latar-${s.id}.svg`} alt="" width="100" height="120" className="-mr-1 -mt-1 h-28 w-auto shrink-0 max-md:absolute max-md:right-0 max-md:top-0 max-md:m-0 max-md:h-full max-md:max-h-28 hp-padat:hidden" />
+        <img src={`/assets/img/latar-${s.id}.svg`} alt="" width="100" height="120" className="-mr-1 -mt-1 h-28 w-auto shrink-0 max-md:absolute max-md:right-3 max-md:top-3 max-md:m-0 max-md:h-18 hp-padat:hidden" />
       </span>
-      <span className="mt-auto flex items-end gap-3 pt-1 hp-padat:mt-0 hp-padat:min-w-0 hp-padat:flex-1 hp-padat:items-center hp-padat:pt-0">
+      <span className="mt-auto flex items-end gap-3 pt-1 max-md:pt-2.5 hp-padat:mt-0 hp-padat:min-w-0 hp-padat:flex-1 hp-padat:items-center hp-padat:pt-0">
         <span className="min-w-0 flex-1">
-          <span className="block font-display text-lg font-bold leading-snug text-slate-900">{s.nama}</span>
+          {/* HP: jarak kanan selebar ilustrasi di pojok kartu (hilang saat ilustrasi disembunyikan) */}
+          <span className="block font-display text-lg font-bold leading-snug text-slate-900 max-md:pr-16 hp-padat:pr-0">{s.nama}</span>
           {/* md+: kartu setinggi dua kartu ringkas, jadi ada ruang untuk deskripsi subtes */}
-          {s.deskripsi && <span className="mt-1.5 hidden max-w-sm text-sm text-slate-600 md:block hp-lega:block">{s.deskripsi}</span>}
-          <span className="mt-1 block text-sm text-slate-700 md:mt-3 hp-lega:mt-2"><Rangkai bagian={info} /></span>
+          {s.deskripsi && <span className="mt-1.5 hidden max-w-sm text-sm text-slate-600 md:block">{s.deskripsi}</span>}
+          <span className="mt-1 block text-sm text-slate-700 md:mt-3"><Rangkai bagian={info} /></span>
           {gagal && <span className="mt-2 inline-flex rounded-full bg-red-50 px-2 py-0.5 font-display text-xs font-bold text-red-800 ring-1 ring-inset ring-red-200">Gagal dimuat</span>}
         </span>
         <span className="inline-flex shrink-0 items-center gap-1 pb-0.5 font-display text-sm font-bold text-korpri-700 transition-[gap] group-hover:gap-2">
@@ -67,7 +67,7 @@ function KartuRingkas({ k, kelas }) {
         <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-lg font-display text-sm font-extrabold hp-padat:h-9 hp-padat:w-9 ${aksen(s.id).badge}`}>{s.kode}</span>
         <SegeraHadir />
       </span>
-      {/* Di HP kartu bisa lebih tinggi dari isinya (baris berbagi sisa layar): nama menempel di bawah */}
+      {/* Di HP dua kartu ringkas sebaris sama tinggi; bila nama salah satunya dua baris, nama menempel di bawah */}
       <span className="block pt-2.5 max-md:mt-auto hp-padat:pt-2">
         <span className="block font-display text-base font-bold leading-snug text-slate-800">{s.nama}</span>
         <span className="mt-0.5 block text-sm text-slate-600 hp-mini:hidden">{info[0]}</span>
@@ -101,18 +101,6 @@ export default function Beranda() {
   const besar = kartu.filter((k) => k.siap || k.gagal);
   const ringkas = kartu.filter((k) => !k.siap && !k.gagal);
   const asimetris = besar.length === 1 && ringkas.length > 0;
-  // Di HP beranda muat satu layar: grid kartu mengisi sisa tinggi layar.
-  // - Layar tinggi: baris kartu besar yang melar (1fr).
-  // - Layar pendek (hp-padat → --fr-besar: auto): sisa ruang dibagi rata ke baris kartu besar dan baris
-  //   Kisi-Kisi (baris `auto` diregangkan grid); baris kartu ringkas tetap setinggi isinya.
-  // Sengaja bukan `1fr` untuk semua baris: itu menyamakan semua baris dengan yang tertinggi dan membuat
-  // halaman bisa digulir lagi. Tinggi minimum tiap baris tetap isinya, jadi tidak ada yang terpotong.
-  const barisHp = [
-    besar.length ? `repeat(${besar.length}, minmax(min-content, var(--fr-besar, 1fr)))` : '',
-    ringkas.length ? `repeat(${Math.ceil(ringkas.length / 2)}, min-content)` : '',
-    'auto',
-  ].filter(Boolean).join(' ');
-
   // Tautan lama ke /#kisi-kisi → buang hash-nya, lalu buka modal di entri riwayat baru
   // (Kembali menutup modal dan tetap di beranda)
   useEffect(() => {
@@ -135,16 +123,18 @@ export default function Beranda() {
 
       <main id="konten" tabIndex={-1} className="flex flex-1 flex-col focus:outline-hidden">
         {/* Nama situs sudah ada di header, jadi judul halaman hanya untuk pembaca layar; yang pertama
-            terlihat adalah hitung mundur SKD dan kartu subtes */}
-        <section className="hero-atas bg-batik text-white">
-          <div className="mx-auto max-w-5xl px-4 pb-16 pt-5 sm:px-6 sm:pb-20 sm:pt-10 hp-rapat:pb-[3.25rem] hp-rapat:pt-3 hp-pendek:pt-2">
+            terlihat adalah hitung mundur SKD dan kartu subtes.
+            HP: beranda muat satu layar. Kartu di bawah setinggi isinya, dan hero batik inilah yang
+            mengisi sisa tinggi layar (isinya di tengah), jadi ruang kosong tidak masuk ke dalam kartu. */}
+        <section className="hero-atas bg-batik text-white max-md:flex max-md:flex-1 max-md:flex-col max-md:justify-center">
+          <div className="mx-auto w-full max-w-5xl px-4 pb-16 pt-5 sm:px-6 sm:pb-20 sm:pt-10 hp-rapat:pb-[3.25rem] hp-rapat:pt-3 hp-pendek:pt-2 hp-mini:pb-12 hp-mini:pt-1.5">
             <h1 tabIndex={-1} className="sr-only">{SITUS}</h1>
             {t && (
               <button
                 type="button"
                 onClick={() => dialogJadwal.buka()}
                 aria-haspopup="dialog"
-                className={`mx-auto flex w-full max-w-md items-center gap-4 rounded-2xl px-5 py-4 text-left transition hover:bg-white/15 hp-rapat:px-4 hp-rapat:py-3 hp-pendek:py-2.5 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-emas-300 ${KACA_TERANG}`}
+                className={`mx-auto flex w-full max-w-md items-center gap-4 rounded-2xl px-5 py-4 text-left transition hover:bg-white/15 hp-rapat:px-4 hp-rapat:py-3 hp-pendek:py-2.5 hp-mini:py-2 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-emas-300 ${KACA_TERANG}`}
               >
                 {t.angka ? (
                   <span className="font-display text-5xl font-extrabold tabular-nums tracking-tight text-emas-300 hp-pendek:text-4xl">{t.angka}</span>
@@ -185,7 +175,7 @@ export default function Beranda() {
           </div>
         </section>
 
-        <section aria-labelledby="judul-pilih" className="relative mx-auto -mt-10 w-full max-w-5xl px-4 pb-5 sm:px-6 md:pb-14 max-md:flex max-md:flex-1 max-md:flex-col hp-rapat:pb-3 hp-mini:pb-2">
+        <section aria-labelledby="judul-pilih" className="relative mx-auto -mt-10 w-full max-w-5xl px-4 pb-5 sm:px-6 md:pb-14 hp-rapat:pb-3 hp-mini:pb-1.5">
           <h2 id="judul-pilih" className="sr-only">Pilih subtes</h2>
           {adaGagal && (
             // Materi yang gagal dimuat dibedakan dari materi yang memang belum ada
@@ -199,7 +189,7 @@ export default function Beranda() {
               </button>
             </div>
           )}
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 max-md:flex-1 max-md:grid-rows-(--baris-hp) hp-rapat:gap-2.5 hp-padat:[--fr-besar:auto] hp-mini:gap-2" style={{ '--baris-hp': barisHp }}>
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 hp-rapat:gap-2.5 hp-mini:gap-2">
             {besar.map((k) => (
               <KartuBesar key={k.s.id} k={k} kelas={asimetris ? `col-span-2 ${ringkas.length > 1 ? 'md:row-span-2' : ''}` : 'col-span-2 md:col-span-1'} />
             ))}

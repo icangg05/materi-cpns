@@ -196,17 +196,16 @@ Header menempel di atas dan tetap tampil saat halaman digulir (dulu menyingkir s
 
 ## Beranda satu layar di HP
 
-Di bawah 768px beranda muat satu layar tanpa digulir. Pembungkus halaman setinggi area yang terlihat (`min-h-dvh`), dan grid kartu mengisi sisa tinggi di bawah hero. Karena lebar HP hampir sama tetapi tingginya beragam, tata letak mengikuti **tinggi** layar lewat varian khusus di `src/css/app.css` (dipakai di `client/halaman/Beranda.jsx`):
+Di bawah 768px beranda muat satu layar tanpa digulir. Pembungkus halaman setinggi area yang terlihat (`min-h-dvh`); kartu-kartu setinggi isinya saja, dan hero batik (hitung mundur + tombol PDF, isinya di tengah) yang mengisi sisa tinggi layar. Jadi ruang kosong tidak pernah masuk ke dalam kartu, dan kartu selalu dekat jempol. Supaya tetap muat di layar pendek, isi dikurangi bertahap menurut **tinggi** layar lewat varian khusus di `src/css/app.css` (dipakai di `client/halaman/Beranda.jsx`):
 
 | Varian | Berlaku saat | Yang berubah |
 |---|---|---|
-| `hp-lega` | tinggi ≥ 760px dan lebar ≥ 380px | deskripsi subtes tampil di kartu besar |
 | `hp-rapat` | tinggi < 800px | jarak hero, kartu, dan footer dirapatkan |
-| `hp-padat` | tinggi < 740px | kartu subtes besar menjadi satu baris tanpa ilustrasi; sisa ruang dibagi ke baris kartu besar dan Kisi-Kisi |
+| `hp-padat` | tinggi < 740px (< 700px bila lebar ≥ 400px) | kartu subtes besar menjadi satu baris tanpa ilustrasi |
 | `hp-pendek` | tinggi < 660px | teks footer disembunyikan, keterangan hitung mundur tinggal tanggalnya |
 | `hp-mini` | tinggi < 600px | baris keterangan kartu ringkas dan Kisi-Kisi disembunyikan |
 
-Di layar tinggi kartu besar yang menyerap sisa ruang, dan ilustrasinya ikut membesar (setinggi ubin kode sampai 112px) tanpa menambah tinggi minimum kartu. Tinggi minimum tiap baris tetap isinya, jadi tidak ada yang terpotong: di layar di bawah ±545px halaman cukup bisa digulir sedikit. Baris grid sengaja tidak memakai `1fr` untuk semua baris, karena itu menyamakan semua baris dengan yang tertinggi dan membuat halaman bisa digulir lagi.
+Di luar `hp-padat`, ilustrasi kartu besar (72px) menempel di pojok kanan atas kartu, di samping ubin kode dan nama subtes; nama diberi jarak kanan sehingga tidak pernah tertimpa. Deskripsi subtes hanya tampil mulai 768px. Tidak ada isi yang terpotong: di layar di bawah ±540px halaman cukup bisa digulir sedikit.
 
 ## Latar dan kartu
 
@@ -231,7 +230,7 @@ Skala sudut mengikuti cpnslab.id: tombol dan pil bulat penuh, kartu besar membul
 
 Mengikuti pemakaian font di cpnslab.id: **Inter** untuk semua teks biasa (paragraf materi, soal, opsi, pembahasan, label), **Plus Jakarta Sans** untuk judul `h1`–`h4`, tombol, logo, lencana, label kapital kecil, dan angka besar. Judul dan `<button>` otomatis memakai Plus Jakarta Sans (layer base di `src/css/app.css`); elemen lain diberi kelas `font-display`, dan teks deskripsi di dalam tombol diberi `font-sans` agar kembali ke Inter. Keduanya variable font (400–800) yang di-host sendiri di `public/assets/fonts/` (subset latin dan latin-ext, Inter juga versi miring); `@font-face` dan token `--font-sans`/`--font-display` ada di `src/css/app.css`.
 
-Ukuran teks memakai skala tetap di `@theme` (`text-xs` sampai `text-5xl`), dan tiap ukuran dikalikan `--skala-teks` (0,8; di `:root` tepat di bawah `@theme`): dasar 12 / 14 / 15 / 17 / 20 / 24 / 28 / 32 / 40px menjadi 9,6 / 11,2 / 12 / 13,6 / 16 / 19,2 / 22,4 / 25,6 / 32px. Mengubah satu angka itu memperbesar atau memperkecil seluruh teks situs; lebar kolom baca (`max-w-baca`) ikut pengali yang sama. Yang tidak ikut: input halaman masuk (16px, agar iPhone tidak memperbesar halaman) dan tabel modal jadwal (sudah 0,85 × ukuran dasar).
+Ukuran teks memakai skala tetap di `@theme` (`text-xs` sampai `text-5xl`), dan tiap ukuran dikalikan `--skala-teks` (0,85; di `:root` tepat di bawah `@theme`): dasar 12 / 14 / 15 / 17 / 20 / 24 / 28 / 32 / 40px menjadi 10,2 / 11,9 / 12,75 / 14,45 / 17 / 20,4 / 23,8 / 27,2 / 34px. Mengubah satu angka itu memperbesar atau memperkecil seluruh teks situs; lebar kolom baca (`max-w-baca`) ikut pengali yang sama. Yang tidak ikut: input halaman masuk (16px, agar iPhone tidak memperbesar halaman) dan tabel modal jadwal (sudah 0,85 × ukuran dasar).
 
 ## Jadwal CPNS
 
