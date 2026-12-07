@@ -442,7 +442,8 @@ function Sesi({ subtes, latihan }) {
     const geser = `${TOMBOL.bentuk} h-11 px-3 text-sm`;
     const geserIkon = `${TOMBOL.bentuk} h-11 w-11 shrink-0 text-sm`;
     return (
-      <div className="min-h-screen">
+      // sedang-ujian: saran pasang disembunyikan selama ujian berjalan (src/css/app.css)
+      <div className="sedang-ujian min-h-screen">
         <header className="sticky top-0 z-30 border-b border-slate-200 bg-white pt-[env(safe-area-inset-top)]">
           <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-3 sm:gap-3 sm:px-6">
             <div className="min-w-0 flex-1">

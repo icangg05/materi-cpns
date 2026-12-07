@@ -1,5 +1,5 @@
-// PWA: memasang service worker (/sw.js), tombol "Pasang aplikasi" di menu akun, dan saran pasang di
-// beranda (komponen/SaranPasang.jsx).
+// PWA: memasang service worker (/sw.js), tombol "Pasang aplikasi" di menu akun, dan saran pasang
+// setelah masuk (komponen/SaranPasang.jsx).
 // Chrome/Edge (Android & laptop) memberi event beforeinstallprompt → tombol memanggil dialog pasang.
 // iPhone/iPad tidak punya event itu → ditampilkan petunjuk Bagikan → Tambahkan ke Layar Utama.
 import { useSyncExternalStore } from 'react';
@@ -18,8 +18,8 @@ export function mulaiPwa() {
     addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
   }
   addEventListener('beforeinstallprompt', (e) => {
-    // Bilah pasang bawaan Chrome (Android) ditahan: ajakannya sudah diwakili saran di beranda yang
-    // kemunculannya dibatasi, dan dua ajakan sekaligus akan bertumpuk di bawah layar.
+    // Bilah pasang bawaan Chrome (Android) ditahan: ajakannya sudah diwakili saran pasang sendiri,
+    // dan dua ajakan sekaligus akan bertumpuk di bawah layar.
     e.preventDefault();
     tawaran = e;
     kabari();
@@ -27,6 +27,14 @@ export function mulaiPwa() {
   addEventListener('appinstalled', () => {
     tawaran = null;
     kabari();
+  });
+  // Saran ditutup di tab lain: tutup juga di sini. (Tanda yang baru ditaruh tab lain tidak dipakai:
+  // tab ini baru membacanya saat dimuat lagi, yaitu setelah masuk.)
+  addEventListener('storage', (e) => {
+    if ((e.key === KUNCI_SARAN || e.key === null) && perluSaran && !bacaTanda()) {
+      perluSaran = false;
+      kabari();
+    }
   });
 }
 
@@ -51,18 +59,18 @@ export function usePwa() {
   };
 }
 
-// ---------- Saran pasang di beranda ----------
-// Saran muncul sekali setiap kali masuk (login). Diminta pengguna 2026-12-08, menggantikan aturan
-// pertama (paling banyak tiga kali per perangkat, berjarak 7 lalu 30 hari).
-// Halaman masuk (public/assets/js/masuk.js) menaruh tanda saat form masuk dikirim. Beranda menampilkan
-// saran bila tanda itu ada dan menghapusnya begitu saran tampil, jadi sampai masuk berikutnya saran
-// tidak muncul lagi, baik ditutup, diabaikan, maupun dipakai. Tombol di menu akun tetap ada kapan saja.
-// Kunci dan nilainya harus sama dengan di masuk.js.
+// ---------- Saran pasang setelah masuk ----------
+// Saran muncul setiap kali masuk (login), langsung di halaman mana pun yang terbuka, tetap ada saat
+// pindah halaman atau memuat ulang, dan baru hilang setelah tombolnya ditekan (Nanti saja, Mengerti,
+// atau Pasang). Semua ini pilihan pengguna (2026-12-08), menggantikan dua aturan sebelumnya: paling
+// banyak tiga kali per perangkat, lalu sekali per masuk dan hanya di beranda.
+// Halaman masuk (public/assets/js/masuk.js) menaruh tanda saat form masuk dikirim; tanda itu dihapus
+// saat saran ditutup, jadi saran baru muncul lagi setelah masuk berikutnya. Kunci dan nilainya harus
+// sama dengan di masuk.js. Tombol di menu akun tetap ada kapan saja.
 const KUNCI_SARAN = 'cpns2026.saranPasang';
-const TANDA_MASUK = 'masuk'; // baru masuk dan belum diberi saran
+const TANDA_MASUK = 'masuk'; // sudah masuk dan sarannya belum ditutup
 
-/** Apakah saran pasang boleh muncul sekarang: sudah masuk lagi sejak saran terakhir tampil. */
-export function bolehSaranPasang() {
+function bacaTanda() {
   try {
     return localStorage.getItem(KUNCI_SARAN) === TANDA_MASUK;
   } catch {
@@ -70,15 +78,20 @@ export function bolehSaranPasang() {
   }
 }
 
-/**
- * Catat bahwa saran sudah tampil untuk masuk kali ini. Mengembalikan false bila tandanya tidak bisa
- * dihapus: saran lalu tidak ditampilkan, karena kalau tidak ia akan muncul di setiap kunjungan.
- */
-export function catatSaranPasang() {
+let perluSaran = bacaTanda();
+
+/** Apakah saran pasang masih perlu ditampilkan: sudah masuk dan sarannya belum ditutup. */
+export function usePerluSaranPasang() {
+  return useSyncExternalStore(langganan, () => perluSaran);
+}
+
+/** Tutup saran pasang sampai masuk berikutnya. */
+export function tutupSaranPasang() {
   try {
     localStorage.removeItem(KUNCI_SARAN);
-    return localStorage.getItem(KUNCI_SARAN) === null;
   } catch {
-    return false;
+    // Tanda tidak bisa dihapus: saran tetap tertutup di tab ini
   }
+  perluSaran = false;
+  kabari();
 }

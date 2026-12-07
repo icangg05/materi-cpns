@@ -1,6 +1,6 @@
 // Halaman masuk. Form tetap jalan tanpa file ini; di sini hanya: tombol lihat/sembunyikan sandi,
 // status "Memeriksa…" (tombol redup & nonaktif) saat dikirim, hitung mundur saat dikunci,
-// membawa #bagian dari tautan lama melewati proses masuk, dan tanda untuk saran pasang di beranda.
+// membawa #bagian dari tautan lama melewati proses masuk, dan tanda untuk saran pasang setelah masuk.
 const form = document.getElementById('form-masuk');
 const nama = form.elements.nama;
 const sandi = form.elements.sandi;
@@ -70,8 +70,8 @@ form.addEventListener('submit', (e) => {
     return;
   }
   form.dataset.mengirim = '1';
-  // Saran memasang aplikasi muncul sekali setiap kali masuk: tandanya ditaruh di sini dan dipakai
-  // (lalu dihapus) oleh beranda. Kunci dan nilainya harus sama dengan di client/lib/pwa.js.
+  // Saran memasang aplikasi muncul setiap kali masuk: tandanya ditaruh di sini, dibaca aplikasi saat
+  // dimuat, dan dihapus saat saran ditutup. Kunci dan nilainya harus sama dengan di client/lib/pwa.js.
   // Bila masuknya gagal, tanda menunggu sampai masuk yang berhasil.
   try {
     localStorage.setItem('cpns2026.saranPasang', 'masuk');

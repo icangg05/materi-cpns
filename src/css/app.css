@@ -653,9 +653,41 @@ dialog.isi-halaman::backdrop {
   to { transform: scaleX(0.92); }
 }
 
-/* ---------- Saran pasang aplikasi di beranda (client/komponen/SaranPasang.jsx) ----------
-   Kartu mengambang di atas bar bawah HP (di md+: pojok kanan bawah). Masuknya naik sedikit sambil
-   memudar; tanpa animasi kartu langsung tampil. */
+/* ---------- Saran pasang aplikasi setelah masuk (client/komponen/SaranPasang.jsx) ----------
+   Kartu mengambang yang tetap ada di semua halaman sampai ditutup: di HP tepat di atas bar bawah, mulai
+   md di pojok kanan bawah. Di halaman bertombol "Isi halaman" kartu naik ke atas tombol itu (jarak yang
+   sama dengan panel Isi halaman), supaya tombolnya tetap bisa dipakai. */
+.saran-pasang {
+  bottom: calc(var(--tinggi-nav-bawah) + 0.75rem);
+}
+
+body:has(.tombol-isi) .saran-pasang {
+  bottom: calc(var(--tinggi-nav-bawah) + 0.75rem + 3.75rem);
+}
+
+@media (width >= 40rem) {
+  body:has(.tombol-isi) .saran-pasang {
+    bottom: calc(var(--tinggi-nav-bawah) + 0.75rem + 4.25rem);
+  }
+}
+
+@media (width >= 48rem) {
+  .saran-pasang {
+    bottom: 1.5rem;
+  }
+
+  body:has(.tombol-isi) .saran-pasang {
+    bottom: calc(max(1.25rem, env(safe-area-inset-bottom)) + 4.25rem);
+  }
+}
+
+/* Selama ujian Mini Tryout berjalan kartu disembunyikan: ia menutupi pilihan jawaban saat waktu
+   berjalan. Kartu tampil lagi begitu ujian selesai, karena belum ditutup. */
+body:has(.sedang-ujian) .saran-pasang {
+  display: none;
+}
+
+/* Masuknya naik sedikit sambil memudar; tanpa animasi kartu langsung tampil. */
 @media (prefers-reduced-motion: no-preference) {
   .saran-pasang {
     animation: saran-in 0.4s cubic-bezier(0.16, 1, 0.3, 1);
