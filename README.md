@@ -273,7 +273,8 @@ Satu latihan adalah satu file `materi/latihan/<subtes>-<nomor>.json`, misalnya `
 - Mengubah pertanyaan, opsi, atau kunci soal yang sudah tayang membuat pengerjaan lama di riwayat pengguna bertanda "Soal versi lama" (lihat **Riwayat pengerjaan**). Memindah urutan soal atau mengubah `pembahasan`, `topik`, dan `id` tidak berpengaruh.
 - `topik` = `id` poin kisi-kisi, dipakai untuk rincian hasil per poin; soal tanpa `topik` masuk "Lainnya". `tipe` (`hots` atau `konsep`) hanya catatan penyusun dan tidak ditampilkan.
 - Soal TKP memakai `"skor": { "A": 5, "B": 4, … }` sebagai ganti `jawaban`.
-- Soal tampil menurut urutan di file. Di latihan TWK, soal Bahasa Indonesia selalu ditaruh paling akhir (dengan 30 soal: nomor 26–30), seperti di ujian; poin lainnya boleh berselang-seling.
+- Soal tampil menurut urutan di file. Di latihan TWK, soal Bahasa Indonesia selalu ditaruh paling akhir, seperti di ujian.
+- Mulai Latihan 2, paket TWK disusun menurut `PROMPT-TWK.md` di akar repo: 30 soal yang berurutan per materi (Nasionalisme 1–5, Integritas 6–10, Bela Negara 11–15, Empat Konsensus Kebangsaan 16–24, Bahasa Indonesia 25–30), 28 soal HOTS dan 2 soal pemahaman konsep, dengan kesulitan 3 mudah, 9 sedang, dan 18 sulit. Tiap pembahasan ditutup satu paragraf berisi materi yang diuji, tingkat kognitif (C4, C5, C6, atau pemahaman konsep), dan tingkat kesulitan. Latihan 1 dibuat sebelum ketentuan itu ada: sebarannya mengikuti `kisi-kisi.json` (6/5/6/8/5), poinnya berselang-seling, dan Bahasa Indonesia ada di nomor 26–30.
 - Durasi tidak ditulis di file latihan; ubah `waktu` subtes di `materi/kisi-kisi.json` bila perlu.
 
 ## Header selalu tampil

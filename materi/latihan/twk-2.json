@@ -1,0 +1,1529 @@
+{
+  "judul": "Latihan 2",
+  "deskripsi": "28 soal penalaran dan studi kasus, 2 soal pemahaman konsep. Urutan materi: Nasionalisme 1–5, Integritas 6–10, Bela Negara 11–15, Empat Konsensus Kebangsaan 16–24, Bahasa Indonesia 25–30. Kesulitan: 3 mudah, 9 sedang, 18 sulit.",
+  "sumber": "Disusun dari materi di situs ini. Soal dikelompokkan per materi: Nasionalisme, Integritas, Bela Negara, Empat Konsensus Kebangsaan, lalu Bahasa Indonesia. Bukan soal asli ujian.",
+  "soal": [
+    {
+      "id": "twk-l2-01",
+      "topik": "nasionalisme",
+      "tipe": "hots",
+      "pertanyaan": "Sebuah badan usaha milik daerah di bidang air minum berencana mengontrak tiga tenaga ahli asing selama dua tahun untuk memasang teknologi penyaringan yang belum dikuasai teknisi setempat. Sebagian pegawai menolak rencana itu karena menganggap pemakaian tenaga asing bertentangan dengan nasionalisme. Keputusan direksi yang paling sesuai dengan nasionalisme Pancasila adalah…",
+      "opsi": {
+        "A": "Membatalkan kontrak dan menunggu sampai teknisi setempat menguasai teknologi itu dengan usaha sendiri",
+        "B": "Melanjutkan kontrak dan menyerahkan pengoperasian alat kepada tenaga ahli asing selama alat itu dipakai",
+        "C": "Melanjutkan kontrak dengan syarat ada alih pengetahuan agar teknisi setempat mampu mengoperasikannya sendiri",
+        "D": "Melanjutkan kontrak, tetapi merahasiakannya dari pegawai agar penolakan terhadap rencana itu tidak meluas",
+        "E": "Mengganti tenaga ahli asing dengan teknisi yang ada walaupun mutu air bagi pelanggan berisiko menurun"
+      },
+      "jawaban": "C",
+      "pembahasan": [
+        {
+          "type": "paragraph",
+          "text": "Nasionalisme Pancasila adalah kecintaan kepada bangsa dan tanah air yang didasarkan pada nilai Pancasila, **tanpa memandang rendah bangsa lain**. Jadi, bekerja sama dengan pihak asing tidak dengan sendirinya bertentangan dengan nasionalisme. Yang harus dijaga adalah kepentingan nasional dan prinsip **kebebasan**, yaitu bebas dari dominasi asing."
+        },
+        {
+          "type": "paragraph",
+          "text": "Opsi C memenuhi keduanya: layanan air bagi masyarakat membaik, dan alih pengetahuan membuat teknisi setempat tidak terus bergantung pada tenaga asing."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "A",
+              "text": "Menutup diri dari kerja sama dan menunda perbaikan layanan bagi masyarakat. Nasionalisme tidak berarti menolak semua hal yang berasal dari luar."
+            },
+            {
+              "label": "B",
+              "text": "Kerja sama tanpa alih pengetahuan menimbulkan **ketergantungan terhadap asing**, salah satu bentuk ancaman di bidang ekonomi."
+            },
+            {
+              "label": "D",
+              "text": "Penolakan pegawai tidak dijawab, hanya dihindari. Menutup-nutupi keputusan tidak membangun tujuan bersama."
+            },
+            {
+              "label": "E",
+              "text": "Mengorbankan kepentingan masyarakat demi kesan mandiri, sehingga kepentingan nasional justru dirugikan."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "**Materi:** Nasionalisme: nasionalisme Pancasila dan tantangan eksternal. **Tingkat kognitif:** C5 (evaluasi). **Tingkat kesulitan:** sulit."
+        }
+      ]
+    },
+    {
+      "id": "twk-l2-02",
+      "topik": "nasionalisme",
+      "tipe": "hots",
+      "pertanyaan": "Pengurus sebuah organisasi kepemudaan menilai kadar nasionalisme anggotanya dari kepatuhan kepada keputusan pengurus. Anggota yang mengkritik program kerja dicap tidak cinta tanah air, dan forum diskusi ditiadakan dengan alasan menjaga persatuan. Ditinjau dari perkembangan dan prinsip nasionalisme di Indonesia, kelemahan utama cara pandang tersebut adalah…",
+      "opsi": {
+        "A": "Kesetiaan kepada bangsa disamakan dengan kepatuhan kepada pemegang kekuasaan sehingga kebebasan berpendapat terabaikan",
+        "B": "Kepentingan organisasi didahulukan daripada kepentingan anggota sehingga kesamaan kedudukan di depan hukum terabaikan",
+        "C": "Persatuan dimaknai sebagai penyeragaman budaya sehingga adat dan bahasa daerah para anggota tidak mendapat tempat",
+        "D": "Kritik anggota dibiarkan tanpa tanggapan sehingga semangat rela berkorban di kalangan pemuda terus menurun",
+        "E": "Identitas organisasi lebih ditonjolkan daripada identitas nasional sehingga kebanggaan sebagai bangsa memudar"
+      },
+      "jawaban": "A",
+      "pembahasan": [
+        {
+          "type": "paragraph",
+          "text": "Cara pandang itu mengulang corak nasionalisme masa Orde Baru. Saat itu nasionalisme **berorientasi negara (*state-oriented*), bukan berorientasi bangsa (*nation-oriented*)**: nasionalisme diarahkan pada kepatuhan kepada pejabat dan atasan dengan alasan menjaga persatuan, sedangkan ruang berpendapat dibatasi."
+        },
+        {
+          "type": "paragraph",
+          "text": "Salah satu prinsip nasionalisme justru **kebebasan**, yang mencakup kebebasan berserikat, berkumpul, dan mengeluarkan pendapat. Mengkritik program kerja tidak sama dengan tidak cinta tanah air. Opsi A memuat kedua hal tersebut."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "B",
+              "text": "Prinsip kesamaan menyangkut kedudukan yang sama dalam hak, kewajiban, dan hukum. Kasus ini tidak menceritakan perlakuan hukum yang berbeda, tetapi pembungkaman pendapat."
+            },
+            {
+              "label": "C",
+              "text": "Persatuan memang tidak boleh disamakan dengan penyeragaman, tetapi dalam kasus ini tidak ada adat atau bahasa daerah yang dilarang."
+            },
+            {
+              "label": "D",
+              "text": "Tidak sesuai dengan kasus: kritik tidak dibiarkan, pengkritiknya justru dicap tidak cinta tanah air."
+            },
+            {
+              "label": "E",
+              "text": "Kasus tidak menyebut identitas organisasi yang ditonjolkan di atas identitas nasional."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "**Materi:** Nasionalisme: corak nasionalisme tiap periode dan prinsip kebebasan. **Tingkat kognitif:** C4 (analisis). **Tingkat kesulitan:** sulit."
+        }
+      ]
+    },
+    {
+      "id": "twk-l2-03",
+      "topik": "nasionalisme",
+      "tipe": "konsep",
+      "pertanyaan": "Dalam sebuah pameran kebangsaan, panitia menata tiga anjungan. Anjungan pertama menampilkan Pancasila sebagai dasar dan falsafah negara. Anjungan kedua menampilkan bendera Merah Putih, bahasa Indonesia, dan lagu Indonesia Raya. Anjungan ketiga menampilkan peta negara kepulauan beserta keragaman suku dan budayanya. Secara berurutan, jenis identitas nasional yang ditampilkan ketiga anjungan tersebut adalah…",
+      "opsi": {
+        "A": "Instrumental, fundamental, alamiah",
+        "B": "Fundamental, alamiah, instrumental",
+        "C": "Alamiah, instrumental, fundamental",
+        "D": "Fundamental, instrumental, alamiah",
+        "E": "Instrumental, alamiah, fundamental"
+      },
+      "jawaban": "D",
+      "pembahasan": [
+        {
+          "type": "paragraph",
+          "text": "**Identitas fundamental** adalah hal yang pokok: dasar negara, falsafah, dan ideologi, yaitu Pancasila. **Identitas instrumental** adalah alat atau media untuk mewujudkan identitas nasional, seperti UUD 1945, bahasa Indonesia, bendera Merah Putih, lambang Garuda Pancasila, dan lagu Indonesia Raya. **Identitas alamiah** bersifat alami: negara kepulauan beserta keragaman suku, adat, dan budayanya."
+        },
+        {
+          "type": "paragraph",
+          "text": "Jadi, urutan ketiga anjungan itu adalah fundamental, instrumental, lalu alamiah."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "A",
+              "text": "Anjungan pertama dan kedua tertukar. Pancasila adalah identitas fundamental, bukan instrumental."
+            },
+            {
+              "label": "B",
+              "text": "Anjungan kedua dan ketiga tertukar. Bendera, bahasa, dan lagu kebangsaan adalah alat, bukan keadaan alami."
+            },
+            {
+              "label": "C",
+              "text": "Anjungan pertama dan ketiga tertukar."
+            },
+            {
+              "label": "E",
+              "text": "Ketiga anjungan dipasangkan dengan jenis yang keliru."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "**Materi:** Nasionalisme: jenis identitas nasional. **Tingkat kognitif:** pemahaman konsep. **Tingkat kesulitan:** mudah."
+        }
+      ]
+    },
+    {
+      "id": "twk-l2-04",
+      "topik": "nasionalisme",
+      "tipe": "hots",
+      "pertanyaan": "Menjelang pemilihan kepala desa, di grup percakapan warga beredar ajakan untuk hanya memilih calon dari suku yang dianggap penduduk asli dan menolak calon pendatang. Hubungan antarwarga mulai tegang. Ketua karang taruna diminta ikut menyebarkan ajakan itu karena pengaruhnya besar di kalangan pemuda. Sikap ketua karang taruna yang paling mencerminkan nasionalisme adalah…",
+      "opsi": {
+        "A": "Menolak menyebarkannya dan memilih tidak terlibat dalam urusan pemilihan agar tidak dianggap memihak salah satu calon",
+        "B": "Menolak menyebarkannya dan mengajak pemuda menilai calon dari program serta rekam jejaknya melalui forum dialog warga",
+        "C": "Menolak menyebarkannya, lalu membuat ajakan tandingan yang menonjolkan keunggulan calon dari kalangan pendatang",
+        "D": "Mengusulkan agar calon pendatang mengundurkan diri pada pemilihan kali ini demi meredakan ketegangan antarwarga",
+        "E": "Menyebarkannya dengan tambahan pesan agar warga tetap menjaga kerukunan siapa pun calon yang nanti terpilih"
+      },
+      "jawaban": "B",
+      "pembahasan": [
+        {
+          "type": "paragraph",
+          "text": "Sentimen etnis dan demokrasi yang tidak berjalan baik adalah **tantangan internal** nasionalisme. Pada tantangan seperti ini, nasionalisme berperan **menjaga persatuan dan kesatuan di tengah keragaman**: menjaga toleransi, menghindari konflik, dan mengembangkan demokrasi. Prinsip kesamaan juga menegaskan bahwa setiap warga negara berkedudukan sama dalam hak dan kewajiban, termasuk hak untuk dipilih."
+        },
+        {
+          "type": "paragraph",
+          "text": "Opsi B menolak ajakan yang memecah belah dan sekaligus bertindak: pemuda diarahkan menilai calon secara sehat, dan ketegangan diredakan lewat dialog."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "A",
+              "text": "Menolak sudah benar, tetapi berhenti di situ. Ketegangan dibiarkan, padahal pengaruhnya dapat dipakai untuk merawat persatuan."
+            },
+            {
+              "label": "C",
+              "text": "Membalas sentimen asal-usul dengan sentimen asal-usul. Warga tetap dipilah menurut suku dan asal, bukan menurut kemampuan calon."
+            },
+            {
+              "label": "D",
+              "text": "Diskriminatif: hak calon untuk dipilih dikorbankan karena asal-usulnya."
+            },
+            {
+              "label": "E",
+              "text": "Ajakan primordial tetap tersebar. Pesan kerukunan di belakangnya tidak mengubah isi ajakan itu."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "**Materi:** Nasionalisme: sikap nasionalisme menghadapi tantangan internal. **Tingkat kognitif:** C5 (evaluasi). **Tingkat kesulitan:** sulit."
+        }
+      ]
+    },
+    {
+      "id": "twk-l2-05",
+      "topik": "nasionalisme",
+      "tipe": "hots",
+      "pertanyaan": "Pada masa pendudukan Jepang, Gerakan 3A dibubarkan karena kurang mendapat sambutan rakyat. Jepang kemudian membentuk Pusat Tenaga Rakyat (Putera) yang dipimpin Soekarno, Moh. Hatta, Ki Hajar Dewantara, dan K.H. Mas Mansyur. Jepang berharap Putera menghimpun dukungan rakyat untuk perang, tetapi para tokoh itu memakainya untuk menanamkan semangat kebangsaan. Makna yang paling tepat dipetik dari langkah para tokoh tersebut adalah…",
+      "opsi": {
+        "A": "Kerja sama dengan penguasa asing adalah satu-satunya jalan yang tersedia untuk meraih kemerdekaan",
+        "B": "Dukungan rakyat kepada suatu gerakan ditentukan oleh besarnya sarana yang disediakan penguasa",
+        "C": "Perjuangan kemerdekaan lebih berhasil apabila dipimpin tokoh yang ditunjuk langsung oleh penguasa",
+        "D": "Semangat kebangsaan baru dapat tumbuh setelah penguasa asing menyediakan wadah yang resmi",
+        "E": "Kepentingan bangsa dapat diperjuangkan lewat sarana yang tersedia tanpa melepaskan tujuan kemerdekaan"
+      },
+      "jawaban": "E",
+      "pembahasan": [
+        {
+          "type": "paragraph",
+          "text": "Putera dibentuk Jepang untuk kepentingan perang, tetapi para tokoh nasional memanfaatkannya untuk menanamkan semangat kebangsaan kepada rakyat. Mereka bekerja di dalam wadah bentukan penguasa tanpa mengganti tujuan perjuangannya, yaitu Indonesia merdeka. Itulah makna pada opsi E."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "A",
+              "text": "Memakai kata mutlak “satu-satunya”. Sejarah pergerakan juga mengenal jalan nonkooperatif, misalnya yang ditempuh PNI."
+            },
+            {
+              "label": "B",
+              "text": "Gerakan 3A gagal bukan karena kekurangan sarana, melainkan karena tidak melibatkan tokoh pergerakan nasional."
+            },
+            {
+              "label": "C",
+              "text": "Rakyat menyambut Putera karena pemimpinnya tokoh pergerakan yang mereka percayai, bukan karena ditunjuk penguasa."
+            },
+            {
+              "label": "D",
+              "text": "Semangat kebangsaan sudah tumbuh jauh sebelumnya, antara lain lewat Budi Utomo (1908) dan Sumpah Pemuda (1928)."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "**Materi:** Nasionalisme: nasionalisme masa pergerakan dan pendudukan Jepang. **Tingkat kognitif:** C4 (analisis). **Tingkat kesulitan:** sedang."
+        }
+      ]
+    },
+    {
+      "id": "twk-l2-06",
+      "topik": "integritas",
+      "tipe": "hots",
+      "pertanyaan": "Pak Hadi adalah ketua kelompok kerja pemilihan penyedia barang pada sebuah dinas. Saat memeriksa dokumen, ia mengetahui bahwa salah satu peserta tender adalah perusahaan milik adik iparnya. Sejauh ini penawaran perusahaan itu memang yang terbaik, dan belum ada rekan kerja yang mengetahui hubungan keluarga tersebut. Tindakan Pak Hadi yang paling mencerminkan integritas adalah…",
+      "opsi": {
+        "A": "Tetap memimpin penilaian tanpa menyampaikan hubungan itu karena yakin mampu menilai semua peserta secara objektif",
+        "B": "Melaporkan hubungan keluarga itu kepada atasannya dan meminta tidak dilibatkan dalam penilaian paket tersebut",
+        "C": "Menggugurkan penawaran perusahaan adik iparnya agar tidak timbul kecurigaan dari pihak lain di kemudian hari",
+        "D": "Meminta adik iparnya menarik penawaran supaya proses tender dapat berjalan tanpa menimbulkan persoalan",
+        "E": "Menyerahkan penilaian kepada anggota lain, tetapi tetap menandatangani penetapan pemenang paket tersebut"
+      },
+      "jawaban": "B",
+      "pembahasan": [
+        {
+          "type": "paragraph",
+          "text": "Nilai **adil** berarti tidak memihak selain kepada kebenaran, dan sikap ini mencegah **konflik kepentingan**, salah satu cikal bakal korupsi. Teladannya Hoegeng, yang meminta istrinya menutup toko kembang sebelum ia dilantik sebagai Kepala Jawatan Imigrasi: celah konflik kepentingan ditutup sebelum muncul."
+        },
+        {
+          "type": "paragraph",
+          "text": "Opsi B melakukan hal yang sama secara terbuka. Hubungan keluarga disampaikan, Pak Hadi tidak ikut memutuskan, dan perusahaan adik iparnya tetap dinilai menurut aturan oleh pihak yang tidak berkepentingan."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "A",
+              "text": "Niat bersikap objektif tidak menghapus konflik kepentingan. Hubungan yang disembunyikan membuat keputusannya tidak dapat dipercaya, sekalipun benar."
+            },
+            {
+              "label": "C",
+              "text": "Tidak adil. Peserta yang memenuhi syarat kehilangan haknya hanya demi nama baik Pak Hadi."
+            },
+            {
+              "label": "D",
+              "text": "Memakai kedudukan untuk mengatur siapa yang boleh ikut tender, sehingga hak perusahaan itu dirugikan."
+            },
+            {
+              "label": "E",
+              "text": "Ia tetap mengambil keputusan akhir pada paket yang mengandung konflik kepentingan, dan hubungan keluarganya tetap tersembunyi."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "**Materi:** Integritas: nilai adil dan pencegahan konflik kepentingan. **Tingkat kognitif:** C5 (evaluasi). **Tingkat kesulitan:** sulit."
+        }
+      ]
+    },
+    {
+      "id": "twk-l2-07",
+      "topik": "integritas",
+      "tipe": "hots",
+      "pertanyaan": "Rina, bendahara pengeluaran, menyadari bahwa ia keliru mentransfer honor seorang narasumber sebanyak dua kali. Belum ada pihak lain yang mengetahuinya. Hari itu juga ia menyampaikan kekeliruannya kepada atasan, menghubungi narasumber untuk mengembalikan kelebihan pembayaran, dan membetulkan pencatatannya walaupun berisiko mendapat teguran. Nilai integritas yang paling menonjol dari tindakan Rina beserta alasannya adalah…",
+      "opsi": {
+        "A": "Berani, karena ia tidak gentar membela kebenaran di hadapan pihak yang lebih berkuasa daripada dirinya",
+        "B": "Disiplin, karena ia konsisten menjalankan rencana kerja yang sudah ditetapkan sejak awal tahun anggaran",
+        "C": "Peduli, karena ia memperhatikan kesulitan yang dialami orang lain dan menolongnya secara sukarela",
+        "D": "Tanggung jawab, karena ia mengakui kesalahannya, memperbaikinya, dan siap menanggung risikonya",
+        "E": "Mandiri, karena ia menyelesaikan pekerjaannya dengan usaha sendiri tanpa bergantung pada orang lain"
+      },
+      "jawaban": "D",
+      "pembahasan": [
+        {
+          "type": "paragraph",
+          "text": "Satu perilaku dapat menyentuh beberapa nilai, jadi cocokkan kata kerja dalam kasus dengan indikator nilainya. Rina **mengakui** kekeliruannya, **memperbaikinya**, dan **siap menanggung risiko** ditegur. Ketiganya adalah indikator **tanggung jawab**: berani mengakui kesalahan dan memperbaikinya, serta siap menanggung segala risiko atas apa yang dilakukan."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "A",
+              "text": "Nilai berani menyoroti keteguhan membela kebenaran saat menghadapi bahaya atau pihak lain. Di sini yang disorot adalah kesalahan Rina sendiri, dan alasan pada opsi ini tidak terjadi dalam kasus."
+            },
+            {
+              "label": "B",
+              "text": "Tidak ada rencana kerja yang dijalankan secara konsisten. Yang terjadi adalah perbaikan atas sebuah kekeliruan."
+            },
+            {
+              "label": "C",
+              "text": "Rina tidak sedang menolong orang yang kesulitan."
+            },
+            {
+              "label": "E",
+              "text": "Ia justru melibatkan atasan dan narasumber untuk membetulkan kekeliruannya."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "**Materi:** Integritas: membedakan nilai pada sembilan nilai antikorupsi (tanggung jawab). **Tingkat kognitif:** C4 (analisis). **Tingkat kesulitan:** sedang."
+        }
+      ]
+    },
+    {
+      "id": "twk-l2-08",
+      "topik": "integritas",
+      "tipe": "hots",
+      "pertanyaan": "Dimas, staf baru di bagian umum, menemukan bukti bahwa seorang rekan senior beberapa kali mengajukan penggantian biaya perjalanan dinas untuk perjalanan yang tidak pernah dilakukan. Ketika ditegur secara pribadi, rekan itu meminta Dimas diam, berjanji tidak mengulanginya, dan menawarkan sebagian uang tersebut. Langkah Dimas yang paling tepat adalah…",
+      "opsi": {
+        "A": "Menolak tawaran itu dan melaporkan temuannya beserta bukti melalui saluran pengaduan resmi instansinya",
+        "B": "Menolak tawaran itu dan menganggap persoalan selesai karena rekannya sudah berjanji tidak mengulanginya",
+        "C": "Menolak tawaran itu, lalu menceritakan temuannya di grup percakapan pegawai agar menjadi pelajaran bersama",
+        "D": "Menerima uang itu sebagai barang bukti, lalu menyimpannya sampai ada pemeriksaan dari inspektorat",
+        "E": "Menolak tawaran itu dan meminta dipindahkan ke unit lain agar tidak lagi berurusan dengan rekan tersebut"
+      },
+      "jawaban": "A",
+      "pembahasan": [
+        {
+          "type": "paragraph",
+          "text": "Indikator nilai **jujur** antara lain berani menolak ketidakjujuran, menegur atau melaporkannya, dan tidak mengambil yang bukan haknya. Nilai **berani** melengkapinya: melaporkan penyimpangan karena yakin tindakan itu benar."
+        },
+        {
+          "type": "paragraph",
+          "text": "Dimas sudah menegur, tetapi uang negara sudah telanjur diambil dan pelakunya berusaha menutupinya. Karena itu langkah berikutnya adalah melapor kepada pihak yang berwenang melalui saluran resmi, disertai bukti. Saluran pengaduan (*whistleblowing system*) memang disediakan untuk keadaan seperti ini."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "B",
+              "text": "Janji tidak mengulangi tidak mengembalikan uang negara yang sudah diambil. Mendiamkannya berarti ikut menutupi."
+            },
+            {
+              "label": "C",
+              "text": "Grup percakapan bukan pihak yang berwenang memeriksa. Cara ini menyebarkan tuduhan sebelum diperiksa dan tidak menyelesaikan masalahnya."
+            },
+            {
+              "label": "D",
+              "text": "Menerima uang itu berarti ikut mengambil yang bukan haknya. Bukti yang dibutuhkan adalah dokumen pengajuan, bukan uang pemberian."
+            },
+            {
+              "label": "E",
+              "text": "Menghindar. Dimas memang tidak ikut curang, tetapi ketidakjujuran itu dibiarkan berlanjut."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "**Materi:** Integritas: nilai jujur dan berani (menolak dan melaporkan ketidakjujuran). **Tingkat kognitif:** C5 (evaluasi). **Tingkat kesulitan:** sulit."
+        }
+      ]
+    },
+    {
+      "id": "twk-l2-09",
+      "topik": "integritas",
+      "tipe": "hots",
+      "pertanyaan": "Brigadir Royadin, seorang polisi lalu lintas, menghentikan sebuah sedan yang melanggar jalan satu arah. Setelah memeriksa surat izin mengemudi, ia baru sadar bahwa pengemudinya adalah Sri Sultan Hamengkubuwono IX. Royadin sempat gugup, tetapi tetap menilangnya. Sultan menerima tilang itu tanpa meminta keringanan. Simpulan yang paling tepat tentang integritas dalam kisah tersebut adalah…",
+      "opsi": {
+        "A": "Integritas aparat bergantung pada kesediaan pejabat untuk lebih dahulu memberi contoh kepada bawahannya",
+        "B": "Integritas terlihat ketika aparat menyesuaikan penegakan aturan dengan kedudukan orang yang dihadapinya",
+        "C": "Integritas tampak pada aparat yang menegakkan aturan kepada siapa pun dan pejabat yang tunduk pada aturan itu",
+        "D": "Integritas terwujud apabila pelanggaran oleh pejabat diselesaikan secara kekeluargaan demi menjaga wibawanya",
+        "E": "Integritas menuntut aparat mendahulukan rasa hormat kepada pemimpin daripada kewajiban menjalankan tugas"
+      },
+      "jawaban": "C",
+      "pembahasan": [
+        {
+          "type": "paragraph",
+          "text": "Kisah ini menunjukkan integritas dari dua sisi. Royadin **berani** menegakkan aturan dan **adil** karena tidak membedakan pelanggar menurut kedudukannya. Sultan menghormati hukum: ia tidak memakai kedudukannya untuk meminta keringanan. Opsi C merangkum kedua sisi itu."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "A",
+              "text": "Royadin bertindak tanpa menunggu contoh dari siapa pun. Integritas tidak bergantung pada sikap orang lain."
+            },
+            {
+              "label": "B",
+              "text": "Kebalikan dari kisahnya. Menyesuaikan aturan dengan kedudukan orang berarti berat sebelah."
+            },
+            {
+              "label": "D",
+              "text": "Penyelesaian khusus bagi pejabat adalah perlakuan istimewa, hal yang justru tidak diminta Sultan."
+            },
+            {
+              "label": "E",
+              "text": "Royadin tetap hormat dan santun, tetapi rasa hormat itu tidak mengalahkan tugasnya."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "**Materi:** Integritas: teladan tokoh (nilai berani dan adil). **Tingkat kognitif:** C4 (analisis). **Tingkat kesulitan:** sedang."
+        }
+      ]
+    },
+    {
+      "id": "twk-l2-10",
+      "topik": "integritas",
+      "tipe": "hots",
+      "pertanyaan": "Bu Wulan mengelola data penerima bantuan sosial di sebuah dinas. Seorang kenalan yang menjadi pengurus koperasi simpan pinjam meminta salinan daftar nama, alamat, dan nomor telepon para penerima bantuan. Ia beralasan koperasinya ingin menawarkan pinjaman lunak yang akan meringankan mereka. Sikap Bu Wulan yang paling sesuai dengan nilai dasar ASN adalah…",
+      "opsi": {
+        "A": "Memberikan daftar nama dan alamat saja karena nomor telepon merupakan bagian data yang paling peka",
+        "B": "Memberikan salinan data setelah kenalannya berjanji secara tertulis tidak akan menyebarkannya kepada pihak lain",
+        "C": "Menolak permintaan itu, lalu menawarkan diri menyampaikan penawaran pinjaman kepada para penerima bantuan",
+        "D": "Meminta kenalannya menunggu, lalu memberikan data itu apabila tidak ada rekan kerja yang berkeberatan",
+        "E": "Menolak permintaan itu dan menjelaskan bahwa data hanya diberikan kepada pihak berwenang lewat prosedur resmi"
+      },
+      "jawaban": "E",
+      "pembahasan": [
+        {
+          "type": "paragraph",
+          "text": "Dalam nilai dasar ASN BerAKHLAK, **Loyal** mencakup menjaga rahasia jabatan dan negara; salah satu perilakunya adalah membagikan informasi rahasia **hanya kepada pihak yang berwenang**. Nilai **Akuntabel** menuntut ASN tidak menyalahgunakan kewenangan jabatan dan bekerja sesuai prosedur."
+        },
+        {
+          "type": "paragraph",
+          "text": "Koperasi itu bukan pihak yang berwenang atas data penerima bantuan, dan tujuan yang terdengar baik tidak mengubah hal tersebut. Opsi E menolak dengan alasan yang benar sekaligus menunjukkan jalur yang semestinya."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "A",
+              "text": "Nama dan alamat penerima bantuan tetap data yang dipercayakan kepada dinas. Memberikannya sebagian tetap berarti membocorkannya."
+            },
+            {
+              "label": "B",
+              "text": "Janji tertulis tidak menjadikan koperasi itu pihak yang berwenang."
+            },
+            {
+              "label": "C",
+              "text": "Menolak sudah benar, tetapi menjadi perantara penawaran usaha kenalan berarti memakai jabatan untuk kepentingan pihak tertentu."
+            },
+            {
+              "label": "D",
+              "text": "Ukurannya bukan ada atau tidaknya rekan yang berkeberatan, melainkan kewenangan dan prosedur."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "**Materi:** Integritas: nilai dasar ASN BerAKHLAK (Loyal dan Akuntabel). **Tingkat kognitif:** C5 (evaluasi). **Tingkat kesulitan:** sulit."
+        }
+      ]
+    },
+    {
+      "id": "twk-l2-11",
+      "topik": "bela-negara",
+      "tipe": "hots",
+      "pertanyaan": [
+        {
+          "type": "paragraph",
+          "text": "Perhatikan sikap empat orang berikut!"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Ayu rutin menanam mangrove di pesisir desanya dan memilih memakai kerajinan buatan perajin setempat.",
+            "Bima, seorang perawat, melayani warga setiap hari di puskesmas pulau terluar tempat ia ditugaskan.",
+            "Citra melepas pekerjaannya yang mapan dan mempertaruhkan tabungannya untuk merintis sekolah gratis di daerah tertinggal.",
+            "Dewi memperkenalkan batik dan tari daerah kepada rekan mahasiswa asing sebagai ciri khas Indonesia."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Pasangan tokoh dan sikap yang paling tepat adalah…"
+        }
+      ],
+      "opsi": {
+        "A": "Ayu menunjukkan nasionalisme, Bima menunjukkan patriotisme",
+        "B": "Bima menunjukkan cinta tanah air, Dewi menunjukkan bela negara",
+        "C": "Citra menunjukkan bela negara, Dewi menunjukkan cinta tanah air",
+        "D": "Bima menunjukkan bela negara, Citra menunjukkan patriotisme",
+        "E": "Ayu menunjukkan cinta tanah air, Citra menunjukkan nasionalisme"
+      },
+      "jawaban": "D",
+      "pembahasan": [
+        {
+          "type": "paragraph",
+          "text": "Keempat sikap ini dibedakan dari unsur pembedanya. **Cinta tanah air** berkaitan dengan kelestarian lingkungan dan penghargaan terhadap produk karya bangsa (Ayu). **Bela negara** berarti menjalankan tugas sehari-hari untuk mengisi kemerdekaan dan mengabdi sesuai profesi (Bima). **Patriotisme** ditandai jiwa pembaharu, keberanian mengambil keputusan yang berisiko bagi diri sendiri, dan pengorbanan yang melebihi peran dan tanggung jawabnya (Citra). **Nasionalisme** berkaitan dengan identitas nasional dan mengenalkan Indonesia kepada dunia internasional (Dewi)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Pasangan yang keduanya tepat hanya ada pada opsi D."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "A",
+              "text": "Ayu menunjukkan cinta tanah air. Bima menjalankan tugas profesinya; ia tidak digambarkan mengambil risiko di luar perannya."
+            },
+            {
+              "label": "B",
+              "text": "Bima menunjukkan bela negara, sedangkan Dewi menunjukkan nasionalisme."
+            },
+            {
+              "label": "C",
+              "text": "Citra menunjukkan patriotisme, sedangkan Dewi menunjukkan nasionalisme."
+            },
+            {
+              "label": "E",
+              "text": "Pasangan Ayu sudah tepat, tetapi Citra menunjukkan patriotisme, bukan nasionalisme."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "**Materi:** Bela Negara: perbedaan nasionalisme, cinta tanah air, bela negara, dan patriotisme. **Tingkat kognitif:** C4 (analisis). **Tingkat kesulitan:** sedang."
+        }
+      ]
+    },
+    {
+      "id": "twk-l2-12",
+      "topik": "bela-negara",
+      "tipe": "hots",
+      "pertanyaan": "Fikri, seorang pengembang perangkat lunak, tanpa sengaja menemukan celah keamanan pada situs layanan kependudukan sebuah pemerintah kabupaten. Melalui celah itu, data penduduk dapat dibaca oleh siapa pun yang memahami caranya. Tindakan Fikri yang paling mencerminkan upaya bela negara adalah…",
+      "opsi": {
+        "A": "Mengunggah temuannya ke media sosial agar pengelola situs segera bertindak karena mendapat sorotan publik",
+        "B": "Melaporkan temuannya secara rinci kepada pengelola situs atau instansi yang berwenang tanpa menyebarkannya",
+        "C": "Mengunduh sebagian data sebagai bukti, lalu menawarkan jasa perbaikan kepada pemerintah kabupaten tersebut",
+        "D": "Mendiamkan temuannya karena pengamanan situs pemerintah merupakan tanggung jawab aparat yang berwenang",
+        "E": "Memberi tahu rekan sesama pengembang agar mereka ikut menguji seberapa besar celah keamanan tersebut"
+      },
+      "jawaban": "B",
+      "pembahasan": [
+        {
+          "type": "paragraph",
+          "text": "Kebocoran data penduduk adalah ancaman nonmiliter. Bela negara tidak hanya berwujud militer: pada spektrum lunak, warga negara membela negara dengan **mengabdi sesuai profesinya**. Salah satu indikator **kemampuan awal bela negara** adalah mampu mengenali ancaman di lingkungannya sehingga **siap tanggap dan lapor dini**."
+        },
+        {
+          "type": "paragraph",
+          "text": "Opsi B memakai keahlian Fikri untuk melindungi data penduduk: celahnya dilaporkan kepada pihak yang dapat menutupnya, dan tidak disebarkan kepada pihak lain."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "A",
+              "text": "Celah yang diumumkan sebelum diperbaiki dapat dimanfaatkan orang lain. Ancamannya justru membesar."
+            },
+            {
+              "label": "C",
+              "text": "Mengunduh data penduduk tanpa hak adalah pelanggaran, dan temuannya dipakai untuk mencari keuntungan pribadi."
+            },
+            {
+              "label": "D",
+              "text": "Bela negara adalah hak dan kewajiban setiap warga negara sesuai profesi dan kemampuannya. Mendiamkan berarti membiarkan ancaman."
+            },
+            {
+              "label": "E",
+              "text": "Makin banyak orang yang tahu, makin besar risikonya. Rekan-rekannya juga bukan pihak yang berwenang memperbaiki."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "**Materi:** Bela Negara: kemampuan awal bela negara dan pengabdian sesuai profesi. **Tingkat kognitif:** C5 (evaluasi). **Tingkat kesulitan:** sulit."
+        }
+      ]
+    },
+    {
+      "id": "twk-l2-13",
+      "topik": "bela-negara",
+      "tipe": "hots",
+      "pertanyaan": "Dalam menata pertahanan negara, pemerintah menempatkan satuan dan pos pengamanan tidak hanya di sekitar ibu kota, tetapi menyebar sampai ke pulau-pulau terluar. Pemerintah juga menyiapkan sejak dini pelabuhan, rumah sakit, dan jaringan telekomunikasi agar dapat didayagunakan untuk pertahanan bila diperlukan. Secara berurutan, kedua kebijakan tersebut menunjukkan ciri sistem pertahanan semesta, yaitu…",
+      "opsi": {
+        "A": "Kerakyatan dan kewilayahan",
+        "B": "Kesemestaan dan kerakyatan",
+        "C": "Kewilayahan dan kerakyatan",
+        "D": "Kesemestaan dan kewilayahan",
+        "E": "Kewilayahan dan kesemestaan"
+      },
+      "jawaban": "E",
+      "pembahasan": [
+        {
+          "type": "paragraph",
+          "text": "Ciri **kewilayahan** berarti gelar kekuatan pertahanan dilaksanakan secara menyebar di seluruh wilayah NKRI, sesuai kondisi geografis sebagai negara kepulauan. Itulah kebijakan pertama. Ciri **kesemestaan** berarti seluruh sumber daya nasional, termasuk sarana dan prasarana, didayagunakan bagi upaya pertahanan. Itulah kebijakan kedua."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ciri ketiga, **kerakyatan**, berarti orientasi pertahanan diabdikan oleh dan untuk kepentingan seluruh rakyat. Ciri ini tidak digambarkan dalam kedua kebijakan tersebut."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "A",
+              "text": "Kebijakan pertama bukan kerakyatan, dan kewilayahan justru ciri kebijakan pertama, bukan yang kedua."
+            },
+            {
+              "label": "B",
+              "text": "Kesemestaan adalah ciri kebijakan kedua, dan kerakyatan tidak digambarkan."
+            },
+            {
+              "label": "C",
+              "text": "Kebijakan pertama sudah tepat, tetapi kebijakan kedua menunjukkan kesemestaan, bukan kerakyatan."
+            },
+            {
+              "label": "D",
+              "text": "Kedua cirinya benar, tetapi urutannya terbalik."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "**Materi:** Bela Negara: ciri sistem pertahanan semesta. **Tingkat kognitif:** C4 (analisis). **Tingkat kesulitan:** sedang."
+        }
+      ]
+    },
+    {
+      "id": "twk-l2-14",
+      "topik": "bela-negara",
+      "tipe": "hots",
+      "pertanyaan": "Masuknya platform belanja daring lintas negara membuat produk impor berharga murah membanjiri pasar. Banyak perajin sepatu di sebuah kabupaten kehilangan pembeli. Dalam rapat koordinasi pemerintah kabupaten muncul lima usulan. Ditinjau dari konsepsi ketahanan nasional, usulan yang paling tepat adalah…",
+      "opsi": {
+        "A": "Mendampingi perajin memperbaiki mutu, desain, dan pemasaran daring agar produknya mampu bersaing",
+        "B": "Mengimbau warga berhenti berbelanja di platform daring sampai usaha para perajin kembali pulih",
+        "C": "Memberikan bantuan uang tunai secara rutin kepada perajin selama produk impor masih beredar",
+        "D": "Menunggu pemerintah pusat menutup akses platform belanja lintas negara di seluruh wilayah",
+        "E": "Mengarahkan perajin beralih menjadi penjual ulang produk impor yang sedang diminati pasar"
+      },
+      "jawaban": "A",
+      "pembahasan": [
+        {
+          "type": "paragraph",
+          "text": "Dalam ATHG, globalisasi dan persaingan antarbangsa tergolong **tantangan**, yaitu hal yang **menggugah kemampuan**. Tantangan dijawab dengan keuletan, ketangguhan, dan daya tahan, misalnya sikap mandiri, kreatif, inovatif, dan berdaya juang. Ketahanan nasional sendiri adalah kondisi dinamis yang berisi keuletan dan ketangguhan bangsa."
+        },
+        {
+          "type": "paragraph",
+          "text": "Opsi A menjawab tantangan itu dengan meningkatkan kemampuan perajin, sehingga **daya saing** produk dalam negeri naik dan pasar daring ikut dimanfaatkan."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "B",
+              "text": "Imbauan sementara tidak menambah kemampuan perajin. Begitu imbauan berakhir, produk mereka tetap kalah bersaing."
+            },
+            {
+              "label": "C",
+              "text": "Bantuan rutin menimbulkan ketergantungan dan tidak menaikkan daya saing."
+            },
+            {
+              "label": "D",
+              "text": "Pasif dan menggantungkan penyelesaian pada penutupan akses, bukan pada kemampuan sendiri."
+            },
+            {
+              "label": "E",
+              "text": "Perajin berhenti berproduksi, sehingga **ketergantungan terhadap produk asing** makin dalam."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "**Materi:** Bela Negara: ketahanan nasional dan ATHG (tantangan). **Tingkat kognitif:** C5 (evaluasi). **Tingkat kesulitan:** sulit."
+        }
+      ]
+    },
+    {
+      "id": "twk-l2-15",
+      "topik": "bela-negara",
+      "tipe": "hots",
+      "pertanyaan": "Di sebuah desa perbatasan, barang kebutuhan pokok dari negara tetangga lebih murah dan lebih mudah diperoleh daripada barang dari dalam negeri. Warga pun terbiasa berbelanja ke seberang, dan sebagian jual beli di desa itu memakai mata uang negara tetangga. Rancangan langkah camat yang paling tepat untuk memperkuat kesadaran bela negara warganya adalah…",
+      "opsi": {
+        "A": "Melarang warga berbelanja ke negara tetangga dan menjatuhkan sanksi kepada warga yang melanggarnya",
+        "B": "Membiarkan kebiasaan itu karena kebutuhan sehari-hari warga harus didahulukan daripada urusan lain",
+        "C": "Mengupayakan pasar dan pasokan barang dalam negeri yang terjangkau sambil membina penggunaan rupiah",
+        "D": "Mengadakan upacara dan lomba bertema kebangsaan setiap bulan agar rasa cinta tanah air warga meningkat",
+        "E": "Mengusulkan agar warga dipindahkan ke kecamatan lain yang lebih dekat dengan pusat perdagangan"
+      },
+      "jawaban": "C",
+      "pembahasan": [
+        {
+          "type": "paragraph",
+          "text": "Kebiasaan warga itu berakar pada **pembangunan yang belum merata**: barang dalam negeri mahal dan sulit diperoleh. Selama akar masalah itu dibiarkan, larangan atau seremoni tidak akan membangun kesadaran bela negara."
+        },
+        {
+          "type": "paragraph",
+          "text": "Opsi C menangani sebab sekaligus sikapnya. Barang dalam negeri yang terjangkau memungkinkan warga **menggunakan produk dalam negeri** (indikator cinta tanah air) dan mengurangi **ketergantungan terhadap asing**. Pembinaan penggunaan rupiah menjaga kedaulatan di wilayah sendiri, karena rupiah adalah alat pembayaran yang sah di wilayah NKRI (UU No. 7 Tahun 2011 tentang Mata Uang)."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "A",
+              "text": "Larangan tanpa jalan keluar merugikan warga dan tidak menyentuh sebabnya."
+            },
+            {
+              "label": "B",
+              "text": "Pembiaran. Ketergantungan pada barang dan mata uang negara tetangga makin dalam."
+            },
+            {
+              "label": "D",
+              "text": "Seremonial. Rasa cinta tanah air sulit bertahan bila kebutuhan pokok warga tetap bergantung pada negara tetangga."
+            },
+            {
+              "label": "E",
+              "text": "Mengosongkan wilayah perbatasan justru melemahkan penjagaan keutuhan wilayah, dan tidak menyelesaikan masalah desa itu."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "**Materi:** Bela Negara: cinta tanah air dan ketahanan ekonomi di wilayah perbatasan. **Tingkat kognitif:** C6 (pemecahan masalah). **Tingkat kesulitan:** sulit."
+        }
+      ]
+    },
+    {
+      "id": "twk-l2-16",
+      "topik": "4-konsensus",
+      "tipe": "hots",
+      "pertanyaan": "Seorang warga yang enggan ikut kerja bakti di lingkungannya tidak dijatuhi hukuman oleh negara, walaupun sikapnya tidak sejalan dengan nilai gotong royong. Sebaliknya, pengusaha yang membayar pekerjanya di bawah ketentuan upah minimum dapat dikenai sanksi hukum. Perbedaan akibat pada kedua kasus tersebut paling tepat dijelaskan oleh pernyataan…",
+      "opsi": {
+        "A": "Nilai gotong royong hanya berlaku di lingkungan masyarakat, sedangkan nilai keadilan berlaku di lingkungan perusahaan",
+        "B": "Pancasila sebagai ideologi terbuka memberi kebebasan kepada setiap warga untuk memilih nilai yang hendak diamalkannya",
+        "C": "Pelanggaran terhadap sila kelima selalu berakibat hukum, sedangkan pelanggaran terhadap sila ketiga tidak demikian",
+        "D": "Kerja bakti termasuk nilai praksis yang boleh ditinggalkan, sedangkan upah termasuk nilai dasar yang bersifat tetap",
+        "E": "Pancasila sebagai pandangan hidup mengikat secara moral, sedangkan sebagai dasar negara bersifat memaksa lewat peraturan"
+      },
+      "jawaban": "E",
+      "pembahasan": [
+        {
+          "type": "paragraph",
+          "text": "Sebagai **dasar negara**, Pancasila bersifat **imperatif**: nilainya dijabarkan dalam pasal-pasal UUD dan peraturan perundang-undangan, dan pelanggaran terhadap peraturan itu dapat dikenai sanksi hukum. Ketentuan upah minimum adalah salah satu penjabarannya. Sebagai **pandangan hidup**, pengamalan Pancasila dalam kehidupan sehari-hari tidak disertai sanksi hukum, tetapi tetap **mengikat secara moral**. Ikut kerja bakti termasuk pengamalan sehari-hari seperti itu."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "A",
+              "text": "Nilai-nilai Pancasila berlaku di semua lingkungan kehidupan, tidak dibagi menurut tempat."
+            },
+            {
+              "label": "B",
+              "text": "Ideologi terbuka berarti pelaksanaannya menyesuaikan zaman, bukan bebas memilih nilai mana yang diamalkan."
+            },
+            {
+              "label": "C",
+              "text": "Pembedanya bukan nomor sila, melainkan apakah nilai itu sudah dijabarkan menjadi peraturan. Kata “selalu” juga terlalu mutlak."
+            },
+            {
+              "label": "D",
+              "text": "Nilai praksis bukan nilai yang boleh ditinggalkan, dan ketentuan upah adalah nilai instrumental (peraturan), bukan nilai dasar."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "**Materi:** Pancasila: kedudukan sebagai dasar negara dan pandangan hidup. **Tingkat kognitif:** C4 (analisis). **Tingkat kesulitan:** sulit."
+        }
+      ]
+    },
+    {
+      "id": "twk-l2-17",
+      "topik": "4-konsensus",
+      "tipe": "hots",
+      "pertanyaan": "Pengurus sebuah RW menetapkan kenaikan iuran keamanan berdasarkan jajak pendapat di grup percakapan warga. Dari 120 kepala keluarga, hanya 70 yang mengikuti jajak pendapat dan 45 di antaranya setuju. Sejumlah warga lanjut usia yang tidak memiliki ponsel pintar baru mengetahui keputusan itu saat ditagih. Menurut sila keempat Pancasila, penilaian yang paling tepat atas cara pengambilan keputusan tersebut adalah…",
+      "opsi": {
+        "A": "Sudah tepat, karena keputusan mengikuti suara terbanyak dari warga yang menggunakan haknya",
+        "B": "Sudah tepat, karena pemanfaatan teknologi membuat pengambilan keputusan lebih cepat dan hemat",
+        "C": "Belum tepat, karena sebagian warga tidak memperoleh kesempatan yang sama untuk ikut bermusyawarah",
+        "D": "Belum tepat, karena kenaikan iuran seharusnya ditetapkan pengurus tanpa perlu meminta pendapat warga",
+        "E": "Belum tepat, karena keputusan tentang iuran baru sah apabila disetujui oleh seluruh kepala keluarga"
+      },
+      "jawaban": "C",
+      "pembahasan": [
+        {
+          "type": "paragraph",
+          "text": "Butir pertama sila keempat menyatakan bahwa setiap warga mempunyai **kedudukan, hak, dan kewajiban yang sama**. Sila ini juga mengutamakan **musyawarah**, yang dipimpin oleh hikmat kebijaksanaan dan tidak bertumpu pada kekuatan suara terbanyak semata."
+        },
+        {
+          "type": "paragraph",
+          "text": "Jajak pendapat itu tidak menjangkau warga yang tidak memiliki ponsel pintar, dan tidak didahului pembahasan bersama. Jadi, cacatnya ada pada kesempatan yang tidak sama, seperti pada opsi C. Pengurus perlu membuka forum yang dapat diikuti semua warga sebelum memutuskan."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "A",
+              "text": "Suara terbanyak dapat menjadi jalan keluar bila mufakat tidak tercapai, tetapi setelah semua warga berkesempatan bermusyawarah. Yang setuju pun hanya 45 dari 120 kepala keluarga."
+            },
+            {
+              "label": "B",
+              "text": "Teknologi boleh dipakai, tetapi kecepatan dan penghematan bukan ukuran sila keempat, apalagi bila sebagian warga tersisih."
+            },
+            {
+              "label": "D",
+              "text": "Bertentangan dengan musyawarah. Menetapkan tanpa mendengar warga berarti memaksakan kehendak."
+            },
+            {
+              "label": "E",
+              "text": "Mufakat diutamakan, tetapi keputusan tidak harus disetujui semua orang. Kata “seluruh” terlalu mutlak."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "**Materi:** Pancasila: pengamalan sila keempat. **Tingkat kognitif:** C5 (evaluasi). **Tingkat kesulitan:** sulit."
+        }
+      ]
+    },
+    {
+      "id": "twk-l2-18",
+      "topik": "4-konsensus",
+      "tipe": "hots",
+      "pertanyaan": "Jalan setapak yang selama puluhan tahun menjadi satu-satunya akses anak-anak sebuah dusun ke sekolah ternyata melintasi tanah bersertifikat milik Pak Darto. Karena hendak membangun gudang, Pak Darto memagari tanahnya sehingga jalan itu tertutup. Warga marah dan berencana membongkar pagar tersebut. Penyelesaian yang paling sesuai dengan nilai-nilai Pancasila adalah…",
+      "opsi": {
+        "A": "Pemerintah desa memusyawarahkan jalur pengganti atau pelepasan sebagian lahan dengan ganti rugi yang layak",
+        "B": "Warga membongkar pagar itu bersama-sama karena kepentingan umum harus didahulukan daripada hak perseorangan",
+        "C": "Warga menerima penutupan itu dan mencari jalan memutar karena tanah tersebut sah milik Pak Darto",
+        "D": "Pemerintah desa meminta Pak Darto menghibahkan tanahnya sebagai bukti kepeduliannya kepada warga dusun",
+        "E": "Warga melaporkan Pak Darto kepada kepolisian agar ia dihukum karena menghalangi anak-anak bersekolah"
+      },
+      "jawaban": "A",
+      "pembahasan": [
+        {
+          "type": "paragraph",
+          "text": "Ada dua hal yang sama-sama harus dijaga. Hak milik pribadi dijamin dan tidak boleh diambil alih secara sewenang-wenang (Pasal 28H ayat (4) UUD NRI Tahun 1945). Namun, hak milik juga berfungsi sosial: sila kelima meminta kita **tidak menggunakan hak milik untuk hal yang merugikan kepentingan umum**."
+        },
+        {
+          "type": "paragraph",
+          "text": "Opsi A menjaga keduanya dengan cara sila keempat, yaitu musyawarah dalam semangat kekeluargaan. Akses anak-anak ke sekolah tetap ada, dan hak Pak Darto dihormati melalui ganti rugi yang layak."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "B",
+              "text": "Main hakim sendiri. Kepentingan umum tidak membenarkan pengambilalihan hak milik secara sewenang-wenang."
+            },
+            {
+              "label": "C",
+              "text": "Mengabaikan fungsi sosial hak milik dan kebutuhan anak-anak akan pendidikan."
+            },
+            {
+              "label": "D",
+              "text": "Hibah harus sukarela. Meminta tanah diserahkan tanpa imbalan mengabaikan hak milik Pak Darto."
+            },
+            {
+              "label": "E",
+              "text": "Persoalannya benturan dua hak, bukan kejahatan. Menghukum Pak Darto tidak membuka akses dan memperuncing permusuhan."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "**Materi:** Pancasila: fungsi sosial hak milik (sila kelima) dan musyawarah (sila keempat). **Tingkat kognitif:** C6 (pemecahan masalah). **Tingkat kesulitan:** sulit."
+        }
+      ]
+    },
+    {
+      "id": "twk-l2-19",
+      "topik": "4-konsensus",
+      "tipe": "hots",
+      "pertanyaan": "Sebagian anggota DPR berpendapat bahwa Presiden telah melakukan perbuatan tercela. Supaya prosesnya cepat, mereka mengusulkan agar DPR langsung meminta MPR menggelar sidang untuk memberhentikan Presiden. Menurut UUD NRI Tahun 1945, usul tersebut…",
+      "opsi": {
+        "A": "Dapat dijalankan, karena MPR adalah lembaga yang berwenang memberhentikan Presiden dalam masa jabatannya",
+        "B": "Dapat dijalankan, asalkan didukung sekurang-kurangnya dua pertiga dari seluruh anggota DPR",
+        "C": "Tidak dapat dijalankan, karena Presiden yang dipilih langsung oleh rakyat tidak dapat diberhentikan",
+        "D": "Tidak dapat dijalankan, karena pendapat DPR harus lebih dahulu diperiksa dan diputus Mahkamah Konstitusi",
+        "E": "Tidak dapat dijalankan, karena pendapat DPR harus lebih dahulu mendapat pertimbangan Mahkamah Agung"
+      },
+      "jawaban": "D",
+      "pembahasan": [
+        {
+          "type": "paragraph",
+          "text": "Menurut Pasal 7A dan 7B, pemberhentian Presiden melewati tiga lembaga. DPR lebih dahulu mengajukan pendapatnya kepada **Mahkamah Konstitusi**, yang wajib memeriksa, mengadili, dan memutusnya paling lama 90 hari. Hanya bila MK membenarkan pendapat itu, DPR meneruskan usul pemberhentian kepada **MPR**. MPR lalu memutuskannya dalam rapat yang dihadiri sekurang-kurangnya 3/4 anggota dan disetujui sekurang-kurangnya 2/3 anggota yang hadir."
+        },
+        {
+          "type": "paragraph",
+          "text": "Urutan ini adalah wujud saling mengawasi dan mengimbangi (*checks and balances*): pemberhentian Presiden tidak cukup dengan penilaian politik, tetapi harus dibuktikan secara hukum lebih dahulu."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "A",
+              "text": "MPR memang yang memutuskan, tetapi hanya setelah MK membenarkan pendapat DPR."
+            },
+            {
+              "label": "B",
+              "text": "Dukungan dua pertiga anggota DPR yang hadir adalah syarat untuk mengajukan permintaan kepada MK (Pasal 7B ayat (3)), bukan jalan untuk melewati MK."
+            },
+            {
+              "label": "C",
+              "text": "Presiden dapat diberhentikan dalam masa jabatannya bila terbukti melakukan pelanggaran hukum yang disebut Pasal 7A atau tidak lagi memenuhi syarat."
+            },
+            {
+              "label": "E",
+              "text": "Pertimbangan MA diperlukan Presiden saat memberi grasi dan rehabilitasi, bukan dalam pemberhentian Presiden."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "**Materi:** UUD NRI Tahun 1945 dan lembaga negara: pemberhentian Presiden (Pasal 7A dan 7B). **Tingkat kognitif:** C4 (analisis). **Tingkat kesulitan:** sulit."
+        }
+      ]
+    },
+    {
+      "id": "twk-l2-20",
+      "topik": "4-konsensus",
+      "tipe": "hots",
+      "pertanyaan": "Seorang warga negara asing yang bekerja di Indonesia melaporkan penganiayaan yang dialaminya. Seorang petugas enggan menerima laporan itu dengan alasan hak asasi dalam UUD NRI Tahun 1945 hanya melindungi warga negara Indonesia. Penilaian yang paling tepat terhadap alasan petugas tersebut adalah…",
+      "opsi": {
+        "A": "Tepat, karena seluruh hak dalam UUD NRI Tahun 1945 diberikan kepada warga negara sebagai pemegang kedaulatan",
+        "B": "Keliru, karena jaminan perlindungan dan perlakuan yang sama di hadapan hukum berlaku bagi setiap orang",
+        "C": "Keliru, karena warga negara asing memiliki hak yang sama dengan warga negara Indonesia di semua bidang",
+        "D": "Tepat, karena perlindungan bagi warga negara asing sepenuhnya menjadi tanggung jawab negara asalnya",
+        "E": "Keliru, karena warga negara asing yang membayar pajak berhak atas pelayanan yang sama dengan warga negara"
+      },
+      "jawaban": "B",
+      "pembahasan": [
+        {
+          "type": "paragraph",
+          "text": "Perhatikan subjek pasalnya. Sebagian besar pasal hak asasi manusia (Pasal 28A–28J) memakai kata **“setiap orang”**, sehingga juga melindungi orang asing yang berada di Indonesia. Pasal 28D ayat (1) menjamin setiap orang atas pengakuan, jaminan, perlindungan, dan kepastian hukum yang adil serta perlakuan yang sama di hadapan hukum."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sebaliknya, pasal seperti Pasal 27, 30, dan 31 memakai kata **“warga negara”**. Jadi, alasan petugas keliru, tetapi kekeliruannya tidak berarti orang asing mempunyai semua hak warga negara. Opsi B menyatakannya dengan tepat."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "A",
+              "text": "Tidak semua hak dalam UUD dikhususkan bagi warga negara. Kata “seluruh” keliru."
+            },
+            {
+              "label": "C",
+              "text": "Terlalu luas. Hak tertentu memang khusus bagi warga negara, misalnya ikut serta dalam pemerintahan dan pembelaan negara."
+            },
+            {
+              "label": "D",
+              "text": "Perlindungan dan penegakan hak asasi manusia adalah tanggung jawab negara, terutama pemerintah (Pasal 28I ayat (4)), termasuk bagi orang asing yang berada di wilayahnya."
+            },
+            {
+              "label": "E",
+              "text": "Dasar perlindungannya adalah martabat sebagai manusia, bukan pembayaran pajak."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "**Materi:** UUD NRI Tahun 1945: hak asasi manusia (subjek “setiap orang” dan “warga negara”). **Tingkat kognitif:** C5 (evaluasi). **Tingkat kesulitan:** sulit."
+        }
+      ]
+    },
+    {
+      "id": "twk-l2-21",
+      "topik": "4-konsensus",
+      "tipe": "hots",
+      "pertanyaan": "Pemerintah menjalankan program angkutan laut bersubsidi dan penyamaan harga bahan bakar sampai ke pulau-pulau terpencil. Menurut hitungan usaha, biaya program itu lebih besar daripada pendapatannya. Ditinjau dari wawasan nusantara, pertimbangan yang paling tepat mendasari program tersebut adalah…",
+      "opsi": {
+        "A": "Pembangunan ekonomi harus seimbang dan adil antardaerah agar tidak ada wilayah yang tertinggal",
+        "B": "Kekayaan alam di daerah terpencil perlu segera dimanfaatkan untuk menambah pendapatan negara",
+        "C": "Harga semua barang di seluruh wilayah harus diseragamkan agar tumbuh rasa kebersamaan",
+        "D": "Daerah terpencil perlu dibuat bergantung pada pusat agar tidak timbul keinginan memisahkan diri",
+        "E": "Kehadiran kapal bersubsidi diperlukan terutama untuk menunjukkan kekuatan pertahanan di laut"
+      },
+      "jawaban": "A",
+      "pembahasan": [
+        {
+          "type": "paragraph",
+          "text": "Wawasan nusantara memandang seluruh wilayah Indonesia sebagai satu kesatuan, termasuk kesatuan ekonomi. Implementasinya di bidang ekonomi adalah **pembangunan yang seimbang dan adil antardaerah**, agar tidak ada daerah yang tertinggal dan miskin. Pembangunan yang tidak merata termasuk penghambat wawasan nusantara, karena keterbelakangan mengancam keutuhan bangsa."
+        },
+        {
+          "type": "paragraph",
+          "text": "Karena itu program tersebut tetap dijalankan walaupun merugi menurut hitungan usaha."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "B",
+              "text": "Tujuannya bukan menambah pendapatan negara. Program itu justru merugi menurut hitungan usaha."
+            },
+            {
+              "label": "C",
+              "text": "Seimbang dan adil tidak sama dengan menyeragamkan harga semua barang. Yang dituju adalah kebutuhan pokok yang terjangkau di semua wilayah."
+            },
+            {
+              "label": "D",
+              "text": "Tujuannya memberdayakan daerah tertinggal, bukan membuatnya bergantung."
+            },
+            {
+              "label": "E",
+              "text": "Itu implementasi di bidang pertahanan dan keamanan. Program ini menyangkut angkutan barang dan energi."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "**Materi:** NKRI: implementasi wawasan nusantara di bidang ekonomi. **Tingkat kognitif:** C4 (analisis). **Tingkat kesulitan:** sedang."
+        }
+      ]
+    },
+    {
+      "id": "twk-l2-22",
+      "topik": "4-konsensus",
+      "tipe": "hots",
+      "pertanyaan": "Dalam sebuah seminar, seorang pembicara mengusulkan agar MPR mengubah UUD NRI Tahun 1945 sehingga Indonesia menjadi negara serikat. Menurutnya, dengan cara itu daerah yang kaya sumber daya alam dapat lebih cepat menyejahterakan warganya. Tanggapan yang paling tepat terhadap usul tersebut adalah…",
+      "opsi": {
+        "A": "Dapat ditempuh, asalkan diusulkan sepertiga anggota MPR dan disetujui lebih dari separuh seluruh anggotanya",
+        "B": "Dapat ditempuh, asalkan lebih dahulu disetujui rakyat di daerah yang bersangkutan melalui pemungutan suara",
+        "C": "Tidak dapat ditempuh, karena pasal-pasal UUD NRI Tahun 1945 tidak boleh diubah lagi setelah perubahan keempat",
+        "D": "Tidak dapat ditempuh, karena kesejahteraan daerah hanya dapat diwujudkan melalui kebijakan pemerintah pusat",
+        "E": "Tidak dapat ditempuh, karena bentuk negara kesatuan tidak dapat diubah; aspirasi daerah diwadahi otonomi"
+      },
+      "jawaban": "E",
+      "pembahasan": [
+        {
+          "type": "paragraph",
+          "text": "Pasal 37 ayat (5) UUD NRI Tahun 1945 menyatakan bahwa **khusus mengenai bentuk Negara Kesatuan Republik Indonesia tidak dapat dilakukan perubahan**. Mempertahankan NKRI juga termasuk kesepakatan dasar MPR saat mengubah UUD pada 1999–2002."
+        },
+        {
+          "type": "paragraph",
+          "text": "Keinginan agar daerah lebih sejahtera tetap mendapat tempat di dalam negara kesatuan: Pasal 18 memberi daerah **otonomi seluas-luasnya** untuk mengatur dan mengurus sendiri urusan pemerintahannya, kecuali urusan yang ditentukan sebagai urusan pemerintah pusat. Opsi E memuat kedua hal itu."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "A",
+              "text": "Itu syarat mengubah pasal-pasal lain (Pasal 37 ayat (1) sampai (4)). Syarat itu tidak berlaku bagi bentuk negara kesatuan."
+            },
+            {
+              "label": "B",
+              "text": "UUD NRI Tahun 1945 hanya mengenal perubahan melalui MPR, dan untuk bentuk negara kesatuan jalan itu pun tertutup."
+            },
+            {
+              "label": "C",
+              "text": "Pasal-pasal lain masih dapat diubah menurut Pasal 37. Yang tidak dapat diubah adalah bentuk negara kesatuan."
+            },
+            {
+              "label": "D",
+              "text": "Bertentangan dengan otonomi daerah. Daerah justru diberi wewenang mengurus sendiri banyak urusan pemerintahan."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "**Materi:** NKRI: bentuk negara kesatuan (Pasal 37 ayat (5)) dan otonomi daerah. **Tingkat kognitif:** C5 (evaluasi). **Tingkat kesulitan:** sulit."
+        }
+      ]
+    },
+    {
+      "id": "twk-l2-23",
+      "topik": "4-konsensus",
+      "tipe": "hots",
+      "pertanyaan": "Panitia peringatan hari kemerdekaan di sebuah kelurahan terdiri atas warga dari berbagai agama dan suku. Sebagian mengusulkan acara puncak pada Jumat siang, sebagian lain pada Minggu pagi. Kedua waktu itu bertepatan dengan jadwal ibadah sebagian warga. Panitia tidak memperdebatkan usul mana yang lebih layak, tetapi mencari waktu yang dapat diterima semua pihak, lalu menyepakati Sabtu sore. Sifat Bhinneka Tunggal Ika yang paling tampak dari langkah panitia tersebut adalah…",
+      "opsi": {
+        "A": "Common denominator, karena panitia menonjolkan nilai yang sama-sama dimiliki semua agama",
+        "B": "Konvergen, karena panitia tidak membesar-besarkan perbedaan dan mencari titik temu kepentingan",
+        "C": "Tidak formalistis, karena panitia menyelenggarakan acara yang tidak sekadar bersifat seremonial",
+        "D": "Tidak sektarian, karena panitia menolak usul dari kelompok yang merasa dirinya paling benar",
+        "E": "Pluralistik, karena panitia menampilkan kesenian dari berbagai suku pada acara puncak"
+      },
+      "jawaban": "B",
+      "pembahasan": [
+        {
+          "type": "paragraph",
+          "text": "Dua sifat ini mirip, tetapi penekanannya berbeda. ***Common denominator*** berarti mencari **persamaan** di antara perbedaan, misalnya nilai yang sama-sama diajarkan semua agama. **Konvergen** berarti perbedaan tidak dibesar-besarkan, tetapi dicari **titik temu** yang mempertemukan semua kepentingan."
+        },
+        {
+          "type": "paragraph",
+          "text": "Panitia tidak sedang mencari nilai yang sama. Mereka mempertemukan dua kepentingan yang berbeda, yaitu jadwal yang tidak mengganggu ibadah masing-masing, pada satu waktu yang dapat diterima semua pihak. Itu sifat konvergen."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "A",
+              "text": "Kasus tidak menceritakan nilai bersama yang ditonjolkan. Yang dipertemukan adalah kepentingan soal jadwal."
+            },
+            {
+              "label": "C",
+              "text": "Kasus tidak memberi keterangan tentang bentuk acaranya."
+            },
+            {
+              "label": "D",
+              "text": "Tidak ada kelompok yang merasa paling benar, dan panitia tidak menolak usul, tetapi mempertemukannya."
+            },
+            {
+              "label": "E",
+              "text": "Kasus tidak menyebut kesenian yang ditampilkan."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "**Materi:** Bhinneka Tunggal Ika: sifat konvergen dan common denominator. **Tingkat kognitif:** C4 (analisis). **Tingkat kesulitan:** sulit."
+        }
+      ]
+    },
+    {
+      "id": "twk-l2-24",
+      "topik": "4-konsensus",
+      "tipe": "hots",
+      "pertanyaan": "Setelah pertandingan sepak bola antarkampung, terjadi bentrokan antara pemuda dua kampung yang berbeda suku. Beberapa orang terluka, dan di media sosial beredar seruan balas dendam yang membawa-bawa nama suku. Rancangan langkah camat yang paling tepat untuk memulihkan dan menguatkan integrasi di wilayahnya adalah…",
+      "opsi": {
+        "A": "Mendirikan pos penjagaan di batas kedua kampung dan membatasi warga saling berkunjung sampai situasi tenang",
+        "B": "Meniadakan semua pertandingan antarkampung agar tidak ada lagi peristiwa yang dapat memicu bentrokan",
+        "C": "Memasang spanduk imbauan persatuan di kedua kampung dan meminta warga melupakan peristiwa tersebut",
+        "D": "Memediasi tokoh kedua kampung, memastikan pelaku diproses adil, dan membentuk kegiatan pemuda lintas kampung",
+        "E": "Menjatuhkan sanksi kepada kampung yang pemudanya lebih dahulu menyerang agar timbul efek jera"
+      },
+      "jawaban": "D",
+      "pembahasan": [
+        {
+          "type": "paragraph",
+          "text": "Konflik dalam masyarakat yang beragam harus diselesaikan tanpa kekerasan, antara lain dengan **mediasi**, yaitu melibatkan pihak ketiga yang netral sebagai penengah. Agar integrasi pulih, syarat-syaratnya juga harus dipenuhi: **jaminan keadilan** bagi setiap warga, keterbukaan yang menumbuhkan saling pengertian dan kerja sama, serta warga yang tergabung dalam berbagai kesatuan sosial sehingga muncul loyalitas ganda (*cross-cutting loyalties*)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Opsi D memuat ketiganya: mediasi meredakan konflik, proses hukum yang adil ditujukan kepada pelaku dan bukan kepada sukunya, dan kegiatan lintas kampung membuat pemuda kedua kampung menjadi anggota kelompok yang sama."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "A",
+              "text": "Hanya meredakan sementara. Memisahkan warga justru mempertebal sekat di antara kedua kampung."
+            },
+            {
+              "label": "B",
+              "text": "Menghapus pemicu, bukan sebabnya, dan menghilangkan ruang perjumpaan pemuda kedua kampung."
+            },
+            {
+              "label": "C",
+              "text": "Formalitas. Korban tidak memperoleh keadilan, dan kedua pihak tidak dipertemukan."
+            },
+            {
+              "label": "E",
+              "text": "Menghukum satu kampung, bukan pelakunya. Cara itu tidak adil dan menguatkan prasangka antarkelompok."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "**Materi:** Bhinneka Tunggal Ika: integrasi nasional dan penyelesaian konflik tanpa kekerasan. **Tingkat kognitif:** C6 (pemecahan masalah). **Tingkat kesulitan:** sulit."
+        }
+      ]
+    },
+    {
+      "id": "twk-l2-25",
+      "topik": "bahasa-indonesia",
+      "tipe": "hots",
+      "pertanyaan": [
+        {
+          "type": "paragraph",
+          "text": "Cermati paragraf berikut!"
+        },
+        {
+          "type": "paragraph",
+          "text": "Setiap pagi, petugas kebersihan mengangkut berton-ton sampah dari pasar itu. Sebagian besar sampah tersebut berupa sisa sayur dan buah yang langsung dibuang ke tempat pembuangan akhir. Sampah organik pasar sebenarnya dapat diolah menjadi sumber penghasilan baru bagi warga sekitar. Sisa sayur dapat dijadikan kompos yang dibutuhkan petani di pinggiran kota. Sisa buah dapat diolah menjadi pakan ternak atau cairan pembersih ramah lingkungan. Beberapa kelompok warga bahkan sudah memasarkan hasil olahannya secara daring."
+        },
+        {
+          "type": "paragraph",
+          "text": "Gagasan utama paragraf tersebut adalah…"
+        }
+      ],
+      "opsi": {
+        "A": "Banyaknya sampah yang diangkut petugas dari pasar setiap pagi",
+        "B": "Pembuangan sisa sayur dan buah ke tempat pembuangan akhir",
+        "C": "Potensi sampah organik pasar sebagai sumber penghasilan warga",
+        "D": "Pemanfaatan kompos dari sisa sayur oleh petani pinggiran kota",
+        "E": "Pemasaran hasil olahan sampah pasar secara daring oleh warga"
+      },
+      "jawaban": "C",
+      "pembahasan": [
+        {
+          "type": "paragraph",
+          "text": "Paragraf ini berjenis **ineratif**: kalimat utamanya berada di tengah. Kalimat pertama dan kedua menjadi pengantar yang menggambarkan keadaan. Kalimat ketiga memuat gagasannya, yaitu sampah organik pasar dapat diolah menjadi sumber penghasilan. Kalimat keempat sampai keenam merinci gagasan itu: kompos, pakan ternak dan cairan pembersih, lalu pemasarannya."
+        },
+        {
+          "type": "paragraph",
+          "text": "Gagasan utama berwujud gagasan singkat yang mencakup seluruh rincian, seperti pada opsi C."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "A",
+              "text": "Isi kalimat pertama, yang hanya menjadi pengantar."
+            },
+            {
+              "label": "B",
+              "text": "Isi kalimat kedua, yaitu keadaan selama ini, yang juga masih pengantar."
+            },
+            {
+              "label": "D",
+              "text": "Salah satu rincian saja, sehingga terlalu sempit."
+            },
+            {
+              "label": "E",
+              "text": "Rincian terakhir. Kata *bahkan* menandai kalimat penjelas."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "**Materi:** Bahasa Indonesia: gagasan utama paragraf. **Tingkat kognitif:** C4 (analisis). **Tingkat kesulitan:** sedang."
+        }
+      ]
+    },
+    {
+      "id": "twk-l2-26",
+      "topik": "bahasa-indonesia",
+      "tipe": "hots",
+      "pertanyaan": [
+        {
+          "type": "paragraph",
+          "text": "Cermati teks berikut!"
+        },
+        {
+          "type": "paragraph",
+          "text": "Dinas perpustakaan sebuah kota mencatat bahwa jumlah kunjungan ke perpustakaan daerah turun dari 96.000 pada 2022 menjadi 71.000 pada 2024. Pada kurun yang sama, peminjaman buku digital melalui aplikasi perpustakaan naik dari 18.000 menjadi 64.000 judul. Survei dinas tersebut menunjukkan bahwa sebagian besar peminjam buku digital adalah pekerja yang tidak sempat datang pada jam buka perpustakaan. Sementara itu, pengunjung yang masih datang langsung umumnya pelajar yang membutuhkan ruang belajar dan akses internet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Simpulan yang paling tepat berdasarkan teks tersebut adalah…"
+        }
+      ],
+      "opsi": {
+        "A": "Perpustakaan tidak ditinggalkan warga; sebagian pemanfaatannya beralih dari kunjungan ke layanan digital",
+        "B": "Minat baca warga kota itu menurun karena pengunjung perpustakaan daerah berkurang dari tahun ke tahun",
+        "C": "Perpustakaan daerah sebaiknya memperpanjang jam buka agar para pekerja dapat kembali berkunjung",
+        "D": "Seluruh pekerja di kota itu kini meminjam buku digital melalui aplikasi perpustakaan daerah",
+        "E": "Pelajar lebih menyukai buku cetak daripada buku digital sehingga tetap datang ke perpustakaan"
+      },
+      "jawaban": "A",
+      "pembahasan": [
+        {
+          "type": "paragraph",
+          "text": "Simpulan harus merangkum seluruh isi teks tanpa menambah hal baru. Teks ini memuat dua data yang berlawanan arah: kunjungan langsung turun 25.000, sedangkan peminjaman buku digital naik 46.000 judul. Hasil survei menjelaskan kaitannya: peminjam digital umumnya pekerja yang tidak sempat datang. Jadi, yang tersirat adalah pergeseran cara memanfaatkan perpustakaan, bukan ditinggalkannya perpustakaan. Opsi A mencakup kedua data dan penjelasannya."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "B",
+              "text": "Bertentangan dengan data kedua. Peminjaman buku digital justru naik tajam, jadi menurunnya minat baca tidak dapat disimpulkan."
+            },
+            {
+              "label": "C",
+              "text": "Berupa saran, bukan simpulan. Teks tidak membahas perpanjangan jam buka."
+            },
+            {
+              "label": "D",
+              "text": "Memakai kata mutlak *seluruh* dan membalik isi teks. Teks menyebut sebagian besar peminjam adalah pekerja, bukan semua pekerja menjadi peminjam."
+            },
+            {
+              "label": "E",
+              "text": "Menambah hal yang tidak ada. Pelajar datang karena membutuhkan ruang belajar dan akses internet."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Tips: pada soal simpulan, singkirkan dulu opsi yang berisi saran, kata mutlak, atau hal yang tidak disebut dalam teks."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Materi:** Bahasa Indonesia: simpulan serta informasi tersurat dan tersirat. **Tingkat kognitif:** C5 (evaluasi). **Tingkat kesulitan:** sulit."
+        }
+      ]
+    },
+    {
+      "id": "twk-l2-27",
+      "topik": "bahasa-indonesia",
+      "tipe": "hots",
+      "pertanyaan": [
+        {
+          "type": "paragraph",
+          "text": "Cermati paragraf berikut!"
+        },
+        {
+          "type": "paragraph",
+          "text": "Seleksi administrasi sering dianggap tahap yang paling ringan. Sebenarnya, tahap ini justru *krusial* bagi pelamar. Satu dokumen yang salah unggah sudah cukup untuk menggugurkan pelamar sebelum ia sempat mengikuti ujian."
+        },
+        {
+          "type": "paragraph",
+          "text": "Makna kata *krusial* yang paling sesuai dengan paragraf tersebut adalah…"
+        }
+      ],
+      "opsi": {
+        "A": "Rumit",
+        "B": "Mendesak",
+        "C": "Ketat",
+        "D": "Melelahkan",
+        "E": "Menentukan"
+      },
+      "jawaban": "E",
+      "pembahasan": [
+        {
+          "type": "paragraph",
+          "text": "Makna kata dicari dari kalimat di sekitarnya. Kalimat ketiga menjelaskan mengapa tahap itu disebut krusial: satu kesalahan saja sudah menggugurkan pelamar. Artinya, tahap ini **menentukan** apakah pelamar dapat melanjutkan seleksi. Dalam KBBI, *krusial* juga dimaknai “menentukan”."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "A",
+              "text": "Teks tidak membahas kerumitan. Tahap ini malah sering dianggap paling ringan."
+            },
+            {
+              "label": "B",
+              "text": "*Mendesak* berkaitan dengan waktu yang sempit, yang tidak dibicarakan dalam teks."
+            },
+            {
+              "label": "C",
+              "text": "*Ketat* menyangkut aturan atau persaingan. Yang ditekankan teks adalah akibat dari satu kesalahan."
+            },
+            {
+              "label": "D",
+              "text": "Tidak ada keterangan bahwa tahap ini menguras tenaga."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "**Materi:** Bahasa Indonesia: makna kata dalam konteks. **Tingkat kognitif:** C4 (analisis). **Tingkat kesulitan:** mudah."
+        }
+      ]
+    },
+    {
+      "id": "twk-l2-28",
+      "topik": "bahasa-indonesia",
+      "tipe": "hots",
+      "pertanyaan": [
+        {
+          "type": "paragraph",
+          "text": "Cermati paragraf berikut!"
+        },
+        {
+          "type": "paragraph",
+          "text": "(1) Sejak awal tahun, pemerintah kota mengoperasikan bus sekolah gratis pada pagi hari. (2) Pelajar yang rumahnya jauh kini dapat berangkat tanpa harus diantar orang tuanya. (3) Namun, bus yang beroperasi baru enam unit untuk dua belas rute. (4) Akibatnya, banyak pelajar menunggu lama dan sebagian terlambat tiba di sekolah. (5) Pemerintah kota pun berencana menambah armada dan mengatur ulang jadwal keberangkatan."
+        },
+        {
+          "type": "paragraph",
+          "text": "Pernyataan yang tepat tentang hubungan antarkalimat dalam paragraf tersebut adalah…"
+        }
+      ],
+      "opsi": {
+        "A": "Kalimat (2) merupakan syarat terlaksananya kegiatan pada kalimat (1)",
+        "B": "Kalimat (4) merupakan akibat dari keadaan pada kalimat (3)",
+        "C": "Kalimat (3) merupakan contoh dari pernyataan pada kalimat (2)",
+        "D": "Kalimat (5) merupakan sebab dari keadaan pada kalimat (4)",
+        "E": "Kalimat (3) merupakan simpulan dari kalimat (1) dan (2)"
+      },
+      "jawaban": "B",
+      "pembahasan": [
+        {
+          "type": "paragraph",
+          "text": "Hubungan antarkalimat dapat dikenali dari kata penghubungnya dan dari isinya. Kalimat (4) diawali *akibatnya*: pelajar menunggu lama dan terlambat karena bus yang beroperasi baru enam unit untuk dua belas rute, seperti disebut kalimat (3). Jadi, kalimat (3) adalah sebab dan kalimat (4) adalah akibatnya."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "A",
+              "text": "Kalimat (2) adalah akibat atau manfaat dari beroperasinya bus pada kalimat (1), bukan syaratnya."
+            },
+            {
+              "label": "C",
+              "text": "Kalimat (3) diawali *namun*, jadi isinya berlawanan dengan manfaat pada kalimat (2), bukan contohnya."
+            },
+            {
+              "label": "D",
+              "text": "Kalimat (5) adalah tindak lanjut atas masalah pada kalimat (4), bukan sebabnya."
+            },
+            {
+              "label": "E",
+              "text": "Kalimat (3) menghadirkan masalah baru, tidak merangkum dua kalimat sebelumnya."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "**Materi:** Bahasa Indonesia: hubungan antarkalimat. **Tingkat kognitif:** C4 (analisis). **Tingkat kesulitan:** sedang."
+        }
+      ]
+    },
+    {
+      "id": "twk-l2-29",
+      "topik": "bahasa-indonesia",
+      "tipe": "hots",
+      "pertanyaan": [
+        {
+          "type": "paragraph",
+          "text": "Cermati kalimat berikut!"
+        },
+        {
+          "type": "paragraph",
+          "text": "*Bagi para peserta yang belum melakukan registrasi ulang diharapkan agar supaya segera menghubungi panitia sebelum acara dimulai.*"
+        },
+        {
+          "type": "paragraph",
+          "text": "Perbaikan yang paling tepat agar kalimat tersebut menjadi efektif adalah…"
+        }
+      ],
+      "opsi": {
+        "A": "Bagi peserta yang belum melakukan registrasi ulang diharapkan segera menghubungi panitia sebelum acara dimulai.",
+        "B": "Para peserta yang belum melakukan registrasi ulang diharapkan agar supaya segera menghubungi panitia sebelum acara dimulai.",
+        "C": "Peserta yang belum melakukan registrasi ulang diharapkan supaya agar segera menghubungi panitia sebelum acara dimulai.",
+        "D": "Peserta yang belum melakukan registrasi ulang diharapkan segera menghubungi panitia sebelum acara dimulai.",
+        "E": "Kepada para peserta yang belum melakukan registrasi ulang diharapkan segera menghubungi panitia sebelum acara dimulai."
+      },
+      "jawaban": "D",
+      "pembahasan": [
+        {
+          "type": "paragraph",
+          "text": "Kalimat itu tidak efektif karena dua hal. Pertama, **subjeknya kabur**: kata depan *bagi* di awal kalimat membuat *para peserta* tidak lagi berkedudukan sebagai subjek. Kedua, ***agar supaya*** memakai dua kata yang maknanya sama. Opsi D menghilangkan kata depan di awal kalimat dan tidak lagi memakai kata penghubung yang berlebihan."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "A",
+              "text": "Masih diawali *bagi*, sehingga subjeknya tetap kabur."
+            },
+            {
+              "label": "B",
+              "text": "Subjeknya sudah jelas, tetapi *agar supaya* masih dipakai."
+            },
+            {
+              "label": "C",
+              "text": "*Supaya agar* sama borosnya dengan *agar supaya*."
+            },
+            {
+              "label": "E",
+              "text": "*Kepada* di awal kalimat mengaburkan subjek, sama seperti *bagi*."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "**Materi:** Bahasa Indonesia: kalimat efektif. **Tingkat kognitif:** C5 (evaluasi). **Tingkat kesulitan:** sedang."
+        }
+      ]
+    },
+    {
+      "id": "twk-l2-30",
+      "topik": "bahasa-indonesia",
+      "tipe": "konsep",
+      "pertanyaan": "Penulisan kalimat yang sesuai dengan kaidah ejaan bahasa Indonesia adalah…",
+      "opsi": {
+        "A": "Walau pun hujan deras, bupati itu tetap meninjau jembatan yang rusak di Kecamatan Sukamaju.",
+        "B": "Walaupun hujan deras, bupati itu tetap meninjau jembatan yang rusak dikecamatan Sukamaju.",
+        "C": "Walaupun hujan deras, bupati itu tetap meninjau jembatan yang rusak di Kecamatan Sukamaju.",
+        "D": "Walaupun hujan deras bupati itu tetap meninjau jembatan yang rusak di Kecamatan Sukamaju.",
+        "E": "Walaupun hujan deras, Bupati itu tetap meninjau jembatan yang rusak di Kecamatan Sukamaju."
+      },
+      "jawaban": "C",
+      "pembahasan": [
+        {
+          "type": "paragraph",
+          "text": "Ada empat kaidah yang diuji. Partikel *pun* ditulis serangkai pada kata *walaupun*. Tanda koma dipakai setelah anak kalimat yang mendahului induk kalimat. Nama jabatan yang tidak diikuti nama orang, instansi, atau tempat ditulis dengan huruf kecil (*bupati itu*). Kata depan *di* yang menunjukkan tempat ditulis terpisah (*di Kecamatan Sukamaju*). Hanya opsi C yang memenuhi keempatnya."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "A",
+              "text": "*Walau pun* seharusnya ditulis serangkai: *walaupun*."
+            },
+            {
+              "label": "B",
+              "text": "*Dikecamatan* seharusnya dipisah karena *di* menunjukkan tempat, dan nama kecamatannya diawali huruf kapital: *di Kecamatan Sukamaju*."
+            },
+            {
+              "label": "D",
+              "text": "Tidak ada tanda koma setelah anak kalimat *Walaupun hujan deras*."
+            },
+            {
+              "label": "E",
+              "text": "*Bupati itu* seharusnya ditulis dengan huruf kecil karena tidak diikuti nama orang, instansi, atau tempat."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "**Materi:** Bahasa Indonesia: ejaan (kata depan, huruf kapital, partikel *pun*, dan tanda koma). **Tingkat kognitif:** pemahaman konsep. **Tingkat kesulitan:** mudah."
+        }
+      ]
+    }
+  ]
+}
