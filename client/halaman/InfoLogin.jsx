@@ -1,7 +1,7 @@
 // Riwayat masuk semua akun (/info-login). Bisa dibuka tanpa masuk, jadi isinya hanya waktu, nama
 // perangkat, dan kota perkiraan (tanpa alamat IP). Tampilan "malam batik": seluruh halaman biru batik
 // seperti halaman masuk, aksen emas, panel per akun berisi status sekarang, akses terakhir (halaman
-// apa dan kapan), lalu 3 login terbaru; riwayat lengkapnya di modal. Data dimuat ulang tiap menit
+// apa dan kapan), lalu 2 login terbaru; riwayat lengkapnya di modal. Data dimuat ulang tiap menit
 // selama halaman terlihat, jadi status online tetap baru. Dua hal dibedakan: status login perangkat
 // ("Masih login", titik diam) dan aktivitas ("Sedang membuka aplikasi"). Satu-satunya gerak: denyut titik
 // hijau di kotak Aktivitas, hanya saat aplikasinya sedang dibuka. Halaman ini sendiri tidak dihitung
@@ -42,7 +42,7 @@ const BATAS_ONLINE_MS = 3 * 60 * 1000;
 /** Jeda polling data halaman ini. */
 const MUAT_ULANG_MS = 60 * 1000;
 /** Login yang tampil langsung di panel; sisanya di modal "Lihat semua". */
-const TAMPIL_AWAL = 3;
+const TAMPIL_AWAL = 2;
 /** Akses ini masih baru: aplikasinya sedang terbuka. */
 const sedangBuka = (akses) => Boolean(akses?.t && Date.now() - akses.t < BATAS_ONLINE_MS);
 
