@@ -102,7 +102,7 @@ export function Blok({ b, judul }) {
     case 'paragraph':
       return <p className="my-3 max-w-baca leading-relaxed text-slate-700" dangerouslySetInnerHTML={html(b.text)} />;
     case 'quote':
-      return <blockquote className="my-5 rounded-xl border border-emas-200 bg-emas-50 px-5 py-3 text-lg font-semibold italic text-korpri-900" dangerouslySetInnerHTML={{ __html: `“${html(b.text).__html}”` }} />;
+      return <blockquote className="my-5 rounded-xl border border-emas-300 bg-emas-100 px-5 py-3 text-lg font-semibold italic text-korpri-900" dangerouslySetInnerHTML={{ __html: `“${html(b.text).__html}”` }} />;
     case 'list':
       return b.ordered ? (
         <ol role="list" className="my-4 max-w-baca space-y-3">
@@ -137,7 +137,7 @@ export function Blok({ b, judul }) {
     case 'callout': {
       const penting = b.variant === 'penting';
       return (
-        <aside role="note" className={`my-8 rounded-xl border p-5 sm:p-6 ${penting ? 'border-emas-300 bg-emas-50' : 'border-korpri-200 bg-korpri-50'}`}>
+        <aside role="note" className={`my-8 rounded-xl border p-5 sm:p-6 ${penting ? 'border-emas-400 bg-emas-100' : 'border-korpri-200 bg-korpri-50'}`}>
           <p className={`flex items-center gap-2 font-display text-base font-extrabold ${penting ? 'text-emas-800' : 'text-korpri-800'}`}>
             <Ikon n={penting ? 'penting' : 'info'} className="h-5 w-5" /> <span dangerouslySetInnerHTML={html(b.title || (penting ? 'Penting' : 'Info'))} />
           </p>
