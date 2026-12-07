@@ -127,16 +127,14 @@ function uraiKuki(req) {
 }
 
 /**
- * Pengguna yang sedang masuk di perangkat ini.
- * @returns {Promise<{pengguna: null | {id, nama, ingat, sampai, sid}, alasan?: 'digantikan'}>}
- *   alasan 'digantikan' = cookie valid, tetapi akun ini sudah masuk di perangkat lain.
+ * Pengguna yang sedang masuk di perangkat ini (null bila cookie tidak sah, sesinya habis, atau akun
+ * ini sudah masuk di perangkat lain).
+ * @returns {Promise<{pengguna: null | {id, nama, ingat, sampai, sid}}>}
  */
 export async function cekSesi(req) {
   const p = uraiKuki(req);
   if (!p) return { pengguna: null };
-  const status = await sesi.periksa(p.id, p.sid);
-  if (status === 'ok') return { pengguna: p };
-  return status === 'digantikan' ? { pengguna: null, alasan: 'digantikan' } : { pengguna: null };
+  return { pengguna: (await sesi.periksa(p.id, p.sid)) === 'ok' ? p : null };
 }
 
 /**

@@ -17,8 +17,7 @@ async function ambil(alamat) {
   }
   if (res.status === 401) {
     // Sesi habis atau digantikan perangkat lain; loader yang memutuskan (lihat denganSesi)
-    const isi = await res.json().catch(() => ({}));
-    throw galat('Sesi sudah berakhir.', { sesi: true, alasan: isi.alasan });
+    throw galat('Sesi sudah berakhir.', { sesi: true });
   }
   const isi = await res.json().catch(() => ({}));
   if (!res.ok) throw galat(isi.pesan || 'Terjadi kesalahan saat memuat materi.', { status: res.status, detail: isi.detail });
@@ -45,7 +44,7 @@ async function denganSesi(janji, request) {
   } catch (e) {
     if (!e.sesi) throw e;
     const u = new URL(request.url);
-    keMasuk(e.alasan, u.pathname + u.search);
+    keMasuk(u.pathname + u.search);
     return new Promise(() => {});
   }
 }

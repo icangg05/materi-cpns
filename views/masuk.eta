@@ -9,7 +9,6 @@
     : it.pesan;
   const kelasPesan = {
     kunci: 'bg-amber-50 text-amber-900 ring-1 ring-amber-200',
-    peringatan: 'bg-amber-50 text-amber-900 ring-1 ring-amber-200',
     info: 'bg-korpri-50 text-korpri-800 ring-1 ring-korpri-200',
     error: 'bg-red-50 text-red-800 ring-1 ring-red-200',
   };

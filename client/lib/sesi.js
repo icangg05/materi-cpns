@@ -7,15 +7,11 @@ import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router';
 
 /**
- * Pindah ke halaman masuk (muat penuh), membawa alasan keluar dan alamat untuk kembali
- * (bawaan: halaman yang sedang tampil).
+ * Pindah ke halaman masuk (muat penuh), membawa alamat untuk kembali (bawaan: halaman yang sedang
+ * tampil).
  */
-export function keMasuk(alasan, lanjut = location.pathname + location.search + location.hash) {
-  const q = new URLSearchParams();
-  if (alasan) q.set('alasan', alasan);
-  if (lanjut !== '/') q.set('lanjut', lanjut);
-  const s = q.toString();
-  location.replace(s ? `/masuk?${s}` : '/masuk');
+export function keMasuk(lanjut = location.pathname + location.search + location.hash) {
+  location.replace(lanjut === '/' ? '/masuk' : `/masuk?${new URLSearchParams({ lanjut })}`);
 }
 
 async function cekSesiServer(hal) {
@@ -23,8 +19,8 @@ async function cekSesiServer(hal) {
   try {
     const res = await fetch(hal ? `/sesi?hal=${encodeURIComponent(hal)}` : '/sesi', { cache: 'no-store' });
     if (!res.ok) return;
-    const { ok, alasan } = await res.json();
-    if (!ok) keMasuk(alasan);
+    const { ok } = await res.json();
+    if (!ok) keMasuk();
   } catch {
     // Jaringan putus: biarkan, dicek lagi nanti
   }

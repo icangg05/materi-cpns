@@ -123,9 +123,6 @@ function halamanMasuk(res, { status = 200, ...isi } = {}) {
   }, status);
 }
 
-/** Pesan untuk perangkat yang keluar karena akunnya masuk di perangkat lain (maks. 2 baris di HP). */
-const PESAN_DIGANTIKAN = { jenis: 'peringatan', teks: 'Akunmu masuk di perangkat lain. Bukan kamu? Segera ganti kata sandi.' };
-
 app.get('/masuk', async (req, res) => {
   const lanjut = amanLanjut(req.query.lanjut);
   if ((await auth.cekSesi(req)).pengguna) return res.redirect(303, lanjut);
@@ -133,8 +130,7 @@ app.get('/masuk', async (req, res) => {
   // Minta model HP & versi OS asli (Chrome/Edge) untuk nama perangkat di riwayat masuk
   res.set('Accept-CH', MINTA_HINT);
   const kunci = auth.statusKunci(req.ip);
-  const pesan = req.query.alasan === 'digantikan' ? PESAN_DIGANTIKAN : undefined;
-  halamanMasuk(res, { lanjut, sampai: kunci.sampai || 0, pesan });
+  halamanMasuk(res, { lanjut, sampai: kunci.sampai || 0 });
 });
 
 app.post('/masuk', asalSama, async (req, res) => {
@@ -176,13 +172,9 @@ app.post('/keluar', asalSama, async (req, res) => {
   res.redirect(303, '/masuk');
 });
 
-/** Alamat halaman masuk, membawa alasan keluar dan tujuan setelah masuk lagi. */
-function alamatMasuk(alasan, lanjut) {
-  const q = new URLSearchParams();
-  if (alasan) q.set('alasan', alasan);
-  if (lanjut && lanjut !== '/') q.set('lanjut', lanjut);
-  const s = q.toString();
-  return s ? `/masuk?${s}` : '/masuk';
+/** Alamat halaman masuk, membawa tujuan setelah masuk lagi. */
+function alamatMasuk(lanjut) {
+  return lanjut && lanjut !== '/' ? `/masuk?${new URLSearchParams({ lanjut })}` : '/masuk';
 }
 
 // Dicek berkala oleh aplikasi (client/lib/sesi.js): halaman yang masih terbuka di perangkat yang
@@ -190,9 +182,9 @@ function alamatMasuk(alasan, lanjut) {
 // ?hal=<path> = halaman yang sedang dibuka, dicatat sebagai akses terakhir (lihat /info-login).
 app.get('/sesi', async (req, res) => {
   res.set('Cache-Control', 'no-store');
-  const { pengguna, alasan } = await auth.cekSesi(req);
+  const { pengguna } = await auth.cekSesi(req);
   if (pengguna && typeof req.query.hal === 'string') await auth.catatAkses(pengguna, req.query.hal);
-  res.json(pengguna ? { ok: true } : { ok: false, ...(alasan ? { alasan } : {}) });
+  res.json({ ok: Boolean(pengguna) });
 });
 
 // Riwayat masuk semua akun. Sengaja bisa dibuka tanpa masuk (pengganti halaman admin); isinya hanya
@@ -205,7 +197,7 @@ app.get('/data/info-login', api.infoLogin);
 
 // ---------- Gerbang: semua halaman di bawah ini hanya untuk pengguna yang sudah masuk ----------
 app.use(async (req, res, next) => {
-  const { pengguna, alasan } = await auth.cekSesi(req);
+  const { pengguna } = await auth.cekSesi(req);
   if (pengguna) {
     res.locals.pengguna = pengguna;
     // Isi berbeda per pengguna & butuh sesi: jangan disimpan cache bersama, cek ulang ke server
@@ -213,9 +205,9 @@ app.use(async (req, res, next) => {
     return next();
   }
   // Permintaan data dari aplikasi: jawab 401, aplikasi sendiri yang pindah ke halaman masuk
-  if (req.path.startsWith('/data/')) return res.status(401).json({ ok: false, ...(alasan ? { alasan } : {}) });
+  if (req.path.startsWith('/data/')) return res.status(401).json({ ok: false });
   if (req.method !== 'GET' && req.method !== 'HEAD') return res.status(401).send('Silakan masuk dulu.');
-  res.redirect(302, alamatMasuk(alasan, req.originalUrl));
+  res.redirect(302, alamatMasuk(req.originalUrl));
 });
 
 // ---------- Data untuk aplikasi React ----------
