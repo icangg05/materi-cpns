@@ -87,7 +87,12 @@ export default function LatihanBerwaktu() {
   return <Sesi key={`${subtes.id}/${data.latihan.no}`} subtes={subtes} latihan={data.latihan} />;
 }
 
-/** Hitung mundur sampai `batas` (cap waktu). Memanggil `onHabis` sekali saat waktu habis. */
+/**
+ * Hitung mundur sampai `batas` (cap waktu). Memanggil `onHabis` sekali saat waktu habis.
+ * Sejak sisa 5 menit pilnya merah dan berkedip seperti CAT BKN (.kedip-waktu di src/css/app.css;
+ * merah diam bila perangkat disetel mengurangi gerak). Sisa 5 menit dan 1 menit diumumkan ke pembaca
+ * layar.
+ */
 function Pewaktu({ batas, onHabis }) {
   const hitung = () => Math.max(0, Math.ceil((batas - Date.now()) / 1000));
   const [sisa, setSisa] = useState(hitung);
@@ -121,7 +126,7 @@ function Pewaktu({ batas, onHabis }) {
     };
   }, [batas]);
 
-  const warna = sisa <= 60 ? 'bg-red-100 text-red-800 ring-red-300' : sisa <= 300 ? 'bg-amber-100 text-amber-900 ring-amber-300' : 'bg-korpri-50 text-korpri-900 ring-korpri-200';
+  const warna = sisa <= 300 ? 'kedip-waktu bg-red-100 text-red-800 ring-red-300' : 'bg-korpri-50 text-korpri-900 ring-korpri-200';
   return (
     <>
       <p role="timer" aria-label={`Sisa waktu ${waktuTerbaca(sisa)}`} className={`inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full px-3 font-display text-xl font-extrabold tabular-nums ring-1 ring-inset transition-colors ${warna}`}>

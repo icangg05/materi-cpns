@@ -653,6 +653,31 @@ dialog.isi-halaman::backdrop {
   to { transform: scaleX(0.92); }
 }
 
+/* ---------- Hitung mundur Mini Tryout: kedip merah sejak sisa 5 menit ----------
+   Dipakai Pewaktu di client/halaman/LatihanBerwaktu.jsx, meniru CAT BKN (diminta pengguna 2026-12-08).
+   Kelas dasarnya (utility) merah muda berteks merah tua; animasi ini berganti ke merah pekat berteks
+   putih sekali per detik. Kedua keadaan sama-sama terbaca, jadi angkanya tidak pernah hilang, dan satu
+   kedipan per detik jauh di bawah batas 3 kilatan per detik. Bila perangkat disetel mengurangi gerak,
+   animasinya tidak dipasang: pil tetap merah muda tanpa berkedip. */
+@media (prefers-reduced-motion: no-preference) {
+  .kedip-waktu {
+    animation: kedip-waktu 1s ease-in-out infinite;
+  }
+}
+
+@keyframes kedip-waktu {
+  0%, 42%, 100% {
+    background-color: var(--color-red-600, #dc2626);
+    color: #fff;
+    --tw-ring-color: var(--color-red-600, #dc2626);
+  }
+  50%, 92% {
+    background-color: var(--color-red-100, #fee2e2);
+    color: var(--color-red-800, #991b1b);
+    --tw-ring-color: var(--color-red-300, #fca5a5);
+  }
+}
+
 /* ---------- Pilihan jawaban ---------- */
 .opsi {
   transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
