@@ -11,6 +11,7 @@ import Beranda from './halaman/Beranda.jsx';
 import SubtesLayout, { Ringkasan, BabAlih } from './halaman/Subtes.jsx';
 import Subbab from './halaman/Subbab.jsx';
 import Referensi from './halaman/Referensi.jsx';
+import MiniTryout from './halaman/MiniTryout.jsx';
 import DaftarLatihan from './halaman/DaftarLatihan.jsx';
 import LatihanBerwaktu from './halaman/LatihanBerwaktu.jsx';
 import PembahasanLatihan from './halaman/PembahasanLatihan.jsx';
@@ -43,7 +44,9 @@ const router = createBrowserRouter([
         errorElement: <GalatAkar />,
         children: [
           { index: true, Component: Beranda },
-          // Latihan berwaktu: halaman sendiri di luar tata letak subtes (mode ujian tanpa header & daftar
+          // Mini Tryout: semua latihan berwaktu per subtes (menu di bar bawah dan header)
+          { path: 'tryout', Component: MiniTryout },
+          // Satu latihan: halaman sendiri di luar tata letak subtes (mode ujian tanpa header & daftar
           // materi). Segmen tetap "latihan" membuat rute ini didahulukan router di atas :bab/:sub.
           { path: 'subtes/:id/latihan/:no', loader: muatLatihan, Component: LatihanBerwaktu, errorElement: <GalatAkar /> },
           { path: 'subtes/:id/latihan/:no/pembahasan', loader: muatLatihan, Component: PembahasanLatihan, errorElement: <GalatAkar /> },

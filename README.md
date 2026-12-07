@@ -68,8 +68,9 @@ Semua alamat di bawah (kecuali `/masuk`) menyajikan kerangka HTML yang sama (`vi
 | `/` | Beranda: hitung mundur SKD, kartu subtes, kisi-kisi |
 | `/subtes/twk` | Ringkasan subtes per poin kisi-kisi (`#bab-<id>` menyorot satu bab) |
 | `/subtes/twk/<bab>/<subbab>` | Materi + latihan soal satu subbab |
-| `/subtes/twk/latihan` | Daftar latihan berwaktu subtes (Latihan 1, 2, …) dan alokasi waktu SKD |
-| `/subtes/twk/latihan/<nomor>` | Satu latihan berwaktu: pilih durasi → mode ujian → hasil |
+| `/tryout` | Mini Tryout: semua latihan berwaktu, dikelompokkan per subtes, beserta skor terakhirnya |
+| `/subtes/twk/latihan` | Mini Tryout TWK: daftar latihan berwaktu subtes itu (Latihan 1, 2, …) |
+| `/subtes/twk/latihan/<nomor>` | Satu latihan berwaktu: pilih durasi → konfirmasi → mode ujian → hasil |
 | `/subtes/twk/latihan/<nomor>/pembahasan` | Kunci dan pembahasan tiap soal latihan itu |
 | `/masuk` | Halaman masuk (`?lanjut=` = alamat tujuan setelah masuk) |
 | `/info-login` | Riwayat masuk semua akun (bisa dibuka tanpa masuk) |
@@ -78,17 +79,17 @@ Alamat lama tetap bisa dipakai dan dialihkan otomatis: `/index.html` → `/`, `/
 
 Modal (jadwal, kisi-kisi), daftar materi di HP, dan panel Isi halaman tercatat di riwayat browser: tombol Kembali di HP menutupnya, bukan meninggalkan halaman. Kembali ke halaman sebelumnya juga mengembalikan posisi gulirnya.
 
-Di HP (lebar di bawah 768px) menu utama pindah ke **navigasi bawah** seperti aplikasi: Beranda, TWK, TIU, TKP, dan Kisi-Kisi (`NavBawah` di `client/komponen/Bingkai.jsx`). Bentuknya pil kaca biru tua (`korpri-950`, semi-transparan dengan blur) yang mengambang 12px dari tepi layar. Menu yang tidak aktif berupa lingkaran ikon: rumah (Beranda), perisai berbintang (TWK), otak (TIU), hati berjabat tangan (TKP), dan papan klip (Kisi-Kisi). Menu yang aktif melebar menjadi pil putih berisi ikon dan namanya. Perpindahan menu dianimasikan: bar di halaman baru mulai dari menu lama lalu bergeser ke menu baru (transisi `flex-grow`, warna, dan label yang memudar; mati bila pengguna memilih gerak dikurangi). Nama lengkap tiap menu ada di `aria-label`, dan ikonnya ada di `shared/ikon.js`. Ikon TWK sengaja bukan Garuda Pancasila, karena UU No. 24 Tahun 2009 membatasi pemakaian Lambang Negara. Di layar di bawah 360px, lingkaran mengecil ke 40px agar nama menu aktif tetap muat. Di halaman subtes, mengetuk pil menu yang sedang aktif membuka Daftar Materi (pil menampilkan ikon daftar kecil di samping nama menu). Header memakai pola yang sama (lihat **Header pil kaca** di bawah); di HP isinya hanya logo, tombol Daftar Materi (di halaman subtes), dan menu akun. Ruang pil (tinggi 56px + jarak bawah 12px + area aman iPhone) dicadangkan di bawah halaman dan tombol mengambang Isi halaman dinaikkan di atasnya (`.nav-bawah` di `src/css/app.css`). Mulai 768px, menu yang sama kembali ke header.
+Di HP (lebar di bawah 768px) menu utama pindah ke **navigasi bawah** seperti aplikasi: Beranda, TWK, TIU, TKP, dan Mini Tryout (`NavBawah` di `client/komponen/Bingkai.jsx`). Kisi-Kisi tidak ada di bar ini: di HP modalnya dibuka dari kartu Kisi-Kisi di beranda dan chip kisi-kisi di halaman subbab. Bentuknya pil kaca biru tua (`korpri-950`, semi-transparan dengan blur) yang mengambang 12px dari tepi layar. Menu yang tidak aktif berupa lingkaran ikon: rumah (Beranda), perisai berbintang (TWK), otak (TIU), hati berjabat tangan (TKP), dan pewaktu (Mini Tryout, berlabel "Tryout"). Menu yang aktif melebar menjadi pil putih berisi ikon dan namanya. Perpindahan menu dianimasikan: bar di halaman baru mulai dari menu lama lalu bergeser ke menu baru (transisi `flex-grow`, warna, dan label yang memudar; mati bila pengguna memilih gerak dikurangi). Nama lengkap tiap menu ada di `aria-label`, dan ikonnya ada di `shared/ikon.js`. Ikon TWK sengaja bukan Garuda Pancasila, karena UU No. 24 Tahun 2009 membatasi pemakaian Lambang Negara. Di layar di bawah 360px, lingkaran mengecil ke 40px agar nama menu aktif tetap muat. Di halaman subtes, mengetuk pil menu yang sedang aktif membuka Daftar Materi (pil menampilkan ikon daftar kecil di samping nama menu). Header memakai pola yang sama (lihat **Header pil kaca** di bawah); di HP isinya hanya logo, tombol Daftar Materi (di halaman subtes), dan menu akun. Ruang pil (tinggi 56px + jarak bawah 12px + area aman iPhone) dicadangkan di bawah halaman dan tombol mengambang Isi halaman dinaikkan di atasnya (`.nav-bawah` di `src/css/app.css`). Mulai 768px, menu yang sama kembali ke header.
 
 ### Header pil kaca
 
-Header (`Header` di `client/komponen/Bingkai.jsx`) berbentuk pil kaca yang sama dengan navigasi bawah: `korpri-950` semi-transparan dengan blur, garis putih tipis, dan kilap di tepi atas. Warnanya sengaja lebih gelap dari batik hero (`korpri-800`) supaya pil tidak menyatu dengan latar biru di belakangnya. Pil ini tinggi 56px (tombol 44px), mengambang 8px dari atas (12px mulai 768px). Pembungkusnya transparan dan tembus klik. Hero batik di bawahnya (beranda dan pita subtes, kelas `.hero-atas` di `src/css/app.css`) ditarik naik ke belakang pil, jadi pil mengambang di atas batik. Isinya: logo dalam lingkaran, nama situs (di HP di bawah 390px disembunyikan bila ada tombol Daftar Materi; nama tetap terbaca pembaca layar), menu utama, tombol Kisi-Kisi emas, dan menu akun (avatar emas). Menu utama di 768–1023px mengikuti bar bawah: menu lain berupa lingkaran ikon 44px dan menu aktif pil putih berlabel. Tombol Daftar Materi selalu berlabel (mulai 1024px tombol ini hilang karena daftar materi tampil di samping). Mulai 1024px semua menu berlabel. Setelah hero batik lewat, di belakang pil muncul pudaran warna latar (`data-lewat-hero`, `#site-header::before`) supaya teks halaman yang tergulir tidak bertabrakan dengan tepi pil. Perpindahan menu dianimasikan seperti bar bawah (`useMenuBergerak`), dan gaya pilnya dipakai bersama (`KACA`, `PIL_AKTIF`, `PIL_DIAM`).
+Header (`Header` di `client/komponen/Bingkai.jsx`) berbentuk pil kaca yang sama dengan navigasi bawah: `korpri-950` semi-transparan dengan blur, garis putih tipis, dan kilap di tepi atas. Warnanya sengaja lebih gelap dari batik hero (`korpri-800`) supaya pil tidak menyatu dengan latar biru di belakangnya. Pil ini tinggi 56px (tombol 44px), mengambang 8px dari atas (12px mulai 768px). Pembungkusnya transparan dan tembus klik. Hero batik di bawahnya (beranda dan pita subtes, kelas `.hero-atas` di `src/css/app.css`) ditarik naik ke belakang pil, jadi pil mengambang di atas batik. Isinya: logo dalam lingkaran, nama situs (di HP di bawah 390px disembunyikan bila ada tombol Daftar Materi; nama tetap terbaca pembaca layar), menu utama, tombol Kisi-Kisi emas, dan menu akun (avatar emas). Menu utama (lima menu yang sama dengan bar bawah) di 768–1023px mengikuti bar bawah: menu lain berupa lingkaran ikon 44px dan menu aktif pil putih berlabel. Di rentang ini jarak antarmenu dirapatkan dan label tombol tidak boleh melipat, supaya lima menu, Daftar Materi, dan Kisi-Kisi muat sebaris di lebar 768px. Tombol Daftar Materi selalu berlabel (mulai 1024px tombol ini hilang karena daftar materi tampil di samping). Mulai 1024px semua menu berlabel. Setelah hero batik lewat, di belakang pil muncul pudaran warna latar (`data-lewat-hero`, `#site-header::before`) supaya teks halaman yang tergulir tidak bertabrakan dengan tepi pil. Perpindahan menu dianimasikan seperti bar bawah (`useMenuBergerak`), dan gaya pilnya dipakai bersama (`KACA`, `PIL_AKTIF`, `PIL_DIAM`).
 
 Data diambil React dari endpoint JSON berikut (semua butuh masuk, kecuali riwayat masuk; tanpa sesi dijawab 401 dan aplikasi pindah ke `/masuk?lanjut=<alamat tujuan>`):
 
 | Endpoint | Isi |
 | --- | --- |
-| `GET /data/awal` | Pengguna, kisi-kisi (termasuk alokasi waktu), kerangka materi semua subtes (bab → subbab tanpa isi), daftar latihan berwaktu per subtes (tanpa soal), jadwal. Dimuat sekali saat aplikasi dibuka |
+| `GET /data/awal` | Pengguna, kisi-kisi (termasuk alokasi waktu dan ambang batas), kerangka materi semua subtes (bab → subbab tanpa isi), daftar latihan berwaktu per subtes (tanpa soal), jadwal. Dimuat sekali saat aplikasi dibuka |
 | `GET /data/referensi/<subtes>` | Semua tautan referensi satu subtes tanpa duplikat (judul, URL, jenis `video`/`teks`, daftar subbab yang memakainya), untuk halaman Referensi |
 | `GET /data/subbab/<subtes>/<bab>/<subbab>` | Isi lengkap satu subbab (konten, soal, referensi). Diambil lebih dulu saat tautannya disentuh atau difokuskan, juga subbab sebelum/sesudahnya |
 | `GET /data/latihan/<subtes>/<nomor>` | Satu latihan berwaktu lengkap (soal, kunci, pembahasan). Nomor harus berbentuk baku (`1`, bukan `01`) |
@@ -109,14 +110,14 @@ client/                  Aplikasi React (SPA), dibuild Vite ke public/assets/spa
 ├── main.jsx             Daftar rute (React Router) & titik mulai
 ├── data.js              Loader: mengambil /data/... dan menyimpannya di memori
 ├── halaman/             Halaman: Akar (kerangka + galat), Beranda, Subtes (ringkasan), Subbab, InfoLogin,
-│                        latihan berwaktu (DaftarLatihan, LatihanBerwaktu, PembahasanLatihan)
+│                        Mini Tryout (MiniTryout, DaftarLatihan, LatihanBerwaktu, PembahasanLatihan)
 ├── komponen/            Header/footer/pita, daftar materi, modal kisi-kisi & jadwal, blok materi,
 │                        latihan soal, bagian bersama latihan berwaktu (Ujian), panel Isi halaman,
 │                        pengelola posisi gulir
 └── lib/                 Format teks & judul, jadwal, tautan referensi, sesi, PWA, sessionStorage,
                          ukuran teks pilihan pengguna
 shared/                  Dipakai server dan React: ikon SVG, struktur kisi-kisi & statistik materi, pola URL,
-                         penilaian & pilihan durasi latihan berwaktu
+                         penilaian, ambang batas & pilihan durasi latihan berwaktu
 server/
 ├── app.js               Aplikasi Express: keamanan, masuk/keluar, gerbang, rute halaman & data
 ├── api.js               Endpoint /data/... dan kerangka HTML SPA
@@ -199,13 +200,18 @@ Latihan soal ditampilkan satu per satu dengan deret nomor soal dan tombol Sebelu
 
 Daftar bagian halaman subbab (judul materi, Referensi Materi, Latihan Soal) tidak ada di sidebar. Daftar itu dibuka lewat tombol **Isi halaman** yang mengambang di kanan bawah (`client/komponen/IsiHalaman.jsx`). Panel ini tidak memakai titik poin. Bagian materi diberi nomor 01, 02, dan seterusnya dalam kotak kecil: yang sudah dilewati berwarna biru muda, yang sedang dibaca biru penuh dan disorot. Di bawah judul panel ada keterangan "Sampai bagian N dari M" dan garis kemajuan baca. Referensi Materi dan Latihan Soal dipisah di bawahnya dengan ikon buku dan tanda tanya, dan Latihan Soal diberi lencana jumlah soal.
 
-## Latihan berwaktu
+## Mini Tryout (latihan berwaktu)
 
-Tiap subtes punya daftar latihan berwaktu di `/subtes/<id>/latihan`: Latihan 1, 2, 3, dan seterusnya. Daftar ini dibuka lewat kartu **Latihan berwaktu** di ringkasan subtes atau menu bernama sama di daftar materi. Subtes yang belum punya latihan menampilkan "Segera hadir". Alurnya ada di `client/halaman/LatihanBerwaktu.jsx`, dengan bagian bersama di `client/komponen/Ujian.jsx`:
+Di layar, latihan berwaktu bernama **Mini Tryout**. Daftarnya ada di dua tempat, dan keduanya hanya berisi daftar latihan (nomor, judul, jumlah soal, pilihan durasi, skor terakhir), tanpa penjelasan lain:
 
-1. **Persiapan.** Pilih durasi, baca aturannya, lalu tekan **Mulai latihan**. Pilihan durasi adalah tiap menit dari `waktu.ideal` sampai `waktu.maks` subtes itu di `materi/kisi-kisi.json`: TWK 20–25, TIU 45–50, TKP 30–35 menit. Di bawahnya tampil manajemen waktu yang disarankan: TWK 20 menit, TIU 45 menit, TKP 30 menit, dan sisa 5 menit (`waktu.cek`) untuk mengecek soal, total 100 menit.
+- `/tryout` (`client/halaman/MiniTryout.jsx`): semua subtes dalam satu halaman, dibuka dari menu **Tryout** di bar bawah dan header.
+- `/subtes/<id>/latihan` (`client/halaman/DaftarLatihan.jsx`): "Mini Tryout TWK/TIU/TKP", dibuka dari kartu bernama sama di ringkasan subtes atau menu **Mini Tryout** di daftar materi.
+
+Subtes yang belum punya latihan menampilkan "Segera hadir". Barisnya dipakai bersama (`DaftarLatihanSubtes` di `client/komponen/Ujian.jsx`). Alur satu latihan ada di `client/halaman/LatihanBerwaktu.jsx`:
+
+1. **Persiapan.** Di atas dan di bawah ada tautan **Kembali ke daftar latihan**. Pilih durasi, baca aturannya, lalu tekan **Mulai latihan**; modal konfirmasi menyebut jumlah soal dan durasi, dan waktu baru berjalan setelah **Mulai sekarang**. Pilihan durasi adalah tiap menit dari `waktu.ideal` sampai `waktu.maks` subtes itu di `materi/kisi-kisi.json`: TWK 20–25, TIU 45–50, TKP 30–35 menit. Manajemen waktu yang disarankan (TWK 20 menit, TIU 45 menit, TKP 30 menit, dan sisa 5 menit dari `waktu.cek` untuk mengecek soal, total 100 menit) hanya tampil di halaman ini, tidak di daftar.
 2. **Mode ujian.** Header dan menu situs disembunyikan. Di atas ada hitung mundur (kuning saat sisa 5 menit, merah saat sisa 1 menit; keduanya diumumkan ke pembaca layar), lalu satu soal per layar dengan tombol Sebelumnya/Berikutnya, tanda **Ragu-ragu**, dan peta nomor soal. Jawaban bisa diubah sampai latihan diselesaikan, dan mengetuk pilihan yang sama membatalkannya. Saat waktu habis, jawaban dikumpulkan otomatis.
-3. **Hasil.** Total skor, jumlah soal benar, salah, dan tidak dijawab, serta rincian per poin kisi-kisi.
+3. **Hasil.** Total skor, jumlah soal benar, salah, dan tidak dijawab, serta rincian per poin kisi-kisi. Skor berwarna hijau bila mencapai ambang batas dan merah bila di bawahnya (lihat **Ambang batas**).
 4. **Pembahasan** (`/subtes/<id>/latihan/<nomor>/pembahasan`, `client/halaman/PembahasanLatihan.jsx`). Tiap soal tampil dengan pilihanmu, kuncinya, dan pembahasannya, dan bisa disaring: Salah, Tidak dijawab, Benar. Bila latihan belum dikerjakan, halaman ini menawarkan mengerjakan dulu atau langsung melihat pembahasan.
 
 Selama mode ujian, jawaban hanya ada di memori halaman. Karena itu ada dua peringatan:
@@ -213,9 +219,15 @@ Selama mode ujian, jawaban hanya ada di memori halaman. Karena itu ada dua perin
 - Memuat ulang atau menutup tab memunculkan konfirmasi bawaan browser (`beforeunload`). Teksnya ditentukan browser dan tidak bisa diganti, dan sebagian browser HP (terutama Safari di iPhone) tidak menampilkannya.
 - Pindah halaman di dalam aplikasi, termasuk tombol Kembali, memunculkan `confirm` yang menyebut jawaban akan hilang (`useBlocker` React Router).
 
-Hasil pengerjaan yang sudah selesai disimpan di sessionStorage (`cpns2026.latihan`, satu hasil per latihan), jadi halaman hasil dan pembahasan tetap ada saat dimuat ulang dan hilang saat tab ditutup. Tidak ada riwayat nilai. Penilaian dilakukan di browser (`shared/latihan.js`): soal ber-`jawaban` bernilai 5 bila benar dan 0 bila salah atau kosong; soal ber-`skor` (TKP) memakai nilai opsi yang dipilih.
+Hasil pengerjaan yang sudah selesai disimpan di sessionStorage (`cpns2026.latihan`, satu hasil per latihan), jadi halaman hasil, pembahasan, dan label "Skor terakhir" di daftar tetap ada saat dimuat ulang dan hilang saat tab ditutup (halaman tidak lagi menuliskan hal ini). Tidak ada riwayat nilai. Penilaian dilakukan di browser (`shared/latihan.js`): soal ber-`jawaban` bernilai 5 bila benar dan 0 bila salah atau kosong; soal ber-`skor` (TKP) memakai nilai opsi yang dipilih.
 
 Bilah tindakan ujian dan baris Sebelumnya/Berikutnya di pembahasan menyembunyikan label yang tidak muat lewat container query berbatas `em` (mis. `@max-[max(26.6em,21rem)]:sr-only`), bukan lewat lebar layar. Jadi tata letaknya ikut ukuran teks pilihan pengguna (50%–150%), dan sudah diuji dari lebar 320px.
+
+### Ambang batas
+
+Tiap subtes di `materi/kisi-kisi.json` punya `ambang`: TWK 65, TIU 80, TKP 166. Angka ini nilai ambang batas SKD 2024 (Kepmenpan-RB 321/2024), dipakai karena ambang SKD 2026 belum terbit; `acuanAmbang` ("SKD 2024") adalah keterangan yang ditampilkan di samping angkanya. Bila ambang 2026 terbit, cukup ubah kedua nilai itu.
+
+Ambang berlaku untuk subtes penuh (TWK 30 soal = 150). Untuk latihan yang jumlah soalnya berbeda, `ambangLatihan` di `shared/latihan.js` menskalakannya sebanding dengan skor maksimum latihan itu dan membulatkannya ke atas. Statusnya (`statusAmbang`) menentukan warna: hijau bila skor mencapai ambang, merah bila di bawahnya, dan warna biasa bila subtes tidak punya `ambang`. Warna selalu disertai ikon dan teks ("Mencapai ambang batas 65", "Di bawah ambang batas 65"), jadi tidak bergantung pada warna saja. Tempat tampilnya: angka skor di halaman hasil, banner skor terakhir di halaman persiapan, dan pil "Skor terakhir" di kedua daftar.
 
 ### Menambah latihan
 
@@ -240,7 +252,7 @@ Satu latihan adalah satu file `materi/latihan/<subtes>-<nomor>.json`, misalnya `
 }
 ```
 
-- `judul` boleh dikosongkan (menjadi "Latihan <nomor>"). `deskripsi` cukup satu kalimat pendek: tampil di daftar (paling banyak dua baris) dan di halaman persiapan. `sumber` (opsional) menjelaskan asal soal dan hanya tampil di halaman persiapan.
+- `judul` boleh dikosongkan (menjadi "Latihan <nomor>"). `deskripsi` (opsional) hanya catatan penyusun tentang komposisi soal dan tidak ditampilkan di situs. `sumber` (opsional) menjelaskan asal soal dan hanya tampil di halaman persiapan.
 - Format soal sama dengan soal subbab. `pertanyaan` boleh berupa teks atau deretan blok (`paragraph`, `list`, `table`) untuk soal berbacaan, berdaftar pernyataan, atau bertabel. Tabel di dalam soal tetap tampil sebagai tabel di HP, dengan kolom angka rata kanan (blok tabel materi berubah menjadi kartu per baris).
 - `topik` = `id` poin kisi-kisi, dipakai untuk rincian hasil per poin; soal tanpa `topik` masuk "Lainnya". `tipe` (`hots` atau `konsep`) hanya catatan penyusun dan tidak ditampilkan.
 - Soal TKP memakai `"skor": { "A": 5, "B": 4, … }` sebagai ganti `jawaban`.

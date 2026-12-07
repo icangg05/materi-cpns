@@ -1,10 +1,13 @@
-// Latihan berwaktu (/subtes/:id/latihan/:no): satu halaman dengan tiga tahap.
+// Satu latihan Mini Tryout (/subtes/:id/latihan/:no): satu halaman dengan tiga tahap.
 // 1. Persiapan: pilih durasi (rentang per subtes dari kisi-kisi.json), baca alokasi waktu SKD dan aturan.
+//    Tautan kembali ke daftar latihan ada di atas dan di bawah. "Mulai latihan" meminta konfirmasi dulu
+//    (modal), karena waktu langsung berjalan dan tidak bisa dijeda.
 // 2. Ujian: mode fokus gaya CAT tanpa header/navigasi situs. Satu soal per layar, hitung mundur,
 //    tanda ragu-ragu, peta nomor soal. Waktu habis → jawaban dikumpulkan otomatis. Selama tahap ini
 //    memuat ulang/menutup tab memunculkan peringatan browser, dan pindah halaman di dalam aplikasi
 //    (tombol Kembali, tautan) meminta konfirmasi, karena jawaban yang sedang dikerjakan tidak disimpan.
-// 3. Hasil: total skor, jumlah benar/salah/tidak dijawab, rincian per poin kisi-kisi, tautan pembahasan.
+// 3. Hasil: total skor (hijau bila mencapai ambang batas subtes, merah bila di bawahnya), jumlah
+//    benar/salah/tidak dijawab, rincian per poin kisi-kisi, tautan pembahasan.
 // Hasil yang sudah selesai disimpan di sessionStorage (lib/penyimpanan.js), jadi tetap ada saat dimuat
 // ulang atau kembali dari halaman pembahasan.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -13,12 +16,15 @@ import { Ikon } from '../komponen/Ikon.jsx';
 import { Header, Footer, Pita, LewatiKonten } from '../komponen/Bingkai.jsx';
 import { Dialog, useDialog } from '../komponen/Dialog.jsx';
 import { Rangkai } from '../komponen/Label.jsx';
-import { TOMBOL, IsiSoal, PilihanJawaban, PetaSoal, AlokasiWaktu, ringkasAlokasi, RekapJawaban, RincianTopik } from '../komponen/Ujian.jsx';
+import { TOMBOL, IsiSoal, PilihanJawaban, PetaSoal, AlokasiWaktu, ringkasAlokasi, RekapJawaban, RincianTopik, WARNA_AMBANG, teksAmbang } from '../komponen/Ujian.jsx';
 import { useAwal } from '../data.js';
 import { useJudul, SITUS } from '../lib/halaman.js';
 import { bacaHasilLatihan, tulisHasilLatihan, kurangiGerak } from '../lib/penyimpanan.js';
 import { url } from '../../shared/materi.js';
-import { NILAI_BENAR, pilihanDurasi, rekapHasil, formatWaktu, waktuTerbaca } from '../../shared/latihan.js';
+import { NILAI_BENAR, pilihanDurasi, rekapHasil, ambangLatihan, statusAmbang, formatWaktu, waktuTerbaca } from '../../shared/latihan.js';
+
+/** Tautan teks ke daftar latihan (atas dan bawah halaman persiapan, bawah halaman hasil). */
+const TAUTAN_DAFTAR = 'inline-flex min-h-[44px] items-center gap-1.5 rounded-full text-sm font-bold text-korpri-700 underline-offset-4 hover:text-korpri-900 hover:underline focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400';
 
 const PESAN_KELUAR = 'Latihan masih berjalan. Kalau keluar sekarang, semua jawabanmu hilang dan latihan harus diulang dari awal. Tetap keluar?';
 
@@ -46,12 +52,12 @@ export function BingkaiLatihan({ subtes, jejak, lebar = false, children }) {
 export function LatihanTidakAda({ subtes }) {
   useJudul(`Latihan tidak ditemukan | ${SITUS}`);
   return (
-    <BingkaiLatihan subtes={subtes} jejak={[{ label: 'Latihan Berwaktu' }]}>
+    <BingkaiLatihan subtes={subtes} jejak={[{ label: 'Mini Tryout' }]}>
       <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-xs sm:p-8">
         <h1 tabIndex={-1} className="text-2xl font-extrabold text-korpri-900 focus:outline-hidden">Latihan tidak ditemukan</h1>
         <p className="mt-2 text-slate-700">Nomor latihan ini belum ada. Pilih latihan yang tersedia dari daftar.</p>
         <Link to={subtes ? url.latihan(subtes.id) : '/'} className={`mt-5 ${TOMBOL.dasar} ${TOMBOL.utama}`}>
-          {subtes ? `Daftar latihan ${subtes.kode}` : 'Ke beranda'} <Ikon n="panahKanan" className="h-4 w-4 shrink-0" />
+          {subtes ? `Mini Tryout ${subtes.kode}` : 'Ke beranda'} <Ikon n="panahKanan" className="h-4 w-4 shrink-0" />
         </Link>
       </div>
     </BingkaiLatihan>
@@ -141,6 +147,7 @@ function Sesi({ subtes, latihan }) {
   const dlg = useDialog('selesai-latihan');
   const tutupDlg = useRef(dlg);
   tutupDlg.current = dlg;
+  const dlgMulai = useDialog('mulai-latihan');
 
   useJudul(`${fase === 'hasil' ? 'Hasil ' : ''}${nama} · ${SITUS}`);
 
@@ -183,6 +190,8 @@ function Sesi({ subtes, latihan }) {
   }, [aktif]);
 
   function mulai() {
+    // Dari modal konfirmasi: buang entri riwayatnya, supaya Kembali tidak membuka modal itu lagi
+    if (dlgMulai.terbuka) dlgMulai.tutup();
     setJawab(soal.map(() => ''));
     setRagu(soal.map(() => false));
     setAktif(0);
@@ -338,12 +347,16 @@ function Sesi({ subtes, latihan }) {
     );
   }
 
-  const jejak = [{ label: 'Latihan Berwaktu', href: url.latihan(subtes.id) }, { label: latihan.judul }];
+  const jejak = [{ label: 'Mini Tryout', href: url.latihan(subtes.id) }, { label: latihan.judul }];
 
   // =============== Tahap hasil ===============
   if (fase === 'hasil' && tersimpan) {
     const rekap = rekapHasil(soal, tersimpan.jawab);
     const tkp = soal.some((q) => q.skor);
+    // Ambang batas subtes (disesuaikan dengan nilai maksimal latihan ini): hijau bila tercapai, merah bila tidak
+    const ambang = ambangLatihan(subtes, rekap.maks);
+    const status = statusAmbang(rekap.skor, ambang);
+    const warna = WARNA_AMBANG[status];
     return (
       <BingkaiLatihan subtes={subtes} jejak={jejak}>
         <h1 tabIndex={-1} data-fokus-tahap className="text-2xl font-extrabold leading-tight tracking-tight text-korpri-900 focus:outline-hidden sm:text-4xl">Hasil {nama}</h1>
@@ -357,11 +370,20 @@ function Sesi({ subtes, latihan }) {
           <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
             <h2 id="judul-skor" className="flex items-baseline gap-2 font-display">
               <span className="text-lg font-bold text-slate-700">Total skor</span>{' '}
-              <span className="text-5xl font-extrabold text-korpri-900">{rekap.skor}</span>{' '}
+              <span className={`text-5xl font-extrabold ${warna.teks}`}>{rekap.skor}</span>{' '}
               <span className="text-lg font-bold text-slate-600">dari {rekap.maks}</span>
             </h2>
             <p className="text-sm text-slate-600">{tkp ? 'Tiap opsi bernilai 1–5, kosong 0.' : `Benar ${NILAI_BENAR} poin, salah atau kosong 0.`}</p>
           </div>
+          {status && (
+            <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+              <p className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-display text-sm font-bold ring-1 ring-inset ${warna.pil}`}>
+                <Ikon n={warna.ikon} className="h-4 w-4 shrink-0" />
+                {teksAmbang(status, ambang).replace(/^./, (h) => h.toUpperCase())}
+              </p>
+              {kisi.acuanAmbang && <p className="text-sm text-slate-600">Ambang {subtes.kode} mengikuti {kisi.acuanAmbang}.</p>}
+            </div>
+          )}
           <div className="mt-5">
             <RekapJawaban rekap={rekap} />
           </div>
@@ -384,11 +406,10 @@ function Sesi({ subtes, latihan }) {
           <button type="button" onClick={() => setFase('siap')} className={`${TOMBOL.besar} ${TOMBOL.garis}`}>
             <Ikon n="ulang" className="h-4 w-4 shrink-0" /> Ulangi latihan
           </button>
-          <Link to={url.latihan(subtes.id)} className="inline-flex min-h-[44px] items-center justify-center rounded-full px-3 text-sm font-bold text-korpri-700 underline-offset-4 hover:text-korpri-900 hover:underline focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400">
+          <Link to={url.latihan(subtes.id)} className={`${TAUTAN_DAFTAR} justify-center px-3`}>
             Latihan lain
           </Link>
         </div>
-        <p className="mt-4 text-sm text-slate-600">Hasil ini tersimpan selama tab ini terbuka dan tidak dicatat sebagai riwayat.</p>
       </BingkaiLatihan>
     );
   }
@@ -405,18 +426,26 @@ function Sesi({ subtes, latihan }) {
     document.getElementById(`durasi-${m}`)?.focus();
   };
   const alokasi = ringkasAlokasi(kisi);
+  const ambangLalu = tersimpan ? ambangLatihan(subtes, tersimpan.maks) : 0;
+  const statusLalu = tersimpan ? statusAmbang(tersimpan.skor, ambangLalu) : '';
   return (
     <BingkaiLatihan subtes={subtes} jejak={jejak}>
+      <Link to={url.latihan(subtes.id)} className={`${TAUTAN_DAFTAR} -mt-2 mb-2 pr-2`}>
+        <Ikon n="panahKiri" className="h-4 w-4 shrink-0" /> Kembali ke daftar latihan
+      </Link>
       <h1 tabIndex={-1} data-fokus-tahap className="text-2xl font-extrabold leading-tight tracking-tight text-korpri-900 focus:outline-hidden sm:text-4xl">{nama}</h1>
       <p className="mt-2 max-w-baca text-sm text-slate-600">
         {n} soal pilihan ganda. {soal.some((q) => q.skor) ? 'Tiap opsi bernilai 1–5.' : `Benar ${NILAI_BENAR} poin, salah atau kosong 0.`}
       </p>
-      {latihan.deskripsi && <p className="mt-3 max-w-baca leading-relaxed text-slate-700">{latihan.deskripsi}</p>}
       {latihan.sumber && <p className="mt-1 max-w-baca text-sm leading-relaxed text-slate-600">{latihan.sumber}</p>}
 
       {tersimpan && (
-        <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-korpri-200 bg-korpri-50 px-4 py-3 text-sm text-korpri-900">
-          <span className="min-w-0 flex-1">Hasil pengerjaan terakhir (skor {tersimpan.skor} dari {tersimpan.maks}) tetap tersimpan sampai kamu mulai lagi.</span>
+        <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm text-slate-700 shadow-xs">
+          <span className="min-w-0 flex-1">
+            Skor terakhir{' '}
+            <strong className={`font-display text-base font-extrabold tabular-nums ${WARNA_AMBANG[statusLalu].teks}`}>{tersimpan.skor}</strong> dari {tersimpan.maks}
+            {statusLalu && <>, {teksAmbang(statusLalu, ambangLalu)}</>}.
+          </span>
           <button type="button" onClick={() => setFase('hasil')} className="inline-flex min-h-[44px] items-center font-bold text-korpri-700 underline underline-offset-4 hover:text-korpri-900 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400">Lihat hasil</button>
         </p>
       )}
@@ -475,13 +504,33 @@ function Sesi({ subtes, latihan }) {
       </section>
 
       <div className="mt-8 flex flex-col gap-2 sm:flex-row sm:items-center">
-        <button type="button" onClick={mulai} className={`${TOMBOL.bentuk} ${TOMBOL.utama} min-h-[52px] px-6 text-base`}>
+        <button type="button" onClick={() => dlgMulai.buka()} aria-haspopup="dialog" className={`${TOMBOL.bentuk} ${TOMBOL.utama} min-h-[52px] px-6 text-base`}>
           Mulai latihan · {durasi} menit <Ikon n="panahKanan" className="h-5 w-5 shrink-0" />
         </button>
-        <Link to={url.latihan(subtes.id)} className="inline-flex min-h-[44px] items-center justify-center rounded-full px-3 text-sm font-bold text-korpri-700 underline-offset-4 hover:text-korpri-900 hover:underline focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400">
+        <Link to={url.latihan(subtes.id)} className={`${TAUTAN_DAFTAR} justify-center px-3`}>
           Kembali ke daftar latihan
         </Link>
       </div>
+
+      {/* Konfirmasi sebelum mulai: waktu langsung berjalan begitu disetujui */}
+      <Dialog terbuka={dlgMulai.terbuka} onTutup={dlgMulai.tutup} labelledBy="mulai-judul" className="m-auto w-[min(calc(100vw-2rem),26rem)] rounded-2xl bg-white p-0 text-slate-800 shadow-2xl">
+        <div className="p-5 sm:p-6">
+          <h2 id="mulai-judul" className="font-display text-xl font-extrabold text-korpri-900">Mulai {nama}?</h2>
+          <p className="mt-1 text-slate-700">Waktu langsung berjalan dan tidak bisa dijeda. Jangan memuat ulang atau menutup halaman sampai selesai, karena jawaban tidak disimpan.</p>
+          <dl className="mt-4 grid grid-cols-2 divide-x divide-slate-200 rounded-xl border border-slate-200 text-center">
+            {[['Soal', n], ['Menit', durasi]].map(([label, nilai]) => (
+              <div key={label} className="px-2 py-3">
+                <dd className="font-display text-2xl font-extrabold leading-none tabular-nums text-slate-900">{nilai}</dd>
+                <dt className="mt-1 text-xs leading-tight text-slate-600">{label}</dt>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+            <button type="button" onClick={dlgMulai.tutup} className={`${TOMBOL.dasar} ${TOMBOL.garis}`}>Batal</button>
+            <button type="button" onClick={mulai} className={`${TOMBOL.dasar} ${TOMBOL.utama}`}>Mulai sekarang</button>
+          </div>
+        </div>
+      </Dialog>
     </BingkaiLatihan>
   );
 }

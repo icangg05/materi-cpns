@@ -78,6 +78,8 @@ export function awal(req, res) {
       catatan: kisi.catatan,
       // Alokasi waktu SKD (total & cek ulang); waktu tiap subtes ikut di `subtes[].waktu`
       waktu: kisi.waktu || null,
+      // Asal nilai ambang batas (`subtes[].ambang`), mis. "SKD 2024"
+      acuanAmbang: kisi.acuanAmbang || '',
       // Path file materi tidak perlu diketahui browser
       subtes: kisi.subtes.map(({ materi: _file, ...s }) => s),
     },
@@ -118,12 +120,13 @@ export function latihan(req, res) {
 function namaHalaman(hal) {
   if (hal === '/') return 'Beranda';
   if (hal === '/info-login') return 'Riwayat masuk';
-  // Latihan berwaktu: /subtes/<id>/latihan[/<no>[/pembahasan]]
+  if (/^\/tryout\/?$/.test(String(hal))) return 'Mini Tryout';
+  // Mini Tryout per subtes: /subtes/<id>/latihan[/<no>[/pembahasan]]
   const lat = String(hal).match(/^\/subtes\/([^/]+)\/latihan(?:\/(\d+)(?:\/(pembahasan))?)?\/?$/);
   if (lat) {
     const st = data.kisiKisi().subtes.find((x) => x.id === lat[1].toLowerCase());
     if (!st) return 'Halaman lain';
-    if (!lat[2]) return `Latihan berwaktu ${st.kode}`;
+    if (!lat[2]) return `Mini Tryout ${st.kode}`;
     return [st.kode, `Latihan ${Number(lat[2])}`, lat[3] ? 'Pembahasan' : ''].filter(Boolean).join(' › ');
   }
   const [, id, bab, sub] = String(hal).match(/^\/subtes\/([^/]+)(?:\/([^/]+))?(?:\/([^/]+))?\/?$/) || [];

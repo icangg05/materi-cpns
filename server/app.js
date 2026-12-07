@@ -234,6 +234,8 @@ const kecil = (req, res, next) => {
 const halaman = (req, res) => api.kerangka(res);
 
 app.get('/', halaman);
+// Mini Tryout: semua latihan berwaktu per subtes (menu di bar bawah)
+app.get('/tryout', halaman);
 app.get('/subtes/:id', kecil, halaman);
 app.get('/subtes/:id/:bab', kecil, halaman);
 app.get('/subtes/:id/:bab/:sub', kecil, halaman);

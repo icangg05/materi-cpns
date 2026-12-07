@@ -1,18 +1,23 @@
-// Bagian bersama latihan berwaktu (halaman/LatihanBerwaktu.jsx dan halaman/PembahasanLatihan.jsx):
-// isi soal, pilihan jawaban, peta nomor soal, bilah alokasi waktu SKD, dan rekap hasil.
+// Bagian bersama Mini Tryout / latihan berwaktu (halaman/MiniTryout.jsx, DaftarLatihan.jsx,
+// LatihanBerwaktu.jsx, dan PembahasanLatihan.jsx): daftar latihan satu subtes, isi soal, pilihan
+// jawaban, peta nomor soal, bilah alokasi waktu SKD, rekap hasil, dan warna skor menurut ambang batas.
 // Tampilan opsi dan tombol nomor memakai kelas yang sama dengan latihan soal subbab (Latihan.jsx):
 // .opsi dan .nomor-soal di src/css/app.css.
+import { Link } from 'react-router';
 import { Ikon } from './Ikon.jsx';
 import { Blok } from './Blok.jsx';
+import { Rangkai } from './Label.jsx';
 import { html } from '../lib/teks.js';
-import { namaPoin, totalSoal } from '../../shared/materi.js';
+import { bacaHasilLatihan } from '../lib/penyimpanan.js';
+import { url, namaPoin, totalSoal } from '../../shared/materi.js';
+import { rentangDurasi, ambangLatihan, statusAmbang } from '../../shared/latihan.js';
 
 // Bentuk tombol pil tanpa ukuran. Padding mendatar, tinggi, dan ukuran teks sengaja tidak di sini:
 // dua kelas Tailwind untuk properti yang sama (mis. px-4 dan px-3) tidak saling menimpa menurut urutan
 // penulisan, jadi tiap tombol memakai tepat satu ukuran (`dasar`, `besar`, atau ukurannya sendiri).
 const BENTUK = 'inline-flex items-center justify-center gap-2 rounded-full py-2 font-display font-bold transition focus:outline-hidden focus-visible:ring-4 disabled:pointer-events-none disabled:opacity-40';
 
-/** Tombol pil yang dipakai di halaman latihan berwaktu: `bentuk`/`dasar`/`besar` + satu warna. */
+/** Tombol pil yang dipakai di halaman Mini Tryout: `bentuk`/`dasar`/`besar` + satu warna. */
 export const TOMBOL = {
   bentuk: BENTUK,
   dasar: `${BENTUK} min-h-[44px] px-4 text-sm`,
@@ -22,6 +27,63 @@ export const TOMBOL = {
   garis: 'border border-slate-300 bg-white text-slate-700 hover:border-korpri-300 hover:text-korpri-800 focus-visible:ring-korpri-200',
   lembut: 'border border-korpri-300 bg-korpri-50 text-korpri-800 hover:bg-korpri-100 focus-visible:ring-korpri-200',
 };
+
+// Skor terhadap ambang batas (statusAmbang di shared/latihan.js): hijau bila mencapai ambang, merah bila
+// di bawahnya, biru netral bila subtes tidak punya ambang. Warna selalu ditemani ikon (centang/silang)
+// dan keterangan tertulis, jadi bukan satu-satunya penanda.
+export const WARNA_AMBANG = {
+  lulus: { teks: 'text-green-700', pil: 'bg-green-50 text-green-800 ring-green-300', ikon: 'cek' },
+  kurang: { teks: 'text-red-700', pil: 'bg-red-50 text-red-800 ring-red-300', ikon: 'silang' },
+  '': { teks: 'text-korpri-900', pil: 'bg-korpri-50 text-korpri-800 ring-korpri-200', ikon: 'cek' },
+};
+
+/** Keterangan skor terhadap ambang, mis. "mencapai ambang batas 65" ('' bila tanpa ambang). */
+export function teksAmbang(status, ambang) {
+  return status === 'lulus' ? `mencapai ambang batas ${ambang}` : status === 'kurang' ? `di bawah ambang batas ${ambang}` : '';
+}
+
+/** Pil "Skor terakhir 85 dari 150" di daftar latihan, berwarna menurut ambang batas subtesnya. */
+function SkorTerakhir({ subtes, hasil }) {
+  const ambang = ambangLatihan(subtes, hasil.maks);
+  const status = statusAmbang(hasil.skor, ambang);
+  const w = WARNA_AMBANG[status];
+  return (
+    <span className={`mt-2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-display text-xs font-bold tabular-nums ring-1 ring-inset ${w.pil}`}>
+      <Ikon n={w.ikon} className="h-3.5 w-3.5 shrink-0" />
+      <span>Skor terakhir {hasil.skor} dari {hasil.maks}{status && <span className="sr-only">, {teksAmbang(status, ambang)}</span>}</span>
+    </span>
+  );
+}
+
+/**
+ * Daftar latihan satu subtes (Latihan 1, 2, ...): nomor, jumlah soal, pilihan durasi, dan skor terakhir
+ * bila sudah dikerjakan. Dipakai halaman Mini Tryout (/tryout) dan daftar per subtes.
+ * @param {object} p
+ * @param {Array<{no: number, judul: string, nSoal: number}>} p.daftar dari /data/awal (`latihan[idSubtes]`)
+ */
+export function DaftarLatihanSubtes({ subtes, daftar, label }) {
+  const durasi = rentangDurasi(subtes.waktu);
+  return (
+    <ul role="list" aria-label={label} className="divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+      {daftar.map((l) => {
+        const hasil = bacaHasilLatihan(subtes.id, l.no, l.nSoal);
+        return (
+          <li key={l.no}>
+            <Link to={url.latihanNo(subtes.id, l.no)} className="group flex items-center gap-3.5 px-4 py-3.5 transition hover:bg-slate-50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-korpri-400 sm:gap-4 sm:px-5 sm:py-4">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-korpri-700 font-display text-xl font-extrabold tabular-nums text-emas-300" aria-hidden="true">{l.no}</span>
+              <span className="min-w-0 flex-1">
+                <span className="block font-display text-lg font-bold leading-snug text-slate-900">{l.judul}</span>
+                <span className="block text-sm text-slate-700"><Rangkai bagian={[`${l.nSoal} soal`, durasi].filter(Boolean)} /></span>
+                {hasil && <SkorTerakhir subtes={subtes} hasil={hasil} />}
+              </span>
+              <Ikon n="panahKanan" className="h-5 w-5 shrink-0 text-korpri-700 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
 
 /** Sel yang isinya hanya angka (boleh bertitik, berkoma, persen, atau "Rp"): dirata-kanankan. */
 const SEL_ANGKA = /^(?:Rp\s?)?[-+−]?\d[\d.,]*\s?%?$/;

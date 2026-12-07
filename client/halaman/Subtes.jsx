@@ -203,14 +203,15 @@ function TataLetakSubtes({ subtes }) {
 
   const konteks = { subtes, materi: m, gagal, struktur, urutan, pertamaIsi, adaBab, b, s, poin, tidakDitemukan };
   const tocProps = { subtes, struktur, aktifKey, buka, onUbah: ubahToc, langsung, referensi: m?.referensi, nLatihan: (latihan?.[subtes.id] || []).length };
-  const jejak = s ? [{ label: b.judul, href: url.bab(subtes.id, b.id) }, { label: s.judul }] : diReferensi ? [{ label: 'Referensi' }] : diLatihan ? [{ label: 'Latihan Berwaktu' }] : [];
+  const jejak = s ? [{ label: b.judul, href: url.bab(subtes.id, b.id) }, { label: s.judul }] : diReferensi ? [{ label: 'Referensi' }] : diLatihan ? [{ label: 'Mini Tryout' }] : [];
 
   return (
-    <div className="min-h-screen">
+    // Kolom setinggi layar: di halaman pendek (mis. daftar Mini Tryout) footer tetap di dasar layar
+    <div className="flex min-h-screen flex-col">
       <LewatiKonten ke="isi" />
       {/* Di HP, "Daftar Materi" ada di header yang menempel, jadi selalu terjangkau saat membaca */}
       <Header aktif={subtes.id} kisiSubtes={subtes.id} kisiTopik={kisiTopik} onDaftar={adaBab ? () => drawer.buka() : undefined} />
-      <main>
+      <main className="flex-1">
         <Pita subtes={subtes} jejak={jejak} />
         <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:py-10">
           <div className={adaBab ? 'lg:grid lg:grid-cols-[16.5rem_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[18.5rem_minmax(0,1fr)]' : ''}>
@@ -547,17 +548,17 @@ export function Ringkasan() {
   const grup = kelompokkanPoin(struktur.poin);
   const adaReferensi = (materi?.referensi?.video || 0) + (materi?.referensi?.teks || 0) > 0;
 
-  // Pintu ke latihan berwaktu subtes ini (daftar Latihan 1, 2, ...). Tampil juga saat belum ada
+  // Pintu ke Mini Tryout subtes ini (daftar Latihan 1, 2, ...). Tampil juga saat belum ada
   // latihannya (berlabel Segera hadir), supaya fiturnya tetap ditemukan dari tiap subtes.
   const nLatihan = (latihan?.[subtes.id] || []).length;
   const durasiLatihan = rentangDurasi(subtes.waktu);
   const kartuLatihan = (
     <Link to={url.latihan(subtes.id)} className="group flex w-full max-w-md items-center gap-3 rounded-xl border border-slate-200 bg-white py-3 pl-3 pr-4 shadow-xs transition hover:border-korpri-300 hover:shadow-md focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-200">
       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-korpri-50 text-korpri-700 ring-1 ring-inset ring-korpri-200" aria-hidden="true">
-        <Ikon n="jam" className="h-5 w-5" />
+        <Ikon n="pewaktu" className="h-5 w-5" />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="flex flex-wrap items-center gap-x-2 gap-y-1 font-display font-bold leading-snug text-slate-900">Latihan berwaktu {!nLatihan && <SegeraHadir />}</span>
+        <span className="flex flex-wrap items-center gap-x-2 gap-y-1 font-display font-bold leading-snug text-slate-900">Mini Tryout {subtes.kode} {!nLatihan && <SegeraHadir />}</span>
         <span className="block text-sm text-slate-600"><Rangkai bagian={[nLatihan ? `${nLatihan} latihan` : '', durasiLatihan].filter(Boolean)} /></span>
       </span>
       <Ikon n="panahKanan" className="h-5 w-5 shrink-0 text-korpri-700 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />

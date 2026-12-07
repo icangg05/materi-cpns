@@ -33,6 +33,9 @@ const NAV = [
   { id: 'twk', label: 'TWK', nama: 'TWK: Tes Wawasan Kebangsaan', href: url.subtes('twk'), ikon: 'perisaiBintang' },
   { id: 'tiu', label: 'TIU', nama: 'TIU: Tes Intelegensia Umum', href: url.subtes('tiu'), ikon: 'otak' },
   { id: 'tkp', label: 'TKP', nama: 'TKP: Tes Karakteristik Pribadi', href: url.subtes('tkp'), ikon: 'hatiTangan' },
+  // Mini Tryout: halaman /tryout. Di bar bawah menempati tempat yang dulu Kisi-Kisi (dipilih pengguna
+  // 2026-12-07); Kisi-Kisi di HP dibuka dari kartu beranda dan chip kisi-kisi di halaman subbab.
+  { id: 'tryout', label: 'Tryout', nama: 'Mini Tryout', href: url.tryout(), ikon: 'pewaktu' },
 ];
 
 // Menu aktif yang terakhir digambar. Tiap halaman memasang Header (dan bar bawah) sendiri, jadi menu
@@ -65,7 +68,7 @@ const PIL_AKTIF = 'bg-white text-korpri-700 shadow-[0_6px_16px_-6px_rgb(0_0_0/0.
 const PIL_DIAM = 'bg-white/10 text-korpri-100 ring-1 ring-inset ring-white/15 hover:bg-white/20 hover:text-white active:bg-white/25';
 
 /**
- * Navigasi bawah di HP (di bawah md), seperti aplikasi: Beranda, tiga subtes, dan Kisi-Kisi.
+ * Navigasi bawah di HP (di bawah md), seperti aplikasi: Beranda, tiga subtes, dan Mini Tryout.
  * Pil kaca biru tua korpri-950 yang mengambang di atas halaman. Menu tidak aktif berupa lingkaran ikon
  * (nama lengkap di aria-label); menu aktif melebar jadi pil putih berisi ikon + nama menu, dengan
  * transisi lebar (flex-grow), warna, dan label yang memudar masuk (dimatikan bila gerak dikurangi).
@@ -77,7 +80,7 @@ const PIL_DIAM = 'bg-white/10 text-korpri-100 ring-1 ring-inset ring-white/15 ho
  * aplikasi native: daftar materi selalu terjangkau jempol, tanpa meraih tombol di header.
  * Dirender lewat portal di akhir <body>, jadi urutan Tab: isi halaman dulu, bar ini setelahnya.
  */
-function NavBawah({ aktif, onKisi, onDaftar }) {
+function NavBawah({ aktif, onDaftar }) {
   const tampil = useMenuBergerak(aktif);
 
   // Tinggi pil 3.5rem: tombol h-11 + padding p-1.5 (di bawah 360px: h-10 + p-2 agar label menu aktif
@@ -123,11 +126,6 @@ function NavBawah({ aktif, onKisi, onDaftar }) {
             </li>
           );
         })}
-        <li className={sel(false)}>
-          <button type="button" onClick={onKisi} aria-haspopup="dialog" aria-label="Kisi-Kisi SKD CPNS 2026" title="Kisi-Kisi SKD CPNS 2026" className={tombol(false)}>
-            <Ikon n="papanKlip" className="h-[22px] w-[22px] shrink-0" />
-          </button>
-        </li>
       </ul>
     </nav>
   );
@@ -242,7 +240,7 @@ function MenuAkun({ pengguna }) {
 
 /**
  * @param {object} p
- * @param {string} p.aktif        'beranda' | id subtes | ''
+ * @param {string} p.aktif        'beranda' | id subtes | 'tryout' | ''
  * @param {string} [p.kisiSubtes] tab yang dibuka tombol Kisi-Kisi
  * @param {string} [p.kisiTopik]  poin kisi-kisi yang langsung dibuka
  * @param {() => void} [p.onDaftar] tampilkan tombol "Daftar Materi" (di bawah lg) yang membuka drawer
@@ -300,14 +298,16 @@ export function Header({ aktif = '', kisiSubtes, kisiTopik = '', onDaftar }) {
               <img src="/assets/img/logo-pns.webp" alt="" width="44" height="44" className="h-8 w-8" />
             </span>
             {/* Di HP sempit yang ada tombol Daftar Materi, nama situs cukup untuk pembaca layar */}
-            <span className={`font-display leading-tight ${onDaftar ? 'max-[389px]:sr-only' : ''}`}>
+            <span className={`whitespace-nowrap font-display leading-tight ${onDaftar ? 'max-[389px]:sr-only' : ''}`}>
               <span className="block text-base font-extrabold text-white">Materi SKD</span>
               <span className="block text-xs font-bold tracking-wide text-emas-300">CPNS 2026</span>
             </span>
           </Link>
           {/* md–lg: pola bar bawah (lingkaran ikon, menu aktif pil putih berlabel); lg ke atas semua berlabel.
-              Di HP menu ini pindah ke bar bawah (NavBawah), supaya terjangkau jempol. */}
-          <nav aria-label="Navigasi utama" className="hidden items-center gap-1.5 md:flex">
+              Di HP menu ini pindah ke bar bawah (NavBawah), supaya terjangkau jempol.
+              Di md–lg jaraknya dirapatkan: lima menu + "Daftar Materi" + "Kisi-Kisi" harus muat sebaris
+              di lebar 768 px, dan label tombol tidak boleh melipat jadi dua baris (whitespace-nowrap). */}
+          <nav aria-label="Navigasi utama" className="hidden items-center gap-1 md:flex lg:gap-1.5">
             {NAV.map((n) => {
               const on = n.id === tampil;
               return (
@@ -324,21 +324,21 @@ export function Header({ aktif = '', kisiSubtes, kisiTopik = '', onDaftar }) {
               );
             })}
           </nav>
-          <span className="mx-1 hidden h-6 w-px bg-white/15 md:block" aria-hidden="true" />
+          <span className="hidden h-6 w-px shrink-0 bg-white/15 md:block lg:mx-1" aria-hidden="true" />
           {onDaftar && (
-            <button type="button" onClick={onDaftar} className={`inline-flex h-11 items-center justify-center gap-2 rounded-full bg-white/10 px-3.5 font-display text-sm font-bold text-white ring-1 ring-inset ring-white/15 transition-colors hover:bg-white/20 lg:hidden ${FOKUS_GELAP}`} aria-haspopup="dialog">
+            <button type="button" onClick={onDaftar} className={`inline-flex h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white/10 px-3.5 font-display text-sm font-bold text-white ring-1 ring-inset ring-white/15 transition-colors hover:bg-white/20 md:px-3 lg:hidden ${FOKUS_GELAP}`} aria-haspopup="dialog">
               <Ikon n="daftar" className="h-4 w-4 shrink-0" />
               <span>Daftar Materi</span>
             </button>
           )}
-          <button type="button" onClick={kisiAwal} className={`hidden h-11 items-center gap-2 rounded-full bg-emas-400 px-4 font-display text-sm font-bold text-korpri-950 shadow-[0_6px_16px_-8px_rgb(0_0_0/0.5)] transition-colors hover:bg-emas-300 md:inline-flex ${FOKUS_GELAP}`} aria-haspopup="dialog">
+          <button type="button" onClick={kisiAwal} className={`hidden h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-emas-400 px-3.5 font-display text-sm font-bold text-korpri-950 shadow-[0_6px_16px_-8px_rgb(0_0_0/0.5)] transition-colors hover:bg-emas-300 md:inline-flex lg:px-4 ${FOKUS_GELAP}`} aria-haspopup="dialog">
             <Ikon n="tabel" className="h-4 w-4" />
             <span>Kisi-Kisi</span>
           </button>
           <MenuAkun pengguna={pengguna} />
         </div>
       </header>
-      {createPortal(<NavBawah aktif={aktif} onKisi={kisiAwal} onDaftar={onDaftar} />, document.body)}
+      {createPortal(<NavBawah aktif={aktif} onDaftar={onDaftar} />, document.body)}
     </>
   );
 }
@@ -360,14 +360,26 @@ export function Footer({ className = '', kelasIsi = '' }) {
   );
 }
 
+/** Pita batik berjudul untuk halaman di luar subtes (Mini Tryout): h1 halaman dan satu baris keterangan. */
+export function PitaJudul({ judul, ket }) {
+  return (
+    <section id="pita" className="hero-atas bg-batik text-white">
+      <div className="mx-auto max-w-3xl px-4 pb-6 pt-3 sm:px-6 sm:pb-8 sm:pt-4">
+        <h1 tabIndex={-1} className="text-2xl font-extrabold leading-tight tracking-tight focus:outline-hidden sm:text-4xl">{judul}</h1>
+        {ket && <p className="mt-1 text-sm text-korpri-100">{ket}</p>}
+      </div>
+    </section>
+  );
+}
+
 /**
  * Pita subtes di atas batik.
  * - Ringkasan (jejak kosong): satu blok identitas: nama subtes sebagai h1 halaman, jumlah soal & poin,
  *   dan deskripsi (sm+), tanpa lencana singkatan (TWK/TIU/TKP). Di HP breadcrumb disembunyikan (logo &
  *   bar bawah sudah ke beranda), supaya poin kisi-kisi pertama cepat terlihat.
  * - Subbab & referensi: satu baris breadcrumb, supaya layar pertama di HP langsung berisi materi.
- * Tombol Kisi-Kisi sengaja tidak ada di sini: di HP sudah ada di bar bawah, di md+ di header (keduanya
- * langsung membuka poin yang sedang dibaca).
+ * Tombol Kisi-Kisi sengaja tidak ada di sini: di md+ ada di header (langsung membuka poin yang sedang
+ * dibaca); di HP kisi-kisi dibuka dari kartu beranda dan chip kisi-kisi di halaman subbab.
  * @param {object} p
  * @param {Array<{label: string, href?: string}>} p.jejak setelah "Beranda › KODE"; kosong = ringkasan
  */

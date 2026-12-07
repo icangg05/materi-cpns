@@ -1,5 +1,7 @@
-// Latihan berwaktu: penilaian, pilihan durasi, dan ringkasan, dipakai bersama server (server/api.js)
-// dan klien React. Satu latihan = satu file materi/latihan/<subtes>-<nomor>.json (lihat README).
+// Mini Tryout (latihan berwaktu): penilaian, ambang batas, pilihan durasi, dan ringkasan, dipakai
+// bersama server (server/api.js) dan klien React. Satu latihan = satu file
+// materi/latihan/<subtes>-<nomor>.json (lihat README).
+import { totalSoal } from './materi.js';
 
 /** TWK & TIU: jawaban benar 5, salah atau kosong 0. TKP memakai `skor` per opsi (1–5), kosong 0. */
 export const NILAI_BENAR = 5;
@@ -78,12 +80,32 @@ export function rekapHasil(soal, jawab) {
   return r;
 }
 
-/** Ringkasan satu latihan untuk daftar (tanpa soal): dikirim bersama /data/awal. */
+/**
+ * Nilai ambang batas (passing grade) untuk latihan bernilai maksimal `maks`. `ambang` subtes di
+ * kisi-kisi.json berlaku untuk subtes penuh (mis. TWK 65 dari 150); latihan yang jumlah soalnya berbeda
+ * memakai perbandingan yang sama, dibulatkan ke atas. 0 = subtes tanpa ambang.
+ */
+export function ambangLatihan(subtes, maks) {
+  const ambang = Number(subtes?.ambang) || 0;
+  const penuh = totalSoal(subtes) * NILAI_BENAR;
+  if (!ambang || !penuh || !(maks > 0)) return 0;
+  return Math.ceil((ambang * maks) / penuh);
+}
+
+/** Skor terhadap ambang batas: 'lulus' (mencapai ambang), 'kurang' (di bawahnya), atau '' (tanpa ambang). */
+export function statusAmbang(skor, ambang) {
+  if (!(ambang > 0)) return '';
+  return skor >= ambang ? 'lulus' : 'kurang';
+}
+
+/**
+ * Ringkasan satu latihan untuk daftar (tanpa soal): dikirim bersama /data/awal. `deskripsi` di file
+ * latihan adalah catatan penyusun dan tidak ikut dikirim atau ditampilkan.
+ */
 export function ringkasLatihan(l) {
   return {
     no: l.nomor,
     judul: l.judul || `Latihan ${l.nomor}`,
-    deskripsi: l.deskripsi || '',
     nSoal: (l.soal || []).length,
   };
 }

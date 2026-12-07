@@ -1,4 +1,4 @@
-// Pembahasan latihan berwaktu (/subtes/:id/latihan/:no/pembahasan): tiap soal dengan jawabanmu,
+// Pembahasan satu latihan Mini Tryout (/subtes/:id/latihan/:no/pembahasan): tiap soal dengan jawabanmu,
 // kuncinya, dan pembahasan. Terbuka setelah latihan diselesaikan (hasil di sessionStorage). Dibuka
 // langsung tanpa hasil → diminta mengerjakan dulu; pembahasan tetap bisa dibuka tanpa mengerjakan,
 // tetapi harus dipilih sendiri (sama seperti "Lihat kunci tanpa menjawab" di latihan soal subbab).
@@ -71,7 +71,7 @@ function Tinjau({ subtes, latihan }) {
   }, [intip]);
 
   const jejak = [
-    { label: 'Latihan Berwaktu', href: url.latihan(subtes.id) },
+    { label: 'Mini Tryout', href: url.latihan(subtes.id) },
     { label: latihan.judul, href: url.latihanNo(subtes.id, latihan.no) },
     { label: 'Pembahasan' },
   ];
@@ -83,7 +83,7 @@ function Tinjau({ subtes, latihan }) {
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-8">
           <h1 tabIndex={-1} className={kelasJudul}>Pembahasan {nama}</h1>
           <p className="mt-2 max-w-baca leading-relaxed text-slate-700">
-            Pembahasan terbuka setelah latihan diselesaikan, supaya kamu mencoba dulu sebelum melihat kuncinya. Hasil pengerjaan hanya tersimpan selama tab terbuka.
+            Pembahasan terbuka setelah latihan diselesaikan, supaya kamu mencoba dulu sebelum melihat kuncinya.
           </p>
           <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
             <Link to={url.latihanNo(subtes.id, latihan.no)} className={`${TOMBOL.besar} ${TOMBOL.utama}`}>
@@ -143,7 +143,7 @@ function Tinjau({ subtes, latihan }) {
         <h1 tabIndex={-1} className={kelasJudul}>Pembahasan {nama}</h1>
         <p className="mt-2 text-sm text-slate-600">
           {intip ? (
-            `${n} soal dengan kunci dan pembahasan. Kamu belum mengerjakan latihan ini di tab ini.`
+            `${n} soal dengan kunci dan pembahasan. Kamu belum mengerjakan latihan ini.`
           ) : (
             <Rangkai bagian={[`Skor ${rekap.skor} dari ${rekap.maks}`, `${rekap.benar} benar`, `${rekap.salah} salah`, `${rekap.kosong} tidak dijawab`]} />
           )}
