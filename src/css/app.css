@@ -653,6 +653,19 @@ dialog.isi-halaman::backdrop {
   to { transform: scaleX(0.92); }
 }
 
+/* ---------- Saran pasang aplikasi di beranda (client/komponen/SaranPasang.jsx) ----------
+   Kartu mengambang di atas bar bawah HP (di md+: pojok kanan bawah). Masuknya naik sedikit sambil
+   memudar; tanpa animasi kartu langsung tampil. */
+@media (prefers-reduced-motion: no-preference) {
+  .saran-pasang {
+    animation: saran-in 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@keyframes saran-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
 /* ---------- Hitung mundur Mini Tryout: kedip merah sejak sisa 5 menit ----------
    Dipakai Pewaktu di client/halaman/LatihanBerwaktu.jsx, meniru CAT BKN (diminta pengguna 2026-12-08).
    Kelas dasarnya (utility) merah muda berteks merah tua; animasi ini berganti ke merah pekat berteks

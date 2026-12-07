@@ -349,9 +349,19 @@ WhatsApp menyimpan pratinjau lama cukup lama. Untuk memaksa pratinjau baru, bagi
 
 Situs bisa dipasang sebagai aplikasi: di Chrome/Edge lewat tombol **Pasang aplikasi** di menu akun (atau menu browser → *Instal aplikasi*), di iPhone lewat Safari → Bagikan → *Tambahkan ke Layar Utama*.
 
+### Saran pasang di beranda
+
+Selain tombol di menu akun, beranda menampilkan saran memasang aplikasi (`client/komponen/SaranPasang.jsx`): kartu mengambang di atas navigasi bawah HP (mulai 768px di pojok kanan bawah), muncul 1,5 detik setelah beranda tampil. Kartunya bukan modal: halaman di belakangnya tetap bisa dipakai dan fokus tidak dipindahkan.
+
+- **Kapan muncul:** hanya di beranda, hanya bila browser bisa memasang situs (Chrome/Edge sudah memberi event `beforeinstallprompt`, atau perangkatnya iPhone/iPad), dan situs belum terpasang. Di halaman lain dan di aplikasi yang sudah terpasang saran tidak pernah muncul.
+- **Seberapa sering:** paling banyak **tiga kali per perangkat**, berjarak **7 hari** lalu **30 hari** dari kemunculan sebelumnya (`JEDA_SARAN` di `client/lib/pwa.js`). Sesudah kemunculan ketiga saran tidak muncul lagi. Satu kemunculan dihitung begitu kartu tampil, bukan saat ditutup, jadi saran yang diabaikan pun tidak muncul lagi di kunjungan berikutnya. Catatannya di localStorage `cpns2026.saranPasang` (`{ kali, terakhir }`), per perangkat. Bila catatan tidak bisa disimpan (mode privat, penyimpanan penuh), saran tidak ditampilkan sama sekali.
+- **Isi:** di Chrome/Edge tombol **Pasang** (memanggil dialog pasang browser) dan **Nanti saja**; di iPhone/iPad petunjuk Bagikan → *Tambahkan ke Layar Utama* dengan tombol **Mengerti**. Kartu hilang saat salah satu tombol ditekan, saat Escape ditekan ketika fokus di dalamnya, atau saat pindah dari beranda.
+- Bilah pasang bawaan Chrome di Android ditahan (`preventDefault` pada `beforeinstallprompt`), supaya tidak ada dua ajakan yang bertumpuk di bawah layar. Menu browser → *Instal aplikasi* tetap ada.
+- Untuk melihat sarannya lagi saat menguji: hapus `cpns2026.saranPasang` dari localStorage, lalu muat ulang beranda.
+
 - `public/site.webmanifest`: nama, ikon, warna. `background_color` biru tua (`#183A67`) dipakai sebagai layar pembuka (splash) supaya tidak putih menyilaukan. Aplikasi yang sudah terpasang memperbarui warnanya sendiri dalam beberapa hari; pasang ulang untuk melihatnya langsung.
 - `views/sw.js`: service worker, disajikan di `/sw.js` dengan versi aset (commit) sehingga tiap deploy memasang cache baru. Halaman materi **tidak** disimpan (privat, butuh masuk); yang disimpan hanya CSS/JS/font/logo dan halaman `/offline` (`views/offline.eta`) yang tampil saat tanpa jaringan.
-- `client/lib/pwa.js` (aplikasi) dan `public/assets/js/pwa.js` (halaman masuk): mendaftarkan service worker dan menampilkan tombol pasang / petunjuk iPhone.
+- `client/lib/pwa.js` (aplikasi) dan `public/assets/js/pwa.js` (halaman masuk): mendaftarkan service worker dan menampilkan tombol pasang / petunjuk iPhone. `client/lib/pwa.js` juga memuat aturan seberapa sering saran pasang boleh muncul (`bolehSaranPasang`, `catatSaranPasang`).
 - Endpoint `/data/...` juga tidak disimpan service worker. Subbab yang sudah dibuka tetap bisa dibaca saat offline selama tab belum ditutup (disimpan di memori aplikasi); subbab lain menampilkan "Sedang offline" dengan tombol **Coba lagi**.
 
 ## Deploy (Vercel)

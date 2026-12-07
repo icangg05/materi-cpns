@@ -6,6 +6,7 @@ import { Link, useLocation, useNavigate } from 'react-router';
 import { Ikon } from '../komponen/Ikon.jsx';
 import { Header, Footer, LewatiKonten } from '../komponen/Bingkai.jsx';
 import { JadwalDialog } from '../komponen/JadwalDialog.jsx';
+import { SaranPasang } from '../komponen/SaranPasang.jsx';
 import { useDialog } from '../komponen/Dialog.jsx';
 import { useBukaKisi } from '../komponen/KisiDialog.jsx';
 import { SegeraHadir, Rangkai } from '../komponen/Label.jsx';
@@ -273,6 +274,8 @@ export default function Beranda() {
       {/* HP: footer dirapatkan; di layar pendek teksnya disembunyikan (ruang bar bawah tetap ada) */}
       <Footer className="hp-pendek:border-transparent hp-pendek:bg-transparent" kelasIsi="hp-rapat:py-2.5 hp-pendek:hidden" />
       {jadwal && <JadwalDialog jadwal={jadwal} dialog={dialogJadwal} />}
+      {/* Saran memasang aplikasi: mengambang, jadi tidak mengubah tata letak satu layar di atas */}
+      <SaranPasang />
     </div>
   );
 }
