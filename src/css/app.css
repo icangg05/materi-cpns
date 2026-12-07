@@ -28,9 +28,9 @@
   --radius-xl: 1rem;
   --radius-2xl: 1.5rem;
 
-  /* Latar halaman terang: cukup gelap agar kartu putih terlihat terpisah (kontras 1.14:1 dengan putih;
-     teks slate-600 di atasnya 6.6:1). Kartu memakai shadow-xs yang dipertegas di bawah. */
-  --color-latar: #ECF0F6;
+  /* Latar halaman terang: putih, seperti halaman PDF sumber materi. Kartu juga putih, jadi terpisah dari
+     latar lewat garis tepi (border-slate-200/300) dan shadow-xs yang dipertegas di bawah. */
+  --color-latar: #FFFFFF;
   --shadow-xs: 0 1px 2px 0 rgb(15 23 42 / 0.06), 0 2px 8px -2px rgb(15 23 42 / 0.08);
 
   /* Dua peran, mengikuti cpnslab.id: `sans` (Inter) untuk semua teks biasa: paragraf materi, soal, opsi,
@@ -440,7 +440,7 @@ dialog.isi-halaman::backdrop {
     padding-bottom: var(--tinggi-nav-bawah);
   }
 
-  /* Halaman berfooter: ruang bar masuk ke footer putih, jadi tidak ada pita abu-abu di bawah footer */
+  /* Halaman berfooter: ruang bar masuk ke footer putih, jadi tidak ada pita kosong di bawah footer */
   body:has(.nav-bawah):has(#site-footer) {
     padding-bottom: 0;
   }

@@ -7,7 +7,7 @@ import { useAwal } from '../data.js';
 import { usePwa } from '../lib/pwa.js';
 import { useBukaKisi } from './KisiDialog.jsx';
 import { Rangkai } from './Label.jsx';
-import { url, aksen, totalSoal } from '../../shared/materi.js';
+import { url, totalSoal } from '../../shared/materi.js';
 
 /** Lewati ke konten: memindah fokus tanpa menambah entri riwayat. */
 export function LewatiKonten({ ke }) {
@@ -310,9 +310,9 @@ export function Footer() {
 
 /**
  * Pita subtes di atas batik.
- * - Ringkasan (jejak kosong): satu blok identitas: kode, nama subtes sebagai h1 halaman, jumlah soal &
- *   poin, dan deskripsi (sm+). Di HP breadcrumb disembunyikan (logo & bar bawah sudah ke beranda),
- *   supaya poin kisi-kisi pertama cepat terlihat.
+ * - Ringkasan (jejak kosong): satu blok identitas: nama subtes sebagai h1 halaman, jumlah soal & poin,
+ *   dan deskripsi (sm+), tanpa lencana singkatan (TWK/TIU/TKP). Di HP breadcrumb disembunyikan (logo &
+ *   bar bawah sudah ke beranda), supaya poin kisi-kisi pertama cepat terlihat.
  * - Subbab & referensi: satu baris breadcrumb, supaya layar pertama di HP langsung berisi materi.
  * Tombol Kisi-Kisi sengaja tidak ada di sini: di HP sudah ada di bar bawah, di md+ di header (keduanya
  * langsung membuka poin yang sedang dibaca).
@@ -320,7 +320,6 @@ export function Footer() {
  * @param {Array<{label: string, href?: string}>} p.jejak setelah "Beranda › KODE"; kosong = ringkasan
  */
 export function Pita({ subtes, jejak = [] }) {
-  const a = aksen(subtes.id);
   const ringkas = jejak.length > 0;
   const crumbs = [{ label: 'Beranda', href: '/' }, { label: subtes.kode, href: ringkas ? url.subtes(subtes.id) : null }, ...jejak];
   const chev = <Ikon n="chevron" className="h-3.5 w-3.5 text-korpri-300" />;
@@ -356,15 +355,10 @@ export function Pita({ subtes, jejak = [] }) {
       ) : (
         <div className="mx-auto max-w-6xl px-4 pb-6 pt-3 sm:px-6 sm:pb-8 sm:pt-4">
           <div className="mb-3 hidden sm:block">{breadcrumb}</div>
-          <div className="flex items-center gap-3.5">
-            <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-lg font-display text-base font-extrabold shadow-xs ${a.pita}`} aria-hidden="true">{subtes.kode}</span>
-            <div className="min-w-0">
-              <h1 tabIndex={-1} className="text-2xl font-extrabold leading-tight tracking-tight focus:outline-hidden sm:text-4xl">{subtes.nama}</h1>
-              <p className="mt-1 text-sm text-korpri-100">
-                <Rangkai bagian={[`${totalSoal(subtes)} soal di ujian`, `${subtes.topik.length} poin kisi-kisi`]} />
-              </p>
-            </div>
-          </div>
+          <h1 tabIndex={-1} className="text-2xl font-extrabold leading-tight tracking-tight focus:outline-hidden sm:text-4xl">{subtes.nama}</h1>
+          <p className="mt-1 text-sm text-korpri-100">
+            <Rangkai bagian={[`${totalSoal(subtes)} soal di ujian`, `${subtes.topik.length} poin kisi-kisi`]} />
+          </p>
           {subtes.deskripsi && <p className="mt-4 hidden max-w-baca text-korpri-100 sm:block">{subtes.deskripsi}</p>}
         </div>
       )}

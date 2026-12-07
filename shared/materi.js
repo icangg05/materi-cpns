@@ -169,8 +169,6 @@ export const url = {
 export const AKSEN = {
   twk: {
     badge: 'bg-korpri-700 text-white',
-    // Lencana di pita batik: korpri-700 nyaris tak terlihat di atas batik (1,16:1), jadi dibalik putih
-    pita: 'bg-white text-korpri-800',
     soft: 'bg-korpri-50 text-korpri-800 ring-korpri-200',
     bar: 'bg-korpri-500',
     garis: 'border-t-korpri-600',
@@ -179,7 +177,6 @@ export const AKSEN = {
   },
   tiu: {
     badge: 'bg-emas-500 text-korpri-950',
-    pita: 'bg-emas-500 text-korpri-950',
     soft: 'bg-emas-50 text-emas-800 ring-emas-200',
     bar: 'bg-emas-500',
     garis: 'border-t-emas-500',
@@ -188,7 +185,6 @@ export const AKSEN = {
   },
   tkp: {
     badge: 'bg-khaki-500 text-korpri-950',
-    pita: 'bg-khaki-400 text-korpri-950',
     soft: 'bg-khaki-50 text-khaki-800 ring-khaki-300',
     bar: 'bg-khaki-500',
     garis: 'border-t-khaki-500',
