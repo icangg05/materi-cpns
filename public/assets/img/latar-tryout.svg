@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="120" viewBox="0 0 100 120">
+  <!-- Latar Mini Tryout (kartu di halaman subtes dan panel "manajemen waktu"): stopwatch dengan juring
+       20 dari 60 menit dan garis laju di kirinya.
+       Garis tipis tanpa latar (cahaya warna aksen dibuat CSS .kartu-latar), memudar ke kiri dan
+       ke bawah agar teks kartu di sekitarnya tetap terbaca. -->
+  <defs>
+    <linearGradient id="kiri" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity=".1"/>
+      <stop offset=".4" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="bawah" x1="0" x2="0" y1="0" y2="1">
+      <stop offset=".6" stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="mx"><rect width="100" height="120" fill="url(#kiri)"/></mask>
+    <mask id="my"><rect width="100" height="120" fill="url(#bawah)"/></mask>
+  </defs>
+  <g mask="url(#mx)"><g mask="url(#my)" fill="none" stroke="#86611C" stroke-opacity=".34" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 46H22M11 58H24M3 70H21" stroke-opacity=".7"/>
+    <circle cx="60" cy="58" r="30" fill="#fff" fill-opacity=".35"/>
+    <path d="M60 58V35A23 23 0 0 1 79.92 69.5Z" fill="#86611C" fill-opacity=".16" stroke="none"/>
+    <path d="M60 58V37M60 58L77.3 68" stroke-opacity=".8"/>
+    <path d="M60 31.5v1.5M86.5 58h-1.5M60 84.5v-1.5M33.5 58h1.5"/>
+    <rect x="53" y="16" width="14" height="8" rx="2.5" fill="#86611C" fill-opacity=".14"/>
+    <path d="M60 24V28M82.3 35.7L85 33M82.9 30.9l4.2 4.2"/>
+    <g fill="#86611C" stroke="none"><circle cx="60" cy="58" r="2.4" fill-opacity=".6"/>
+      <path d="M95 8.8l1.22 1.98 1.98 1.22-1.98 1.22-1.22 1.98-1.22-1.98-1.98-1.22 1.98-1.22z" fill-opacity=".55"/>
+      <path d="M31 14.4l.9 1.46 1.46.9-1.46.9-.9 1.46-.9-1.46-1.46-.9 1.46-.9z" fill-opacity=".55"/>
+    </g>
+  </g></g>
+</svg>

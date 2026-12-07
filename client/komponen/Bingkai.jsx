@@ -380,11 +380,13 @@ export function PitaJudul({ judul, ket }) {
  * - Halaman lain: satu baris breadcrumb, supaya layar pertama di HP langsung berisi isinya. Di HP
  *   remah terakhir (halaman ini sendiri) disembunyikan bila jejaknya lebih dari satu, karena sudah
  *   menjadi h1; halaman yang jejaknya satu saja (Mini Tryout, Referensi) tetap menampilkannya, supaya
- *   terbaca "TWK › Mini Tryout", bukan "TWK" saja.
+ *   terbaca "TWK › Mini Tryout", bukan "TWK" saja. Remah bertanda `tampil` juga tetap tampil di HP
+ *   (halaman satu latihan: "TWK › Mini Tryout › Latihan 1 TWK", diminta pengguna 2026-12-07).
  * Tombol Kisi-Kisi sengaja tidak ada di sini: di md+ ada di header (langsung membuka poin yang sedang
  * dibaca); di HP kisi-kisi dibuka dari kartu beranda dan chip kisi-kisi di halaman subbab.
  * @param {object} p
- * @param {Array<{label: string, href?: string}>} p.jejak setelah "Beranda › KODE"; kosong = ringkasan
+ * @param {Array<{label: string, href?: string, tampil?: boolean}>} p.jejak setelah "Beranda › KODE";
+ *   kosong = ringkasan. `tampil`: remah terakhir ini tetap tampil di HP
  */
 export function Pita({ subtes, jejak = [] }) {
   const ringkas = jejak.length > 0;
@@ -399,7 +401,7 @@ export function Pita({ subtes, jejak = [] }) {
           // Di pita ringkas (HP), "Beranda" disembunyikan agar jejak muat satu baris (logo tetap ke beranda),
           // dan judul halaman di ujung jejak yang panjang (mis. judul subbab) hanya untuk pembaca layar
           // karena sudah menjadi h1 tepat di bawahnya
-          const sembunyi = ringkas && i === 0 ? 'hidden sm:flex' : ringkas && last && jejak.length > 1 ? 'sr-only sm:not-sr-only sm:flex' : 'flex';
+          const sembunyi = ringkas && i === 0 ? 'hidden sm:flex' : ringkas && last && jejak.length > 1 && !c.tampil ? 'sr-only sm:not-sr-only sm:flex' : 'flex';
           const pemisah = i && !(ringkas && i === 1) ? chev : i ? <span className="hidden sm:inline">{chev}</span> : null;
           return (
             <li key={i} className={`${sembunyi} items-center gap-1.5`}>

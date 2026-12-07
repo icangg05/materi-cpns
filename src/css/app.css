@@ -497,16 +497,32 @@ dialog.isi-halaman::backdrop {
   background-image: linear-gradient(100deg, var(--color-emas-200) 0%, var(--color-emas-300) 55%, var(--color-emas-400) 100%);
 }
 
-/* ---------- Kartu beranda (client/halaman/Beranda.jsx) ----------
-   Ilustrasi garis public/assets/img/latar-<twk|tiu|tkp|kisi>.svg tidak lagi jadi latar di bawah teks:
-   ia punya tempat sendiri di tata letak kartu (<img>), jadi tidak pernah menimpa judul atau keterangan.
-   Kelas ini hanya menambah cahaya warna aksen di pojok kanan atas; warna dasar kartu dari utility. */
+/* ---------- Kartu berlatar (beranda, kartu & panel Mini Tryout) ----------
+   Dipakai client/halaman/Beranda.jsx, kartu Mini Tryout di Subtes.jsx, dan SorotanWaktu di Ujian.jsx.
+   Ilustrasi garis public/assets/img/latar-<twk|tiu|tkp|kisi|tryout>.svg tidak lagi jadi latar di bawah
+   teks: ia punya tempat sendiri di tata letak kartu (<img>), jadi tidak pernah menimpa judul atau
+   keterangan. Kelas ini hanya menambah cahaya warna aksen di pojok kanan atas; warna dasar kartu dari
+   utility. Kartu emas (Kisi-Kisi, Mini Tryout) memakai cahaya emas. */
 .kartu-latar {
   --cahaya: var(--color-korpri-400);
   --kuat: 14%;
   background-image: radial-gradient(circle at 100% 0, color-mix(in srgb, var(--cahaya) var(--kuat), transparent), transparent 60%);
 }
-.kartu-latar[data-latar="kisi"] { --cahaya: var(--color-emas-300); --kuat: 45%; }
+.kartu-latar[data-latar="kisi"],
+.kartu-latar[data-latar="tryout"] { --cahaya: var(--color-emas-300); --kuat: 45%; }
+
+/* ---------- Sorotan stabilo pada frasa kunci (<mark class="stabilo">) ----------
+   Dipakai untuk "manajemen waktu" di panel Mini Tryout: goresan emas di separuh bawah teks, warna teks
+   tetap mengikuti judulnya. Pada mode kontras paksa, <mark> memakai warna sistemnya sendiri. */
+.stabilo {
+  margin-inline: -0.12em;
+  border-radius: 0.2em;
+  background: linear-gradient(transparent 56%, var(--color-emas-300) 56%);
+  padding-inline: 0.12em;
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
 
 /* ---------- Navigasi bawah HP (client/komponen/Bingkai.jsx → NavBawah, tampil di bawah md) ----------
    Pil mengambang: ruangnya (pil 3.5rem + jarak 0.75rem dari bawah + area aman iPhone) dicadangkan

@@ -1,7 +1,10 @@
 // Satu latihan Mini Tryout (/subtes/:id/latihan/:no): satu halaman dengan tiga tahap.
 // 1. Persiapan: pilih durasi (rentang per subtes dari kisi-kisi.json), baca alokasi waktu SKD dan aturan.
 //    Tautan kembali ke daftar latihan ada di atas dan di bawah. "Mulai latihan" meminta konfirmasi dulu
-//    (modal), karena waktu langsung berjalan dan tidak bisa dijeda.
+//    (modal), karena waktu langsung berjalan dan tidak bisa dijeda. "Ulangi latihan" di halaman hasil
+//    memakai modal yang sama dan langsung memulai ujian dengan durasi pengerjaan itu.
+//    Tombol setuju di modal mulai dan modal selesai menampilkan tanda memuat sebentar (JEDA_TOMBOL)
+//    sebelum tahapnya berganti (diminta pengguna 2026-12-07).
 // 2. Ujian: mode fokus gaya CAT tanpa header/navigasi situs. Satu soal per layar, hitung mundur,
 //    tanda ragu-ragu, peta nomor soal. Waktu habis → jawaban dikumpulkan otomatis. Selama tahap ini
 //    memuat ulang/menutup tab memunculkan peringatan browser, dan pindah halaman di dalam aplikasi
@@ -18,7 +21,7 @@ import { Ikon } from '../komponen/Ikon.jsx';
 import { Header, Footer, Pita, LewatiKonten } from '../komponen/Bingkai.jsx';
 import { Dialog, useDialog } from '../komponen/Dialog.jsx';
 import { Rangkai } from '../komponen/Label.jsx';
-import { TOMBOL, IsiSoal, PilihanJawaban, PetaSoal, AlokasiWaktu, ringkasAlokasi, RekapJawaban, RincianTopik, WARNA_AMBANG, teksAmbang, riwayatCocok } from '../komponen/Ujian.jsx';
+import { TOMBOL, IsiSoal, PilihanJawaban, PetaSoal, AlokasiWaktu, SorotanWaktu, ringkasAlokasi, RekapJawaban, RincianTopik, WARNA_AMBANG, teksAmbang, riwayatCocok } from '../komponen/Ujian.jsx';
 import { useAwal } from '../data.js';
 import { useJudul, SITUS } from '../lib/halaman.js';
 import { tambahRiwayatLatihan, MAKS_RIWAYAT, kurangiGerak } from '../lib/penyimpanan.js';
@@ -28,6 +31,9 @@ import { NILAI_BENAR, pilihanDurasi, rekapHasil, ambangLatihan, statusAmbang, si
 
 /** Tautan teks ke daftar latihan (atas dan bawah halaman persiapan, bawah halaman hasil). */
 const TAUTAN_DAFTAR = 'inline-flex min-h-[44px] items-center gap-1.5 rounded-full text-sm font-bold text-korpri-700 underline-offset-4 hover:text-korpri-900 hover:underline focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400';
+
+/** Lama tanda memuat di tombol "Mulai sekarang" dan "Selesai dan lihat hasil" sebelum tahap berganti (ms). */
+const JEDA_TOMBOL = 700;
 
 const PESAN_KELUAR = 'Latihan masih berjalan. Kalau keluar sekarang, semua jawabanmu hilang dan latihan harus diulang dari awal. Tetap keluar?';
 
@@ -129,8 +135,8 @@ function Pewaktu({ batas, onHabis }) {
 
 /**
  * Riwayat pengerjaan satu latihan (halaman persiapan): terbaru dulu, paling banyak MAKS_RIWAYAT. Tiap
- * baris berisi waktu selesai, skor (berwarna menurut ambang batas), dan lama pengerjaan (sama dengan
- * durasinya bila waktu habis); mengetuknya membuka hasil pengerjaan itu, dan tautan di sampingnya
+ * baris berisi waktu selesai, skor (berwarna menurut ambang batas), dan total waktu pengerjaan
+ * ("18 menit 25 detik", atau durasinya bila waktu habis); mengetuknya membuka hasil pengerjaan itu, dan tautan di sampingnya
  * langsung ke pembahasannya. Pengerjaan yang soalnya sudah diubah sejak dikerjakan (`utuh` = false)
  * tampil tanpa tautan: jawabannya tidak lagi bisa dipasangkan dengan soal sekarang.
  * Bila daftarnya sempit (HP kecil atau teks diperbesar; batasnya em, jadi ikut ukuran teks pilihan
@@ -156,10 +162,10 @@ function Riwayat({ subtes, latihan, riwayat }) {
                   <Ikon n={w.ikon} className="h-3.5 w-3.5 shrink-0" />
                   <span><span className="sr-only">Skor </span>{r.skor} dari {r.maks}{status && <span className="sr-only">, {teksAmbang(status, ambang)}</span>}</span>
                 </span>
-                <span className="inline-flex items-center gap-1 text-sm tabular-nums text-slate-600">
+                {/* Di bawah 32em waktu selalu di barisnya sendiri, supaya tinggi baris tidak bergantung pada panjang teksnya */}
+                <span className="inline-flex items-center gap-1.5 text-sm tabular-nums text-slate-600 @max-[32em]:basis-full">
                   <Ikon n="jam" className="h-3.5 w-3.5 shrink-0" />
-                  <span className="sr-only">{r.habis ? `Waktu ${r.durasi} menit habis` : `Selesai dalam ${waktuTerbaca(r.pakai)}`}</span>
-                  <span aria-hidden="true">{formatWaktu(r.pakai)}</span>
+                  <span><span className="sr-only">Waktu pengerjaan </span>{r.habis ? `${r.durasi} menit, waktu habis` : waktuTerbaca(r.pakai)}</span>
                 </span>
               </span>
             </>
@@ -191,6 +197,60 @@ function Riwayat({ subtes, latihan, riwayat }) {
         {riwayat.some((r) => !r.utuh) && ' Soal latihan ini sudah diperbarui sejak pengerjaan bertanda "Soal versi lama", jadi rincian dan pembahasannya tidak bisa dibuka lagi.'}
       </p>
     </section>
+  );
+}
+
+/**
+ * Tombol setuju di modal: saat `sibuk`, labelnya diganti tanda memuat tanpa mengubah lebar tombol
+ * (label tetap menempati tempatnya, hanya disembunyikan). Tidak memakai `disabled` supaya fokus tidak
+ * lepas dari tombol; kliknya ditahan oleh pemanggil.
+ */
+function TombolSetuju({ sibuk, teksSibuk, onClick, children }) {
+  return (
+    <button type="button" onClick={onClick} aria-busy={sibuk || undefined} aria-disabled={sibuk || undefined} className={`${TOMBOL.dasar} ${TOMBOL.utama} relative aria-busy:cursor-progress`}>
+      <span className={sibuk ? 'invisible' : ''} aria-hidden={sibuk || undefined}>{children}</span>
+      {sibuk && (
+        <span className="absolute inset-0 grid place-items-center">
+          <Ikon n="pemutar" className="h-5 w-5 animate-spin" />
+          <span className="sr-only" role="status">{teksSibuk}</span>
+        </span>
+      )}
+    </button>
+  );
+}
+
+/**
+ * Modal konfirmasi sebelum ujian dimulai (dari "Mulai latihan" dan "Ulangi latihan"): waktu langsung
+ * berjalan begitu disetujui. Bila riwayat sudah penuh, modal ini menyebut pengerjaan tertua yang akan
+ * terbuang. `children`: tambahan di bawah tombol (mis. tautan ganti durasi).
+ */
+function KonfirmasiMulai({ dlg, idJudul, judul, teks, n, menit, terbuang, sibuk, onMulai, children }) {
+  return (
+    <Dialog terbuka={dlg.terbuka} onTutup={sibuk ? () => {} : dlg.tutup} labelledBy={idJudul} className="m-auto w-[min(calc(100vw-2rem),26rem)] rounded-2xl bg-white p-0 text-slate-800 shadow-2xl">
+      <div className="p-5 sm:p-6">
+        <h2 id={idJudul} className="font-display text-xl font-extrabold text-korpri-900">{judul}</h2>
+        <p className="mt-1 text-slate-700">{teks}</p>
+        <dl className="mt-4 grid grid-cols-2 divide-x divide-slate-200 rounded-xl border border-slate-200 text-center">
+          {[['Soal', n], ['Menit', menit]].map(([label, nilai]) => (
+            <div key={label} className="px-2 py-3">
+              <dd className="font-display text-2xl font-extrabold leading-none tabular-nums text-slate-900">{nilai}</dd>
+              <dt className="mt-1 text-xs leading-tight text-slate-600">{label}</dt>
+            </div>
+          ))}
+        </dl>
+        {terbuang && (
+          <p className="mt-3 flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+            <Ikon n="info" className="mt-0.5 h-4 w-4 shrink-0" />
+            <span>Riwayat sudah berisi {MAKS_RIWAYAT} pengerjaan. Setelah latihan ini selesai, pengerjaan tertua ({TEKS_WAKTU.waktu(terbuang.selesai)}) terhapus dari riwayat.</span>
+          </p>
+        )}
+        <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+          <button type="button" onClick={sibuk ? undefined : dlg.tutup} aria-disabled={sibuk || undefined} className={`${TOMBOL.dasar} ${TOMBOL.garis} aria-disabled:opacity-50`}>Batal</button>
+          <TombolSetuju sibuk={sibuk} teksSibuk="Memulai latihan…" onClick={onMulai}>Mulai sekarang</TombolSetuju>
+        </div>
+        {children}
+      </div>
+    </Dialog>
   );
 }
 
@@ -229,6 +289,12 @@ function Sesi({ subtes, latihan }) {
   const tutupDlg = useRef(dlg);
   tutupDlg.current = dlg;
   const dlgMulai = useDialog('mulai-latihan');
+  const dlgUlang = useDialog('ulangi-latihan');
+  // Tanda memuat di tombol setuju: 'mulai' (modal mulai/ulangi) atau 'selesai' (modal selesai)
+  const [sibuk, setSibuk] = useState('');
+  const jeda = useRef(0);
+  useEffect(() => () => clearTimeout(jeda.current), []);
+  const sudahSelesai = useRef(false);
 
   useJudul(`${fase === 'hasil' ? 'Hasil ' : ''}${nama} · ${SITUS}`);
 
@@ -271,21 +337,30 @@ function Sesi({ subtes, latihan }) {
     document.querySelector('[data-fokus-soal]')?.focus({ preventScroll: true });
   }, [aktif]);
 
-  function mulai() {
+  function mulai(menit) {
     // Dari modal konfirmasi: buang entri riwayatnya, supaya Kembali tidak membuka modal itu lagi
     if (dlgMulai.terbuka) dlgMulai.tutup();
+    if (dlgUlang.terbuka) dlgUlang.tutup();
+    setDurasi(menit);
     setJawab(soal.map(() => ''));
     setRagu(soal.map(() => false));
     setAktif(0);
+    // Waktu baru berjalan di sini, setelah tanda memuat tombol selesai
     const kiniMs = Date.now();
-    waktu.current = { mulai: kiniMs, batas: kiniMs + durasi * 60 * 1000 };
+    waktu.current = { mulai: kiniMs, batas: kiniMs + menit * 60 * 1000 };
+    sudahSelesai.current = false;
     setUjian(true);
   }
 
-  function selesaikan(habis) {
+  /** `saat`: waktu latihan diakhiri (ms); bawaan sekarang. Hanya berjalan sekali per pengerjaan. */
+  function selesaikan(habis, saat = Date.now()) {
+    if (sudahSelesai.current) return;
+    sudahSelesai.current = true;
+    clearTimeout(jeda.current);
+    setSibuk('');
     const { jawab: j, ragu: r } = kini.current;
     const total = durasi * 60;
-    const pakai = habis ? total : Math.min(total, Math.max(0, Math.round((Date.now() - waktu.current.mulai) / 1000)));
+    const pakai = habis ? total : Math.min(total, Math.max(0, Math.round((saat - waktu.current.mulai) / 1000)));
     const rekap = rekapHasil(soal, j);
     const idEntri = tambahRiwayatLatihan(pengguna.nama, subtes.id, latihan.no, { durasi, pakai, habis, skor: rekap.skor, maks: rekap.maks, sidik: soal.map(sidikSoal), jawab: j, ragu: r });
     setRiwayat(riwayatCocok(pengguna.nama, subtes, latihan));
@@ -294,6 +369,31 @@ function Sesi({ subtes, latihan }) {
     // Alamat hasil: menggantikan entri dialog konfirmasi bila masih terbuka; bila tidak (waktu habis),
     // menjadi entri baru. Dua-duanya berakhir sama: Kembali dari hasil → halaman persiapan latihan ini.
     navigate(url.hasilLatihan(subtes.id, latihan.no, idEntri), { replace: tutupDlg.current.terbuka });
+  }
+
+  // Tombol setuju di modal: tanda memuat sebentar, lalu tahapnya berganti. Pemanggilan tertunda memakai
+  // fungsi dan keadaan dialog TERBARU (lewat ref). Bila modalnya sudah ditutup lewat tombol Kembali
+  // selama menunggu, tindakannya dibatalkan.
+  const terbaru = useRef(null);
+  terbaru.current = { mulai, selesaikan, dlg, dlgMulai, dlgUlang };
+  function mintaMulai(menit) {
+    if (sibuk) return;
+    setSibuk('mulai');
+    jeda.current = setTimeout(() => {
+      const t = terbaru.current;
+      setSibuk('');
+      if (t.dlgMulai.terbuka || t.dlgUlang.terbuka) t.mulai(menit);
+    }, JEDA_TOMBOL);
+  }
+  function mintaSelesai() {
+    if (sibuk) return;
+    const saat = Date.now(); // lama pengerjaan dihitung sampai tombol ditekan, bukan sampai tanda memuat selesai
+    setSibuk('selesai');
+    jeda.current = setTimeout(() => {
+      const t = terbaru.current;
+      setSibuk('');
+      if (t.dlg.terbuka) t.selesaikan(false, saat);
+    }, JEDA_TOMBOL);
   }
 
   const tampilkan = (ke) => {
@@ -402,7 +502,7 @@ function Sesi({ subtes, latihan }) {
           </div>
         </main>
 
-        <Dialog terbuka={dlg.terbuka} onTutup={dlg.tutup} labelledBy="selesai-judul" className="m-auto w-[min(calc(100vw-2rem),26rem)] rounded-2xl bg-white p-0 text-slate-800 shadow-2xl">
+        <Dialog terbuka={dlg.terbuka} onTutup={sibuk ? () => {} : dlg.tutup} labelledBy="selesai-judul" className="m-auto w-[min(calc(100vw-2rem),26rem)] rounded-2xl bg-white p-0 text-slate-800 shadow-2xl">
           <div className="p-5 sm:p-6">
             <h2 id="selesai-judul" className="font-display text-xl font-extrabold text-korpri-900">Selesaikan latihan?</h2>
             <p className="mt-1 text-slate-700">Setelah diselesaikan, jawaban tidak bisa diubah lagi dan hasilnya langsung dinilai.</p>
@@ -421,8 +521,8 @@ function Sesi({ subtes, latihan }) {
               </p>
             )}
             <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-              <button type="button" onClick={dlg.tutup} className={`${TOMBOL.dasar} ${TOMBOL.garis}`}>Kembali ke soal</button>
-              <button type="button" onClick={() => selesaikan(false)} className={`${TOMBOL.dasar} ${TOMBOL.utama}`}>Selesai dan lihat hasil</button>
+              <button type="button" onClick={sibuk ? undefined : dlg.tutup} aria-disabled={sibuk === 'selesai' || undefined} className={`${TOMBOL.dasar} ${TOMBOL.garis} aria-disabled:opacity-50`}>Kembali ke soal</button>
+              <TombolSetuju sibuk={sibuk === 'selesai'} teksSibuk="Menilai jawaban…" onClick={mintaSelesai}>Selesai dan lihat hasil</TombolSetuju>
             </div>
           </div>
         </Dialog>
@@ -434,11 +534,16 @@ function Sesi({ subtes, latihan }) {
   // lain, atau soalnya sudah diubah sejak dikerjakan
   if (idAlamat && !dilihat) return <Navigate replace to={url.latihanNo(subtes.id, latihan.no)} />;
 
-  const jejak = [{ label: 'Mini Tryout', href: url.latihan(subtes.id) }, { label: latihan.judul }];
+  // Remah latihan memakai nama lengkapnya ("Latihan 1 TWK") dan tetap tampil di HP di halaman persiapan
+  const jejak = [{ label: 'Mini Tryout', href: url.latihan(subtes.id) }, { label: nama, tampil: true }];
+  // Riwayat sudah penuh: pengerjaan baru membuang yang tertua (disebut di modal mulai)
+  const terbuang = riwayat.length >= MAKS_RIWAYAT ? riwayat.at(-1) : null;
 
   // =============== Tahap hasil ===============
   if (dilihat) {
     const tersimpan = dilihat;
+    // Ulangi latihan: durasi pengerjaan ini (bila masih termasuk pilihan)
+    const menitUlang = pilihan.includes(tersimpan.durasi) ? tersimpan.durasi : pilihan[0];
     const rekap = rekapHasil(soal, tersimpan.jawab);
     const tkp = soal.some((q) => q.skor);
     // Ambang batas subtes (disesuaikan dengan nilai maksimal latihan ini): hijau bila tercapai, merah bila tidak
@@ -446,7 +551,7 @@ function Sesi({ subtes, latihan }) {
     const status = statusAmbang(rekap.skor, ambang);
     const warna = WARNA_AMBANG[status];
     return (
-      <BingkaiLatihan subtes={subtes} jejak={[jejak[0], { label: latihan.judul, href: url.latihanNo(subtes.id, latihan.no) }, { label: 'Hasil' }]}>
+      <BingkaiLatihan subtes={subtes} jejak={[jejak[0], { label: nama, href: url.latihanNo(subtes.id, latihan.no) }, { label: 'Hasil' }]}>
         <h1 tabIndex={-1} data-fokus-tahap className="text-2xl font-extrabold leading-tight tracking-tight text-korpri-900 focus:outline-hidden sm:text-4xl">Hasil {nama}</h1>
         <p className="mt-2 flex items-center gap-1.5 text-sm font-semibold text-slate-600">
           <Ikon n="jam" className="h-4 w-4 shrink-0" /> <span><span className="sr-only">Dikerjakan </span>{TEKS_WAKTU.waktu(tersimpan.selesai)}</span>
@@ -494,14 +599,33 @@ function Sesi({ subtes, latihan }) {
           <Link to={url.pembahasan(subtes.id, latihan.no, tersimpan.id)} className={`${TOMBOL.besar} ${TOMBOL.utama}`}>
             Lihat pembahasan <Ikon n="panahKanan" className="h-4 w-4 shrink-0" />
           </Link>
-          {/* Ke halaman persiapan: pilih durasi lagi, riwayat pengerjaan ada di sana */}
-          <Link to={url.latihanNo(subtes.id, latihan.no)} className={`${TOMBOL.besar} ${TOMBOL.garis}`}>
+          <button type="button" onClick={() => dlgUlang.buka()} aria-haspopup="dialog" className={`${TOMBOL.besar} ${TOMBOL.garis}`}>
             <Ikon n="ulang" className="h-4 w-4 shrink-0" /> Ulangi latihan
-          </Link>
+          </button>
           <Link to={url.latihan(subtes.id)} className={`${TAUTAN_DAFTAR} justify-center px-3`}>
             Latihan lain
           </Link>
         </div>
+
+        {/* Ulangi: langsung mulai dengan durasi pengerjaan ini; durasi lain dipilih di halaman persiapan
+            (tautan di dalam dialog menutup dialognya dan menggantikan entri riwayatnya, lihat Dialog.jsx) */}
+        <KonfirmasiMulai
+          dlg={dlgUlang}
+          idJudul="ulang-judul"
+          judul={`Ulangi ${nama}?`}
+          teks="Latihan diulang dari awal dengan soal yang sama. Waktu langsung berjalan dan tidak bisa dijeda. Jangan memuat ulang atau menutup halaman sampai selesai, karena jawaban tidak disimpan."
+          n={n}
+          menit={menitUlang}
+          terbuang={terbuang}
+          sibuk={sibuk === 'mulai'}
+          onMulai={() => mintaMulai(menitUlang)}
+        >
+          {pilihan.length > 1 && (
+            <p className="mt-3 text-center sm:text-right">
+              <Link to={url.latihanNo(subtes.id, latihan.no)} className={`${TAUTAN_DAFTAR} px-1`}>Pilih durasi lain</Link>
+            </p>
+          )}
+        </KonfirmasiMulai>
       </BingkaiLatihan>
     );
   }
@@ -531,7 +655,17 @@ function Sesi({ subtes, latihan }) {
 
       {riwayat.length > 0 && <Riwayat subtes={subtes} latihan={latihan} riwayat={riwayat} />}
 
-      <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6" aria-labelledby="judul-durasi">
+      {/* Disorot emas dan mendahului pilihan durasi: yang dilatih Mini Tryout adalah manajemen waktu */}
+      <SorotanWaktu
+        id="judul-waktu"
+        kelas="mt-6"
+        judul={<><mark className="stabilo">Manajemen waktu</mark> yang baik</>}
+        teks={`${alokasi.kalimat} Totalnya ${alokasi.menit} menit, sama dengan waktu SKD untuk ${alokasi.soal} soal.`}
+      >
+        <AlokasiWaktu kisi={kisi} sorot={subtes.id} />
+      </SorotanWaktu>
+
+      <section className="mt-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6" aria-labelledby="judul-durasi">
         <h2 id="judul-durasi" className="text-xl font-extrabold tracking-tight text-korpri-900">Pilih durasi</h2>
         <p className="mt-1 max-w-baca text-slate-700">
           {pilihan.length > 1
@@ -558,12 +692,6 @@ function Sesi({ subtes, latihan }) {
               </button>
             );
           })}
-        </div>
-
-        <div className="mt-6 border-t border-slate-200 pt-5">
-          <h3 className="font-display text-base font-extrabold text-korpri-900">Manajemen waktu yang baik</h3>
-          <p className="mb-4 mt-1 max-w-baca text-slate-700">{alokasi.kalimat} Totalnya {alokasi.menit} menit, sama dengan waktu SKD untuk {alokasi.soal} soal.</p>
-          <AlokasiWaktu kisi={kisi} sorot={subtes.id} />
         </div>
       </section>
 
@@ -593,25 +721,17 @@ function Sesi({ subtes, latihan }) {
         </Link>
       </div>
 
-      {/* Konfirmasi sebelum mulai: waktu langsung berjalan begitu disetujui */}
-      <Dialog terbuka={dlgMulai.terbuka} onTutup={dlgMulai.tutup} labelledBy="mulai-judul" className="m-auto w-[min(calc(100vw-2rem),26rem)] rounded-2xl bg-white p-0 text-slate-800 shadow-2xl">
-        <div className="p-5 sm:p-6">
-          <h2 id="mulai-judul" className="font-display text-xl font-extrabold text-korpri-900">Mulai {nama}?</h2>
-          <p className="mt-1 text-slate-700">Waktu langsung berjalan dan tidak bisa dijeda. Jangan memuat ulang atau menutup halaman sampai selesai, karena jawaban tidak disimpan.</p>
-          <dl className="mt-4 grid grid-cols-2 divide-x divide-slate-200 rounded-xl border border-slate-200 text-center">
-            {[['Soal', n], ['Menit', durasi]].map(([label, nilai]) => (
-              <div key={label} className="px-2 py-3">
-                <dd className="font-display text-2xl font-extrabold leading-none tabular-nums text-slate-900">{nilai}</dd>
-                <dt className="mt-1 text-xs leading-tight text-slate-600">{label}</dt>
-              </div>
-            ))}
-          </dl>
-          <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-            <button type="button" onClick={dlgMulai.tutup} className={`${TOMBOL.dasar} ${TOMBOL.garis}`}>Batal</button>
-            <button type="button" onClick={mulai} className={`${TOMBOL.dasar} ${TOMBOL.utama}`}>Mulai sekarang</button>
-          </div>
-        </div>
-      </Dialog>
+      <KonfirmasiMulai
+        dlg={dlgMulai}
+        idJudul="mulai-judul"
+        judul={`Mulai ${nama}?`}
+        teks="Waktu langsung berjalan dan tidak bisa dijeda. Jangan memuat ulang atau menutup halaman sampai selesai, karena jawaban tidak disimpan."
+        n={n}
+        menit={durasi}
+        terbuang={terbuang}
+        sibuk={sibuk === 'mulai'}
+        onMulai={() => mintaMulai(durasi)}
+      />
     </BingkaiLatihan>
   );
 }

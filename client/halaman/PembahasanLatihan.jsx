@@ -79,7 +79,7 @@ function Tinjau({ subtes, latihan }) {
 
   const jejak = [
     { label: 'Mini Tryout', href: url.latihan(subtes.id) },
-    { label: latihan.judul, href: url.latihanNo(subtes.id, latihan.no) },
+    { label: nama, href: url.latihanNo(subtes.id, latihan.no) },
     { label: 'Pembahasan' },
   ];
   const kelasJudul = 'text-2xl font-extrabold leading-tight tracking-tight text-korpri-900 focus:outline-hidden sm:text-4xl';

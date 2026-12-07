@@ -15,6 +15,8 @@ export const PATH_IKON = {
   hurufA: '<path d="m5 19 7-14 7 14"/><path d="M7.5 14h9"/>',
   cek: '<path d="m5 12 5 5 9-10"/>',
   ulang: '<path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/>',
+  // Tanda memuat di dalam tombol (diputar dengan kelas animate-spin), sama dengan tombol di halaman masuk
+  pemutar: '<circle cx="12" cy="12" r="9" stroke-opacity="0.3"/><path d="M21 12a9 9 0 0 0-9-9"/>',
   silang: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
   mata: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   mataTutup: '<path d="M3 3l18 18"/><path d="M10.6 5.1A10.6 10.6 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1"/><path d="M6.6 6.6A17.6 17.6 0 0 0 2 12s3.5 7 10 7a9.8 9.8 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',

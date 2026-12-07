@@ -550,19 +550,30 @@ export function Ringkasan() {
 
   // Pintu ke Mini Tryout subtes ini (daftar Latihan 1, 2, ...). Tampil juga saat belum ada
   // latihannya (berlabel Segera hadir), supaya fiturnya tetap ditemukan dari tiap subtes.
+  // Begitu ada latihannya, kartu disorot emas (seperti kartu Kisi-Kisi di beranda) dengan ilustrasi
+  // stopwatch latar-tryout.svg; selama belum ada, kartunya netral supaya tidak menonjolkan pintu yang
+  // isinya kosong. Ilustrasi punya tempat sendiri di antara teks dan panah, dan disembunyikan saat
+  // kartu terlalu sempit (ambang em, ikut ukuran teks) supaya teks tidak terdesak.
   const nLatihan = (latihan?.[subtes.id] || []).length;
   const durasiLatihan = rentangDurasi(subtes.waktu);
   const kartuLatihan = (
-    <Link to={url.latihan(subtes.id)} className="group flex w-full max-w-md items-center gap-3 rounded-xl border border-slate-200 bg-white py-3 pl-3 pr-4 shadow-xs transition hover:border-korpri-300 hover:shadow-md focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-200">
-      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-korpri-50 text-korpri-700 ring-1 ring-inset ring-korpri-200" aria-hidden="true">
-        <Ikon n="pewaktu" className="h-5 w-5" />
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="flex flex-wrap items-center gap-x-2 gap-y-1 font-display font-bold leading-snug text-slate-900">Mini Tryout {subtes.kode} {!nLatihan && <SegeraHadir />}</span>
-        <span className="block text-sm text-slate-600"><Rangkai bagian={[nLatihan ? `${nLatihan} latihan` : '', durasiLatihan].filter(Boolean)} /></span>
-      </span>
-      <Ikon n="panahKanan" className="h-5 w-5 shrink-0 text-korpri-700 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
-    </Link>
+    <div className="@container max-w-md">
+      <Link
+        to={url.latihan(subtes.id)}
+        data-latar={nLatihan ? 'tryout' : undefined}
+        className={`group flex w-full items-center gap-3 overflow-hidden rounded-xl border py-3 pl-3 pr-4 shadow-xs transition focus:outline-hidden focus-visible:ring-4 ${nLatihan ? 'kartu-latar border-emas-300 bg-emas-50 hover:border-emas-400 hover:bg-emas-100 focus-visible:ring-korpri-300' : 'border-slate-200 bg-white hover:border-korpri-300 hover:shadow-md focus-visible:ring-korpri-200'}`}
+      >
+        <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-lg ${nLatihan ? 'bg-emas-500 text-korpri-950' : 'bg-korpri-50 text-korpri-700 ring-1 ring-inset ring-korpri-200'}`} aria-hidden="true">
+          <Ikon n="pewaktu" className="h-5 w-5" />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="flex flex-wrap items-center gap-x-2 gap-y-1 font-display font-bold leading-snug text-slate-900">Mini Tryout {subtes.kode} {!nLatihan && <SegeraHadir />}</span>
+          <span className={`block text-sm ${nLatihan ? 'text-slate-700' : 'text-slate-600'}`}><Rangkai bagian={[nLatihan ? `${nLatihan} latihan` : '', durasiLatihan].filter(Boolean)} /></span>
+        </span>
+        {nLatihan > 0 && <img src="/assets/img/latar-tryout.svg" alt="" width="100" height="120" className="-my-3 h-[4.25em] w-auto shrink-0 @max-[21.75em]:hidden" />}
+        <Ikon n="panahKanan" className={`h-5 w-5 shrink-0 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none ${nLatihan ? 'text-emas-800' : 'text-korpri-700'}`} />
+      </Link>
+    </div>
   );
 
   return (

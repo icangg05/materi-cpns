@@ -1,6 +1,7 @@
 // Bagian bersama Mini Tryout / latihan berwaktu (halaman/MiniTryout.jsx, DaftarLatihan.jsx,
 // LatihanBerwaktu.jsx, dan PembahasanLatihan.jsx): daftar latihan satu subtes, isi soal, pilihan
-// jawaban, peta nomor soal, bilah alokasi waktu SKD, rekap hasil, dan warna skor menurut ambang batas.
+// jawaban, peta nomor soal, panel sorotan manajemen waktu, bilah alokasi waktu SKD, rekap hasil, dan
+// warna skor menurut ambang batas.
 // Tampilan opsi dan tombol nomor memakai kelas yang sama dengan latihan soal subbab (Latihan.jsx):
 // .opsi dan .nomor-soal di src/css/app.css.
 import { Link } from 'react-router';
@@ -245,6 +246,33 @@ export function PetaSoal({ butir, aktif, onPilih, legenda, label = 'Nomor soal' 
         ))}
       </p>
     </nav>
+  );
+}
+
+/**
+ * Sorotan emas "manajemen waktu": panel yang menegaskan bahwa Mini Tryout melatih manajemen waktu.
+ * Dipakai di /tryout dan daftar latihan per subtes (judul + satu kalimat), serta di halaman latihan
+ * (dengan bilah alokasi waktu sebagai `children`). Ilustrasi stopwatch tampil saat panel cukup lebar
+ * (ambang em, jadi ikut ukuran teks pengguna) dan tidak pernah menimpa teks.
+ * @param {string} p.id                id judul (untuk aria-labelledby)
+ * @param {import('react').ReactNode} p.judul  frasa kuncinya dibungkus <mark className="stabilo">
+ * @param {import('react').ReactNode} p.teks
+ */
+export function SorotanWaktu({ id, judul, teks, children, kelas = '' }) {
+  return (
+    <section aria-labelledby={id} data-latar="tryout" className={`kartu-latar @container overflow-hidden rounded-2xl border border-emas-300 bg-emas-50 p-4 shadow-xs sm:p-5 ${kelas}`}>
+      <div className="flex items-start gap-3 sm:gap-4">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-emas-500 text-korpri-950" aria-hidden="true">
+          <Ikon n="pewaktu" className="h-5 w-5" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <h2 id={id} className="text-lg font-extrabold leading-snug tracking-tight text-korpri-900">{judul}</h2>
+          <p className="mt-1 max-w-baca leading-relaxed text-slate-700">{teks}</p>
+        </div>
+        <img src="/assets/img/latar-tryout.svg" alt="" width="100" height="120" className="-my-2 h-[5em] w-auto shrink-0 self-center @max-[30em]:hidden" />
+      </div>
+      {children && <div className="mt-4">{children}</div>}
+    </section>
   );
 }
 
