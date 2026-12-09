@@ -213,7 +213,7 @@ export default function InfoLogin() {
   const { masuk, akun, tersedia } = useLoaderData();
   useJudul(`Riwayat Masuk | ${SITUS}`, BODY_BATIK);
   // Polling: muat ulang data tiap menit selama tab terlihat dan saat tab dibuka lagi (tanpa bilah
-  // muat; posisi gulir tetap). Tiap muat ulang ±3 perintah Redis per akun.
+  // muat; posisi gulir tetap). Tiap muat ulang 2 query database untuk semua akun.
   const { revalidate } = useRevalidator();
   const muatUlang = useRef(revalidate);
   muatUlang.current = revalidate;
