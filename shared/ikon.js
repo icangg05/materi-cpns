@@ -32,6 +32,8 @@ export const PATH_IKON = {
   luar: '<path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M19 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"/>',
   kalender: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/>',
   unduh: '<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>',
+  // Salin materi (dua lembar bertumpuk)
+  salin: '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>',
   gembok: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
   hp: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
   laptop: '<rect x="4" y="4" width="16" height="12" rx="1"/><path d="M2 20h20"/>',

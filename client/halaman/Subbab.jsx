@@ -1,4 +1,4 @@
-// Satu subbab: judul, chip (kisi-kisi, referensi, jumlah soal), isi materi, referensi, latihan soal,
+// Satu subbab: judul, chip (kisi-kisi, referensi, jumlah soal, salin materi), isi materi, referensi, latihan soal,
 // dan navigasi Sebelumnya/Berikutnya. Isinya dari loader (data.js → muatSubbab).
 import { useEffect, useMemo } from 'react';
 import { Link, useLoaderData, useParams } from 'react-router';
@@ -9,12 +9,14 @@ import { IsiHalaman } from '../komponen/IsiHalaman.jsx';
 import { useBukaKisi } from '../komponen/KisiDialog.jsx';
 import { useSubtes, Ringkasan } from './Subtes.jsx';
 import { KartuReferensi } from '../komponen/KartuReferensi.jsx';
+import { SalinMateri } from '../komponen/SalinMateri.jsx';
 import { siapkanSubbab } from '../data.js';
 import { useJudul, SITUS } from '../lib/halaman.js';
 import { siapkanJudul } from '../lib/teks.js';
 import { tulisTerakhir } from '../lib/penyimpanan.js';
 import { usePantau } from '../lib/pantau.js';
 import { infoTautan } from '../lib/tautan.js';
+import { subbabMarkdown, namaFileMarkdown } from '../lib/markdown.js';
 import { url, adaIsi, namaPoin } from '../../shared/materi.js';
 
 const BARU = <span className="sr-only"> (membuka tab baru)</span>;
@@ -124,6 +126,8 @@ function IsiSubbab({ s }) {
               <Ikon n="soal" className="h-4 w-4" /> {nSoal} latihan soal
             </Link>
           )}
+          {/* Untuk ditempel ke model AI saat ada yang kurang jelas (diminta pengguna 2026-12-09) */}
+          {adaIsi(s) && <SalinMateri buatTeks={() => subbabMarkdown({ s, subtes, bab: b, situs: SITUS })} namaFile={namaFileMarkdown(subtes.id, b.id, s.id)} />}
         </div>
       </header>
 
