@@ -17,8 +17,7 @@
     "build:js": "vite build",
     "start": "NODE_ENV=production node --env-file-if-exists=.env server/index.js",
     "sandi": "node --env-file-if-exists=.env scripts/atur-sandi.js",
-    "db:siapkan": "node --env-file-if-exists=.env scripts/siapkan-db.js",
-    "db:pindah": "node --env-file-if-exists=.env scripts/pindah-ke-neon.js"
+    "db:siapkan": "node --env-file-if-exists=.env scripts/siapkan-db.js"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
