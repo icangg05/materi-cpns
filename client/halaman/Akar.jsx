@@ -7,7 +7,6 @@ import { Header, Footer } from '../komponen/Bingkai.jsx';
 import { KisiDialog } from '../komponen/KisiDialog.jsx';
 import { PengelolaGulir } from '../komponen/PengelolaGulir.jsx';
 import { SaranPasang } from '../komponen/SaranPasang.jsx';
-import { TandaPantau } from '../komponen/TandaPantau.jsx';
 import { usePantauSesi } from '../lib/sesi.js';
 import { kirimTertunda } from '../lib/penyimpanan.js';
 import { useAwal } from '../data.js';
@@ -66,7 +65,6 @@ export function Akar() {
       <KisiDialog />
       {/* Di sini, bukan di tiap halaman, supaya saran tetap ada saat pindah halaman */}
       <SaranPasang />
-      <TandaPantau />
     </>
   );
 }

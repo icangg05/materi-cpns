@@ -149,7 +149,7 @@ async function uraiKuki(req) {
 // Akun pemantau bisa melihat situs sebagai akun lain, tanpa kata sandi akun itu dan tanpa menyentuh
 // sesi aktifnya (akun itu tidak keluar). Pilihan akun disimpan di cookie terpisah di perangkat
 // pemantau dan hanya dihormati bila sesi utama perangkat itu sah milik akun pemantau. Mode ini hanya
-// untuk melihat (aplikasi mematikan pengerjaan soal), ditandai watermark di layar, dan tercatat
+// untuk melihat (aplikasi mematikan pengerjaan soal), ditandai avatar mata merah di header, dan tercatat
 // terbuka di /info-login: aktivitas pemantau "Login sebagai …" dan catatan di panel akun yang dipantau.
 // Akun pemantau = kolom pengguna.pemantau (npm run sandi -- <nama> --pemantau).
 export const NAMA_KUKI_PANTAU = HTTPS ? '__Host-pantau' : 'pantau';
