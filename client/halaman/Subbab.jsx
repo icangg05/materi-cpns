@@ -1,11 +1,13 @@
 // Satu subbab: judul, chip (kisi-kisi, referensi, jumlah soal, salin materi), isi materi, referensi, latihan soal,
-// dan navigasi Sebelumnya/Berikutnya. Isinya dari loader (data.js → muatSubbab).
-import { useEffect, useMemo } from 'react';
+// dan navigasi Sebelumnya/Berikutnya, plus garis kemajuan baca di tepi atas layar. Isinya dari loader
+// (data.js → muatSubbab).
+import { useEffect, useMemo, useRef } from 'react';
 import { Link, useLoaderData, useParams } from 'react-router';
 import { Ikon, IkonYouTube, IkonDrive } from '../komponen/Ikon.jsx';
 import { Bloks } from '../komponen/Blok.jsx';
 import { Latihan } from '../komponen/Latihan.jsx';
 import { IsiHalaman } from '../komponen/IsiHalaman.jsx';
+import { KemajuanBaca } from '../komponen/KemajuanBaca.jsx';
 import { useBukaKisi } from '../komponen/KisiDialog.jsx';
 import { useSubtes, Ringkasan } from './Subtes.jsx';
 import { KartuReferensi } from '../komponen/KartuReferensi.jsx';
@@ -75,6 +77,7 @@ function IsiSubbab({ s }) {
   useJudul(`${s.judul}${s.subjudul ? ` | ${s.subjudul}` : ''} · ${subtes.kode} · ${SITUS}`);
 
   const nSoal = s.soal?.length || 0;
+  const artikel = useRef(null);
   // Id judul bagian disiapkan dulu: dipakai panel Isi halaman dan judul di isi materi
   const judul = useMemo(() => siapkanJudul(s.konten, s.soal), [s]);
   // "video": true di JSON menandai video Google Drive (dari URL Drive, video dan PDF tidak bisa dibedakan)
@@ -108,7 +111,9 @@ function IsiSubbab({ s }) {
   }, [subtes.id, next, prev]);
 
   return (
-    <article>
+    <article ref={artikel}>
+      {/* Garis kemajuan baca di tepi atas layar; halaman "Segera hadir" tidak perlu */}
+      {(s.konten?.length > 0 || nSoal > 0) && <KemajuanBaca artikel={artikel} />}
       <header className="mb-8 border-b border-slate-200 pb-6">
         <h1 className="text-2xl font-extrabold leading-tight tracking-tight text-korpri-900 focus:outline-hidden sm:text-4xl" tabIndex={-1}>{s.judul}</h1>
         {s.subjudul && <p className="mt-2 text-lg leading-snug text-slate-700">{s.subjudul}</p>}

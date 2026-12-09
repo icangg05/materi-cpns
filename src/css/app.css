@@ -446,6 +446,20 @@ dialog.isi-halaman::backdrop {
   backdrop-filter: none;
 }
 
+/* ---------- Garis kemajuan baca (client/komponen/KemajuanBaca.jsx) ----------
+   Selebar layar di tepi paling atas, di celah atas pil header; --kemajuan (0–1) diisi saat menggulir.
+   Warnanya sama dengan garis kemajuan di panel Isi halaman. Tanpa transisi: ikut gulir apa adanya. */
+.kemajuan-baca {
+  position: fixed;
+  inset: 0 0 auto; /* seperti header: tanpa area aman atas, supaya tidak memotong pil */
+  z-index: 50;
+  height: 3px;
+  background: var(--color-korpri-600);
+  transform: scaleX(var(--kemajuan, 0));
+  transform-origin: left;
+  pointer-events: none;
+}
+
 /* ---------- Header pil mengambang (client/komponen/Bingkai.jsx → Header) ----------
    Header menempel setinggi --tinggi-header (jarak atas pt-2/md:pt-3 + pil 3.5rem) dengan pembungkus
    transparan. Hero batik tepat di bawahnya (beranda, pita subtes: .hero-atas) ditarik naik ke belakang
