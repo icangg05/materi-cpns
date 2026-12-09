@@ -96,8 +96,7 @@
      - xs hanya untuk lencana & pil tebal (Segera hadir, PDF, SKD).
      - sm untuk keterangan dan status.
      - base = teks badan (body memakai text-base, jadi "text-base" tidak lebih kecil dari teks biasa).
-     Tidak ikut skala: input halaman masuk 16px (agar iPhone tidak memperbesar halaman) dan tabel modal
-     jadwal (sudah 0,85 × ukuran dasar, lihat client/komponen/JadwalDialog.jsx). */
+     Tidak ikut skala: input halaman masuk 16px (agar iPhone tidak memperbesar halaman). */
   --text-xs: calc(0.75rem * var(--skala-teks));
   --text-xs--line-height: calc(1rem * var(--skala-teks));
   --text-sm: calc(0.875rem * var(--skala-teks));

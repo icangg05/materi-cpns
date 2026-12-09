@@ -1,38 +1,48 @@
-// Modal jadwal layar penuh: pita batik berisi judul dan hitung mundur SKD, lalu tabel jadwal yang
-// meniru lampiran pengumuman resmi (garis kotak penuh, kolom No | Kegiatan | Jadwal, tanggal lengkap
-// "25 November s.d. 09 Desember 2026"). Dipilih pengguna 2026-12-06. Harus muat di HP tanpa geser
-// ke samping: teks 12px, kolom Jadwal patah rapi di "s.d.". Penanda status dibuat ringan agar tetap
-// mirip lampiran: baris berjalan hijau muda dan baris SKD emas muda (dengan keterangan warna di bawah
-// tabel dan teks status untuk pembaca layar), tahap yang lewat diredupkan.
+// Modal jadwal layar penuh: pita batik berisi judul dan hitung mundur SKD, lalu tabel jadwal bergaya
+// tabel materi (kartu putih membulat, kepala biru tua yang menempel saat digulir, garis antarbaris saja).
+// Tetap tabel No | Kegiatan | Jadwal dengan tanggal lengkap seperti pengumuman resmi ("25 November s.d.
+// 09 Desember 2026"); gaya tiruan lampiran cetak (garis kotak penuh, teks 0,85×) diganti atas permintaan
+// pengguna 2026-12-09. Teks ukuran biasa dan ikut pengaturan ukuran teks. Status ditulis di barisnya
+// sendiri, jadi tidak perlu keterangan warna: tahap lewat bertanda centang dan diredupkan, tahap berjalan
+// berpil "Berlangsung", baris SKD emas dengan sisa hari. Harus muat di HP tanpa geser ke samping.
 import { useRef } from 'react';
 import { Ikon } from './Ikon.jsx';
 import { Dialog } from './Dialog.jsx';
 import { rentang } from '../lib/jadwal.js';
 import { KACA_TERANG } from '../lib/halaman.js';
 
-/** Garis sel tabel: kanan + bawah (kiri & atas dari tabel/kepala), supaya kepala menempel tetap bergaris. */
-const SEL = 'border-b border-r border-slate-400 px-1.5 py-1.5 align-middle sm:px-2.5 sm:py-2';
+/** Penanda nomor tahap: centang bila sudah lewat, emas untuk SKD, hijau bila berjalan, garis bila nanti. */
+function PenandaNo({ k, isSkd }) {
+  const selesai = k.status === 'selesai';
+  const warna = selesai
+    ? 'bg-slate-100 text-slate-500'
+    : isSkd
+      ? 'bg-emas-400 text-korpri-950'
+      : k.status === 'berlangsung'
+        ? 'bg-green-600 text-white'
+        : 'bg-white text-slate-600 ring-1 ring-inset ring-slate-300';
+  return (
+    <span className={`inline-grid h-[1.9em] min-w-[1.9em] place-items-center rounded-full px-1 font-display text-xs font-bold tabular-nums ${warna}`}>
+      {selesai ? <><Ikon n="cek" className="h-[1.1em] w-[1.1em]" /><span className="sr-only">{k.no}</span></> : k.no}
+    </span>
+  );
+}
 
-// Teks bagian tabel = 0,85 × ukuran biasa (dipilih pengguna 2026-12-06, agar tabel lebih ringkas
-// seperti lampiran cetak): 12px → 10,2px dan 14px → 11,9px; judul 14/15px → 11,9/12,75px.
-const T_KECIL = 'text-[length:calc(0.75rem*0.85)]';
-const T_TABEL = 'text-[length:calc(0.75rem*0.85)] sm:text-[length:calc(0.875rem*0.85)]';
-const T_JUDUL = 'text-[length:calc(0.875rem*0.85)] sm:text-[length:calc(0.9375rem*0.85)]';
+const PIL = 'inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 font-display text-xs font-bold';
 
 /** @param {{jadwal: ReturnType<import('../lib/jadwal.js').jadwalBeranda>, dialog: ReturnType<import('./Dialog.jsx').useDialog>}} p */
 export function JadwalDialog({ jadwal, dialog }) {
   const { judul, catatan, kegiatan, skd, ringkas } = jadwal;
-  const adaBerjalan = kegiatan.some((k) => k.status === 'berlangsung');
-  const adaSelesai = kegiatan.some((k) => k.status === 'selesai');
   const isi = useRef(null);
 
   function saatBuka(dlg) {
-    // Gulir ke tahap yang sedang/akan berjalan bila sudah jauh dari atas (kepala tabel menempel ±32px)
+    // Gulir ke tahap yang sedang/akan berjalan bila sudah jauh dari atas (di bawah kepala tabel yang menempel)
     const w = isi.current;
     const baris = [...dlg.querySelectorAll('tr[data-status]')];
     const idx = baris.findIndex((r) => r.dataset.status !== 'selesai');
     w.scrollTop = 0;
-    if (idx > 3) w.scrollTop = baris[idx].getBoundingClientRect().top - w.getBoundingClientRect().top - 48;
+    const kepala = dlg.querySelector('thead')?.offsetHeight || 0;
+    if (idx > 3) w.scrollTop = baris[idx].getBoundingClientRect().top - w.getBoundingClientRect().top - kepala - 12;
   }
 
   return (
@@ -70,66 +80,63 @@ export function JadwalDialog({ jadwal, dialog }) {
         </header>
 
         <div ref={isi} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-          <div className="mx-auto max-w-3xl px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-4 sm:px-6">
-            <h3 className={`mb-2 text-center font-display font-bold leading-snug text-slate-900 ${T_JUDUL}`}>
-              Jadwal Seleksi Pengadaan Calon Pegawai Negeri Sipil TA 2026
-            </h3>
-            <table className={`w-full border-separate border-spacing-0 border-l border-slate-400 bg-white text-left leading-snug text-slate-900 ${T_TABEL}`}>
-              <caption className="sr-only">{judul}</caption>
-              <thead>
-                <tr className="font-bold">
-                  <th scope="col" className={`${SEL} sticky top-0 z-10 w-8 border-t bg-slate-200 text-center sm:w-11`}>No</th>
-                  <th scope="col" className={`${SEL} sticky top-0 z-10 border-t bg-slate-200 text-center`}>Kegiatan</th>
-                  <th scope="col" className={`${SEL} sticky top-0 z-10 border-t bg-slate-200 text-center`}>Jadwal</th>
-                </tr>
-              </thead>
-              <tbody>
-                {kegiatan.map((k) => {
-                  const isSkd = skd && k.no === skd.no;
-                  const selesai = k.status === 'selesai';
-                  const berjalan = k.status === 'berlangsung';
-                  const latar = isSkd ? 'bg-emas-100' : berjalan ? 'bg-green-50' : '';
-                  return (
-                    <tr key={k.no} data-status={k.status} className={`${latar} ${selesai ? 'text-slate-500' : ''}`}>
-                      <td className={`${SEL} text-center tabular-nums`}>{k.no}</td>
-                      <td className={`${SEL} ${isSkd ? 'font-bold' : ''}`}>
-                        {k.nama}
-                        <span className="sr-only">{isSkd ? ' (pelaksanaan SKD)' : ''}{berjalan ? ' (sedang berlangsung)' : selesai ? ' (sudah lewat)' : ''}</span>
-                      </td>
-                      <td className={`${SEL} tabular-nums sm:whitespace-nowrap`}>
-                        {rentang(k.awal, k.akhir).map((p, j) => (typeof p === 'string' ? p : <span key={j} className="whitespace-nowrap">{p.utuh}</span>))}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-
-            {/* Keterangan warna baris (bagian dari tampilan, pembaca layar sudah dapat teks status di sel) */}
-            <p className={`mt-2 flex flex-wrap gap-x-4 gap-y-1 leading-snug text-slate-600 ${T_KECIL}`} aria-hidden="true">
-              {adaBerjalan && (
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 border border-slate-400 bg-green-50" /> Sedang berlangsung
-                </span>
+          <div className="mx-auto max-w-3xl px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-4 sm:px-6 sm:pt-6">
+            {/* overflow-clip (bukan hidden): sudut tetap terpotong, tetapi kepala tabel masih bisa menempel
+                pada wadah gulir di atasnya. @container (em = ukuran teks kartu): di bawah 25em (HP kecil
+                atau teks besar) kolom Jadwal pindah ke bawah nama kegiatan, supaya tidak ada yang patah per kata. */}
+            <div className="@container overflow-clip rounded-xl border border-slate-200 bg-white text-sm shadow-xs">
+              <div className="flex items-baseline justify-between gap-3 px-3 py-3 sm:px-5">
+                <h3 className="font-display font-bold leading-snug text-slate-900">Jadwal Seleksi Pengadaan Calon Pegawai Negeri Sipil TA 2026</h3>
+                <p className="shrink-0 tabular-nums text-slate-500">{kegiatan.length} tahap</p>
+              </div>
+              <table className="w-full border-collapse text-left leading-snug text-slate-800">
+                <caption className="sr-only">{judul}</caption>
+                <thead className="font-display text-white">
+                  <tr>
+                    <th scope="col" className="sticky top-0 z-10 w-px whitespace-nowrap bg-korpri-800 py-2.5 pl-3 pr-2 text-center font-bold sm:pl-5 sm:pr-3">No</th>
+                    <th scope="col" className="sticky top-0 z-10 bg-korpri-800 py-2.5 pr-3 font-bold">Kegiatan<span className="@min-[25em]:hidden"> &amp; jadwal</span></th>
+                    <th scope="col" className="sticky top-0 z-10 hidden bg-korpri-800 py-2.5 pr-3 font-bold @min-[25em]:table-cell sm:pr-5">Jadwal</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {kegiatan.map((k) => {
+                    const isSkd = skd && k.no === skd.no;
+                    const selesai = k.status === 'selesai';
+                    const berjalan = k.status === 'berlangsung';
+                    const latar = isSkd ? 'bg-emas-50' : berjalan ? 'bg-green-50' : '';
+                    const tanggal = rentang(k.awal, k.akhir).map((p, j) => (typeof p === 'string' ? p : <span key={j} className="whitespace-nowrap">{p.utuh}</span>));
+                    return (
+                      <tr key={k.no} data-status={k.status} className={`border-b border-slate-100 last:border-0 ${latar} ${selesai ? 'text-slate-500' : ''}`}>
+                        <td className="py-2.5 pl-3 pr-2 text-center align-middle sm:pl-5 sm:pr-3"><PenandaNo k={k} isSkd={isSkd} /></td>
+                        <td className="py-2.5 pr-3 align-middle">
+                          <span className={isSkd ? 'font-bold text-slate-900' : ''}>{k.nama}</span>
+                          <span className="sr-only">{selesai ? ' (sudah lewat)' : ''}</span>
+                          {/* Kartu sempit dibanding ukuran teks: kolom Jadwal disembunyikan, tanggal di sini */}
+                          <span className={`mt-0.5 block tabular-nums @min-[25em]:hidden ${selesai ? '' : 'text-slate-600'}`}>{tanggal}</span>
+                          {(berjalan || (isSkd && ringkas.angka)) && (
+                            <span className="mt-1.5 flex flex-wrap gap-1.5">
+                              {berjalan && (
+                                <span className={`${PIL} bg-green-100 text-green-800`}>
+                                  <span className="h-1.5 w-1.5 rounded-full bg-green-600" aria-hidden="true" />Berlangsung
+                                </span>
+                              )}
+                              {isSkd && !berjalan && ringkas.angka && <span className={`${PIL} bg-emas-200 text-emas-800`}>{ringkas.angka} hari lagi</span>}
+                            </span>
+                          )}
+                        </td>
+                        <td className={`hidden py-2.5 pr-3 align-middle tabular-nums @min-[25em]:table-cell sm:whitespace-nowrap sm:pr-5 ${selesai ? '' : 'text-slate-700'}`}>{tanggal}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+              {catatan && (
+                <p className="flex items-start gap-2 border-t border-slate-200 bg-slate-50 px-3 py-2.5 leading-relaxed text-slate-600 sm:px-5">
+                  <Ikon n="info" className="mt-[0.2em] h-[1.1em] w-[1.1em] shrink-0 text-korpri-700" />
+                  {catatan}
+                </p>
               )}
-              {skd && (
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 border border-slate-400 bg-emas-100" /> Pelaksanaan SKD
-                </span>
-              )}
-              {adaSelesai && (
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="font-semibold text-slate-500">Teks abu-abu</span> sudah lewat
-                </span>
-              )}
-            </p>
-
-            {catatan && (
-              <p className={`mt-4 flex items-start gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2.5 leading-relaxed text-slate-700 shadow-xs ${T_TABEL}`}>
-                <Ikon n="info" className="mt-px h-3.5 w-3.5 shrink-0 text-korpri-700" />
-                {catatan}
-              </p>
-            )}
+            </div>
           </div>
         </div>
       </div>
