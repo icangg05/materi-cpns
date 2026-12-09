@@ -9,6 +9,8 @@ import { PengelolaGulir } from '../komponen/PengelolaGulir.jsx';
 import { SaranPasang } from '../komponen/SaranPasang.jsx';
 import { TandaPantau } from '../komponen/TandaPantau.jsx';
 import { usePantauSesi } from '../lib/sesi.js';
+import { kirimTertunda } from '../lib/penyimpanan.js';
+import { useAwal } from '../data.js';
 import { useJudul, SITUS } from '../lib/halaman.js';
 
 /** Bilah tipis di atas layar selama halaman berikutnya dimuat (muncul bila lebih dari 150 ms). */
@@ -37,9 +39,27 @@ export function Kerangka() {
   );
 }
 
+/**
+ * Riwayat Mini Tryout yang belum sampai di server (selesai saat offline, atau riwayat lama yang dulu
+ * hanya disimpan di perangkat ini): dikirim saat aplikasi dibuka dan setiap kali koneksi kembali.
+ * Tidak saat mode pantau (hanya untuk melihat).
+ */
+function useKirimRiwayat() {
+  const { pengguna } = useAwal();
+  const akun = pengguna.pantau ? '' : pengguna.nama;
+  useEffect(() => {
+    if (!akun) return;
+    const kirim = () => kirimTertunda(akun);
+    kirim();
+    addEventListener('online', kirim);
+    return () => removeEventListener('online', kirim);
+  }, [akun]);
+}
+
 /** Halaman yang butuh masuk: data awal sudah dimuat (loader muatAwal), sesi dipantau. */
 export function Akar() {
   usePantauSesi();
+  useKirimRiwayat();
   return (
     <>
       <Outlet />

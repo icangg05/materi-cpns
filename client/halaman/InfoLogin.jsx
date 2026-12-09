@@ -258,7 +258,7 @@ export default function InfoLogin() {
           {!tersedia && (
             <p className="mt-6 flex max-w-xl items-start gap-2 rounded-xl bg-amber-300/15 px-4 py-3 text-sm text-amber-100 ring-1 ring-amber-200/35">
               <Ikon n="penting" className="mt-0.5 h-4 w-4 shrink-0" />
-              <span>Riwayat belum tercatat karena penyimpanan (Upstash Redis) belum disambungkan ke situs.</span>
+              <span>Riwayat belum tercatat karena database (Neon) belum disambungkan ke situs.</span>
             </p>
           )}
           {/* Grid baris per baris: tinggi panel hampir sama karena riwayat login ada di modal */}

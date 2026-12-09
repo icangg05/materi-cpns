@@ -11,14 +11,17 @@
     "dev": "concurrently -k -n css,js,server -c yellow,magenta,cyan \"npm:dev:css\" \"npm:dev:js\" \"npm:dev:server\"",
     "dev:css": "tailwindcss -i src/css/app.css -o public/assets/css/app.css --watch",
     "dev:js": "vite build --watch --mode development",
-    "dev:server": "node --watch server/index.js",
+    "dev:server": "node --env-file-if-exists=.env --watch server/index.js",
     "build": "npm run build:css && npm run build:js",
     "build:css": "tailwindcss -i src/css/app.css -o public/assets/css/app.css --minify",
     "build:js": "vite build",
-    "start": "NODE_ENV=production node server/index.js",
-    "sandi": "node scripts/atur-sandi.js"
+    "start": "NODE_ENV=production node --env-file-if-exists=.env server/index.js",
+    "sandi": "node --env-file-if-exists=.env scripts/atur-sandi.js",
+    "db:siapkan": "node --env-file-if-exists=.env scripts/siapkan-db.js",
+    "db:pindah": "node --env-file-if-exists=.env scripts/pindah-ke-neon.js"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "eta": "^4.6.1",
     "express": "^5.3.0",
     "helmet": "^8.3.0",

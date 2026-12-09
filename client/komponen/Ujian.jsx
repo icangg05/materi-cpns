@@ -9,7 +9,6 @@ import { Ikon } from './Ikon.jsx';
 import { Blok } from './Blok.jsx';
 import { Rangkai } from './Label.jsx';
 import { html } from '../lib/teks.js';
-import { useAwal } from '../data.js';
 import { bacaRiwayatLatihan } from '../lib/penyimpanan.js';
 import { url, namaPoin, totalSoal } from '../../shared/materi.js';
 import { rentangDurasi, ambangLatihan, statusAmbang, sidikSoal, cocokkanJawaban } from '../../shared/latihan.js';
@@ -59,18 +58,17 @@ function SkorTerakhir({ subtes, hasil }) {
 
 /**
  * Daftar latihan satu subtes (Latihan 1, 2, ...): nomor, jumlah soal, pilihan durasi, dan skor terakhir
- * bila sudah dikerjakan (pengerjaan terbaru di riwayat perangkat ini). Dipakai halaman Mini Tryout
+ * bila sudah dikerjakan (pengerjaan terbaru di riwayat akun ini). Dipakai halaman Mini Tryout
  * (/tryout) dan daftar per subtes.
  * @param {object} p
  * @param {Array<{no: number, judul: string, nSoal: number}>} p.daftar dari /data/awal (`latihan[idSubtes]`)
  */
 export function DaftarLatihanSubtes({ subtes, daftar, label }) {
-  const { pengguna } = useAwal();
   const durasi = rentangDurasi(subtes.waktu);
   return (
     <ul role="list" aria-label={label} className="divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
       {daftar.map((l) => {
-        const hasil = bacaRiwayatLatihan(pengguna.nama, subtes.id, l.no)[0];
+        const hasil = bacaRiwayatLatihan(subtes.id, l.no)[0];
         return (
           <li key={l.no}>
             <Link to={url.latihanNo(subtes.id, l.no)} className="group flex items-center gap-3.5 px-4 py-3.5 transition hover:bg-slate-50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-korpri-400 sm:gap-4 sm:px-5 sm:py-4">
@@ -94,9 +92,9 @@ export function DaftarLatihanSubtes({ subtes, daftar, label }) {
  * dan `ragu` menurut urutan soal sekarang, jadi hasil dan pembahasannya bisa dibuka. Entri tidak utuh
  * (soalnya sudah diubah sejak dikerjakan) hanya berlaku ringkasannya: waktu, skor, lama pengerjaan.
  */
-export function riwayatCocok(akun, subtes, latihan) {
+export function riwayatCocok(subtes, latihan) {
   const sidik = latihan.soal.map(sidikSoal);
-  return bacaRiwayatLatihan(akun, subtes.id, latihan.no).map((r) => {
+  return bacaRiwayatLatihan(subtes.id, latihan.no).map((r) => {
     const cocok = cocokkanJawaban(r, sidik);
     return cocok ? { ...r, ...cocok, utuh: true } : { ...r, utuh: false };
   });

@@ -1,6 +1,7 @@
 // Masuk dengan nama + kata sandi, dicek di server.
 //
-// Kata sandi tidak disimpan. server/pengguna.json hanya berisi `salt` dan `kunci` per pengguna:
+// Kata sandi tidak disimpan. Tabel `pengguna` (database Neon, server/db.js) hanya berisi `salt` dan
+// `kunci` per pengguna, dikelola dengan npm run sandi:
 //   token = scrypt(sandi, salt)     (32 byte, lambat dihitung: tahan tebak-tebakan)
 //   kunci = sha256(token)
 // Saat masuk berhasil, token disimpan di cookie httpOnly (tidak bisa dibaca JavaScript halaman).
@@ -11,10 +12,9 @@
 // sama dengan sesi aktif akun itu (server/sesi.js). Masuk di perangkat lain menimpa sesi aktif, jadi
 // perangkat sebelumnya keluar.
 import crypto from 'node:crypto';
-import fs from 'node:fs';
-import path from 'node:path';
 import { promisify } from 'node:util';
-import { ROOT, PROD, HTTPS } from './config.js';
+import { PROD, HTTPS } from './config.js';
+import { sql } from './db.js';
 import * as sesi from './sesi.js';
 
 const scrypt = promisify(crypto.scrypt);
@@ -31,19 +31,38 @@ export const DURASI_SESI_MS = 12 * 60 * 60 * 1000;
 const MAKS_PERCOBAAN = 3;
 export const DURASI_KUNCI_MS = 60 * 1000;
 
-export const FILE_PENGGUNA = path.join(ROOT, 'server', 'pengguna.json');
-
 // ---------- Daftar pengguna ----------
-let cache = null; // { mtime, data }
-function daftar() {
-  if (PROD && cache) return cache.data;
-  const mtime = fs.statSync(FILE_PENGGUNA).mtimeMs;
-  if (!cache || cache.mtime !== mtime) cache = { mtime, data: JSON.parse(fs.readFileSync(FILE_PENGGUNA, 'utf8')) };
-  return cache.data;
-}
+// Tiap permintaan butuh `kunci` akun untuk memeriksa cookie, jadi daftarnya diingat sebentar per
+// instance (CACHE_PENGGUNA_MS) daripada satu query per permintaan. Kata sandi yang diganti berlaku
+// paling lama selama itu; npm run sandi juga mengosongkan sesi aktif akun itu, jadi perangkat lama
+// sudah keluar lebih dulu (cache sid di server/sesi.js hanya 10 detik).
+const CACHE_PENGGUNA_MS = PROD ? 60 * 1000 : 5 * 1000;
+let cache = { sampai: 0, data: null, janji: null };
 
 export const normalNama = (nama) => String(nama || '').trim().toLowerCase();
 const namaTampil = (id) => id.charAt(0).toUpperCase() + id.slice(1);
+
+/** Semua akun: Map id → {id, nama, salt, kunci, pemantau}, urut menurut kapan dibuat. */
+async function daftar() {
+  if (cache.data && Date.now() < cache.sampai) return cache.data;
+  cache.janji ??= (async () => {
+    try {
+      const baris = await sql`select id, nama, salt, kunci, pemantau from pengguna order by dibuat, id`;
+      const data = new Map(baris.map((u) => [u.id, { ...u, nama: u.nama || namaTampil(u.id) }]));
+      cache = { sampai: Date.now() + CACHE_PENGGUNA_MS, data, janji: null };
+      return data;
+    } catch (err) {
+      cache.janji = null;
+      // Database sedang bermasalah: pakai daftar terakhir yang diketahui bila ada
+      if (cache.data) {
+        console.error('[auth] Gagal membaca pengguna, memakai cache lama:', err.message);
+        return cache.data;
+      }
+      throw err;
+    }
+  })();
+  return cache.janji;
+}
 
 // ---------- Kriptografi ----------
 export async function turunkan(sandi, salt) {
@@ -65,7 +84,7 @@ const SALT_CADANGAN = crypto.randomBytes(16).toString('base64url');
 /** @returns {Promise<null | {id: string, token: string}>} */
 export async function periksaSandi(nama, sandi) {
   const id = normalNama(nama);
-  const u = Object.hasOwn(daftar(), id) ? daftar()[id] : null;
+  const u = (await daftar()).get(id) || null;
   const token = await turunkan(String(sandi).slice(0, MAKS_SANDI), u?.salt ?? SALT_CADANGAN);
   if (!u || !samaHex(sidik(token), u.kunci)) return null;
   return { id, token: token.toString('base64url') };
@@ -112,18 +131,18 @@ function bacaKuki(header = '') {
 }
 
 /** Isi cookie yang token & kedaluwarsanya valid (sesi aktif belum dicek), atau null. */
-function uraiKuki(req) {
+async function uraiKuki(req) {
   const nilai = bacaKuki(req.headers.cookie)[NAMA_KUKI];
   if (!nilai) return null;
   // Format lama (tanpa sid) tidak diterima lagi: masuk ulang sekali
   const [id, expTeks, ingatTeks, sid, token, ...sisa] = nilai.split('.');
   if (!id || !token || sisa.length || (ingatTeks !== '0' && ingatTeks !== '1') || !/^[\w-]{22}$/.test(sid || '')) return null;
-  const u = Object.hasOwn(daftar(), id) ? daftar()[id] : null;
-  if (!u) return null;
-  if (!samaHex(sidik(Buffer.from(token, 'base64url')), u.kunci)) return null;
   const exp = Number(expTeks) || 0;
   if (!exp || Date.now() > exp) return null;
-  return { id, nama: u.nama || namaTampil(id), ingat: ingatTeks === '1', sampai: exp, sid };
+  const u = (await daftar()).get(id);
+  if (!u) return null;
+  if (!samaHex(sidik(Buffer.from(token, 'base64url')), u.kunci)) return null;
+  return { id, nama: u.nama, ingat: ingatTeks === '1', sampai: exp, sid, pemantau: u.pemantau };
 }
 
 // ---------- Mode pantau ----------
@@ -132,18 +151,15 @@ function uraiKuki(req) {
 // pemantau dan hanya dihormati bila sesi utama perangkat itu sah milik akun pemantau. Mode ini hanya
 // untuk melihat (aplikasi mematikan pengerjaan soal), ditandai watermark di layar, dan tercatat
 // terbuka di /info-login: aktivitas pemantau "Login sebagai …" dan catatan di panel akun yang dipantau.
-/** Akun yang boleh memakai mode pantau (id di pengguna.json). */
-export const PEMANTAU = new Set(['icang']);
+// Akun pemantau = kolom pengguna.pemantau (npm run sandi -- <nama> --pemantau).
 export const NAMA_KUKI_PANTAU = HTTPS ? '__Host-pantau' : 'pantau';
 /** Cookie sesi browser: mode pantau berakhir sendiri saat browser ditutup. */
 export const opsiKukiPantau = { httpOnly: true, secure: HTTPS, sameSite: 'lax', path: '/' };
 
 /** Akun yang bisa dipantau pengguna ini: [{id, nama}], kosong bila bukan pemantau. */
-export function targetPantau(p) {
-  if (!p || !PEMANTAU.has(p.id)) return [];
-  return Object.entries(daftar())
-    .filter(([id]) => id !== p.id)
-    .map(([id, u]) => ({ id, nama: u.nama || namaTampil(id) }));
+export async function targetPantau(p) {
+  if (!p?.pemantau) return [];
+  return [...(await daftar()).values()].filter((u) => u.id !== p.id).map((u) => ({ id: u.id, nama: u.nama }));
 }
 
 /**
@@ -153,10 +169,10 @@ export function targetPantau(p) {
  * @returns {Promise<{pengguna: null | {id, nama, ingat, sampai, sid, pantau?: {id, nama}}}>}
  */
 export async function cekSesi(req) {
-  const p = uraiKuki(req);
+  const p = await uraiKuki(req);
   if (!p || (await sesi.periksa(p.id, p.sid)) !== 'ok') return { pengguna: null };
   const pilihan = bacaKuki(req.headers.cookie)[NAMA_KUKI_PANTAU];
-  const pantau = pilihan ? targetPantau(p).find((t) => t.id === pilihan) : null;
+  const pantau = pilihan ? (await targetPantau(p)).find((t) => t.id === pilihan) : null;
   return { pengguna: pantau ? { ...p, pantau } : p };
 }
 
@@ -175,19 +191,16 @@ export async function catatAkses(p, hal) {
 /** Keluar: sesi aktif akun ini dihapus bila memang milik perangkat ini. */
 export const akhiriSesi = (p) => sesi.akhiri(p.id, p.sid);
 
-/** Riwayat masuk semua akun di pengguna.json (untuk /info-login). Galat per akun tidak menggagalkan yang lain. */
+/** Riwayat masuk semua akun (untuk /info-login), urut menurut kapan akun dibuat. */
 export async function riwayatSemua() {
-  return Promise.all(
-    Object.entries(daftar()).map(async ([id, u]) => {
-      const nama = u.nama || namaTampil(id);
-      try {
-        return { id, nama, ...(await sesi.riwayatMasuk(id)) };
-      } catch (err) {
-        console.error(`[sesi] Gagal membaca riwayat ${id}:`, err.message);
-        return { id, nama, aktif: false, masuk: [], akses: null, galat: true };
-      }
-    }),
-  );
+  const akun = [...(await daftar()).values()];
+  try {
+    const riwayat = await sesi.riwayatMasukSemua(akun.map((u) => u.id));
+    return akun.map((u) => ({ id: u.id, nama: u.nama, ...riwayat.get(u.id) }));
+  } catch (err) {
+    console.error('[sesi] Gagal membaca riwayat masuk:', err.message);
+    return akun.map((u) => ({ id: u.id, nama: u.nama, aktif: false, masuk: [], akses: null, dipantau: null, galat: true }));
+  }
 }
 
 // ---------- Batas percobaan (per alamat IP) ----------

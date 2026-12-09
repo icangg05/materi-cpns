@@ -1,12 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
+  "regions": ["sin1"],
   "buildCommand": "npm run build",
   "outputDirectory": "public",
   "rewrites": [{ "source": "/(.*)", "destination": "/api" }],
   "functions": {
     "api/index.js": {
-      "includeFiles": "{views/**,materi/*.json,materi/latihan/*.json,materi/gambar/**,materi/dokumen/**,server/pengguna.json}"
+      "includeFiles": "{views/**,materi/*.json,materi/latihan/*.json,materi/gambar/**,materi/dokumen/**}"
     }
   },
   "headers": [

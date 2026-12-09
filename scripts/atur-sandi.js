@@ -1,32 +1,35 @@
 #!/usr/bin/env node
-// Menambah pengguna atau mengganti kata sandinya di server/pengguna.json.
+// Menambah pengguna atau mengganti kata sandinya di database (tabel pengguna, server/skema.sql).
 //
-//   npm run sandi -- <nama>            → kata sandi acak dibuat dan ditampilkan sekali
-//   npm run sandi -- <nama> --tanya    → ketik kata sandi sendiri (tidak tampil di layar)
-//   npm run sandi -- <nama> --hapus    → hapus pengguna
+//   npm run sandi -- <nama>               → kata sandi acak dibuat dan ditampilkan sekali
+//   npm run sandi -- <nama> --tanya       → ketik kata sandi sendiri (tidak tampil di layar)
+//   npm run sandi -- <nama> --pemantau    → sekaligus jadikan akun pemantau (bisa memakai mode pantau)
+//   npm run sandi -- <nama> --bukan-pemantau
+//   npm run sandi -- <nama> --hapus       → hapus pengguna beserta riwayatnya
 //
-// Setelah itu commit & push server/pengguna.json. Mengganti kata sandi mengeluarkan semua perangkat
-// yang masih masuk dengan sandi lama. File ini hanya berisi salt + sidik (bukan kata sandi), tetapi
-// pakai kata sandi yang panjang/acak karena repo bisa saja terbaca orang lain.
+// Butuh DATABASE_URL: di lokal dibaca dari .env (branch Neon `dev`). Untuk akun di situs live, jalankan
+// dengan URL branch produksi yang ditempel sementara di terminal, mis.
+//   DATABASE_URL='postgres://…' node scripts/atur-sandi.js <nama>
+// Mengganti kata sandi mengosongkan sesi aktif akun itu, jadi perangkat yang masih masuk dengan sandi
+// lama langsung keluar. Database hanya berisi salt + sidik (bukan kata sandi).
 import crypto from 'node:crypto';
-import fs from 'node:fs';
 import readline from 'node:readline';
-import { FILE_PENGGUNA, turunkan, sidik, normalNama } from '../server/auth.js';
+import { turunkan, sidik, normalNama } from '../server/auth.js';
+import { sql } from '../server/db.js';
+import { siapkanSkema } from '../server/skema.js';
 
 const [namaArg, ...opsi] = process.argv.slice(2);
 const id = normalNama(namaArg);
 if (!/^[a-z0-9-]{2,32}$/.test(id)) {
-  console.error('Pakai: npm run sandi -- <nama> [--tanya | --hapus]\nNama: 2–32 huruf kecil, angka, atau tanda hubung.');
+  console.error('Pakai: npm run sandi -- <nama> [--tanya | --pemantau | --bukan-pemantau | --hapus]\nNama: 2–32 huruf kecil, angka, atau tanda hubung.');
   process.exit(1);
 }
 
-const pengguna = fs.existsSync(FILE_PENGGUNA) ? JSON.parse(fs.readFileSync(FILE_PENGGUNA, 'utf8')) : {};
-const simpan = () => fs.writeFileSync(FILE_PENGGUNA, `${JSON.stringify(pengguna, null, 2)}\n`);
+await siapkanSkema();
 
 if (opsi.includes('--hapus')) {
-  delete pengguna[id];
-  simpan();
-  console.log(`Pengguna "${id}" dihapus.`);
+  const hapus = await sql`delete from pengguna where id = ${id} returning id`;
+  console.log(hapus.length ? `Pengguna "${id}" dihapus.` : `Pengguna "${id}" tidak ada.`);
   process.exit(0);
 }
 
@@ -66,10 +69,14 @@ if (opsi.includes('--tanya')) {
 }
 
 const salt = crypto.randomBytes(16).toString('base64url');
-const token = await turunkan(sandi, salt);
-const nama = pengguna[id]?.nama || id.charAt(0).toUpperCase() + id.slice(1);
-pengguna[id] = { nama, salt, kunci: sidik(token) };
-simpan();
+const kunci = sidik(await turunkan(sandi, salt));
+const nama = id.charAt(0).toUpperCase() + id.slice(1);
+// Peran pemantau hanya berubah bila diminta; akun baru bukan pemantau
+const pemantau = opsi.includes('--pemantau') ? true : opsi.includes('--bukan-pemantau') ? false : null;
+await sql`insert into pengguna (id, nama, salt, kunci, pemantau)
+          values (${id}, ${nama}, ${salt}, ${kunci}, ${pemantau ?? false})
+          on conflict (id) do update set salt = excluded.salt, kunci = excluded.kunci,
+            pemantau = coalesce(${pemantau}, pengguna.pemantau), sid_aktif = null, sid_sampai = null`;
 
-console.log(`Kata sandi "${id}" disimpan di server/pengguna.json.`);
+console.log(`Kata sandi "${id}" disimpan di database.${pemantau === true ? ' Akun ini pemantau.' : pemantau === false ? ' Akun ini bukan pemantau.' : ''}`);
 if (!opsi.includes('--tanya')) console.log(`Kata sandi: ${sandi}   (catat sekarang, tidak ditampilkan lagi)`);

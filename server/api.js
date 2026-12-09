@@ -2,6 +2,7 @@
 // Halaman materi dirender di browser; server hanya menyiapkan data dan menjaga sesi.
 import * as data from './data.js';
 import * as auth from './auth.js';
+import * as riwayat from './riwayat.js';
 import { tersedia as riwayatTersedia } from './sesi.js';
 import { render } from './views.js';
 import { SITUS } from './config.js';
@@ -47,10 +48,11 @@ function daftarLatihan(id) {
 
 /**
  * GET /data/awal: semua yang dibutuhkan sebelum halaman pertama tampil: pengguna, kisi-kisi,
- * kerangka materi tiap subtes (tanpa isi), daftar latihan berwaktu, dan jadwal. Satu file materi
- * yang rusak tidak menjatuhkan aplikasi: subtes itu ditandai `gagal` dan tampil tanpa daftar isi.
+ * kerangka materi tiap subtes (tanpa isi), daftar latihan berwaktu, jadwal, dan riwayat Mini Tryout
+ * akun yang tampil (mode pantau: akun yang dipantau). Satu file materi yang rusak tidak menjatuhkan
+ * aplikasi: subtes itu ditandai `gagal` dan tampil tanpa daftar isi.
  */
-export function awal(req, res) {
+export async function awal(req, res) {
   const kisi = data.kisiKisi();
   const materi = {};
   const latihan = {};
@@ -71,6 +73,14 @@ export function awal(req, res) {
     console.error(e);
   }
   const p = res.locals.pengguna;
+  const [bisaPantau, riwayatAkun] = await Promise.all([
+    auth.targetPantau(p),
+    // Database bermasalah: aplikasi tetap terbuka, riwayat Mini Tryout saja yang kosong sementara
+    riwayat.bacaRiwayat(p.pantau ? p.pantau.id : p.id).catch((err) => {
+      console.error('[awal] Gagal membaca riwayat Mini Tryout:', err.message);
+      return null;
+    }),
+  ]);
   res.json({
     // Mode pantau: aplikasi tampil sebagai akun yang dipantau (`nama`), hanya untuk melihat.
     // `pantau.oleh` = akun pemantau; `bisaPantau` = akun yang bisa dipilih di menu (hanya pemantau).
@@ -78,7 +88,7 @@ export function awal(req, res) {
       nama: p.pantau ? p.pantau.nama : p.nama,
       ingat: p.ingat,
       pantau: p.pantau ? { oleh: p.nama } : null,
-      bisaPantau: auth.targetPantau(p).map((t) => ({ ...t, aktif: t.id === p.pantau?.id })),
+      bisaPantau: bisaPantau.map((t) => ({ ...t, aktif: t.id === p.pantau?.id })),
     },
     kisi: {
       judul: kisi.judul,
@@ -93,7 +103,23 @@ export function awal(req, res) {
     materi,
     latihan,
     jadwal,
+    riwayat: riwayatAkun,
   });
+}
+
+/**
+ * POST /data/riwayat ({entri: [{subtes, no, id, selesai, …}]}): simpan pengerjaan Mini Tryout yang
+ * selesai, termasuk riwayat lama dari perangkat. Entri tidak sah dilewati. Menjawab seluruh riwayat
+ * akun ini setelah disimpan. Ditolak saat mode pantau (hanya untuk melihat).
+ */
+export async function simpanRiwayat(req, res, isi) {
+  const p = res.locals.pengguna;
+  if (p.pantau) return res.status(403).json({ pesan: 'Mode pantau hanya untuk melihat.' });
+  const masuk = Array.isArray(isi?.entri) ? isi.entri : null;
+  if (!masuk || masuk.length > riwayat.MAKS_KIRIM) return res.status(400).json({ pesan: 'Isi riwayat tidak sah.' });
+  const entri = masuk.map(riwayat.rapikan).filter(Boolean);
+  await riwayat.simpanRiwayat(p.id, entri);
+  res.json({ ok: true, disimpan: entri.length, riwayat: await riwayat.bacaRiwayat(p.id) });
 }
 
 /** GET /data/subbab/:id/:bab/:sub: isi lengkap satu subbab (konten, soal, referensi). */

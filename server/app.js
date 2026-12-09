@@ -96,19 +96,36 @@ function asalSama(req, res, next) {
   next();
 }
 
+/** Isi mentah permintaan (maks. `batas` byte). */
+async function bacaIsi(req, batas) {
+  const potongan = [];
+  let ukuran = 0;
+  for await (const p of req) {
+    ukuran += p.length;
+    if (ukuran > batas) throw Object.assign(new Error('Isi permintaan terlalu besar.'), { status: 413 });
+    potongan.push(p);
+  }
+  return Buffer.concat(potongan).toString('utf8');
+}
+
 /** Isi form (application/x-www-form-urlencoded). Vercel kadang sudah mengurainya ke req.body. */
 async function bacaForm(req) {
   const b = req.body;
   if (b && typeof b === 'object' && !Buffer.isBuffer(b)) return b;
   if (typeof b === 'string' || Buffer.isBuffer(b)) return Object.fromEntries(new URLSearchParams(String(b)));
-  const potongan = [];
-  let ukuran = 0;
-  for await (const p of req) {
-    ukuran += p.length;
-    if (ukuran > 8192) throw Object.assign(new Error('Isi form terlalu besar.'), { status: 413 });
-    potongan.push(p);
+  return Object.fromEntries(new URLSearchParams(await bacaIsi(req, 8192)));
+}
+
+/** Isi JSON (maks. `batas` byte), atau null bila bukan JSON yang sah. */
+async function bacaJson(req, batas) {
+  const b = req.body;
+  if (b && typeof b === 'object' && !Buffer.isBuffer(b)) return b;
+  try {
+    return JSON.parse(typeof b === 'string' || Buffer.isBuffer(b) ? String(b) : await bacaIsi(req, batas));
+  } catch (err) {
+    if (err.status) throw err;
+    return null;
   }
-  return Object.fromEntries(new URLSearchParams(Buffer.concat(potongan).toString('utf8')));
 }
 
 function halamanMasuk(res, { status = 200, ...isi } = {}) {
@@ -148,7 +165,14 @@ app.post('/masuk', asalSama, async (req, res) => {
     return halamanMasuk(res, { ...isi, status: 400, pesan: { jenis: 'error', teks: 'Nama pengguna dan kata sandi wajib diisi.' } });
   }
 
-  const hasil = await auth.periksaSandi(nama, sandi);
+  const gangguan = () => halamanMasuk(res, { ...isi, status: 503, pesan: { jenis: 'error', teks: 'Server sedang bermasalah, jadi belum bisa masuk. Coba lagi sebentar lagi.' } });
+  let hasil;
+  try {
+    hasil = await auth.periksaSandi(nama, sandi);
+  } catch (err) {
+    console.error('[masuk] Gagal membaca akun:', err.message);
+    return gangguan();
+  }
   if (!hasil) {
     const g = auth.catatGagal(req.ip);
     if (g.sampai) return halamanMasuk(res, { ...isi, status: 429, sampai: g.sampai });
@@ -160,7 +184,14 @@ app.post('/masuk', asalSama, async (req, res) => {
   }
 
   auth.bersihkanGagal(req.ip);
-  const { nilai, opsi } = await auth.mulaiSesi(hasil.id, hasil.token, ingat, kenali(req));
+  let sesiBaru;
+  try {
+    sesiBaru = await auth.mulaiSesi(hasil.id, hasil.token, ingat, kenali(req));
+  } catch (err) {
+    console.error('[masuk] Gagal menyimpan sesi:', err.message);
+    return gangguan();
+  }
+  const { nilai, opsi } = sesiBaru;
   res.cookie(auth.NAMA_KUKI, nilai, opsi);
   res.clearCookie(auth.NAMA_KUKI_PANTAU, auth.opsiKukiPantau);
   res.redirect(303, lanjut);
@@ -216,7 +247,7 @@ app.use(async (req, res, next) => {
 // Lewat form biasa seperti Keluar: server memasang/menghapus cookie lalu aplikasi dimuat ulang.
 app.post('/pantau', asalSama, async (req, res) => {
   const form = await bacaForm(req);
-  const target = auth.targetPantau(res.locals.pengguna).find((t) => t.id === String(form.sebagai || ''));
+  const target = (await auth.targetPantau(res.locals.pengguna)).find((t) => t.id === String(form.sebagai || ''));
   if (!target) return res.status(403).send('Mode pantau tidak tersedia untuk akun ini.');
   res.cookie(auth.NAMA_KUKI_PANTAU, target.id, auth.opsiKukiPantau);
   res.redirect(303, '/');
@@ -231,6 +262,8 @@ app.get('/data/awal', api.awal);
 app.get('/data/subbab/:id/:bab/:sub', api.subbab);
 app.get('/data/referensi/:id', api.referensi);
 app.get('/data/latihan/:id/:no', api.latihan);
+// Riwayat Mini Tryout: pengerjaan yang selesai dan riwayat lama dari perangkat (maks. 2 MB)
+app.post('/data/riwayat', asalSama, async (req, res) => api.simpanRiwayat(req, res, await bacaJson(req, 2 * 1024 * 1024)));
 app.use('/data', (req, res) => res.status(404).json({ pesan: 'Data tidak ditemukan.' }));
 
 // ---------- Halaman (kerangka SPA; isinya dirender client/main.jsx) ----------

@@ -11,12 +11,14 @@
 //    (tombol Kembali, tautan) meminta konfirmasi, karena jawaban yang sedang dikerjakan tidak disimpan.
 // 3. Hasil (?hasil=<id>): total skor (hijau bila mencapai ambang batas subtes, merah bila di bawahnya),
 //    jumlah benar/salah/tidak dijawab, rincian per poin kisi-kisi, tautan pembahasan.
-// Tiap pengerjaan yang selesai masuk riwayat di perangkat ini (lib/penyimpanan.js, 5 terakhir per
+// Tiap pengerjaan yang selesai masuk riwayat akun (lib/penyimpanan.js → server, 5 terakhir per
 // latihan). Halaman persiapan menampilkan riwayat itu; tiap entri membuka hasilnya (?hasil=<id>) dan
-// pembahasannya, jadi keduanya tetap ada setelah halaman dimuat ulang atau aplikasi ditutup. Entri
+// pembahasannya, jadi keduanya tetap ada setelah halaman dimuat ulang, aplikasi ditutup, atau di
+// perangkat lain. Entri
 // yang soalnya sudah diubah sejak dikerjakan hanya menampilkan ringkasannya (riwayatCocok di Ujian.jsx).
 // Mode pantau (lib/pantau.js): "Mulai latihan" dan "Ulangi latihan" dimatikan, jadi ujian tidak bisa
-// dimulai dan tidak ada riwayat yang ditulis; hasil dan pembahasan yang sudah ada tetap bisa dilihat.
+// dimulai dan tidak ada riwayat yang ditulis; riwayat akun yang dipantau, beserta hasil dan
+// pembahasannya, tetap bisa dilihat.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useBlocker, useLoaderData, useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
 import { Ikon } from '../komponen/Ikon.jsx';
@@ -160,6 +162,8 @@ function Pewaktu({ batas, onHabis }) {
  *   grid kartu lewat `contents`).
  */
 function Riwayat({ subtes, latihan, riwayat }) {
+  const pantau = usePantau();
+  const { pengguna } = useAwal();
   const aksi = '@min-[32em]:col-start-4 @min-[32em]:row-span-2 @min-[32em]:row-start-1 @min-[32em]:self-center @min-[32em]:justify-self-end';
   return (
     <section className="mt-6" aria-labelledby="judul-riwayat">
@@ -226,7 +230,7 @@ function Riwayat({ subtes, latihan, riwayat }) {
         })}
       </ol>
       <p className="mt-2 max-w-baca text-sm text-slate-600">
-        Tersimpan di perangkat ini, paling banyak {MAKS_RIWAYAT} pengerjaan terakhir.
+        {pantau ? `Riwayat akun ${pengguna.nama}` : 'Tersimpan di akunmu'}, paling banyak {MAKS_RIWAYAT} pengerjaan terakhir.
         {riwayat.some((r) => !r.utuh) && ' Soal latihan ini sudah diperbarui sejak pengerjaan bertanda "Soal versi lama", jadi rincian dan pembahasannya tidak bisa dibuka lagi.'}
       </p>
     </section>
@@ -312,7 +316,7 @@ function Sesi({ subtes, latihan }) {
     return p.length ? p : [Math.max(1, n)];
   }, [subtes.waktu, n]);
 
-  const [riwayat, setRiwayat] = useState(() => riwayatCocok(pengguna.nama, subtes, latihan));
+  const [riwayat, setRiwayat] = useState(() => riwayatCocok(subtes, latihan));
   const [ujian, setUjian] = useState(false);
   // Pengerjaan yang baru selesai: hasilnya tampil saat itu juga, tanpa menunggu alamatnya (?hasil=<id>)
   // menyusul. Begitu alamat berganti (ke mana pun), alamatlah yang menentukan lagi.
@@ -407,7 +411,7 @@ function Sesi({ subtes, latihan }) {
     const pakai = habis ? total : Math.min(total, Math.max(0, Math.round((saat - waktu.current.mulai) / 1000)));
     const rekap = rekapHasil(soal, j);
     const idEntri = tambahRiwayatLatihan(pengguna.nama, subtes.id, latihan.no, { durasi, pakai, habis, skor: rekap.skor, maks: rekap.maks, sidik: soal.map(sidikSoal), jawab: j, ragu: r });
-    setRiwayat(riwayatCocok(pengguna.nama, subtes, latihan));
+    setRiwayat(riwayatCocok(subtes, latihan));
     setIdBaru(idEntri);
     setUjian(false);
     // Alamat hasil: menggantikan entri dialog konfirmasi bila masih terbuka; bila tidak (waktu habis),

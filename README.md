@@ -6,10 +6,13 @@ Stack: aplikasi satu halaman (SPA) **React 19** + **React Router 8** (di-build d
 
 ## Menjalankan
 
-Perlu Node.js 22 atau lebih baru.
+Perlu Node.js 22 atau lebih baru, dan database Neon (lihat [Database (Neon)](#database-neon)): di lokal pakai branch `dev`, jangan branch produksi.
 
 ```bash
 npm install
+echo "DATABASE_URL='<url branch Neon dev>'" > .env   # sekali; .env tidak di-commit
+npm run db:siapkan # buat tabel (aman diulang)
+npm run sandi -- icang --pemantau                     # akun untuk mencoba di lokal
 npm run dev        # Tailwind (watch) + Vite (watch) + server (restart otomatis), buka http://localhost:3000
 ```
 
@@ -22,43 +25,72 @@ Perintah lain:
 | `npm run build:js` | `client/` → `public/assets/spa/app.js` (Vite) |
 | `npm start` | Jalankan mode produksi (jalankan `npm run build` dulu) |
 | `npm run sandi -- <nama>` | Tambah pengguna / ganti kata sandi (lihat di bawah) |
+| `npm run db:siapkan` | Buat tabel database yang belum ada (`server/skema.sql`) |
+| `npm run db:pindah` | Sekali jalan: pindahkan data lama (Redis & `pengguna.json`) ke Neon |
+
+Semua perintah di atas yang menyentuh database membaca `DATABASE_URL` dari `.env` (`node --env-file-if-exists`).
 
 `public/assets/css/app.css` dan `public/assets/spa/` adalah hasil build, jadi tidak di-commit. Saat `npm run dev`, perubahan di `client/` dibuild ulang otomatis (tanpa minify, dengan sourcemap); muat ulang halaman untuk melihatnya. Port bisa diganti dengan `PORT=4000 npm run dev`.
 
 ## Akses masuk
 
-Masuk memakai nama pengguna + kata sandi yang diperiksa di server. Data pengguna ada di `server/pengguna.json`. Isinya hanya salt dan sidik kunci (scrypt + SHA-256), bukan kata sandi, sehingga aman berada di repo.
+Masuk memakai nama pengguna + kata sandi yang diperiksa di server. Data pengguna ada di tabel `pengguna` (database Neon). Isinya hanya salt dan sidik kunci (scrypt + SHA-256), bukan kata sandi.
 
 ```bash
-npm run sandi -- icang            # buat kata sandi acak baru (ditampilkan sekali), atau tambah pengguna baru
-npm run sandi -- icang --tanya    # ketik kata sandi sendiri (minimal 10 karakter)
-npm run sandi -- icang --hapus    # hapus pengguna
+npm run sandi -- icang                   # buat kata sandi acak baru (ditampilkan sekali), atau tambah pengguna baru
+npm run sandi -- icang --tanya           # ketik kata sandi sendiri (minimal 10 karakter)
+npm run sandi -- icang --pemantau        # sekaligus jadikan akun pemantau (--bukan-pemantau untuk mencabut)
+npm run sandi -- icang --hapus           # hapus pengguna beserta riwayatnya
 ```
 
-Setelah mengubah `pengguna.json`, commit dan push supaya berlaku di situs live. Mengganti kata sandi otomatis mengeluarkan sesi lama pengguna itu di semua perangkat.
+`npm run sandi` menulis ke database di `DATABASE_URL`, jadi di lokal ke branch `dev`. Untuk akun di situs live, jalankan sekali dengan URL produksi yang ditempel di terminal, tanpa menyimpannya ke file: `DATABASE_URL='<url produksi>' node scripts/atur-sandi.js <nama>`. Perubahan langsung berlaku tanpa commit atau deploy (paling lama 1 menit, karena daftar pengguna diingat sebentar per instance). Mengganti kata sandi otomatis mengeluarkan sesi lama pengguna itu di semua perangkat.
 
 - **Satu akun, satu perangkat.** Masuk di perangkat baru otomatis mengeluarkan perangkat sebelumnya (tidak dikunci ke alamat IP, jadi pindah WiFi ↔ data seluler tetap aman). Perangkat lama diarahkan ke halaman masuk (tanpa pesan khusus) saat membuka materi yang belum dimuat, saat tab dibuka lagi, atau paling lama ±1 menit kalau halamannya sedang terbuka (`client/lib/sesi.js` mengecek `/sesi`). Detailnya di `server/sesi.js`.
 - **Riwayat masuk** di `/info-login`: 20 login terakhir tiap akun dengan waktu, nama perangkat (mis. "Chrome di Android 14 (Samsung SM-A525F)"), kota perkiraan, dan status sesinya (sedang aktif, keluar, digantikan, berakhir). Panel tiap akun menampilkan status login dan kotak Aktivitas; seluruh riwayat login dibuka lewat tombol **Lihat riwayat login**, yang tampil sebagai modal.
-- **Status login dan aktivitas dibedakan.** Status login perangkat ("Masih login", "Digantikan", "Keluar", "Berakhir") ditandai titik diam. Kotak **Aktivitas** menunjukkan apakah aplikasinya sedang dibuka ("Sedang membuka aplikasi" bila tercatat dalam 3 menit terakhir; hanya titik ini yang berkedip) atau tidak ("Tidak sedang membuka aplikasi" + kapan terakhir dibuka), beserta halamannya (mis. "TWK › Pancasila › Sila ke-1"). Login yang masih berlaku ikut menampilkan aktivitas terakhirnya. Aplikasi melaporkan alamat halaman lewat `/sesi?hal=<alamat>` setiap pindah halaman, lalu tiap 1 menit selama tab terlihat (`client/lib/sesi.js`). Server menyimpannya di hash Redis `cpns:akses:<id>` (per sesi: waktu dan alamat), tetapi halaman yang sama paling sering ditulis sekali per menit agar kuota Upstash hemat; pindah halaman selalu ditulis. Hanya alamat berbentuk `/…` yang diterima. Nama halaman disusun dari judul materi di `server/api.js` (`namaHalaman`). Halaman riwayat memuat ulang datanya tiap menit selama tab terlihat (±3 perintah Redis per akun tiap kali) dan saat tab dibuka lagi. Membuka halaman riwayat sendiri tidak dihitung sebagai aktivitas. Halaman ini sengaja bisa dibuka tanpa masuk, sebagai pengganti halaman admin, jadi alamat IP tidak ditampilkan. Ada juga tautannya di menu akun. Model HP dan versi OS asli didapat dari Client Hints Chrome/Edge (`server/perangkat.js`); Safari dan Firefox tidak mengirimnya, jadi di sana hanya tampil "Safari di iPhone" dan sejenisnya.
-- **Mode pantau** (hanya akun di `PEMANTAU`, `server/auth.js`; sekarang `icang`): dari menu akun, **Lihat sebagai Imam/Esyhaska** membuka aplikasi sebagai akun itu, tanpa kata sandinya dan tanpa membuatnya keluar. Form `POST /pantau` (`sebagai=<id>`) memasang cookie `HttpOnly` terpisah (`pantau`, `__Host-pantau` di HTTPS; cookie sesi browser) di perangkat pemantau, dan `POST /pantau/selesai` (tombol **Kembali ke akun Icang**) menghapusnya. Keluar atau masuk lagi juga menghapusnya. Server hanya menghormati cookie itu bila sesi utama perangkat itu sah milik akun pemantau, jadi akun lain yang memasang cookie sendiri tidak berpengaruh. Sesi aktif akun yang dipantau di Redis tidak disentuh. Selama mode ini, seluruh layar bertanda watermark miring "Mode pantau · <nama>" (`client/komponen/TandaPantau.jsx`), avatar di header menjadi ikon mata merah, dan pengerjaan soal dimatikan: opsi, **Cek jawaban**, dan **Buka semua kunci** di latihan subbab, serta **Mulai latihan** dan **Ulangi latihan** di Mini Tryout (`client/lib/pantau.js`). Aplikasi juga tidak menulis penanda **Lanjutkan** dan riwayat Mini Tryout. Riwayat Mini Tryout disimpan di perangkat masing-masing, jadi mode pantau tidak bisa melihat hasil tryout akun lain. Halaman yang dibuka saat memantau dicatat di akses sesi pemantau dengan `sebagai`, dan `/info-login` menampilkannya sebagai "Login sebagai Imam → TWK › Pancasila". Panel akun yang dipantau menampilkan siapa yang terakhir melihatnya, kapan, dan di halaman apa (key Redis `cpns:dipantau:<id>`), supaya mode pantau terbuka bagi pemilik akun.
+- **Status login dan aktivitas dibedakan.** Status login perangkat ("Masih login", "Digantikan", "Keluar", "Berakhir") ditandai titik diam. Kotak **Aktivitas** menunjukkan apakah aplikasinya sedang dibuka ("Sedang membuka aplikasi" bila tercatat dalam 3 menit terakhir; hanya titik ini yang berkedip) atau tidak ("Tidak sedang membuka aplikasi" + kapan terakhir dibuka), beserta halamannya (mis. "TWK › Pancasila › Sila ke-1"). Login yang masih berlaku ikut menampilkan aktivitas terakhirnya. Aplikasi melaporkan alamat halaman lewat `/sesi?hal=<alamat>` setiap pindah halaman, lalu tiap 1 menit selama tab terlihat (`client/lib/sesi.js`). Server menyimpannya di baris login sesi itu (`sesi_masuk.akses_*`: waktu dan alamat), tetapi halaman yang sama paling sering ditulis sekali per menit per instance agar database tidak ditulis terus-menerus; pindah halaman selalu ditulis. Hanya alamat berbentuk `/…` yang diterima. Nama halaman disusun dari judul materi di `server/api.js` (`namaHalaman`). Halaman riwayat memuat ulang datanya tiap menit selama tab terlihat (2 query untuk semua akun tiap kali) dan saat tab dibuka lagi. Membuka halaman riwayat sendiri tidak dihitung sebagai aktivitas. Halaman ini sengaja bisa dibuka tanpa masuk, sebagai pengganti halaman admin, jadi alamat IP tidak ditampilkan. Ada juga tautannya di menu akun. Model HP dan versi OS asli didapat dari Client Hints Chrome/Edge (`server/perangkat.js`); Safari dan Firefox tidak mengirimnya, jadi di sana hanya tampil "Safari di iPhone" dan sejenisnya.
+- **Mode pantau** (hanya akun yang kolom `pemantau`-nya aktif di tabel `pengguna`, diatur dengan `npm run sandi -- <nama> --pemantau`; sekarang `icang`): dari menu akun, **Lihat sebagai Imam/Esyhaska** membuka aplikasi sebagai akun itu, tanpa kata sandinya dan tanpa membuatnya keluar. Form `POST /pantau` (`sebagai=<id>`) memasang cookie `HttpOnly` terpisah (`pantau`, `__Host-pantau` di HTTPS; cookie sesi browser) di perangkat pemantau, dan `POST /pantau/selesai` (tombol **Kembali ke akun Icang**) menghapusnya. Keluar atau masuk lagi juga menghapusnya. Server hanya menghormati cookie itu bila sesi utama perangkat itu sah milik akun pemantau, jadi akun lain yang memasang cookie sendiri tidak berpengaruh. Sesi aktif akun yang dipantau tidak disentuh. Selama mode ini, seluruh layar bertanda watermark miring "Mode pantau · <nama>" (`client/komponen/TandaPantau.jsx`), avatar di header menjadi ikon mata merah, dan pengerjaan soal dimatikan: opsi, **Cek jawaban**, dan **Buka semua kunci** di latihan subbab, serta **Mulai latihan** dan **Ulangi latihan** di Mini Tryout (`client/lib/pantau.js`). Aplikasi juga tidak menulis penanda **Lanjutkan** dan riwayat Mini Tryout, dan server menolak `POST /data/riwayat` (403). Riwayat Mini Tryout akun yang dipantau, beserta hasil dan pembahasannya, bisa dilihat karena tersimpan di server. Halaman yang dibuka saat memantau dicatat di akses sesi pemantau dengan `sebagai`, dan `/info-login` menampilkannya sebagai "Login sebagai Imam → TWK › Pancasila". Panel akun yang dipantau menampilkan siapa yang terakhir melihatnya, kapan, dan di halaman apa (kolom `pengguna.dipantau_*`), supaya mode pantau terbuka bagi pemilik akun.
 - Sesi disimpan di cookie `HttpOnly` yang tidak bisa dibaca JavaScript. Centang **Ingat saya** agar tetap masuk selama 3 hari. Tanpa ceklis, sesi berakhir saat browser ditutup atau paling lama 12 jam setelah masuk (`DURASI_SESI_MS` di `server/auth.js`). Batas 12 jam ini perlu karena Chrome dengan "Lanjutkan dari posisi terakhir" dan browser HP sering tetap menyimpan sesi walau browser ditutup.
 - Salah 3 kali dari alamat IP yang sama dikunci 60 detik. Penghitungnya disimpan di memori server, jadi di Vercel hanya berlaku per instance.
 - Permintaan masuk/keluar dari situs lain ditolak (cek `Origin`), dan halaman memakai Content Security Policy ketat (`helmet`).
 - **Tidak diindeks mesin pencari.** Setiap halaman memuat `<meta name="robots" content="noindex, nofollow">` (`views/layout.eta`), dan setiap respons membawa header `X-Robots-Tag: noindex, nofollow`: dari Express (`server/app.js`) untuk halaman dan data, dari `vercel.json` untuk file statis yang disajikan CDN Vercel (CSS, JS, gambar, manifest). `public/robots.txt` sengaja **tidak** memblokir perayapan: mesin pencari harus bisa membuka halaman untuk membaca `noindex`, sedangkan halaman yang diblokir robots.txt justru bisa tetap muncul di hasil pencarian (tanpa isi) bila ditautkan dari situs lain.
 
-### Penyimpanan sesi aktif (Upstash Redis)
+### Database (Neon)
 
-Aturan satu perangkat butuh tempat simpan yang dipakai bersama semua instance Vercel. Situs ini memakai Upstash Redis versi gratis:
+Akun, sesi aktif, riwayat masuk, dan riwayat Mini Tryout disimpan di Postgres [Neon](https://neon.tech) lewat `server/db.js` (driver `@neondatabase/serverless` lewat HTTP, cocok untuk fungsi Vercel karena tidak menahan koneksi). Skemanya ada di `server/skema.sql`, berisi tiga tabel:
 
-1. Dashboard Vercel → proyek → **Storage** → **Upstash Redis** (Marketplace) → buat database, lalu **Connect** ke proyek ini.
-2. **Redeploy** supaya variabel lingkungannya terbaca. Yang dibaca: `KV_REST_API_URL` + `KV_REST_API_TOKEN`, atau `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN`.
-3. Setelah Redis tersambung, semua orang perlu masuk ulang sekali.
+- `pengguna`: akun, termasuk sesi aktif (`sid_aktif`) dan catatan "terakhir dipantau";
+- `sesi_masuk`: satu baris per login, maks. 50 per akun;
+- `riwayat_latihan`: 5 pengerjaan terakhir per latihan per akun.
+
+Menyambungkan:
+
+1. Dashboard Vercel → proyek → **Storage** → **Neon** (Marketplace) → buat database di wilayah **Singapore (aws-ap-southeast-1)**, lalu **Connect** ke proyek ini. `DATABASE_URL` terisi otomatis; `POSTGRES_URL` juga dibaca. Fungsi Vercel diset ke wilayah `sin1` di `vercel.json`, jadi dekat dengan database dan dengan pengguna di Indonesia.
+2. Di konsol Neon, buat branch `dev` dari `main`. Taruh URL branch itu di `.env` lokal (`DATABASE_URL=...`). `.env` tidak di-commit, dan lokal tidak pernah memakai branch produksi.
+3. Jalankan `npm run db:siapkan` sekali per branch. Perintah ini juga dijalankan untuk produksi sebelum deploy pertama.
 
 Perilaku lain:
 
-- Di Vercel tanpa Redis, aturan satu perangkat **belum berlaku** (log mencatat peringatan). Masuk dan halaman lain tetap jalan seperti biasa.
-- Kalau Redis sedang bermasalah, situs tetap bisa dibuka (galat dicatat di log), jadi belajar tidak terhenti.
-- Di lokal tanpa Redis, sesi aktif disimpan di `.cache/sesi-lokal.json` (tidak di-commit), jadi restart server tidak membuat keluar.
+- **Cache.** Daftar pengguna diingat 60 detik per instance, dan sid yang cocok 10 detik, supaya tidak setiap permintaan (termasuk gambar materi) bertanya ke database.
+- **Database bermasalah.** Halaman bagi yang sudah masuk tetap bisa dibuka: cek sesi aktif dilewati dan galatnya dicatat di log. Riwayat Mini Tryout kosong sementara, dan pengerjaan baru menunggu di antrean HP. Masuk baru menampilkan "Server sedang bermasalah".
+- **Database tidur.** Neon versi gratis tidur setelah ±5 menit tanpa permintaan. Permintaan pertama sesudahnya ±0,5–1 detik lebih lambat.
+- **Tanpa `DATABASE_URL`** (mis. `.env` belum diisi), server lokal memperingatkan saat mulai dan halaman masuk gagal.
+
+#### Pindah dari Upstash Redis dan `server/pengguna.json` (sekali)
+
+Sebelum Neon, akun ada di `server/pengguna.json` dan sesi di Upstash Redis. `scripts/pindah-ke-neon.js` (`npm run db:pindah`) memindahkan semuanya, dan aman diulang:
+
+- akun dari `pengguna.json` (icang jadi pemantau), tanpa menimpa akun yang sudah ada;
+- sesi aktif dari Redis beserta sisa waktunya, jadi tidak ada yang ter-logout;
+- riwayat masuk, halaman terakhir tiap sesi, dan catatan dipantau.
+
+Urutannya:
+
+1. `vercel env pull .env.produksi --environment=production` (memuat `DATABASE_URL` produksi dan kredensial Redis), lalu `node --env-file=.env.produksi scripts/pindah-ke-neon.js`. Skrip ini juga membuat tabel.
+2. Gabungkan kode ke `main` dan tunggu deploy selesai. Jalankan perintah langkah 1 sekali lagi untuk menangkap login yang terjadi selama deploy. Login atau Keluar yang sudah tercatat di Neon tidak ditimpa.
+3. Hapus `.env.produksi`, putuskan Upstash dari proyek di Vercel, dan hapus `server/pengguna.json` dari repo.
+4. Karena hash lama masih ada di riwayat git (repo publik), ganti kata sandi semua akun sekali: `npm run sandi -- <nama>` dengan URL produksi.
+
+Riwayat Mini Tryout yang masih ada di HP pindah sendiri saat akun itu membuka aplikasi (lihat [Riwayat pengerjaan](#riwayat-pengerjaan)).
 
 ## Alamat halaman
 
@@ -116,7 +148,7 @@ client/                  Aplikasi React (SPA), dibuild Vite ke public/assets/spa
 │                        latihan soal, bagian bersama latihan berwaktu (Ujian), panel Isi halaman,
 │                        pengelola posisi gulir
 └── lib/                 Format teks & judul, jadwal, tautan referensi, sesi, PWA, penyimpanan browser
-                         (termasuk riwayat Mini Tryout), ukuran teks pilihan pengguna
+                         (termasuk salinan & antrean kirim riwayat Mini Tryout), ukuran teks pilihan pengguna
 shared/                  Dipakai server dan React: ikon SVG, struktur kisi-kisi & statistik materi, pola URL,
                          penilaian, ambang batas & pilihan durasi latihan berwaktu
 server/
@@ -124,17 +156,21 @@ server/
 ├── api.js               Endpoint /data/... dan kerangka HTML SPA
 ├── helpers.js           Fungsi template Eta yang tersisa (escape, ikon)
 ├── data.js              Membaca & meng-cache file JSON materi
-├── auth.js              Kata sandi (scrypt), cookie sesi, penguncian
-├── sesi.js              Sesi aktif per akun (satu perangkat) & riwayat masuk, disimpan di Upstash Redis
+├── auth.js              Kata sandi (scrypt), cookie sesi, penguncian, mode pantau
+├── sesi.js              Sesi aktif per akun (satu perangkat) & riwayat masuk (tabel pengguna, sesi_masuk)
+├── riwayat.js           Riwayat Mini Tryout per akun (tabel riwayat_latihan)
+├── db.js                Sambungan database Neon (DATABASE_URL)
+├── skema.sql, skema.js  Skema tabel & penjalannya (npm run db:siapkan)
 ├── perangkat.js         Nama perangkat (User-Agent + Client Hints) & kota perkiraan untuk riwayat masuk
 ├── views.js, config.js  Pengaturan Eta & konstanta situs
-├── pengguna.json        Daftar pengguna (salt + sidik kunci)
+├── pengguna.json        Daftar pengguna lama, hanya dibaca skrip pindah; dihapus setelah pindah ke Neon
 └── index.js             Menjalankan server lokal
 views/                   Template Eta: layout, spa (kerangka SPA), masuk, offline, galat, sw.js
 src/css/app.css          Sumber Tailwind v4 (tema, warna, font, gaya kustom)
 public/                  File statis: assets/ (css hasil build, js, fonts, img), favicon, manifest, robots.txt
 api/index.js             Pintu masuk fungsi Vercel (meng-export app Express)
-scripts/atur-sandi.js    Mengelola pengguna
+scripts/                 atur-sandi.js (mengelola pengguna), siapkan-db.js (membuat tabel),
+                         pindah-ke-neon.js (sekali jalan: data lama → Neon)
 materi/
 ├── kisi-kisi.json       Daftar subtes & topik kisi-kisi
 ├── jadwal.json          Jadwal seleksi CPNS (modal + hitung mundur SKD di beranda)
@@ -230,13 +266,19 @@ Bilah tindakan ujian dan baris Sebelumnya/Berikutnya di pembahasan menyembunyika
 
 ### Riwayat pengerjaan
 
-Tiap pengerjaan yang selesai dicatat di localStorage perangkat itu (`cpns2026.riwayatLatihan`, lewat `client/lib/penyimpanan.js`), paling banyak **5 pengerjaan terakhir per latihan** (`MAKS_RIWAYAT`); pengerjaan keenam membuang yang tertua. Tiap entri menyimpan ringkasannya (waktu selesai, durasi, lama pengerjaan, skor) dan seluruh jawabannya, jadi hasil dan pembahasan tiap pengerjaan bisa dibuka lagi setelah halaman dimuat ulang atau aplikasi ditutup.
+Tiap pengerjaan yang selesai disimpan di akun (tabel `riwayat_latihan`, `server/riwayat.js`), paling banyak **5 pengerjaan terakhir per latihan** (`MAKS_RIWAYAT`); pengerjaan keenam membuang yang tertua. Tiap entri menyimpan ringkasannya (waktu selesai, durasi, lama pengerjaan, skor) dan seluruh jawabannya. Jadi hasil dan pembahasan tiap pengerjaan bisa dibuka lagi setelah halaman dimuat ulang, setelah aplikasi ditutup, atau di perangkat lain.
 
 - **Halaman persiapan** menampilkan daftarnya, terbaru dulu. Tiap kartu berisi waktu selesai dengan skor di sampingnya (poin yang didapat besar dan berwarna menurut ambang batas, "dari <total>" kecil, seperti di halaman hasil), rapat di bawahnya durasi pengerjaan dan durasi yang dipilih ("18 menit 25 detik dari 20 menit", atau "Waktu habis · 20 menit" bila waktunya habis), dan tombol **Pembahasan** yang langsung ke pembahasan pengerjaan itu. Mengetuk kartu di luar tombol itu membuka hasilnya (`?hasil=<id>`). Di HP skor dan tombol rata kanan; mulai lebar daftar 32em skor menempel di samping waktu dan tombol di kanan kartu. Di daftar yang sempit (HP 320px atau teks diperbesar) tombol turun ke barisnya sendiri, supaya tinggi kartu tetap seragam.
 - **Label "Skor terakhir"** di kedua daftar latihan memakai pengerjaan terbaru.
 - `id` entri adalah waktu selesainya (basis 36). Alamat ber-`?hasil` yang entrinya sudah terbuang dialihkan ke alamat tanpa `?hasil`.
 - Setelah latihan selesai, alamat berganti ke `?hasil=<id>` sebagai entri riwayat browser di atas halaman persiapan, jadi tombol Kembali dari hasil membuka halaman persiapan (bukan mode ujian).
-- Riwayat **tidak disimpan di server**: tidak ikut ke perangkat lain dan hilang bila data situs di browser dihapus. Riwayat dipisah per akun (nama pengguna), supaya dua akun di satu perangkat tidak saling melihat. Bila localStorage tidak bisa ditulis (mode privat, penuh), riwayat hanya bertahan sampai halaman dimuat ulang.
+- **Cara simpannya** (`client/lib/penyimpanan.js`):
+  - Riwayat akun ikut `/data/awal` dan dipegang di memori, jadi halaman membacanya seketika.
+  - Pengerjaan yang baru selesai masuk **antrean kirim** di localStorage (`cpns2026.riwayatLatihan`, dipisah per akun), lalu dikirim lewat `POST /data/riwayat`. Antrean baru dikosongkan setelah server menjawab tersimpan.
+  - Pengerjaan yang selesai saat offline tetap tampil dan terkirim saat aplikasi dibuka lagi atau koneksi kembali (`useKirimRiwayat` di `client/halaman/Akar.jsx`).
+  - Server memeriksa tiap entri (latihan harus ada, angka masuk akal) dan mengabaikan `id` yang sudah ada, jadi mengirim ulang aman.
+  - Bila localStorage tidak bisa ditulis (mode privat, penuh), antrean hanya bertahan sampai halaman dimuat ulang.
+- **Riwayat lama dari HP.** Sebelum riwayat disimpan di server, riwayat hanya ada di localStorage dengan kunci yang sama. Kunci itu kini dipakai sebagai antrean, jadi riwayat lama terkirim sekali saat akun itu membuka aplikasi, lalu dihapus dari HP. Bagian akun lain yang pernah masuk di HP yang sama tidak disentuh.
 - **Jawaban dipasangkan dengan soalnya lewat sidik isi soal**, bukan lewat nomor urut atau `id` (keduanya berubah saat soal dipindah ke nomor lain). `sidikSoal` di `shared/latihan.js` membuat sidik dari pertanyaan, opsi, dan kunci/skor; tiap entri menyimpan sidik semua soalnya, dan `cocokkanJawaban` menyusun ulang jawaban menurut urutan soal sekarang. Jadi memindah urutan soal atau mengubah pembahasan tidak merusak riwayat.
 - Bila ada soal yang isinya diubah, ditambah, atau dihapus sejak pengerjaan itu, entri tersebut tampil dengan ringkasannya saja dan bertanda **Soal versi lama**: hasil rinci dan pembahasannya tidak bisa dibuka, karena jawabannya tidak lagi bisa dipasangkan dengan benar. Label "Skor terakhir" di daftar tetap memakai ringkasan tersimpan.
 
@@ -370,7 +412,7 @@ Selain tombol di menu akun, situs menampilkan saran memasang aplikasi (`client/k
 
 ## Deploy (Vercel)
 
-Push ke `main` otomatis di-deploy ke https://materi-skd.vercel.app/. Pengaturannya di `vercel.json`: `npm run build` membuat CSS dan JS (React) ke `public/`, file di `public/` dilayani langsung oleh CDN, dan semua alamat lain diteruskan ke fungsi `api/index.js` (Express). Template, JSON materi (termasuk `materi/latihan/`), gambar materi, dan `pengguna.json` ikut dibundel ke fungsi lewat `includeFiles`; `materi/sumber/` dikecualikan lewat `.vercelignore`. `vercel.json` juga memasang header `X-Robots-Tag: noindex, nofollow` untuk semua alamat, termasuk file statis.
+Push ke `main` otomatis di-deploy ke https://materi-skd.vercel.app/. Pengaturannya di `vercel.json`: `npm run build` membuat CSS dan JS (React) ke `public/`, file di `public/` dilayani langsung oleh CDN, dan semua alamat lain diteruskan ke fungsi `api/index.js` (Express). Template, JSON materi (termasuk `materi/latihan/`), dan gambar materi ikut dibundel ke fungsi lewat `includeFiles`; fungsinya berjalan di wilayah `sin1` (Singapura) dan butuh `DATABASE_URL` dari integrasi Neon; `materi/sumber/` dikecualikan lewat `.vercelignore`. `vercel.json` juga memasang header `X-Robots-Tag: noindex, nofollow` untuk semua alamat, termasuk file statis.
 
 CSS dan JS (`/assets/css`, `/assets/js`, `/assets/spa`) diberi `?v=<commit>` dan cache 1 tahun, jadi tiap deploy otomatis memakai versi baru. Folder `client/` dan `shared/` tidak perlu `includeFiles`: `client/` sudah menjadi `app.js`, dan `shared/` ikut terbawa karena di-`import` server.
 

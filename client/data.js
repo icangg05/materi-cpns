@@ -2,6 +2,7 @@
 // selama aplikasi terbuka, jadi kembali ke halaman yang pernah dibuka tidak menunggu jaringan lagi.
 import { useRouteLoaderData } from 'react-router';
 import { keMasuk } from './lib/sesi.js';
+import { pasangRiwayat } from './lib/penyimpanan.js';
 
 /** Galat pengambilan data: `offline` (jaringan putus), `status` (kode HTTP), `detail` (pesan teknis). */
 function galat(pesan, info = {}) {
@@ -51,9 +52,17 @@ async function denganSesi(janji, request) {
 
 const cache = new Map();
 
-const ambilAwal = () => simpanJanji(cache, 'awal', () => ambil('/data/awal'));
+// Riwayat Mini Tryout akun yang tampil dipasang ke salinan di memori (lib/penyimpanan.js); antrean
+// kirim di perangkat ini ikut digabung, kecuali saat mode pantau (yang tampil akun lain).
+const ambilAwal = () =>
+  simpanJanji(cache, 'awal', () =>
+    ambil('/data/awal').then((awal) => {
+      pasangRiwayat(awal.pengguna?.nama, awal.riwayat, { antrean: !awal.pengguna?.pantau });
+      return awal;
+    }),
+  );
 
-/** Loader rute akar: pengguna, kisi-kisi, kerangka materi semua subtes, dan jadwal. */
+/** Loader rute akar: pengguna, kisi-kisi, kerangka materi semua subtes, jadwal, dan riwayat Mini Tryout. */
 export const muatAwal = ({ request }) => denganSesi(ambilAwal(), request);
 
 /** Data akar di komponen mana pun di bawah rute akar. */

@@ -1,5 +1,5 @@
 // Pembahasan satu latihan Mini Tryout (/subtes/:id/latihan/:no/pembahasan): tiap soal dengan jawabanmu,
-// kuncinya, dan pembahasan. Jawaban diambil dari riwayat pengerjaan di perangkat ini: ?hasil=<id>
+// kuncinya, dan pembahasan. Jawaban diambil dari riwayat pengerjaan akun ini: ?hasil=<id>
 // memilih satu pengerjaan, tanpa itu pengerjaan terbaru (yang soalnya masih sama dengan sekarang).
 // Belum pernah mengerjakan → diminta
 // mengerjakan dulu; pembahasan tetap bisa dibuka tanpa mengerjakan, tetapi harus dipilih sendiri
@@ -42,7 +42,6 @@ export default function PembahasanLatihan() {
 }
 
 function Tinjau({ subtes, latihan }) {
-  const { pengguna } = useAwal();
   const [params] = useSearchParams();
   const soal = latihan.soal;
   const n = soal.length;
@@ -50,7 +49,7 @@ function Tinjau({ subtes, latihan }) {
   const location = useLocation();
   const navigate = useNavigate();
   // Hanya pengerjaan yang soalnya masih sama: jawabannya bisa dipasangkan dengan soal sekarang
-  const [riwayat] = useState(() => riwayatCocok(pengguna.nama, subtes, latihan).filter((r) => r.utuh));
+  const [riwayat] = useState(() => riwayatCocok(subtes, latihan).filter((r) => r.utuh));
   const idAlamat = params.get('hasil') || '';
   const hasil = (idAlamat ? riwayat.find((r) => r.id === idAlamat) : riwayat[0]) || null;
   // Dibuka tanpa mengerjakan: hanya kunci dan pembahasan, tanpa jawaban dan saringan
