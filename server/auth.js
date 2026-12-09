@@ -149,8 +149,9 @@ async function uraiKuki(req) {
 // Akun pemantau bisa melihat situs sebagai akun lain, tanpa kata sandi akun itu dan tanpa menyentuh
 // sesi aktifnya (akun itu tidak keluar). Pilihan akun disimpan di cookie terpisah di perangkat
 // pemantau dan hanya dihormati bila sesi utama perangkat itu sah milik akun pemantau. Mode ini hanya
-// untuk melihat (aplikasi mematikan pengerjaan soal), ditandai avatar mata merah di header, dan tercatat
-// terbuka di /info-login: aktivitas pemantau "Login sebagai …" dan catatan di panel akun yang dipantau.
+// untuk melihat (aplikasi mematikan pengerjaan soal) dan ditandai avatar mata merah di header. Di
+// /info-login hanya pemantau yang melihat jejaknya (aktivitas "Login sebagai …" dan catatan di panel
+// akun yang dipantau); akun yang dipantau tidak diberi tahu bahwa ia sedang atau pernah dilihat.
 // Akun pemantau = kolom pengguna.pemantau (npm run sandi -- <nama> --pemantau).
 export const NAMA_KUKI_PANTAU = HTTPS ? '__Host-pantau' : 'pantau';
 /** Cookie sesi browser: mode pantau berakhir sendiri saat browser ditutup. */
@@ -191,9 +192,12 @@ export async function catatAkses(p, hal) {
 /** Keluar: sesi aktif akun ini dihapus bila memang milik perangkat ini. */
 export const akhiriSesi = (p) => sesi.akhiri(p.id, p.sid);
 
-/** Riwayat masuk semua akun (untuk /info-login), urut menurut kapan akun dibuat. */
-export async function riwayatSemua() {
-  const akun = [...(await daftar()).values()];
+/**
+ * Riwayat masuk untuk /info-login, urut menurut kapan akun dibuat: semua akun bagi akun pemantau,
+ * selain itu hanya akun `p` sendiri.
+ */
+export async function riwayatUntuk(p) {
+  const akun = [...(await daftar()).values()].filter((u) => p.pemantau || u.id === p.id);
   try {
     const riwayat = await sesi.riwayatMasukSemua(akun.map((u) => u.id));
     return akun.map((u) => ({ id: u.id, nama: u.nama, ...riwayat.get(u.id) }));

@@ -120,5 +120,8 @@ export async function muatLatihan({ params, request }) {
   return { latihan: await denganSesi(simpanJanji(cache, `latihan:${id}/${no}`, () => ambil(`/data/latihan/${enc(id)}/${no}`)), request) };
 }
 
-/** Loader riwayat masuk (/info-login); tidak butuh sesi. Selalu diambil baru. */
-export const muatInfoLogin = () => ambil('/data/info-login');
+/**
+ * Loader riwayat masuk (/info-login). Selalu diambil baru (juga saat polling tiap menit), dan sesi
+ * yang berakhir mengarah ke halaman masuk seperti halaman lain.
+ */
+export const muatInfoLogin = ({ request }) => denganSesi(ambil('/data/info-login'), request);

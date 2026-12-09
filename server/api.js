@@ -184,35 +184,38 @@ function namaHalaman(hal) {
 const aksesTampil = (a, nama) => (a?.t ? { t: a.t, hal: namaHalaman(a.hal), ...(a.sebagai ? { sebagai: nama(a.sebagai) } : {}) } : null);
 
 /**
- * GET /data/info-login: riwayat masuk semua akun. Bisa dibuka tanpa masuk, jadi yang dikirim hanya
- * yang ditampilkan: nama akun, waktu, nama perangkat, dan kota perkiraan. Nama login, id sesi,
- * dan alamat IP tidak pernah dikirim. Akses terakhir dikirim sebagai nama halaman (bukan path mentah).
+ * GET /data/info-login: riwayat masuk. Akun pemantau mendapat semua akun beserta jejak mode pantau
+ * (siapa melihat akun mana, kapan, halaman apa). Akun lain hanya mendapat akunnya sendiri, tanpa
+ * catatan dipantau, jadi tidak tahu bahwa akunnya sedang atau pernah dilihat lewat mode pantau (kolom
+ * `dipantau` tidak dikirim sama sekali). `semua` = tampilan semua akun (pemantau).
+ * Yang dikirim hanya yang ditampilkan: nama akun, waktu, nama perangkat, dan kota perkiraan. Nama
+ * login, id sesi, dan alamat IP tidak pernah dikirim. Akses dikirim sebagai nama halaman (bukan path).
  */
 export async function infoLogin(req, res) {
   res.set('Cache-Control', 'no-store');
-  const { pengguna } = await auth.cekSesi(req);
-  const semua = await auth.riwayatSemua();
+  const p = res.locals.pengguna;
+  const pemantau = Boolean(p.pemantau);
+  const semua = await auth.riwayatUntuk(p);
   const nama = (id) => semua.find((a) => a.id === id)?.nama || 'akun lain';
   const akun = semua.map((a) => ({
     nama: a.nama,
     aktif: Boolean(a.aktif),
     galat: Boolean(a.galat),
     akses: aksesTampil(a.akses, nama),
-    // Terakhir dilihat lewat mode pantau (siapa, kapan, halaman apa), supaya terbuka bagi pemilik akun
-    dipantau: a.dipantau?.t ? { oleh: nama(a.dipantau.oleh), t: a.dipantau.t, hal: namaHalaman(a.dipantau.hal) } : null,
-    masuk: (a.masuk || []).map((p) => ({
-      t: p.t,
-      status: p.status,
-      perangkat: p.perangkat || '',
-      seluler: Boolean(p.seluler),
-      lokasi: p.lokasi || '',
-      ingat: Boolean(p.ingat),
-      sampai: p.sampai,
-      selesai: p.selesai,
-      akses: aksesTampil(p.akses, nama),
+    ...(pemantau ? { dipantau: a.dipantau?.t ? { oleh: nama(a.dipantau.oleh), t: a.dipantau.t, hal: namaHalaman(a.dipantau.hal) } : null } : {}),
+    masuk: (a.masuk || []).map((m) => ({
+      t: m.t,
+      status: m.status,
+      perangkat: m.perangkat || '',
+      seluler: Boolean(m.seluler),
+      lokasi: m.lokasi || '',
+      ingat: Boolean(m.ingat),
+      sampai: m.sampai,
+      selesai: m.selesai,
+      akses: aksesTampil(m.akses, nama),
     })),
   }));
-  res.json({ masuk: Boolean(pengguna), akun, tersedia: riwayatTersedia });
+  res.json({ semua: pemantau, akun, tersedia: riwayatTersedia });
 }
 
 // ---------- Galat ----------

@@ -1,14 +1,15 @@
-// Riwayat masuk semua akun (/info-login). Bisa dibuka tanpa masuk, jadi isinya hanya waktu, nama
-// perangkat, dan kota perkiraan (tanpa alamat IP). Tampilan "malam batik": seluruh halaman biru batik
+// Riwayat masuk (/info-login). Butuh masuk: akun pemantau (icang) melihat semua akun, akun lain hanya
+// akunnya sendiri. Isinya waktu, nama perangkat, dan kota perkiraan (tanpa alamat IP). Tampilan
+// "malam batik": seluruh halaman biru batik
 // seperti halaman masuk, aksen emas, panel per akun berisi status sekarang, akses terakhir (halaman
 // apa dan kapan), lalu tombol ke modal berisi seluruh riwayat login. Data dimuat ulang tiap menit
 // selama halaman terlihat, jadi status online tetap baru. Dua hal dibedakan: status login perangkat
 // ("Masih login", titik diam) dan aktivitas ("Sedang membuka aplikasi"). Satu-satunya gerak: denyut titik
 // hijau di kotak Aktivitas, hanya saat aplikasinya sedang dibuka. Halaman ini sendiri tidak dihitung
 // sebagai aktivitas (di luar Akar, jadi tidak melapor ?hal=).
-// Mode pantau (server/auth.js) tercatat terbuka di sini: aktivitas pemantau berbunyi "Login sebagai
-// <akun> → <halaman>", dan panel akun yang dipantau menyebut siapa yang terakhir melihatnya, kapan, dan
-// di halaman apa.
+// Mode pantau (server/auth.js) hanya terlihat oleh pemantau: aktivitasnya berbunyi "Login sebagai
+// <akun> → <halaman>", dan panel akun yang dipantau menyebut kapan terakhir dilihat dan di halaman apa.
+// Akun yang dipantau tidak mendapat catatan itu dari server (server/api.js → infoLogin).
 import { useEffect, useRef } from 'react';
 import { Link, useLoaderData, useRevalidator } from 'react-router';
 import { Ikon } from '../komponen/Ikon.jsx';
@@ -210,7 +211,8 @@ function PanelAkun({ a, no }) {
 }
 
 export default function InfoLogin() {
-  const { masuk, akun, tersedia } = useLoaderData();
+  // semua = akun pemantau (melihat semua akun beserta catatan mode pantau)
+  const { semua: pemantau, akun, tersedia } = useLoaderData();
   useJudul(`Riwayat Masuk | ${SITUS}`, BODY_BATIK);
   // Polling: muat ulang data tiap menit selama tab terlihat dan saat tab dibuka lagi (tanpa bilah
   // muat; posisi gulir tetap). Tiap muat ulang 2 query database untuk semua akun.
@@ -226,49 +228,40 @@ export default function InfoLogin() {
       document.removeEventListener('visibilitychange', segarkan);
     };
   }, []);
-  // Tombol kanan: "Lanjut belajar" bila sedang masuk (pindah di dalam aplikasi), selain itu ke halaman
-  // masuk (halaman server, dimuat penuh)
   const tombol = 'inline-flex min-h-10 items-center gap-2 rounded-full bg-emas-300 px-4 py-2 md:min-h-[44px] font-display text-sm font-bold text-korpri-950 shadow-[0_6px_16px_-6px_rgb(0_0_0/0.5)] transition hover:bg-emas-200 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-emas-300/50';
   return (
     <div className="flex min-h-screen flex-col">
-      {/* Header gelap sendiri (bukan Header putih), sama untuk yang sudah maupun belum masuk. Tingginya
-          tetap, jadi teksnya tidak ikut ukuran teks pilihan pengguna (.teks-bawaan). */}
+      {/* Header gelap sendiri (bukan Header putih). Tingginya tetap, jadi teksnya tidak ikut ukuran teks
+          pilihan pengguna (.teks-bawaan). */}
       <header className="teks-bawaan">
         <div className="mx-auto flex h-14 max-w-5xl items-center gap-3 px-4 sm:px-6 md:h-16">
-          {masuk ? (
-            <Link to="/" className="mr-auto flex items-center gap-2.5 rounded-lg focus:outline-hidden focus-visible:ring-2 focus-visible:ring-emas-300" aria-label="Materi SKD CPNS 2026 — Beranda">
-              <LogoGelap />
-            </Link>
-          ) : (
-            <a href="/" className="mr-auto flex items-center gap-2.5 rounded-lg focus:outline-hidden focus-visible:ring-2 focus-visible:ring-emas-300" aria-label="Materi SKD CPNS 2026 — Beranda">
-              <LogoGelap />
-            </a>
-          )}
-          {masuk ? (
-            <Link to="/" className={tombol}>Lanjut belajar <Ikon n="panahKanan" className="h-4 w-4" /></Link>
-          ) : (
-            <a href="/masuk" className={tombol}>Masuk</a>
-          )}
+          <Link to="/" className="mr-auto flex items-center gap-2.5 rounded-lg focus:outline-hidden focus-visible:ring-2 focus-visible:ring-emas-300" aria-label="Materi SKD CPNS 2026 — Beranda">
+            <LogoGelap />
+          </Link>
+          <Link to="/" className={tombol}>Lanjut belajar <Ikon n="panahKanan" className="h-4 w-4" /></Link>
         </div>
       </header>
       <main className="flex-1 px-4 pb-14 pt-8 sm:px-6 sm:pb-20 sm:pt-12">
         <div className="mx-auto max-w-5xl">
           <h1 tabIndex={-1} className="text-3xl font-extrabold leading-tight tracking-tight focus:outline-hidden sm:text-4xl">Riwayat <span className="text-emas-300">Masuk</span></h1>
-          <p className="mt-2 max-w-xl text-base text-korpri-100 sm:text-lg">Siapa yang masih login, di perangkat apa, dan kapan terakhir membuka aplikasi.</p>
+          <p className="mt-2 max-w-xl text-base text-korpri-100 sm:text-lg">
+            {pemantau ? 'Siapa yang masih login, di perangkat apa, dan kapan terakhir membuka aplikasi.' : 'Akunmu masih login atau tidak, di perangkat apa, dan kapan terakhir membuka aplikasi.'}
+          </p>
           {!tersedia && (
             <p className="mt-6 flex max-w-xl items-start gap-2 rounded-xl bg-amber-300/15 px-4 py-3 text-sm text-amber-100 ring-1 ring-amber-200/35">
               <Ikon n="penting" className="mt-0.5 h-4 w-4 shrink-0" />
               <span>Riwayat belum tercatat karena database (Neon) belum disambungkan ke situs.</span>
             </p>
           )}
-          {/* Grid baris per baris: tinggi panel hampir sama karena riwayat login ada di modal */}
-          <div className="mt-8 grid gap-5 sm:mt-10 lg:grid-cols-2 lg:items-start">
+          {/* Grid baris per baris: tinggi panel hampir sama karena riwayat login ada di modal. Satu akun
+              (bukan pemantau): satu panel selebar teks pembuka, tidak setengah layar dengan sisi kosong. */}
+          <div className={`mt-8 grid gap-5 sm:mt-10 ${akun.length > 1 ? 'lg:grid-cols-2 lg:items-start' : 'max-w-xl'}`}>
             {akun.map((a, i) => <PanelAkun key={i} a={a} no={i + 1} />)}
           </div>
           <p className="mt-8 max-w-2xl text-sm text-korpri-200">
             <strong className="font-semibold text-korpri-100">Masih login</strong>: perangkat belum keluar.{' '}
             <strong className="font-semibold text-korpri-100">Sedang membuka aplikasi</strong>: aplikasi terbuka di layar dalam 3 menit terakhir (halaman ini tidak dihitung).{' '}
-            <strong className="font-semibold text-korpri-100">Mode pantau</strong>: akun dilihat dari akun lain tanpa membuatnya keluar, hanya untuk melihat (soal tidak bisa dikerjakan).
+            {pemantau && <><strong className="font-semibold text-korpri-100">Mode pantau</strong>: akun dilihat dari akun lain tanpa membuatnya keluar, hanya untuk melihat (soal tidak bisa dikerjakan). Catatannya hanya tampil untukmu. </>}
             Data diperbarui tiap menit; lokasi hanya perkiraan, waktu mengikuti jam perangkatmu.
           </p>
         </div>

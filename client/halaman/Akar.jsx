@@ -27,7 +27,7 @@ function BilahMuat() {
   return <div className={`bilah-muat ${tampil ? 'aktif' : ''}`} aria-hidden="true" />;
 }
 
-/** Semua halaman aplikasi (termasuk /info-login yang tidak butuh masuk). */
+/** Semua halaman aplikasi, termasuk /info-login (butuh masuk, tetapi di luar Akar: tanpa header & data awal). */
 export function Kerangka() {
   return (
     <>

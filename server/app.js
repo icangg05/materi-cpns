@@ -220,14 +220,6 @@ app.get('/sesi', async (req, res) => {
   res.json({ ok: Boolean(pengguna) });
 });
 
-// Riwayat masuk semua akun. Sengaja bisa dibuka tanpa masuk (pengganti halaman admin); isinya hanya
-// waktu, nama perangkat, dan kota perkiraan, tanpa alamat IP. Halamannya bagian dari aplikasi React.
-app.get('/info-login', (req, res) => {
-  res.set('Cache-Control', 'no-cache');
-  api.kerangka(res, { latar: 'batik' });
-});
-app.get('/data/info-login', api.infoLogin);
-
 // ---------- Gerbang: semua halaman di bawah ini hanya untuk pengguna yang sudah masuk ----------
 app.use(async (req, res, next) => {
   const { pengguna } = await auth.cekSesi(req);
@@ -256,6 +248,12 @@ app.post('/pantau/selesai', asalSama, (req, res) => {
   res.clearCookie(auth.NAMA_KUKI_PANTAU, auth.opsiKukiPantau);
   res.redirect(303, '/');
 });
+
+// ---------- Riwayat masuk (/info-login) ----------
+// Butuh masuk. Akun pemantau melihat semua akun; akun lain hanya riwayat dan aktivitasnya sendiri,
+// tanpa catatan mode pantau (server/api.js → infoLogin). Halamannya bagian dari aplikasi React.
+app.get('/info-login', (req, res) => api.kerangka(res, { latar: 'batik' }));
+app.get('/data/info-login', api.infoLogin);
 
 // ---------- Data untuk aplikasi React ----------
 app.get('/data/awal', api.awal);
