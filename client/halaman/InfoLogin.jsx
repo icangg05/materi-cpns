@@ -1,7 +1,7 @@
 // Riwayat masuk semua akun (/info-login). Bisa dibuka tanpa masuk, jadi isinya hanya waktu, nama
 // perangkat, dan kota perkiraan (tanpa alamat IP). Tampilan "malam batik": seluruh halaman biru batik
 // seperti halaman masuk, aksen emas, panel per akun berisi status sekarang, akses terakhir (halaman
-// apa dan kapan), lalu 2 login terbaru; riwayat lengkapnya di modal. Data dimuat ulang tiap menit
+// apa dan kapan), lalu tombol ke modal berisi seluruh riwayat login. Data dimuat ulang tiap menit
 // selama halaman terlihat, jadi status online tetap baru. Dua hal dibedakan: status login perangkat
 // ("Masih login", titik diam) dan aktivitas ("Sedang membuka aplikasi"). Satu-satunya gerak: denyut titik
 // hijau di kotak Aktivitas, hanya saat aplikasinya sedang dibuka. Halaman ini sendiri tidak dihitung
@@ -41,12 +41,10 @@ function Titik({ kelas, denyut }) {
 const BATAS_ONLINE_MS = 3 * 60 * 1000;
 /** Jeda polling data halaman ini. */
 const MUAT_ULANG_MS = 60 * 1000;
-/** Login yang tampil langsung di panel; sisanya di modal "Lihat semua". */
-const TAMPIL_AWAL = 2;
 /** Akses ini masih baru: aplikasinya sedang terbuka. */
 const sedangBuka = (akses) => Boolean(akses?.t && Date.now() - akses.t < BATAS_ONLINE_MS);
 
-/** Satu login di garis waktu: info perangkat dan status loginnya saja (aktivitas ada di kotak atas). */
+/** Satu login di garis waktu modal: info perangkat dan status loginnya saja (aktivitas ada di panel). */
 function ItemLogin({ p }) {
   const s = STATUS[p.status] || STATUS.berakhir;
   const redup = p.status !== 'aktif';
@@ -76,7 +74,7 @@ function ItemLogin({ p }) {
 /** Kotak "Aktivitas": sedang membuka aplikasi atau tidak, kapan terakhir, dan halaman apa. */
 function AksesTerakhir({ akses, online }) {
   return (
-    <div className="mb-6 rounded-xl bg-white/[0.06] px-4 py-3 ring-1 ring-white/10">
+    <div className="mb-4 rounded-xl bg-white/[0.06] px-4 py-3 ring-1 ring-white/10">
       <p className="font-display text-xs font-bold uppercase tracking-wide text-emas-300">Aktivitas</p>
       {akses ? (
         <>
@@ -106,9 +104,8 @@ function PanelAkun({ a, no }) {
   const idJudul = `akun-${no}`;
   const dialog = useDialog(`riwayat-${no}`);
   const online = sedangBuka(kini?.akses);
-  const lebih = a.masuk.length > TAMPIL_AWAL;
   return (
-    <section className="break-inside-avoid rounded-2xl border border-white/15 bg-korpri-950/60 shadow-[0_24px_48px_-24px_rgb(0_0_0/0.7)] lg:mb-5" aria-labelledby={idJudul}>
+    <section className="rounded-2xl border border-white/15 bg-korpri-950/60 shadow-[0_24px_48px_-24px_rgb(0_0_0/0.7)]" aria-labelledby={idJudul}>
       <div className="flex items-center gap-3.5 border-b border-white/10 px-4 py-4 sm:px-5">
         <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-emas-300 font-display text-xl font-extrabold text-korpri-950" aria-hidden="true">{a.nama.charAt(0)}</span>
         <div className="min-w-0 flex-1">
@@ -138,33 +135,23 @@ function PanelAkun({ a, no }) {
             {!a.masuk.length ? (
               <div className="flex items-center gap-3 rounded-xl border border-dashed border-white/20 px-4 py-5 text-sm text-korpri-100">
                 <Ikon n="jam" className="h-5 w-5 shrink-0 text-emas-300" />
-                <span>Belum ada login yang tercatat. Login berikutnya akan muncul di sini.</span>
+                <span>Belum ada login yang tercatat.</span>
               </div>
             ) : (
-              <>
-                <h3 className="mb-4 font-display text-xs font-bold uppercase tracking-wide text-korpri-200">
-                  {lebih ? `${TAMPIL_AWAL} login terbaru` : 'Login terakhir'}
-                </h3>
-                <ol className="space-y-6" aria-label={`Login terbaru ${a.nama}`}>
-                  {a.masuk.slice(0, TAMPIL_AWAL).map((p, i) => <ItemLogin key={i} p={p} />)}
-                </ol>
-                {lebih && (
-                  <button
-                    type="button"
-                    onClick={() => dialog.buka()}
-                    aria-haspopup="dialog"
-                    className="mt-6 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-white/35 bg-white/5 px-4 py-2 font-display text-sm font-bold text-white transition hover:bg-white/10 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-emas-300/40"
-                  >
-                    Lihat semua riwayat ({a.masuk.length}) <Ikon n="chevron" className="h-4 w-4" />
-                  </button>
-                )}
-              </>
+              <button
+                type="button"
+                onClick={() => dialog.buka()}
+                aria-haspopup="dialog"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-white/35 bg-white/5 px-4 py-2 font-display text-sm font-bold text-white transition hover:bg-white/10 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-emas-300/40"
+              >
+                Lihat riwayat login ({a.masuk.length}) <Ikon n="chevron" className="h-4 w-4" />
+              </button>
             )}
           </>
         )}
       </div>
 
-      {lebih && (
+      {a.masuk.length > 0 && (
         <Dialog terbuka={dialog.terbuka} onTutup={dialog.tutup} latar labelledBy={`judul-riwayat-${no}`} className="m-auto w-[min(calc(100vw-2rem),34rem)] max-w-none overflow-hidden rounded-2xl bg-korpri-950 p-0 text-white shadow-2xl ring-1 ring-white/15">
           <div className="flex max-h-[min(88dvh,48rem)] flex-col">
             <div className="flex items-center justify-between gap-3 border-b border-white/10 py-2 pl-5 pr-2">
@@ -240,8 +227,8 @@ export default function InfoLogin() {
               <span>Riwayat belum tercatat karena penyimpanan (Upstash Redis) belum disambungkan ke situs.</span>
             </p>
           )}
-          {/* Kolom mengalir (bukan grid): panel akun yang riwayatnya pendek tidak meninggalkan ruang kosong */}
-          <div className="mt-8 space-y-5 sm:mt-10 lg:columns-2 lg:gap-5 lg:space-y-0">
+          {/* Grid baris per baris: tinggi panel hampir sama karena riwayat login ada di modal */}
+          <div className="mt-8 grid gap-5 sm:mt-10 lg:grid-cols-2 lg:items-start">
             {akun.map((a, i) => <PanelAkun key={i} a={a} no={i + 1} />)}
           </div>
           <p className="mt-8 max-w-2xl text-sm text-korpri-200">
