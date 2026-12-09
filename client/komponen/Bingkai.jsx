@@ -174,8 +174,42 @@ function PengaturUkuranTeks() {
   );
 }
 
+const TOMBOL_MENU = 'inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-full border px-3 py-2 text-sm font-bold focus:outline-hidden focus-visible:ring-2';
+
+/**
+ * Mode pantau di menu akun (hanya akun pemantau): pilih akun yang ingin dilihat, atau kembali ke akun
+ * sendiri. Lewat form biasa: server memasang/menghapus cookie mode pantau lalu aplikasi dimuat ulang.
+ */
+function PilihPantau({ pengguna }) {
+  const { pantau, bisaPantau } = pengguna;
+  return (
+    <div className="mt-4 border-t border-slate-200 pt-3">
+      <p className="font-display text-xs font-semibold uppercase tracking-wide text-slate-600">Mode pantau</p>
+      {!pantau && <p className="mt-0.5 text-xs leading-snug text-slate-600">Lihat aplikasi sebagai akun lain tanpa membuatnya keluar. Soal tidak bisa dikerjakan, dan tercatat di riwayat masuk.</p>}
+      <div className="mt-2.5 space-y-1.5">
+        {bisaPantau.map((t) => (
+          <form key={t.id} method="post" action="/pantau">
+            <input type="hidden" name="sebagai" value={t.id} />
+            <button type="submit" disabled={t.aktif} className={`${TOMBOL_MENU} border-slate-300 bg-white text-slate-800 hover:border-korpri-300 hover:bg-korpri-50 focus-visible:ring-korpri-300 disabled:border-red-200 disabled:bg-red-50 disabled:text-red-800`}>
+              <Ikon n="mata" className="h-4 w-4" /> {t.aktif ? `Sedang melihat ${t.nama}` : `Lihat sebagai ${t.nama}`}
+            </button>
+          </form>
+        ))}
+        {pantau && (
+          <form method="post" action="/pantau/selesai">
+            <button type="submit" className={`${TOMBOL_MENU} border-korpri-300 bg-korpri-50 text-korpri-800 hover:bg-korpri-100 focus-visible:ring-korpri-300`}>
+              <Ikon n="panahKiri" className="h-4 w-4" /> Kembali ke akun {pantau.oleh}
+            </button>
+          </form>
+        )}
+      </div>
+    </div>
+  );
+}
+
 /** Menu akun: <details> yang tertutup saat klik di luar, Esc, atau pindah halaman. */
 function MenuAkun({ pengguna }) {
+  const { pantau } = pengguna;
   const [buka, setBuka] = useState(false);
   const ref = useRef(null);
   const location = useLocation();
@@ -200,21 +234,32 @@ function MenuAkun({ pengguna }) {
 
   return (
     <details ref={ref} className="relative" open={buka} onToggle={(e) => setBuka(e.currentTarget.open)}>
-      <summary className={`flex h-11 cursor-pointer list-none items-center gap-2 rounded-full p-1 transition-colors lg:pr-3 [&::-webkit-details-marker]:hidden ${PIL_DIAM} ${FOKUS_GELAP}`} aria-label={`Menu akun ${pengguna.nama}`}>
-        <span className="grid h-9 w-9 place-items-center rounded-full bg-emas-300 font-display text-sm font-extrabold text-korpri-950">{pengguna.nama.charAt(0)}</span>
-        <span className="hidden text-sm font-semibold text-white lg:block">{pengguna.nama}</span>
+      <summary className={`flex h-11 cursor-pointer list-none items-center gap-2 rounded-full p-1 transition-colors lg:pr-3 [&::-webkit-details-marker]:hidden ${PIL_DIAM} ${FOKUS_GELAP}`} aria-label={pantau ? `Menu akun, mode pantau sebagai ${pengguna.nama}` : `Menu akun ${pengguna.nama}`}>
+        {pantau ? (
+          <span className="grid h-9 w-9 place-items-center rounded-full bg-red-600 text-white"><Ikon n="mata" className="h-5 w-5" /></span>
+        ) : (
+          <span className="grid h-9 w-9 place-items-center rounded-full bg-emas-300 font-display text-sm font-extrabold text-korpri-950">{pengguna.nama.charAt(0)}</span>
+        )}
+        <span className="hidden text-sm font-semibold text-white lg:block">{pantau ? `Pantau: ${pengguna.nama}` : pengguna.nama}</span>
         <Ikon n="chevronBawah" className="hidden h-4 w-4 text-korpri-200 lg:block" />
       </summary>
       {/* Di layar pendek (HP mendatar) panel digulir di dalam, tidak terpotong tepi bawah layar */}
       <div className="absolute right-0 top-full z-50 mt-3 max-h-[calc(100dvh-5.5rem)] w-64 overflow-y-auto overscroll-contain rounded-xl border border-slate-200 bg-white p-4 shadow-xl">
-        <p className="font-display text-xs font-semibold uppercase tracking-wide text-slate-600">Masuk sebagai</p>
+        <p className="font-display text-xs font-semibold uppercase tracking-wide text-slate-600">{pantau ? 'Melihat sebagai' : 'Masuk sebagai'}</p>
         <p className="mt-0.5 text-base font-bold text-slate-900">{pengguna.nama}</p>
-        <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-600">
-          <Ikon n="jam" className="h-3.5 w-3.5" /> {pengguna.ingat ? 'Perangkat ini diingat' : 'Sampai browser ditutup, maks. 12 jam'}
-        </p>
+        {pantau ? (
+          <p className="mt-2 rounded-lg bg-red-50 px-3 py-2 text-xs leading-snug text-red-800 ring-1 ring-red-200">
+            <strong className="font-bold">Mode pantau</strong> dari akun {pantau.oleh}. Hanya untuk melihat: soal tidak bisa dikerjakan, dan {pengguna.nama} tetap login di perangkatnya.
+          </p>
+        ) : (
+          <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-600">
+            <Ikon n="jam" className="h-3.5 w-3.5" /> {pengguna.ingat ? 'Perangkat ini diingat' : 'Sampai browser ditutup, maks. 12 jam'}
+          </p>
+        )}
         <Link to="/info-login" className="mt-3 inline-flex min-h-[32px] items-center gap-1 text-sm font-semibold text-korpri-700 underline-offset-4 hover:underline focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-300">
           Lihat riwayat masuk <Ikon n="chevron" className="h-4 w-4" />
         </Link>
+        {pengguna.bisaPantau?.length > 0 && <PilihPantau pengguna={pengguna} />}
         <PengaturUkuranTeks />
         {/* Muncul bila browser bisa memasang situs ini sebagai aplikasi (lib/pwa.js) */}
         {pwa.bisaPasang && (

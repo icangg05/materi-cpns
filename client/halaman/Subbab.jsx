@@ -13,6 +13,7 @@ import { siapkanSubbab } from '../data.js';
 import { useJudul, SITUS } from '../lib/halaman.js';
 import { siapkanJudul } from '../lib/teks.js';
 import { tulisTerakhir } from '../lib/penyimpanan.js';
+import { usePantau } from '../lib/pantau.js';
 import { infoTautan } from '../lib/tautan.js';
 import { url, adaIsi, namaPoin } from '../../shared/materi.js';
 
@@ -93,9 +94,11 @@ function IsiSubbab({ s }) {
   const lanjut = l ? { href: url.subbab(subtes.id, l.bab.id, l.sub.id), label: l.sub.judul } : null;
 
   // Penanda "Lanjutkan" di ringkasan subtes: subbab berisi yang terakhir dibuka di perangkat ini
+  // (tidak ditulis saat mode pantau, supaya penanda pemilik perangkat tidak tertimpa)
+  const pantau = usePantau();
   useEffect(() => {
-    if (adaIsi(s)) tulisTerakhir(subtes.id, b.id, s.id);
-  }, [subtes.id, b.id, s]);
+    if (!pantau && adaIsi(s)) tulisTerakhir(subtes.id, b.id, s.id);
+  }, [pantau, subtes.id, b.id, s]);
 
   // Subbab sebelum & sesudahnya diambil lebih dulu, supaya tombol navigasi langsung membuka isinya
   useEffect(() => {

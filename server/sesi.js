@@ -5,6 +5,8 @@
 // perangkat lama jadi "digantikan" dan diarahkan ke halaman masuk. Tiap masuk & keluar juga dicatat
 // sebagai riwayat (maks. MAKS_RIWAYAT peristiwa per akun) untuk halaman /info-login, begitu pula
 // halaman terakhir yang dibuka tiap sesi beserta waktunya (catatAkses), supaya bisa dipantau.
+// Mode pantau (server/auth.js) tidak membuat sesi untuk akun yang dipantau: aksesnya dicatat di sesi
+// pemantau dengan `sebagai`, dan akun yang dipantau mendapat catatan "terakhir dipantau" (dipantau).
 //
 // Di Vercel tiap instance punya memori sendiri, jadi sesi aktif disimpan di Upstash Redis (REST API,
 // lewat fetch biasa). Disambungkan dari dashboard Vercel: Storage → Upstash Redis → Connect ke proyek,
@@ -29,7 +31,8 @@ if (!ditegakkan) console.warn('[sesi] Redis belum disambungkan: aturan 1 akun 1 
 
 const kunci = (id) => `cpns:sesi:${id}`;
 const kunciRiwayat = (id) => `cpns:riwayat:${id}`;
-const kunciAkses = (id) => `cpns:akses:${id}`; // hash: sid → JSON {t, hal}
+const kunciAkses = (id) => `cpns:akses:${id}`; // hash: sid → JSON {t, hal, sebagai?}
+const kunciDipantau = (id) => `cpns:dipantau:${id}`; // JSON {t, oleh, hal}: terakhir dilihat lewat mode pantau
 const MAKS_RIWAYAT = 50;
 export const sidBaru = () => crypto.randomBytes(16).toString('base64url');
 
@@ -47,7 +50,8 @@ async function redis(...perintah) {
 }
 
 // File lokal dibaca ulang tiap kali (kecil), supaya beberapa server lokal sekaligus tetap sepakat.
-// Isi: { aktif: { id: { sid, sampai } }, riwayat: { id: [peristiwa terbaru dulu] }, akses: { id: { sid: {t, hal} } } }
+// Isi: { aktif: { id: { sid, sampai } }, riwayat: { id: [peristiwa terbaru dulu] }, akses: { id: { sid: {t, hal, sebagai?} } },
+//        dipantau: { id: {t, oleh, hal} } }
 const FILE_LOKAL = path.join(ROOT, '.cache', 'sesi-lokal.json');
 function bacaLokal() {
   let d;
@@ -56,7 +60,7 @@ function bacaLokal() {
   } catch {
     d = {};
   }
-  return { aktif: d.aktif || {}, riwayat: d.riwayat || {}, akses: d.akses || {} };
+  return { aktif: d.aktif || {}, riwayat: d.riwayat || {}, akses: d.akses || {}, dipantau: d.dipantau || {} };
 }
 function ubahLokal(ubah) {
   const data = bacaLokal();
@@ -126,6 +130,19 @@ async function bacaAkses(id) {
   return hasil;
 }
 
+/** Terakhir kali akun `id` dilihat lewat mode pantau: {t, oleh, hal}, atau null. */
+async function bacaDipantau(id) {
+  if (!bersama) {
+    const { dipantau } = bacaLokal();
+    return Object.hasOwn(dipantau, id) ? dipantau[id] : null;
+  }
+  try {
+    return JSON.parse((await redis('GET', kunciDipantau(id))) || 'null');
+  } catch {
+    return null;
+  }
+}
+
 /** Buang catatan akses sesi yang sudah tidak ada di riwayat (dipanggil saat masuk). */
 async function rapikanAkses(id) {
   const ada = new Set((await bacaRiwayat(id)).map((p) => p.sid));
@@ -186,21 +203,31 @@ export async function aktifkan(id, sid, ttlMs, info = {}) {
 const JEDA_AKSES_MS = 60 * 1000;
 const aksesTerakhir = new Map(); // "id.sid" → {t, hal} yang terakhir ditulis instance ini
 
-/** Catat halaman `hal` (path, mis. /subtes/twk/pancasila/sila-1) yang sedang dibuka sesi ini. */
-export async function catatAkses(id, sid, hal) {
+/**
+ * Catat halaman `hal` (path, mis. /subtes/twk/pancasila/sila-1) yang sedang dibuka sesi ini.
+ * `sebagai` = id akun yang sedang dipantau (mode pantau): akses tetap milik sesi pemantau, ditandai
+ * `sebagai`, dan akun itu mendapat catatan "terakhir dipantau" (bukan aksesnya sendiri, jadi status
+ * "Sedang membuka aplikasi" akun itu tidak berubah).
+ */
+export async function catatAkses(id, sid, hal, sebagai = '') {
   if (!ditegakkan) return;
   const k = `${id}.${sid}`;
   const t = Date.now();
   const lalu = aksesTerakhir.get(k);
-  if (lalu && lalu.hal === hal && t - lalu.t < JEDA_AKSES_MS) return;
+  if (lalu && lalu.hal === hal && lalu.sebagai === sebagai && t - lalu.t < JEDA_AKSES_MS) return;
   if (aksesTerakhir.size > 1000) aksesTerakhir.clear();
-  aksesTerakhir.set(k, { t, hal });
+  aksesTerakhir.set(k, { t, hal, sebagai });
+  const isi = sebagai ? { t, hal, sebagai } : { t, hal };
+  const pantau = { t, oleh: id, hal };
   try {
-    if (bersama) await redis('HSET', kunciAkses(id), sid, JSON.stringify({ t, hal }));
-    else
+    if (bersama) {
+      await redis('HSET', kunciAkses(id), sid, JSON.stringify(isi));
+      if (sebagai) await redis('SET', kunciDipantau(sebagai), JSON.stringify(pantau));
+    } else
       ubahLokal((d) => {
         if (!Object.hasOwn(d.akses, id)) d.akses[id] = {};
-        d.akses[id][sid] = { t, hal };
+        d.akses[id][sid] = isi;
+        if (sebagai) d.dipantau[sebagai] = pantau;
       });
   } catch (err) {
     console.error('[sesi] Gagal mencatat akses:', err.message);
@@ -249,11 +276,12 @@ export async function akhiri(id, sid) {
  *   berakhir   = habis waktunya (3 hari / 12 jam)
  * `selesai` = kapan sesi itu berhenti berlaku (tidak ada untuk yang aktif).
  * `akses` = halaman terakhir yang dibuka sesi itu beserta waktunya ({t, hal}, bila tercatat); `akses`
- * di tingkat akun = akses paling baru dari semua sesinya.
+ * di tingkat akun = akses paling baru dari semua sesinya (bisa bertanda `sebagai` bila akun ini pemantau).
+ * `dipantau` = kapan akun ini terakhir dilihat lewat mode pantau ({t, oleh, hal}), atau null.
  */
 export async function riwayatMasuk(id, maks = 20) {
-  if (!ditegakkan) return { aktif: false, masuk: [], akses: null };
-  const [peristiwa, aktif, akses] = await Promise.all([bacaRiwayat(id), baca(id), bacaAkses(id)]);
+  if (!ditegakkan) return { aktif: false, masuk: [], akses: null, dipantau: null };
+  const [peristiwa, aktif, akses, dipantau] = await Promise.all([bacaRiwayat(id), baca(id), bacaAkses(id), bacaDipantau(id)]);
   const keluar = new Map(peristiwa.filter((p) => p.jenis === 'keluar').map((p) => [p.sid, p.t]));
   const masuk = peristiwa.filter((p) => p.jenis === 'masuk');
   const daftar = masuk.slice(0, maks).map((p, i) => {
@@ -265,5 +293,5 @@ export async function riwayatMasuk(id, maks = 20) {
     return { ...p, ...a, status: 'berakhir', selesai: Math.min(p.sampai, Date.now()) };
   });
   const terbaru = Object.values(akses).reduce((x, y) => (!x || y.t > x.t ? y : x), null);
-  return { aktif: aktif != null, masuk: daftar, akses: terbaru };
+  return { aktif: aktif != null, masuk: daftar, akses: terbaru, dipantau };
 }

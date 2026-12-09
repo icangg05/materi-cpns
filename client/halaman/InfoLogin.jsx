@@ -6,6 +6,9 @@
 // ("Masih login", titik diam) dan aktivitas ("Sedang membuka aplikasi"). Satu-satunya gerak: denyut titik
 // hijau di kotak Aktivitas, hanya saat aplikasinya sedang dibuka. Halaman ini sendiri tidak dihitung
 // sebagai aktivitas (di luar Akar, jadi tidak melapor ?hal=).
+// Mode pantau (server/auth.js) tercatat terbuka di sini: aktivitas pemantau berbunyi "Login sebagai
+// <akun> → <halaman>", dan panel akun yang dipantau menyebut siapa yang terakhir melihatnya, kapan, dan
+// di halaman apa.
 import { useEffect, useRef } from 'react';
 import { Link, useLoaderData, useRevalidator } from 'react-router';
 import { Ikon } from '../komponen/Ikon.jsx';
@@ -71,8 +74,38 @@ function ItemLogin({ p }) {
   );
 }
 
+/** "Login sebagai Imam → TWK › Pancasila" (aktivitas pemantau) atau "Halaman: …". */
+function HalamanAkses({ akses, online }) {
+  const hal = <span className="break-words font-semibold text-white">{akses.hal}</span>;
+  if (!akses.sebagai) return <>{online ? 'Halaman' : 'Halaman terakhir'}: {hal}</>;
+  return (
+    <>
+      <Ikon n="mata" className="mr-1.5 inline h-3.5 w-3.5 align-[-0.15em] text-emas-300" />
+      {online ? 'Login sebagai' : 'Terakhir login sebagai'} <span className="font-semibold text-white">{akses.sebagai}</span>
+      <Ikon n="panahKanan" className="mx-1.5 inline h-3.5 w-3.5 align-[-0.15em] text-emas-300" />
+      <span className="sr-only">halaman </span>{hal}
+    </>
+  );
+}
+
+/** Akun ini terakhir dilihat lewat mode pantau: siapa, kapan, dan halaman apa. */
+function Dipantau({ d }) {
+  const sedang = sedangBuka(d);
+  return (
+    <div className="mt-3 border-t border-white/10 pt-3 text-sm">
+      <p className="flex items-center gap-2 font-semibold text-emas-200">
+        <Ikon n="mata" className="h-4 w-4 shrink-0" />
+        {sedang ? `Sedang dilihat ${d.oleh} lewat mode pantau` : `Terakhir dilihat ${d.oleh} lewat mode pantau`}
+      </p>
+      <p className="mt-0.5 text-korpri-200">
+        <span className="break-words font-semibold text-korpri-50">{d.hal}</span> · {!sedang && <><Waktu ms={d.t} format="relatif" /> · </>}<Waktu ms={d.t} className="tabular-nums" />
+      </p>
+    </div>
+  );
+}
+
 /** Kotak "Aktivitas": sedang membuka aplikasi atau tidak, kapan terakhir, dan halaman apa. */
-function AksesTerakhir({ akses, online }) {
+function AksesTerakhir({ akses, online, dipantau }) {
   return (
     <div className="mb-4 rounded-xl bg-white/[0.06] px-4 py-3 ring-1 ring-white/10">
       <p className="font-display text-xs font-bold uppercase tracking-wide text-emas-300">Aktivitas</p>
@@ -84,7 +117,7 @@ function AksesTerakhir({ akses, online }) {
             <p className="mt-1 flex items-center gap-2 font-semibold text-korpri-50"><Titik kelas="bg-korpri-400" />Tidak sedang membuka aplikasi</p>
           )}
           <p className="mt-1.5 text-sm text-korpri-100">
-            {online ? 'Halaman' : 'Halaman terakhir'}: <span className="break-words font-semibold text-white">{akses.hal}</span>
+            <HalamanAkses akses={akses} online={online} />
           </p>
           <p className="mt-0.5 text-sm text-korpri-200">
             {online ? 'Tercatat ' : <>Terakhir dibuka <Waktu ms={akses.t} format="relatif" /> · </>}
@@ -94,6 +127,7 @@ function AksesTerakhir({ akses, online }) {
       ) : (
         <p className="mt-1 text-sm text-korpri-100">Belum tercatat. Aktivitas dicatat saat akun ini membuka halaman materi.</p>
       )}
+      {dipantau && <Dipantau d={dipantau} />}
     </div>
   );
 }
@@ -131,7 +165,7 @@ function PanelAkun({ a, no }) {
           <p className="rounded-xl bg-red-400/10 px-4 py-3 text-sm text-red-100 ring-1 ring-red-300/30">Riwayat akun ini gagal dimuat. Coba muat ulang halaman sebentar lagi.</p>
         ) : (
           <>
-            <AksesTerakhir akses={a.akses} online={online} />
+            <AksesTerakhir akses={a.akses} online={online} dipantau={a.dipantau} />
             {!a.masuk.length ? (
               <div className="flex items-center gap-3 rounded-xl border border-dashed border-white/20 px-4 py-5 text-sm text-korpri-100">
                 <Ikon n="jam" className="h-5 w-5 shrink-0 text-emas-300" />
@@ -233,7 +267,8 @@ export default function InfoLogin() {
           </div>
           <p className="mt-8 max-w-2xl text-sm text-korpri-200">
             <strong className="font-semibold text-korpri-100">Masih login</strong>: perangkat belum keluar.{' '}
-            <strong className="font-semibold text-korpri-100">Sedang membuka aplikasi</strong>: aplikasi terbuka di layar dalam 3 menit terakhir (halaman ini tidak dihitung).
+            <strong className="font-semibold text-korpri-100">Sedang membuka aplikasi</strong>: aplikasi terbuka di layar dalam 3 menit terakhir (halaman ini tidak dihitung).{' '}
+            <strong className="font-semibold text-korpri-100">Mode pantau</strong>: akun dilihat dari akun lain tanpa membuatnya keluar, hanya untuk melihat (soal tidak bisa dikerjakan).
             Data diperbarui tiap menit; lokasi hanya perkiraan, waktu mengikuti jam perangkatmu.
           </p>
         </div>

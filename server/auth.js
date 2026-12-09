@@ -126,15 +126,38 @@ function uraiKuki(req) {
   return { id, nama: u.nama || namaTampil(id), ingat: ingatTeks === '1', sampai: exp, sid };
 }
 
+// ---------- Mode pantau ----------
+// Akun pemantau bisa melihat situs sebagai akun lain, tanpa kata sandi akun itu dan tanpa menyentuh
+// sesi aktifnya (akun itu tidak keluar). Pilihan akun disimpan di cookie terpisah di perangkat
+// pemantau dan hanya dihormati bila sesi utama perangkat itu sah milik akun pemantau. Mode ini hanya
+// untuk melihat (aplikasi mematikan pengerjaan soal), ditandai watermark di layar, dan tercatat
+// terbuka di /info-login: aktivitas pemantau "Login sebagai …" dan catatan di panel akun yang dipantau.
+/** Akun yang boleh memakai mode pantau (id di pengguna.json). */
+export const PEMANTAU = new Set(['icang']);
+export const NAMA_KUKI_PANTAU = HTTPS ? '__Host-pantau' : 'pantau';
+/** Cookie sesi browser: mode pantau berakhir sendiri saat browser ditutup. */
+export const opsiKukiPantau = { httpOnly: true, secure: HTTPS, sameSite: 'lax', path: '/' };
+
+/** Akun yang bisa dipantau pengguna ini: [{id, nama}], kosong bila bukan pemantau. */
+export function targetPantau(p) {
+  if (!p || !PEMANTAU.has(p.id)) return [];
+  return Object.entries(daftar())
+    .filter(([id]) => id !== p.id)
+    .map(([id, u]) => ({ id, nama: u.nama || namaTampil(id) }));
+}
+
 /**
  * Pengguna yang sedang masuk di perangkat ini (null bila cookie tidak sah, sesinya habis, atau akun
- * ini sudah masuk di perangkat lain).
- * @returns {Promise<{pengguna: null | {id, nama, ingat, sampai, sid}}>}
+ * ini sudah masuk di perangkat lain). `pantau` = akun yang sedang dilihat lewat mode pantau ({id, nama}),
+ * hanya untuk akun pemantau.
+ * @returns {Promise<{pengguna: null | {id, nama, ingat, sampai, sid, pantau?: {id, nama}}}>}
  */
 export async function cekSesi(req) {
   const p = uraiKuki(req);
-  if (!p) return { pengguna: null };
-  return { pengguna: (await sesi.periksa(p.id, p.sid)) === 'ok' ? p : null };
+  if (!p || (await sesi.periksa(p.id, p.sid)) !== 'ok') return { pengguna: null };
+  const pilihan = bacaKuki(req.headers.cookie)[NAMA_KUKI_PANTAU];
+  const pantau = pilihan ? targetPantau(p).find((t) => t.id === pilihan) : null;
+  return { pengguna: pantau ? { ...p, pantau } : p };
 }
 
 /**
@@ -146,7 +169,7 @@ export async function catatAkses(p, hal) {
   if (!/^\/[\w\-./%]*$/.test(jalur)) return;
   // Halaman riwayat masuk bukan aktivitas belajar: jangan dihitung sebagai membuka aplikasi
   if (jalur === '/info-login') return;
-  await sesi.catatAkses(p.id, p.sid, jalur);
+  await sesi.catatAkses(p.id, p.sid, jalur, p.pantau?.id || '');
 }
 
 /** Keluar: sesi aktif akun ini dihapus bila memang milik perangkat ini. */

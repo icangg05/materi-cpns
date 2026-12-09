@@ -70,9 +70,16 @@ export function awal(req, res) {
   } catch (e) {
     console.error(e);
   }
-  const { nama, ingat } = res.locals.pengguna;
+  const p = res.locals.pengguna;
   res.json({
-    pengguna: { nama, ingat },
+    // Mode pantau: aplikasi tampil sebagai akun yang dipantau (`nama`), hanya untuk melihat.
+    // `pantau.oleh` = akun pemantau; `bisaPantau` = akun yang bisa dipilih di menu (hanya pemantau).
+    pengguna: {
+      nama: p.pantau ? p.pantau.nama : p.nama,
+      ingat: p.ingat,
+      pantau: p.pantau ? { oleh: p.nama } : null,
+      bisaPantau: auth.targetPantau(p).map((t) => ({ ...t, aktif: t.id === p.pantau?.id })),
+    },
     kisi: {
       judul: kisi.judul,
       catatan: kisi.catatan,
@@ -147,7 +154,8 @@ function namaHalaman(hal) {
   return [st.kode, b?.judul, s?.judul].filter(Boolean).join(' › ');
 }
 
-const aksesTampil = (a) => (a?.t ? { t: a.t, hal: namaHalaman(a.hal) } : null);
+/** Akses untuk /info-login: nama halaman (bukan path mentah), dan nama akun yang dipantau bila ada. */
+const aksesTampil = (a, nama) => (a?.t ? { t: a.t, hal: namaHalaman(a.hal), ...(a.sebagai ? { sebagai: nama(a.sebagai) } : {}) } : null);
 
 /**
  * GET /data/info-login: riwayat masuk semua akun. Bisa dibuka tanpa masuk, jadi yang dikirim hanya
@@ -157,11 +165,15 @@ const aksesTampil = (a) => (a?.t ? { t: a.t, hal: namaHalaman(a.hal) } : null);
 export async function infoLogin(req, res) {
   res.set('Cache-Control', 'no-store');
   const { pengguna } = await auth.cekSesi(req);
-  const akun = (await auth.riwayatSemua()).map((a) => ({
+  const semua = await auth.riwayatSemua();
+  const nama = (id) => semua.find((a) => a.id === id)?.nama || 'akun lain';
+  const akun = semua.map((a) => ({
     nama: a.nama,
     aktif: Boolean(a.aktif),
     galat: Boolean(a.galat),
-    akses: aksesTampil(a.akses),
+    akses: aksesTampil(a.akses, nama),
+    // Terakhir dilihat lewat mode pantau (siapa, kapan, halaman apa), supaya terbuka bagi pemilik akun
+    dipantau: a.dipantau?.t ? { oleh: nama(a.dipantau.oleh), t: a.dipantau.t, hal: namaHalaman(a.dipantau.hal) } : null,
     masuk: (a.masuk || []).map((p) => ({
       t: p.t,
       status: p.status,
@@ -171,7 +183,7 @@ export async function infoLogin(req, res) {
       ingat: Boolean(p.ingat),
       sampai: p.sampai,
       selesai: p.selesai,
-      akses: aksesTampil(p.akses),
+      akses: aksesTampil(p.akses, nama),
     })),
   }));
   res.json({ masuk: Boolean(pengguna), akun, tersedia: riwayatTersedia });

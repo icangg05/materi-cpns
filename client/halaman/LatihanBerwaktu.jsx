@@ -15,6 +15,8 @@
 // latihan). Halaman persiapan menampilkan riwayat itu; tiap entri membuka hasilnya (?hasil=<id>) dan
 // pembahasannya, jadi keduanya tetap ada setelah halaman dimuat ulang atau aplikasi ditutup. Entri
 // yang soalnya sudah diubah sejak dikerjakan hanya menampilkan ringkasannya (riwayatCocok di Ujian.jsx).
+// Mode pantau (lib/pantau.js): "Mulai latihan" dan "Ulangi latihan" dimatikan, jadi ujian tidak bisa
+// dimulai dan tidak ada riwayat yang ditulis; hasil dan pembahasan yang sudah ada tetap bisa dilihat.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useBlocker, useLoaderData, useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
 import { Ikon } from '../komponen/Ikon.jsx';
@@ -23,6 +25,7 @@ import { Dialog, useDialog } from '../komponen/Dialog.jsx';
 import { Rangkai } from '../komponen/Label.jsx';
 import { TOMBOL, IsiSoal, PilihanJawaban, PetaSoal, AlokasiWaktu, SorotanWaktu, ringkasAlokasi, RekapJawaban, RincianTopik, WARNA_AMBANG, teksAmbang, riwayatCocok } from '../komponen/Ujian.jsx';
 import { useAwal } from '../data.js';
+import { usePantau } from '../lib/pantau.js';
 import { useJudul, SITUS } from '../lib/halaman.js';
 import { tambahRiwayatLatihan, MAKS_RIWAYAT, kurangiGerak } from '../lib/penyimpanan.js';
 import { TEKS_WAKTU } from '../lib/waktu.js';
@@ -249,6 +252,16 @@ function TombolSetuju({ sibuk, teksSibuk, onClick, children }) {
   );
 }
 
+/** Keterangan di atas tombol mulai saat mode pantau. */
+function CatatanPantau() {
+  return (
+    <p className="mt-8 flex max-w-baca items-start gap-2 rounded-lg bg-red-50 px-3 py-2.5 text-sm text-red-800 ring-1 ring-red-200">
+      <Ikon n="mata" className="mt-0.5 h-4 w-4 shrink-0" />
+      <span><strong className="font-bold">Mode pantau:</strong> latihan hanya bisa dilihat, tidak bisa dikerjakan.</span>
+    </p>
+  );
+}
+
 /**
  * Modal konfirmasi sebelum ujian dimulai (dari "Mulai latihan" dan "Ulangi latihan"): waktu langsung
  * berjalan begitu disetujui. Bila riwayat sudah penuh, modal ini menyebut pengerjaan tertua yang akan
@@ -286,6 +299,7 @@ function KonfirmasiMulai({ dlg, idJudul, judul, teks, n, menit, terbuang, sibuk,
 
 function Sesi({ subtes, latihan }) {
   const { kisi, pengguna } = useAwal();
+  const pantau = usePantau();
   const location = useLocation();
   const navigate = useNavigate();
   const [params] = useSearchParams();
@@ -407,7 +421,7 @@ function Sesi({ subtes, latihan }) {
   const terbaru = useRef(null);
   terbaru.current = { mulai, selesaikan, dlg, dlgMulai, dlgUlang };
   function mintaMulai(menit) {
-    if (sibuk) return;
+    if (sibuk || pantau) return;
     setSibuk('mulai');
     jeda.current = setTimeout(() => {
       const t = terbaru.current;
@@ -630,7 +644,7 @@ function Sesi({ subtes, latihan }) {
           <Link to={url.pembahasan(subtes.id, latihan.no, tersimpan.id)} className={`${TOMBOL.besar} ${TOMBOL.utama}`}>
             Lihat pembahasan <Ikon n="panahKanan" className="h-4 w-4 shrink-0" />
           </Link>
-          <button type="button" onClick={() => dlgUlang.buka()} aria-haspopup="dialog" className={`${TOMBOL.besar} ${TOMBOL.garis}`}>
+          <button type="button" onClick={() => dlgUlang.buka()} disabled={Boolean(pantau)} aria-haspopup="dialog" className={`${TOMBOL.besar} ${TOMBOL.garis} disabled:pointer-events-none disabled:opacity-50`}>
             <Ikon n="ulang" className="h-4 w-4 shrink-0" /> Ulangi latihan
           </button>
           <Link to={url.latihan(subtes.id)} className={`${TAUTAN_DAFTAR} justify-center px-3`}>
@@ -743,8 +757,9 @@ function Sesi({ subtes, latihan }) {
         </ul>
       </section>
 
-      <div className="mt-8 flex flex-col gap-2 sm:flex-row sm:items-center">
-        <button type="button" onClick={() => dlgMulai.buka()} aria-haspopup="dialog" className={`${TOMBOL.bentuk} ${TOMBOL.utama} min-h-[52px] px-6 text-base`}>
+      {pantau && <CatatanPantau />}
+      <div className={`${pantau ? 'mt-3' : 'mt-8'} flex flex-col gap-2 sm:flex-row sm:items-center`}>
+        <button type="button" onClick={() => dlgMulai.buka()} disabled={Boolean(pantau)} aria-haspopup="dialog" className={`${TOMBOL.bentuk} ${TOMBOL.utama} min-h-[52px] px-6 text-base disabled:pointer-events-none disabled:opacity-50`}>
           Mulai latihan · {durasi} menit <Ikon n="panahKanan" className="h-5 w-5 shrink-0" />
         </button>
         <Link to={url.latihan(subtes.id)} className={`${TAUTAN_DAFTAR} justify-center px-3`}>

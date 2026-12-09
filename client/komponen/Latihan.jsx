@@ -1,12 +1,14 @@
 // Latihan soal: satu soal per layar, deret nomor gaya CAT, kunci tersembunyi sampai dibuka.
 // Setelah kunci semua soal terlihat, muncul rekap sesi (tidak disimpan) + tautan ke materi berikutnya.
 // Soal pilihan ganda biasa memakai `jawaban`; soal TKP memakai `skor` ({A:5, B:3, ...}).
+// Mode pantau (lib/pantau.js): soal hanya bisa dilihat; opsi, cek jawaban, dan buka kunci dimatikan.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { Ikon } from './Ikon.jsx';
 import { Bloks } from './Blok.jsx';
 import { html } from '../lib/teks.js';
 import { kurangiGerak } from '../lib/penyimpanan.js';
+import { usePantau } from '../lib/pantau.js';
 
 // Tombol di bawah opsi. Sebelum memilih tampil sekunder agar tidak mengundang mengintip; setelah
 // memilih menjadi tombol utama "Cek jawaban"; setelah dibuka "Sembunyikan". Kunci yang pernah
@@ -32,7 +34,7 @@ function statusSoal(q, j) {
   return j.pilihan === q.jawaban ? 'benar' : 'salah';
 }
 
-function KartuSoal({ q, nomor, j, tersembunyi, judul, onPilih, onBuka }) {
+function KartuSoal({ q, nomor, j, tersembunyi, judul, terkunci, onPilih, onBuka }) {
   const id = q.id || nomor;
   const pid = `pb-${id}`;
   const skor = q.skor || null;
@@ -94,9 +96,10 @@ function KartuSoal({ q, nomor, j, tersembunyi, judul, onPilih, onBuka }) {
               role="radio"
               aria-checked={k === j.pilihan}
               aria-disabled={j.dilihat || undefined}
+              disabled={terkunci}
               data-hasil={tanda || undefined}
               onClick={() => onPilih(k)}
-              className="opsi flex min-h-[48px] w-full items-start gap-3 rounded-lg border border-slate-300 bg-white p-3 text-left hover:border-korpri-300 hover:bg-korpri-50/40 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400 focus-visible:ring-offset-1"
+              className="opsi disabled:pointer-events-none disabled:opacity-60 flex min-h-[48px] w-full items-start gap-3 rounded-lg border border-slate-300 bg-white p-3 text-left hover:border-korpri-300 hover:bg-korpri-50/40 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400 focus-visible:ring-offset-1"
             >
               <span className="opsi-key grid h-8 w-8 shrink-0 place-items-center rounded-md border border-slate-300 bg-white text-sm font-bold text-slate-700">{k}</span>
               <span className="min-w-0 flex-1 pt-1 font-sans leading-relaxed text-slate-800" dangerouslySetInnerHTML={html(q.opsi[k])} />
@@ -111,16 +114,17 @@ function KartuSoal({ q, nomor, j, tersembunyi, judul, onPilih, onBuka }) {
           type="button"
           aria-expanded={j.terbuka}
           aria-controls={pid}
+          disabled={terkunci}
           onClick={() => {
             baruDibuka.current = !j.terbuka;
             onBuka();
           }}
-          className={`soal-buka ${TOMBOL_BUKA.dasar} ${TOMBOL_BUKA[keadaan === 'lagi' ? 'intip' : keadaan]}`}
+          className={`soal-buka ${TOMBOL_BUKA.dasar} ${TOMBOL_BUKA[keadaan === 'lagi' ? 'intip' : keadaan]} disabled:pointer-events-none disabled:opacity-50`}
         >
           <Ikon n={keadaan === 'tutup' ? 'mataTutup' : keadaan === 'cek' ? 'cek' : 'mata'} className="h-5 w-5" />
           <span>{TEKS_BUKA[keadaan]}</span>
         </button>
-        {!j.dilihat && !j.pilihan && <span className="text-center text-sm text-slate-600 sm:text-left">Pilih jawabanmu dulu, lalu cek.</span>}
+        {!terkunci && !j.dilihat && !j.pilihan && <span className="text-center text-sm text-slate-600 sm:text-left">Pilih jawabanmu dulu, lalu cek.</span>}
       </div>
       <div id={pid} className="pembahasan mt-5 border-t border-slate-200 pt-4" hidden={!j.terbuka}>
         <p className="font-display text-sm font-bold text-korpri-800">Pembahasan</p>
@@ -138,6 +142,7 @@ function KartuSoal({ q, nomor, j, tersembunyi, judul, onPilih, onBuka }) {
  * @param {Map} p.judul       id heading di soal (siapkanJudul)
  */
 export function Latihan({ daftar, lanjut, judul }) {
+  const pantau = usePantau();
   const n = daftar.length;
   const [jawab, setJawab] = useState(() => daftar.map(() => KOSONG));
   const [aktif, setAktif] = useState(0);
@@ -200,17 +205,26 @@ export function Latihan({ daftar, lanjut, judul }) {
         <span className="rounded-full bg-korpri-100 px-2.5 py-0.5 text-sm font-bold text-korpri-800">{n}</span>
       </h2>
       <div className="mb-4 flex flex-wrap items-end justify-between gap-x-6">
-        <p className="max-w-baca py-2.5 text-slate-700">
-          {semuaTerbuka ? (
-            'Semua kunci dan pembahasan sedang ditampilkan. Jawaban yang sudah kamu pilih ikut dicek.'
-          ) : (
-            <>Pilih jawabanmu, lalu tekan <strong className="font-semibold text-slate-800">Cek jawaban</strong>. Kunci dan pembahasan tersembunyi sampai kamu membukanya.</>
-          )}
-        </p>
-        <button type="button" onClick={bukaSemua} className="no-print -ml-1 inline-flex min-h-[44px] items-center gap-1.5 rounded-md px-1 text-sm font-semibold text-slate-600 underline decoration-slate-300 underline-offset-4 transition hover:text-korpri-800 hover:decoration-korpri-400 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400">
-          <Ikon n={semuaTerbuka ? 'mataTutup' : 'mata'} className="h-4 w-4 shrink-0" />
-          <span>{semuaTerbuka ? 'Sembunyikan semua pembahasan' : 'Buka semua kunci'}</span>
-        </button>
+        {pantau ? (
+          <p className="my-2.5 flex max-w-baca items-start gap-2 rounded-lg bg-red-50 px-3 py-2.5 text-sm text-red-800 ring-1 ring-red-200">
+            <Ikon n="mata" className="mt-0.5 h-4 w-4 shrink-0" />
+            <span><strong className="font-bold">Mode pantau:</strong> soal hanya bisa dilihat, tidak bisa dikerjakan atau dibuka kuncinya.</span>
+          </p>
+        ) : (
+          <>
+            <p className="max-w-baca py-2.5 text-slate-700">
+              {semuaTerbuka ? (
+                'Semua kunci dan pembahasan sedang ditampilkan. Jawaban yang sudah kamu pilih ikut dicek.'
+              ) : (
+                <>Pilih jawabanmu, lalu tekan <strong className="font-semibold text-slate-800">Cek jawaban</strong>. Kunci dan pembahasan tersembunyi sampai kamu membukanya.</>
+              )}
+            </p>
+            <button type="button" onClick={bukaSemua} className="no-print -ml-1 inline-flex min-h-[44px] items-center gap-1.5 rounded-md px-1 text-sm font-semibold text-slate-600 underline decoration-slate-300 underline-offset-4 transition hover:text-korpri-800 hover:decoration-korpri-400 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400">
+              <Ikon n={semuaTerbuka ? 'mataTutup' : 'mata'} className="h-4 w-4 shrink-0" />
+              <span>{semuaTerbuka ? 'Sembunyikan semua pembahasan' : 'Buka semua kunci'}</span>
+            </button>
+          </>
+        )}
       </div>
 
       <div ref={paket} className="paket-soal scroll-mt-20">
@@ -247,8 +261,9 @@ export function Latihan({ daftar, lanjut, judul }) {
               j={jawab[i]}
               tersembunyi={i !== aktif}
               judul={judul}
-              onPilih={(k) => !jawab[i].dilihat && ubah(i, (j) => ({ ...j, pilihan: j.pilihan === k ? '' : k }))}
-              onBuka={() => ubah(i, (j) => ({ ...j, terbuka: !j.terbuka, dilihat: j.dilihat || !j.terbuka }))}
+              terkunci={Boolean(pantau)}
+              onPilih={(k) => !pantau && !jawab[i].dilihat && ubah(i, (j) => ({ ...j, pilihan: j.pilihan === k ? '' : k }))}
+              onBuka={() => !pantau && ubah(i, (j) => ({ ...j, terbuka: !j.terbuka, dilihat: j.dilihat || !j.terbuka }))}
             />
           ))}
         </div>

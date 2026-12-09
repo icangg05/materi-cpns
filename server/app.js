@@ -162,6 +162,7 @@ app.post('/masuk', asalSama, async (req, res) => {
   auth.bersihkanGagal(req.ip);
   const { nilai, opsi } = await auth.mulaiSesi(hasil.id, hasil.token, ingat, kenali(req));
   res.cookie(auth.NAMA_KUKI, nilai, opsi);
+  res.clearCookie(auth.NAMA_KUKI_PANTAU, auth.opsiKukiPantau);
   res.redirect(303, lanjut);
 });
 
@@ -169,6 +170,7 @@ app.post('/keluar', asalSama, async (req, res) => {
   const { pengguna } = await auth.cekSesi(req);
   if (pengguna) await auth.akhiriSesi(pengguna);
   res.clearCookie(auth.NAMA_KUKI, auth.opsiHapusKuki);
+  res.clearCookie(auth.NAMA_KUKI_PANTAU, auth.opsiKukiPantau);
   res.redirect(303, '/masuk');
 });
 
@@ -208,6 +210,20 @@ app.use(async (req, res, next) => {
   if (req.path.startsWith('/data/')) return res.status(401).json({ ok: false });
   if (req.method !== 'GET' && req.method !== 'HEAD') return res.status(401).send('Silakan masuk dulu.');
   res.redirect(302, alamatMasuk(req.originalUrl));
+});
+
+// ---------- Mode pantau (hanya akun pemantau, lihat server/auth.js) ----------
+// Lewat form biasa seperti Keluar: server memasang/menghapus cookie lalu aplikasi dimuat ulang.
+app.post('/pantau', asalSama, async (req, res) => {
+  const form = await bacaForm(req);
+  const target = auth.targetPantau(res.locals.pengguna).find((t) => t.id === String(form.sebagai || ''));
+  if (!target) return res.status(403).send('Mode pantau tidak tersedia untuk akun ini.');
+  res.cookie(auth.NAMA_KUKI_PANTAU, target.id, auth.opsiKukiPantau);
+  res.redirect(303, '/');
+});
+app.post('/pantau/selesai', asalSama, (req, res) => {
+  res.clearCookie(auth.NAMA_KUKI_PANTAU, auth.opsiKukiPantau);
+  res.redirect(303, '/');
 });
 
 // ---------- Data untuk aplikasi React ----------
