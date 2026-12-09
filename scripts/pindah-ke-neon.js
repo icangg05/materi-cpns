@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Sekali jalan: memindahkan data lama ke database Neon.
-//   1. Akun dari server/pengguna.json → tabel pengguna (icang jadi pemantau).
+// Sekali jalan (sudah dijalankan ke produksi 2026-12-09): memindahkan data lama ke database Neon.
+//   1. Akun dari server/pengguna.json → tabel pengguna (icang jadi pemantau). File itu sudah dihapus
+//      dari repo setelah pindah; tanpa file itu bagian ini dilewati.
 //   2. Dari Upstash Redis (bila KV_REST_API_URL & KV_REST_API_TOKEN ada): sesi aktif (supaya cookie
 //      yang ada tetap sah dan tidak ada yang ter-logout), riwayat masuk, halaman terakhir tiap sesi,
 //      dan catatan "terakhir dipantau".

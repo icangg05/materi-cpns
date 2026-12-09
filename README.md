@@ -26,7 +26,7 @@ Perintah lain:
 | `npm start` | Jalankan mode produksi (jalankan `npm run build` dulu) |
 | `npm run sandi -- <nama>` | Tambah pengguna / ganti kata sandi (lihat di bawah) |
 | `npm run db:siapkan` | Buat tabel database yang belum ada (`server/skema.sql`) |
-| `npm run db:pindah` | Sekali jalan: pindahkan data lama (Redis & `pengguna.json`) ke Neon |
+| `npm run db:pindah` | Sekali jalan: pindahkan data lama dari Redis ke Neon (sudah dijalankan 2026-12-09) |
 
 Semua perintah di atas yang menyentuh database membaca `DATABASE_URL` dari `.env` (`node --env-file-if-exists`).
 
@@ -75,20 +75,20 @@ Perilaku lain:
 - **Database tidur.** Neon versi gratis tidur setelah ±5 menit tanpa permintaan. Permintaan pertama sesudahnya ±0,5–1 detik lebih lambat.
 - **Tanpa `DATABASE_URL`** (mis. `.env` belum diisi), server lokal memperingatkan saat mulai dan halaman masuk gagal.
 
-#### Pindah dari Upstash Redis dan `server/pengguna.json` (sekali)
+#### Pindah dari Upstash Redis dan `server/pengguna.json` (selesai 2026-12-09)
 
-Sebelum Neon, akun ada di `server/pengguna.json` dan sesi di Upstash Redis. `scripts/pindah-ke-neon.js` (`npm run db:pindah`) memindahkan semuanya, dan aman diulang:
+Sebelum Neon, akun ada di `server/pengguna.json` dan sesi di Upstash Redis. `scripts/pindah-ke-neon.js` sudah memindahkan semuanya ke database produksi. Skrip itu dijalankan sebelum dan sesudah deploy, jadi tidak ada yang ter-logout. Yang dipindah:
 
-- akun dari `pengguna.json` (icang jadi pemantau), tanpa menimpa akun yang sudah ada;
-- sesi aktif dari Redis beserta sisa waktunya, jadi tidak ada yang ter-logout;
+- tiga akun (icang sebagai pemantau);
+- sesi aktif beserta sisa waktunya;
 - riwayat masuk, halaman terakhir tiap sesi, dan catatan dipantau.
 
-Urutannya:
+Setelah itu `server/pengguna.json` dihapus dari repo. Skrip pindah tetap disimpan sebagai catatan; tanpa `pengguna.json` ia hanya membaca Redis (`KV_REST_API_URL` + `KV_REST_API_TOKEN`) dan aman diulang.
 
-1. `vercel env pull .env.produksi --environment=production` (memuat `DATABASE_URL` produksi dan kredensial Redis), lalu `node --env-file=.env.produksi scripts/pindah-ke-neon.js`. Skrip ini juga membuat tabel.
-2. Gabungkan kode ke `main` dan tunggu deploy selesai. Jalankan perintah langkah 1 sekali lagi untuk menangkap login yang terjadi selama deploy. Login atau Keluar yang sudah tercatat di Neon tidak ditimpa.
-3. Hapus `.env.produksi`, putuskan Upstash dari proyek di Vercel, dan hapus `server/pengguna.json` dari repo.
-4. Karena hash lama masih ada di riwayat git (repo publik), ganti kata sandi semua akun sekali: `npm run sandi -- <nama>` dengan URL produksi.
+Masih perlu dikerjakan pemilik situs:
+
+- putuskan Upstash dari proyek di Vercel, karena tidak dipakai lagi;
+- ganti kata sandi semua akun sekali, karena hash lama masih ada di riwayat git dan repo ini publik (`npm run sandi -- <nama>` dengan URL produksi).
 
 Riwayat Mini Tryout yang masih ada di HP pindah sendiri saat akun itu membuka aplikasi (lihat [Riwayat pengerjaan](#riwayat-pengerjaan)).
 
@@ -163,7 +163,6 @@ server/
 ├── skema.sql, skema.js  Skema tabel & penjalannya (npm run db:siapkan)
 ├── perangkat.js         Nama perangkat (User-Agent + Client Hints) & kota perkiraan untuk riwayat masuk
 ├── views.js, config.js  Pengaturan Eta & konstanta situs
-├── pengguna.json        Daftar pengguna lama, hanya dibaca skrip pindah; dihapus setelah pindah ke Neon
 └── index.js             Menjalankan server lokal
 views/                   Template Eta: layout, spa (kerangka SPA), masuk, offline, galat, sw.js
 src/css/app.css          Sumber Tailwind v4 (tema, warna, font, gaya kustom)
