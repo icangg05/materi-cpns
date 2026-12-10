@@ -38,7 +38,7 @@ export function IsiPoin({ no = 0, ikon = 'buku', nama, Judul = 'span', idJudul, 
       <span className={`row-span-2 grid h-7 w-7 place-items-center rounded-md font-display text-sm font-extrabold tabular-nums ${ubin}`} aria-hidden="true">
         {no || <Ikon n={ikon} className="h-4 w-4" />}
       </span>
-      <Judul id={idJudul} className={`col-start-2 flex min-h-7 items-center font-display text-lg font-bold leading-snug ${jenis === 'kosong' ? 'text-slate-700' : 'text-slate-900'}`}>
+      <Judul id={idJudul} className={`col-start-2 flex min-h-7 items-center font-display text-base font-bold leading-snug ${jenis === 'kosong' ? 'text-slate-700' : 'text-slate-900'}`}>
         <span>
           {no ? <span className="sr-only">Poin {no} kisi-kisi: </span> : null}
           {nama}

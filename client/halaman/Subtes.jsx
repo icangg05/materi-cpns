@@ -472,7 +472,7 @@ export function Ringkasan() {
               </span>
               <div className="min-w-0 flex-1">
                 <div className="flex items-start justify-between gap-3">
-                  <h4 id={`judul-bab-${b.id}`} className="font-display text-base font-extrabold leading-6 text-korpri-900">{b.judul}</h4>
+                  <h4 id={`judul-bab-${b.id}`} className="font-display text-sm font-extrabold leading-6 text-korpri-900">{b.judul}</h4>
                   <span className={`shrink-0 pt-0.5 text-xs tabular-nums ${subs.length && dibaca.jumlah(b) === subs.length ? 'font-semibold text-green-700' : 'text-slate-600'}`}>
                     {dibaca.jumlah(b) ? <>{dibaca.jumlah(b)}/{subs.length}<span className="sr-only"> subbab</span> dibaca</> : `${subs.length} subbab`}
                   </span>
