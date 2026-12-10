@@ -35,7 +35,7 @@ function Butir({ x }) {
 /**
  * Tabel materi. Tenang dan mudah dipindai: kartu putih, kepala biru muda, garis antarbaris saja (tanpa
  * belang dan tanpa garis tegak), kolom pertama cukup ditebalkan. Layar lebar: tabel. HP: satu kartu,
- * tiap baris dipisah garis; judul baris tebal, lalu pasangan label kecil abu-abu bergaris bawah emas + isi.
+ * tiap baris dipisah garis; judul baris tebal, lalu pasangan label kecil abu-abu bergaris bawah emas tua yang tipis + isi.
  */
 function Tabel({ b }) {
   const cols = b.columns || [];
@@ -89,7 +89,7 @@ function Tabel({ b }) {
             <dl className={sempit && kolomNo ? 'min-w-0 flex-1 space-y-2.5 pt-1' : 'mt-2 space-y-2.5'}>
               {r.slice(1).map((cell, i) => (
                 <div key={i}>
-                  <dt className="text-xs font-semibold text-slate-600 underline decoration-emas-400 decoration-2 underline-offset-4" dangerouslySetInnerHTML={html(cols[i + 1] || '')} />
+                  <dt className="text-xs font-semibold text-slate-600 underline decoration-emas-600 decoration-1 underline-offset-4" dangerouslySetInnerHTML={html(cols[i + 1] || '')} />
                   <dd className="mt-1.5 leading-relaxed text-slate-800" dangerouslySetInnerHTML={html(cell)} />
                 </div>
               ))}
