@@ -264,6 +264,10 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    /* Tanpa cubit-zoom dan ketuk-dua-kali-zoom di HP (diminta pengguna 2026-12-10; lihat juga meta
+       viewport di views/layout.eta dan public/assets/js/tampilan.js). Geser tetap bisa, termasuk di
+       dalam tabel dan panel yang bergulir. Teks diperbesar lewat menu akun → Ukuran teks. */
+    touch-action: pan-x pan-y;
   }
 
   body {

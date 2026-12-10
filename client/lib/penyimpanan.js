@@ -78,6 +78,8 @@ function rapikanEntri(h) {
     sidik: Array.isArray(h.sidik) ? h.sidik.map(String) : [],
     jawab: h.jawab.map((x) => (typeof x === 'string' ? x : '')),
     ragu: h.jawab.map((_, i) => Boolean(h.ragu?.[i])),
+    // Susunan opsi tiap soal saat dikerjakan (huruf asli dalam urutan tampil); [] = tidak diacak
+    urutan: h.jawab.map((_, i) => (Array.isArray(h.urutan?.[i]) ? h.urutan[i].map(String) : [])),
   };
 }
 
@@ -148,7 +150,7 @@ export function bacaRiwayatLatihan(idSubtes, no) {
 /**
  * Catat satu pengerjaan yang baru selesai milik `akun` (akun yang masuk, bukan mode pantau): masuk
  * salinan di memori dan antrean kirim, lalu dikirim ke server.
- * @param {{durasi: number, pakai: number, habis: boolean, skor: number, maks: number, sidik: string[], jawab: string[], ragu: boolean[]}} hasil
+ * @param {{durasi: number, pakai: number, habis: boolean, skor: number, maks: number, sidik: string[], jawab: string[], ragu: boolean[], urutan: string[][]}} hasil
  * @returns {string} id entri yang tersimpan
  */
 export function tambahRiwayatLatihan(akun, idSubtes, no, hasil) {

@@ -6,6 +6,9 @@
 // - Tema (localStorage cpns2026.tema): "gelap", "otomatis" (ikuti perangkat), atau tidak ada = terang.
 //   Tema gelap = data-tema="gelap" di <html> (src/css/app.css, bagian "Tema gelap"). Kunci dan nilainya
 //   harus sama dengan client/lib/tema.js, yang mengurus perubahannya.
+// - Zoom layar di HP dimatikan (diminta pengguna 2026-12-10). Chrome Android cukup dengan meta viewport
+//   (user-scalable=no, views/layout.eta) dan touch-action di src/css/app.css; Safari iPhone mengabaikan
+//   user-scalable=no, jadi gerakan cubitnya (gesturestart, khusus WebKit) ditahan di sini.
 (function () {
   var akar = document.documentElement;
   try {
@@ -24,4 +27,7 @@
   } catch (e) {
     // Penyimpanan diblokir: tema terang
   }
+  document.addEventListener('gesturestart', function (e) {
+    e.preventDefault();
+  }, { passive: false });
 })();

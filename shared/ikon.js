@@ -53,6 +53,8 @@ export const PATH_IKON = {
   // → otak), TKP (karakteristik pribadi → profil), Kisi-Kisi (papan klip berdaftar)
   beranda: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9"/>',
   bendera: '<path d="M5 21V4"/><path d="M5 4h13l-2.5 4.5L18 13H5"/>',
+  // Acak: dua panah bersilang (urutan opsi Mini Tryout diacak)
+  acak: '<path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-7.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/>',
   otak: '<path d="M12 18V5"/><path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4"/><path d="M17.6 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.6 1.5"/><path d="M18 5.13a4 4 0 0 1 2.52 5.77"/><path d="M18 18a4 4 0 0 0 2-7.46"/><path d="M19.97 17.48A4 4 0 1 1 12 18a4 4 0 1 1-7.97-.52"/><path d="M6 18a4 4 0 0 1-2-7.46"/><path d="M6 5.13a4 4 0 0 0-2.52 5.77"/>',
   profil: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="4"/><path d="M18 20a6 6 0 0 0-12 0"/>',
   // TWK: perisai berbintang (perisai Pancasila + bintang sila pertama; bukan Lambang Negara, yang

@@ -5,30 +5,13 @@
 // Aplikasi mengirim perubahan lewat POST /data/dibaca dari antrean di perangkat (client/lib/dibaca.js),
 // jadi tanda yang dibuat saat offline terkirim begitu online. Mengirim ulang aman.
 //
-// Tabelnya dibuat sendiri bila belum ada (deploy pertama sesudah fitur ini), jadi database produksi
-// tidak perlu disiapkan dulu dengan npm run db:siapkan.
+// Tabelnya dibuat sendiri bila belum ada (denganSkema di server/skema.js).
 import { sql, transaksi, ms } from './db.js';
-import { siapkanSkema } from './skema.js';
+import { denganSkema } from './skema.js';
 import * as data from './data.js';
 
 /** Batas satu kiriman: cukup untuk semua subbab semua subtes. */
 export const MAKS_KIRIM = 2000;
-
-let siapkan = null;
-/** Jalankan `f`; bila tabelnya belum ada (kode Postgres 42P01), siapkan skema sekali lalu coba lagi. */
-async function denganTabel(f) {
-  try {
-    return await f();
-  } catch (err) {
-    if (err?.code !== '42P01') throw err;
-    siapkan ??= siapkanSkema().catch((e) => {
-      siapkan = null;
-      throw e;
-    });
-    await siapkan;
-    return f();
-  }
-}
 
 /** "<bab>/<subbab>" semua subbab satu subtes, atau null bila subtesnya tidak ada atau materinya rusak. */
 function subbabSubtes(subtes) {
@@ -60,7 +43,7 @@ export function rapikanUbah(masuk) {
 
 /** Tanda akun `id`: { [subtes]: { "<bab>/<subbab>": waktu ditandai (ms) } }. */
 export async function bacaDibaca(id) {
-  const baris = await denganTabel(() => sql`select subtes, bab, subbab, waktu from dibaca where pengguna_id = ${id}`);
+  const baris = await denganSkema(() => sql`select subtes, bab, subbab, waktu from dibaca where pengguna_id = ${id}`);
   const hasil = {};
   for (const b of baris) (hasil[b.subtes] ??= {})[`${b.bab}/${b.subbab}`] = ms(b.waktu);
   return hasil;
@@ -73,7 +56,7 @@ export async function bacaDibaca(id) {
 export async function simpanDibaca(id, ubah) {
   if (!ubah.length) return;
   const isi = JSON.stringify(ubah);
-  await denganTabel(() =>
+  await denganSkema(() =>
     transaksi((tx) => [
       tx`insert into dibaca (pengguna_id, subtes, bab, subbab)
          select ${id}, e.subtes, e.bab, e.sub

@@ -6,7 +6,11 @@
 // Aplikasi mengirim pengerjaan yang selesai lewat POST /data/riwayat, termasuk riwayat lama yang
 // masih tersimpan di perangkat (dipindah otomatis sekali, lihat client/lib/penyimpanan.js). Entri
 // yang sudah ada (id sama) diabaikan, jadi mengirim ulang aman.
+//
+// `urutan` = susunan opsi tiap soal saat dikerjakan (opsi diacak tiap pengerjaan), dipakai halaman
+// pembahasan. Kolomnya ditambahkan sendiri di database lama (denganSkema di server/skema.js).
 import { sql, transaksi, ms } from './db.js';
+import { denganSkema } from './skema.js';
 import * as data from './data.js';
 
 export const MAKS_RIWAYAT = 5;
@@ -49,13 +53,14 @@ export function rapikan(e) {
     sidik: daftar(e.sidik, (s) => String(s).slice(0, 64)),
     jawab: daftar(e.jawab, (j) => (typeof j === 'string' ? j.slice(0, 4) : '')),
     ragu: daftar(e.ragu, Boolean),
+    urutan: daftar(e.urutan, (u) => (Array.isArray(u) ? u.slice(0, 10).map((k) => String(k).slice(0, 4)) : [])),
   };
 }
 
-/** Semua riwayat akun `id`: [{subtes, no, id, selesai, durasi, pakai, habis, skor, maks, sidik, jawab, ragu}], terbaru dulu. */
+/** Semua riwayat akun `id`: [{subtes, no, id, selesai, durasi, pakai, habis, skor, maks, sidik, jawab, ragu, urutan}], terbaru dulu. */
 export async function bacaRiwayat(id) {
-  const baris = await sql`select subtes, no, id, selesai, durasi, pakai, habis, skor, maks, sidik, jawab, ragu
-                          from riwayat_latihan where pengguna_id = ${id} order by selesai desc`;
+  const baris = await denganSkema(() => sql`select subtes, no, id, selesai, durasi, pakai, habis, skor, maks, sidik, jawab, ragu, urutan
+                          from riwayat_latihan where pengguna_id = ${id} order by selesai desc`);
   return baris.map((b) => ({ ...b, selesai: ms(b.selesai) }));
 }
 
@@ -65,16 +70,16 @@ export async function bacaRiwayat(id) {
  */
 export async function simpanRiwayat(id, entri) {
   if (!entri.length) return;
-  await transaksi((tx) => [
-    tx`insert into riwayat_latihan (pengguna_id, subtes, no, id, selesai, durasi, pakai, habis, skor, maks, sidik, jawab, ragu)
-       select ${id}, e.subtes, e.no, e.id, to_timestamp(e.selesai / 1000.0), e.durasi, e.pakai, e.habis, e.skor, e.maks, e.sidik, e.jawab, e.ragu
+  await denganSkema(() => transaksi((tx) => [
+    tx`insert into riwayat_latihan (pengguna_id, subtes, no, id, selesai, durasi, pakai, habis, skor, maks, sidik, jawab, ragu, urutan)
+       select ${id}, e.subtes, e.no, e.id, to_timestamp(e.selesai / 1000.0), e.durasi, e.pakai, e.habis, e.skor, e.maks, e.sidik, e.jawab, e.ragu, e.urutan
        from jsonb_to_recordset(${JSON.stringify(entri)}::jsonb) as e(
          subtes text, no integer, id text, selesai double precision, durasi integer, pakai integer, habis boolean,
-         skor integer, maks integer, sidik jsonb, jawab jsonb, ragu jsonb)
+         skor integer, maks integer, sidik jsonb, jawab jsonb, ragu jsonb, urutan jsonb)
        on conflict (pengguna_id, subtes, no, id) do nothing`,
     tx`delete from riwayat_latihan r using (
-         select subtes, no, id, row_number() over (partition by subtes, no order by selesai desc, id desc) as urutan
+         select subtes, no, id, row_number() over (partition by subtes, no order by selesai desc, id desc) as peringkat
          from riwayat_latihan where pengguna_id = ${id}) s
-       where r.pengguna_id = ${id} and r.subtes = s.subtes and r.no = s.no and r.id = s.id and s.urutan > ${MAKS_RIWAYAT}`,
-  ]);
+       where r.pengguna_id = ${id} and r.subtes = s.subtes and r.no = s.no and r.id = s.id and s.peringkat > ${MAKS_RIWAYAT}`,
+  ]));
 }

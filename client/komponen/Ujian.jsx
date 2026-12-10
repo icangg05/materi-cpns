@@ -11,7 +11,7 @@ import { Rangkai } from './Label.jsx';
 import { html } from '../lib/teks.js';
 import { bacaRiwayatLatihan } from '../lib/penyimpanan.js';
 import { url, namaPoin, totalSoal } from '../../shared/materi.js';
-import { rentangDurasi, ambangLatihan, statusAmbang, sidikSoal, cocokkanJawaban } from '../../shared/latihan.js';
+import { rentangDurasi, ambangLatihan, statusAmbang, sidikSoal, cocokkanJawaban, susunanOpsi } from '../../shared/latihan.js';
 
 // Bentuk tombol pil tanpa ukuran. Padding mendatar, tinggi, dan ukuran teks sengaja tidak di sini:
 // dua kelas Tailwind untuk properti yang sama (mis. px-4 dan px-3) tidak saling menimpa menurut urutan
@@ -88,8 +88,9 @@ export function DaftarLatihanSubtes({ subtes, daftar, label }) {
 }
 
 /**
- * Riwayat pengerjaan satu latihan, sudah dicocokkan dengan soal sekarang. Entri `utuh` membawa `jawab`
- * dan `ragu` menurut urutan soal sekarang, jadi hasil dan pembahasannya bisa dibuka. Entri tidak utuh
+ * Riwayat pengerjaan satu latihan, sudah dicocokkan dengan soal sekarang. Entri `utuh` membawa `jawab`,
+ * `ragu`, dan `urutan` (susunan opsi saat dikerjakan) menurut urutan soal sekarang, jadi hasil dan
+ * pembahasannya bisa dibuka. Entri tidak utuh
  * (soalnya sudah diubah sejak dikerjakan) hanya berlaku ringkasannya: waktu, skor, lama pengerjaan.
  */
 export function riwayatCocok(subtes, latihan) {
@@ -151,15 +152,21 @@ export function IsiSoal({ q, judul }) {
 /**
  * Pilihan jawaban satu soal.
  * - Saat ujian: `onPilih(k)` dipanggil ketika opsi diketuk (mengetuk pilihan yang sama membatalkannya).
- * - Saat pembahasan (`tinjau`): opsi terkunci; kunci ditandai benar dan pilihan yang keliru ditandai
- *   salah (soal TKP: skor tiap opsi ditampilkan, opsi berskor tertinggi ditandai).
+ *   `urutan` (huruf asli dalam urutan acak, lihat acakOpsi di shared/latihan.js) mengatur susunan
+ *   opsi. Huruf yang tampil mengikuti posisi (A, B, C dari atas), tetapi `k` dan `pilih` tetap huruf
+ *   aslinya.
+ * - Saat pembahasan (`tinjau`): opsi terkunci, dengan `urutan` yang sama seperti saat dikerjakan
+ *   (tersimpan di riwayat); kunci ditandai benar dan pilihan yang keliru ditandai salah (soal TKP: skor
+ *   tiap opsi ditampilkan, opsi berskor tertinggi ditandai).
  */
-export function PilihanJawaban({ q, nomor, pilih, onPilih, tinjau = false }) {
+export function PilihanJawaban({ q, nomor, pilih, onPilih, tinjau = false, urutan = null }) {
   const skor = q.skor || null;
   const terbaik = skor ? Math.max(...Object.values(skor).map(Number)) : null;
+  const asli = Object.keys(q.opsi || {});
+  const susunan = susunanOpsi(q, urutan);
   return (
     <div className="space-y-2.5" role="radiogroup" aria-label={`Pilihan jawaban soal ${nomor}`}>
-      {Object.keys(q.opsi || {}).map((k) => {
+      {susunan.map((k, posisi) => {
         let tanda = '';
         if (tinjau) {
           if (skor) tanda = Number(skor[k]) === terbaik ? 'benar' : '';
@@ -184,7 +191,7 @@ export function PilihanJawaban({ q, nomor, pilih, onPilih, tinjau = false }) {
             onClick={tinjau ? undefined : () => onPilih(k)}
             className="opsi flex min-h-[48px] w-full items-start gap-3 rounded-lg border border-slate-300 bg-white p-3 text-left hover:border-korpri-300 hover:bg-korpri-50/40 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400 focus-visible:ring-offset-1"
           >
-            <span className="opsi-key grid h-8 w-8 shrink-0 place-items-center rounded-md border border-slate-300 bg-white text-sm font-bold text-slate-700">{k}</span>
+            <span className="opsi-key grid h-8 w-8 shrink-0 place-items-center rounded-md border border-slate-300 bg-white text-sm font-bold text-slate-700">{asli[posisi]}</span>
             <span className="min-w-0 flex-1 pt-1 font-sans leading-relaxed text-slate-800" dangerouslySetInnerHTML={html(q.opsi[k])} />
             {isiTanda && <span className="opsi-tanda shrink-0 pt-1">{isiTanda}</span>}
           </button>

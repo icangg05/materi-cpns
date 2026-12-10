@@ -54,6 +54,9 @@ create table if not exists riwayat_latihan (
   ragu jsonb not null default '[]',
   primary key (pengguna_id, subtes, no, id)
 );
+-- urutan = susunan opsi tiap soal saat dikerjakan (huruf asli dalam urutan tampil; opsi diacak tiap
+-- pengerjaan sejak 2026-12-10), supaya pembahasan tampil dengan urutan yang sama. '[]' = tidak diacak.
+alter table riwayat_latihan add column if not exists urutan jsonb not null default '[]';
 
 -- Tanda "sudah dibaca" per subbab per akun (server/dibaca.js): satu baris = satu subbab yang sudah
 -- dibaca; membatalkan tanda menghapus barisnya.

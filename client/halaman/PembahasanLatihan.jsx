@@ -6,6 +6,10 @@
 // (sama seperti "Lihat kunci tanpa menjawab" di latihan soal subbab).
 // Soal bisa disaring (salah, tidak dijawab, benar); peta nomor dan tombol Sebelumnya/Berikutnya
 // mengikuti saringan itu.
+// Opsi tampil dengan susunan yang sama seperti saat dikerjakan (opsi diacak tiap pengerjaan; diminta
+// pengguna 2026-12-10), dan huruf yang disebut pembahasan ("Opsi C", daftar alasan A, B, D, E)
+// disesuaikan ke susunan itu (sesuaikanHurufPembahasan). Tanpa pengerjaan, atau pengerjaan lama yang
+// belum diacak: urutan asli.
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useLoaderData, useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
 import { Ikon } from '../komponen/Ikon.jsx';
@@ -17,7 +21,7 @@ import { useAwal } from '../data.js';
 import { useJudul, SITUS } from '../lib/halaman.js';
 import { TEKS_WAKTU } from '../lib/waktu.js';
 import { url, namaPoin } from '../../shared/materi.js';
-import { rekapHasil, nilaiSoal, nilaiMaks, opsiTerbaik } from '../../shared/latihan.js';
+import { rekapHasil, nilaiSoal, nilaiMaks, opsiTerbaik, susunanOpsi, hurufTampil, sesuaikanHurufPembahasan } from '../../shared/latihan.js';
 
 const SARING = [
   { id: 'semua', label: 'Semua' },
@@ -117,7 +121,13 @@ function Tinjau({ subtes, latihan }) {
   const pilih = hasil?.jawab[i] || '';
   const h = rekap.hasil[i];
   const topik = subtes.topik.find((t) => t.id === q.topik);
-  const kunci = opsiTerbaik(q);
+  // Susunan opsi saat dikerjakan; huruf yang tampil (bukan huruf asli di file) dipakai di semua teks
+  const susunan = susunanOpsi(q, hasil?.urutan?.[i]);
+  const peta = hurufTampil(q, susunan);
+  const huruf = (k) => peta[k] || k;
+  const kunci = huruf(opsiTerbaik(q));
+  const pilihTampil = huruf(pilih);
+  const pembahasan = sesuaikanHurufPembahasan(q.pembahasan || [], peta);
 
   const tampilkan = (ke) => {
     if (ke === i) return;
@@ -134,12 +144,12 @@ function Tinjau({ subtes, latihan }) {
   if (!intip) {
     if (q.skor) {
       status = pilih
-        ? <p className="font-bold text-slate-800">Skor pilihanmu ({pilih}): {nilaiSoal(q, pilih)} dari {nilaiMaks(q)}.</p>
+        ? <p className="font-bold text-slate-800">Skor pilihanmu ({pilihTampil}): {nilaiSoal(q, pilih)} dari {nilaiMaks(q)}.</p>
         : <p className="font-bold text-slate-800">Tidak dijawab. Skor tertinggi ada di opsi {kunci}.</p>;
     } else if (h === 'benar') {
-      status = <p className="flex items-center gap-2 font-bold text-green-800"><Ikon n="cek" className="h-5 w-5 shrink-0" /> Benar. Kamu memilih {pilih}.</p>;
+      status = <p className="flex items-center gap-2 font-bold text-green-800"><Ikon n="cek" className="h-5 w-5 shrink-0" /> Benar. Kamu memilih {pilihTampil}.</p>;
     } else if (h === 'salah') {
-      status = <p className="flex items-center gap-2 font-bold text-red-700"><Ikon n="silang" className="h-5 w-5 shrink-0" /> Kurang tepat. Kamu memilih {pilih}, kuncinya {kunci}.</p>;
+      status = <p className="flex items-center gap-2 font-bold text-red-700"><Ikon n="silang" className="h-5 w-5 shrink-0" /> Kurang tepat. Kamu memilih {pilihTampil}, kuncinya {kunci}.</p>;
     } else {
       status = <p className="font-bold text-slate-800">Tidak dijawab. Kuncinya {kunci}.</p>;
     }
@@ -190,12 +200,12 @@ function Tinjau({ subtes, latihan }) {
             </div>
             <IsiSoal q={q} />
             <div className="mt-5">
-              <PilihanJawaban q={q} nomor={i + 1} pilih={pilih} tinjau />
+              <PilihanJawaban q={q} nomor={i + 1} pilih={pilih} urutan={susunan} tinjau />
             </div>
             <div className="mt-4">{status}</div>
             <div className="mt-5 border-t border-slate-200 pt-4">
               <h3 className="font-display text-sm font-bold text-korpri-800">Pembahasan</h3>
-              <div className="mt-1 [&>*:last-child]:mb-0"><Bloks blocks={q.pembahasan || []} /></div>
+              <div className="mt-1 [&>*:last-child]:mb-0"><Bloks blocks={pembahasan} /></div>
             </div>
           </article>
 

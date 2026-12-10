@@ -81,6 +81,71 @@ export function rekapHasil(soal, jawab) {
 }
 
 /**
+ * Urutan opsi satu soal untuk satu pengerjaan: huruf opsi aslinya dalam urutan acak (diacak tiap kali
+ * ujian dimulai, seperti CAT; diminta pengguna 2026-12-10). Soal ber-`"acakOpsi": false` tetap
+ * berurutan, untuk opsi yang merujuk opsi lain ("A dan B benar", "Semua jawaban di atas").
+ * Jawaban tetap disimpan dengan huruf aslinya (penilaian dan sidik soal tidak berubah); urutannya ikut
+ * disimpan di riwayat, jadi pembahasan tampil dengan susunan yang sama (lihat hurufTampil).
+ * @param {() => number} [acak] sumber angka acak 0–1 (bawaan Math.random)
+ * @returns {string[]} mis. ['C', 'A', 'E', 'B', 'D']
+ */
+export function acakOpsi(q, acak = Math.random) {
+  const huruf = Object.keys(q?.opsi || {});
+  if (q?.acakOpsi === false) return huruf;
+  for (let i = huruf.length - 1; i > 0; i--) {
+    const j = Math.floor(acak() * (i + 1));
+    [huruf[i], huruf[j]] = [huruf[j], huruf[i]];
+  }
+  return huruf;
+}
+
+/**
+ * Susunan opsi yang dipakai untuk menampilkan soal: `urutan` bila berisi tepat semua huruf opsi soal
+ * itu, selain itu urutan asli (pengerjaan lama sebelum opsi diacak, atau soal yang opsinya berubah).
+ */
+export function susunanOpsi(q, urutan) {
+  const asli = Object.keys(q?.opsi || {});
+  const sah = Array.isArray(urutan) && urutan.length === asli.length && asli.every((k) => urutan.includes(k));
+  return sah ? urutan : asli;
+}
+
+/**
+ * Peta huruf asli → huruf yang tampil untuk satu susunan: opsi di posisi ke-n berhuruf ke-n (A, B, C
+ * dari atas). Mis. susunan ['C', 'A', 'B'] → { C: 'A', A: 'B', B: 'C' }.
+ */
+export function hurufTampil(q, susunan) {
+  const asli = Object.keys(q?.opsi || {});
+  return Object.fromEntries(susunan.map((k, i) => [k, asli[i]]));
+}
+
+/** Satu huruf opsi di teks pembahasan, mis. "Opsi C" / "opsi E". */
+const RUJUKAN_OPSI = /\b([Oo]psi)(\s+)([A-Z])\b/g;
+
+/**
+ * Pembahasan dengan huruf opsi disesuaikan ke susunan yang tampil (`peta` dari hurufTampil): rujukan
+ * "Opsi X" di teks dan label daftar alasan per opsi (A, B, D, E) diganti, lalu daftar yang semua
+ * butirnya berlabel opsi diurutkan ulang menurut huruf barunya. Pembahasan di file tetap ditulis dengan
+ * huruf asli. Peta kosong/identitas → pembahasan dikembalikan apa adanya.
+ */
+export function sesuaikanHurufPembahasan(blok, peta) {
+  if (!peta || Object.entries(peta).every(([k, v]) => k === v)) return blok;
+  const ganti = (teks) => teks.replace(RUJUKAN_OPSI, (m, kata, spasi, h) => (peta[h] ? kata + spasi + peta[h] : m));
+  const jalan = (x) => {
+    if (typeof x === 'string') return ganti(x);
+    if (Array.isArray(x)) return x.map(jalan);
+    if (!x || typeof x !== 'object') return x;
+    const baru = {};
+    for (const [k, v] of Object.entries(x)) baru[k] = k === 'label' && typeof v === 'string' && peta[v] ? peta[v] : k === 'type' ? v : jalan(v);
+    // Daftar alasan per opsi: urutkan menurut huruf baru (butir lain, mis. berlabel "Usul", dibiarkan)
+    if (baru.type === 'list' && Array.isArray(x.items) && x.items.length > 1 && x.items.every((it) => typeof it?.label === 'string' && peta[it.label])) {
+      baru.items = [...baru.items].sort((a, b) => a.label.localeCompare(b.label));
+    }
+    return baru;
+  };
+  return jalan(blok);
+}
+
+/**
  * Sidik isi satu soal (pertanyaan, opsi, dan kunci/skor; tanpa pembahasan): teks pendek yang sama
  * selama isi soalnya sama. Riwayat pengerjaan menyimpan sidik tiap soal, karena nomor urut dan `id`
  * soal bukan pengenal yang tetap: soal bisa dipindah ke nomor lain dan id-nya ikut dinomori ulang.
@@ -99,9 +164,10 @@ export function sidikSoal(q) {
 /**
  * Cocokkan satu pengerjaan lama dengan soal sekarang lewat sidiknya, supaya jawaban tetap menempel
  * pada soalnya walaupun urutan soal berubah.
- * @param {{sidik: string[], jawab: string[], ragu: boolean[]}} entri pengerjaan tersimpan
+ * @param {{sidik: string[], jawab: string[], ragu: boolean[], urutan?: string[][]}} entri pengerjaan tersimpan
  * @param {string[]} sidikKini sidik soal sekarang, menurut urutan soal
- * @returns {{jawab: string[], ragu: boolean[]} | null} menurut urutan soal sekarang; null bila soalnya
+ * @returns {{jawab: string[], ragu: boolean[], urutan: string[][]}} menurut urutan soal sekarang
+ *   (`urutan` = susunan opsi saat dikerjakan, [] bila tidak tersimpan); null bila soalnya
  *   sudah tidak sama (ada yang diubah, ditambah, atau dihapus), jadi rinciannya tidak bisa dipercaya
  */
 export function cocokkanJawaban(entri, sidikKini) {
@@ -111,13 +177,15 @@ export function cocokkanJawaban(entri, sidikKini) {
   lama.forEach((s, i) => letak.set(s, [...(letak.get(s) || []), i]));
   const jawab = [];
   const ragu = [];
+  const urutan = [];
   for (const s of sidikKini) {
     const i = letak.get(s)?.shift();
     if (i === undefined) return null;
     jawab.push(entri.jawab[i] || '');
     ragu.push(Boolean(entri.ragu?.[i]));
+    urutan.push(Array.isArray(entri.urutan?.[i]) ? entri.urutan[i] : []);
   }
-  return { jawab, ragu };
+  return { jawab, ragu, urutan };
 }
 
 /**

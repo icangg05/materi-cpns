@@ -6,7 +6,9 @@
 //    Tombol setuju di modal mulai dan modal selesai menampilkan tanda memuat sebentar (JEDA_TOMBOL)
 //    sebelum tahapnya berganti (diminta pengguna 2026-12-07).
 // 2. Ujian: mode fokus gaya CAT tanpa header/navigasi situs. Satu soal per layar, hitung mundur,
-//    tanda ragu-ragu, peta nomor soal. Waktu habis → jawaban dikumpulkan otomatis. Selama tahap ini
+//    tanda ragu-ragu, peta nomor soal. Urutan opsi tiap soal diacak setiap kali ujian dimulai
+//    (acakOpsi); jawaban tetap disimpan dengan huruf aslinya, dan susunannya ikut disimpan di riwayat
+//    supaya pembahasan tampil sama. Waktu habis → jawaban dikumpulkan otomatis. Selama tahap ini
 //    memuat ulang/menutup tab memunculkan peringatan browser, dan pindah halaman di dalam aplikasi
 //    (tombol Kembali, tautan) meminta konfirmasi, karena jawaban yang sedang dikerjakan tidak disimpan.
 // 3. Hasil (?hasil=<id>): total skor (hijau bila mencapai ambang batas subtes, merah bila di bawahnya),
@@ -32,7 +34,7 @@ import { useJudul, SITUS } from '../lib/halaman.js';
 import { tambahRiwayatLatihan, MAKS_RIWAYAT, kurangiGerak } from '../lib/penyimpanan.js';
 import { TEKS_WAKTU } from '../lib/waktu.js';
 import { url } from '../../shared/materi.js';
-import { NILAI_BENAR, pilihanDurasi, rekapHasil, ambangLatihan, statusAmbang, sidikSoal, formatWaktu, waktuTerbaca } from '../../shared/latihan.js';
+import { NILAI_BENAR, pilihanDurasi, rekapHasil, ambangLatihan, statusAmbang, sidikSoal, acakOpsi, formatWaktu, waktuTerbaca } from '../../shared/latihan.js';
 
 /** Tautan teks ke daftar latihan (atas dan bawah halaman persiapan, bawah halaman hasil). */
 const TAUTAN_DAFTAR = 'inline-flex min-h-[44px] items-center gap-1.5 rounded-full text-sm font-bold text-korpri-700 underline-offset-4 hover:text-korpri-900 hover:underline focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400';
@@ -329,10 +331,12 @@ function Sesi({ subtes, latihan }) {
   const [durasi, setDurasi] = useState(() => (riwayat[0] && pilihan.includes(riwayat[0].durasi) ? riwayat[0].durasi : pilihan[0]));
   const [jawab, setJawab] = useState(() => soal.map(() => ''));
   const [ragu, setRagu] = useState(() => soal.map(() => false));
+  // Susunan opsi tiap soal selama ujian ini (huruf asli dalam urutan acak), dibuat ulang tiap mulai
+  const [urutan, setUrutan] = useState(() => soal.map((q) => Object.keys(q.opsi || {})));
   const [aktif, setAktif] = useState(0);
   const waktu = useRef({ mulai: 0, batas: 0 });
-  const kini = useRef({ jawab, ragu });
-  kini.current = { jawab, ragu };
+  const kini = useRef({ jawab, ragu, urutan });
+  kini.current = { jawab, ragu, urutan };
   const dlg = useDialog('selesai-latihan');
   const tutupDlg = useRef(dlg);
   tutupDlg.current = dlg;
@@ -392,6 +396,7 @@ function Sesi({ subtes, latihan }) {
     setDurasi(menit);
     setJawab(soal.map(() => ''));
     setRagu(soal.map(() => false));
+    setUrutan(soal.map((q) => acakOpsi(q)));
     setAktif(0);
     // Waktu baru berjalan di sini, setelah tanda memuat tombol selesai
     const kiniMs = Date.now();
@@ -406,11 +411,11 @@ function Sesi({ subtes, latihan }) {
     sudahSelesai.current = true;
     clearTimeout(jeda.current);
     setSibuk('');
-    const { jawab: j, ragu: r } = kini.current;
+    const { jawab: j, ragu: r, urutan: u } = kini.current;
     const total = durasi * 60;
     const pakai = habis ? total : Math.min(total, Math.max(0, Math.round((saat - waktu.current.mulai) / 1000)));
     const rekap = rekapHasil(soal, j);
-    const idEntri = tambahRiwayatLatihan(pengguna.nama, subtes.id, latihan.no, { durasi, pakai, habis, skor: rekap.skor, maks: rekap.maks, sidik: soal.map(sidikSoal), jawab: j, ragu: r });
+    const idEntri = tambahRiwayatLatihan(pengguna.nama, subtes.id, latihan.no, { durasi, pakai, habis, skor: rekap.skor, maks: rekap.maks, sidik: soal.map(sidikSoal), jawab: j, ragu: r, urutan: u });
     setRiwayat(riwayatCocok(subtes, latihan));
     setIdBaru(idEntri);
     setUjian(false);
@@ -495,6 +500,7 @@ function Sesi({ subtes, latihan }) {
                     q={q}
                     nomor={aktif + 1}
                     pilih={jawab[aktif]}
+                    urutan={urutan[aktif]}
                     onPilih={(k) => setJawab((lama) => lama.map((x, i) => (i === aktif ? (x === k ? '' : k) : x)))}
                   />
                 </div>
@@ -750,6 +756,7 @@ function Sesi({ subtes, latihan }) {
           {[
             ['jam', <>Waktu berjalan begitu kamu menekan <strong className="font-semibold text-slate-900">Mulai latihan</strong> dan tidak bisa dijeda. Saat waktu habis, jawaban dikumpulkan otomatis.</>],
             ['bendera', <>Jawaban bisa diubah kapan saja sebelum selesai. Tandai <strong className="font-semibold text-slate-900">Ragu-ragu</strong> untuk soal yang ingin dicek lagi.</>],
+            ['acak', <>Urutan pilihan jawaban diacak setiap kali latihan dimulai, seperti di CAT. Pembahasan memakai urutan yang sama dengan saat kamu mengerjakan.</>],
             ['penting', <><strong className="font-semibold text-slate-900">Jangan memuat ulang atau menutup halaman</strong> selama mengerjakan: jawaban tidak disimpan dan latihan harus diulang. Browser akan meminta konfirmasi dulu.</>],
             ['mata', <>Kunci dan pembahasan baru terbuka setelah latihan diselesaikan.</>],
           ].map(([ikon, teks], i) => (
