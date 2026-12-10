@@ -17,63 +17,62 @@ export function useBukaKisi() {
 export const GRID_POIN = 'grid grid-cols-[auto_minmax(0,1fr)_auto_1.25rem] items-start gap-x-3';
 
 /**
- * Isi satu baris poin kisi-kisi, dipakai modal kisi-kisi dan kartu poin di ringkasan subtes supaya
- * keduanya sama persis. Semua anak langsung pembungkus ber-GRID_POIN (boleh <summary>: hanya span
- * dan satu judul).
+ * Isi satu baris poin kisi-kisi, dipakai modal kisi-kisi dan baris poin di ringkasan subtes supaya
+ * keduanya sama persis. Ringkas: dua baris saja (nama, lalu status), bentuk soal poin yang berisi
+ * materi tampil di panel saat poin dibuka. Semua anak langsung pembungkus ber-GRID_POIN (boleh
+ * <summary>: hanya span dan satu judul).
  * @param {object} p
  * @param {number} [p.no]        nomor poin (0 = pakai ikon `ikon`)
  * @param {string} p.nama
  * @param {'h2'|'h3'|'h4'|'span'} [p.Judul]
- * @param {string} [p.bentuk]    bentuk soal (teks) atau, dengan `html`, deskripsi berformat
- * @param {React.ReactNode} [p.status] baris status (jumlah materi atau pil Segera hadir)
+ * @param {React.ReactNode} [p.status] jumlah materi atau pil Segera hadir
+ * @param {string} [p.keterangan] teks sesudah status (bentuk soal poin yang belum berisi)
  * @param {number|null} [p.jumlah] perkiraan jumlah soal di ujian
  * @param {'isi'|'kosong'|'khusus'} [p.jenis]
  * @param {boolean} [p.panah]    tampilkan panah buka-tutup (warna diputar lewat group-open/poin)
  */
-export function IsiPoin({ no = 0, ikon = 'buku', nama, Judul = 'span', idJudul, bentuk = '', html: bentukHtml = null, status = null, jumlah = null, jenis = 'isi', panah = false }) {
+export function IsiPoin({ no = 0, ikon = 'buku', nama, Judul = 'span', idJudul, status = null, keterangan = '', jumlah = null, jenis = 'isi', panah = false }) {
   const ubin = jenis === 'khusus' ? 'bg-emas-500 text-korpri-950' : jenis === 'isi' ? 'bg-korpri-700 text-emas-300' : 'bg-slate-200 text-slate-700';
   return (
     <>
-      <span className={`row-span-3 grid h-8 w-8 place-items-center rounded-md font-display text-sm font-extrabold tabular-nums ${ubin}`} aria-hidden="true">
+      <span className={`row-span-2 grid h-7 w-7 place-items-center rounded-md font-display text-sm font-extrabold tabular-nums ${ubin}`} aria-hidden="true">
         {no || <Ikon n={ikon} className="h-4 w-4" />}
       </span>
-      <Judul id={idJudul} className={`col-start-2 flex min-h-8 items-center font-display text-lg font-bold leading-snug ${jenis === 'kosong' ? 'text-slate-700' : 'text-slate-900'}`}>
+      <Judul id={idJudul} className={`col-start-2 flex min-h-7 items-center font-display text-lg font-bold leading-snug ${jenis === 'kosong' ? 'text-slate-700' : 'text-slate-900'}`}>
         <span>
           {no ? <span className="sr-only">Poin {no} kisi-kisi: </span> : null}
           {nama}
         </span>
       </Judul>
       {jumlah != null && (
-        <span className="col-start-3 row-start-1 flex min-h-8 items-center justify-self-end font-display font-bold tabular-nums text-slate-800">
+        <span className="col-start-3 row-start-1 flex min-h-7 items-center justify-self-end font-display font-bold tabular-nums text-slate-800">
           <span aria-hidden="true">±</span>
           <span className="sr-only">sekitar </span>
           {jumlah}
           <span className="sr-only"> soal di ujian</span>
         </span>
       )}
-      <span className="col-start-4 row-start-1 flex min-h-8 items-center" aria-hidden="true">
+      <span className="col-start-4 row-start-1 flex min-h-7 items-center" aria-hidden="true">
         {panah && <Ikon n="chevronBawah" className="h-5 w-5 text-slate-500 transition-transform duration-200 group-open/poin:rotate-180" />}
       </span>
-      {bentukHtml ? (
-        <span className="col-span-3 col-start-2 mt-0.5 text-sm text-slate-600" dangerouslySetInnerHTML={bentukHtml} />
-      ) : bentuk ? (
-        <span className="col-span-3 col-start-2 mt-0.5 text-sm text-slate-600">{bentuk}</span>
-      ) : null}
-      {status && <span className="col-span-3 col-start-2 mt-2 flex">{status}</span>}
+      {(status || keterangan) && (
+        // Pil dan keterangan sebaris; keterangan yang panjang turun mengalir, bukan pindah utuh ke bawah pil
+        <span className="col-span-3 col-start-2 text-sm leading-snug text-slate-600">
+          {status && <span className="mr-2 inline-flex align-middle">{status}</span>}
+          {keterangan}
+        </span>
+      )}
     </>
   );
 }
 
-/** Status jumlah materi satu poin: "5 bab · 26 subbab · 81 latihan soal" berikon buku, atau pil Segera hadir. */
+/** Status jumlah materi satu poin: "5 bab · 26 subbab · 81 latihan soal", atau pil Segera hadir. */
 export function StatusPoin({ daftarBab, tunggal }) {
   const st = statsMateri({ bab: daftarBab.map((e) => e.bab) });
   if (!st.tersedia) return <SegeraHadir />;
   return (
-    <span className="flex items-start gap-1.5 text-sm font-semibold text-korpri-700">
-      <Ikon n="buku" className="mt-0.5 h-4 w-4 shrink-0" />
-      <span>
-        <Rangkai bagian={bagianJumlah(st, { bab: tunggal ? 0 : daftarBab.length })} />
-      </span>
+    <span className="font-semibold text-korpri-700">
+      <Rangkai bagian={bagianJumlah(st, { bab: tunggal ? 0 : daftarBab.length })} />
     </span>
   );
 }
@@ -145,8 +144,8 @@ export function KisiSubtes({ subtes, materi, aktif = '', bukaTopik = '', sinyal 
     const nama = namaPoin(p.topik);
     if (!p.bab.length) {
       return (
-        <li key={p.topik.id} className={`${GRID_POIN} px-3 py-3 sm:px-4`}>
-          <IsiPoin no={p.no} nama={nama} bentuk={p.topik.bentuk.join('; ')} jumlah={p.topik.jumlah} jenis="kosong" status={sudahMulai ? <SegeraHadir /> : null} />
+        <li key={p.topik.id} className={`${GRID_POIN} px-3 py-2.5 sm:px-4`}>
+          <IsiPoin no={p.no} nama={nama} keterangan={p.topik.bentuk.join('; ')} jumlah={p.topik.jumlah} jenis="kosong" status={sudahMulai ? <SegeraHadir /> : null} />
         </li>
       );
     }
@@ -158,11 +157,14 @@ export function KisiSubtes({ subtes, materi, aktif = '', bukaTopik = '', sinyal 
               e.preventDefault();
               ubah(p.topik.id);
             }}
-            className={`${GRID_POIN} cursor-pointer px-3 py-3 transition hover:bg-slate-50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-korpri-400 sm:px-4`}
+            className={`${GRID_POIN} cursor-pointer px-3 py-2.5 transition hover:bg-slate-50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-korpri-400 sm:px-4`}
           >
-            <IsiPoin no={p.no} nama={nama} bentuk={p.topik.bentuk.join('; ')} jumlah={p.topik.jumlah} status={<StatusPoin daftarBab={p.bab} tunggal={p.tunggal} />} panah />
+            <IsiPoin no={p.no} nama={nama} jumlah={p.topik.jumlah} status={<StatusPoin daftarBab={p.bab} tunggal={p.tunggal} />} panah />
           </summary>
-          <div className="space-y-2 border-t border-slate-100 bg-slate-50 px-2 py-2 sm:pl-14 sm:pr-3">
+          <div className="space-y-2 border-t border-slate-100 bg-slate-50 px-2 py-2 sm:pl-[2.875rem] sm:pr-3">
+            <p className="px-2.5 text-sm leading-snug text-slate-600">
+              <span className="font-semibold text-slate-700">Bentuk soal:</span> {p.topik.bentuk.join('; ')}
+            </p>
             {p.tunggal ? (
               // Poin tunggal: subbab langsung di bawah poin, tanpa baris bab yang mengulang nama poin
               <ul role="list" className="space-y-0.5">{(p.bab[0].bab.subbab || []).map((sb) => barisSub(p.bab[0].bab, sb))}</ul>
