@@ -259,6 +259,7 @@ app.get('/data/info-login', api.infoLogin);
 app.get('/data/awal', api.awal);
 app.get('/data/subbab/:id/:bab/:sub', api.subbab);
 app.get('/data/referensi/:id', api.referensi);
+app.get('/data/cari', api.cari);
 app.get('/data/latihan/:id/:no', api.latihan);
 // Riwayat Mini Tryout: pengerjaan yang selesai dan riwayat lama dari perangkat (maks. 2 MB)
 app.post('/data/riwayat', asalSama, async (req, res) => api.simpanRiwayat(req, res, await bacaJson(req, 2 * 1024 * 1024)));

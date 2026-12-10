@@ -1,6 +1,6 @@
 // Satu subbab: judul, chip (kisi-kisi, referensi, jumlah soal, salin materi), isi materi, referensi, latihan soal,
-// dan navigasi Sebelumnya/Berikutnya, plus garis kemajuan baca di tepi atas layar. Isinya dari loader
-// (data.js → muatSubbab).
+// dan navigasi Sebelumnya/Berikutnya, plus garis kemajuan baca di tepi atas layar dan penanda sudah
+// dibaca di akhir rangkuman. Isinya dari loader (data.js → muatSubbab).
 import { useEffect, useMemo, useRef } from 'react';
 import { Link, useLoaderData, useParams } from 'react-router';
 import { Ikon, IkonYouTube, IkonDrive } from '../komponen/Ikon.jsx';
@@ -8,6 +8,7 @@ import { Bloks } from '../komponen/Blok.jsx';
 import { Latihan } from '../komponen/Latihan.jsx';
 import { IsiHalaman } from '../komponen/IsiHalaman.jsx';
 import { KemajuanBaca } from '../komponen/KemajuanBaca.jsx';
+import { PenandaBaca } from '../komponen/PenandaBaca.jsx';
 import { useBukaKisi } from '../komponen/KisiDialog.jsx';
 import { useSubtes, Ringkasan } from './Subtes.jsx';
 import { KartuReferensi } from '../komponen/KartuReferensi.jsx';
@@ -32,7 +33,7 @@ function TombolSumber({ r }) {
     return <a href={r.url} target="_blank" rel="noopener noreferrer" className={`${dasar} bg-[#CC0000] text-white hover:bg-[#A80000] focus-visible:ring-red-200`}><IkonYouTube className="h-4 w-[1.4rem] shrink-0" putih />{aksi}{BARU}</a>;
   }
   if (jenis === 'drive') {
-    return <a href={r.url} target="_blank" rel="noopener noreferrer" className={`${dasar} border border-[#c4c7c5] bg-white text-[#1f1f1f] hover:bg-[#f1f4f9] focus-visible:ring-[#d3e3fd]`}><IkonDrive className="h-4 w-[1.1rem] shrink-0" />{aksi}{BARU}</a>;
+    return <a href={r.url} target="_blank" rel="noopener noreferrer" className={`${dasar} border border-[#c4c7c5] bg-white text-[#1f1f1f] hover:bg-[#f1f4f9] focus-visible:ring-[#d3e3fd] gelap:border-slate-300 gelap:text-slate-900 gelap:hover:bg-slate-100`}><IkonDrive className="h-4 w-[1.1rem] shrink-0" />{aksi}{BARU}</a>;
   }
   return <a href={r.url} target="_blank" rel="noopener noreferrer" className={`${dasar} bg-white text-korpri-800 ring-1 ring-korpri-300 hover:bg-korpri-50 focus-visible:ring-korpri-200`}><Ikon n="luar" className="h-4 w-4 shrink-0" />{aksi}{BARU}</a>;
 }
@@ -137,7 +138,11 @@ function IsiSubbab({ s }) {
       </header>
 
       {s.konten?.length ? (
-        <div className="materi"><Bloks blocks={s.konten} judul={judul.peta} /></div>
+        <>
+          <div className="materi"><Bloks blocks={s.konten} judul={judul.peta} /></div>
+          {/* Sampai di sini = rangkuman selesai dibaca: subbab ditandai di Daftar Materi */}
+          <PenandaBaca subtes={subtes.id} bab={b.id} sub={s.id} />
+        </>
       ) : !nSoal ? (
         <div className="rounded-xl border border-slate-200 bg-white shadow-xs px-4 py-5 sm:px-5">
           <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900"><Ikon n="buku" className="h-5 w-5 shrink-0 text-emas-700" /> Materi {s.judul} segera hadir</h2>
@@ -163,6 +168,8 @@ function IsiSubbab({ s }) {
       )}
 
       {nSoal > 0 && <Latihan daftar={s.soal} lanjut={lanjut} judul={judul.peta} />}
+      {/* Subbab tanpa rangkuman (hanya latihan soal): penandanya di akhir latihan */}
+      {!s.konten?.length && nSoal > 0 && <PenandaBaca subtes={subtes.id} bab={b.id} sub={s.id} />}
 
       <nav aria-label="Navigasi materi" className="mt-14 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2">
         <NavKartu subtes={subtes} u={prev} b={b} arah="prev" />

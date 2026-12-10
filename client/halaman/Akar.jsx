@@ -5,6 +5,7 @@ import { Link, Outlet, useNavigation, useRevalidator, useRouteError } from 'reac
 import { Ikon } from '../komponen/Ikon.jsx';
 import { Header, Footer } from '../komponen/Bingkai.jsx';
 import { KisiDialog } from '../komponen/KisiDialog.jsx';
+import { CariDialog } from '../komponen/CariDialog.jsx';
 import { PengelolaGulir } from '../komponen/PengelolaGulir.jsx';
 import { SaranPasang } from '../komponen/SaranPasang.jsx';
 import { usePantauSesi } from '../lib/sesi.js';
@@ -63,6 +64,7 @@ export function Akar() {
     <>
       <Outlet />
       <KisiDialog />
+      <CariDialog />
       {/* Di sini, bukan di tiap halaman, supaya saran tetap ada saat pindah halaman */}
       <SaranPasang />
     </>

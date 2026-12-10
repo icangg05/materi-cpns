@@ -3,6 +3,8 @@
 import { useRouteLoaderData } from 'react-router';
 import { keMasuk } from './lib/sesi.js';
 import { pasangRiwayat } from './lib/penyimpanan.js';
+import { pasangAkunDibaca } from './lib/dibaca.js';
+import { siapkanIndeks } from './lib/cari.js';
 
 /** Galat pengambilan data: `offline` (jaringan putus), `status` (kode HTTP), `detail` (pesan teknis). */
 function galat(pesan, info = {}) {
@@ -53,11 +55,13 @@ async function denganSesi(janji, request) {
 const cache = new Map();
 
 // Riwayat Mini Tryout akun yang tampil dipasang ke salinan di memori (lib/penyimpanan.js); antrean
-// kirim di perangkat ini ikut digabung, kecuali saat mode pantau (yang tampil akun lain).
+// kirim di perangkat ini ikut digabung, kecuali saat mode pantau (yang tampil akun lain). Tanda sudah
+// dibaca (lib/dibaca.js) juga mengikuti akun yang tampil, dan tidak ditulis saat mode pantau.
 const ambilAwal = () =>
   simpanJanji(cache, 'awal', () =>
     ambil('/data/awal').then((awal) => {
       pasangRiwayat(awal.pengguna?.nama, awal.riwayat, { antrean: !awal.pengguna?.pantau });
+      pasangAkunDibaca(awal.pengguna?.nama, { pantau: Boolean(awal.pengguna?.pantau) });
       return awal;
     }),
   );
@@ -92,6 +96,14 @@ export async function muatSubbab({ params, request }) {
  */
 export function siapkanSubbab(id, bab, sub) {
   ambilSubbab(id, bab, sub).catch(() => {});
+}
+
+/**
+ * Indeks pencarian materi (server/cari.js), diambil sekali saat kotak pencarian pertama kali dibuka
+ * dan disiapkan untuk dicari (lib/cari.js). Gagal (offline, sesi habis) → dicoba lagi lain kali.
+ */
+export function ambilIndeksCari() {
+  return simpanJanji(cache, 'cari', () => ambil('/data/cari').then(siapkanIndeks));
 }
 
 /**

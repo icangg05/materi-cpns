@@ -9,7 +9,8 @@ import { Header, Footer, Pita, LewatiKonten } from '../komponen/Bingkai.jsx';
 import { Toc } from '../komponen/Toc.jsx';
 import { Dialog, useDialog } from '../komponen/Dialog.jsx';
 import { KisiSubtes, IsiPoin, StatusPoin, GRID_POIN } from '../komponen/KisiDialog.jsx';
-import { SegeraHadir, Rangkai } from '../komponen/Label.jsx';
+import { SegeraHadir, Rangkai, CentangDibaca } from '../komponen/Label.jsx';
+import { useDibaca } from '../lib/dibaca.js';
 import { useAwal } from '../data.js';
 import { useJudul, SITUS } from '../lib/halaman.js';
 import { bacaSesi, tulisSesi, bacaTerakhir } from '../lib/penyimpanan.js';
@@ -321,6 +322,7 @@ export function Ringkasan() {
   const location = useLocation();
   const navigate = useNavigate();
   useJudul(`${subtes.kode} | ${subtes.nama} · ${SITUS}`);
+  const dibaca = useDibaca(subtes.id);
 
   // ---- Poin yang terbuka ----
   // Kunci "default" = entri tanpa state (alamat diketik/dibuka dari luar), bisa dipakai bersama
@@ -444,6 +446,7 @@ export function Ringkasan() {
           {garis}
           {teks}
           {nSoal > 0 && <span className="shrink-0 text-sm tabular-nums text-slate-600">{nSoal} soal</span>}
+          {dibaca.ada(b.id, s.id) && <CentangDibaca className="h-5 w-5" />}
           <Ikon n="chevron" className="h-4 w-4 shrink-0 text-slate-500" />
         </Link>
       </li>
@@ -471,7 +474,9 @@ export function Ringkasan() {
               <div className="min-w-0 flex-1">
                 <div className="flex items-start justify-between gap-3">
                   <h4 id={`judul-bab-${b.id}`} className="font-display text-base font-extrabold leading-7 text-korpri-900">{b.judul}</h4>
-                  <span className="shrink-0 pt-1 text-xs text-slate-600">{subs.length} subbab</span>
+                  <span className={`shrink-0 pt-1 text-xs tabular-nums ${subs.length && dibaca.jumlah(b) === subs.length ? 'font-semibold text-green-700' : 'text-slate-600'}`}>
+                    {dibaca.jumlah(b) ? <>{dibaca.jumlah(b)}/{subs.length}<span className="sr-only"> subbab</span> dibaca</> : `${subs.length} subbab`}
+                  </span>
                 </div>
                 {b.deskripsi && <p className="mt-0.5 text-sm text-slate-700" dangerouslySetInnerHTML={html(b.deskripsi)} />}
               </div>

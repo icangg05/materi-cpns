@@ -22,7 +22,7 @@ export function SaranPasang() {
     <aside
       aria-labelledby="saran-pasang-judul"
       onKeyDown={(e) => e.key === 'Escape' && tutupSaranPasang()}
-      className="saran-pasang no-print fixed inset-x-3 z-30 mx-auto max-w-sm rounded-2xl bg-korpri-950/95 p-3.5 text-white shadow-[0_12px_32px_-8px_rgb(5_12_25/0.6),inset_0_1px_0_rgb(255_255_255/0.12)] ring-1 ring-white/25 backdrop-blur-md md:inset-x-auto md:right-6 md:mx-0 md:w-[22rem] md:max-w-none md:p-4"
+      className="saran-pasang tema-asli no-print fixed inset-x-3 z-30 mx-auto max-w-sm rounded-2xl bg-korpri-950/95 p-3.5 text-white shadow-[0_12px_32px_-8px_rgb(5_12_25/0.6),inset_0_1px_0_rgb(255_255_255/0.12)] ring-1 ring-white/25 backdrop-blur-md md:inset-x-auto md:right-6 md:mx-0 md:w-[22rem] md:max-w-none md:p-4"
     >
       <p className="sr-only" role="status">Saran: situs ini bisa dipasang sebagai aplikasi.</p>
       <div className="flex items-start gap-3">

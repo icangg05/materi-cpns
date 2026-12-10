@@ -14,6 +14,11 @@ export const PATH_IKON = {
   // Huruf A: pengatur ukuran teks di menu akun (digambar kecil = perkecil, besar = perbesar)
   hurufA: '<path d="m5 19 7-14 7 14"/><path d="M7.5 14h9"/>',
   cek: '<path d="m5 12 5 5 9-10"/>',
+  cari: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4.3-4.3"/>',
+  // Tema tampilan (menu akun): terang, gelap, ikuti perangkat (lingkaran setengah terisi)
+  matahari: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.9 4.9 1.4 1.4"/><path d="m17.7 17.7 1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.3 17.7-1.4 1.4"/><path d="m19.1 4.9-1.4 1.4"/>',
+  bulan: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  temaOtomatis: '<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>',
   ulang: '<path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/>',
   // Tanda memuat di dalam tombol (diputar dengan kelas animate-spin), sama dengan tombol di halaman masuk
   pemutar: '<circle cx="12" cy="12" r="9" stroke-opacity="0.3"/><path d="M21 12a9 9 0 0 0-9-9"/>',

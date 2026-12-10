@@ -6,7 +6,9 @@ import { Ikon } from './Ikon.jsx';
 import { useAwal } from '../data.js';
 import { usePwa } from '../lib/pwa.js';
 import { UKURAN_TEKS, aturUkuranTeks, useUkuranTeks } from '../lib/ukuranTeks.js';
+import { PILIHAN_TEMA, aturTema, useTema } from '../lib/tema.js';
 import { useBukaKisi } from './KisiDialog.jsx';
+import { useBukaCari, siapkanCari } from './CariDialog.jsx';
 import { Rangkai } from './Label.jsx';
 import { url, totalSoal } from '../../shared/materi.js';
 
@@ -60,8 +62,8 @@ function useMenuBergerak(aktif) {
 // Gaya bersama header & bar bawah: pil kaca biru tua korpri-950 yang mengambang; menu aktif pil putih,
 // menu lain lingkaran/pil tembus pandang bergaris putih tipis. Sengaja lebih gelap dari batik hero
 // (korpri-800) dan bergaris putih + kilap tipis di tepi atas, supaya pil tidak menyatu dengan latar biru
-// di belakangnya.
-const KACA = 'rounded-full bg-korpri-950/85 shadow-[0_12px_32px_-8px_rgb(5_12_25/0.6),inset_0_1px_0_rgb(255_255_255/0.12)] ring-1 ring-white/25 backdrop-blur-md';
+// di belakangnya. tema-asli: di tema gelap pil ini tetap memakai palet asli (src/css/app.css, "Tema gelap").
+const KACA = 'tema-asli rounded-full bg-korpri-950/85 shadow-[0_12px_32px_-8px_rgb(5_12_25/0.6),inset_0_1px_0_rgb(255_255_255/0.12)] ring-1 ring-white/25 backdrop-blur-md';
 const GERAK = 'duration-300 ease-out motion-reduce:transition-none';
 const FOKUS_GELAP = 'focus:outline-hidden focus-visible:ring-2 focus-visible:ring-emas-300 focus-visible:ring-offset-2 focus-visible:ring-offset-korpri-950';
 const PIL_AKTIF = 'bg-white text-korpri-700 shadow-[0_6px_16px_-6px_rgb(0_0_0/0.45)]';
@@ -174,6 +176,50 @@ function PengaturUkuranTeks() {
   );
 }
 
+const LABEL_TEMA = { terang: 'Terang', gelap: 'Gelap', otomatis: 'Otomatis' };
+const IKON_TEMA = { terang: 'matahari', gelap: 'bulan', otomatis: 'temaOtomatis' };
+
+/**
+ * Pilihan tema di menu akun: Terang, Gelap, atau Otomatis (ikut pengaturan perangkat). Grup radio:
+ * panah kiri/kanan berpindah pilihan, seperti radio biasa. Tersimpan di perangkat ini (lib/tema.js).
+ */
+function PengaturTema() {
+  const tema = useTema();
+  const refs = useRef({});
+  const pindah = (e, i) => {
+    const arah = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+    if (!arah) return;
+    e.preventDefault();
+    const t = PILIHAN_TEMA[(i + arah + PILIHAN_TEMA.length) % PILIHAN_TEMA.length];
+    aturTema(t);
+    refs.current[t]?.focus();
+  };
+  return (
+    <div className="mt-4">
+      <p id="label-tema" className="font-display text-xs font-semibold uppercase tracking-wide text-slate-600">Tema</p>
+      <div role="radiogroup" aria-labelledby="label-tema" className="mt-1.5 flex gap-1 rounded-full border border-slate-300 bg-white p-1">
+        {PILIHAN_TEMA.map((t, i) => (
+          <button
+            key={t}
+            ref={(el) => (refs.current[t] = el)}
+            type="button"
+            role="radio"
+            aria-checked={tema === t}
+            tabIndex={tema === t ? 0 : -1}
+            onClick={() => aturTema(t)}
+            onKeyDown={(e) => pindah(e, i)}
+            className="flex min-h-[40px] flex-auto items-center justify-center gap-1 rounded-full px-1 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400 aria-checked:bg-korpri-700 aria-checked:text-white aria-checked:hover:bg-korpri-700"
+          >
+            <Ikon n={IKON_TEMA[t]} className="h-3.5 w-3.5 shrink-0" />
+            {LABEL_TEMA[t]}
+          </button>
+        ))}
+      </div>
+      {tema === 'otomatis' && <p className="mt-1.5 text-xs leading-snug text-slate-600">Mengikuti mode terang/gelap perangkat.</p>}
+    </div>
+  );
+}
+
 const TOMBOL_MENU = 'inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-full border px-3 py-2 text-sm font-bold focus:outline-hidden focus-visible:ring-2';
 
 /**
@@ -244,7 +290,8 @@ function MenuAkun({ pengguna }) {
         <Ikon n="chevronBawah" className="hidden h-4 w-4 text-korpri-200 lg:block" />
       </summary>
       {/* Di layar pendek (HP mendatar) panel digulir di dalam, tidak terpotong tepi bawah layar */}
-      <div className="absolute right-0 top-full z-50 mt-3 max-h-[calc(100dvh-5.5rem)] w-64 overflow-y-auto overscroll-contain rounded-xl border border-slate-200 bg-white p-4 shadow-xl">
+      {/* tema-gelap: panel ini ada di dalam pil header (palet asli), tetapi permukaannya ikut tema gelap */}
+      <div className="tema-gelap absolute right-0 top-full z-50 mt-3 max-h-[calc(100dvh-5.5rem)] w-64 overflow-y-auto overscroll-contain rounded-xl border border-slate-200 bg-white p-4 shadow-xl">
         <p className="font-display text-xs font-semibold uppercase tracking-wide text-slate-600">{pantau ? 'Melihat sebagai' : 'Masuk sebagai'}</p>
         <p className="mt-0.5 text-base font-bold text-slate-900">{pengguna.nama}</p>
         {pantau ? (
@@ -260,6 +307,7 @@ function MenuAkun({ pengguna }) {
           Lihat riwayat masuk <Ikon n="chevron" className="h-4 w-4" />
         </Link>
         {pengguna.bisaPantau?.length > 0 && <PilihPantau pengguna={pengguna} />}
+        <PengaturTema />
         <PengaturUkuranTeks />
         {/* Muncul bila browser bisa memasang situs ini sebagai aplikasi (lib/pwa.js) */}
         {pwa.bisaPasang && (
@@ -323,6 +371,7 @@ export function Header({ aktif = '', kisiSubtes, kisiTopik = '', onDaftar }) {
   const lewatHero = useLewatHero(refHeader);
   const tampil = useMenuBergerak(aktif);
   const bukaKisi = useBukaKisi();
+  const bukaCari = useBukaCari();
   const kisiAwal = () => bukaKisi(kisiSubtes || kisi.subtes[0].id, { topik: kisiTopik });
 
   return (
@@ -342,8 +391,9 @@ export function Header({ aktif = '', kisiSubtes, kisiTopik = '', onDaftar }) {
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/10 ring-1 ring-inset ring-white/15">
               <img src="/assets/img/logo-pns.webp" alt="" width="44" height="44" className="h-8 w-8" />
             </span>
-            {/* Di HP sempit yang ada tombol Daftar Materi, nama situs cukup untuk pembaca layar */}
-            <span className={`whitespace-nowrap font-display leading-tight ${onDaftar ? 'max-[389px]:sr-only' : ''}`}>
+            {/* Di HP sempit yang ada tombol Daftar Materi (dan tombol cari), nama situs cukup untuk pembaca
+                layar: di bawah 400px tulisannya bertumpuk dengan tombol Daftar Materi */}
+            <span className={`whitespace-nowrap font-display leading-tight ${onDaftar ? 'max-[400px]:sr-only' : ''}`}>
               <span className="block text-base font-extrabold text-white">Materi SKD</span>
               <span className="block text-xs font-bold tracking-wide text-emas-300">CPNS 2026</span>
             </span>
@@ -379,6 +429,10 @@ export function Header({ aktif = '', kisiSubtes, kisiTopik = '', onDaftar }) {
           <button type="button" onClick={kisiAwal} className={`hidden h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-emas-400 px-3.5 font-display text-sm font-bold text-korpri-950 shadow-[0_6px_16px_-8px_rgb(0_0_0/0.5)] transition-colors hover:bg-emas-300 md:inline-flex lg:px-4 ${FOKUS_GELAP}`} aria-haspopup="dialog">
             <Ikon n="tabel" className="h-4 w-4" />
             <span>Kisi-Kisi</span>
+          </button>
+          {/* Cari materi (CariDialog): juga lewat tombol / atau Ctrl+K */}
+          <button type="button" onClick={bukaCari} onPointerEnter={siapkanCari} onFocus={siapkanCari} aria-haspopup="dialog" aria-label="Cari materi" title="Cari materi (/)" className={`grid h-11 w-11 shrink-0 place-items-center rounded-full transition-colors ${PIL_DIAM} ${FOKUS_GELAP}`}>
+            <Ikon n="cari" className="h-5 w-5" />
           </button>
           <MenuAkun pengguna={pengguna} />
         </div>

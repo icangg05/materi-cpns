@@ -10,6 +10,10 @@
 /* Layar pendek (laptop dengan zoom, HP mendatar): halaman masuk dipadatkan agar tetap muat satu layar */
 @custom-variant pendek (@media (max-height: 720px));
 
+/* Tema gelap (data-tema="gelap" di <html>, lihat bagian "Tema gelap"): untuk pengecualian kecil, mis.
+   tombol Google Drive yang warnanya ditulis langsung. Sebagian besar warna berganti sendiri lewat palet. */
+@custom-variant gelap (&:where([data-tema="gelap"], [data-tema="gelap"] *));
+
 /* Beranda di HP (di bawah md) muat satu layar tanpa digulir (client/halaman/Beranda.jsx). Kartu setinggi
    isinya; hero batik yang mengisi sisa tinggi layar. Agar tetap muat di layar pendek, isi dikurangi
    bertahap menurut TINGGI layar. Urutan di bawah ini penting: varian yang ditulis belakangan menang.
@@ -150,13 +154,66 @@
 
   /* Lebar kolom baca ikut skala teks, supaya panjang baris tetap ±72 karakter */
   --container-baca: calc(34rem * var(--skala-teks));
+
+  /* Warna yang dipaku untuk tema gelap (lihat "Tema gelap" di bawah). Tailwind v4 mencari warna utility
+     lebih dulu di namespace propertinya (--background-color-*, --text-color-*), baru di --color-*.
+     Di tema gelap --color-* diputar (terang ↔ gelap); yang di sini tidak ikut diputar:
+     - latar solid (tombol biru/emas/merah/hijau, lencana, baris aktif) tetap sama, karena teks putih atau
+       korpri-950 di atasnya;
+     - teks muda (korpri-100, emas-300, green-200, …) tetap muda, karena selalu di atas latar solid tadi
+       atau di permukaan gelap (header, batik), begitu juga korpri-950 yang selalu di atas emas/khaki.
+     Nilainya sama dengan --color-* di atas dan palet bawaan Tailwind, jadi tema terang tidak berubah.
+     --background-color-white (kartu putih) diganti warna permukaan di tema gelap. */
+  --background-color-white: #fff;
+  --background-color-korpri-400: #4F86CA;
+  --background-color-korpri-500: #2D67B3;
+  --background-color-korpri-600: #1F5299;
+  --background-color-korpri-700: #1A437D;
+  --background-color-korpri-800: #183A67;
+  --background-color-korpri-900: #152F52;
+  --background-color-korpri-950: #0E1E36;
+  --background-color-emas-300: #E6C66B;
+  --background-color-emas-400: #D9AF45;
+  --background-color-emas-500: #C99A2E;
+  --background-color-emas-600: #A97D20;
+  --background-color-emas-700: #86611C;
+  --background-color-emas-800: #6A4C18;
+  --background-color-khaki-400: #C3B48A;
+  --background-color-khaki-500: #B09F70;
+  --background-color-khaki-600: #958459;
+  --background-color-khaki-700: #7A6C45;
+  --background-color-khaki-800: #5E5336;
+  --background-color-red-400: oklch(70.4% 0.191 22.216);
+  --background-color-red-500: oklch(63.7% 0.237 25.331);
+  --background-color-red-600: oklch(57.7% 0.245 27.325);
+  --background-color-red-700: oklch(50.5% 0.213 27.518);
+  --background-color-red-800: oklch(44.4% 0.177 26.899);
+  --background-color-green-400: oklch(79.2% 0.209 151.711);
+  --background-color-green-500: oklch(72.3% 0.219 149.579);
+  --background-color-green-600: oklch(62.7% 0.194 149.214);
+  --background-color-green-700: oklch(52.7% 0.154 150.069);
+  --background-color-amber-300: oklch(87.9% 0.169 91.605);
+  --background-color-amber-400: oklch(82.8% 0.189 84.429);
+  --background-color-amber-500: oklch(76.9% 0.188 70.08);
+  --text-color-korpri-50: #EEF4FB;
+  --text-color-korpri-100: #D8E6F6;
+  --text-color-korpri-200: #B3CDEC;
+  --text-color-korpri-300: #82ACDD;
+  --text-color-korpri-950: #0E1E36;
+  --text-color-emas-200: #EED89A;
+  --text-color-emas-300: #E6C66B;
+  --text-color-emas-400: #D9AF45;
+  --text-color-red-100: oklch(93.6% 0.032 17.717);
+  --text-color-red-200: oklch(88.5% 0.062 18.334);
+  --text-color-green-200: oklch(92.5% 0.084 155.995);
+  --text-color-amber-100: oklch(96.2% 0.059 95.617);
 }
 
 /* Pengali semua ukuran teks di skala font (lihat @theme di atas): 1 = ukuran dasar.
    - --skala-bawaan: ukuran bawaan situs. Ubah angka ini untuk memperbesar atau memperkecil seluruh teks
      bagi semua orang (ambang hp-* di atas diukur pada angka ini).
    - --ukuran-teks: pilihan pengguna di menu akun, 0,5–1,5 (1 = bawaan, ditampilkan sebagai 100%). Dipasang
-     di <html> oleh public/assets/js/ukuran-teks.js saat halaman dimuat dan client/lib/ukuranTeks.js saat
+     di <html> oleh public/assets/js/tampilan.js saat halaman dimuat dan client/lib/ukuranTeks.js saat
      diubah. */
 :root {
   --skala-bawaan: 0.9;
@@ -316,7 +373,7 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: #e2e8f0; /* slate-200 */
+  background-color: var(--color-slate-200);
   background-clip: content-box;
   border: 1px solid transparent;
   border-radius: 999px;
@@ -325,7 +382,7 @@
 /* Saat area atau thumb diarahkan: sedikit lebih jelas, tetap terang */
 *:hover::-webkit-scrollbar-thumb,
 ::-webkit-scrollbar-thumb:hover {
-  background-color: #cbd5e1; /* slate-300 */
+  background-color: var(--color-slate-300);
 }
 
 ::-webkit-scrollbar-button {
@@ -336,7 +393,7 @@
 @supports not selector(::-webkit-scrollbar) {
   * {
     scrollbar-width: thin;
-    scrollbar-color: #e2e8f0 transparent;
+    scrollbar-color: var(--color-slate-200) transparent;
   }
 }
 
@@ -725,9 +782,9 @@ body:has(.sedang-ujian) .saran-pasang {
 
 @keyframes kedip-waktu {
   0%, 42%, 100% {
-    background-color: var(--color-red-600, #dc2626);
+    background-color: var(--background-color-red-600, #dc2626);
     color: #fff;
-    --tw-ring-color: var(--color-red-600, #dc2626);
+    --tw-ring-color: var(--background-color-red-600, #dc2626);
   }
   50%, 92% {
     background-color: var(--color-red-100, #fee2e2);
@@ -929,6 +986,293 @@ body:has(.sedang-ujian) .saran-pasang {
 
 .nomor-contoh::after {
   inset: 2px;
+}
+
+/* ---------- Tema gelap (menu akun → Tema; diminta pengguna 2026-12-10) ----------
+   Dipasang lewat data-tema="gelap" di <html>: public/assets/js/tampilan.js saat halaman dimuat (sebelum
+   digambar) dan client/lib/tema.js saat diubah. Tanpa atribut itu semua warna seperti biasa.
+
+   Caranya memutar palet, bukan menulis ulang kelas: --color-* slate, korpri, emas, khaki, merah, hijau,
+   dan amber diganti versi gelapnya (50 ↔ 950: latar muda jadi gelap, teks tua jadi muda), latar halaman
+   jadi biru malam, dan kartu putih jadi permukaan sedikit lebih terang. Latar solid dan teks muda di
+   atasnya tidak ikut berputar karena dipaku di @theme (--background-color-*, --text-color-*).
+
+   Pengecualian:
+   - "Pulau" yang memang sudah gelap (pil header & bar bawah lewat .tema-asli, hero/pita/halaman
+     berlatar batik, kartu saran pasang, modal riwayat masuk) memakai palet asli, supaya kaca putih
+     tipis dan pil putih menu aktif tetap seperti biasa.
+   - Dialog dan panel menu akun (yang ada di dalam pil header) selalu memakai palet gelap.
+   - Gaya yang warnanya ditulis langsung (pilihan jawaban, nomor soal) punya versi gelap di bawah.
+   - Saat dicetak, tema gelap dilepas sebentar (client/lib/tema.js), jadi kertas tetap putih.
+   Kontras utama di permukaan (#131D2F): teks slate-700 13:1, slate-600 8,7:1, slate-500 5,6:1. */
+:root[data-tema="gelap"],
+[data-tema="gelap"] :is(dialog, .tema-gelap) {
+  color-scheme: dark;
+  --color-latar: #0B1322;
+  --background-color-white: #131D2F;
+  --color-gray-200: #28364D;
+
+  --color-slate-50: #172236;
+  --color-slate-100: #1D2A40;
+  --color-slate-200: #28364D;
+  --color-slate-300: #36465F;
+  --color-slate-400: #5A6A83;
+  --color-slate-500: #8796AC;
+  --color-slate-600: #A6B3C5;
+  --color-slate-700: #C3CDDA;
+  --color-slate-800: #DAE1EA;
+  --color-slate-900: #ECF0F5;
+  --color-slate-950: #F7F9FB;
+
+  --color-korpri-50: #15274A;
+  --color-korpri-100: #1B3158;
+  --color-korpri-200: #25416F;
+  --color-korpri-300: #355A92;
+  --color-korpri-400: #5F8FD0;
+  --color-korpri-500: #82ACDD;
+  --color-korpri-600: #9DBEE6;
+  --color-korpri-700: #B6CFEE;
+  --color-korpri-800: #C9DBF3;
+  --color-korpri-900: #DCE8F8;
+  --color-korpri-950: #EEF4FB;
+
+  --color-emas-50: #221B0E;
+  --color-emas-100: #2E2412;
+  --color-emas-200: #43341A;
+  --color-emas-300: #634C1E;
+  --color-emas-400: #8C6C24;
+  --color-emas-500: #C99A2E;
+  --color-emas-600: #D9AF45;
+  --color-emas-700: #E6C66B;
+  --color-emas-800: #EED89A;
+
+  --color-khaki-50: #1F1C14;
+  --color-khaki-100: #2A261B;
+  --color-khaki-200: #3B3526;
+  --color-khaki-300: #514833;
+  --color-khaki-400: #7A6C45;
+  --color-khaki-500: #B09F70;
+  --color-khaki-600: #C3B48A;
+  --color-khaki-700: #D6C9A3;
+  --color-khaki-800: #E4DBC0;
+
+  --color-red-50: #2B1216;
+  --color-red-100: #3B161B;
+  --color-red-200: #5A2027;
+  --color-red-300: #7E2C33;
+  --color-red-400: #C0484F;
+  --color-red-500: #EF5350;
+  --color-red-600: #F87171;
+  --color-red-700: #FCA5A5;
+  --color-red-800: #FECACA;
+  --color-red-900: #FEE2E2;
+  --color-red-950: #FEF2F2;
+
+  --color-green-50: #0F2419;
+  --color-green-100: #12301F;
+  --color-green-200: #1B4A2E;
+  --color-green-300: #24663E;
+  --color-green-400: #2F9156;
+  --color-green-500: #34C46A;
+  --color-green-600: #4ADE80;
+  --color-green-700: #86EFAC;
+  --color-green-800: #BBF7D0;
+  --color-green-900: #DCFCE7;
+  --color-green-950: #F0FDF4;
+
+  --color-amber-50: #261C0B;
+  --color-amber-100: #33250D;
+  --color-amber-200: #4D3711;
+  --color-amber-300: #6E4E14;
+  --color-amber-400: #A0721A;
+  --color-amber-500: #F59E0B;
+  --color-amber-600: #FBBF24;
+  --color-amber-700: #FCD34D;
+  --color-amber-800: #FDE68A;
+  --color-amber-900: #FEF3C7;
+  --color-amber-950: #FFFBEB;
+
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+}
+
+/* Pulau berpalet asli (nilai sama dengan @theme dan palet bawaan Tailwind). Ditulis sesudah blok di atas:
+   elemen yang cocok dengan keduanya (mis. modal riwayat masuk: dialog.tema-asli) memakai palet asli. */
+[data-tema="gelap"] :is(.tema-asli, .bg-batik) {
+  color-scheme: light;
+  --color-latar: #F9F7F2;
+  --background-color-white: #fff;
+  --color-gray-200: oklch(92.8% 0.006 264.531);
+  --shadow-xs: 0 1px 2px 0 rgb(15 23 42 / 0.06), 0 2px 8px -2px rgb(15 23 42 / 0.08);
+
+  --color-slate-50: oklch(98.4% 0.003 247.858);
+  --color-slate-100: oklch(96.8% 0.007 247.896);
+  --color-slate-200: oklch(92.9% 0.013 255.508);
+  --color-slate-300: oklch(86.9% 0.022 252.894);
+  --color-slate-400: oklch(70.4% 0.04 256.788);
+  --color-slate-500: oklch(55.4% 0.046 257.417);
+  --color-slate-600: oklch(44.6% 0.043 257.281);
+  --color-slate-700: oklch(37.2% 0.044 257.287);
+  --color-slate-800: oklch(27.9% 0.041 260.031);
+  --color-slate-900: oklch(20.8% 0.042 265.755);
+  --color-slate-950: oklch(12.9% 0.042 264.695);
+
+  --color-korpri-50: #EEF4FB;
+  --color-korpri-100: #D8E6F6;
+  --color-korpri-200: #B3CDEC;
+  --color-korpri-300: #82ACDD;
+  --color-korpri-400: #4F86CA;
+  --color-korpri-500: #2D67B3;
+  --color-korpri-600: #1F5299;
+  --color-korpri-700: #1A437D;
+  --color-korpri-800: #183A67;
+  --color-korpri-900: #152F52;
+  --color-korpri-950: #0E1E36;
+
+  --color-emas-50: #FBF6E9;
+  --color-emas-100: #F5E9C4;
+  --color-emas-200: #EED89A;
+  --color-emas-300: #E6C66B;
+  --color-emas-400: #D9AF45;
+  --color-emas-500: #C99A2E;
+  --color-emas-600: #A97D20;
+  --color-emas-700: #86611C;
+  --color-emas-800: #6A4C18;
+
+  --color-khaki-50: #F8F5EC;
+  --color-khaki-100: #F1ECDD;
+  --color-khaki-200: #E4DBC0;
+  --color-khaki-300: #D6C9A3;
+  --color-khaki-400: #C3B48A;
+  --color-khaki-500: #B09F70;
+  --color-khaki-600: #958459;
+  --color-khaki-700: #7A6C45;
+  --color-khaki-800: #5E5336;
+
+  --color-red-50: oklch(97.1% 0.013 17.38);
+  --color-red-100: oklch(93.6% 0.032 17.717);
+  --color-red-200: oklch(88.5% 0.062 18.334);
+  --color-red-300: oklch(80.8% 0.114 19.571);
+  --color-red-400: oklch(70.4% 0.191 22.216);
+  --color-red-500: oklch(63.7% 0.237 25.331);
+  --color-red-600: oklch(57.7% 0.245 27.325);
+  --color-red-700: oklch(50.5% 0.213 27.518);
+  --color-red-800: oklch(44.4% 0.177 26.899);
+  --color-red-900: oklch(39.6% 0.141 25.723);
+  --color-red-950: oklch(25.8% 0.092 26.042);
+
+  --color-green-50: oklch(98.2% 0.018 155.826);
+  --color-green-100: oklch(96.2% 0.044 156.743);
+  --color-green-200: oklch(92.5% 0.084 155.995);
+  --color-green-300: oklch(87.1% 0.15 154.449);
+  --color-green-400: oklch(79.2% 0.209 151.711);
+  --color-green-500: oklch(72.3% 0.219 149.579);
+  --color-green-600: oklch(62.7% 0.194 149.214);
+  --color-green-700: oklch(52.7% 0.154 150.069);
+  --color-green-800: oklch(44.8% 0.119 151.328);
+  --color-green-900: oklch(39.3% 0.095 152.535);
+  --color-green-950: oklch(26.6% 0.065 152.934);
+
+  --color-amber-50: oklch(98.7% 0.022 95.277);
+  --color-amber-100: oklch(96.2% 0.059 95.617);
+  --color-amber-200: oklch(92.4% 0.12 95.746);
+  --color-amber-300: oklch(87.9% 0.169 91.605);
+  --color-amber-400: oklch(82.8% 0.189 84.429);
+  --color-amber-500: oklch(76.9% 0.188 70.08);
+  --color-amber-600: oklch(66.6% 0.179 58.318);
+  --color-amber-700: oklch(55.5% 0.163 48.998);
+  --color-amber-800: oklch(47.3% 0.137 46.201);
+  --color-amber-900: oklch(41.4% 0.112 45.904);
+  --color-amber-950: oklch(27.9% 0.077 45.635);
+}
+
+/* Latar di belakang dialog sedikit lebih pekat: halaman di belakangnya sudah gelap */
+[data-tema="gelap"] dialog::backdrop {
+  background: rgba(2, 6, 14, 0.7);
+}
+
+[data-tema="gelap"] dialog.isi-halaman::backdrop {
+  background: rgba(2, 6, 14, 0.45);
+}
+
+/* Tombol PDF emas di beranda: gradasinya tetap emas terang (teks korpri-950 di atasnya) */
+[data-tema="gelap"] .tombol-strategi {
+  background-color: #E6C66B;
+  background-image: linear-gradient(100deg, #EED89A 0%, #E6C66B 55%, #D9AF45 100%);
+}
+
+/* Pilihan jawaban & nomor soal (warnanya ditulis langsung di atas) */
+[data-tema="gelap"] .opsi[aria-checked="true"] {
+  border-color: #5F8FD0;
+  background-color: #15274A;
+  box-shadow: 0 0 0 1px #5F8FD0;
+}
+
+[data-tema="gelap"] .opsi[aria-checked="true"]:not([data-hasil]) .opsi-key {
+  background-color: #2D67B3;
+  border-color: #2D67B3;
+}
+
+[data-tema="gelap"] .opsi[data-hasil="benar"] {
+  border-color: #2F9156;
+  background-color: #0F2419;
+  box-shadow: 0 0 0 1px #2F9156;
+}
+
+[data-tema="gelap"] .opsi[data-hasil="salah"] {
+  border-color: #C0484F;
+  background-color: #2B1216;
+  box-shadow: 0 0 0 1px #C0484F;
+}
+
+[data-tema="gelap"] .nomor-soal {
+  border-color: #36465F;
+  background-color: #131D2F;
+  color: #C3CDDA;
+}
+
+@media (hover: hover) {
+  [data-tema="gelap"] .nomor-soal:hover {
+    border-color: #355A92;
+    background-color: #15274A;
+  }
+}
+
+[data-tema="gelap"] .nomor-soal[aria-current] {
+  box-shadow: 0 0 0 2px #0B1322, 0 0 0 4px #82ACDD;
+}
+
+[data-tema="gelap"] :is(.nomor-soal, .nomor-contoh)[data-status="dijawab"] {
+  border-color: #355A92;
+  background-color: #1B3158;
+  color: #DCE8F8;
+}
+
+[data-tema="gelap"] :is(.nomor-soal, .nomor-contoh)[data-status="benar"] {
+  border-color: #2F9156;
+  background-color: #12301F;
+  color: #BBF7D0;
+}
+
+[data-tema="gelap"] :is(.nomor-soal, .nomor-contoh)[data-status="salah"] {
+  border-color: #C0484F;
+  background-color: #3B161B;
+  color: #FECACA;
+}
+
+[data-tema="gelap"] :is(.nomor-soal, .nomor-contoh)[data-status="ragu"] {
+  border-color: #D99A0B;
+  background-color: #33250D;
+  color: #FDE68A;
+}
+
+[data-tema="gelap"] :is(.nomor-soal, .nomor-contoh):is([data-status="intip"], [data-status="dicek"], [data-status="lewat"]) {
+  border-color: #5A6A83;
+  background-color: #1D2A40;
+  color: #A6B3C5;
+}
+
+[data-tema="gelap"] .nomor-contoh {
+  border-color: #36465F;
 }
 
 /* ---------- Aksesibilitas & cetak ---------- */

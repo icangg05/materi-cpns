@@ -187,7 +187,7 @@ function PanelAkun({ a, no }) {
       </div>
 
       {a.masuk.length > 0 && (
-        <Dialog terbuka={dialog.terbuka} onTutup={dialog.tutup} latar labelledBy={`judul-riwayat-${no}`} className="m-auto w-[min(calc(100vw-2rem),34rem)] max-w-none overflow-hidden rounded-2xl bg-korpri-950 p-0 text-white shadow-2xl ring-1 ring-white/15">
+        <Dialog terbuka={dialog.terbuka} onTutup={dialog.tutup} latar labelledBy={`judul-riwayat-${no}`} className="tema-asli m-auto w-[min(calc(100vw-2rem),34rem)] max-w-none overflow-hidden rounded-2xl bg-korpri-950 p-0 text-white shadow-2xl ring-1 ring-white/15">
           <div className="flex max-h-[min(88dvh,48rem)] flex-col">
             <div className="flex items-center justify-between gap-3 border-b border-white/10 py-2 pl-5 pr-2">
               <div className="min-w-0">

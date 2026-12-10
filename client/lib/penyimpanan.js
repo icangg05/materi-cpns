@@ -16,8 +16,8 @@ export function tulisSesi(kunci, nilai) {
 }
 
 // ---------- Subbab terakhir dibuka (localStorage, per perangkat) ----------
-// Satu penanda per subtes untuk tombol "Lanjutkan" di ringkasan. Bukan pelacak progres: tidak ada
-// centang, persentase, atau riwayat, hanya subbab terakhir yang dibuka di perangkat ini.
+// Satu penanda per subtes untuk tombol "Lanjutkan" di ringkasan: hanya subbab terakhir yang dibuka di
+// perangkat ini. Centang "sudah dibaca" per subbab terpisah, di lib/dibaca.js.
 const KUNCI_TERAKHIR = 'cpns2026.terakhir'; // { [idSubtes]: { bab, sub } }
 
 function bacaLokal(kunci) {

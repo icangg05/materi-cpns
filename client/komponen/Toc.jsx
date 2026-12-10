@@ -4,13 +4,15 @@
 // yang berisi beberapa bab (mis. 4 konsensus → Pancasila) tidak bernomor; garis tipis turun dari ubin
 // nomor poin menandai bab mana yang termasuk poin itu. Tiap bab dan poin semacam itu bisa dibuka-tutup
 // (keadaannya diatur halaman/Subtes.jsx: akordeon, satu menu terbuka per tingkat). Hanya subbab yang
-// sedang dibaca yang disorot (blok biru). Bab materi khusus (di luar kisi-kisi) dikumpulkan paling
-// bawah dengan ubin bintang. Baris dibuat rapat: 32–36px di sidebar desktop (mouse), 40px di drawer
+// sedang dibaca yang disorot (blok biru). Subbab yang sudah dibaca (lib/dibaca.js) diberi centang
+// hijau, dan baris bab menyebut berapa subbabnya yang sudah dibaca. Bab materi khusus (di luar
+// kisi-kisi) dikumpulkan paling bawah dengan ubin bintang. Baris dibuat rapat: 32–36px di sidebar desktop (mouse), 40px di drawer
 // seluler supaya tetap mudah diketuk.
 import { Link } from 'react-router';
 import { Ikon } from './Ikon.jsx';
 import { siapkanSubbab } from '../data.js';
-import { SegeraHadir } from './Label.jsx';
+import { SegeraHadir, CentangDibaca } from './Label.jsx';
+import { useDibaca } from '../lib/dibaca.js';
 import { url, adaIsi, jumlahSoal, namaPoin } from '../../shared/materi.js';
 
 /** Ubin nomor poin kisi-kisi; abu-abu bila poinnya belum punya materi. */
@@ -23,6 +25,17 @@ const ubinKhusus = (
   <span className="grid h-6 w-6 shrink-0 place-items-center rounded-sm bg-emas-500 text-korpri-950" aria-hidden="true"><Ikon n="bintang" className="h-3.5 w-3.5" /></span>
 );
 
+/** Jumlah subbab di baris bab; bila sebagian sudah dibaca: "2/6 dibaca" (hijau bila semuanya). */
+function JumlahBab({ bab, dibaca }) {
+  const n = (bab.subbab || []).length;
+  if (!dibaca) return <span className="shrink-0 text-xs font-normal text-slate-600">{n} subbab</span>;
+  return (
+    <span className={`shrink-0 text-xs tabular-nums ${dibaca === n ? 'font-semibold text-green-700' : 'font-normal text-slate-600'}`}>
+      {dibaca}/{n}<span className="sr-only"> subbab</span> dibaca
+    </span>
+  );
+}
+
 /**
  * @param {object} p
  * @param {string} p.aktifKey   'ringkasan' | 'referensi' | 'latihan' | "<bab>/<subbab>"
@@ -33,6 +46,7 @@ const ubinKhusus = (
  * @param {boolean} p.langsung  buka-tutup tanpa animasi (perubahan otomatis saat pindah subbab)
  */
 export function Toc({ subtes, struktur, aktifKey, buka, onUbah, langsung, referensi, nLatihan = 0 }) {
+  const dibaca = useDibaca(subtes.id);
   const ringkasanOn = aktifKey === 'ringkasan';
   const babAktif = aktifKey.includes('/') ? aktifKey.split('/')[0] : '';
   const ringkasan = (k) => (e) => {
@@ -58,9 +72,12 @@ export function Toc({ subtes, struktur, aktifKey, buka, onUbah, langsung, refere
           <span className="min-w-0">{s.judul}</span>
           {!isi ? (
             <SegeraHadir />
-          ) : nSoal ? (
-            <span className={`shrink-0 text-xs tabular-nums ${on ? 'text-korpri-100' : 'text-slate-600'}`}>{nSoal} soal</span>
-          ) : null}
+          ) : (
+            <span className="flex shrink-0 items-center gap-1.5">
+              {nSoal > 0 && <span className={`text-xs tabular-nums ${on ? 'text-korpri-100' : 'text-slate-600'}`}>{nSoal} soal</span>}
+              {dibaca.ada(b.id, s.id) && <CentangDibaca />}
+            </span>
+          )}
         </Link>
       </li>
     );
@@ -84,7 +101,7 @@ export function Toc({ subtes, struktur, aktifKey, buka, onUbah, langsung, refere
             {b.judul}
             {aktif && <span className="sr-only"> (sedang dibaca)</span>}
           </span>
-          <span className="shrink-0 text-xs font-normal text-slate-600">{(b.subbab || []).length} subbab</span>
+          <JumlahBab bab={b} dibaca={dibaca.jumlah(b)} />
           <Ikon n="chevronBawah" className="h-4 w-4 shrink-0 text-slate-500 transition-transform duration-200 group-open:rotate-180" />
         </summary>
         <ul role="list" className={`mb-1 mt-px space-y-px border-l border-slate-200 ${berubin ? 'ml-6 pl-2' : 'ml-3 pl-1'}`}>{(b.subbab || []).map((s) => itemSub(b, s))}</ul>

@@ -8,6 +8,7 @@ import { render } from './views.js';
 import { SITUS } from './config.js';
 import { ringkasMateri, kumpulkanReferensi } from '../shared/materi.js';
 import { ringkasLatihan } from '../shared/latihan.js';
+import { indeksCari } from './cari.js';
 
 const DESKRIPSI = 'Rangkuman materi, latihan soal dengan pembahasan, dan jadwal SKD CPNS 2026 untuk TWK, TIU, dan TKP sesuai kisi-kisi.';
 
@@ -129,6 +130,11 @@ export function subbab(req, res) {
   const s = (m.bab || []).find((b) => b.id === req.params.bab)?.subbab?.find((x) => x.id === req.params.sub);
   if (!s) return res.status(404).json({ pesan: 'Subbab tidak ditemukan.' });
   res.json(s);
+}
+
+/** GET /data/cari: indeks pencarian rangkuman semua subbab (server/cari.js); dicari di browser. */
+export function cari(req, res) {
+  res.json(indeksCari());
 }
 
 /** GET /data/referensi/:id: semua tautan referensi satu subtes (tanpa duplikat), untuk halaman Referensi. */

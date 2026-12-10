@@ -1,7 +1,7 @@
 // Ukuran teks pilihan pengguna (menu akun → "Ukuran teks"), disimpan per perangkat di localStorage.
 // 100% = ukuran bawaan situs. Nilainya dipasang ke --ukuran-teks di <html>, dan src/css/app.css
 // mengalikannya ke seluruh skala huruf (--skala-teks).
-// Saat halaman dimuat, nilai tersimpan dipasang oleh public/assets/js/ukuran-teks.js (skrip kecil di
+// Saat halaman dimuat, nilai tersimpan dipasang oleh public/assets/js/tampilan.js (skrip kecil di
 // <head>, sebelum halaman digambar). File ini mengurus perubahannya. Kunci dan batas keduanya harus sama.
 import { useSyncExternalStore } from 'react';
 
