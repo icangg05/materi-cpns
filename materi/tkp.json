@@ -1,5 +1,2521 @@
 {
   "subtes": "tkp",
   "judul": "Rangkuman Materi TKP",
-  "bab": []
+  "bab": [
+    {
+      "id": "jejaring-kerja",
+      "judul": "Jejaring Kerja",
+      "deskripsi": "Membangun hubungan kerja yang baik: kerja sama, kolaborasi dalam keberagaman, dan diskusi saat beda pendapat, beserta kata kunci, cara menjawab, dan 30 latihan soal dari video kelas.",
+      "topik": "jejaring-kerja",
+      "subbab": [
+        {
+          "id": "konsep-ciri-soal",
+          "judul": "Konsep & Ciri Soal",
+          "subjudul": "Apa itu jejaring kerja, cara mengenali soalnya, dan pentingnya peran Anda di soal",
+          "referensi": [
+            {
+              "judul": "Video kelas SKD Part 2 TKP: Jejaring Kerja (Al Faiz)",
+              "url": "https://www.youtube.com/live/3dNVR0vc9bQ"
+            }
+          ],
+          "konten": [
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Apa Itu Jejaring Kerja"
+            },
+            {
+              "type": "paragraph",
+              "text": "Jejaring kerja adalah sistem yang memungkinkan individu atau organisasi untuk **berkomunikasi**, **berkolaborasi**, dan **berbagi informasi** di lingkungan kerja. Seorang pegawai tidak bekerja sendirian; ia selalu berhubungan dengan rekan kerja, atasan, dan bawahan. Karena itu jejaring kerja yang baik perlu dibangun supaya lingkungan kerja harmonis, produktif, dan saling mendukung."
+            },
+            {
+              "type": "paragraph",
+              "text": "Jejaring kerja juga menyangkut kemampuan **beradaptasi**, **bekerja sama**, dan **berbagi peran** dalam tim yang latar belakangnya beragam. Tanpa itu, tujuan bersama sulit tercapai dan hasil kerja tidak optimal."
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Bahasa sederhananya",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "text": "Kata *jejaring* bisa disamakan dengan **interaksi**, **hubungan**, atau **relasi**. Soal jejaring kerja menguji satu hal: mampukah Anda membangun hubungan kerja yang baik dengan siapa pun yang Anda temui di pekerjaan."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Ciri Soal Jejaring Kerja"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Anda tidak sendirian",
+                  "text": "Selalu ada tim, kelompok, panitia, organisasi, unit lain, instansi lain, atau mitra dari luar."
+                },
+                {
+                  "label": "Ada peran yang disebut",
+                  "text": "Soal dibuka dengan “Anda ketua tim…”, “Anda ASN baru…”, “Anda koordinator kegiatan…”, “Anda mentor…”."
+                },
+                {
+                  "label": "Ada gesekan dalam hubungan",
+                  "text": "Beda pendapat, latar belakang beragam, rekan yang sulit diajak kerja sama, anggota yang tidak membaur, komunikasi yang terputus, atau relasi yang belum terbangun."
+                },
+                {
+                  "label": "Ada tujuan bersama",
+                  "text": "Proyek, program, acara, atau target yang harus tetap tercapai."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Di tryout dan buku latihan, nama subtes TKP biasanya tertulis di dekat soal. Bila tertulis “Jejaring Kerja”, Anda langsung tahu kata kunci mana yang dipakai (lihat subbab Kata Kunci Penting)."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Termasuk “Subtes Kantoran”"
+            },
+            {
+              "type": "paragraph",
+              "text": "Pengajar di video mengelompokkan empat subtes TKP sebagai **subtes kantoran**, karena kasusnya hampir selalu terjadi di lingkungan kerja: **pelayanan publik**, **profesionalisme**, **jejaring kerja**, dan **TIK**. Di keempatnya, **SOP dan integritas** adalah pegangan pertama. Bila ada permintaan atau kebiasaan yang melanggar SOP, SOP yang menang."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Kenali Peran Anda: Vertikal atau Horizontal"
+            },
+            {
+              "type": "paragraph",
+              "text": "Sebelum membaca opsi, tentukan dulu **siapa Anda** di soal dan **apa hubungan Anda** dengan orang yang dibicarakan. Peran menentukan langkah apa yang boleh Anda ambil."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Hubungan",
+                "Contoh peran",
+                "Yang bisa dilakukan"
+              ],
+              "rows": [
+                [
+                  "**Vertikal** (atasan dan bawahan)",
+                  "Ketua tim, kepala divisi, kepala dinas, koordinator, mentor",
+                  "Membagi ulang tugas, mengadakan rapat, memberi keringanan, membina, memberi sanksi sesuai aturan"
+                ],
+                [
+                  "**Horizontal** (sesama rekan)",
+                  "Anggota tim, staf, rekan satu unit, perwakilan unit",
+                  "Mengingatkan, mengajak bicara, menawarkan bantuan, mengusulkan, berkoordinasi; **tidak** bisa memberi sanksi atau mengabulkan permintaan yang bukan wewenangnya"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Contoh: rekan sesama staf minta tugasnya dikurangi karena ada agenda lain. Hubungannya horizontal, jadi Anda tidak berwenang mengabulkannya. Kalau Anda atasannya, keputusan itu ada di tangan Anda."
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Ketua punya langkah paling banyak",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "text": "Kalau Anda ketua, hampir semua langkah di opsi bisa diambil, jadi pilih yang **paling memaksimalkan peran**. Contohnya, *mengajak seluruh tim berdiskusi* lebih tinggi daripada *meminta tim menyiapkan data*. Kalau Anda staf, langkah yang sesuai wewenang lebih sedikit."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Rekan Berbuat Salah: Ingatkan Dulu, Lapor Bila Berulang"
+            },
+            {
+              "type": "paragraph",
+              "text": "Pola ini berasal dari subtes profesionalisme, tetapi sering ikut muncul di jejaring kerja:"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Baru sekali, atau sekadar menggampangkan tugas",
+                  "text": "Ingatkan dengan baik atau ajak bicara. Jangan langsung melapor, dan jangan menegur di depan orang lain."
+                },
+                {
+                  "label": "Berulang atau melanggar SOP",
+                  "text": "Sering terlambat, sering bolos, titip absen, atau berkali-kali melanggar larangan: boleh dilaporkan ke atasan secara berjenjang."
+                },
+                {
+                  "label": "Korupsi, kolusi, nepotisme, dan gratifikasi",
+                  "text": "Langsung dilaporkan, tidak perlu menunggu berulang."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Nilai TKP Bertingkat"
+            },
+            {
+              "type": "paragraph",
+              "text": "TKP tidak punya jawaban salah: setiap opsi bernilai 1 sampai 5. Yang dicari adalah opsi **paling ideal**, bukan sekadar opsi yang benar. Itu sebabnya soal TKP terasa lama dikerjakan: semua opsi terlihat baik. Pembeda antara skor 5 dan 4 biasanya kecil, misalnya melibatkan semua pihak atau tidak, ada timbal balik atau tidak, dan menyelesaikan akar masalah atau tidak."
+            },
+            {
+              "type": "paragraph",
+              "text": "Karena tidak ada nilai nol, TKP adalah tempat mengumpulkan poin paling banyak: 45 soal dengan nilai maksimal 225."
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Jawab sebagai pegawai ideal",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "text": "Jawaban TKP bukan apa yang biasa dilakukan orang di kehidupan nyata. Contoh dari video: kalau harus satu tim dengan orang yang pernah bermasalah dengan Anda, di kehidupan nyata mungkin Anda minta pindah tim; di TKP, yang ideal adalah tetap profesional dan mengajaknya berdiskusi."
+                }
+              ]
+            }
+          ],
+          "soal": []
+        },
+        {
+          "id": "kata-kunci",
+          "judul": "Kata Kunci Penting",
+          "subjudul": "Kerja sama, kolaborasi, diskusi, saling menghargai, serta kepercayaan dan integritas",
+          "referensi": [
+            {
+              "judul": "Video kelas SKD Part 2 TKP: Jejaring Kerja (Al Faiz)",
+              "url": "https://www.youtube.com/live/3dNVR0vc9bQ"
+            }
+          ],
+          "konten": [
+            {
+              "type": "paragraph",
+              "text": "Materi kelas menyebut lima prinsip jejaring kerja yang efektif. Tiga yang pertama adalah kata kunci utama: paling sering menjadi pembeda opsi bernilai 5."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Tiga Kata Kunci Utama"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Kata kunci",
+                "Dipakai saat soal menyebut…",
+                "Bentuk opsi bernilai 5"
+              ],
+              "rows": [
+                [
+                  "**Kerja sama**",
+                  "Tugas tertinggal, rekan kesulitan, tenggat mepet, rekan difabel atau ibu hamil yang ritme kerjanya berbeda",
+                  "Membantu, menyelesaikan bersama-sama, membagi ulang tugas bersama tim"
+                ],
+                [
+                  "**Kolaborasi**",
+                  "Latar belakang **berbeda**: keahlian, budaya, usia, suku, cara berpikir, divisi, jurusan, instansi",
+                  "Memadukan keahlian atau ide sampai menghasilkan karya atau inovasi"
+                ],
+                [
+                  "**Diskusi**",
+                  "**Beda pendapat**, beda pandangan, usulan yang bertentangan, keberatan pihak lain",
+                  "Membahas bersama semua pihak, memahami keberatan, mencari jalan tengah, menyepakati"
+                ]
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "1. Kerja sama: saling bantu"
+            },
+            {
+              "type": "paragraph",
+              "text": "Berperan aktif dalam tim, mendukung rekan kerja, dan mendahulukan tujuan bersama daripada kepentingan pribadi. Intinya **saling membantu**. Contoh dari video: pekerjaan Anda sudah selesai, maka tawarkan bantuan kepada rekan yang belum selesai. Bila sekelompok dengan rekan difabel atau ibu hamil yang ritme kerjanya berbeda, tetap bekerja sama dan bantu dia."
+            },
+            {
+              "type": "paragraph",
+              "text": "Pasangannya adalah **proaktif**, yaitu “jemput bola”: tidak menunggu orang lain menyelesaikan masalah, tetapi berinisiatif menyelesaikannya sesuai wewenang Anda di soal."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "2. Kolaborasi dalam keberagaman: perbedaan menjadi kekuatan"
+            },
+            {
+              "type": "paragraph",
+              "text": "Tim di kantor atau organisasi hampir selalu beragam: keahlian, budaya, usia, dan cara berpikirnya berbeda. Apa pun perbedaannya, tim tetap harus menghasilkan sesuatu: proyek harus jalan, pekerjaan harus beres. **Kolaborasi** berarti memadukan perbedaan itu menjadi hasil yang lebih baik."
+            },
+            {
+              "type": "paragraph",
+              "text": "Bedanya dengan kerja sama: **kerja sama** arahnya saling membantu, sedangkan **kolaborasi** arahnya memadukan latar yang berbeda menjadi satu karya."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "3. Diskusi: jawaban untuk beda pendapat"
+            },
+            {
+              "type": "paragraph",
+              "text": "Kalau soal menyebut beda pendapat, beda pandangan, atau usulan yang saling bertentangan, carilah opsi **diskusi**. Ini kata kunci yang paling sering keluar di jejaring kerja, dan juga muncul di sosial budaya dan TIK."
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Diskusi tidak selalu ditulis “diskusi”",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "text": "Banyak soal memakai padanannya. Cari kata-kata ini di opsi:"
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "text": "**rapat** (termasuk rapat daring)"
+                    },
+                    {
+                      "text": "**forum**"
+                    },
+                    {
+                      "text": "**pertemuan**"
+                    },
+                    {
+                      "text": "**dialog**"
+                    },
+                    {
+                      "text": "**musyawarah**"
+                    },
+                    {
+                      "text": "**pembahasan bersama**, **membahas bersama**"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Perhatikan kata **bersama**: membahas berdua atau bertiga belum tentu melibatkan semua pihak."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Dua Prinsip Pendukung"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Saling mendukung dan menghargai",
+                  "text": "Mengapresiasi peran setiap anggota, menghargai rekan yang lebih muda maupun jauh lebih senior, menjaga suasana kerja positif, dan mencegah konflik yang menghambat produktivitas."
+                },
+                {
+                  "label": "Kepercayaan dan integritas",
+                  "text": "Menjalankan peran secara profesional, bertanggung jawab atas tugas, dan tidak menyalahgunakan kepercayaan tim. Integritas di TKP berarti ucapan dan perbuatan sejalan, dan semuanya sesuai SOP."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Diskusi Lebih Tinggi daripada Voting"
+            },
+            {
+              "type": "paragraph",
+              "text": "Contoh dari video: ketua Karang Taruna menentukan tema ulang tahun desa. Diskusi atau voting? Keduanya cara yang baik, tetapi saat ada beda pendapat **diskusi lebih tinggi**, karena ada proses bertukar pikiran dan timbal balik. Voting cepat memutuskan, tetapi kehilangan proses itu. Di soal latihan, pemungutan suara bernilai 3 (Beda Pendapat no. 4), dan mendahulukan usulan kelompok terbanyak bernilai 1 (Beda Pendapat no. 1)."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Diskusi Lebih Tinggi daripada Sekadar Mendengarkan"
+            },
+            {
+              "type": "paragraph",
+              "text": "“Mendengarkan pandangan lalu mempertimbangkan” adalah sikap yang menghargai, biasanya bernilai 4. Tetapi komunikasinya satu arah: Anda yang menimbang dan memutuskan. **Diskusi** dua arah: memahami keberatan, saling menanggapi, lalu mencari jalan tengah **bersama**, dan itu bernilai 5 (Beda Pendapat no. 3 dan 5)."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Ciri Opsi Bernilai Rendah"
+            },
+            {
+              "type": "paragraph",
+              "text": "Dari slide kelas: hindari jawaban yang menunjukkan sikap **individualistis**, **kompetitif secara negatif**, atau **mengabaikan kepentingan tim**, misalnya bekerja sendiri tanpa koordinasi atau menolak berkomunikasi dengan rekan yang cara berpikirnya berbeda. Bentuk-bentuknya di soal latihan:"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Ciri opsi",
+                "Contoh kalimat di opsi"
+              ],
+              "rows": [
+                [
+                  "Bekerja sendiri",
+                  "“menyelesaikan pekerjaan sendiri”, “fokus pada tugas masing-masing”, “menyusun rencana secara mandiri”"
+                ],
+                [
+                  "Menghindar atau memisahkan diri",
+                  "“mengurangi interaksi”, “minta ditempatkan di tim lain”, “berkomunikasi lewat tulisan saja”, “membuat kegiatan terpisah”"
+                ],
+                [
+                  "Sepihak atau memaksakan",
+                  "“menetapkan sendiri”, “tetap menjalankan karena sudah diputuskan”, “mempertahankan usulan unit Anda”, “mewajibkan”"
+                ],
+                [
+                  "Ikut mayoritas atau yang paling ahli saja",
+                  "“usulan tim dengan anggota terbanyak”, “mengikuti arahan anggota paling ahli”"
+                ],
+                [
+                  "Pasif, menunggu, menunda",
+                  "“menunggu pihak lain menawarkan”, “menunggu atasan merekomendasikan”, “menunda sampai semua hadir”"
+                ],
+                [
+                  "Melempar ke atasan atau orang lain",
+                  "“meminta atasan memilih”, “melaporkan agar ditegur” (padahal belum berulang), “menyerahkan ke staf”"
+                ],
+                [
+                  "Mempermalukan atau menghukum",
+                  "“menegur di depan anggota lain”, “menurunkan nilai kinerja”"
+                ],
+                [
+                  "Memandang perbedaan secara negatif",
+                  "“menjadi hambatan”, “mengganggu kerja tim”, “sebaiknya berisi anggota berlatar serupa”"
+                ]
+              ]
+            }
+          ],
+          "soal": []
+        },
+        {
+          "id": "cara-menjawab",
+          "judul": "Cara Menjawab Soal",
+          "subjudul": "Langkah membaca soal, membedakan skor 5 dan 4, soal pandangan, dan pola mayoritas–minoritas",
+          "referensi": [
+            {
+              "judul": "Video kelas SKD Part 2 TKP: Jejaring Kerja (Al Faiz)",
+              "url": "https://www.youtube.com/live/3dNVR0vc9bQ"
+            }
+          ],
+          "konten": [
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Tips dari Materi Kelas"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Utamakan tiga aspek",
+                  "text": "Kerja sama, kolaborasi, dan diskusi. Pilih opsi yang menunjukkan sinergi dalam tim, terutama saat menghadapi perbedaan."
+                },
+                {
+                  "label": "Bisa bekerja dengan siapa saja",
+                  "text": "Pilih jawaban yang mencerminkan kemampuan bekerja sama dengan orang berlatar berbeda: menghargai perbedaan keahlian, budaya, atau cara kerja. Jangan pilih-pilih rekan."
+                },
+                {
+                  "label": "Jaga hubungan dengan rekan dan atasan",
+                  "text": "Tetap profesional saat berbeda, dan cari titik temu."
+                },
+                {
+                  "label": "Komunikasi terbuka",
+                  "text": "Sampaikan pendapat dengan sopan, terima kritik dengan positif, dan utamakan diskusi untuk menyelesaikan masalah."
+                },
+                {
+                  "label": "Hindari",
+                  "text": "Sikap individualistis, kompetitif secara negatif, dan mengabaikan kepentingan tim."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Langkah Menjawab"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Tentukan peran Anda",
+                  "text": "Ketua, atasan, koordinator, atau mentor (vertikal)? Anggota, staf, atau rekan (horizontal)? Peran menentukan langkah yang sesuai wewenang."
+                },
+                {
+                  "label": "Temukan masalah intinya",
+                  "text": "Beda pendapat? Latar belakang beragam? Tugas tertinggal atau tenggat mepet? Ada yang sulit membaur? Relasi yang belum terbangun?"
+                },
+                {
+                  "label": "Pasangkan dengan kata kunci",
+                  "text": "Beda pendapat → **diskusi**. Latar berbeda → **kolaborasi**. Kesulitan atau tenggat → **kerja sama**. Kesempatan atau relasi baru → **proaktif**."
+                },
+                {
+                  "label": "Coret opsi bernilai rendah",
+                  "text": "Bekerja sendiri, menghindar, sepihak, menunda, melempar ke atasan, mempermalukan. Biasanya tinggal dua opsi."
+                },
+                {
+                  "label": "Bandingkan dua opsi terakhir",
+                  "text": "Pilih yang melibatkan **semua pihak**, komunikasinya **dua arah**, menyelesaikan **akar masalah**, sesuai **peran**, dan **sampai ke hasil**."
+                },
+                {
+                  "label": "Cek apakah solusinya sudah ada di soal",
+                  "text": "Ada program mentoring dibuka? Ikuti. Pegawai jarang berdiskusi? Adakan forum rutin."
+                }
+              ],
+              "ordered": true
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Membedakan Skor 5 dan 4"
+            },
+            {
+              "type": "paragraph",
+              "text": "Opsi bernilai 4 biasanya juga baik. Bedanya ada di hal-hal berikut:"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Contoh",
+                "Skor 5",
+                "Skor 4"
+              ],
+              "rows": [
+                [
+                  "Beda Pendapat no. 1 dan 2",
+                  "Membahas dan menyepakati **bersama**",
+                  "Menyiapkan bahan atau data untuk dibahas"
+                ],
+                [
+                  "Beda Pendapat no. 3 dan 5",
+                  "**Diskusi** dua arah, mencari jalan tengah",
+                  "Mendengarkan lalu mempertimbangkan sendiri"
+                ],
+                [
+                  "Membangun Relasi & Koordinasi no. 7",
+                  "Ikut **langsung** dalam rapat (rapat daring)",
+                  "Hanya menerima laporan (notulen)"
+                ],
+                [
+                  "Membangun Relasi & Koordinasi no. 2 dan 3",
+                  "**Mengajak** atau langsung bertindak (proaktif)",
+                  "Meminta orang lain atau atasan"
+                ],
+                [
+                  "Tim Beragam no. 2 dan Membangun Relasi & Koordinasi no. 6",
+                  "Menyelesaikan **akar** masalah",
+                  "Solusi sebagian atau jangka pendek"
+                ],
+                [
+                  "Beda Pendapat no. 7 dan Rekan Bermasalah & Tenggat no. 7",
+                  "Sampai ke **hasil**: ide dipadukan, target tercapai",
+                  "Berhenti di proses: saling memahami, menyusun jadwal"
+                ],
+                [
+                  "Tim Beragam no. 1 dan Beda Pendapat no. 6",
+                  "Pandangan **positif dan memanfaatkan** perbedaan",
+                  "Sekadar menerima perbedaan sebagai hal wajar"
+                ]
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Tangga Skor yang Sering Muncul"
+            },
+            {
+              "type": "paragraph",
+              "text": "Pola umum dari 30 soal latihan, bukan aturan pasti:"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Skor",
+                "Ciri opsi"
+              ],
+              "rows": [
+                [
+                  "5",
+                  "Kata kunci yang tepat, melibatkan semua pihak, sesuai peran, menyelesaikan akar masalah"
+                ],
+                [
+                  "4",
+                  "Langkah baik dan aktif, tetapi belum melibatkan semua pihak, satu arah, atau baru persiapan"
+                ],
+                [
+                  "3",
+                  "Solusi sebagian atau jalan pintas: membagi rata, voting, mengikuti yang berpengalaman, mengerjakan sendiri"
+                ],
+                [
+                  "2",
+                  "Sepihak, menghindar, menekan, atau mengalah tanpa diskusi"
+                ],
+                [
+                  "1",
+                  "Mengabaikan, menolak, menunda, merugikan tim atau orang lain"
+                ]
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Tipe Soal Pandangan"
+            },
+            {
+              "type": "paragraph",
+              "text": "Menurut pengajar, tipe ini mulai muncul pada 2025. Soalnya diakhiri “Menurut Anda, perbedaan ini…”, dan semua opsi berisi **pendapat**, bukan tindakan: tidak ada “mengajak diskusi” atau “mendahulukan”. Cara memilihnya:"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Introspeksi dan jangka panjang",
+                  "text": "Pandangan yang melihat manfaat ke depan, dan perbaikannya dimulai dari diri sendiri, bukan menyalahkan keadaan atau orang lain."
+                },
+                {
+                  "label": "Pandangan positif",
+                  "text": "Perbedaan dimanfaatkan (memperkaya ide, menjadi kekuatan, menghasilkan inovasi), bukan dianggap hambatan, gangguan, atau calon konflik."
+                }
+              ],
+              "ordered": true
+            },
+            {
+              "type": "paragraph",
+              "text": "Contohnya Tim Beragam no. 1 dan Beda Pendapat no. 6."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Pola Ketua, Mayoritas, dan Minoritas"
+            },
+            {
+              "type": "paragraph",
+              "text": "Pola ini sering muncul di jejaring kerja dan sosial budaya. Anda **ketua**, ada satu orang yang “berbeda” (**minoritas**: difabel, logat lain, pendiam) dan anggota lainnya (**mayoritas**). Intinya selalu sama: ada yang **tidak bisa beradaptasi**. Kuncinya satu pertanyaan: **siapa yang menghalangi adaptasi?**"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Yang menghalangi adaptasi",
+                "Contoh",
+                "Arah solusi"
+              ],
+              "rows": [
+                [
+                  "**Mayoritas** (menolak, mengucilkan, menjaga jarak)",
+                  "Tim Beragam no. 2: anggota menolak sekelompok dengan rekan berkursi roda",
+                  "Ke mayoritas: arahkan mereka tetap bekerja sama dan saling membantu"
+                ],
+                [
+                  "**Minoritas** sendiri (pemalu, kurang nyaman, sulit membaur)",
+                  "Tim Beragam no. 4: staf baru berlogat beda merasa kurang nyaman, tidak ada yang mengucilkan",
+                  "Ke minoritas: ajak dia aktif dalam diskusi tim tanpa menyoroti perbedaannya"
+                ]
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Urusan Tim vs Urusan Pribadi"
+            },
+            {
+              "type": "paragraph",
+              "text": "Kepentingan tim dan kantor didahulukan daripada urusan pribadi, termasuk saat Anda harus satu tim dengan orang yang pernah bermasalah dengan Anda. Ada **dua pengecualian** yang boleh dikompromikan:"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Ibadah wajib",
+                  "text": "Misalnya salat yang waktunya hampir habis, atau ibadah menjelang hari raya."
+                },
+                {
+                  "label": "Kesehatan dan keadaan darurat",
+                  "text": "Misalnya istri akan melahirkan saat ada rapat penting."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Walau boleh, tetap **berkoordinasi** dengan atasan lebih dulu (Rekan Bermasalah & Tenggat no. 4)."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Satu Orang atau Beberapa Orang?"
+            },
+            {
+              "type": "paragraph",
+              "text": "Patokan dari pengajar untuk ketua: kalau yang bermasalah **satu orang**, ajak bicara secara pribadi. Kalau **beberapa orang**, bahas di forum atau rapat (Rekan Bermasalah & Tenggat no. 2). Kalau ketua belum pernah menindaklanjuti, **cari tahu kendalanya dulu** sebelum menegur atau memberi sanksi (Rekan Bermasalah & Tenggat no. 2 dan 5)."
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Latihan membuat cepat",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "text": "Soal TKP sering mirip satu sama lain: yang diganti hanya ceritanya. Beda Pendapat no. 3 (SKD 2024) dan Beda Pendapat no. 5 (SKD 2025) adalah contohnya. Makin banyak latihan, makin cepat Anda mengenali pola dan kata kuncinya, sehingga soal tidak perlu dibaca berulang-ulang."
+                }
+              ]
+            }
+          ],
+          "soal": []
+        },
+        {
+          "id": "beda-pendapat",
+          "judul": "Beda Pendapat",
+          "subjudul": "Usulan yang bertentangan dan keberatan pihak lain: jawabannya diskusi",
+          "referensi": [
+            {
+              "judul": "Video kelas SKD Part 2 TKP: Jejaring Kerja (Al Faiz)",
+              "url": "https://www.youtube.com/live/3dNVR0vc9bQ"
+            }
+          ],
+          "konten": [
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Pola Soal"
+            },
+            {
+              "type": "paragraph",
+              "text": "Ciri soal tipe ini: tim terbelah dua usulan atau lebih (soal 1, 2, dan 4), pihak lain keberatan dengan rencana Anda (soal 3 dan 5), atau Anda sering berbeda cara pandang dengan rekan (soal 6 dan 7). Kata kuncinya **diskusi**. Cari opsi yang:"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "text": "melibatkan **semua pihak** (bersama, seluruh tim, semua unit);"
+                },
+                {
+                  "text": "komunikasinya **dua arah** (memahami keberatan, bertukar pikiran), bukan sekadar mendengarkan;"
+                },
+                {
+                  "text": "berakhir pada **kesepakatan** atau **jalan tengah**, dengan ukuran yang jelas (kebutuhan masyarakat, kebutuhan pengunjung)."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Urutan Skor yang Berulang"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Skor",
+                "Bentuk opsi di soal beda pendapat"
+              ],
+              "rows": [
+                [
+                  "5",
+                  "Diskusi atau pembahasan bersama sampai sepakat atau ketemu jalan tengah"
+                ],
+                [
+                  "4",
+                  "Langkah baik tetapi belum dibahas bersama: mendengarkan lalu menimbang, mengumpulkan data atau daftar usulan, menyusun kriteria sendiri"
+                ],
+                [
+                  "3",
+                  "Jalan pintas: membagi rata, voting, mengikuti yang paling berpengalaman, mencari dukungan atasan"
+                ],
+                [
+                  "2",
+                  "Sepihak atau melempar: memihak salah satu, menjalankan rencana lebih dulu, meminta atasan memilih"
+                ],
+                [
+                  "1",
+                  "Mengikuti mayoritas begitu saja, mempertahankan usulan sendiri, mengabaikan keberatan"
+                ]
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Kata “diskusi” sering tidak ada",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "text": "Di soal 2 dan 4 tidak ada opsi bertuliskan “diskusi”. Padanannya: **pembahasan bersama** dan **membahas bersama**. Daftar padanan lain ada di subbab Kata Kunci Penting."
+                }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tkp-jk-01",
+              "pertanyaan": "Anda adalah ketua tim pelayanan terpadu di perpustakaan daerah. Sebagian tim meminta penambahan koleksi buku didahulukan, sebagian lain meminta penambahan ruang baca. Apa yang Anda lakukan?",
+              "opsi": {
+                "A": "Mendahulukan penambahan buku karena buku adalah layanan utama bagi pengunjung.",
+                "B": "Meminta tiap tim menyiapkan data kebutuhan pengunjung sebagai bahan pertimbangan.",
+                "C": "Mengajak seluruh tim berdiskusi menyepakati prioritas sesuai kebutuhan pengunjung.",
+                "D": "Membagi anggaran merata agar buku dan ruang baca bertambah bersamaan.",
+                "E": "Mendahulukan usulan tim dengan anggota terbanyak agar diterima mayoritas."
+              },
+              "skor": {
+                "A": 2,
+                "B": 4,
+                "C": 5,
+                "D": 3,
+                "E": 1
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda **ketua tim**, dan tim terbelah dua usulan: koleksi buku atau ruang baca. Itu **beda pendapat**, jadi kata kuncinya **diskusi**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: mengajak **seluruh tim berdiskusi** lalu menyepakati prioritas. Semua pihak ikut, keputusannya bersama, dan ukurannya jelas, yaitu kebutuhan pengunjung."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi B (skor 4)",
+                      "text": "Meminta data kebutuhan pengunjung itu baik, tetapi baru menyiapkan bahan. Sebagai ketua, mengajak berdiskusi lebih memaksimalkan peran daripada sekadar meminta tim bekerja."
+                    },
+                    {
+                      "label": "Opsi D (skor 3)",
+                      "text": "Membagi anggaran rata terlihat adil, tetapi itu kompromi tanpa pembahasan dan belum tentu sesuai kebutuhan."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Jebakan. Buku memang layanan utama perpustakaan, tetapi opsi ini memihak satu usulan secara sepihak dan mengabaikan usulan lain."
+                    },
+                    {
+                      "label": "Opsi E (skor 1)",
+                      "text": "Mengikuti kelompok terbanyak tanpa dibahas: suara kelompok kecil hilang."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 1 di video referensi, dibahas mulai menit 34.30."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-07",
+              "pertanyaan": "Unit Anda dan dua unit lain diminta membuat satu aplikasi pengaduan masyarakat bersama. Dalam rapat, setiap unit ingin fitur usulannya didahulukan. Sebagai perwakilan unit, apa yang Anda lakukan?",
+              "opsi": {
+                "A": "Mengusulkan pembahasan bersama untuk menyepakati fitur sesuai kebutuhan masyarakat.",
+                "B": "Mengumpulkan daftar fitur dari tiap unit sebagai bahan pembahasan bersama.",
+                "C": "Mengikuti fitur usulan unit yang paling berpengalaman membuat aplikasi.",
+                "D": "Meminta atasan memilih fitur agar perbedaan antarunit cepat selesai.",
+                "E": "Mempertahankan fitur usulan unit Anda karena paling sesuai tugas unit."
+              },
+              "skor": {
+                "A": 5,
+                "B": 4,
+                "C": 3,
+                "D": 2,
+                "E": 1
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda **perwakilan unit**, dan tiap unit ingin fiturnya didahulukan: **beda pendapat**, jadi kata kuncinya **diskusi**. Kata “diskusi” tidak ada di opsi; padanannya adalah **pembahasan bersama**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **A**: mengusulkan **pembahasan bersama** untuk menyepakati fitur sesuai **kebutuhan masyarakat**. Semua unit terlibat, dan ukurannya tujuan aplikasi itu sendiri, yaitu pengaduan masyarakat."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi B (skor 4)",
+                      "text": "Mengumpulkan daftar fitur juga mengarah ke pembahasan bersama, tetapi baru menyiapkan bahan, dan ukurannya daftar usulan, bukan kebutuhan masyarakat."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Mengikuti unit paling berpengalaman: tidak dibahas bersama."
+                    },
+                    {
+                      "label": "Opsi D (skor 2)",
+                      "text": "Menyerahkan pilihan ke atasan agar cepat selesai: menghindari diskusi."
+                    },
+                    {
+                      "label": "Opsi E (skor 1)",
+                      "text": "Mempertahankan usulan unit sendiri: mengutamakan kepentingan sendiri di atas kepentingan bersama."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 7 di video referensi, dibahas mulai menit 01.06.10."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-10",
+              "pertanyaan": "Anda menjadi ketua panitia kegiatan di desa. Saat susunan acara dibahas, beberapa perangkat desa kurang setuju dengan rencana panitia untuk mengadakan bazar hasil tani warga. Apa sikap Anda?",
+              "opsi": {
+                "A": "Mendengarkan pandangan perangkat desa dengan terbuka lalu mempertimbangkan penyesuaian yang paling memungkinkan.",
+                "B": "Menyampaikan alasan panitia memilih bazar hasil tani warga sambil meminta arahan lanjutan yang paling tepat.",
+                "C": "Menjalankan rencana bazar hasil tani warga lebih dulu sambil menunggu tanggapan berikutnya dari perangkat desa terkait.",
+                "D": "Mempertahankan rencana bazar hasil tani warga karena menurut Anda tujuan kegiatan itu sebenarnya sudah cukup baik.",
+                "E": "Berdiskusi dengan perangkat desa untuk memahami keberatan mereka lalu mencari jalan tengah bersama."
+              },
+              "skor": {
+                "A": 4,
+                "B": 3,
+                "C": 2,
+                "D": 1,
+                "E": 5
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda **ketua panitia**, dan beberapa perangkat desa kurang setuju dengan rencana bazar: **beda pendapat**, jadi kata kuncinya **diskusi**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **E**: berdiskusi untuk **memahami keberatan** mereka, lalu mencari **jalan tengah bersama**. Komunikasinya dua arah dan keputusannya diambil bersama."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Mendengarkan dengan terbuka itu menghargai, tetapi komunikasinya satu arah dan penyesuaiannya diputuskan sendiri. Bedanya tipis: diskusi ada timbal balik."
+                    },
+                    {
+                      "label": "Opsi B (skor 3)",
+                      "text": "Menjelaskan alasan panitia dan meminta arahan: ada komunikasi, tetapi keberatan mereka belum dipahami."
+                    },
+                    {
+                      "label": "Opsi C (skor 2)",
+                      "text": "Menjalankan rencana lebih dulu berarti mendahului kesepakatan."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Mempertahankan rencana karena merasa tujuannya sudah baik: keberatan pihak lain diabaikan."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 10 di video referensi, dibahas mulai menit 01.16.50."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-12",
+              "pertanyaan": "Anda ketua tim perencanaan rute jalan baru untuk mengurai kemacetan di ibu kota. Dalam rapat, anggota tim berbeda pendapat tentang jalur mana yang paling efektif dibangun. Apa yang Anda lakukan?",
+              "opsi": {
+                "A": "Menetapkan jalur yang menurut Anda paling mudah dibangun agar pekerjaan cepat dimulai.",
+                "B": "Meminta tiap anggota menyiapkan usulan jalur masing-masing untuk dibandingkan.",
+                "C": "Mengajak tim membahas setiap usulan bersama sebelum memilih jalur terbaik.",
+                "D": "Menyusun kriteria penilaian jalur agar setiap usulan dinilai secara objektif.",
+                "E": "Mengadakan pemungutan suara agar tim segera menentukan jalur yang dipakai."
+              },
+              "skor": {
+                "A": 1,
+                "B": 2,
+                "C": 5,
+                "D": 4,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda **ketua tim**, dan anggota berbeda pendapat soal jalur: **beda pendapat**, jadi kata kuncinya **diskusi**. Padanannya di opsi: **membahas bersama**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: mengajak tim **membahas setiap usulan bersama** sebelum memilih. Kata *bersama* penting: semua anggota ikut membahas, bukan hanya dua atau tiga orang."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Kriteria penilaian membuat pilihan objektif, tetapi kriterianya disusun ketua sendiri, sehingga perbedaan pendapat belum dibahas sampai akarnya."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Pemungutan suara cepat memutuskan, tetapi kehilangan proses bertukar pikiran."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Menyiapkan usulan masing-masing untuk dibandingkan: tiap orang sibuk dengan usulannya, dan belum ada pembahasan bersama."
+                    },
+                    {
+                      "label": "Opsi A (skor 1)",
+                      "text": "Menetapkan jalur sendiri berdasarkan kemudahan: sepihak."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 12 di video referensi, dibahas mulai menit 01.20.05."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-14",
+              "pertanyaan": "Anda ketua panitia HUT kantor dan panitia berencana menampilkan pentas musik pegawai. Namun, beberapa pejabat senior menginginkan acara syukuran sederhana tanpa hiburan. Apa yang Anda lakukan?",
+              "opsi": {
+                "A": "Mendengarkan masukan pejabat senior lalu menimbang alternatif acara yang tetap menarik.",
+                "B": "Meminta dukungan kepala kantor agar rencana pentas musik tetap dapat berjalan.",
+                "C": "Tetap menjalankan pentas musik karena sudah menjadi keputusan panitia sejak awal.",
+                "D": "Mengesampingkan masukan pejabat senior karena yakin pegawai menyukai pentas musik.",
+                "E": "Berdiskusi dengan pejabat senior untuk memahami keberatannya dan mencari jalan tengah."
+              },
+              "skor": {
+                "A": 4,
+                "B": 3,
+                "C": 2,
+                "D": 1,
+                "E": 5
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda **ketua panitia**. Panitia ingin pentas musik, sedangkan beberapa pejabat senior ingin syukuran sederhana: **beda pendapat**, jadi kata kuncinya **diskusi**. Polanya sama dengan soal 3; menurut pengajar soal ini dari SKD 2025, sedangkan soal itu dari SKD 2024, dan yang berubah hanya ceritanya."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **E**: berdiskusi untuk **memahami keberatan** pejabat senior dan mencari **jalan tengah**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Mendengarkan lalu menimbang alternatif itu menghargai, tetapi komunikasinya satu arah."
+                    },
+                    {
+                      "label": "Opsi B (skor 3)",
+                      "text": "Mencari dukungan kepala kantor agar rencana tetap jalan: memakai kewenangan atasan, bukan dialog."
+                    },
+                    {
+                      "label": "Opsi C (skor 2)",
+                      "text": "Tetap jalan karena sudah diputuskan sejak awal: kaku dan mengabaikan masukan."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Mengesampingkan masukan pejabat senior: tidak menghargai pendapat."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 14 di video referensi, dibahas mulai menit 01.25.25."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-15",
+              "pertanyaan": "Anda ASN baru di sebuah kementerian dan sering berbeda pendapat dengan rekan satu tim saat rapat. Meskipun begitu, Anda ingin tetap menjaga hubungan kerja yang baik dengannya. Menurut Anda, perbedaan pendapat tersebut…",
+              "opsi": {
+                "A": "Wajar terjadi selama disampaikan dengan sopan dan saling menghargai.",
+                "B": "Sebaiknya dihindari dengan mengikuti pendapat rekan agar tim tetap rukun.",
+                "C": "Dapat memperkaya ide tim bila dibahas bersama untuk saling memahami.",
+                "D": "Perlu ditengahi oleh ketua tim agar tidak berkembang menjadi konflik.",
+                "E": "Mengganggu kerja tim sehingga sebaiknya tidak disampaikan dalam rapat."
+              },
+              "skor": {
+                "A": 4,
+                "B": 2,
+                "C": 5,
+                "D": 3,
+                "E": 1
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "**Soal pandangan.** Anda **ASN baru** yang sering beda pendapat dengan rekan setim (hubungan horizontal), tetapi ingin hubungan tetap baik. Pilih pandangan yang paling **positif** dan yang **memanfaatkan** perbedaan itu."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: perbedaan pendapat **memperkaya ide tim** bila dibahas bersama. Pandangannya positif, perbedaannya dimanfaatkan, dan ada diskusi. Di kelas suara terbelah antara C (46%) dan A (39%)."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "“Wajar asal disampaikan dengan sopan” juga positif, tetapi berhenti pada menerima perbedaan, belum memanfaatkannya."
+                    },
+                    {
+                      "label": "Opsi D (skor 3)",
+                      "text": "Memandang perbedaan sebagai calon konflik yang perlu ditengahi ketua: pandangannya cenderung negatif."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Menghindari perbedaan dengan selalu mengalah: ide Anda tidak pernah tersampaikan."
+                    },
+                    {
+                      "label": "Opsi E (skor 1)",
+                      "text": "Menganggap perbedaan mengganggu dan sebaiknya tidak disampaikan: pandangan negatif."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 15 di video referensi, dibahas mulai menit 01.26.25."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-23",
+              "pertanyaan": "Anda dikelompokkan dengan salah satu rekan yang paling senior secara usia untuk menyiapkan pameran budaya. Anda khawatir perbedaan usia dan cara pandang akan membuat pengambilan keputusan menjadi sulit. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Mengajak rekan tersebut berdiskusi sejak awal agar ide dan pengalaman dapat dipadukan.",
+                "B": "Menyesuaikan diri dengan setiap keputusan rekan tersebut agar pekerjaan tetap berjalan lancar.",
+                "C": "Mendengarkan pandangannya dahulu lalu menyampaikan ide Anda dengan cara yang menghargai.",
+                "D": "Meminta anggota tim lain membantu memutuskan agar tema pameran lebih mudah disepakati.",
+                "E": "Mengusulkan pembagian tugas yang jelas agar keputusan tidak terlalu sering diperdebatkan."
+              },
+              "skor": {
+                "A": 5,
+                "B": 3,
+                "C": 4,
+                "D": 1,
+                "E": 2
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda satu tim dengan rekan **paling senior** dan khawatir beda usia serta cara pandang menyulitkan keputusan. Kata kuncinya **diskusi**, dan karena latarnya berbeda, ujungnya **kolaborasi**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **A**: berdiskusi **sejak awal** agar ide dan pengalaman **dipadukan**. Diskusinya sampai ke hasil: perbedaan digabung menjadi kekuatan."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi C (skor 4)",
+                      "text": "Mendengarkan dulu lalu menyampaikan ide dengan menghargai juga dialog yang baik, tetapi berhenti pada saling memahami, belum memadukan."
+                    },
+                    {
+                      "label": "Opsi B (skor 3)",
+                      "text": "Selalu menyesuaikan diri dengan keputusan rekan: pekerjaan lancar, tetapi ide Anda hilang."
+                    },
+                    {
+                      "label": "Opsi E (skor 2)",
+                      "text": "Membagi tugas supaya tidak sering berdebat: menghindari diskusi."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Meminta anggota lain yang memutuskan: melempar keputusan."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 23 di video referensi, dibahas mulai menit 01.47.55."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tim-beragam",
+          "judul": "Tim Beragam",
+          "subjudul": "Beda keahlian, usia, dan kondisi, serta anggota yang sulit membaur: kolaborasi",
+          "referensi": [
+            {
+              "judul": "Video kelas SKD Part 2 TKP: Jejaring Kerja (Al Faiz)",
+              "url": "https://www.youtube.com/live/3dNVR0vc9bQ"
+            }
+          ],
+          "konten": [
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Pola Soal"
+            },
+            {
+              "type": "paragraph",
+              "text": "Tim lintas divisi, jurusan, atau latar (soal 1, 3, 5, dan 6), atau ada satu anggota yang “berbeda” (soal 2 dan 4). Kata kuncinya **kolaborasi**: perbedaan dipadukan menjadi hasil."
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Tanda opsi bernilai 5",
+                  "text": "Memadukan, lintas latar belakang, ide makin beragam, menghasilkan inovasi, saling membantu."
+                },
+                {
+                  "label": "Tanda opsi bernilai rendah",
+                  "text": "Mengelompokkan yang serupa, hanya mengikuti yang paling ahli, memandang perbedaan sebagai hambatan, memindahkan atau mengasingkan anggota yang berbeda."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Anggota yang Sulit Membaur"
+            },
+            {
+              "type": "paragraph",
+              "text": "Tanyakan: **siapa yang menghalangi adaptasi?** Kalau mayoritas yang menolak atau mengucilkan, arahkan solusi ke mayoritas (soal 2). Kalau tidak ada yang mengucilkan dan anggota itu sendiri yang pendiam atau kurang nyaman, dorong anggota itu untuk aktif (soal 4 dan 5). Penjelasan lengkapnya ada di subbab Cara Menjawab Soal."
+            },
+            {
+              "type": "paragraph",
+              "text": "Perhatikan pula bedanya **mengajak** dan **menanyakan**. Anggota yang diajak menyampaikan pendapat akan terbiasa berbicara sendiri; anggota yang selalu ditanya akan terbiasa menunggu ditanya dulu (soal 5)."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Tim yang Belum Saling Kenal"
+            },
+            {
+              "type": "paragraph",
+              "text": "Kalau anggota belum pernah bertemu, mulai dari **perkenalan**, lalu **diskusikan pembagian tugas bersama**. Menyusun rencana sendiri lalu membagi tugas itu cepat, tetapi sepihak (soal 6)."
+            }
+          ],
+          "soal": [
+            {
+              "id": "tkp-jk-02",
+              "pertanyaan": "Anda anggota tim lintas divisi Dinas Pendidikan yang ditugaskan merancang inovasi pembelajaran digital. Latar belakang keahlian anggota tim berbeda-beda. Menurut Anda, perbedaan ini…",
+              "opsi": {
+                "A": "Menjadi kesempatan bagi tiap anggota menambah wawasan dari rekan lainnya.",
+                "B": "Perlu dikelola dengan membagi tugas sesuai bidang masing-masing anggota.",
+                "C": "Membuat tim sebaiknya mengikuti arahan anggota yang paling ahli saja.",
+                "D": "Menjadi kekuatan karena keahlian dipadukan lewat kolaborasi menghasilkan inovasi.",
+                "E": "Menjadi hambatan sehingga tim sebaiknya berisi anggota berlatar serupa."
+              },
+              "skor": {
+                "A": 4,
+                "B": 3,
+                "C": 2,
+                "D": 5,
+                "E": 1
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda **anggota tim** lintas divisi yang latar keahliannya berbeda-beda, jadi kata kuncinya **kolaborasi**. Ini **soal pandangan**: opsinya berisi pendapat, bukan tindakan. Pilih pandangan yang paling **positif** dan **berorientasi jangka panjang**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **D**: perbedaan dilihat sebagai **kekuatan** yang dipadukan lewat **kolaborasi** sampai menghasilkan **inovasi**. Positif, dan ada hasil yang dituju."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Positif (menambah wawasan), tetapi manfaatnya berhenti pada diri tiap anggota, belum pada hasil kerja tim."
+                    },
+                    {
+                      "label": "Opsi B (skor 3)",
+                      "text": "Membagi tugas sesuai bidang itu wajar, tetapi tiap orang bekerja di jalurnya sendiri dan keahliannya tidak dipadukan."
+                    },
+                    {
+                      "label": "Opsi C (skor 2)",
+                      "text": "Hanya mengikuti anggota paling ahli berarti membeda-bedakan anggota, dan ide yang lain tidak terpakai."
+                    },
+                    {
+                      "label": "Opsi E (skor 1)",
+                      "text": "Memandang perbedaan sebagai hambatan: pandangan negatif."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 2 di video referensi, dibahas mulai menit 37.20."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-03",
+              "pertanyaan": "Anda ketua tim di sebuah instansi. Saat pembagian kelompok tugas lapangan, seluruh anggota menolak satu kelompok dengan rekan yang menggunakan kursi roda. Apa yang Anda lakukan?",
+              "opsi": {
+                "A": "Menanyakan alasan penolakan anggota untuk memahami keberatan mereka.",
+                "B": "Menjadikan rekan tersebut satu kelompok dengan Anda agar tetap ikut bertugas.",
+                "C": "Mengarahkan anggota agar tetap bekerja sama dan saling membantu di lapangan.",
+                "D": "Memberi rekan tersebut tugas di kantor agar anggota lain lebih leluasa.",
+                "E": "Menyesuaikan pembagian tugas agar rekan tersebut berperan sesuai kondisinya."
+              },
+              "skor": {
+                "A": 4,
+                "B": 2,
+                "C": 5,
+                "D": 1,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda **ketua tim**. Seluruh anggota (mayoritas) menolak sekelompok dengan rekan berkursi roda (minoritas). Pakai pola **ketua, mayoritas, minoritas**: yang menghalangi adaptasi di sini adalah **mayoritas**, jadi solusinya diarahkan ke mereka."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: mengarahkan anggota agar tetap **bekerja sama dan saling membantu** di lapangan. Akar masalahnya (sikap anggota) yang dibereskan, sesuai prinsip kerja sama."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Menanyakan alasan penolakan baik sebagai langkah awal, tetapi anggota belum diarahkan untuk tetap bekerja sama."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Menyesuaikan tugas dengan kondisinya membantu, tetapi itu solusi jangka pendek: anggota tetap tidak mau bekerja bersamanya."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Ketua menampung rekan itu sendiri. Masalah sikap anggota lain tidak tersentuh; pemimpin seharusnya melihat masalah secara menyeluruh."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Memindahkan rekan difabel ke kantor justru menuruti penolakan dan mengucilkannya."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 3 di video referensi, dibahas mulai menit 42.25."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-19",
+              "pertanyaan": "Karang Taruna di suatu desa tengah menyusun kegiatan pemberdayaan ekonomi pemuda yang melibatkan berbagai pihak dengan latar belakang berbeda. Sebagai ketua Karang Taruna, sikap saya dalam membangun kerja sama antaranggota yang beragam adalah…",
+              "opsi": {
+                "A": "Membentuk kelompok kerja berdasarkan latar belakang yang sama agar komunikasi efektif.",
+                "B": "Memberi kesempatan setiap pihak menentukan kontribusi sesuai keahliannya masing-masing.",
+                "C": "Mengarahkan semua anggota menyelaraskan pandangan demi terciptanya harmoni tim.",
+                "D": "Menetapkan target kinerja secara sepihak agar anggota termotivasi berkontribusi.",
+                "E": "Mengadakan diskusi kelompok rutin agar tercipta kolaborasi lintas latar belakang."
+              },
+              "skor": {
+                "A": 2,
+                "B": 4,
+                "C": 3,
+                "D": 1,
+                "E": 5
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda **ketua Karang Taruna** yang memimpin banyak pihak berlatar belakang berbeda. Kata kuncinya **kolaborasi**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **E**: **diskusi kelompok rutin** agar tercipta **kolaborasi lintas latar belakang**. Dua kata kunci sekaligus: diskusi dan kolaborasi."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi B (skor 4)",
+                      "text": "Memberi kesempatan berkontribusi sesuai keahlian menghargai keragaman, tetapi kontribusinya berjalan sendiri-sendiri dan belum dipadukan."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Menyelaraskan pandangan demi harmoni: tujuannya baik, tetapi cenderung menyeragamkan perbedaan."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Mengelompokkan berdasarkan latar yang sama justru memisahkan anggota yang berbeda."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Menetapkan target secara sepihak: tidak ada kebersamaan."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 19 di video referensi, dibahas mulai menit 01.36.20."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-26",
+              "pertanyaan": "Anda ketua tim di instansi pemerintah. Staf baru di tim Anda memiliki logat yang berbeda sehingga terlihat kurang nyaman dan sulit membaur. Apa yang Anda lakukan?",
+              "opsi": {
+                "A": "Mengajaknya aktif berbicara dalam diskusi tim tanpa menyoroti logatnya.",
+                "B": "Meminta anggota tim lebih peka dan membantunya beradaptasi.",
+                "C": "Menyarankannya menyesuaikan gaya bicara dengan mayoritas tim.",
+                "D": "Menghindari bicara langsung dan berkomunikasi lewat tulisan saja.",
+                "E": "Memberinya tugas yang minim interaksi sampai ia terbiasa."
+              },
+              "skor": {
+                "A": 5,
+                "B": 4,
+                "C": 3,
+                "D": 1,
+                "E": 2
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda **ketua tim**, dan staf baru berlogat berbeda terlihat **kurang nyaman dan sulit membaur**. Pakai pola **ketua, mayoritas, minoritas**: soal tidak menyebut ada yang mengucilkannya. Yang menghalangi adaptasinya adalah rasa kurang nyamannya sendiri, jadi solusinya diarahkan ke **staf baru itu**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **A**: mengajaknya **aktif berbicara dalam diskusi tim** tanpa menyoroti logatnya. Ia ikut terlibat dan tetap dihargai."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi B (skor 4)",
+                      "text": "Meminta anggota lain lebih peka itu baik, tetapi ditujukan ke mayoritas yang tidak menghalanginya. Kalau soal menyebut anggota lain menjaga jarak karena logatnya, opsi inilah yang bernilai 5."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Menyuruhnya menyesuaikan gaya bicara justru menyoroti perbedaan dan menuntut ia berubah."
+                    },
+                    {
+                      "label": "Opsi E (skor 2)",
+                      "text": "Memberi tugas minim interaksi membuatnya makin terasing."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Menghindari bicara langsung menutup komunikasi."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 26 di video referensi, dibahas mulai menit 01.52.15."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-27",
+              "pertanyaan": "Anda mengikuti lomba karya ilmiah antaruniversitas bersama beberapa mahasiswa dari jurusan yang berbeda. Salah satu anggota tim jarang berbicara saat diskusi padahal Anda tahu ia memiliki kemampuan analisis yang baik. Apa yang Anda lakukan?",
+              "opsi": {
+                "A": "Membiarkannya tetap diam selama pekerjaan tim masih berjalan dengan baik.",
+                "B": "Meminta anggota lain lebih aktif agar diskusi tim tetap berjalan lancar.",
+                "C": "Menyimpulkan hasil diskusi tanpa menunggu pendapat dari anggota tersebut.",
+                "D": "Mengajak anggota tersebut menyampaikan pendapatnya agar ide tim semakin beragam.",
+                "E": "Menanyakan pandangannya langsung agar ia merasa lebih dilibatkan dalam diskusi tim."
+              },
+              "skor": {
+                "A": 3,
+                "B": 2,
+                "C": 1,
+                "D": 5,
+                "E": 4
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda anggota tim lomba lintas jurusan. Seorang anggota jarang bicara, padahal analisisnya bagus. Ia diam bukan karena dibatasi orang lain, jadi solusinya diarahkan **ke dia**: libatkan dia agar ide tim makin beragam."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **D**: **mengajak** anggota itu menyampaikan pendapatnya agar ide tim makin beragam. Dengan diajak, ia terbiasa berpendapat sendiri saat diskusi."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi E (skor 4)",
+                      "text": "Menanyakan pandangannya juga melibatkan dia, tetapi ia jadi terbiasa menunggu ditanya dulu baru berbicara."
+                    },
+                    {
+                      "label": "Opsi A (skor 3)",
+                      "text": "Membiarkannya diam: kemampuan analisisnya tidak terpakai."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Meminta anggota lain lebih aktif: salah arah, karena yang perlu didorong adalah anggota yang diam."
+                    },
+                    {
+                      "label": "Opsi C (skor 1)",
+                      "text": "Menyimpulkan tanpa menunggu pendapatnya: mengabaikan anggota tim."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 27 di video referensi, dibahas mulai menit 01.54.35."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-28",
+              "pertanyaan": "Anda mendapat tugas proyek penting yang melibatkan pegawai dari berbagai divisi. Sebagian anggota tim bahkan belum pernah saling bertemu atau bekerja bersama sebelumnya. Anda ditunjuk sebagai koordinator tim tersebut. Apa yang Anda lakukan?",
+              "opsi": {
+                "A": "Mengadakan pertemuan untuk memahami kemampuan masing-masing anggota sebelum menentukan langkah kerja.",
+                "B": "Menyusun rencana kerja secara mandiri terlebih dahulu lalu membagikan tugas kepada anggota tim.",
+                "C": "Menunggu tiap anggota tim mulai berkomunikasi sendiri sebelum memulai koordinasi pekerjaan.",
+                "D": "Meminta setiap divisi menyelesaikan bagiannya masing-masing tanpa banyak koordinasi bersama.",
+                "E": "Mengajak anggota tim memperkenalkan diri lalu berdiskusi tentang pembagian tugas proyek bersama."
+              },
+              "skor": {
+                "A": 4,
+                "B": 3,
+                "C": 2,
+                "D": 1,
+                "E": 5
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda **koordinator** tim lintas divisi yang anggotanya **belum pernah saling bertemu**. Kenalan dulu, baru membagi tugas bersama."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **E**: mengajak anggota **memperkenalkan diri**, lalu **berdiskusi** tentang pembagian tugas bersama. Karena mereka belum pernah bertemu, perkenalan didahulukan."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Pertemuan untuk memahami kemampuan anggota itu baik, tetapi melompati perkenalan, padahal mereka belum saling kenal."
+                    },
+                    {
+                      "label": "Opsi B (skor 3)",
+                      "text": "Menyusun rencana sendiri lalu membagi tugas: cepat, tetapi sepihak."
+                    },
+                    {
+                      "label": "Opsi C (skor 2)",
+                      "text": "Menunggu anggota berkomunikasi sendiri: koordinator kok menunggu."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Tiap divisi bekerja sendiri tanpa banyak koordinasi: bukan kerja tim."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 28 di video referensi, dibahas mulai menit 01.56.15."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rekan-dan-tenggat",
+          "judul": "Rekan Bermasalah & Tenggat",
+          "subjudul": "Tugas tertinggal, rekan yang menggampangkan tugas, konflik pribadi, dan izin ibadah",
+          "referensi": [
+            {
+              "judul": "Video kelas SKD Part 2 TKP: Jejaring Kerja (Al Faiz)",
+              "url": "https://www.youtube.com/live/3dNVR0vc9bQ"
+            }
+          ],
+          "konten": [
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Pola Soal"
+            },
+            {
+              "type": "paragraph",
+              "text": "Rekan atau bawahan tidak menyelesaikan tugas (soal 1, 2, 5, dan 7), anggota absen menjelang tenggat (soal 3), izin ibadah di tengah lembur (soal 4), satu tim dengan rekan yang pernah berkonflik (soal 6), dan anak magang yang cara bicaranya ketus (soal 8)."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Kunci Menjawab"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Cari tahu kendalanya dulu",
+                  "text": "Atasan dengan bawahan bermasalah: ajak bicara, bahas kendalanya, cari solusi bersama. Kalau yang bermasalah beberapa orang, bahas di rapat (soal 2 dan 5)."
+                },
+                {
+                  "label": "Ingatkan dengan baik, jangan mempermalukan",
+                  "text": "Menegur di depan orang lain hampir selalu bernilai 1 atau 2 (soal 1, 2, dan 7)."
+                },
+                {
+                  "label": "Lapor bila berulang atau melanggar SOP",
+                  "text": "Rekan yang baru menggampangkan tugas atau sekali terlambat diajak bicara dulu, bukan langsung dilaporkan (soal 1 dan 7)."
+                },
+                {
+                  "label": "Tenggat adalah prioritas",
+                  "text": "Saat waktu mepet, kerahkan anggota yang ada untuk saling bantu. Menunda atau minta perpanjangan waktu menurunkan kualitas kerja, karena kerja profesional berarti tepat waktu dan sesuai yang diminta (soal 3)."
+                },
+                {
+                  "label": "Urusan tim di atas urusan pribadi",
+                  "text": "Tetap profesional dengan rekan yang pernah berkonflik (soal 6). Pengecualiannya hanya ibadah wajib dan kesehatan, dan beban tim tetap diatur bersama (soal 4)."
+                },
+                {
+                  "label": "Arahkan, jangan membungkam",
+                  "text": "Mentor memperbaiki cara berpendapat anak magang tanpa mematikan keberaniannya (soal 8)."
+                }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tkp-jk-05",
+              "pertanyaan": "Rekan baru di tim proyek Anda usianya jauh lebih muda dan sering menggampangkan tugas administrasi. Apa yang Anda lakukan?",
+              "opsi": {
+                "A": "Memberi contoh pengerjaan administrasi yang baik agar ia dapat menirunya.",
+                "B": "Membantu merapikan administrasinya agar dokumen proyek tetap lengkap.",
+                "C": "Melaporkan kebiasaannya kepada ketua tim agar ia mendapat teguran.",
+                "D": "Menegurnya di depan anggota tim lain agar ia lebih serius bekerja.",
+                "E": "Mengajaknya bicara tentang pentingnya administrasi bagi kelancaran proyek."
+              },
+              "skor": {
+                "A": 4,
+                "B": 2,
+                "C": 3,
+                "D": 1,
+                "E": 5
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda **rekan satu tim** (hubungan horizontal), dan ia rekan **baru** yang lebih muda. Masalahnya ia **menggampangkan** tugas administrasi. Itu belum pelanggaran SOP yang berulang, jadi belum waktunya dilaporkan."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **E**: mengajaknya **bicara tentang pentingnya** administrasi. Akar masalahnya cara pandang (menganggap remeh), jadi yang dibereskan cara pandangnya, dengan cara yang baik."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Memberi contoh juga baik, tetapi orang yang meremehkan tugas belum tentu mau meniru kalau belum paham pentingnya."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Melapor ke ketua tim terlalu cepat: ia rekan baru dan belum melanggar SOP berulang kali."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Merapikan administrasinya membuat dokumen lengkap, tetapi ia tidak belajar dan kebiasaannya berlanjut."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Menegur di depan anggota lain mempermalukan dan merusak hubungan kerja."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 5 di video referensi, dibahas mulai menit 48.15."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-06",
+              "pertanyaan": "Anda ketua panitia kegiatan kantor. Persiapan berjalan lambat karena beberapa anggota panitia belum menyelesaikan tugas tepat waktu. Apa yang Anda lakukan?",
+              "opsi": {
+                "A": "Menegur anggota yang terlambat di depan panitia agar lebih disiplin.",
+                "B": "Menyusun ulang pembagian tugas dan jadwal agar tanggung jawab lebih jelas.",
+                "C": "Mengadakan rapat dengan panitia untuk membahas kendala dan mencari solusi.",
+                "D": "Mengalihkan fokus ke pekerjaan lain yang dianggap lebih penting saat ini.",
+                "E": "Membicarakan masalah ini dengan wakil ketua sebelum melibatkan panitia lain."
+              },
+              "skor": {
+                "A": 2,
+                "B": 4,
+                "C": 5,
+                "D": 1,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda **ketua panitia**, dan **beberapa** anggota terlambat menyelesaikan tugas. Pengajar memberi patokan: kalau yang bermasalah satu orang, ajak bicara secara pribadi; kalau **beberapa orang**, bahas di **forum**. Ketua juga belum pernah menindaklanjuti, jadi cari tahu kendalanya dulu sebelum menegur."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: **rapat dengan panitia** untuk membahas kendala dan mencari solusi. Ini diskusi bersama dan langsung menyasar akar masalah."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi B (skor 4)",
+                      "text": "Menyusun ulang tugas dan jadwal adalah wewenang ketua, tetapi dilakukan sebelum tahu apa kendalanya."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Berkoordinasi dengan wakil ketua boleh, tetapi panitia lain belum dilibatkan. Rapat panitia sudah mencakup wakil ketua dan lebih cepat sampai ke akar masalah."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Menegur di depan panitia mempermalukan, padahal penyebab keterlambatannya belum diketahui."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Mengalihkan fokus berarti membiarkan masalah, padahal persiapan sudah lambat."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 6 di video referensi, dibahas mulai menit 51.20."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-16",
+              "pertanyaan": "Anda adalah atasan dari sebuah tim yang akan menjalani audit penting di kantor. Namun salah satu anggota tim Anda mendadak tidak masuk kerja saat audit sebentar lagi berlangsung. Apa yang sebaiknya Anda lakukan agar audit tetap berjalan lancar?",
+              "opsi": {
+                "A": "Menunda proses audit sampai seluruh anggota tim dapat hadir kembali agar pekerjaan lancar.",
+                "B": "Mengajak tim yang hadir untuk bersama-sama menyelesaikan pekerjaan yang tertinggal.",
+                "C": "Menyelesaikan pekerjaan sendiri untuk memastikan audit berjalan sesuai rencana.",
+                "D": "Melaporkan ketidakhadiran anggota tim kepada pihak audit dan meminta perpanjangan waktu.",
+                "E": "Menghubungi anggota tim yang tidak masuk dan memintanya bekerja dari rumah."
+              },
+              "skor": {
+                "A": 1,
+                "B": 5,
+                "C": 3,
+                "D": 2,
+                "E": 4
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda **atasan**, satu anggota mendadak tidak masuk, dan audit sebentar lagi. Jangan terpaku pada orang yang absen: yang mendesak adalah **tenggat audit**. Saat tim kesulitan, urusan bersama didahulukan, jadi kata kuncinya **kerja sama**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: mengajak anggota yang hadir **bersama-sama** menyelesaikan pekerjaan yang tertinggal. Tim saling membantu dan tenggat terpenuhi."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi E (skor 4)",
+                      "text": "Jawaban yang banyak dipilih. Masuk akal, tetapi fokusnya ke satu orang yang belum tentu bisa bekerja, padahal yang pasti bisa diandalkan adalah tim yang hadir."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Mengerjakan sendiri menunjukkan tanggung jawab, tetapi tidak melibatkan tim."
+                    },
+                    {
+                      "label": "Opsi D (skor 2)",
+                      "text": "Meminta perpanjangan waktu menurunkan kualitas kerja. Kerja profesional berarti selesai tepat waktu dan sesuai yang diminta."
+                    },
+                    {
+                      "label": "Opsi A (skor 1)",
+                      "text": "Menunda audit berarti melewati tenggat dan mengorbankan kepentingan bersama."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 16 di video referensi, dibahas mulai menit 01.30.15."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-17",
+              "pertanyaan": "Anda kepala divisi yang menjadwalkan lembur demi target akhir bulan. Seorang staf izin lembur karena menjalankan ibadah wajib menjelang hari raya, sehingga staf lain mengeluh bebannya bertambah. Apa yang Anda lakukan?",
+              "opsi": {
+                "A": "Mengajak tim membagi ulang tugas lembur dengan menyesuaikan waktu ibadah rekan tersebut.",
+                "B": "Memberi staf tersebut tugas yang dapat dikerjakan dari rumah agar beban tim berkurang.",
+                "C": "Meminta staf lain memaklumi kewajiban ibadah rekannya dan tetap menyelesaikan target.",
+                "D": "Meminta staf tersebut tetap ikut lembur agar tidak menimbulkan kecemburuan.",
+                "E": "Menurunkan nilai kinerja staf tersebut karena tidak ikut lembur bersama yang lain."
+              },
+              "skor": {
+                "A": 5,
+                "B": 3,
+                "C": 4,
+                "D": 2,
+                "E": 1
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda **kepala divisi**. Seorang staf izin lembur untuk **ibadah wajib**, dan staf lain mengeluh. Urusan kantor memang didahulukan dari urusan pribadi, **kecuali ibadah wajib dan kesehatan**. Jadi izinnya wajar; tugas Anda menjaga pembagian kerja tetap adil."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **A**: mengajak tim **membagi ulang** tugas lembur sambil menyesuaikan waktu ibadah rekan tersebut. Ibadahnya dihargai, beban tim diatur bersama, dan target tetap dikejar. Menurut pengajar, opsi ini yang paling lengkap."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi C (skor 4)",
+                      "text": "Meminta staf lain memaklumi menghargai ibadahnya, tetapi beban mereka tidak diatur ulang."
+                    },
+                    {
+                      "label": "Opsi B (skor 3)",
+                      "text": "Tugas dari rumah mengurangi beban tim, tetapi diputuskan sepihak dan bisa mengganggu waktu ibadahnya."
+                    },
+                    {
+                      "label": "Opsi D (skor 2)",
+                      "text": "Memaksa ikut lembur demi menghindari kecemburuan: tidak menghargai ibadah wajib."
+                    },
+                    {
+                      "label": "Opsi E (skor 1)",
+                      "text": "Menurunkan nilai kinerja karena izin yang dibolehkan: tidak adil."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 17 di video referensi, dibahas mulai menit 01.32.55."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-18",
+              "pertanyaan": "Anda seorang atasan yang meminta bawahan memeriksa dokumen penting perizinan usaha. Namun, bawahan tersebut tidak mengerjakannya dengan alasan yang kurang masuk akal. Apa yang Anda lakukan?",
+              "opsi": {
+                "A": "Menjelaskan kembali pentingnya tugas tersebut dan menetapkan batas waktu yang jelas.",
+                "B": "Mengingatkan bawahan agar lebih bertanggung jawab dan segera memeriksa dokumen.",
+                "C": "Memberi bimbingan tambahan agar bawahan paham cara menyelesaikan tugasnya.",
+                "D": "Mengajak bawahan berbicara untuk membahas kendalanya dan mencari solusi bersama.",
+                "E": "Mengalihkan pekerjaan tersebut kepada pegawai lain yang bisa lebih cepat."
+              },
+              "skor": {
+                "A": 4,
+                "B": 2,
+                "C": 3,
+                "D": 5,
+                "E": 1
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda **atasan**, dan bawahan tidak mengerjakan tugas dengan alasan yang kurang masuk akal. Pola untuk atasan dengan bawahan yang bermasalah: **cari tahu kendalanya dulu**, supaya tahu duduk perkaranya."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **D**: mengajak bawahan **berbicara tentang kendalanya** dan mencari **solusi bersama**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Menjelaskan pentingnya tugas dan memberi batas waktu itu tegas, tetapi kendalanya belum diketahui."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Bimbingan tambahan membantu kalau masalahnya ketidakpahaman, padahal penyebabnya belum diketahui."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Sekadar mengingatkan agar bertanggung jawab: penyebabnya tidak tersentuh."
+                    },
+                    {
+                      "label": "Opsi E (skor 1)",
+                      "text": "Mengalihkan tugas ke pegawai lain: masalahnya tidak selesai dan bawahan tidak berkembang."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 18 di video referensi, dibahas mulai menit 01.34.50."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-20",
+              "pertanyaan": "Anda ditugaskan bekerja dalam satu tim dengan seorang rekan yang sebelumnya pernah memiliki masalah pribadi dengan Anda. Kalian tetap harus bekerja sama menyelesaikan tugas tim dengan baik. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Bersikap profesional dan mengajak rekan tersebut berdiskusi agar pekerjaan berjalan baik.",
+                "B": "Mengurangi interaksi langsung dengan rekan tersebut agar potensi konflik tidak muncul kembali.",
+                "C": "Mengusulkan kepada atasan agar Anda ditempatkan pada tim yang berbeda agar tidak berkonflik.",
+                "D": "Berusaha menjaga komunikasi yang wajar agar pekerjaan tetap dapat diselesaikan bersama.",
+                "E": "Fokus pada penyelesaian tugas masing-masing agar pekerjaan tetap selesai tepat waktu."
+              },
+              "skor": {
+                "A": 5,
+                "B": 2,
+                "C": 1,
+                "D": 4,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda **anggota tim** yang harus bekerja dengan rekan yang pernah bermasalah pribadi dengan Anda. Kepentingan tim berada di atas urusan pribadi. Pengajar mengingatkan: dalam kehidupan nyata orang mungkin minta pindah tim, tetapi TKP mencari sikap yang **ideal**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **A**: bersikap **profesional** dan **mengajak berdiskusi** agar pekerjaan berjalan baik."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Menjaga komunikasi yang wajar sudah profesional, tetapi pasif."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Fokus pada tugas masing-masing: tugas selesai, tetapi tidak bekerja sebagai tim."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Mengurangi interaksi: menghindar."
+                    },
+                    {
+                      "label": "Opsi C (skor 1)",
+                      "text": "Minta pindah tim: membawa masalah pribadi ke pekerjaan."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 20 di video referensi, dibahas mulai menit 01.37.10."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-24",
+              "pertanyaan": "Anda sedang mengerjakan proyek tim dan mengetahui salah satu rekan belum menyelesaikan bagiannya sesuai jadwal. Jika dibiarkan, target tim bisa terlambat. Sikap paling profesional adalah …",
+              "opsi": {
+                "A": "Mengajak rekan tersebut berdiskusi secara langsung untuk mencari solusi agar target tercapai.",
+                "B": "Menyelesaikan bagian rekan tersebut tanpa memberi tahu agar proyek tetap selesai.",
+                "C": "Mengingatkan rekan tersebut secara terbuka di depan tim agar lebih disiplin.",
+                "D": "Melaporkan keterlambatan tersebut kepada atasan tanpa berdiskusi terlebih dahulu.",
+                "E": "Membantu rekan tersebut menyusun ulang jadwal kerja agar proyek tetap selesai tepat waktu."
+              },
+              "skor": {
+                "A": 5,
+                "B": 2,
+                "C": 1,
+                "D": 3,
+                "E": 4
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda **rekan satu tim**, dan bagian seorang rekan belum selesai sehingga target tim terancam. Kerja profesional berarti tepat waktu dan sesuai yang diminta, jadi solusinya harus sampai pada **target tercapai**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **A**: mengajak rekan **berdiskusi langsung** untuk mencari solusi **agar target tercapai**. Ada diskusi, dan arahnya hasil kerja tim."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi E (skor 4)",
+                      "text": "Membantu menyusun ulang jadwal adalah kerja sama yang nyata, tetapi kendalanya belum dibahas."
+                    },
+                    {
+                      "label": "Opsi D (skor 3)",
+                      "text": "Melapor ke atasan tanpa berdiskusi lebih dulu: terlalu cepat menaikkan masalah."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Mengerjakan bagian rekan diam-diam: proyek selesai, tetapi tanpa koordinasi dan masalahnya tidak dibahas."
+                    },
+                    {
+                      "label": "Opsi C (skor 1)",
+                      "text": "Mengingatkan di depan tim: mempermalukan."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 24 di video referensi, dibahas mulai menit 01.49.30."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-29",
+              "pertanyaan": "Anda mentor bagi mahasiswa magang di instansi Anda. Kemampuan mereka cukup baik, tetapi terkadang berpendapat terlalu tajam dan ketus. Apa sikap Anda?",
+              "opsi": {
+                "A": "Meminta mereka lebih banyak mendengarkan senior daripada berbicara.",
+                "B": "Mengarahkan mereka berpendapat terbuka dengan cara yang profesional.",
+                "C": "Membiarkan mereka berbicara apa adanya selama kinerja tetap baik.",
+                "D": "Mengingatkan mereka perlahan tentang cara berkomunikasi yang tepat.",
+                "E": "Membatasi kesempatan mereka berpendapat agar diskusi tetap tertib."
+              },
+              "skor": {
+                "A": 1,
+                "B": 5,
+                "C": 3,
+                "D": 4,
+                "E": 2
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda **mentor** mahasiswa magang (hubungan vertikal). Kemampuan mereka bagus, tetapi cara berpendapatnya terlalu tajam dan ketus. Sebagai mentor, tugas Anda **mengarahkan**, bukan membungkam."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: **mengarahkan** mereka berpendapat secara terbuka dengan cara yang profesional. Keberanian berpendapatnya dijaga, caranya diperbaiki."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Mengingatkan perlahan tentang cara berkomunikasi juga tepat untuk seorang mentor, tetapi baru teguran, belum mengarahkan cara berpendapat yang baik."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Membiarkan apa adanya selama kinerja baik: koordinasi tim bisa terganggu dan mereka tidak dibina."
+                    },
+                    {
+                      "label": "Opsi E (skor 2)",
+                      "text": "Membatasi kesempatan berpendapat: membungkam."
+                    },
+                    {
+                      "label": "Opsi A (skor 1)",
+                      "text": "Menyuruh lebih banyak mendengarkan senior daripada berbicara: membungkam dan merendahkan."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 29 di video referensi, dibahas mulai menit 01.57.50."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "membangun-relasi",
+          "judul": "Membangun Relasi & Koordinasi",
+          "subjudul": "Mitra, instansi lain, mentoring, forum, dan anggota yang terpisah jarak",
+          "referensi": [
+            {
+              "judul": "Video kelas SKD Part 2 TKP: Jejaring Kerja (Al Faiz)",
+              "url": "https://www.youtube.com/live/3dNVR0vc9bQ"
+            }
+          ],
+          "konten": [
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Pola Soal"
+            },
+            {
+              "type": "paragraph",
+              "text": "Jejaring ke luar tim: memilih mitra (soal 1), berbaur dengan instansi tetangga (soal 2), program mentoring dengan pejabat senior (soal 3), forum temu usaha (soal 4), kerja sama antarlembaga (soal 5). Komunikasi yang tersendat: sinyal di lapangan (soal 6), pengurus yang sedang KKN (soal 7), pegawai yang jarang berbagi (soal 8). Juga kekurangan diri sendiri saat harus berhubungan dengan klien (soal 9)."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Kunci Menjawab"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Proaktif",
+                  "text": "Daftar sendiri, ajak berkenalan, adakan pertemuan. Jangan menunggu ditawari atau direkomendasikan (soal 2, 3, dan 5)."
+                },
+                {
+                  "label": "Dua arah lebih tinggi daripada satu arah",
+                  "text": "Bertanya dan berdiskusi lebih tinggi daripada menyimak; pertemuan lebih tinggi daripada surat; rapat daring lebih tinggi daripada notulen (soal 4, 5, dan 7)."
+                },
+                {
+                  "label": "Libatkan semua pihak",
+                  "text": "Jangan dahulukan pihak yang paling mudah dihubungi, dan jangan jalan tanpa anggota yang sedang jauh (soal 5 dan 7)."
+                },
+                {
+                  "label": "Maksimalkan peran",
+                  "text": "Pemangku kepentingan seperti kepala dinas mengambil langkah yang dampaknya luas, misalnya pertemuan rutin atau program, dan tidak menyerahkannya ke staf. Pengajar memberi contoh wali kota: saat kota banjir, ia bisa saja ikut membersihkan selokan, tetapi perannya adalah membuat kebijakan (soal 5)."
+                },
+                {
+                  "label": "Solusi sering sudah ada di soal",
+                  "text": "Program mentoring dibuka, maka ikuti. Pegawai jarang berdiskusi, maka adakan forum rutin (soal 3 dan 8)."
+                },
+                {
+                  "label": "Sesuaikan dengan kondisi, aturan tetap ada",
+                  "text": "Cara dan jadwal pelaporan disepakati bersama sesuai kondisi lapangan (soal 6)."
+                },
+                {
+                  "label": "Hadapi, jangan menghindar",
+                  "text": "Pemalu tetap berlatih berbicara sambil belajar dari rekan yang berpengalaman (soal 9)."
+                },
+                {
+                  "label": "Jaga integritas",
+                  "text": "Jangan memilih mitra karena kenal secara pribadi (soal 1)."
+                }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tkp-jk-04",
+              "pertanyaan": "Anda ASN Dinas Pariwisata yang ditugaskan mencari vendor mitra untuk program wisata akhir tahun, tetapi bingung menentukan mitra yang sesuai. Apa yang Anda lakukan?",
+              "opsi": {
+                "A": "Meminta rekomendasi dari dinas lain yang pernah memakai vendor serupa.",
+                "B": "Menyusun kriteria mitra bersama tim lalu menjajaki beberapa calon vendor.",
+                "C": "Memilih vendor langganan dinas agar proses kerja sama lebih mudah.",
+                "D": "Memilih vendor dengan harga termurah agar anggaran program lebih hemat.",
+                "E": "Memilih vendor yang Anda kenal secara pribadi agar komunikasi lebih lancar."
+              },
+              "skor": {
+                "A": 4,
+                "B": 5,
+                "C": 3,
+                "D": 2,
+                "E": 1
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda **ASN pelaksana** yang harus memilih mitra. Kuncinya membangun relasi secara terarah dan **berkoordinasi dengan tim**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: menyusun **kriteria mitra bersama tim**, lalu menjajaki beberapa calon. Terkoordinasi, objektif, dan relasi dibuka ke lebih dari satu calon."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Bertanya ke dinas lain memanfaatkan jejaring antarinstansi, tetapi belum ada kriteria yang disepakati tim."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Vendor langganan memang praktis, tetapi belum tentu cocok dengan program ini karena tidak dinilai."
+                    },
+                    {
+                      "label": "Opsi D (skor 2)",
+                      "text": "Hanya melihat harga; kesesuaian mitra diabaikan."
+                    },
+                    {
+                      "label": "Opsi E (skor 1)",
+                      "text": "Memilih kenalan pribadi berisiko konflik kepentingan dan bertentangan dengan integritas."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 4 di video referensi, dibahas mulai menit 47.15."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-08",
+              "pertanyaan": "Kantor Anda rutin mengadakan olahraga bersama dengan instansi tetangga setiap Jumat. Namun, pegawai kantor Anda hanya berkumpul dengan rekan sendiri. Sebagai koordinator kegiatan, apa yang Anda lakukan?",
+              "opsi": {
+                "A": "Mewajibkan pegawai hadir agar jumlah peserta dari kantor Anda bertambah.",
+                "B": "Mengajak rekan kantor berkenalan dengan pegawai instansi lain saat kegiatan.",
+                "C": "Membuat kegiatan terpisah khusus pegawai kantor Anda agar lebih nyaman.",
+                "D": "Menyebarkan jadwal kegiatan secara rutin melalui grup kantor.",
+                "E": "Mengusulkan sesi perkenalan singkat sebelum olahraga agar peserta saling mengenal."
+              },
+              "skor": {
+                "A": 2,
+                "B": 5,
+                "C": 1,
+                "D": 3,
+                "E": 4
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda **koordinator kegiatan**. Masalahnya ada di **pegawai kantor Anda sendiri**: mereka hanya berkumpul dengan rekan sekantor, sehingga jejaring dengan instansi tetangga tidak terbangun."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: **mengajak** rekan kantor berkenalan dengan pegawai instansi lain. Langkahnya langsung menyasar pihak yang bermasalah dan sesuai peran Anda sebagai koordinator dari kantor itu."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi E (skor 4)",
+                      "text": "Sesi perkenalan juga baik, tetapi masih berupa usulan dan ditujukan ke semua peserta, padahal yang perlu didorong adalah pegawai kantor Anda."
+                    },
+                    {
+                      "label": "Opsi D (skor 3)",
+                      "text": "Menyebarkan jadwal tidak menyentuh masalah: mereka sudah hadir, hanya tidak membaur."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Mewajibkan hadir hanya menambah jumlah peserta, tidak membuat mereka membaur."
+                    },
+                    {
+                      "label": "Opsi C (skor 1)",
+                      "text": "Membuat kegiatan terpisah justru memutus jejaring dengan instansi tetangga."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 8 di video referensi, dibahas mulai menit 01.09.15."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-09",
+              "pertanyaan": "Anda pegawai baru di sebuah kementerian dan perlu meningkatkan kompetensi pengelolaan proyek. Kementerian membuka program mentoring bersama pejabat senior. Apa yang Anda lakukan?",
+              "opsi": {
+                "A": "Mendaftar program mentoring untuk belajar langsung dari pejabat senior.",
+                "B": "Mempelajari manajemen proyek secara mandiri tanpa ikut program mentoring.",
+                "C": "Menunggu atasan merekomendasikan Anda untuk mengikuti program tersebut.",
+                "D": "Meminta atasan memasukkan nama Anda ke daftar peserta program mentoring.",
+                "E": "Melewatkan program mentoring karena merasa sudah paham dasar pengelolaan proyek."
+              },
+              "skor": {
+                "A": 5,
+                "B": 3,
+                "C": 2,
+                "D": 4,
+                "E": 1
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda **pegawai baru** yang perlu meningkatkan kompetensi, dan solusinya sudah tersedia di soal: program mentoring. Kata kuncinya **proaktif**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **A**: langsung **mendaftar** untuk belajar dari pejabat senior. Proaktif, memanfaatkan kesempatan, sekaligus membangun relasi dengan senior. Menurut pengajar, soal sependek ini memang keluar di SKD 2024."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Meminta atasan memasukkan nama Anda menunjukkan minat, tetapi kurang proaktif dibanding mendaftar sendiri."
+                    },
+                    {
+                      "label": "Opsi B (skor 3)",
+                      "text": "Belajar mandiri tetap berusaha, tetapi melewatkan kesempatan belajar langsung dan berjejaring dengan senior."
+                    },
+                    {
+                      "label": "Opsi C (skor 2)",
+                      "text": "Menunggu direkomendasikan: pasif."
+                    },
+                    {
+                      "label": "Opsi E (skor 1)",
+                      "text": "Merasa sudah paham lalu melewatkan program: menutup diri dari belajar."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 9 di video referensi, dibahas mulai menit 01.13.05."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-11",
+              "pertanyaan": "Anda seorang wiraswasta pemula yang menghadiri forum temu usaha. Saat berbincang, Anda menyadari peserta lain jauh lebih berpengalaman dan sudah bermitra dengan banyak perusahaan besar. Bagaimana sikap Anda?",
+              "opsi": {
+                "A": "Bertanya dan berdiskusi untuk belajar dari pengalaman mereka sambil memperluas relasi.",
+                "B": "Menyimak pengalaman mereka untuk menambah wawasan yang dapat diterapkan kelak.",
+                "C": "Memperkenalkan usaha Anda dengan percaya diri sambil mencari peluang kerja sama.",
+                "D": "Mencatat informasi penting tanpa banyak berinteraksi dengan peserta lain.",
+                "E": "Menceritakan pencapaian usaha Anda untuk menunjukkan keunggulan di depan mereka."
+              },
+              "skor": {
+                "A": 5,
+                "B": 4,
+                "C": 3,
+                "D": 1,
+                "E": 2
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda **wiraswasta pemula**, dan peserta lain jauh lebih berpengalaman. Situasi ini adalah kesempatan untuk **belajar** sekaligus **membangun relasi**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **A**: **bertanya dan berdiskusi** untuk belajar sambil **memperluas relasi**. Menurut pengajar, opsi ini merangkum kelebihan B (belajar) dan C (mencari relasi), dan interaksinya dua arah."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi B (skor 4)",
+                      "text": "Menyimak menambah wawasan, tetapi pasif dan relasi tidak bertambah."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Percaya diri dan mencari peluang kerja sama itu baik, tetapi kesempatan belajar dari yang lebih berpengalaman terlewat."
+                    },
+                    {
+                      "label": "Opsi E (skor 2)",
+                      "text": "Menonjolkan pencapaian untuk terlihat unggul: kompetitif secara negatif."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Mencatat tanpa banyak berinteraksi: jejaring tidak terbangun."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 11 di video referensi, dibahas mulai menit 01.18.45."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-13",
+              "pertanyaan": "Anda kepala dinas kesehatan yang akan menjalankan program “Cek Sehat Keliling” di desa-desa. Program ini membutuhkan kerja sama puskesmas, rumah sakit, dan organisasi masyarakat. Apa yang Anda lakukan?",
+              "opsi": {
+                "A": "Mendata kebutuhan program lalu mengirim surat permohonan kerja sama ke tiap pihak.",
+                "B": "Mengadakan pertemuan rutin dengan semua pihak untuk menyusun rencana program bersama.",
+                "C": "Mendahulukan kerja sama dengan pihak yang paling mudah dihubungi agar program cepat jalan.",
+                "D": "Menyerahkan komunikasi dengan semua pihak kepada staf agar koordinasi berjalan berjenjang.",
+                "E": "Menunggu pihak lain menawarkan kerja sama lebih dulu agar tidak terkesan memaksa."
+              },
+              "skor": {
+                "A": 4,
+                "B": 5,
+                "C": 3,
+                "D": 2,
+                "E": 1
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda **kepala dinas**, yaitu pemangku kepentingan, dan program ini butuh kerja sama banyak pihak yang berbeda. Pemangku kepentingan harus **memaksimalkan peran**: pilih langkah yang melibatkan semua pihak dan dampaknya luas."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: **pertemuan rutin dengan semua pihak** untuk menyusun rencana **bersama**. Semua pihak terlibat sejak perencanaan, dan pertemuannya berkelanjutan."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Mendata kebutuhan lalu mengirim surat permohonan adalah langkah resmi yang baik, tetapi komunikasinya satu arah."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Mendahulukan pihak yang paling mudah dihubungi memang cepat, tetapi tidak semua pihak terlibat."
+                    },
+                    {
+                      "label": "Opsi D (skor 2)",
+                      "text": "Menyerahkan komunikasi ke staf: tidak memaksimalkan peran sebagai kepala dinas."
+                    },
+                    {
+                      "label": "Opsi E (skor 1)",
+                      "text": "Menunggu pihak lain menawarkan lebih dulu: tidak proaktif."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 13 di video referensi, dibahas mulai menit 01.22.20."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-21",
+              "pertanyaan": "Anda staf Dinas Pertanian yang mengoordinasikan laporan dari penyuluh di beberapa kecamatan. Belakangan, laporan sering terlambat karena sinyal internet di lokasi mereka kurang stabil. Apa yang Anda lakukan?",
+              "opsi": {
+                "A": "Meminta penyuluh tetap mengirim laporan tepat waktu apa pun kondisi jaringannya.",
+                "B": "Menyepakati bersama penyuluh cara dan jadwal pelaporan yang sesuai kondisi lapangan.",
+                "C": "Melaporkan keterlambatan para penyuluh kepada atasan agar mereka diberi teguran.",
+                "D": "Mengusulkan kepada atasan penambahan fasilitas jaringan di kantor kecamatan.",
+                "E": "Menghubungi penyuluh satu per satu lewat telepon untuk menanyakan isi laporan."
+              },
+              "skor": {
+                "A": 2,
+                "B": 5,
+                "C": 1,
+                "D": 4,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda **staf koordinator** laporan, dan laporan penyuluh terlambat karena sinyal di lokasi mereka kurang stabil. Keterlambatan itu bukan kesalahan mereka. Cari solusi yang **disepakati bersama** dan **sesuai kondisi lapangan**, dengan aturan pelaporan yang tetap ada."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: **menyepakati bersama** penyuluh cara dan jadwal pelaporan yang sesuai kondisi lapangan. Aturannya tetap ada, disepakati bersama, dan langsung dijalankan sesuai peran Anda."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Menambah jaringan bisa menyelesaikan masalah, tetapi bergantung pada atasan, butuh waktu (kecamatannya banyak), dan tidak memaksimalkan peran Anda sekarang."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Menelepon satu per satu: informasinya sampai, tetapi lambat dan tidak menyelesaikan masalah."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Memaksa tepat waktu apa pun kondisinya: tidak sesuai kondisi lapangan."
+                    },
+                    {
+                      "label": "Opsi C (skor 1)",
+                      "text": "Melapor agar mereka ditegur: tidak ada solusi, dan menyalahkan penyuluh atas hal di luar kendali mereka."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 21 di video referensi, dibahas mulai menit 01.43.45."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-22",
+              "pertanyaan": "Anda ketua organisasi mahasiswa di kampus. Rapat rutin sering tidak lengkap karena sebagian pengurus sedang KKN di berbagai daerah, sehingga banyak informasi program yang terlewat. Apa yang Anda lakukan?",
+              "opsi": {
+                "A": "Menjalankan program bersama pengurus yang ada tanpa melibatkan yang sedang KKN.",
+                "B": "Membuat notulen rapat lalu membagikannya ke grup pengurus setelah rapat selesai.",
+                "C": "Mengatur rapat daring pada waktu yang disepakati agar semua pengurus tetap terlibat.",
+                "D": "Meminta pengurus yang sedang KKN mencari sendiri informasi dari rekan lainnya.",
+                "E": "Menunjuk satu pengurus sebagai penghubung untuk menyampaikan informasi kepada mereka."
+              },
+              "skor": {
+                "A": 2,
+                "B": 4,
+                "C": 5,
+                "D": 1,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda **ketua organisasi**, dan sebagian pengurus sedang KKN sehingga informasi terlewat. Semua pengurus tetap harus terlibat, jadi kata kuncinya **diskusi** (rapat)."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: **rapat daring** pada waktu yang disepakati. Pengurus yang KKN ikut dalam proses diskusi dan pengambilan keputusan."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi B (skor 4)",
+                      "text": "Notulen membuat informasi sampai, tetapi pengurus yang KKN hanya menerima laporan, tidak ikut membahas."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Penghubung menyampaikan informasi lewat perantara: tetap satu arah."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Menjalankan program tanpa pengurus yang KKN: tidak berkoordinasi."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Menyuruh mereka mencari informasi sendiri: ketua lepas tangan."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 22 di video referensi, dibahas mulai menit 01.45.45."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-25",
+              "pertanyaan": "Di suatu instansi pemerintahan para pegawai jarang berdiskusi tentang kendala pekerjaan atau saling berbagi solusi efektif. Agar diskusi antarpegawai berjalan optimal dan mampu mengatasi kendala di tempat kerja, cara terbaik yang dilakukan adalah...",
+              "opsi": {
+                "A": "Menyediakan ruang diskusi online untuk berbagi informasi di luar jam kerja.",
+                "B": "Menyusun jadwal khusus dengan fokus pembahasan pada kendala operasional kantor.",
+                "C": "Mengadakan forum rutin untuk saling berbagi pengalaman menangani tantangan kerja.",
+                "D": "Mengingatkan pegawai untuk aktif berbagi solusi dalam setiap rapat bulanan.",
+                "E": "Membentuk kelompok kecil yang dipimpin koordinator agar lebih terstruktur."
+              },
+              "skor": {
+                "A": 1,
+                "B": 2,
+                "C": 5,
+                "D": 4,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Para pegawai **jarang berdiskusi** dan berbagi solusi. Solusinya sudah tersirat di soal: perbanyak diskusi. Kata “diskusi” diganti padanannya, yaitu **forum**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: **forum rutin** untuk saling berbagi pengalaman menangani tantangan kerja. *Forum* berarti diskusi, *rutin* berarti tidak sekali saja, dan isinya tepat menjawab masalah (kendala kerja)."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Mengingatkan agar aktif berbagi di rapat bulanan memakai wadah yang ada, tetapi hanya berupa imbauan."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Kelompok kecil berkoordinator memang terstruktur, tetapi pegawai terpecah dan tidak semuanya saling berbagi."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Jadwal khusus membahas kendala operasional: fokusnya sempit dan tidak ada unsur saling berbagi pengalaman."
+                    },
+                    {
+                      "label": "Opsi A (skor 1)",
+                      "text": "Diskusi daring di luar jam kerja membebani pegawai, dan tidak semua akan ikut."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 25 di video referensi, dibahas mulai menit 01.51.10."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-30",
+              "pertanyaan": "Anda seorang ASN yang pemalu dan kurang percaya diri tetapi ditempatkan dalam tim proyek yang menuntut Anda sering berinteraksi dengan klien baru. Situasi ini membuat Anda merasa tidak nyaman tetapi tugas tetap harus dijalankan. Apa langkah yang paling tepat?",
+              "opsi": {
+                "A": "Menjalankan tugas dengan baik tanpa banyak terlibat dengan klien agar tidak merasa canggung atau tertekan.",
+                "B": "Meminta rekan kerja yang lebih percaya diri untuk menangani bagian komunikasi dengan klien, sementara Anda fokus pada tugas lain di tim.",
+                "C": "Berusaha sebisa mungkin menghindari komunikasi langsung dengan klien dan hanya berbicara jika benar-benar diperlukan.",
+                "D": "Mencoba berlatih lebih aktif berbicara dengan klien sambil belajar dari rekan tim yang lebih berpengalaman.",
+                "E": "Mengajukan permohonan pindah tugas ke bagian lain yang tidak mengharuskan interaksi dengan klien."
+              },
+              "skor": {
+                "A": 2,
+                "B": 4,
+                "C": 3,
+                "D": 5,
+                "E": 1
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda **ASN pemalu** yang tugasnya menuntut sering berinteraksi dengan klien. Tugas tetap harus jalan, jadi kekurangan diri dihadapi, bukan dihindari."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **D**: **berlatih** aktif berbicara dengan klien sambil **belajar dari rekan** yang lebih berpengalaman. Anda berkembang, dan jejaring di dalam tim ikut dimanfaatkan."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi B (skor 4)",
+                      "text": "Meminta rekan yang lebih percaya diri menangani klien: ada kerja sama, tetapi peran Anda tidak maksimal dan Anda tidak berkembang."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Bicara hanya bila benar-benar perlu: tugas jalan, tetapi tetap menghindar."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Bekerja tanpa banyak terlibat dengan klien: menghindari bagian dari tugas."
+                    },
+                    {
+                      "label": "Opsi E (skor 1)",
+                      "text": "Minta pindah ke bagian lain: lari dari tugas."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 30 di video referensi, dibahas mulai menit 01.59.00."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
