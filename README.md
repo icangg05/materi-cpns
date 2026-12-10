@@ -223,6 +223,8 @@ Tipe blok lain: `quote`, `image` (`src`, `alt`, `caption`, `width`, `height`), `
 **Pengecualian: gambar figural TIU berupa SVG** di `materi/gambar/figural/`, supaya garisnya tetap tajam saat diperbesar di HP. Ada dua jenis:
 
 - **Ilustrasi materi** digambar oleh `node scripts/gambar-figural.js` dari data di skrip itu. Ubah datanya lalu jalankan lagi; skrip mencetak `lebar×tinggi` tiap file untuk `width`/`height` di `materi/tiu.json`.
+  - Tiap poin materi figural punya gambar contoh: poinnya ditulis sebagai paragraf berlabel tebal (`**Nama.** penjelasan`), lalu blok `image`. Pasangan sebelum → sesudah dibuat dengan `alur()`, deret kotak dengan `deret()`, dan arah membaca analogi dengan `analogiArah()`.
+  - Tulis keterangan panjang di paragraf atau `caption`, bukan di dalam gambar: kanvas 576 px mengecil menjadi sekitar separuhnya di HP.
 - **Gambar soal latihan** adalah jiplakan sumbernya, dibuat oleh `scripts/jiplak-figural.py` dari daftar di `scripts/jiplak-figural.json`. Skrip itu membuang coretan berwarna pengajar lalu menjiplak gambarnya dengan potrace. Cara menjalankan dan paket Python yang dibutuhkan ada di kepala skrip.
   - `soal-serial-NN.svg` dan `soal-analogi-NN.svg` (NN = nomor soal di video) berasal dari bingkai video kelas, menurut detik dan potongan di JSON.
   - `soal-tugas-NN.svg` (NN = nomor soal di lembar tugas) berasal dari gambar di PDF tugas kelas (`materi/sumber/figural-tugas.pdf`). PDF ini hanya disimpan lokal dan bersandi; skrip menanyakan sandinya saat dijalankan dengan `--pdf`.

@@ -4,7 +4,7 @@
 // Ilustrasi digambar dari data di bawah supaya garisnya tajam saat diperbesar di HP dan mudah
 // diperbaiki: ubah datanya, jalankan ulang, lalu cocokkan `width`/`height` yang dicetak dengan
 // blok gambar di materi/tiu.json. Gambar soal latihan (soal-*.svg) tidak dibuat di sini: itu
-// jiplakan bingkai video kelas, lihat scripts/jiplak-figural.py.
+// jiplakan video atau PDF kelas, lihat scripts/jiplak-figural.py.
 //
 // Koordinat isi kotak: 0–100 (kiri atas 0,0). Sudut putar: derajat searah jarum jam dari atas.
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -105,10 +105,21 @@ const tanya = `<text x="50" y="66" text-anchor="middle" font-family="${FONT}" fo
 const label = (x, y, t, besar = false) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="${FONT}" font-size="${besar ? 19 : 16}" font-weight="700" fill="${TINTA}">${t}</text>`;
 const pemisah = (x, y, t) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="${FONT}" font-size="34" font-weight="700" fill="${TINTA}">${t}</text>`;
 
+const ORANYE = '#b45309';
+const BIRU = '#1d4ed8';
+const ABU = '#9ca3af';
+// Ujung panah garis: mO oranye, mB biru, mA abu-abu, mK oranye kecil (untuk panah pendek di dalam kotak).
+const ujung = (id, warna, ukuran = 5) => `<marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="${ukuran}" markerHeight="${ukuran}" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${warna}"/></marker>`;
+const DEFS = `<defs>${ujung('mO', ORANYE)}${ujung('mB', BIRU)}${ujung('mA', '#6b7280', 4)}${ujung('mK', ORANYE, 3.2)}</defs>`;
+
 function bungkus(lebar, tinggi, isiS) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${lebar}" height="${tinggi}" viewBox="0 0 ${lebar} ${tinggi}">`
-    + `<rect width="${lebar}" height="${tinggi}" fill="#fff"/>${isiS}</svg>\n`;
+    + `<rect width="${lebar}" height="${tinggi}" fill="#fff"/>${isiS.includes('url(#m') ? DEFS : ''}${isiS}</svg>\n`;
 }
+
+/** Teks bebas (keterangan di luar kotak). */
+const tulisan = (x, y, t, { ukuran = 21, warna = ORANYE, rata = 'middle' } = {}) =>
+  `<text x="${r1(x)}" y="${r1(y)}" text-anchor="${rata}" font-family="${FONT}" font-size="${ukuran}" font-weight="700" fill="${warna}">${t}</text>`;
 
 /** Baris 5 kotak berlabel. `isiKotak` boleh berisi '?' untuk kotak yang ditanyakan. */
 function baris5(y, isiKotak, labels) {
@@ -189,6 +200,147 @@ function petak2(isiSel) {
   let s = `<line x1="50" y1="10" x2="50" y2="90" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="10" y1="50" x2="90" y2="50" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="4 4"/>`;
   for (const [sel, nama] of Object.entries(isiSel)) s += kecil[nama](...SEL[sel]);
   return s;
+}
+
+// ── Ilustrasi poin materi ───────────────────────────────────────────────────
+
+/**
+ * Kotak-kotak besar dengan panah di antaranya; `teks[i]` = keterangan perubahan di atas panah ke-i
+ * ('\n' untuk dua baris). Dipakai untuk pasangan sebelum → sesudah.
+ */
+function alur(isiKotak, { teks = [], labels = [], ukuran = 130, sela = 130, kanvas = LEBAR5 } = {}) {
+  const n = isiKotak.length;
+  const isiLebar = TEPI * 2 + n * ukuran + (n - 1) * sela;
+  const lebar = Math.max(isiLebar, kanvas);
+  const geser = (lebar - isiLebar) / 2;
+  const yPanah = TEPI + ukuran / 2 + 16;
+  let s = '';
+  isiKotak.forEach((k, i) => {
+    const x = geser + TEPI + i * (ukuran + sela);
+    s += kotak(x, TEPI, k === '?' ? tanya : k, { ukuran });
+    if (labels[i]) s += label(x + ukuran / 2, TEPI + ukuran + 22, labels[i], true);
+    if (i < n - 1) {
+      s += `<line x1="${x + ukuran + 12}" y1="${yPanah}" x2="${x + ukuran + sela - 14}" y2="${yPanah}" stroke="${ORANYE}" stroke-width="3" marker-end="url(#mO)"/>`;
+      const baris = String(teks[i] || '').split('\n').filter(Boolean);
+      baris.forEach((b, j) => { s += tulisan(x + ukuran + sela / 2, yPanah - 14 - (baris.length - 1 - j) * 24, b); });
+    }
+  });
+  const tinggi = TEPI + ukuran + (labels.some(Boolean) ? 36 : TEPI);
+  return { lebar, tinggi, svg: bungkus(lebar, tinggi, s) };
+}
+
+/**
+ * Analogi (1) : (2) = (3) : (4) dengan busur panah urutan berpikir.
+ * `busur`: [{dari, ke, teks, warna: 'biru'|'oranye', bawah}] (indeks kotak 0–3).
+ */
+function analogiArah(soal, busur) {
+  const sela = [26, 40, 26];
+  const lebarAtas = KOTAK * 4 + sela.reduce((a, b) => a + b, 0);
+  const yK = TEPI + (busur.some((b) => !b.bawah) ? 62 : 0);
+  const xs = [];
+  let x = (LEBAR5 - lebarAtas) / 2;
+  let s = '';
+  soal.forEach((k, i) => {
+    xs.push(x);
+    s += kotak(x, yK, k === '?' ? tanya : k);
+    s += label(x + KOTAK / 2, yK + KOTAK + 20, `(${i + 1})`);
+    x += KOTAK;
+    if (i < 3) {
+      s += pemisah(x + sela[i] / 2, yK + KOTAK / 2 + 12, i === 1 ? '=' : ':');
+      x += sela[i];
+    }
+  });
+  let tinggi = yK + KOTAK + 34;
+  for (const b of busur) {
+    const warna = b.warna === 'biru' ? BIRU : ORANYE;
+    const xa = xs[b.dari] + KOTAK / 2;
+    const xb = xs[b.ke] + KOTAK / 2;
+    const arah = Math.sign(xb - xa);
+    const x1 = xa + arah * 10;
+    const x2 = xb - arah * 10;
+    const jauh = Math.abs(xb - xa) > 150;
+    const h = jauh ? 30 : 22; // tinggi puncak busur
+    const y0 = b.bawah ? yK + KOTAK + 30 : yK - 4;
+    const yc = b.bawah ? y0 + 2 * h : y0 - 2 * h;
+    s += `<path d="M ${x1} ${y0} Q ${(x1 + x2) / 2} ${yc} ${x2} ${y0}" fill="none" stroke="${warna}" stroke-width="3" marker-end="url(#${b.warna === 'biru' ? 'mB' : 'mO'})"/>`;
+    const yT = b.bawah ? y0 + h + 26 : y0 - h - 10;
+    s += tulisan((x1 + x2) / 2, yT, b.teks, { warna });
+    if (b.bawah) tinggi = Math.max(tinggi, yT + 12);
+  }
+  return { lebar: LEBAR5, tinggi, svg: bungkus(LEBAR5, tinggi, s) };
+}
+
+/** Panah garis kecil berpusat di (x, y) menunjuk ke arah sudut. */
+function panahKecil(x, y, sudut, panjang = 34, w = 4.5) {
+  const h = panjang / 2;
+  const isiP = `<line x1="${x}" y1="${y + h}" x2="${x}" y2="${y - h + 3}" ${garis(w)}/>`
+    + `<polyline points="${x - 9},${y - h + 10} ${x},${y - h} ${x + 9},${y - h + 10}" fill="none" ${garis(w)}/>`;
+  return putarG(sudut, isiP, x, y);
+}
+/** Garis sumbu cermin putus-putus: 'tegak' (cermin kiri–kanan) atau 'datar' (atas–bawah). */
+const sumbu = (arah) => (arah === 'tegak'
+  ? `<line x1="50" y1="4" x2="50" y2="96" stroke="${ABU}" stroke-width="2" stroke-dasharray="5 4"/>`
+  : `<line x1="4" y1="50" x2="96" y2="50" stroke="${ABU}" stroke-width="2" stroke-dasharray="5 4"/>`);
+/** Bekas posisi semula: lingkaran abu-abu putus-putus. */
+const bekas = (x, y, r = 8) => `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r}" fill="none" stroke="${ABU}" stroke-width="2" stroke-dasharray="3 3"/>`;
+/** Penanda elemen yang baru muncul: lingkaran oranye putus-putus. */
+const baru = (x, y, r = 13) => `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r}" fill="none" stroke="${ORANYE}" stroke-width="2.5" stroke-dasharray="4 3"/>`;
+const tanpaIsi = (svg) => svg.replace('fill="#fff"', 'fill="none"');
+
+/** Komposisi rotasi/cermin: panah kecil di pojok kiri atas menghadap kanan, titik di pojok kanan bawah. */
+const komRotasi = panahKecil(30, 30, 90) + titik(72, 72, 8);
+/** Komposisi warna: lingkaran (hitam), segitiga & persegi (putih). `balik` membalik semua warna. */
+const komWarna = ({ balik = false, segitigaHitam = false } = {}) =>
+  lingkaran(30, 31, 14, !balik) + segitiga(70, 35, 18, balik || segitigaHitam) + persegi(50, 72, 16, balik);
+/** Komposisi jebakan cermin: separuh kiri hitam, titik hitam di kanan atas. */
+const komSeparuh = ({ balik = false } = {}) => (balik
+  ? `<rect x="50" y="0" width="50" height="100" fill="${TINTA}"/>${lingkaran(75, 28, 8, false, 2)}`
+  : `<rect x="0" y="0" width="50" height="100" fill="${TINTA}"/>${titik(75, 28, 8)}`);
+/** Tiga bentuk melingkar untuk urutan searah jarum jam, dengan panah baca searah jarum jam di tengah. */
+const komUrutan = segitiga(50, 22, 13, true) + lingkaran(76, 72, 11) + persegi(24, 72, 12, true);
+const panahBaca = `<path d="M 50 39 A 11 11 0 1 1 39 50" fill="none" stroke="${ABU}" stroke-width="2.5" marker-end="url(#mA)"/>`;
+/** Orang (biru muda) yang dibayangkan berdiri di dalam gambar, dilihat dari belakang. */
+const orang = (() => {
+  const g = `stroke="#60a5fa" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"`;
+  return `<circle cx="50" cy="22" r="9" ${g}/><line x1="50" y1="31" x2="50" y2="62" ${g}/>`
+    + `<polyline points="27,54 50,41 73,54" ${g}/><polyline points="36,86 50,62 64,86" ${g}/>`;
+})();
+const benda = persegi(78, 58, 9, true);
+
+/** Belah ketupat dipotong tegak, kedua belahannya ditukar (tepi lurus jadi di luar). */
+const belahUtuh = poligon([[50, 14], [86, 50], [50, 86], [14, 50]], false, 3);
+const belahTukar = poligon([[14, 14], [50, 50], [14, 86]], false, 3) + poligon([[86, 14], [50, 50], [86, 86]], false, 3);
+/** Bentuk besar di luar, bentuk kecil di dalam. */
+const luarDalam = (luar, dalam) => {
+  const besar = { segitiga: segitiga(50, 56, 42), lingkaran: lingkaran(50, 50, 38) }[luar];
+  const kcl = { segitiga: segitiga(50, 55, 13, true), lingkaran: lingkaran(50, 54, 10, true) }[dalam];
+  return besar + kcl;
+};
+/** Bersarang: persegi ⊃ lingkaran ⊃ segitiga ⊃ titik; `ada` = bagian yang masih tampil. */
+function sarang(ada) {
+  let s = '';
+  if (ada.includes('persegi')) s += `<rect x="12" y="12" width="76" height="76" fill="none" ${garis(3)}/>`;
+  if (ada.includes('lingkaran')) s += `<circle cx="50" cy="50" r="33" fill="none" ${garis(3)}/>`;
+  if (ada.includes('segitiga')) s += tanpaIsi(poligon(sudutSegi(3, 50, 53, 24), false));
+  if (ada.includes('titik')) s += titik(50, 55, 5.5);
+  return s;
+}
+/** Ruas dari titik pusat ke arah sudut tertentu (jari-jari a sampai b). */
+function jari(x, y, sudut, a, b, w = 3.5) {
+  const t = (sudut * Math.PI) / 180;
+  return ruas(x + a * Math.sin(t), y - a * Math.cos(t), x + b * Math.sin(t), y - b * Math.cos(t), w);
+}
+/** Jarum jam: jarum panjang & pendek di dalam piringan. */
+const jam = (panjang, pendek) => lingkaran(50, 50, 40, false, 2.5) + jari(50, 50, panjang, 0, 33, 4) + jari(50, 50, pendek, 0, 21, 6.5) + titik(50, 50, 4.5);
+/** Huruf L dengan lingkaran kecil di ujung kakinya. */
+const bentukL = `<polyline points="38,20 38,76 66,76" fill="none" ${garis(6)}/>` + lingkaran(77, 76, 7, false, 3);
+/** Titik pindah `banyak` posisi searah jarum jam dari POS[dari]: bekas, jejak panah, dan posisi akhir. */
+function jejak(dari, banyak) {
+  const dalam = ([x, y]) => [50 + (x - 50) * 0.6, 50 + (y - 50) * 0.6];
+  const pts = Array.from({ length: banyak + 1 }, (_, i) => dalam(POS[(dari + i) % 8]));
+  const akhir = POS[(dari + banyak) % 8];
+  return bekas(...POS[dari]) + titik(...akhir, 8)
+    + `<polyline points="${pts.map(([a, b]) => `${r1(a)},${r1(b)}`).join(' ')}" fill="none" stroke="${ORANYE}" stroke-width="3" stroke-linejoin="round" marker-end="url(#mK)"/>`;
 }
 
 // ── Gambar ──────────────────────────────────────────────────────────────────
@@ -299,6 +451,171 @@ gambar['analogi-posisi-contoh'] = deret(
   [petak2({ ka: 'segitiga', kn: 'lingkaran', kb: 'persegi', nb: 'bintang' }), petak2({ ka: 'bintang', kn: 'lingkaran', kb: 'persegi', nb: 'segitiga' })],
   ['(1)', '(2)'],
   { kanvas: LEBAR5, lebarKotak: 180, sela: 64, panahSela: true },
+);
+
+// ---------- Analogi: arah membaca hubungan ----------
+// Biru = cari aturan pada pasangan yang lengkap; oranye = terapkan ke pasangan bertanda tanya.
+gambar['analogi-arah-4'] = analogiArah(
+  [persegi(50, 50, 38), persegi(50, 50, 20, true), lingkaran(50, 50, 30), '?'],
+  [{ dari: 0, ke: 1, teks: 'cari aturan', warna: 'biru' }, { dari: 2, ke: 3, teks: 'terapkan' }],
+);
+gambar['analogi-arah-3'] = analogiArah(
+  [panah(0), panah(90), '?', panah(180)],
+  [{ dari: 1, ke: 0, teks: 'cari aturan', warna: 'biru' }, { dari: 3, ke: 2, teks: 'terapkan' }],
+);
+// (1) → (2) dua perubahan (putar 180° + warna dibalik), (1) → (3) hanya satu: tambah titik
+{
+  const atas = (hitam, dot) => segitiga(50, 56, 38, hitam) + (dot ? lingkaran(50, 62, 7, !hitam, 2) : '');
+  const bawah = (dot) => segitiga(50, 44, 38, true, 180) + (dot ? lingkaran(50, 38, 7, false, 2) : '');
+  gambar['analogi-arah-silang'] = analogiArah(
+    [atas(false, false), bawah(false), atas(false, true), '?'],
+    [{ dari: 0, ke: 2, teks: 'cari aturan', warna: 'biru' }, { dari: 1, ke: 3, teks: 'terapkan', bawah: true }],
+  );
+}
+
+// ---------- Analogi: jenis hubungan (pasangan sebelum → sesudah) ----------
+gambar['analogi-jenis-rotasi'] = alur([komRotasi, putarG(90, komRotasi)], { teks: ['putar 90°'] });
+gambar['analogi-jenis-cermin'] = alur([komRotasi, sumbu('tegak') + cerminKK(komRotasi)], { teks: ['cermin ↔'] });
+gambar['analogi-jenis-warna'] = alur([komWarna(), komWarna({ balik: true })], { teks: ['warna\ndibalik'] });
+gambar['analogi-jenis-ukuran'] = alur([segitiga(50, 56, 40) + titik(50, 62, 6), segitiga(50, 56, 20) + titik(50, 59, 3.5)], { teks: ['mengecil'] });
+gambar['analogi-jenis-jumlah'] = alur([kisiTitik(2, { r: 7, jarak: 24 }), kisiTitik(4, { kolom: 2, r: 7, jarak: 24 })], { teks: ['+2 titik'] });
+gambar['analogi-jenis-posisi'] = alur(
+  [segitiga(28, 54, 18, true) + lingkaran(72, 50, 14), lingkaran(28, 50, 14) + segitiga(72, 54, 18, true)],
+  { teks: ['bertukar\ntempat'] },
+);
+gambar['analogi-jenis-bentuk'] = alur([belahUtuh, belahTukar], { teks: ['dibelah,\nditukar'] });
+
+// ---------- Rotasi & pencerminan ----------
+gambar['analogi-rotasi-sudut'] = deret(
+  [komRotasi, putarG(90, komRotasi), putarG(180, komRotasi), putarG(270, komRotasi)],
+  ['asli', '90°', '180°', '270°'],
+  { atas: ['+90°', '+90°', '+90°'], kanvas: LEBAR5 },
+);
+gambar['analogi-cermin-dua'] = deret(
+  [komRotasi, sumbu('tegak') + cerminKK(komRotasi), sumbu('datar') + cerminAB(komRotasi)],
+  ['asli', 'cermin ↔', 'cermin ↕'],
+  { lebarKotak: 130, sela: 50, kanvas: LEBAR5 },
+);
+gambar['analogi-urutan'] = deret(
+  [komUrutan + panahBaca, putarG(90, komUrutan) + panahBaca, cerminKK(komUrutan) + panahBaca],
+  ['asli', 'putar 90°', 'cermin ↔'],
+  { lebarKotak: 130, sela: 50, kanvas: LEBAR5 },
+);
+// Titik di pojok kiri atas: putar 180° → pojok seberang (diagonal); cermin → hanya ke sisi seberang
+{
+  const pindah = (x, y) => {
+    const d = Math.hypot(x - 25, y - 25);
+    const [ux, uy] = [(x - 25) / d, (y - 25) / d];
+    return bekas(25, 25) + titik(x, y, 9)
+      + `<line x1="${r1(25 + ux * 12)}" y1="${r1(25 + uy * 12)}" x2="${r1(x - ux * 15)}" y2="${r1(y - uy * 15)}" stroke="#6b7280" stroke-width="2.5" stroke-dasharray="4 3" marker-end="url(#mA)"/>`;
+  };
+  gambar['analogi-180-cermin'] = deret(
+    [titik(25, 25, 9), pindah(75, 75), pindah(75, 25), pindah(25, 75)],
+    ['asli', 'putar 180°', 'cermin ↔', 'cermin ↕'],
+    { kanvas: LEBAR5 },
+  );
+}
+gambar['analogi-orang'] = deret(
+  [orang + benda, putarG(90, orang + benda), orang + cerminKK(benda)],
+  ['asli', 'putar 90°', 'cermin ↔'],
+  { lebarKotak: 130, sela: 50, kanvas: LEBAR5 },
+);
+
+// ---------- Warna, posisi & bentuk ----------
+gambar['analogi-warna'] = deret(
+  [komWarna(), komWarna({ balik: true }), komWarna({ segitigaHitam: true })],
+  ['asli', 'semua dibalik', 'hanya segitiga'],
+  { lebarKotak: 130, sela: 50, kanvas: LEBAR5 },
+);
+gambar['analogi-warna-jebakan'] = deret(
+  [komSeparuh(), cerminKK(komSeparuh()), komSeparuh({ balik: true })],
+  ['asli', 'cermin ↔', 'warna dibalik'],
+  { lebarKotak: 130, sela: 50, kanvas: LEBAR5 },
+);
+gambar['analogi-bentuk-luar-dalam'] = alur([luarDalam('segitiga', 'lingkaran'), luarDalam('lingkaran', 'segitiga')], { teks: ['luar–dalam\nbertukar'] });
+gambar['analogi-bentuk-gabung'] = alur(
+  [segitiga(28, 54, 19) + segitiga(72, 46, 19, false, 180), segitiga(50, 50, 34) + tanpaIsi(segitiga(50, 50, 34, false, 180))],
+  { teks: ['digabung'] },
+);
+gambar['analogi-bentuk-tumpuk'] = alur(
+  [lingkaran(42, 42, 24) + persegi(62, 62, 26, true), persegi(62, 62, 26, true) + lingkaran(42, 42, 24)],
+  { teks: ['tumpukan\nditukar'] },
+);
+gambar['analogi-gabungan'] = alur(
+  [komWarna(), putarG(90, komWarna()), putarG(90, komWarna({ balik: true }))],
+  { teks: ['putar 90°', 'warna\ndibalik'], ukuran: 104, sela: 116 },
+);
+
+// ---------- Serial: empat pola dasar ----------
+const urut4 = ['(1)', '(2)', '(3)', '(4)'];
+gambar['serial-pola-kurang'] = deret([kisiTitik(4), kisiTitik(3), kisiTitik(2), kisiTitik(1)], urut4, { atas: ['−1', '−1', '−1'], kanvas: LEBAR5 });
+gambar['serial-pola-gerak'] = deret([0, 1, 2, 3].map((p) => titik(...POS[p], 8)), urut4, { atas: ['½', '½', '½'], kanvas: LEBAR5 });
+gambar['serial-pola-putar'] = deret([panah(0), panah(90), panah(180), panah(270)], urut4, { atas: ['90°', '90°', '90°'], kanvas: LEBAR5 });
+
+// ---------- Serial: penambahan ----------
+gambar['serial-tambah-tetap'] = deret([1, 3, 5, 7].map((n) => kisiTitik(n)), urut4, { atas: ['+2', '+2', '+2'], kanvas: LEBAR5 });
+gambar['serial-tambah-cepat'] = deret([1, 2, 4, 7].map((n) => kisiTitik(n)), urut4, { atas: ['+1', '+2', '+3'], kanvas: LEBAR5 });
+{
+  const urutan = [['ka', 'lingkaran'], ['kn', 'segitiga'], ['kb', 'persegi'], ['nb', 'bintang']];
+  const sampai = (n) => urutan.slice(0, n).map(([sel, nama]) => kecil[nama](...SEL[sel])).join('');
+  gambar['serial-tambah-baru'] = deret([1, 2, 3, 4].map(sampai), urut4, { atas: ['+1', '+1', '+1'], kanvas: LEBAR5 });
+  // Titik baru muncul di pojok berikutnya searah jarum jam (ditandai lingkaran oranye)
+  const pojok = [0, 2, 4, 6];
+  const sudah = (n) => pojok.slice(0, n).map((p) => titik(...POS[p], 8)).join('') + baru(...POS[pojok[n - 1]]);
+  gambar['serial-tambah-posisi'] = deret([1, 2, 3, 4].map(sudah), urut4, { atas: ['+1', '+1', '+1'], kanvas: LEBAR5 });
+}
+
+// ---------- Serial: penghapusan ----------
+gambar['serial-kurang-tetap'] = deret(
+  [10, 8, 6, 4].map((n) => kisiTitik(n, { kolom: 5, jarak: 16, r: 5.5 })),
+  urut4,
+  { atas: ['−2', '−2', '−2'], kanvas: LEBAR5 },
+);
+gambar['serial-kurang-urutan'] = deret(
+  [['persegi', 'lingkaran', 'segitiga', 'titik'], ['lingkaran', 'segitiga', 'titik'], ['segitiga', 'titik'], ['titik']].map(sarang),
+  urut4,
+  { atas: ['−1', '−1', '−1'], kanvas: LEBAR5 },
+);
+{
+  const dua = (nTitik, nGaris) => {
+    let s = kisiTitik(nTitik, { y0: 30, jarak: 18 });
+    for (let i = 0; i < nGaris; i++) {
+      const x = 50 - ((nGaris - 1) * 16) / 2 + i * 16;
+      s += ruas(x, 56, x, 82, 4);
+    }
+    return s;
+  };
+  gambar['serial-kurang-dua'] = deret([dua(4, 1), dua(3, 2), dua(2, 3), dua(1, 4)], urut4, { kanvas: LEBAR5 });
+}
+
+// ---------- Serial: pergerakan ----------
+gambar['serial-gerak-langkah'] = deret([jejak(0, 1), jejak(0, 2), jejak(0, 4), jejak(0, 6)], ['½ langkah', '1 langkah', '2 langkah', '3 langkah'], { kanvas: LEBAR5 });
+gambar['serial-gerak-searah'] = deret([1, 3, 5, 7].map((p) => titik(...POS[p], 8)), ['atas', 'kanan', 'bawah', 'kiri'], { kanvas: LEBAR5 });
+gambar['serial-gerak-berlawanan'] = deret([1, 7, 5, 3].map((p) => titik(...POS[p], 8)), ['atas', 'kiri', 'bawah', 'kanan'], { kanvas: LEBAR5 });
+gambar['serial-gerak-tetap'] = deret([0, 2, 4, 6].map((p) => titik(...POS[p], 8)), urut4, { atas: ['1', '1', '1'], kanvas: LEBAR5 });
+gambar['serial-gerak-seling'] = deret([0, 2, 3, 5, 6].map((p) => titik(...POS[p], 8)), ['(1)', '(2)', '(3)', '(4)', '(5)'], { atas: ['1', '½', '1', '½'] });
+gambar['serial-gerak-diam'] = deret([0, 0, 2, 2, 4].map((p) => titik(...POS[p], 8)), ['(1)', '(2)', '(3)', '(4)', '(5)'], { atas: ['diam', '1', 'diam', '1'] });
+// Titik hitam 1 langkah searah jarum jam; lingkaran putih ½ langkah berlawanan arah
+gambar['serial-gerak-dua'] = deret(
+  [[0, 4], [2, 3], [4, 2], [6, 1]].map(([h, p]) => titik(...POS[h], 8) + lingkaran(...POS[p], 8, false, 3)),
+  urut4,
+  { kanvas: LEBAR5 },
+);
+
+// ---------- Serial: perputaran ----------
+gambar['serial-putar-tetap'] = deret([0, 270, 180, 90].map((a) => panah(a)), urut4, { atas: ['90°', '90°', '90°'], kanvas: LEBAR5 });
+gambar['serial-putar-bertambah'] = deret([0, 45, 135, 270, 90].map((a) => panah(a)), ['(1)', '(2)', '(3)', '(4)', '(5)'], { atas: ['45°', '90°', '135°', '180°'] });
+// Jarum panjang 90° searah jarum jam, jarum pendek 90° berlawanan arah
+gambar['serial-putar-dua'] = deret([[0, 90], [90, 0], [180, 270], [270, 180]].map(([p, d]) => jam(p, d)), urut4, { kanvas: LEBAR5 });
+gambar['serial-putar-berubah'] = deret(
+  [1, 2, 3, 4].map((n, i) => panahKecil(50, 58, 90 * i, 40) + kisiTitik(n, { y0: 14, r: 5, jarak: 14 })),
+  urut4,
+  { atas: ['90°', '90°', '90°'], kanvas: LEBAR5 },
+);
+gambar['serial-putar-cermin'] = deret(
+  [bentukL, putarG(90, bentukL), cerminKK(bentukL)],
+  ['asli', 'putar 90°', 'cermin ↔'],
+  { lebarKotak: 130, sela: 50, kanvas: LEBAR5 },
 );
 
 // ── Tulis ───────────────────────────────────────────────────────────────────

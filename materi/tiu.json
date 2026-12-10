@@ -37,39 +37,132 @@
               "caption": "Persegi besar putih menjadi persegi kecil hitam. Dengan aturan yang sama, lingkaran besar putih menjadi lingkaran kecil hitam."
             },
             { "type": "heading", "level": 2, "text": "Arah Membaca Hubungan" },
-            { "type": "paragraph", "text": "Arah membaca bergantung pada letak tanda tanya:" },
             {
-              "type": "table",
-              "columns": ["Letak tanda tanya", "Cara membaca"],
-              "rows": [
-                [
-                  "Gambar (4)",
-                  "Cari aturan (1) → (2), lalu terapkan ke (3) → ?. Ini yang paling sering muncul."
-                ],
-                ["Gambar (3)", "Baca dari belakang: cari aturan (2) → (1), lalu terapkan ke (4) → ?."],
-                [
-                  "Silang",
-                  "Kadang hubungan lebih jelas antara (1) dan (3). Boleh dipakai, asalkan aturan yang sama juga berlaku dari (2) ke (4)."
-                ]
-              ]
-            },
-            { "type": "heading", "level": 2, "text": "Jenis Hubungan yang Sering Muncul" },
-            {
-              "type": "table",
-              "columns": ["Hubungan", "Ciri"],
-              "rows": [
-                ["Rotasi", "Gambar diputar 90°, 180°, dan seterusnya; urutan kiri–kanan tidak tertukar."],
-                ["Pencerminan", "Gambar dibalik kiri–kanan atau atas–bawah seperti bayangan di cermin."],
-                ["Perubahan warna", "Hitam menjadi putih dan sebaliknya, atau arsiran berpindah."],
-                ["Perubahan ukuran", "Elemen membesar atau mengecil."],
-                ["Tambah atau kurang elemen", "Jumlah titik, garis, atau bentuk bertambah atau berkurang."],
-                ["Pertukaran posisi", "Elemen bertukar tempat: luar dengan dalam, atau antarposisi tertentu."],
-                ["Perubahan bentuk", "Bentuk dipotong, digeser, atau digabung."]
-              ]
+              "type": "paragraph",
+              "text": "Arah membaca bergantung pada letak tanda tanya. Pada gambar di bawah, panah **biru** menunjukkan pasangan tempat aturan dicari, dan panah **oranye** menunjukkan ke mana aturan itu diterapkan."
             },
             {
               "type": "paragraph",
-              "text": "Satu soal sering menggabungkan dua atau tiga hubungan sekaligus, misalnya diputar **dan** warnanya dibalik."
+              "text": "**Tanda tanya di gambar (4).** Cari aturan (1) → (2), lalu terapkan ke (3) → ?. Ini yang paling sering muncul."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/analogi-arah-4.svg",
+              "width": 576,
+              "height": 210,
+              "alt": "Analogi empat kotak: (1) persegi besar putih, (2) persegi kecil hitam, (3) lingkaran besar putih, (4) tanda tanya. Panah biru dari (1) ke (2) bertuliskan cari aturan; panah oranye dari (3) ke (4) bertuliskan terapkan.",
+              "caption": "Persegi besar putih menjadi persegi kecil hitam, jadi jawabannya lingkaran kecil hitam."
+            },
+            {
+              "type": "paragraph",
+              "text": "**Tanda tanya di gambar (3).** Baca dari belakang: cari aturan (2) → (1), lalu terapkan ke (4) → ?."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/analogi-arah-3.svg",
+              "width": 576,
+              "height": 210,
+              "alt": "Analogi empat kotak: (1) panah ke atas, (2) panah ke kanan, (3) tanda tanya, (4) panah ke bawah. Panah biru dari (2) kembali ke (1) bertuliskan cari aturan; panah oranye dari (4) kembali ke (3) bertuliskan terapkan.",
+              "caption": "Dari (2) ke (1) panah diputar 90° berlawanan arah jarum jam. Panah (4) diputar dengan cara yang sama, jadi jawabannya panah ke kanan."
+            },
+            {
+              "type": "paragraph",
+              "text": "**Silang.** Kadang hubungan lebih jelas antara (1) dan (3). Boleh dipakai, asalkan aturan yang sama juga berlaku dari (2) ke (4)."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/analogi-arah-silang.svg",
+              "width": 576,
+              "height": 274,
+              "alt": "Analogi empat kotak: (1) segitiga putih, (2) segitiga hitam terbalik, (3) segitiga putih dengan titik hitam di tengah, (4) tanda tanya. Panah biru melengkung di atas dari (1) ke (3) bertuliskan cari aturan; panah oranye melengkung di bawah dari (2) ke (4) bertuliskan terapkan.",
+              "caption": "(1) → (3) hanya menambah titik di tengah, lebih sederhana daripada (1) → (2) yang diputar 180° sekaligus dibalik warnanya. Jadi (4) adalah (2) yang diberi titik: segitiga hitam terbalik dengan titik putih."
+            },
+            { "type": "heading", "level": 2, "text": "Jenis Hubungan yang Sering Muncul" },
+            {
+              "type": "paragraph",
+              "text": "**Rotasi.** Gambar diputar 90°, 180°, dan seterusnya. Posisi dan arah hadap elemen ikut berubah, tetapi urutan kiri–kanan tidak tertukar."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/analogi-jenis-rotasi.svg",
+              "width": 576,
+              "height": 158,
+              "alt": "Sebelum: panah menghadap kanan di pojok kiri atas dan titik di pojok kanan bawah. Sesudah diputar 90°: panah menghadap bawah di pojok kanan atas dan titik di pojok kiri bawah."
+            },
+            {
+              "type": "paragraph",
+              "text": "**Pencerminan.** Gambar dibalik kiri–kanan atau atas–bawah seperti bayangan di cermin. Garis putus-putus adalah sumbu cerminnya."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/analogi-jenis-cermin.svg",
+              "width": 576,
+              "height": 158,
+              "alt": "Sebelum: panah menghadap kanan di pojok kiri atas dan titik di pojok kanan bawah. Sesudah dicerminkan kiri–kanan: panah menghadap kiri di pojok kanan atas dan titik di pojok kiri bawah, dengan sumbu cermin tegak di tengah."
+            },
+            {
+              "type": "paragraph",
+              "text": "**Perubahan warna.** Hitam menjadi putih dan sebaliknya, atau arsiran berpindah."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/analogi-jenis-warna.svg",
+              "width": 576,
+              "height": 158,
+              "alt": "Sebelum: lingkaran hitam, segitiga putih, persegi putih. Sesudah warnanya dibalik: lingkaran putih, segitiga hitam, persegi hitam."
+            },
+            { "type": "paragraph", "text": "**Perubahan ukuran.** Elemen membesar atau mengecil." },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/analogi-jenis-ukuran.svg",
+              "width": 576,
+              "height": 158,
+              "alt": "Sebelum: segitiga besar dengan titik di dalamnya. Sesudah: segitiga dan titik yang sama dalam ukuran kecil."
+            },
+            {
+              "type": "paragraph",
+              "text": "**Tambah atau kurang elemen.** Jumlah titik, garis, atau bentuk bertambah atau berkurang."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/analogi-jenis-jumlah.svg",
+              "width": 576,
+              "height": 158,
+              "alt": "Sebelum: dua titik. Sesudah: empat titik."
+            },
+            {
+              "type": "paragraph",
+              "text": "**Pertukaran posisi.** Elemen bertukar tempat: luar dengan dalam, atau antarposisi tertentu."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/analogi-jenis-posisi.svg",
+              "width": 576,
+              "height": 158,
+              "alt": "Sebelum: segitiga hitam di kiri dan lingkaran putih di kanan. Sesudah: lingkaran di kiri dan segitiga di kanan."
+            },
+            {
+              "type": "paragraph",
+              "text": "**Perubahan bentuk.** Bentuk dipotong, digeser, atau digabung. Pada contoh ini belah ketupat dibelah tegak, lalu kedua belahannya bertukar tempat."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/analogi-jenis-bentuk.svg",
+              "width": 576,
+              "height": 158,
+              "alt": "Sebelum: belah ketupat. Sesudah: kedua belahan belah ketupat bertukar tempat sehingga sisi lurusnya berada di luar dan ujungnya bertemu di tengah."
+            },
+            {
+              "type": "paragraph",
+              "text": "Satu soal sering menggabungkan dua atau tiga hubungan sekaligus, misalnya diputar **dan** warnanya dibalik:"
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/analogi-gabungan.svg",
+              "width": 576,
+              "height": 132,
+              "alt": "Tiga kotak. Asli: lingkaran hitam di kiri atas, segitiga putih di kanan atas, persegi putih di bawah. Diputar 90°: lingkaran di kanan atas, segitiga menghadap kanan di kanan bawah, persegi di kiri. Lalu warnanya dibalik: lingkaran putih, segitiga dan persegi hitam.",
+              "caption": "Diputar 90° dulu, lalu warnanya dibalik."
             },
             { "type": "heading", "level": 2, "text": "Langkah Mengerjakan" },
             {
@@ -254,6 +347,14 @@
               "type": "paragraph",
               "text": "Rotasi memutar **seluruh isi kotak** terhadap titik tengahnya. Semua elemen ikut berputar: posisinya pindah dan arah hadapnya ikut berubah. Sudut yang sering dipakai adalah 90° (seperempat putaran), 180° (setengah putaran), dan 270° (sama dengan 90° berlawanan arah jarum jam)."
             },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/analogi-rotasi-sudut.svg",
+              "width": 576,
+              "height": 178,
+              "alt": "Empat kotak berisi panah kecil dan titik: asli (panah menghadap kanan di kiri atas, titik di kanan bawah), diputar 90°, 180°, dan 270°. Tiap putaran panah pindah ke pojok berikutnya searah jarum jam dan arah hadapnya ikut berputar.",
+              "caption": "Tiap putaran 90° searah jarum jam, panah pindah ke pojok berikutnya sekaligus berubah arah hadapnya. Titik ikut pindah pojok."
+            },
             { "type": "heading", "level": 2, "text": "Pencerminan" },
             { "type": "paragraph", "text": "Pencerminan membalik gambar seperti bayangan di cermin:" },
             {
@@ -271,20 +372,36 @@
             },
             {
               "type": "image",
+              "src": "materi/gambar/figural/analogi-cermin-dua.svg",
+              "width": 576,
+              "height": 178,
+              "alt": "Tiga kotak: asli (panah menghadap kanan di kiri atas, titik di kanan bawah); cermin kiri–kanan (panah menghadap kiri di kanan atas, titik di kiri bawah) dengan sumbu tegak; cermin atas–bawah (panah menghadap kanan di kiri bawah, titik di kanan atas) dengan sumbu datar.",
+              "caption": "Garis putus-putus adalah sumbu cerminnya."
+            },
+            { "type": "heading", "level": 2, "text": "Cara Membedakan" },
+            {
+              "type": "paragraph",
+              "text": "**Bisa kembali ke bentuk asal hanya dengan diputar?** Hasil rotasi bisa. Hasil cermin tidak bisa, diputar ke arah mana pun."
+            },
+            {
+              "type": "image",
               "src": "materi/gambar/figural/analogi-rotasi-cermin.svg",
               "width": 576,
               "height": 148,
               "alt": "Lima kotak berisi bentuk huruf F: asli, diputar 90°, diputar 180°, dicerminkan kiri–kanan, dan dicerminkan atas–bawah.",
               "caption": "Bentuk yang sama setelah diputar dan dicerminkan. Hasil cermin tidak bisa didapat hanya dengan memutar."
             },
-            { "type": "heading", "level": 2, "text": "Cara Membedakan" },
             {
-              "type": "table",
-              "columns": ["Pertanyaan", "Rotasi", "Cermin"],
-              "rows": [
-                ["Bisa kembali ke bentuk asal hanya dengan diputar?", "Bisa", "Tidak bisa"],
-                ["Urutan elemen bila dibaca searah jarum jam", "Tetap", "Terbalik"]
-              ]
+              "type": "paragraph",
+              "text": "**Urutan elemen bila dibaca searah jarum jam.** Rotasi mempertahankan urutannya, cermin membaliknya."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/analogi-urutan.svg",
+              "width": 576,
+              "height": 178,
+              "alt": "Tiga kotak berisi segitiga hitam, lingkaran putih, dan persegi hitam yang melingkar, dengan panah baca searah jarum jam di tengah. Asli: segitiga di atas, lingkaran di kanan bawah, persegi di kiri bawah. Diputar 90°: segitiga di kanan, lingkaran di kiri bawah, persegi di kiri atas. Dicerminkan: segitiga di atas, persegi di kanan bawah, lingkaran di kiri bawah.",
+              "caption": "Dibaca searah jarum jam mulai dari segitiga: asli dan hasil putar sama-sama segitiga → lingkaran → persegi, sedangkan hasil cermin menjadi segitiga → persegi → lingkaran."
             },
             {
               "type": "callout",
@@ -294,6 +411,14 @@
                 {
                   "type": "paragraph",
                   "text": "Putar 180° membalik atas–bawah **dan** kiri–kanan sekaligus, sedangkan cermin hanya membalik salah satunya. Cek satu elemen yang tidak berada di tengah: setelah diputar 180° ia pindah ke pojok yang berseberangan, sedangkan setelah dicerminkan ia hanya pindah ke sisi seberangnya."
+                },
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/analogi-180-cermin.svg",
+                  "width": 576,
+                  "height": 148,
+                  "alt": "Empat kotak. Asli: titik di pojok kiri atas. Putar 180°: titik pindah ke pojok kanan bawah. Cermin kiri–kanan: titik pindah ke pojok kanan atas. Cermin atas–bawah: titik pindah ke pojok kiri bawah. Lingkaran putus-putus menandai posisi semula.",
+                  "caption": "Lingkaran putus-putus menandai posisi semula titik."
                 }
               ]
             },
@@ -304,6 +429,14 @@
                 {
                   "type": "paragraph",
                   "text": "Bayangkan seseorang berdiri di dalam gambar dan ikut berputar bersama gambar. Kalau setelah berubah tangan kanannya masih memegang elemen yang sama, gambar itu diputar. Kalau elemen itu pindah ke tangan kirinya, gambar itu dicerminkan."
+                },
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/analogi-orang.svg",
+                  "width": 576,
+                  "height": 178,
+                  "alt": "Tiga kotak berisi orang berwarna biru dilihat dari belakang dan kotak hitam. Asli: kotak hitam di tangan kanan. Diputar 90°: orang ikut berbaring, kotak hitam tetap di tangan kanan. Dicerminkan: orang tetap berdiri, kotak hitam pindah ke tangan kiri.",
+                  "caption": "Orang biru adalah kamu, dilihat dari belakang. Saat diputar, kotak hitam tetap di tangan kanan; saat dicerminkan, kotak hitam pindah ke tangan kiri."
                 }
               ]
             },
@@ -740,6 +873,14 @@
               "text": "Warna hitam menjadi putih dan putih menjadi hitam (warna **dibalik**), atau hanya elemen tertentu yang berganti warna. Hitung bagian hitam di (1) dan (2). Kalau jumlahnya berubah, hampir pasti ada perubahan warna, bukan sekadar rotasi."
             },
             {
+              "type": "image",
+              "src": "materi/gambar/figural/analogi-warna.svg",
+              "width": 576,
+              "height": 178,
+              "alt": "Tiga kotak berisi lingkaran, segitiga, dan persegi. Asli: lingkaran hitam, segitiga dan persegi putih. Semua dibalik: lingkaran putih, segitiga dan persegi hitam. Hanya segitiga: lingkaran dan segitiga hitam, persegi putih.",
+              "caption": "Bagian hitam bertambah dari satu menjadi dua, tanda ada perubahan warna. Rotasi saja tidak mengubah jumlah itu."
+            },
+            {
               "type": "callout",
               "variant": "penting",
               "title": "Jebakan: dicerminkan tanpa ganti warna",
@@ -747,6 +888,14 @@
                 {
                   "type": "paragraph",
                   "text": "Kadang gambar hanya dicerminkan dan warnanya **tetap**. Sebelum menyimpulkan warna dibalik, cek satu elemen yang warnanya mudah dilihat."
+                },
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/analogi-warna-jebakan.svg",
+                  "width": 576,
+                  "height": 178,
+                  "alt": "Tiga kotak. Asli: separuh kiri hitam, titik hitam di kanan atas. Cermin kiri–kanan: separuh kanan hitam, titik hitam di kiri atas. Warna dibalik: separuh kanan hitam, titik putih di kanan atas.",
+                  "caption": "Sekilas hasil cermin tampak seperti warnanya dibalik. Lihat titiknya: setelah dicerminkan titik tetap hitam dan pindah ke kiri; kalau warnanya dibalik, titik tetap di kanan tetapi menjadi putih."
                 }
               ]
             },
@@ -779,30 +928,63 @@
             },
             { "type": "heading", "level": 2, "text": "Perubahan Bentuk" },
             {
-              "type": "list",
-              "items": [
-                {
-                  "label": "Dipotong lalu digeser",
-                  "text": "Bentuk dibelah dua, lalu kedua belahannya bertukar tempat."
-                },
-                {
-                  "label": "Luar dan dalam bertukar",
-                  "text": "Bentuk besar di luar menjadi kecil di dalam, dan sebaliknya."
-                },
-                {
-                  "label": "Digabung",
-                  "text": "Dua bentuk ditumpuk menjadi satu. Perhatikan arah tiap bagian, karena bentuk yang arahnya berbeda menghasilkan gabungan yang berbeda."
-                },
-                {
-                  "label": "Tumpuk-menumpuk",
-                  "text": "Perhatikan elemen mana yang menimpa dan mana yang tertimpa."
-                }
-              ]
+              "type": "paragraph",
+              "text": "**Dipotong lalu digeser.** Bentuk dibelah dua, lalu kedua belahannya bertukar tempat."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/analogi-jenis-bentuk.svg",
+              "width": 576,
+              "height": 158,
+              "alt": "Sebelum: belah ketupat. Sesudah: kedua belahan belah ketupat bertukar tempat sehingga sisi lurusnya berada di luar dan ujungnya bertemu di tengah."
+            },
+            {
+              "type": "paragraph",
+              "text": "**Luar dan dalam bertukar.** Bentuk besar di luar menjadi kecil di dalam, dan sebaliknya."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/analogi-bentuk-luar-dalam.svg",
+              "width": 576,
+              "height": 158,
+              "alt": "Sebelum: segitiga besar dengan lingkaran hitam kecil di dalamnya. Sesudah: lingkaran besar dengan segitiga hitam kecil di dalamnya."
+            },
+            {
+              "type": "paragraph",
+              "text": "**Digabung.** Dua bentuk ditumpuk menjadi satu. Perhatikan arah tiap bagian, karena bentuk yang arahnya berbeda menghasilkan gabungan yang berbeda."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/analogi-bentuk-gabung.svg",
+              "width": 576,
+              "height": 158,
+              "alt": "Sebelum: segitiga menghadap atas dan segitiga menghadap bawah bersebelahan. Sesudah: keduanya ditumpuk menjadi bintang segi enam.",
+              "caption": "Segitiga menghadap atas dan menghadap bawah bergabung menjadi bintang segi enam. Kalau keduanya menghadap atas, hasilnya tetap satu segitiga."
+            },
+            {
+              "type": "paragraph",
+              "text": "**Tumpuk-menumpuk.** Perhatikan elemen mana yang menimpa dan mana yang tertimpa."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/analogi-bentuk-tumpuk.svg",
+              "width": 576,
+              "height": 158,
+              "alt": "Sebelum: persegi hitam menimpa lingkaran putih. Sesudah: lingkaran putih menimpa persegi hitam.",
+              "caption": "Semula persegi hitam yang menimpa lingkaran; setelah diubah, lingkaran yang menimpa persegi."
             },
             { "type": "heading", "level": 2, "text": "Perubahan Gabungan" },
             {
               "type": "paragraph",
               "text": "Soal yang lebih sulit menggabungkan beberapa hubungan, misalnya diputar 90° lalu warnanya dibalik. Pisahkan perubahannya satu per satu: tentukan dulu posisi dan arahnya, baru warnanya. Opsi jebakan biasanya hanya menerapkan salah satu perubahan."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/analogi-gabungan.svg",
+              "width": 576,
+              "height": 132,
+              "alt": "Tiga kotak. Asli: lingkaran hitam di kiri atas, segitiga putih di kanan atas, persegi putih di bawah. Diputar 90°: lingkaran di kanan atas, segitiga menghadap kanan di kanan bawah, persegi di kiri. Lalu warnanya dibalik: lingkaran putih, segitiga dan persegi hitam.",
+              "caption": "Posisi dan arah ditentukan dulu (putar 90°), baru warnanya dibalik."
             },
             {
               "type": "paragraph",
@@ -1217,24 +1399,7 @@
               "type": "paragraph",
               "text": "Hampir semua soal serial dibangun dari empat perubahan berikut, sendiri-sendiri atau digabung:"
             },
-            {
-              "type": "table",
-              "columns": ["Pola", "Yang berubah", "Contoh"],
-              "rows": [
-                ["Penambahan elemen", "Jumlah elemen **bertambah**", "1, 2, 3, 4 titik → 5 titik"],
-                [
-                  "Penghapusan elemen",
-                  "Jumlah elemen **berkurang** (disebut juga pengurangan)",
-                  "Bentuk terluar hilang satu per satu"
-                ],
-                [
-                  "Pergerakan elemen",
-                  "**Posisi** elemen berpindah di dalam kotak",
-                  "Titik bergeser ½ langkah searah jarum jam"
-                ],
-                ["Perputaran elemen", "**Arah hadap** elemen berputar", "Panah berputar 90° tiap langkah"]
-              ]
-            },
+            { "type": "paragraph", "text": "**Penambahan elemen.** Jumlah elemen bertambah." },
             {
               "type": "image",
               "src": "materi/gambar/figural/serial-pola-dasar.svg",
@@ -1245,7 +1410,37 @@
             },
             {
               "type": "paragraph",
-              "text": "Polanya tidak selalu naik terus. Polanya bisa **selang-seling** (bertambah, tetap, bertambah, tetap), bisa **makin cepat** (+1, +2, +3), dan satu soal bisa memuat beberapa elemen dengan aturannya masing-masing."
+              "text": "**Penghapusan elemen**, disebut juga pengurangan. Jumlah elemen berkurang."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/serial-pola-kurang.svg",
+              "width": 576,
+              "height": 178,
+              "alt": "Empat kotak: 4 titik, 3 titik, 2 titik, 1 titik. Di atas tiap celah tertulis −1.",
+              "caption": "Tiap kotak berkurang satu titik."
+            },
+            { "type": "paragraph", "text": "**Pergerakan elemen.** Posisi elemen berpindah di dalam kotak." },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/serial-pola-gerak.svg",
+              "width": 576,
+              "height": 178,
+              "alt": "Empat kotak berisi satu titik: pojok kiri atas, tengah atas, pojok kanan atas, tengah kanan. Di atas tiap celah tertulis ½.",
+              "caption": "Titik bergeser ½ langkah searah jarum jam."
+            },
+            { "type": "paragraph", "text": "**Perputaran elemen.** Arah hadap elemen berputar." },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/serial-pola-putar.svg",
+              "width": 576,
+              "height": 178,
+              "alt": "Empat kotak berisi panah: menunjuk atas, kanan, bawah, kiri. Di atas tiap celah tertulis 90°.",
+              "caption": "Panah berputar 90° searah jarum jam tiap langkah."
+            },
+            {
+              "type": "paragraph",
+              "text": "Polanya tidak selalu naik terus. Polanya bisa **selang-seling** (bertambah, tetap, bertambah, tetap), bisa **makin cepat** (+1, +2, +3), dan satu soal bisa memuat beberapa elemen dengan aturannya masing-masing. Contoh gambar tiap variasi ada di subbab masing-masing."
             },
             { "type": "heading", "level": 2, "text": "Langkah Cepat Mengerjakan" },
             {
@@ -1380,34 +1575,61 @@
             },
             { "type": "heading", "level": 2, "text": "Variasi Pola" },
             {
-              "type": "list",
-              "items": [
-                {
-                  "label": "Tetap",
-                  "text": "Bertambah sama banyak tiap langkah: 1, 2, 3, 4 (+1) atau 1, 3, 5, 7 (+2)."
-                },
-                {
-                  "label": "Selang-seling",
-                  "text": "Bertambah lalu tetap secara bergantian: 1, 1, 2, 2, 3 (+0, +1, +0, +1)."
-                },
-                { "label": "Makin cepat", "text": "Tambahannya ikut naik: 1, 2, 4, 7, 11 (+1, +2, +3, +4)." },
-                {
-                  "label": "Elemen baru",
-                  "text": "Yang bertambah bisa berupa jenis elemen yang belum pernah muncul. Kalau deret soal selalu menambah elemen baru, opsi yang menambah elemen lama pasti salah."
-                },
-                {
-                  "label": "Posisi tambahan",
-                  "text": "Selain jumlah, perhatikan **di mana** elemen baru muncul, misalnya selalu di sebelah elemen terakhir searah jarum jam."
-                }
-              ]
+              "type": "paragraph",
+              "text": "**Tetap.** Bertambah sama banyak tiap langkah: 1, 2, 3, 4 (+1) atau 1, 3, 5, 7 (+2)."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/serial-tambah-tetap.svg",
+              "width": 576,
+              "height": 178,
+              "alt": "Empat kotak: 1, 3, 5, dan 7 titik. Di atas tiap celah tertulis +2."
+            },
+            {
+              "type": "paragraph",
+              "text": "**Selang-seling.** Bertambah lalu tetap secara bergantian: 1, 1, 2, 2, 3 (+0, +1, +0, +1)."
             },
             {
               "type": "image",
               "src": "materi/gambar/figural/serial-tambah-pola.svg",
               "width": 576,
               "height": 178,
-              "alt": "Deret lima kotak: (1) 1 titik, (2) 1 titik, (3) 2 titik, (4) 2 titik, (5) 3 titik. Di atas celah tertulis +0, +1, +0, +1.",
-              "caption": "Pola selang-seling: +0, +1, +0, +1."
+              "alt": "Deret lima kotak: (1) 1 titik, (2) 1 titik, (3) 2 titik, (4) 2 titik, (5) 3 titik. Di atas celah tertulis +0, +1, +0, +1."
+            },
+            {
+              "type": "paragraph",
+              "text": "**Makin cepat.** Tambahannya ikut naik: 1, 2, 4, 7, 11 (+1, +2, +3, +4)."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/serial-tambah-cepat.svg",
+              "width": 576,
+              "height": 178,
+              "alt": "Empat kotak: 1, 2, 4, dan 7 titik. Di atas celah tertulis +1, +2, +3."
+            },
+            {
+              "type": "paragraph",
+              "text": "**Elemen baru.** Yang bertambah bisa berupa jenis elemen yang belum pernah muncul. Kalau deret soal selalu menambah elemen baru, opsi yang menambah elemen lama pasti salah."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/serial-tambah-baru.svg",
+              "width": 576,
+              "height": 178,
+              "alt": "Empat kotak: (1) lingkaran; (2) lingkaran dan segitiga; (3) lingkaran, segitiga, dan persegi; (4) lingkaran, segitiga, persegi, dan bintang.",
+              "caption": "Tiap langkah muncul bentuk yang belum ada sebelumnya."
+            },
+            {
+              "type": "paragraph",
+              "text": "**Posisi tambahan.** Selain jumlah, perhatikan **di mana** elemen baru muncul, misalnya selalu di sebelah elemen terakhir searah jarum jam."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/serial-tambah-posisi.svg",
+              "width": 576,
+              "height": 178,
+              "alt": "Empat kotak: (1) titik di pojok kiri atas; (2) ditambah titik di pojok kanan atas; (3) ditambah titik di pojok kanan bawah; (4) ditambah titik di pojok kiri bawah. Titik yang baru muncul dilingkari garis oranye putus-putus.",
+              "caption": "Lingkaran oranye menandai titik yang baru muncul: selalu di pojok berikutnya searah jarum jam."
             },
             {
               "type": "callout",
@@ -1648,33 +1870,50 @@
             },
             { "type": "heading", "level": 2, "text": "Variasi Pola" },
             {
-              "type": "list",
-              "items": [
-                {
-                  "label": "Berkurang tetap",
-                  "text": "Berkurang sama banyak tiap langkah, misalnya 10, 8, 6, 4 (−2)."
-                },
-                {
-                  "label": "Berkurang–tetap",
-                  "text": "Berkurang lalu tetap secara bergantian: 5, 4, 4, 3, 3."
-                },
-                {
-                  "label": "Urutan hilang",
-                  "text": "Bagian hilang dengan urutan tertentu, misalnya dari luar ke dalam atau searah jarum jam."
-                },
-                {
-                  "label": "Dua elemen sekaligus",
-                  "text": "Satu elemen berkurang sementara elemen lain bertambah. Periksa keduanya satu per satu."
-                }
-              ]
+              "type": "paragraph",
+              "text": "**Berkurang tetap.** Berkurang sama banyak tiap langkah, misalnya 10, 8, 6, 4 (−2)."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/serial-kurang-tetap.svg",
+              "width": 576,
+              "height": 178,
+              "alt": "Empat kotak: 10, 8, 6, dan 4 titik. Di atas tiap celah tertulis −2."
+            },
+            {
+              "type": "paragraph",
+              "text": "**Berkurang–tetap.** Berkurang lalu tetap secara bergantian: 5, 4, 4, 3, 3."
             },
             {
               "type": "image",
               "src": "materi/gambar/figural/serial-kurang-pola.svg",
               "width": 576,
               "height": 178,
-              "alt": "Deret lima kotak: (1) 5 titik, (2) 4 titik, (3) 4 titik, (4) 3 titik, (5) 3 titik. Di atas celah tertulis −1, tetap, −1, tetap.",
-              "caption": "Pola berkurang–tetap: 5, 4, 4, 3, 3."
+              "alt": "Deret lima kotak: (1) 5 titik, (2) 4 titik, (3) 4 titik, (4) 3 titik, (5) 3 titik. Di atas celah tertulis −1, tetap, −1, tetap."
+            },
+            {
+              "type": "paragraph",
+              "text": "**Urutan hilang.** Bagian hilang dengan urutan tertentu, misalnya dari luar ke dalam atau searah jarum jam."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/serial-kurang-urutan.svg",
+              "width": 576,
+              "height": 178,
+              "alt": "Empat kotak berisi bentuk bersarang: (1) persegi, lingkaran, segitiga, dan titik; (2) tanpa persegi; (3) tinggal segitiga dan titik; (4) tinggal titik.",
+              "caption": "Bentuk terluar hilang satu per satu; titik di tengah tetap tersisa."
+            },
+            {
+              "type": "paragraph",
+              "text": "**Dua elemen sekaligus.** Satu elemen berkurang sementara elemen lain bertambah. Periksa keduanya satu per satu."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/serial-kurang-dua.svg",
+              "width": 576,
+              "height": 148,
+              "alt": "Empat kotak berisi titik di atas dan garis tegak di bawah: (1) 4 titik, 1 garis; (2) 3 titik, 2 garis; (3) 2 titik, 3 garis; (4) 1 titik, 4 garis.",
+              "caption": "Titik berkurang satu, garis bertambah satu tiap langkah."
             },
             {
               "type": "callout",
@@ -1683,7 +1922,7 @@
               "content": [
                 {
                   "type": "paragraph",
-                  "text": "Kalau gambar tersusun dari beberapa bagian terpisah, bagian itu biasanya hilang **satu per satu**. Jangan langsung memilih kotak kosong bila masih ada bagian yang seharusnya tersisa, misalnya sebuah titik di tengah."
+                  "text": "Kalau gambar tersusun dari beberapa bagian terpisah, bagian itu biasanya hilang **satu per satu**. Jangan langsung memilih kotak kosong bila masih ada bagian yang seharusnya tersisa, misalnya titik di tengah pada contoh urutan hilang di atas."
                 }
               ]
             },
@@ -1862,44 +2101,84 @@
                 }
               ]
             },
-            { "type": "heading", "level": 2, "text": "Arah Gerak" },
             {
-              "type": "list",
-              "items": [
-                { "label": "Searah jarum jam", "text": "Atas → kanan → bawah → kiri." },
-                {
-                  "label": "Berlawanan arah jarum jam",
-                  "text": "Atas → kiri → bawah → kanan. Di video sering disebut **mundur**."
-                }
-              ]
+              "type": "image",
+              "src": "materi/gambar/figural/serial-gerak-langkah.svg",
+              "width": 576,
+              "height": 148,
+              "alt": "Empat kotak; titik berangkat dari pojok kiri atas (lingkaran putus-putus) dan panah oranye menunjukkan jalurnya searah jarum jam. ½ langkah: ke tengah atas. 1 langkah: ke pojok kanan atas. 2 langkah: ke pojok kanan bawah. 3 langkah: ke pojok kiri bawah.",
+              "caption": "Lingkaran putus-putus = posisi awal; panah oranye = jalur gerak searah jarum jam."
+            },
+            { "type": "heading", "level": 2, "text": "Arah Gerak" },
+            { "type": "paragraph", "text": "**Searah jarum jam.** Atas → kanan → bawah → kiri." },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/serial-gerak-searah.svg",
+              "width": 576,
+              "height": 148,
+              "alt": "Empat kotak berisi satu titik di tengah sisi: atas, kanan, bawah, kiri."
+            },
+            {
+              "type": "paragraph",
+              "text": "**Berlawanan arah jarum jam.** Atas → kiri → bawah → kanan. Di video sering disebut **mundur**."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/serial-gerak-berlawanan.svg",
+              "width": 576,
+              "height": 148,
+              "alt": "Empat kotak berisi satu titik di tengah sisi: atas, kiri, bawah, kanan."
             },
             { "type": "heading", "level": 2, "text": "Variasi Pola" },
+            { "type": "paragraph", "text": "**Langkah tetap.** Misalnya selalu 1 langkah searah jarum jam." },
             {
-              "type": "list",
-              "items": [
-                { "label": "Langkah tetap", "text": "Misalnya selalu 1 langkah searah jarum jam." },
-                {
-                  "label": "Langkah bertambah",
-                  "text": "½, 1, 1½, 2: tiap langkah bergerak setengah lebih jauh dari sebelumnya."
-                },
-                { "label": "Langkah selang-seling", "text": "Misalnya 1, ½, 1, ½." },
-                {
-                  "label": "Diam lalu bergerak",
-                  "text": "Elemen bisa tetap di tempat pada satu langkah, lalu bergerak di langkah berikutnya."
-                },
-                {
-                  "label": "Beberapa elemen",
-                  "text": "Tiap elemen bisa punya arah dan jarak sendiri. Kerjakan satu per satu."
-                }
-              ]
+              "type": "image",
+              "src": "materi/gambar/figural/serial-gerak-tetap.svg",
+              "width": 576,
+              "height": 178,
+              "alt": "Empat kotak berisi satu titik: pojok kiri atas, kanan atas, kanan bawah, kiri bawah. Di atas tiap celah tertulis 1."
+            },
+            {
+              "type": "paragraph",
+              "text": "**Langkah bertambah.** ½, 1, 1½, 2: tiap langkah bergerak setengah lebih jauh dari sebelumnya."
             },
             {
               "type": "image",
               "src": "materi/gambar/figural/serial-gerak-pola.svg",
               "width": 576,
               "height": 178,
-              "alt": "Deret lima kotak berisi satu titik hitam: (1) pojok kiri atas, (2) tengah atas, (3) tengah kanan, (4) pojok kiri bawah, (5) pojok kanan atas. Di atas celah tertulis ½, 1, 1½, 2.",
-              "caption": "Langkah bertambah: ½, 1, 1½, 2 searah jarum jam."
+              "alt": "Deret lima kotak berisi satu titik hitam: (1) pojok kiri atas, (2) tengah atas, (3) tengah kanan, (4) pojok kiri bawah, (5) pojok kanan atas. Di atas celah tertulis ½, 1, 1½, 2."
+            },
+            { "type": "paragraph", "text": "**Langkah selang-seling.** Misalnya 1, ½, 1, ½." },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/serial-gerak-seling.svg",
+              "width": 576,
+              "height": 178,
+              "alt": "Lima kotak berisi satu titik: pojok kiri atas, pojok kanan atas, tengah kanan, tengah bawah, pojok kiri bawah. Di atas celah tertulis 1, ½, 1, ½."
+            },
+            {
+              "type": "paragraph",
+              "text": "**Diam lalu bergerak.** Elemen bisa tetap di tempat pada satu langkah, lalu bergerak di langkah berikutnya."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/serial-gerak-diam.svg",
+              "width": 576,
+              "height": 178,
+              "alt": "Lima kotak berisi satu titik: pojok kiri atas, tetap di kiri atas, pojok kanan atas, tetap di kanan atas, pojok kanan bawah. Di atas celah tertulis diam, 1, diam, 1."
+            },
+            {
+              "type": "paragraph",
+              "text": "**Beberapa elemen.** Tiap elemen bisa punya arah dan jarak sendiri. Kerjakan satu per satu."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/serial-gerak-dua.svg",
+              "width": 576,
+              "height": 148,
+              "alt": "Empat kotak berisi titik hitam dan lingkaran putih. Titik hitam: pojok kiri atas, kanan atas, kanan bawah, kiri bawah. Lingkaran putih: pojok kanan bawah, tengah kanan, pojok kanan atas, tengah atas.",
+              "caption": "Titik hitam bergerak 1 langkah searah jarum jam, sedangkan lingkaran putih ½ langkah berlawanan arah jarum jam."
             },
             {
               "type": "callout",
@@ -2093,20 +2372,49 @@
               ]
             },
             { "type": "heading", "level": 2, "text": "Variasi Pola" },
+            { "type": "paragraph", "text": "**Sudut tetap.** Misalnya selalu 90° berlawanan arah jarum jam." },
             {
-              "type": "list",
-              "items": [
-                { "label": "Sudut tetap", "text": "Misalnya selalu 90° berlawanan arah jarum jam." },
-                { "label": "Sudut bertambah", "text": "45°, 90°, 135°, 180°: putarannya makin besar." },
-                {
-                  "label": "Dua elemen berlawanan",
-                  "text": "Satu elemen berputar searah jarum jam, elemen lain berlawanan, seperti dua jarum jam yang berputar ke arah berbeda."
-                },
-                {
-                  "label": "Berputar sambil berubah",
-                  "text": "Elemen berputar sekaligus pindah sisi atau bertambah jumlahnya. Periksa tiap perubahan secara terpisah."
-                }
-              ]
+              "type": "image",
+              "src": "materi/gambar/figural/serial-putar-tetap.svg",
+              "width": 576,
+              "height": 178,
+              "alt": "Empat kotak berisi panah: menunjuk atas, kiri, bawah, kanan. Di atas tiap celah tertulis 90°."
+            },
+            {
+              "type": "paragraph",
+              "text": "**Sudut bertambah.** 45°, 90°, 135°, 180°: putarannya makin besar."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/serial-putar-bertambah.svg",
+              "width": 576,
+              "height": 178,
+              "alt": "Lima kotak berisi panah: menunjuk atas, kanan atas, kanan bawah, kiri, kanan. Di atas celah tertulis 45°, 90°, 135°, 180°.",
+              "caption": "Semua putaran searah jarum jam."
+            },
+            {
+              "type": "paragraph",
+              "text": "**Dua elemen berlawanan.** Satu elemen berputar searah jarum jam, elemen lain berlawanan, seperti dua jarum jam yang berputar ke arah berbeda."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/serial-putar-dua.svg",
+              "width": 576,
+              "height": 148,
+              "alt": "Empat jam. Jarum panjang menunjuk atas, kanan, bawah, kiri. Jarum pendek menunjuk kanan, atas, kiri, bawah.",
+              "caption": "Jarum panjang berputar 90° searah jarum jam, jarum pendek 90° berlawanan arah."
+            },
+            {
+              "type": "paragraph",
+              "text": "**Berputar sambil berubah.** Elemen berputar sekaligus pindah sisi atau bertambah jumlahnya. Periksa tiap perubahan secara terpisah."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/serial-putar-berubah.svg",
+              "width": 576,
+              "height": 178,
+              "alt": "Empat kotak berisi panah dan titik di atasnya: panah menunjuk atas, kanan, bawah, kiri, sedangkan titiknya 1, 2, 3, 4.",
+              "caption": "Panah berputar 90° searah jarum jam sambil titiknya bertambah satu."
             },
             {
               "type": "callout",
@@ -2116,6 +2424,14 @@
                 {
                   "type": "paragraph",
                   "text": "Bentuk yang **diputar** bisa dikembalikan ke bentuk aslinya hanya dengan memutar. Bentuk yang **dicerminkan** tidak bisa, karena sisi kiri dan kanannya tertukar. Opsi hasil cermin sering dipasang sebagai jebakan, jadi perhatikan ke sisi mana \"tangan\" bentuk itu menghadap."
+                },
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/serial-putar-cermin.svg",
+                  "width": 576,
+                  "height": 178,
+                  "alt": "Tiga kotak berisi bentuk L dengan lingkaran kecil di ujung kakinya: asli, diputar 90° searah jarum jam, dan dicerminkan kiri–kanan.",
+                  "caption": "Hasil putar masih bisa diputar balik menjadi bentuk asli; hasil cermin tidak bisa."
                 },
                 {
                   "type": "paragraph",
