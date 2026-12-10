@@ -10,179 +10,8 @@
       "subbab": [
         {
           "id": "konsep-ciri-soal",
-          "judul": "Konsep & Ciri Soal",
-          "subjudul": "Apa itu jejaring kerja, cara mengenali soalnya, dan pentingnya peran Anda di soal",
-          "referensi": [
-            {
-              "judul": "Video kelas SKD Part 2 TKP: Jejaring Kerja (Al Faiz)",
-              "url": "https://www.youtube.com/live/3dNVR0vc9bQ"
-            }
-          ],
-          "konten": [
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Apa Itu Jejaring Kerja"
-            },
-            {
-              "type": "paragraph",
-              "text": "Jejaring kerja adalah sistem yang memungkinkan individu atau organisasi untuk **berkomunikasi**, **berkolaborasi**, dan **berbagi informasi** di lingkungan kerja. Seorang pegawai tidak bekerja sendirian; ia selalu berhubungan dengan rekan kerja, atasan, dan bawahan. Karena itu jejaring kerja yang baik perlu dibangun supaya lingkungan kerja harmonis, produktif, dan saling mendukung."
-            },
-            {
-              "type": "paragraph",
-              "text": "Jejaring kerja juga menyangkut kemampuan **beradaptasi**, **bekerja sama**, dan **berbagi peran** dalam tim yang latar belakangnya beragam. Tanpa itu, tujuan bersama sulit tercapai dan hasil kerja tidak optimal."
-            },
-            {
-              "type": "callout",
-              "variant": "penting",
-              "title": "Bahasa sederhananya",
-              "content": [
-                {
-                  "type": "paragraph",
-                  "text": "Kata *jejaring* bisa disamakan dengan **interaksi**, **hubungan**, atau **relasi**. Soal jejaring kerja menguji satu hal: mampukah Anda membangun hubungan kerja yang baik dengan siapa pun yang Anda temui di pekerjaan."
-                }
-              ]
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Ciri Soal Jejaring Kerja"
-            },
-            {
-              "type": "list",
-              "items": [
-                {
-                  "label": "Anda tidak sendirian",
-                  "text": "Selalu ada tim, kelompok, panitia, organisasi, unit lain, instansi lain, atau mitra dari luar."
-                },
-                {
-                  "label": "Ada peran yang disebut",
-                  "text": "Soal dibuka dengan “Anda ketua tim…”, “Anda ASN baru…”, “Anda koordinator kegiatan…”, “Anda mentor…”."
-                },
-                {
-                  "label": "Ada gesekan dalam hubungan",
-                  "text": "Beda pendapat, latar belakang beragam, rekan yang sulit diajak kerja sama, anggota yang tidak membaur, komunikasi yang terputus, atau relasi yang belum terbangun."
-                },
-                {
-                  "label": "Ada tujuan bersama",
-                  "text": "Proyek, program, acara, atau target yang harus tetap tercapai."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "text": "Di tryout dan buku latihan, nama subtes TKP biasanya tertulis di dekat soal. Bila tertulis “Jejaring Kerja”, Anda langsung tahu kata kunci mana yang dipakai (lihat subbab Kata Kunci Penting)."
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Termasuk “Subtes Kantoran”"
-            },
-            {
-              "type": "paragraph",
-              "text": "Pengajar di video mengelompokkan empat subtes TKP sebagai **subtes kantoran**, karena kasusnya hampir selalu terjadi di lingkungan kerja: **pelayanan publik**, **profesionalisme**, **jejaring kerja**, dan **TIK**. Di keempatnya, **SOP dan integritas** adalah pegangan pertama. Bila ada permintaan atau kebiasaan yang melanggar SOP, SOP yang menang."
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Kenali Peran Anda: Vertikal atau Horizontal"
-            },
-            {
-              "type": "paragraph",
-              "text": "Sebelum membaca opsi, tentukan dulu **siapa Anda** di soal dan **apa hubungan Anda** dengan orang yang dibicarakan. Peran menentukan langkah apa yang boleh Anda ambil."
-            },
-            {
-              "type": "table",
-              "columns": [
-                "Hubungan",
-                "Contoh peran",
-                "Yang bisa dilakukan"
-              ],
-              "rows": [
-                [
-                  "**Vertikal** (atasan dan bawahan)",
-                  "Ketua tim, kepala divisi, kepala dinas, koordinator, mentor",
-                  "Membagi ulang tugas, mengadakan rapat, memberi keringanan, membina, memberi sanksi sesuai aturan"
-                ],
-                [
-                  "**Horizontal** (sesama rekan)",
-                  "Anggota tim, staf, rekan satu unit, perwakilan unit",
-                  "Mengingatkan, mengajak bicara, menawarkan bantuan, mengusulkan, berkoordinasi; **tidak** bisa memberi sanksi atau mengabulkan permintaan yang bukan wewenangnya"
-                ]
-              ]
-            },
-            {
-              "type": "paragraph",
-              "text": "Contoh: rekan sesama staf minta tugasnya dikurangi karena ada agenda lain. Hubungannya horizontal, jadi Anda tidak berwenang mengabulkannya. Kalau Anda atasannya, keputusan itu ada di tangan Anda."
-            },
-            {
-              "type": "callout",
-              "variant": "penting",
-              "title": "Ketua punya langkah paling banyak",
-              "content": [
-                {
-                  "type": "paragraph",
-                  "text": "Kalau Anda ketua, hampir semua langkah di opsi bisa diambil, jadi pilih yang **paling memaksimalkan peran**. Contohnya, *mengajak seluruh tim berdiskusi* lebih tinggi daripada *meminta tim menyiapkan data*. Kalau Anda staf, langkah yang sesuai wewenang lebih sedikit."
-                }
-              ]
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Rekan Berbuat Salah: Ingatkan Dulu, Lapor Bila Berulang"
-            },
-            {
-              "type": "paragraph",
-              "text": "Pola ini berasal dari subtes profesionalisme, tetapi sering ikut muncul di jejaring kerja:"
-            },
-            {
-              "type": "list",
-              "items": [
-                {
-                  "label": "Baru sekali, atau sekadar menggampangkan tugas",
-                  "text": "Ingatkan dengan baik atau ajak bicara. Jangan langsung melapor, dan jangan menegur di depan orang lain."
-                },
-                {
-                  "label": "Berulang atau melanggar SOP",
-                  "text": "Sering terlambat, sering bolos, titip absen, atau berkali-kali melanggar larangan: boleh dilaporkan ke atasan secara berjenjang."
-                },
-                {
-                  "label": "Korupsi, kolusi, nepotisme, dan gratifikasi",
-                  "text": "Langsung dilaporkan, tidak perlu menunggu berulang."
-                }
-              ]
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Nilai TKP Bertingkat"
-            },
-            {
-              "type": "paragraph",
-              "text": "TKP tidak punya jawaban salah: setiap opsi bernilai 1 sampai 5. Yang dicari adalah opsi **paling ideal**, bukan sekadar opsi yang benar. Itu sebabnya soal TKP terasa lama dikerjakan: semua opsi terlihat baik. Pembeda antara skor 5 dan 4 biasanya kecil, misalnya melibatkan semua pihak atau tidak, ada timbal balik atau tidak, dan menyelesaikan akar masalah atau tidak."
-            },
-            {
-              "type": "paragraph",
-              "text": "Karena tidak ada nilai nol, TKP adalah tempat mengumpulkan poin paling banyak: 45 soal dengan nilai maksimal 225."
-            },
-            {
-              "type": "callout",
-              "variant": "penting",
-              "title": "Jawab sebagai pegawai ideal",
-              "content": [
-                {
-                  "type": "paragraph",
-                  "text": "Jawaban TKP bukan apa yang biasa dilakukan orang di kehidupan nyata. Contoh dari video: kalau harus satu tim dengan orang yang pernah bermasalah dengan Anda, di kehidupan nyata mungkin Anda minta pindah tim; di TKP, yang ideal adalah tetap profesional dan mengajaknya berdiskusi."
-                }
-              ]
-            }
-          ],
-          "soal": []
-        },
-        {
-          "id": "kata-kunci",
-          "judul": "Kata Kunci Penting",
-          "subjudul": "Kerja sama, kolaborasi, diskusi, saling menghargai, serta kepercayaan dan integritas",
+          "judul": "Konsep & Kata Kunci",
+          "subjudul": "Apa yang diuji, tiga kata kunci utama, dan ciri opsi bernilai rendah",
           "referensi": [
             {
               "judul": "Video kelas SKD Part 2 TKP: Jejaring Kerja (Al Faiz)",
@@ -192,7 +21,26 @@
           "konten": [
             {
               "type": "paragraph",
-              "text": "Materi kelas menyebut lima prinsip jejaring kerja yang efektif. Tiga yang pertama adalah kata kunci utama: paling sering menjadi pembeda opsi bernilai 5."
+              "text": "Jejaring kerja menguji kemampuan membangun **hubungan kerja** dengan rekan, atasan, bawahan, dan pihak luar: berkomunikasi, berkolaborasi, berbagi informasi, dan beradaptasi dalam tim yang beragam. Kata *jejaring* bisa dibaca sebagai **interaksi** atau **relasi**."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Ciri Soal"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "text": "Ada **tim**: panitia, organisasi, unit atau instansi lain, mitra."
+                },
+                {
+                  "text": "Ada **peran Anda**: ketua, anggota, koordinator, mentor, ASN baru."
+                },
+                {
+                  "text": "Ada **gesekan**: beda pendapat, latar berbeda, rekan bermasalah, anggota tidak membaur, komunikasi tersendat."
+                }
+              ]
             },
             {
               "type": "heading",
@@ -204,134 +52,58 @@
               "columns": [
                 "Kata kunci",
                 "Dipakai saat soal menyebut…",
-                "Bentuk opsi bernilai 5"
+                "Opsi bernilai 5"
               ],
               "rows": [
                 [
                   "**Kerja sama**",
-                  "Tugas tertinggal, rekan kesulitan, tenggat mepet, rekan difabel atau ibu hamil yang ritme kerjanya berbeda",
-                  "Membantu, menyelesaikan bersama-sama, membagi ulang tugas bersama tim"
+                  "Tugas tertinggal, tenggat mepet, rekan kesulitan (termasuk rekan difabel atau ibu hamil)",
+                  "Saling bantu, menyelesaikan bersama"
                 ],
                 [
                   "**Kolaborasi**",
-                  "Latar belakang **berbeda**: keahlian, budaya, usia, suku, cara berpikir, divisi, jurusan, instansi",
-                  "Memadukan keahlian atau ide sampai menghasilkan karya atau inovasi"
+                  "Latar **berbeda**: keahlian, usia, budaya, divisi",
+                  "Perbedaan **dipadukan** menjadi karya atau inovasi"
                 ],
                 [
                   "**Diskusi**",
-                  "**Beda pendapat**, beda pandangan, usulan yang bertentangan, keberatan pihak lain",
-                  "Membahas bersama semua pihak, memahami keberatan, mencari jalan tengah, menyepakati"
+                  "**Beda pendapat**, keberatan pihak lain",
+                  "Membahas **bersama**, memahami keberatan, mencari jalan tengah"
                 ]
               ]
             },
             {
-              "type": "heading",
-              "level": 3,
-              "text": "1. Kerja sama: saling bantu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Berperan aktif dalam tim, mendukung rekan kerja, dan mendahulukan tujuan bersama daripada kepentingan pribadi. Intinya **saling membantu**. Contoh dari video: pekerjaan Anda sudah selesai, maka tawarkan bantuan kepada rekan yang belum selesai. Bila sekelompok dengan rekan difabel atau ibu hamil yang ritme kerjanya berbeda, tetap bekerja sama dan bantu dia."
-            },
-            {
-              "type": "paragraph",
-              "text": "Pasangannya adalah **proaktif**, yaitu “jemput bola”: tidak menunggu orang lain menyelesaikan masalah, tetapi berinisiatif menyelesaikannya sesuai wewenang Anda di soal."
-            },
-            {
-              "type": "heading",
-              "level": 3,
-              "text": "2. Kolaborasi dalam keberagaman: perbedaan menjadi kekuatan"
-            },
-            {
-              "type": "paragraph",
-              "text": "Tim di kantor atau organisasi hampir selalu beragam: keahlian, budaya, usia, dan cara berpikirnya berbeda. Apa pun perbedaannya, tim tetap harus menghasilkan sesuatu: proyek harus jalan, pekerjaan harus beres. **Kolaborasi** berarti memadukan perbedaan itu menjadi hasil yang lebih baik."
-            },
-            {
-              "type": "paragraph",
-              "text": "Bedanya dengan kerja sama: **kerja sama** arahnya saling membantu, sedangkan **kolaborasi** arahnya memadukan latar yang berbeda menjadi satu karya."
-            },
-            {
-              "type": "heading",
-              "level": 3,
-              "text": "3. Diskusi: jawaban untuk beda pendapat"
-            },
-            {
-              "type": "paragraph",
-              "text": "Kalau soal menyebut beda pendapat, beda pandangan, atau usulan yang saling bertentangan, carilah opsi **diskusi**. Ini kata kunci yang paling sering keluar di jejaring kerja, dan juga muncul di sosial budaya dan TIK."
-            },
-            {
               "type": "callout",
               "variant": "penting",
-              "title": "Diskusi tidak selalu ditulis “diskusi”",
+              "title": "Diskusi sering ditulis dengan kata lain",
               "content": [
                 {
                   "type": "paragraph",
-                  "text": "Banyak soal memakai padanannya. Cari kata-kata ini di opsi:"
-                },
-                {
-                  "type": "list",
-                  "items": [
-                    {
-                      "text": "**rapat** (termasuk rapat daring)"
-                    },
-                    {
-                      "text": "**forum**"
-                    },
-                    {
-                      "text": "**pertemuan**"
-                    },
-                    {
-                      "text": "**dialog**"
-                    },
-                    {
-                      "text": "**musyawarah**"
-                    },
-                    {
-                      "text": "**pembahasan bersama**, **membahas bersama**"
-                    }
-                  ]
-                },
-                {
-                  "type": "paragraph",
-                  "text": "Perhatikan kata **bersama**: membahas berdua atau bertiga belum tentu melibatkan semua pihak."
+                  "text": "**Rapat** (termasuk rapat daring), **forum**, **pertemuan**, **dialog**, **musyawarah**, **membahas bersama**. Kata **bersama** penting: semua pihak ikut, bukan dua atau tiga orang saja."
                 }
               ]
             },
             {
               "type": "heading",
               "level": 2,
-              "text": "Dua Prinsip Pendukung"
+              "text": "Prinsip Pendukung"
             },
             {
               "type": "list",
               "items": [
                 {
-                  "label": "Saling mendukung dan menghargai",
-                  "text": "Mengapresiasi peran setiap anggota, menghargai rekan yang lebih muda maupun jauh lebih senior, menjaga suasana kerja positif, dan mencegah konflik yang menghambat produktivitas."
+                  "label": "Proaktif",
+                  "text": "“Jemput bola”: ambil inisiatif sesuai wewenang, jangan menunggu."
                 },
                 {
-                  "label": "Kepercayaan dan integritas",
-                  "text": "Menjalankan peran secara profesional, bertanggung jawab atas tugas, dan tidak menyalahgunakan kepercayaan tim. Integritas di TKP berarti ucapan dan perbuatan sejalan, dan semuanya sesuai SOP."
+                  "label": "Saling menghargai",
+                  "text": "Hargai rekan yang lebih muda maupun jauh lebih senior, dan cegah konflik."
+                },
+                {
+                  "label": "Integritas dan SOP",
+                  "text": "Jejaring kerja termasuk subtes “kantoran”: bila bertentangan dengan SOP, SOP yang menang. Jangan memilih mitra karena kenal secara pribadi."
                 }
               ]
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Diskusi Lebih Tinggi daripada Voting"
-            },
-            {
-              "type": "paragraph",
-              "text": "Contoh dari video: ketua Karang Taruna menentukan tema ulang tahun desa. Diskusi atau voting? Keduanya cara yang baik, tetapi saat ada beda pendapat **diskusi lebih tinggi**, karena ada proses bertukar pikiran dan timbal balik. Voting cepat memutuskan, tetapi kehilangan proses itu. Di soal latihan, pemungutan suara bernilai 3 (Beda Pendapat no. 4), dan mendahulukan usulan kelompok terbanyak bernilai 1 (Beda Pendapat no. 1)."
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Diskusi Lebih Tinggi daripada Sekadar Mendengarkan"
-            },
-            {
-              "type": "paragraph",
-              "text": "“Mendengarkan pandangan lalu mempertimbangkan” adalah sikap yang menghargai, biasanya bernilai 4. Tetapi komunikasinya satu arah: Anda yang menimbang dan memutuskan. **Diskusi** dua arah: memahami keberatan, saling menanggapi, lalu mencari jalan tengah **bersama**, dan itu bernilai 5 (Beda Pendapat no. 3 dan 5)."
             },
             {
               "type": "heading",
@@ -339,48 +111,36 @@
               "text": "Ciri Opsi Bernilai Rendah"
             },
             {
-              "type": "paragraph",
-              "text": "Dari slide kelas: hindari jawaban yang menunjukkan sikap **individualistis**, **kompetitif secara negatif**, atau **mengabaikan kepentingan tim**, misalnya bekerja sendiri tanpa koordinasi atau menolak berkomunikasi dengan rekan yang cara berpikirnya berbeda. Bentuk-bentuknya di soal latihan:"
-            },
-            {
-              "type": "table",
-              "columns": [
-                "Ciri opsi",
-                "Contoh kalimat di opsi"
-              ],
-              "rows": [
-                [
-                  "Bekerja sendiri",
-                  "“menyelesaikan pekerjaan sendiri”, “fokus pada tugas masing-masing”, “menyusun rencana secara mandiri”"
-                ],
-                [
-                  "Menghindar atau memisahkan diri",
-                  "“mengurangi interaksi”, “minta ditempatkan di tim lain”, “berkomunikasi lewat tulisan saja”, “membuat kegiatan terpisah”"
-                ],
-                [
-                  "Sepihak atau memaksakan",
-                  "“menetapkan sendiri”, “tetap menjalankan karena sudah diputuskan”, “mempertahankan usulan unit Anda”, “mewajibkan”"
-                ],
-                [
-                  "Ikut mayoritas atau yang paling ahli saja",
-                  "“usulan tim dengan anggota terbanyak”, “mengikuti arahan anggota paling ahli”"
-                ],
-                [
-                  "Pasif, menunggu, menunda",
-                  "“menunggu pihak lain menawarkan”, “menunggu atasan merekomendasikan”, “menunda sampai semua hadir”"
-                ],
-                [
-                  "Melempar ke atasan atau orang lain",
-                  "“meminta atasan memilih”, “melaporkan agar ditegur” (padahal belum berulang), “menyerahkan ke staf”"
-                ],
-                [
-                  "Mempermalukan atau menghukum",
-                  "“menegur di depan anggota lain”, “menurunkan nilai kinerja”"
-                ],
-                [
-                  "Memandang perbedaan secara negatif",
-                  "“menjadi hambatan”, “mengganggu kerja tim”, “sebaiknya berisi anggota berlatar serupa”"
-                ]
+              "type": "list",
+              "items": [
+                {
+                  "label": "Bekerja sendiri",
+                  "text": "menyelesaikan sendiri, fokus pada tugas masing-masing, menyusun rencana sendiri"
+                },
+                {
+                  "label": "Menghindar",
+                  "text": "mengurangi interaksi, minta pindah tim, membuat kegiatan terpisah"
+                },
+                {
+                  "label": "Sepihak",
+                  "text": "menetapkan sendiri, tetap jalan karena sudah diputuskan, mempertahankan usulan sendiri"
+                },
+                {
+                  "label": "Ikut suara terbanyak atau yang paling ahli saja",
+                  "text": "tanpa dibahas bersama"
+                },
+                {
+                  "label": "Pasif atau melempar",
+                  "text": "menunggu ditawari, menunda, minta atasan memilih, menyerahkan ke staf"
+                },
+                {
+                  "label": "Mempermalukan",
+                  "text": "menegur di depan orang lain, menurunkan nilai kinerja"
+                },
+                {
+                  "label": "Memandang perbedaan secara negatif",
+                  "text": "sebagai hambatan, gangguan, atau calon konflik"
+                }
               ]
             }
           ],
@@ -389,7 +149,7 @@
         {
           "id": "cara-menjawab",
           "judul": "Cara Menjawab Soal",
-          "subjudul": "Langkah membaca soal, membedakan skor 5 dan 4, soal pandangan, dan pola mayoritas–minoritas",
+          "subjudul": "Empat langkah, pembeda skor 5 dan 4, dan pola yang sering keluar",
           "referensi": [
             {
               "judul": "Video kelas SKD Part 2 TKP: Jejaring Kerja (Al Faiz)",
@@ -398,66 +158,32 @@
           ],
           "konten": [
             {
-              "type": "heading",
-              "level": 2,
-              "text": "Tips dari Materi Kelas"
-            },
-            {
-              "type": "list",
-              "items": [
-                {
-                  "label": "Utamakan tiga aspek",
-                  "text": "Kerja sama, kolaborasi, dan diskusi. Pilih opsi yang menunjukkan sinergi dalam tim, terutama saat menghadapi perbedaan."
-                },
-                {
-                  "label": "Bisa bekerja dengan siapa saja",
-                  "text": "Pilih jawaban yang mencerminkan kemampuan bekerja sama dengan orang berlatar berbeda: menghargai perbedaan keahlian, budaya, atau cara kerja. Jangan pilih-pilih rekan."
-                },
-                {
-                  "label": "Jaga hubungan dengan rekan dan atasan",
-                  "text": "Tetap profesional saat berbeda, dan cari titik temu."
-                },
-                {
-                  "label": "Komunikasi terbuka",
-                  "text": "Sampaikan pendapat dengan sopan, terima kritik dengan positif, dan utamakan diskusi untuk menyelesaikan masalah."
-                },
-                {
-                  "label": "Hindari",
-                  "text": "Sikap individualistis, kompetitif secara negatif, dan mengabaikan kepentingan tim."
-                }
-              ]
+              "type": "paragraph",
+              "text": "TKP tidak punya jawaban salah: tiap opsi bernilai 1–5. Cari opsi yang **paling ideal**, bukan yang biasa dilakukan orang di kehidupan nyata."
             },
             {
               "type": "heading",
               "level": 2,
-              "text": "Langkah Menjawab"
+              "text": "Empat Langkah"
             },
             {
               "type": "list",
               "items": [
                 {
                   "label": "Tentukan peran Anda",
-                  "text": "Ketua, atasan, koordinator, atau mentor (vertikal)? Anggota, staf, atau rekan (horizontal)? Peran menentukan langkah yang sesuai wewenang."
+                  "text": "Ketua, atasan, atau koordinator (**vertikal**) boleh membagi tugas, mengadakan rapat, dan membina; pilih langkah yang **paling memaksimalkan peran**. Anggota atau staf (**horizontal**) hanya mengingatkan, mengajak, dan mengusulkan, dan tidak bisa memberi sanksi."
                 },
                 {
-                  "label": "Temukan masalah intinya",
-                  "text": "Beda pendapat? Latar belakang beragam? Tugas tertinggal atau tenggat mepet? Ada yang sulit membaur? Relasi yang belum terbangun?"
-                },
-                {
-                  "label": "Pasangkan dengan kata kunci",
+                  "label": "Cari masalah intinya, lalu pasangkan kata kuncinya",
                   "text": "Beda pendapat → **diskusi**. Latar berbeda → **kolaborasi**. Kesulitan atau tenggat → **kerja sama**. Kesempatan atau relasi baru → **proaktif**."
                 },
                 {
                   "label": "Coret opsi bernilai rendah",
-                  "text": "Bekerja sendiri, menghindar, sepihak, menunda, melempar ke atasan, mempermalukan. Biasanya tinggal dua opsi."
+                  "text": "Biasanya tersisa dua opsi."
                 },
                 {
-                  "label": "Bandingkan dua opsi terakhir",
-                  "text": "Pilih yang melibatkan **semua pihak**, komunikasinya **dua arah**, menyelesaikan **akar masalah**, sesuai **peran**, dan **sampai ke hasil**."
-                },
-                {
-                  "label": "Cek apakah solusinya sudah ada di soal",
-                  "text": "Ada program mentoring dibuka? Ikuti. Pegawai jarang berdiskusi? Adakan forum rutin."
+                  "label": "Pilih yang paling lengkap",
+                  "text": "Melibatkan semua pihak, komunikasinya dua arah, menyelesaikan akar masalah, dan sampai ke hasil."
                 }
               ],
               "ordered": true
@@ -465,196 +191,88 @@
             {
               "type": "heading",
               "level": 2,
-              "text": "Membedakan Skor 5 dan 4"
+              "text": "Pembeda Skor 5 dan 4"
             },
             {
               "type": "paragraph",
-              "text": "Opsi bernilai 4 biasanya juga baik. Bedanya ada di hal-hal berikut:"
-            },
-            {
-              "type": "table",
-              "columns": [
-                "Contoh",
-                "Skor 5",
-                "Skor 4"
-              ],
-              "rows": [
-                [
-                  "Beda Pendapat no. 1 dan 2",
-                  "Membahas dan menyepakati **bersama**",
-                  "Menyiapkan bahan atau data untuk dibahas"
-                ],
-                [
-                  "Beda Pendapat no. 3 dan 5",
-                  "**Diskusi** dua arah, mencari jalan tengah",
-                  "Mendengarkan lalu mempertimbangkan sendiri"
-                ],
-                [
-                  "Membangun Relasi & Koordinasi no. 7",
-                  "Ikut **langsung** dalam rapat (rapat daring)",
-                  "Hanya menerima laporan (notulen)"
-                ],
-                [
-                  "Membangun Relasi & Koordinasi no. 2 dan 3",
-                  "**Mengajak** atau langsung bertindak (proaktif)",
-                  "Meminta orang lain atau atasan"
-                ],
-                [
-                  "Tim Beragam no. 2 dan Membangun Relasi & Koordinasi no. 6",
-                  "Menyelesaikan **akar** masalah",
-                  "Solusi sebagian atau jangka pendek"
-                ],
-                [
-                  "Beda Pendapat no. 7 dan Rekan Bermasalah & Tenggat no. 7",
-                  "Sampai ke **hasil**: ide dipadukan, target tercapai",
-                  "Berhenti di proses: saling memahami, menyusun jadwal"
-                ],
-                [
-                  "Tim Beragam no. 1 dan Beda Pendapat no. 6",
-                  "Pandangan **positif dan memanfaatkan** perbedaan",
-                  "Sekadar menerima perbedaan sebagai hal wajar"
-                ]
-              ]
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Tangga Skor yang Sering Muncul"
-            },
-            {
-              "type": "paragraph",
-              "text": "Pola umum dari 30 soal latihan, bukan aturan pasti:"
-            },
-            {
-              "type": "table",
-              "columns": [
-                "Skor",
-                "Ciri opsi"
-              ],
-              "rows": [
-                [
-                  "5",
-                  "Kata kunci yang tepat, melibatkan semua pihak, sesuai peran, menyelesaikan akar masalah"
-                ],
-                [
-                  "4",
-                  "Langkah baik dan aktif, tetapi belum melibatkan semua pihak, satu arah, atau baru persiapan"
-                ],
-                [
-                  "3",
-                  "Solusi sebagian atau jalan pintas: membagi rata, voting, mengikuti yang berpengalaman, mengerjakan sendiri"
-                ],
-                [
-                  "2",
-                  "Sepihak, menghindar, menekan, atau mengalah tanpa diskusi"
-                ],
-                [
-                  "1",
-                  "Mengabaikan, menolak, menunda, merugikan tim atau orang lain"
-                ]
-              ]
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Tipe Soal Pandangan"
-            },
-            {
-              "type": "paragraph",
-              "text": "Menurut pengajar, tipe ini mulai muncul pada 2025. Soalnya diakhiri “Menurut Anda, perbedaan ini…”, dan semua opsi berisi **pendapat**, bukan tindakan: tidak ada “mengajak diskusi” atau “mendahulukan”. Cara memilihnya:"
+              "text": "Opsi bernilai 4 biasanya juga baik. Yang bernilai 5 selalu selangkah lebih lengkap:"
             },
             {
               "type": "list",
               "items": [
                 {
-                  "label": "Introspeksi dan jangka panjang",
-                  "text": "Pandangan yang melihat manfaat ke depan, dan perbaikannya dimulai dari diri sendiri, bukan menyalahkan keadaan atau orang lain."
+                  "text": "**Membahas bersama** lebih tinggi daripada menyiapkan data atau daftar usulan."
                 },
                 {
-                  "label": "Pandangan positif",
-                  "text": "Perbedaan dimanfaatkan (memperkaya ide, menjadi kekuatan, menghasilkan inovasi), bukan dianggap hambatan, gangguan, atau calon konflik."
+                  "text": "**Diskusi** dua arah lebih tinggi daripada mendengarkan lalu menimbang sendiri."
+                },
+                {
+                  "text": "**Ikut rapat** (daring pun) lebih tinggi daripada menerima notulen."
+                },
+                {
+                  "text": "**Mengajak** atau mendaftar sendiri lebih tinggi daripada meminta orang lain atau atasan."
+                },
+                {
+                  "text": "**Akar masalah** lebih tinggi daripada solusi sebagian atau jangka pendek."
+                },
+                {
+                  "text": "**Sampai hasil** (ide dipadukan, target tercapai) lebih tinggi daripada berhenti di proses."
+                },
+                {
+                  "text": "**Diskusi** lebih tinggi daripada voting: voting cepat, tetapi tanpa bertukar pikiran (bernilai 3)."
                 }
-              ],
-              "ordered": true
-            },
-            {
-              "type": "paragraph",
-              "text": "Contohnya Tim Beragam no. 1 dan Beda Pendapat no. 6."
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Pola Ketua, Mayoritas, dan Minoritas"
-            },
-            {
-              "type": "paragraph",
-              "text": "Pola ini sering muncul di jejaring kerja dan sosial budaya. Anda **ketua**, ada satu orang yang “berbeda” (**minoritas**: difabel, logat lain, pendiam) dan anggota lainnya (**mayoritas**). Intinya selalu sama: ada yang **tidak bisa beradaptasi**. Kuncinya satu pertanyaan: **siapa yang menghalangi adaptasi?**"
-            },
-            {
-              "type": "table",
-              "columns": [
-                "Yang menghalangi adaptasi",
-                "Contoh",
-                "Arah solusi"
-              ],
-              "rows": [
-                [
-                  "**Mayoritas** (menolak, mengucilkan, menjaga jarak)",
-                  "Tim Beragam no. 2: anggota menolak sekelompok dengan rekan berkursi roda",
-                  "Ke mayoritas: arahkan mereka tetap bekerja sama dan saling membantu"
-                ],
-                [
-                  "**Minoritas** sendiri (pemalu, kurang nyaman, sulit membaur)",
-                  "Tim Beragam no. 4: staf baru berlogat beda merasa kurang nyaman, tidak ada yang mengucilkan",
-                  "Ke minoritas: ajak dia aktif dalam diskusi tim tanpa menyoroti perbedaannya"
-                ]
               ]
             },
             {
               "type": "heading",
               "level": 2,
-              "text": "Urusan Tim vs Urusan Pribadi"
+              "text": "Pola yang Sering Keluar"
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Soal pandangan"
             },
             {
               "type": "paragraph",
-              "text": "Kepentingan tim dan kantor didahulukan daripada urusan pribadi, termasuk saat Anda harus satu tim dengan orang yang pernah bermasalah dengan Anda. Ada **dua pengecualian** yang boleh dikompromikan:"
+              "text": "Opsinya berisi pendapat, bukan tindakan (“Menurut Anda, perbedaan ini…”). Pilih yang **positif** dan **memanfaatkan** perbedaan untuk jangka panjang, seperti memperkaya ide atau menghasilkan inovasi. Hindari yang melihatnya sebagai hambatan atau konflik."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Ketua, mayoritas, minoritas"
+            },
+            {
+              "type": "paragraph",
+              "text": "Ada yang tidak bisa beradaptasi. Tanyakan **siapa yang menghalangi**. Kalau mayoritas menolak atau mengucilkan, arahkan solusi ke mayoritas. Kalau tidak ada yang mengucilkan dan si minoritas sendiri yang kurang nyaman, dorong dia untuk aktif."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Rekan atau bawahan bermasalah"
             },
             {
               "type": "list",
               "items": [
                 {
-                  "label": "Ibadah wajib",
-                  "text": "Misalnya salat yang waktunya hampir habis, atau ibadah menjelang hari raya."
+                  "text": "Belum pernah ditindaklanjuti: **cari tahu kendalanya dulu**. Satu orang diajak bicara pribadi; beberapa orang dibahas di rapat."
                 },
                 {
-                  "label": "Kesehatan dan keadaan darurat",
-                  "text": "Misalnya istri akan melahirkan saat ada rapat penting."
+                  "text": "Baru sekali atau sekadar menggampangkan: ingatkan baik-baik. **Berulang atau melanggar SOP**: lapor atasan. KKN dan gratifikasi: langsung lapor."
+                },
+                {
+                  "text": "Jangan menegur di depan orang lain."
                 }
               ]
-            },
-            {
-              "type": "paragraph",
-              "text": "Walau boleh, tetap **berkoordinasi** dengan atasan lebih dulu (Rekan Bermasalah & Tenggat no. 4)."
             },
             {
               "type": "heading",
-              "level": 2,
-              "text": "Satu Orang atau Beberapa Orang?"
+              "level": 3,
+              "text": "Urusan tim vs urusan pribadi"
             },
             {
               "type": "paragraph",
-              "text": "Patokan dari pengajar untuk ketua: kalau yang bermasalah **satu orang**, ajak bicara secara pribadi. Kalau **beberapa orang**, bahas di forum atau rapat (Rekan Bermasalah & Tenggat no. 2). Kalau ketua belum pernah menindaklanjuti, **cari tahu kendalanya dulu** sebelum menegur atau memberi sanksi (Rekan Bermasalah & Tenggat no. 2 dan 5)."
-            },
-            {
-              "type": "callout",
-              "variant": "penting",
-              "title": "Latihan membuat cepat",
-              "content": [
-                {
-                  "type": "paragraph",
-                  "text": "Soal TKP sering mirip satu sama lain: yang diganti hanya ceritanya. Beda Pendapat no. 3 (SKD 2024) dan Beda Pendapat no. 5 (SKD 2025) adalah contohnya. Makin banyak latihan, makin cepat Anda mengenali pola dan kata kuncinya, sehingga soal tidak perlu dibaca berulang-ulang."
-                }
-              ]
+              "text": "Urusan tim didahulukan, termasuk saat satu tim dengan orang yang pernah berkonflik dengan Anda, **kecuali ibadah wajib dan kesehatan atau keadaan darurat** (tetap berkoordinasi dengan atasan). Saat tenggat mepet, kerahkan tim yang ada; menunda atau minta perpanjangan waktu menurunkan kualitas kerja."
             }
           ],
           "soal": []
@@ -671,70 +289,27 @@
           ],
           "konten": [
             {
-              "type": "heading",
-              "level": 2,
-              "text": "Pola Soal"
-            },
-            {
               "type": "paragraph",
-              "text": "Ciri soal tipe ini: tim terbelah dua usulan atau lebih (soal 1, 2, dan 4), pihak lain keberatan dengan rencana Anda (soal 3 dan 5), atau Anda sering berbeda cara pandang dengan rekan (soal 6 dan 7). Kata kuncinya **diskusi**. Cari opsi yang:"
+              "text": "Tim terbelah usulan atau pihak lain keberatan → **diskusi** bersama sampai sepakat atau ketemu jalan tengah. Kata “diskusi” sering tidak ada; cari **pembahasan bersama** atau **membahas bersama** (soal 2 dan 4)."
             },
             {
               "type": "list",
               "items": [
                 {
-                  "text": "melibatkan **semua pihak** (bersama, seluruh tim, semua unit);"
+                  "label": "Skor 5",
+                  "text": "diskusi atau pembahasan bersama sampai sepakat"
                 },
                 {
-                  "text": "komunikasinya **dua arah** (memahami keberatan, bertukar pikiran), bukan sekadar mendengarkan;"
+                  "label": "Skor 4",
+                  "text": "mendengarkan lalu menimbang sendiri, menyiapkan data, menyusun kriteria sendiri"
                 },
                 {
-                  "text": "berakhir pada **kesepakatan** atau **jalan tengah**, dengan ukuran yang jelas (kebutuhan masyarakat, kebutuhan pengunjung)."
-                }
-              ]
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Urutan Skor yang Berulang"
-            },
-            {
-              "type": "table",
-              "columns": [
-                "Skor",
-                "Bentuk opsi di soal beda pendapat"
-              ],
-              "rows": [
-                [
-                  "5",
-                  "Diskusi atau pembahasan bersama sampai sepakat atau ketemu jalan tengah"
-                ],
-                [
-                  "4",
-                  "Langkah baik tetapi belum dibahas bersama: mendengarkan lalu menimbang, mengumpulkan data atau daftar usulan, menyusun kriteria sendiri"
-                ],
-                [
-                  "3",
-                  "Jalan pintas: membagi rata, voting, mengikuti yang paling berpengalaman, mencari dukungan atasan"
-                ],
-                [
-                  "2",
-                  "Sepihak atau melempar: memihak salah satu, menjalankan rencana lebih dulu, meminta atasan memilih"
-                ],
-                [
-                  "1",
-                  "Mengikuti mayoritas begitu saja, mempertahankan usulan sendiri, mengabaikan keberatan"
-                ]
-              ]
-            },
-            {
-              "type": "callout",
-              "variant": "penting",
-              "title": "Kata “diskusi” sering tidak ada",
-              "content": [
+                  "label": "Skor 3",
+                  "text": "jalan pintas: membagi rata, voting, ikut yang paling berpengalaman, mencari dukungan atasan"
+                },
                 {
-                  "type": "paragraph",
-                  "text": "Di soal 2 dan 4 tidak ada opsi bertuliskan “diskusi”. Padanannya: **pembahasan bersama** dan **membahas bersama**. Daftar padanan lain ada di subbab Kata Kunci Penting."
+                  "label": "Skor 1–2",
+                  "text": "memihak, menjalankan rencana lebih dulu, minta atasan memilih, ikut suara terbanyak, mempertahankan usulan sendiri"
                 }
               ]
             }
@@ -1125,48 +700,25 @@
           ],
           "konten": [
             {
-              "type": "heading",
-              "level": 2,
-              "text": "Pola Soal"
-            },
-            {
               "type": "paragraph",
-              "text": "Tim lintas divisi, jurusan, atau latar (soal 1, 3, 5, dan 6), atau ada satu anggota yang “berbeda” (soal 2 dan 4). Kata kuncinya **kolaborasi**: perbedaan dipadukan menjadi hasil."
+              "text": "Latar berbeda → **kolaborasi**: pilih opsi yang **memadukan** perbedaan (lintas latar belakang, ide makin beragam, inovasi). Hindari mengelompokkan yang serupa atau hanya mengikuti yang paling ahli."
             },
             {
               "type": "list",
               "items": [
                 {
-                  "label": "Tanda opsi bernilai 5",
-                  "text": "Memadukan, lintas latar belakang, ide makin beragam, menghasilkan inovasi, saling membantu."
+                  "label": "Anggota sulit membaur",
+                  "text": "arahkan solusi ke pihak yang menghalangi adaptasi: mayoritas yang menolak (soal 2) atau anggota itu sendiri yang kurang nyaman (soal 4)."
                 },
                 {
-                  "label": "Tanda opsi bernilai rendah",
-                  "text": "Mengelompokkan yang serupa, hanya mengikuti yang paling ahli, memandang perbedaan sebagai hambatan, memindahkan atau mengasingkan anggota yang berbeda."
+                  "label": "Anggota pendiam",
+                  "text": "**ajak** ia menyampaikan pendapat; kalau hanya ditanya, ia terbiasa menunggu ditanya (soal 5)."
+                },
+                {
+                  "label": "Belum saling kenal",
+                  "text": "perkenalan dulu, lalu bagi tugas lewat diskusi (soal 6)."
                 }
               ]
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Anggota yang Sulit Membaur"
-            },
-            {
-              "type": "paragraph",
-              "text": "Tanyakan: **siapa yang menghalangi adaptasi?** Kalau mayoritas yang menolak atau mengucilkan, arahkan solusi ke mayoritas (soal 2). Kalau tidak ada yang mengucilkan dan anggota itu sendiri yang pendiam atau kurang nyaman, dorong anggota itu untuk aktif (soal 4 dan 5). Penjelasan lengkapnya ada di subbab Cara Menjawab Soal."
-            },
-            {
-              "type": "paragraph",
-              "text": "Perhatikan pula bedanya **mengajak** dan **menanyakan**. Anggota yang diajak menyampaikan pendapat akan terbiasa berbicara sendiri; anggota yang selalu ditanya akan terbiasa menunggu ditanya dulu (soal 5)."
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Tim yang Belum Saling Kenal"
-            },
-            {
-              "type": "paragraph",
-              "text": "Kalau anggota belum pernah bertemu, mulai dari **perkenalan**, lalu **diskusikan pembagian tugas bersama**. Menyusun rencana sendiri lalu membagi tugas itu cepat, tetapi sepihak (soal 6)."
             }
           ],
           "soal": [
@@ -1502,45 +1054,27 @@
           ],
           "konten": [
             {
-              "type": "heading",
-              "level": 2,
-              "text": "Pola Soal"
-            },
-            {
-              "type": "paragraph",
-              "text": "Rekan atau bawahan tidak menyelesaikan tugas (soal 1, 2, 5, dan 7), anggota absen menjelang tenggat (soal 3), izin ibadah di tengah lembur (soal 4), satu tim dengan rekan yang pernah berkonflik (soal 6), dan anak magang yang cara bicaranya ketus (soal 8)."
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Kunci Menjawab"
-            },
-            {
               "type": "list",
               "items": [
                 {
                   "label": "Cari tahu kendalanya dulu",
-                  "text": "Atasan dengan bawahan bermasalah: ajak bicara, bahas kendalanya, cari solusi bersama. Kalau yang bermasalah beberapa orang, bahas di rapat (soal 2 dan 5)."
+                  "text": "ajak bicara atau adakan rapat sebelum menegur (soal 2 dan 5)."
                 },
                 {
-                  "label": "Ingatkan dengan baik, jangan mempermalukan",
-                  "text": "Menegur di depan orang lain hampir selalu bernilai 1 atau 2 (soal 1, 2, dan 7)."
-                },
-                {
-                  "label": "Lapor bila berulang atau melanggar SOP",
-                  "text": "Rekan yang baru menggampangkan tugas atau sekali terlambat diajak bicara dulu, bukan langsung dilaporkan (soal 1 dan 7)."
+                  "label": "Jangan mempermalukan",
+                  "text": "menegur di depan orang lain bernilai 1–2 (soal 1, 2, dan 7)."
                 },
                 {
                   "label": "Tenggat adalah prioritas",
-                  "text": "Saat waktu mepet, kerahkan anggota yang ada untuk saling bantu. Menunda atau minta perpanjangan waktu menurunkan kualitas kerja, karena kerja profesional berarti tepat waktu dan sesuai yang diminta (soal 3)."
+                  "text": "kerahkan tim yang hadir; jangan menunda atau minta perpanjangan (soal 3)."
                 },
                 {
-                  "label": "Urusan tim di atas urusan pribadi",
-                  "text": "Tetap profesional dengan rekan yang pernah berkonflik (soal 6). Pengecualiannya hanya ibadah wajib dan kesehatan, dan beban tim tetap diatur bersama (soal 4)."
+                  "label": "Tim di atas urusan pribadi",
+                  "text": "tetap profesional dengan rekan yang pernah berkonflik (soal 6). Ibadah wajib dikecualikan, dan beban tim diatur ulang bersama (soal 4)."
                 },
                 {
-                  "label": "Arahkan, jangan membungkam",
-                  "text": "Mentor memperbaiki cara berpendapat anak magang tanpa mematikan keberaniannya (soal 8)."
+                  "label": "Mentor mengarahkan",
+                  "text": "perbaiki cara berpendapat tanpa membungkam (soal 8)."
                 }
               ]
             }
@@ -1984,53 +1518,35 @@
           ],
           "konten": [
             {
-              "type": "heading",
-              "level": 2,
-              "text": "Pola Soal"
-            },
-            {
-              "type": "paragraph",
-              "text": "Jejaring ke luar tim: memilih mitra (soal 1), berbaur dengan instansi tetangga (soal 2), program mentoring dengan pejabat senior (soal 3), forum temu usaha (soal 4), kerja sama antarlembaga (soal 5). Komunikasi yang tersendat: sinyal di lapangan (soal 6), pengurus yang sedang KKN (soal 7), pegawai yang jarang berbagi (soal 8). Juga kekurangan diri sendiri saat harus berhubungan dengan klien (soal 9)."
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Kunci Menjawab"
-            },
-            {
               "type": "list",
               "items": [
                 {
                   "label": "Proaktif",
-                  "text": "Daftar sendiri, ajak berkenalan, adakan pertemuan. Jangan menunggu ditawari atau direkomendasikan (soal 2, 3, dan 5)."
+                  "text": "mendaftar sendiri, mengajak berkenalan, mengadakan pertemuan; jangan menunggu (soal 2, 3, dan 5)."
                 },
                 {
-                  "label": "Dua arah lebih tinggi daripada satu arah",
-                  "text": "Bertanya dan berdiskusi lebih tinggi daripada menyimak; pertemuan lebih tinggi daripada surat; rapat daring lebih tinggi daripada notulen (soal 4, 5, dan 7)."
+                  "label": "Dua arah",
+                  "text": "bertanya lebih tinggi daripada menyimak, pertemuan daripada surat, rapat daring daripada notulen (soal 4, 5, dan 7)."
                 },
                 {
-                  "label": "Libatkan semua pihak",
-                  "text": "Jangan dahulukan pihak yang paling mudah dihubungi, dan jangan jalan tanpa anggota yang sedang jauh (soal 5 dan 7)."
+                  "label": "Libatkan semua pihak dan maksimalkan peran",
+                  "text": "kepala dinas mengambil langkah yang dampaknya luas, tidak menyerahkannya ke staf (soal 5)."
                 },
                 {
-                  "label": "Maksimalkan peran",
-                  "text": "Pemangku kepentingan seperti kepala dinas mengambil langkah yang dampaknya luas, misalnya pertemuan rutin atau program, dan tidak menyerahkannya ke staf. Pengajar memberi contoh wali kota: saat kota banjir, ia bisa saja ikut membersihkan selokan, tetapi perannya adalah membuat kebijakan (soal 5)."
+                  "label": "Solusi sering ada di soal",
+                  "text": "program mentoring dibuka, maka ikuti; pegawai jarang berdiskusi, maka adakan forum rutin (soal 3 dan 8)."
                 },
                 {
-                  "label": "Solusi sering sudah ada di soal",
-                  "text": "Program mentoring dibuka, maka ikuti. Pegawai jarang berdiskusi, maka adakan forum rutin (soal 3 dan 8)."
+                  "label": "Sesuaikan dengan kondisi",
+                  "text": "aturan tetap ada, caranya disepakati bersama (soal 6)."
                 },
                 {
-                  "label": "Sesuaikan dengan kondisi, aturan tetap ada",
-                  "text": "Cara dan jadwal pelaporan disepakati bersama sesuai kondisi lapangan (soal 6)."
+                  "label": "Hadapi kekurangan diri",
+                  "text": "pemalu tetap berlatih sambil belajar dari rekan (soal 9)."
                 },
                 {
-                  "label": "Hadapi, jangan menghindar",
-                  "text": "Pemalu tetap berlatih berbicara sambil belajar dari rekan yang berpengalaman (soal 9)."
-                },
-                {
-                  "label": "Jaga integritas",
-                  "text": "Jangan memilih mitra karena kenal secara pribadi (soal 1)."
+                  "label": "Integritas",
+                  "text": "jangan memilih mitra karena kenal secara pribadi (soal 1)."
                 }
               ]
             }
