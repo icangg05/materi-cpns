@@ -1,5 +1,5 @@
-// Modal jadwal layar penuh: pita batik berisi judul dan hitung mundur SKD, lalu tabel jadwal bergaya
-// tabel materi (kartu putih membulat, kepala biru tua yang menempel saat digulir, garis antarbaris saja).
+// Modal jadwal layar penuh: pita batik berisi judul dan hitung mundur SKD, lalu tabel jadwal
+// (kartu putih membulat, kepala biru tua yang menempel saat digulir, garis antarbaris saja).
 // Tetap tabel No | Kegiatan | Jadwal dengan tanggal lengkap seperti pengumuman resmi ("25 November s.d.
 // 09 Desember 2026"); gaya tiruan lampiran cetak (garis kotak penuh, teks 0,85×) diganti atas permintaan
 // pengguna 2026-12-09. Teks ukuran biasa dan ikut pengaturan ukuran teks. Status ditulis di barisnya

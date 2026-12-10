@@ -108,6 +108,7 @@ const SEL_ANGKA = /^(?:Rp\s?)?[-+−]?\d[\d.,]*\s?%?$/;
  * Tabel di dalam soal: selalu tabel utuh, juga di HP, supaya angka antarbaris bisa dibandingkan
  * sekilas. (Blok tabel materi berubah menjadi kartu per baris di HP; untuk soal itu terlalu panjang.)
  * Kolom angka rata kanan; tabel yang lebih lebar dari layar digulir mendatar di dalam bingkainya.
+ * Gayanya sama dengan tabel materi (Blok.jsx): kepala biru muda, kolom pertama ditebalkan tanpa latar.
  */
 function TabelSoal({ b }) {
   const cols = b.columns || [];
@@ -117,7 +118,7 @@ function TabelSoal({ b }) {
     <div className="my-4 overflow-x-auto rounded-lg border border-slate-300">
       <table className="w-full border-collapse text-left leading-snug">
         {b.caption && <caption className="sr-only">{b.caption}</caption>}
-        <thead className="bg-korpri-800 text-white">
+        <thead className="border-b border-korpri-100 bg-korpri-50 text-korpri-900">
           <tr>
             {cols.map((c, i) => (
               <th key={i} scope="col" className={`px-3 py-2 font-display text-sm font-bold ${angka[i] ? 'text-right' : ''}`} dangerouslySetInnerHTML={html(c)} />
@@ -128,7 +129,7 @@ function TabelSoal({ b }) {
           {rows.map((r, ri) => (
             <tr key={ri} className="align-top">
               {r.map((sel, i) => (i === 0
-                ? <th key={i} scope="row" className="bg-korpri-50 px-3 py-2 font-bold text-korpri-900" dangerouslySetInnerHTML={html(sel)} />
+                ? <th key={i} scope="row" className="px-3 py-2 font-semibold text-slate-900" dangerouslySetInnerHTML={html(sel)} />
                 : <td key={i} className={`px-3 py-2 text-slate-800 ${angka[i] ? 'text-right tabular-nums' : ''}`} dangerouslySetInnerHTML={html(sel)} />))}
             </tr>
           ))}

@@ -32,48 +32,65 @@ function Butir({ x }) {
   );
 }
 
+/**
+ * Tabel materi. Tenang dan mudah dipindai: kartu putih, kepala biru muda, garis antarbaris saja (tanpa
+ * belang dan tanpa garis tegak), kolom pertama cukup ditebalkan. Layar lebar: tabel. HP: satu kartu,
+ * tiap baris dipisah garis; judul baris tebal, lalu pasangan label kecil abu-abu + isi.
+ */
 function Tabel({ b }) {
   const cols = b.columns || [];
   const rows = b.rows || [];
-  // Kolom pertama yang isinya pendek (mis. "No") ditampilkan sempit & rata tengah.
+  // Kolom pertama yang isinya pendek (mis. "No", "Alinea", "Tahap") ditampilkan sempit & rata tengah;
+  // di HP menjadi ubin nomor (didahului nama kolomnya, kecuali "No")
   const sempit = rows.every((r) => String(r[0] ?? '').length <= 3);
+  const kolomNo = /^no\.?$/i.test(String(cols[0] ?? '').trim());
+  const ubin = 'grid h-7 min-w-7 place-items-center rounded-md bg-korpri-100 px-1.5 font-display text-sm font-bold tabular-nums text-korpri-800';
   return (
     <>
-      {/* Layar lebar: tabel. HP: tiap baris menjadi kartu. */}
-      <div className="my-6 hidden overflow-hidden rounded-xl border border-slate-200 shadow-xs md:block">
+      <div className="my-6 hidden overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs md:block">
         <table className="w-full border-collapse text-left text-sm leading-relaxed">
           {b.caption && <caption className="sr-only">{b.caption}</caption>}
-          <thead className="bg-korpri-800 text-white">
+          <thead className="border-b border-korpri-100 bg-korpri-50">
             <tr>
               {cols.map((c, i) => (
-                <th key={i} scope="col" className={`px-4 py-3 font-display text-sm font-bold ${i === 0 && sempit ? 'w-14 text-center' : ''} ${i === 0 && !sempit ? 'w-40' : ''}`} dangerouslySetInnerHTML={html(c)} />
+                <th key={i} scope="col" className={`px-4 py-2.5 font-display text-sm font-bold text-korpri-900 ${i === 0 && sempit ? 'w-16 text-center' : ''} ${i === 0 && !sempit ? 'w-44' : ''}`} dangerouslySetInnerHTML={html(c)} />
               ))}
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-200">
             {rows.map((r, ri) => (
-              <tr key={ri} className="align-top even:bg-slate-50/70">
+              <tr key={ri} className="align-top transition-colors hover:bg-slate-50">
                 {r.map((cell, i) => (i === 0
-                  ? <th key={i} scope="row" className={`border-r border-slate-200 bg-korpri-50 px-4 py-3 font-bold text-korpri-900 ${sempit ? 'text-center' : ''}`} dangerouslySetInnerHTML={html(cell)} />
+                  ? <th key={i} scope="row" className={`px-4 py-3 font-semibold text-slate-900 ${sempit ? 'text-center font-display tabular-nums text-korpri-800' : ''}`} dangerouslySetInnerHTML={html(cell)} />
                   : <td key={i} className="px-4 py-3 text-slate-700" dangerouslySetInnerHTML={html(cell)} />))}
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <div className="my-6 space-y-3 md:hidden">
+      <div className="my-6 divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs md:hidden">
         {rows.map((r, ri) => (
-          <div key={ri} className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
-            {sempit ? (
-              <p className="border-b border-slate-200 bg-slate-50 px-4 py-2 font-display text-sm font-bold text-korpri-800">{`${cols[0] || ''} ${r[0] ?? ''}`}</p>
+          // Kolom "No": ubin nomor di kiri, isinya di sebelahnya (seperti daftar bernomor), supaya
+          // nomornya tidak memakan satu baris sendiri
+          <div key={ri} className={`px-4 py-3.5 ${sempit && kolomNo ? 'flex gap-3' : ''}`}>
+            {sempit && kolomNo ? (
+              <p className={`${ubin} shrink-0`}>
+                <span className="sr-only">{cols[0]} </span>
+                <span dangerouslySetInnerHTML={html(r[0] ?? '')} />
+              </p>
+            ) : sempit ? (
+              <p className="flex items-center gap-2 font-display font-bold text-korpri-900">
+                <span dangerouslySetInnerHTML={html(cols[0] || '')} />
+                <span className={ubin} dangerouslySetInnerHTML={html(r[0] ?? '')} />
+              </p>
             ) : (
-              <p className="border-b border-slate-200 bg-slate-50 px-4 py-2 font-display text-sm font-bold text-korpri-800" dangerouslySetInnerHTML={html(r[0])} />
+              <p className="font-display font-bold leading-snug text-korpri-900" dangerouslySetInnerHTML={html(r[0])} />
             )}
-            <dl className="space-y-3 p-4">
+            <dl className={sempit && kolomNo ? 'min-w-0 flex-1 space-y-2.5 pt-1' : 'mt-2 space-y-2.5'}>
               {r.slice(1).map((cell, i) => (
                 <div key={i}>
-                  <dt className="font-display text-xs font-bold uppercase tracking-wide text-emas-800" dangerouslySetInnerHTML={html(cols[i + 1] || '')} />
-                  <dd className="mt-0.5 leading-relaxed text-slate-900" dangerouslySetInnerHTML={html(cell)} />
+                  <dt className="text-xs font-semibold text-slate-600" dangerouslySetInnerHTML={html(cols[i + 1] || '')} />
+                  <dd className="mt-0.5 leading-relaxed text-slate-800" dangerouslySetInnerHTML={html(cell)} />
                 </div>
               ))}
             </dl>
