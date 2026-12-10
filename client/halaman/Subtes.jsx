@@ -8,14 +8,13 @@ import { Ikon } from '../komponen/Ikon.jsx';
 import { Header, Footer, Pita, LewatiKonten } from '../komponen/Bingkai.jsx';
 import { Toc } from '../komponen/Toc.jsx';
 import { Dialog, useDialog } from '../komponen/Dialog.jsx';
-import { KisiSubtes, IsiPoin, StatusPoin, GRID_POIN } from '../komponen/KisiDialog.jsx';
-import { SegeraHadir, Rangkai, CentangDibaca } from '../komponen/Label.jsx';
+import { KisiSubtes, IsiPoin, StatusPoin, PanelPoin, KartuBab, GRID_POIN } from '../komponen/KisiDialog.jsx';
+import { SegeraHadir, Rangkai } from '../komponen/Label.jsx';
 import { useDibaca } from '../lib/dibaca.js';
 import { useAwal } from '../data.js';
 import { useJudul, SITUS } from '../lib/halaman.js';
 import { bacaSesi, tulisSesi, bacaTerakhir } from '../lib/penyimpanan.js';
-import { html } from '../lib/teks.js';
-import { url, aksen, adaIsi, jumlahSoal, strukturKisi, statsMateri, bagianJumlah, namaPoin, kelompokkanPoin } from '../../shared/materi.js';
+import { url, aksen, adaIsi, strukturKisi, statsMateri, bagianJumlah, namaPoin, kelompokkanPoin } from '../../shared/materi.js';
 import { rentangDurasi } from '../../shared/latihan.js';
 
 const KUNCI_TOC = 'cpns2026.toc'; // { buka: {idBab | "poin:<id>": bool}, gulir: {sidebar|drawer: {atas}} }
@@ -407,88 +406,6 @@ export function Ringkasan() {
   ];
   const semuaBuka = bisaBuka.length > 0 && bisaBuka.every((k) => buka.has(k));
 
-  // Baris subbab di dalam kartu putih bab (lihat blokBab). Subbab di dalam bab (poin berisi beberapa
-  // bab, mis. Empat Konsensus → Pancasila): menjorok sejajar judul bab, dengan garis cabang dari ubin
-  // bab, supaya jelas mana judul bab dan mana isinya. Subbab yang belum berisi bukan tautan: tidak ada
-  // halaman kosong untuk dibuka. Ringkas: subjudul satu baris (terpotong …), tinggi baris 48px.
-  const barisSub = (b, s, cabang = null) => {
-    const isi = adaIsi(s);
-    const nSoal = jumlahSoal(s);
-    const teks = (
-      <div className="min-w-0 flex-1">
-        <p className={`text-sm leading-snug ${cabang ? 'font-medium' : 'font-semibold'} ${isi ? 'text-slate-900' : 'text-slate-600'}`}>{s.judul}</p>
-        {s.subjudul && <p className="truncate text-sm leading-snug text-slate-600">{s.subjudul}</p>}
-      </div>
-    );
-    // Garis cabang: tegak di tengah ubin bab (24px dari tepi kartu), dengan cabang mendatar ke tiap
-    // baris; baris terakhir hanya setengah tinggi (└). Pemisah antarbaris mulai dari kolom teks.
-    const garis = cabang && (
-      <>
-        <span className={`absolute left-6 top-0 w-px bg-slate-300 ${cabang.akhir ? 'h-1/2' : 'bottom-0'}`} aria-hidden="true" />
-        <span className="absolute left-6 top-1/2 h-px w-3 bg-slate-300" aria-hidden="true" />
-      </>
-    );
-    const tata = cabang
-      ? `relative flex min-h-12 items-center gap-3 py-1.5 pl-11 pr-3 ${cabang.awal ? '' : 'after:absolute after:left-11 after:right-0 after:top-0 after:h-px after:bg-slate-200'}`
-      : 'flex min-h-12 items-center gap-3 px-3 py-1.5';
-    if (!isi) {
-      return (
-        <li key={s.id} className={tata}>
-          {garis}
-          {teks}
-          <SegeraHadir />
-        </li>
-      );
-    }
-    return (
-      <li key={s.id}>
-        <Link to={url.subbab(subtes.id, b.id, s.id)} className={`${tata} transition hover:bg-korpri-50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-korpri-400`}>
-          {garis}
-          {teks}
-          {nSoal > 0 && <span className="shrink-0 text-sm tabular-nums text-slate-600">{nSoal} soal</span>}
-          {dibaca.ada(b.id, s.id) && <CentangDibaca className="h-5 w-5" />}
-          <Ikon n="chevron" className="h-4 w-4 shrink-0 text-slate-500" />
-        </Link>
-      </li>
-    );
-  };
-
-  // Satu bab di dalam panel poin: kartu putih di atas latar panel yang abu-abu, supaya daftar subbab
-  // (yang bisa diklik) jelas terpisah dari keterangan poin. Poin tunggal: judul poin sudah menjadi
-  // judul materinya, jadi kartunya langsung berisi subbab. Poin berisi beberapa bab: satu kartu per bab,
-  // judul bab sebagai kepala kartu (ubin buku, huruf tebal, jumlah subbab, garis bawah) dan
-  // subbabnya bercabang di bawahnya.
-  const blokBab = (b, tunggal, idJudulPoin) => {
-    const subs = b.subbab || [];
-    return (
-      <section key={b.id} id={`bab-${b.id}`} className="kartu-sorot scroll-mt-24 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-xs" aria-labelledby={tunggal ? idJudulPoin : `judul-bab-${b.id}`}>
-        {!tunggal && (
-          <div className="relative border-b border-slate-200 px-3 py-2">
-            {/* Sambungan garis cabang dari bawah ubin bab ke subbab pertama */}
-            {subs.length > 0 && <span className="absolute bottom-0 left-6 top-8 w-px bg-slate-300" aria-hidden="true" />}
-            <div className="flex items-start gap-2">
-              <span className="relative grid h-6 w-6 shrink-0 place-items-center rounded-md bg-korpri-100 text-korpri-700 ring-1 ring-inset ring-korpri-200" aria-hidden="true">
-                <Ikon n="buku" className="h-3.5 w-3.5" />
-              </span>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-start justify-between gap-3">
-                  <h4 id={`judul-bab-${b.id}`} className="font-display text-sm font-extrabold leading-6 text-korpri-900">{b.judul}</h4>
-                  <span className={`shrink-0 pt-0.5 text-xs tabular-nums ${subs.length && dibaca.jumlah(b) === subs.length ? 'font-semibold text-green-700' : 'text-slate-600'}`}>
-                    {dibaca.jumlah(b) ? <>{dibaca.jumlah(b)}/{subs.length}<span className="sr-only"> subbab</span> dibaca</> : `${subs.length} subbab`}
-                  </span>
-                </div>
-                {b.deskripsi && <p className="line-clamp-2 text-sm leading-snug text-slate-700 sm:line-clamp-none" dangerouslySetInnerHTML={html(b.deskripsi)} />}
-              </div>
-            </div>
-          </div>
-        )}
-        <ul role="list" className={tunggal ? 'divide-y divide-slate-200' : 'pb-1'}>
-          {subs.map((s, i) => barisSub(b, s, tunggal ? null : { awal: i === 0, akhir: i === subs.length - 1 }))}
-        </ul>
-      </section>
-    );
-  };
-
   /**
    * Baris satu poin kisi-kisi di dalam kartu daftar poin (semua poin satu kartu, dipisah garis, supaya
    * hemat tempat). Isi barisnya sama dengan modal kisi-kisi (IsiPoin): ubin nomor, nama, jumlah materi,
@@ -519,10 +436,7 @@ export function Ringkasan() {
       );
     }
 
-    // Panel (latar abu-abu): keterangan poin, yaitu deskripsi materi (poin tunggal & materi khusus) dan
-    // bentuk soal, menjorok sejajar nama poin; lalu kartu putih daftar subbab yang mulai sejajar ubin
-    // nomor (lebih lebar), jadi keterangan dan subbab tidak sejajar dan tidak tertukar. Sama di semua
-    // lebar layar.
+    // Panel yang dibuka sama dengan modal kisi-kisi (PanelPoin + KartuBab di KisiDialog.jsx)
     const deskripsi = tunggal ? daftarBab[0]?.bab.deskripsi : '';
     return (
       <section key={kunci} id={`poin-${kunci}`} className="kartu-sorot scroll-mt-24" aria-labelledby={idJudul}>
@@ -537,19 +451,21 @@ export function Ringkasan() {
           >
             <IsiPoin {...isiBaris} status={<StatusPoin daftarBab={daftarBab} tunggal={tunggal} />} panah />
           </summary>
-          <div className="space-y-2 border-t border-slate-200 bg-slate-100 px-4 pb-3 pt-2.5">
-            {(deskripsi || bentuk) && (
-              <div className="space-y-1 pl-10 text-sm leading-snug">
-                {deskripsi && <p className="line-clamp-2 text-slate-700 sm:line-clamp-none" dangerouslySetInnerHTML={html(deskripsi)} />}
-                {bentuk && (
-                  <p className="text-slate-600">
-                    <span className="font-semibold text-slate-700">Bentuk soal:</span> {bentuk}
-                  </p>
-                )}
-              </div>
-            )}
-            {daftarBab.map((e) => blokBab(e.bab, tunggal, idJudul))}
-          </div>
+          <PanelPoin deskripsi={deskripsi} bentuk={bentuk} pad="px-4">
+            {daftarBab.map(({ bab: b }) => (
+              <KartuBab
+                key={b.id}
+                id={`bab-${b.id}`}
+                className="kartu-sorot scroll-mt-24"
+                aria-labelledby={tunggal ? idJudul : `judul-bab-${b.id}`}
+                idJudul={tunggal ? undefined : `judul-bab-${b.id}`}
+                subtesId={subtes.id}
+                bab={b}
+                tunggal={tunggal}
+                dibaca={dibaca}
+              />
+            ))}
+          </PanelPoin>
         </details>
       </section>
     );

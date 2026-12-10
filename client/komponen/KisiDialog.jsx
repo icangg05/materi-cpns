@@ -4,7 +4,9 @@ import { Link, useLocation } from 'react-router';
 import { Ikon } from './Ikon.jsx';
 import { Dialog, useDialog } from './Dialog.jsx';
 import { useAwal } from '../data.js';
-import { SegeraHadir, Rangkai } from './Label.jsx';
+import { SegeraHadir, Rangkai, CentangDibaca } from './Label.jsx';
+import { useDibaca } from '../lib/dibaca.js';
+import { html } from '../lib/teks.js';
 import { url, aksen, totalSoal, strukturKisi, statsMateri, adaIsi, jumlahSoal, bagianJumlah, namaPoin, kelompokkanPoin } from '../../shared/materi.js';
 
 /** Buka modal kisi-kisi: bukaKisi(idSubtes, {topik}) — `topik` = poin yang langsung dibuka dan digulir ke sana. */
@@ -78,6 +80,131 @@ export function StatusPoin({ daftarBab, tunggal }) {
 }
 
 /**
+ * Panel poin kisi-kisi yang dibuka (ringkasan subtes & modal kisi-kisi): latar abu-abu, keterangan poin
+ * (deskripsi materi, bentuk soal) menjorok sejajar nama poin, lalu kartu putih bab/subbab (KartuBab)
+ * yang mulai sejajar ubin nomor. Keterangan dan subbab jadi tidak sejajar dan tidak tertukar.
+ * @param {object} p
+ * @param {string} [p.pad]       padding mendatar, sama dengan baris poinnya (ubin nomor 28px + jarak 12px)
+ */
+export function PanelPoin({ deskripsi = '', bentuk = '', pad = 'px-3 sm:px-4', children }) {
+  return (
+    <div className={`space-y-2 border-t border-slate-200 bg-slate-100 pb-3 pt-2.5 ${pad}`}>
+      {(deskripsi || bentuk) && (
+        <div className="space-y-1 pl-10 text-sm leading-snug">
+          {deskripsi && <p className="line-clamp-2 text-slate-700 sm:line-clamp-none" dangerouslySetInnerHTML={html(deskripsi)} />}
+          {bentuk && (
+            <p className="text-slate-600">
+              <span className="font-semibold text-slate-700">Bentuk soal:</span> {bentuk}
+            </p>
+          )}
+        </div>
+      )}
+      {children}
+    </div>
+  );
+}
+
+/**
+ * Satu subbab di kartu bab. Subbab di dalam bab (cabang): menjorok sejajar judul bab dengan garis
+ * cabang dari ubin bab (tegak 24px dari tepi kartu; baris terakhir setengah tinggi: └). Subbab yang
+ * belum berisi bukan tautan: tidak ada halaman kosong untuk dibuka. Subbab yang sedang dibaca (modal
+ * kisi-kisi): latar biru muda dan garis biru di kiri.
+ */
+function BarisSubbab({ subtesId, bab, s, cabang = null, dibaca, aktif = '' }) {
+  const on = aktif === `${bab.id}/${s.id}`;
+  const isi = adaIsi(s);
+  const n = jumlahSoal(s);
+  const teks = (
+    <span className="min-w-0 flex-1">
+      <span className={`block text-sm leading-snug ${cabang ? 'font-medium' : 'font-semibold'} ${on ? 'text-korpri-800' : isi ? 'text-slate-900' : 'text-slate-600'}`}>
+        {s.judul}
+        {on && <span className="sr-only"> (sedang dibaca)</span>}
+      </span>
+      {s.subjudul && <span className="block truncate text-sm leading-snug text-slate-600">{s.subjudul}</span>}
+    </span>
+  );
+  const garis = cabang && (
+    <>
+      <span className={`absolute left-6 top-0 w-px bg-slate-300 ${cabang.akhir ? 'h-1/2' : 'bottom-0'}`} aria-hidden="true" />
+      <span className="absolute left-6 top-1/2 h-px w-3 bg-slate-300" aria-hidden="true" />
+    </>
+  );
+  const tata = `relative flex min-h-12 items-center gap-3 py-1.5 pr-3 ${cabang ? 'pl-11' : 'pl-3'} ${cabang && !cabang.awal ? 'after:absolute after:left-11 after:right-0 after:top-0 after:h-px after:bg-slate-200' : ''} ${on ? 'bg-korpri-50 before:absolute before:inset-y-0 before:left-0 before:w-1 before:bg-korpri-600' : ''}`;
+  if (!isi && !on) {
+    return (
+      <li className={tata}>
+        {garis}
+        {teks}
+        <SegeraHadir />
+      </li>
+    );
+  }
+  return (
+    <li>
+      <Link to={url.subbab(subtesId, bab.id, s.id)} aria-current={on ? 'page' : undefined} className={`${tata} transition hover:bg-korpri-50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-korpri-400`}>
+        {garis}
+        {teks}
+        {!isi ? <SegeraHadir /> : n > 0 && <span className="shrink-0 text-sm tabular-nums text-slate-600">{n} soal</span>}
+        {dibaca?.ada(bab.id, s.id) && <CentangDibaca className="h-5 w-5" />}
+        <Ikon n="chevron" className="h-4 w-4 shrink-0 text-slate-500" />
+      </Link>
+    </li>
+  );
+}
+
+/**
+ * Kartu putih satu bab di panel poin (ringkasan subtes & modal kisi-kisi). Poin tunggal: judul poin
+ * sudah menjadi judul materinya, jadi kartunya langsung berisi subbab. Poin berisi beberapa bab: satu
+ * kartu per bab, judul bab sebagai kepala kartu (ubin buku, huruf tebal, jumlah subbab/dibaca,
+ * deskripsi) dan subbabnya bercabang di bawahnya. Atribut lain (id, aria-labelledby, kelas sorot)
+ * diteruskan ke <section>.
+ * @param {object} p
+ * @param {string} [p.idJudul]     id judul bab (hanya di ringkasan: modal selalu ada di halaman, id ganda)
+ * @param {boolean} [p.tautanJudul] judul bab menjadi tautan ke bagian bab di ringkasan (modal)
+ */
+export function KartuBab({ subtesId, bab, tunggal, dibaca, aktif = '', idJudul, JudulBab = 'h4', tautanJudul = false, className = '', ...attr }) {
+  const subs = bab.subbab || [];
+  const nDibaca = dibaca ? dibaca.jumlah(bab) : 0;
+  return (
+    <section className={`overflow-hidden rounded-lg border border-slate-200 bg-white shadow-xs ${className}`} {...attr}>
+      {!tunggal && (
+        <div className="relative border-b border-slate-200 px-3 py-2">
+          {/* Sambungan garis cabang dari bawah ubin bab ke subbab pertama */}
+          {subs.length > 0 && <span className="absolute bottom-0 left-6 top-8 w-px bg-slate-300" aria-hidden="true" />}
+          <div className="flex items-start gap-2">
+            <span className="relative grid h-6 w-6 shrink-0 place-items-center rounded-md bg-korpri-100 text-korpri-700 ring-1 ring-inset ring-korpri-200" aria-hidden="true">
+              <Ikon n="buku" className="h-3.5 w-3.5" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-start justify-between gap-3">
+                <JudulBab id={idJudul} className="font-display text-sm font-extrabold leading-6 text-korpri-900">
+                  {tautanJudul ? (
+                    <Link to={url.bab(subtesId, bab.id)} className="rounded-sm underline-offset-4 hover:underline focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400">
+                      {bab.judul}
+                    </Link>
+                  ) : (
+                    bab.judul
+                  )}
+                </JudulBab>
+                <span className={`shrink-0 pt-0.5 text-xs tabular-nums ${subs.length && nDibaca === subs.length ? 'font-semibold text-green-700' : 'text-slate-600'}`}>
+                  {nDibaca ? <>{nDibaca}/{subs.length}<span className="sr-only"> subbab</span> dibaca</> : `${subs.length} subbab`}
+                </span>
+              </div>
+              {bab.deskripsi && <p className="line-clamp-2 text-sm leading-snug text-slate-700 sm:line-clamp-none" dangerouslySetInnerHTML={html(bab.deskripsi)} />}
+            </div>
+          </div>
+        </div>
+      )}
+      <ul role="list" className={tunggal ? 'divide-y divide-slate-200' : 'pb-1'}>
+        {subs.map((s, i) => (
+          <BarisSubbab key={s.id} subtesId={subtesId} bab={bab} s={s} cabang={tunggal ? null : { awal: i === 0, akhir: i === subs.length - 1 }} dibaca={dibaca} aktif={aktif} />
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/**
  * Kisi-kisi satu subtes sebagai daftar poin bernomor. Poin yang sudah punya materi bisa dibuka
  * untuk melihat daftar isinya: bab (mis. Pancasila di Empat Konsensus) beserta subbab dan jumlah
  * latihan soalnya. Poin tanpa materi tampil sebagai baris biasa. Poin berkelompok (TIU: Verbal,
@@ -107,38 +234,7 @@ export function KisiSubtes({ subtes, materi, aktif = '', bukaTopik = '', sinyal 
     else baru.add(id);
     setBuka(baru);
   };
-
-  const barisSub = (bab, s) => {
-    const on = `${bab.id}/${s.id}` === aktif;
-    const isi = adaIsi(s);
-    const n = jumlahSoal(s);
-    const teks = (
-      <span className="min-w-0 flex-1">
-        <span className={`block text-sm font-medium leading-snug ${on ? 'font-semibold text-korpri-800' : isi ? 'text-slate-900' : 'text-slate-600'}`}>
-          {s.judul}
-          {on && <span className="sr-only"> (sedang dibaca)</span>}
-        </span>
-        {s.subjudul && <span className="block truncate text-sm leading-snug text-slate-600">{s.subjudul}</span>}
-      </span>
-    );
-    // Subbab yang belum berisi bukan tautan: tidak ada halaman kosong untuk dibuka
-    if (!isi && !on) {
-      return (
-        <li key={s.id} className="flex min-h-[48px] items-center gap-2 px-2.5 py-1.5">
-          {teks}
-          <SegeraHadir />
-        </li>
-      );
-    }
-    return (
-      <li key={s.id}>
-        <Link to={url.subbab(subtes.id, bab.id, s.id)} aria-current={on ? 'page' : undefined} className={`flex min-h-[48px] items-center gap-2 rounded-lg px-2.5 py-1.5 transition hover:bg-white focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400 ${on ? 'bg-white ring-1 ring-korpri-200' : ''}`}>
-          {teks}
-          {!isi ? <SegeraHadir /> : n ? <span className="shrink-0 text-sm tabular-nums text-slate-600">{n} soal</span> : null}
-        </Link>
-      </li>
-    );
-  };
+  const dibaca = useDibaca(subtes.id);
 
   const barisPoin = (p) => {
     const nama = namaPoin(p.topik);
@@ -161,30 +257,12 @@ export function KisiSubtes({ subtes, materi, aktif = '', bukaTopik = '', sinyal 
           >
             <IsiPoin no={p.no} nama={nama} jumlah={p.topik.jumlah} status={<StatusPoin daftarBab={p.bab} tunggal={p.tunggal} />} panah />
           </summary>
-          <div className="space-y-2 border-t border-slate-100 bg-slate-50 px-2 py-2 sm:pl-[2.875rem] sm:pr-3">
-            <p className="px-2.5 text-sm leading-snug text-slate-600">
-              <span className="font-semibold text-slate-700">Bentuk soal:</span> {p.topik.bentuk.join('; ')}
-            </p>
-            {p.tunggal ? (
-              // Poin tunggal: subbab langsung di bawah poin, tanpa baris bab yang mengulang nama poin
-              <ul role="list" className="space-y-0.5">{(p.bab[0].bab.subbab || []).map((sb) => barisSub(p.bab[0].bab, sb))}</ul>
-            ) : (
-              p.bab.map(({ bab }) => (
-                // Judul bab sebagai kepala kelompok (ubin buku, huruf tebal, jumlah subbab); subbabnya
-                // bercabang di bawah lewat garis dari tengah ubin (px-2.5 + 12px = 22px)
-                <div key={bab.id}>
-                  <Link to={url.bab(subtes.id, bab.id)} className="flex min-h-[44px] items-center gap-2 rounded-lg px-2.5 py-1 font-display font-extrabold text-korpri-900 underline-offset-4 hover:underline focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400">
-                    <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-korpri-100 text-korpri-700 ring-1 ring-inset ring-korpri-200" aria-hidden="true">
-                      <Ikon n="buku" className="h-3.5 w-3.5" />
-                    </span>
-                    <span className="min-w-0 flex-1">{bab.judul}</span>
-                    <span className="shrink-0 font-sans text-xs font-normal text-slate-600">{(bab.subbab || []).length} subbab</span>
-                  </Link>
-                  <ul role="list" className="mb-1 ml-[1.375rem] space-y-0.5 border-l border-slate-300 pl-2">{(bab.subbab || []).map((sb) => barisSub(bab, sb))}</ul>
-                </div>
-              ))
-            )}
-          </div>
+          {/* Sama dengan panel poin di ringkasan subtes (PanelPoin + KartuBab) */}
+          <PanelPoin deskripsi={p.tunggal ? p.bab[0].bab.deskripsi : ''} bentuk={p.topik.bentuk.join('; ')}>
+            {p.bab.map(({ bab }) => (
+              <KartuBab key={bab.id} subtesId={subtes.id} bab={bab} tunggal={p.tunggal} dibaca={dibaca} aktif={aktif} JudulBab="p" tautanJudul />
+            ))}
+          </PanelPoin>
         </details>
       </li>
     );
