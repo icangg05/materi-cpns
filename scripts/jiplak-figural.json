@@ -29,5 +29,24 @@
     {"nama": "soal-analogi-38", "t": 8233, "crop": [182, 132, 692, 322], "kisi": true},
     {"nama": "soal-analogi-39", "t": 8947, "crop": [175, 185, 700, 320]},
     {"nama": "soal-analogi-40", "t": 9027, "crop": [178, 150, 715, 335]}
+  ],
+  "pdf": [
+    {
+      "keterangan": "AMAZING FIGURAL 2027 PART 1 (TUGAS), Al Faiz; dari pengguna 2026-12-10",
+      "berkas": "materi/sumber/figural-tugas.pdf",
+      "bersandi": true,
+      "soal": [
+        {"nama": "soal-tugas-01", "gambar": 3},
+        {"nama": "soal-tugas-02", "gambar": 4},
+        {"nama": "soal-tugas-03", "gambar": 2},
+        {"nama": "soal-tugas-04", "gambar": 8},
+        {"nama": "soal-tugas-05", "gambar": 7},
+        {"nama": "soal-tugas-06", "gambar": 9},
+        {"nama": "soal-tugas-07", "gambar": 12},
+        {"nama": "soal-tugas-08", "gambar": 13},
+        {"nama": "soal-tugas-09", "gambar": 14},
+        {"nama": "soal-tugas-10", "gambar": 17}
+      ]
+    }
   ]
 }

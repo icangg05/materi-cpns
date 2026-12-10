@@ -163,13 +163,13 @@ views/                   Template Eta: layout, spa (kerangka SPA), masuk, offlin
 src/css/app.css          Sumber Tailwind v4 (tema, warna, font, gaya kustom)
 public/                  File statis: assets/ (css hasil build, js, fonts, img), favicon, manifest, robots.txt
 api/index.js             Pintu masuk fungsi Vercel (meng-export app Express)
-scripts/                 atur-sandi.js (mengelola pengguna), siapkan-db.js (membuat tabel), gambar-figural.js (ilustrasi SVG figural TIU), jiplak-figural.py + .json (gambar soal figural TIU dari bingkai video)
+scripts/                 atur-sandi.js (mengelola pengguna), siapkan-db.js (membuat tabel), gambar-figural.js (ilustrasi SVG figural TIU), jiplak-figural.py + .json (gambar soal figural TIU dari bingkai video atau PDF)
 materi/
 ├── kisi-kisi.json       Daftar subtes & topik kisi-kisi
 ├── jadwal.json          Jadwal seleksi CPNS (modal + hitung mundur SKD di beranda)
 ├── twk.json, tiu.json, tkp.json   Materi per subtes: bab → subbab → konten + soal
 ├── latihan/             Latihan berwaktu: satu file per latihan, <subtes>-<nomor>.json
-├── gambar/              Gambar yang dipakai di materi (figural/: ilustrasi SVG dari scripts/gambar-figural.js, soal-*.svg jiplakan video dari scripts/jiplak-figural.py)
+├── gambar/              Gambar yang dipakai di materi (figural/: ilustrasi SVG dari scripts/gambar-figural.js, soal-*.svg jiplakan video/PDF dari scripts/jiplak-figural.py)
 └── sumber/              File sumber asli (PDF), tidak ikut di-deploy
 ```
 
@@ -223,7 +223,10 @@ Tipe blok lain: `quote`, `image` (`src`, `alt`, `caption`, `width`, `height`), `
 **Pengecualian: gambar figural TIU berupa SVG** di `materi/gambar/figural/`, supaya garisnya tetap tajam saat diperbesar di HP. Ada dua jenis:
 
 - **Ilustrasi materi** digambar oleh `node scripts/gambar-figural.js` dari data di skrip itu. Ubah datanya lalu jalankan lagi; skrip mencetak `lebar×tinggi` tiap file untuk `width`/`height` di `materi/tiu.json`.
-- **Gambar soal latihan** (`soal-serial-NN.svg`, `soal-analogi-NN.svg`; NN = nomor soal di video) adalah jiplakan bingkai video kelas. `scripts/jiplak-figural.py` mengambil bingkai pada detik dan potongan yang dicatat di `scripts/jiplak-figural.json`, membuang coretan berwarna pengajar, lalu menjiplaknya dengan potrace. Cara menjalankan dan paket Python yang dibutuhkan ada di kepala skrip. Untuk soal baru dari video, tambahkan entrinya ke JSON itu dan periksa hasilnya; `width`/`height` ada di atribut `<svg>` file hasilnya.
+- **Gambar soal latihan** adalah jiplakan sumbernya, dibuat oleh `scripts/jiplak-figural.py` dari daftar di `scripts/jiplak-figural.json`. Skrip itu membuang coretan berwarna pengajar lalu menjiplak gambarnya dengan potrace. Cara menjalankan dan paket Python yang dibutuhkan ada di kepala skrip.
+  - `soal-serial-NN.svg` dan `soal-analogi-NN.svg` (NN = nomor soal di video) berasal dari bingkai video kelas, menurut detik dan potongan di JSON.
+  - `soal-tugas-NN.svg` (NN = nomor soal di lembar tugas) berasal dari gambar di PDF tugas kelas (`materi/sumber/figural-tugas.pdf`). PDF ini hanya disimpan lokal dan bersandi; skrip menanyakan sandinya saat dijalankan dengan `--pdf`.
+  - Untuk soal baru, tambahkan entrinya ke JSON lalu periksa hasilnya. `width`/`height` ada di atribut `<svg>` file hasilnya.
 
 Gambar soal memuat deret soal dan opsi A–E sekaligus, seperti di CAT, sehingga teks opsinya cukup "Gambar A" sampai "Gambar E". Isi `alt` dengan uraian lengkap gambar (isi tiap kotak dan tiap opsi), karena alt itulah yang ikut tersalin lewat **Salin materi**. Gambar materi selalu dibentangkan selebar kolom teks, jadi gambar yang isinya sempit tetap digambar di kanvas 576 px dengan isi di tengah supaya tidak membesar berlebihan di layar lebar.
 

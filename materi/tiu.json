@@ -188,6 +188,53 @@
                   "text": "Soal nomor 26 di video referensi, dibahas mulai menit 01.14.25."
                 }
               ]
+            },
+            {
+              "id": "tiu-tugas-07",
+              "pertanyaan": [
+                {
+                  "type": "paragraph",
+                  "text": "Gambar (1) berhubungan dengan gambar (2). Hubungan yang sama berlaku antara gambar (3) dan (4). Gambar manakah yang tepat untuk mengisi tanda tanya?"
+                },
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/soal-tugas-07.svg",
+                  "width": 1091,
+                  "height": 541,
+                  "alt": "Tiap gambar berupa bentuk hitam dengan beberapa bagian putih. (1) bulat telur hitam dengan bagian putih di kiri atas, kanan, dan bawah; (2) bulat telur yang sama dengan bagian putih di atas, kiri bawah, dan kanan bawah; (3) bulan sabit hitam yang lekukannya menghadap ke kanan, ujung tanduk atasnya putih, dan ada elips putih di bagian bawah; (4) tanda tanya. Opsi berupa bulan sabit kecil: A lekukan menghadap ke bawah, ujung putih di kanan; B lekukan menghadap ke kiri, ujung putih di bawah, tanpa elips putih; C lekukan menghadap ke kiri, ujung putih di bawah, elips putih di atas; D lekukan menghadap ke bawah, beberapa bagian putih di kiri; E lekukan menghadap ke kiri, elips putih di atas, tanpa ujung putih."
+                }
+              ],
+              "opsi": { "A": "Gambar A", "B": "Gambar B", "C": "Gambar C", "D": "Gambar D", "E": "Gambar E" },
+              "jawaban": "C",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Dari (1) ke (2) gambar **diputar 180°** (setengah putaran). Cek bagian putihnya: yang di bawah pindah ke atas, yang di kiri atas pindah ke kanan bawah."
+                },
+                { "type": "paragraph", "text": "Putar bulan sabit (3) setengah putaran juga:" },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Lekukan",
+                      "text": "Yang tadinya menghadap kanan jadi **menghadap kiri**. A dan D gugur karena lekukannya menghadap ke bawah (baru diputar seperempat putaran)."
+                    },
+                    {
+                      "label": "Ujung putih",
+                      "text": "Di atas pindah ke **bawah**. E gugur karena tidak punya ujung putih."
+                    },
+                    {
+                      "label": "Elips putih",
+                      "text": "Di bawah pindah ke **atas**. B gugur karena tidak punya elips putih."
+                    }
+                  ]
+                },
+                { "type": "paragraph", "text": "Yang tersisa **C**." },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 7 di lembar tugas kelas *Amazing Figural 2027 Part 1* (Al Faiz)."
+                }
+              ]
             }
           ]
         },
@@ -556,6 +603,121 @@
                 {
                   "type": "paragraph",
                   "text": "Soal nomor 40 di video referensi, dibahas mulai menit 02.30.20."
+                }
+              ]
+            },
+            {
+              "id": "tiu-tugas-08",
+              "pertanyaan": [
+                {
+                  "type": "paragraph",
+                  "text": "Gambar (1) berhubungan dengan gambar (2). Hubungan yang sama berlaku antara gambar (3) dan (4). Gambar manakah yang tepat untuk mengisi tanda tanya?"
+                },
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/soal-tugas-08.svg",
+                  "width": 1044,
+                  "height": 558,
+                  "alt": "Tiap kotak berisi lima simbol: di kiri atas, kanan atas, tengah, kiri bawah, dan kanan bawah. (1) panah ke atas; huruf ⊥ (palang di bawah); panah setengah ke bawah dengan kait di kanan; huruf S dengan bulatan di ujung kanan atas; lengkung seperti kurung buka dengan bulatan di ujung bawah. (2) panah ke bawah; ⊢ (palang di kiri); panah setengah ke kanan dengan kait di atas; S rebah dengan bulatan di ujung kanan bawah; lengkung yang sama dengan bulatan di ujung atas. (3) cabang seperti huruf Y terbalik; huruf T; panah setengah ke bawah dengan kait di kiri; S rebah dengan bulatan di ujung kiri bawah; bingkai berbentuk ⊏ dengan garis miring dari ujung kanan atas ke arah dalam. (4) tanda tanya. Semua opsi punya huruf Y di kiri atas dan ⊣ (palang di kanan) di kanan atas. Tengah, kiri bawah, dan kanan bawahnya: A panah setengah ke kanan dengan kait di atas, bentuk angka 2 dengan bulatan di kiri atas, bingkai seperti gambar (3); B panah setengah ke kanan dengan kait di bawah, bentuk angka 2 dengan bulatan di kiri atas, bingkai ⊏ dengan garis miring di ujung kanan bawah yang mengarah ke kiri bawah; C seperti B, tetapi bingkainya ⊐ (terbuka ke kiri) dengan garis miring dari ujung kiri atas; D panah setengah ke kiri, bentuk angka 2 dengan bulatan di kiri atas, bingkai ⊏ dengan garis miring dari ujung kanan bawah ke arah dalam; E tanpa panah di tengah, huruf S dengan bulatan di kiri bawah, bingkai seperti D."
+                }
+              ],
+              "opsi": { "A": "Gambar A", "B": "Gambar B", "C": "Gambar C", "D": "Gambar D", "E": "Gambar E" },
+              "jawaban": "B",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Kelima simbol berubah sendiri-sendiri. Bandingkan simbol di **posisi yang sama** dari (1) ke (2), lalu terapkan ke (3):"
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Kiri atas",
+                      "text": "Panah ke atas dibalik jadi ke bawah. Y terbalik di (3) dibalik jadi **Y**. Semua opsi sama."
+                    },
+                    {
+                      "label": "Kanan atas",
+                      "text": "⊥ diputar 90° searah jarum jam jadi ⊢. Huruf T diputar sama jadi **⊣**. Semua opsi sama."
+                    },
+                    {
+                      "label": "Kiri bawah",
+                      "text": "S direbahkan dan bulatannya pindah dari kanan atas ke kanan bawah (putar 90° searah jarum jam). S rebah di (3) diputar sama: berdiri dengan **bulatan di kiri atas**. E gugur."
+                    },
+                    {
+                      "label": "Tengah",
+                      "text": "Panah setengah diputar 90° **berlawanan** arah jarum jam: menunjuk bawah jadi menunjuk kanan. Kaitnya ikut berputar: di (3) kaitnya di kiri, jadi setelah diputar **kaitnya di bawah**. A gugur (kaitnya di atas) dan D gugur (menunjuk kiri). Tinggal B dan C."
+                    },
+                    {
+                      "label": "Kanan bawah",
+                      "text": "Lengkungnya **tidak berubah**, hanya bulatannya pindah dari ujung bawah ke ujung atas. Di (3), bingkai ⊏ tetap terbuka ke kanan, dan hanya garis miringnya yang pindah dari ujung atas ke **ujung bawah**. Itu **B**. Di C bingkainya ikut dicerminkan (terbuka ke kiri)."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 8 di lembar tugas kelas *Amazing Figural 2027 Part 1* (Al Faiz)."
+                }
+              ]
+            },
+            {
+              "id": "tiu-tugas-09",
+              "pertanyaan": [
+                {
+                  "type": "paragraph",
+                  "text": "Gambar (1) berhubungan dengan gambar (2). Hubungan yang sama berlaku antara gambar (3) dan (4). Gambar manakah yang tepat untuk mengisi tanda tanya?"
+                },
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/soal-tugas-09.svg",
+                  "width": 1086,
+                  "height": 580,
+                  "alt": "(1) segitiga besar di kiri dan huruf S kecil di kanan; (2) segitiga kecil yang puncaknya menghadap kiri di atas dan bentuk S besar yang rebah di bawah; (3) garis tegak besar dengan cabang lengkung di atas dan mata panah ke bawah, di sebelah kanannya angka 1 kecil; (4) tanda tanya. Opsi: A di atas panah kecil ke kanan dengan cabang di kiri, di bawah garis mendatar besar dengan garis miring yang naik dari ujung kiri; B seperti A tetapi letaknya tertukar: bentuk besar di atas, panah kecil di bawah; C di atas panah kecil ke kiri dengan cabang di kanan, di bawah sama seperti A; D di atas sama seperti A, di bawah garis mendatar dengan garis miring yang turun dari ujung kiri; E di atas garis kecil dengan cabang di kedua ujung, di bawah sama seperti D."
+                }
+              ],
+              "opsi": { "A": "Gambar A", "B": "Gambar B", "C": "Gambar C", "D": "Gambar D", "E": "Gambar E" },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Dari (1) ke (2) ada dua perubahan:" },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Ukuran bertukar",
+                      "text": "Yang besar jadi kecil dan pindah ke **atas**, yang kecil jadi besar di **bawah**."
+                    },
+                    {
+                      "label": "Arah",
+                      "text": "Kedua bentuk **diputar 90° berlawanan arah jarum jam, lalu dibalik atas–bawah**. Puncak segitiga yang tadinya di atas jadi di kiri."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Kenapa ada \"dibalik\"? Lihat S. Kalau hanya diputar, lengkung kiri S rebah melengkung ke bawah. Di (2) lengkung kirinya justru melengkung ke **atas**, tanda bahwa bentuknya juga dibalik."
+                },
+                { "type": "paragraph", "text": "Terapkan ke (3):" },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Panah besar → kecil di atas",
+                      "text": "Ujung atasnya (cabang) pindah ke **kiri**, mata panah menunjuk **kanan**. C gugur (panahnya ke kiri) dan E gugur (tidak ada mata panah)."
+                    },
+                    {
+                      "label": "Angka 1 kecil → besar di bawah",
+                      "text": "Badannya rebah jadi garis mendatar, dan garis miring di puncak angka 1 menjadi garis yang **naik** dari ujung kiri (seperti ∠). D gugur karena garis miringnya turun (hanya diputar, belum dibalik)."
+                    },
+                    { "label": "Letak", "text": "B gugur karena yang besar malah di atas." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Jawabannya **A**." },
+                {
+                  "type": "paragraph",
+                  "text": "Catatan: lembar jawaban kelas menandai **C**. Di C cabangnya di kanan dan panahnya menunjuk kiri, artinya bagian atas bentuk berputar ke kanan. Padahal puncak segitiga dari (1) ke (2) berputar ke kiri. Karena itu kunci di sini **A**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 9 di lembar tugas kelas *Amazing Figural 2027 Part 1* (Al Faiz)."
                 }
               ]
             }
@@ -959,6 +1121,62 @@
                   "text": "Soal nomor 38 di video referensi, dibahas mulai menit 02.18.25."
                 }
               ]
+            },
+            {
+              "id": "tiu-tugas-10",
+              "pertanyaan": [
+                {
+                  "type": "paragraph",
+                  "text": "Gambar (1) berhubungan dengan gambar (2). Hubungan yang sama berlaku antara gambar (3) dan (4). Gambar manakah yang tepat untuk mengisi tanda tanya?"
+                },
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/soal-tugas-10.svg",
+                  "width": 1134,
+                  "height": 606,
+                  "alt": "Tiap gambar berupa persegi yang dibagi empat petak bergaris: garis mendatar, garis miring, pola siku (garis berbentuk huruf L bertumpuk), dan garis tegak. (1) kiri atas mendatar, kanan atas miring (/), kiri bawah siku, kanan bawah tegak; (2) kiri atas siku, kanan atas mendatar, kiri bawah tegak, kanan bawah miring (\\); (3) kiri atas mendatar, kanan atas siku, kiri bawah miring (/), kanan bawah tegak; (4) tanda tanya. Opsi (kiri atas, kanan atas, kiri bawah, kanan bawah): A miring (\\), tegak, mendatar, siku; B siku, mendatar, tegak, miring (\\); C mendatar, siku, miring (\\), tegak; D miring (\\), mendatar, tegak, siku; E miring (\\), tegak, mendatar, siku."
+                }
+              ],
+              "opsi": { "A": "Gambar A", "B": "Gambar B", "C": "Gambar C", "D": "Gambar D", "E": "Gambar E" },
+              "jawaban": "D",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Beri nama tiap petak menurut polanya: **mendatar, miring, siku, tegak**. Dari (1) ke (2):"
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Pindah",
+                      "text": "Keempat petak **berpindah satu langkah searah jarum jam**: kiri atas → kanan atas → kanan bawah → kiri bawah → kiri atas."
+                    },
+                    {
+                      "label": "Diputar",
+                      "text": "Petak miring dan petak siku juga ikut diputar 90°, sehingga garis miring \"/\" berubah menjadi \"\\\"."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Terapkan ke (3): mendatar pindah ke **kanan atas**, siku ke **kanan bawah**, tegak ke **kiri bawah**, dan miring ke **kiri atas** sambil berubah menjadi \"\\\". Itu **D**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Opsi A dan E", "text": "Petak mendatar dan tegak tertukar." },
+                    { "label": "Opsi B", "text": "Sama dengan gambar (2)." },
+                    {
+                      "label": "Opsi C",
+                      "text": "Petaknya belum dipindah; hanya garis miringnya yang dibalik."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 10 di lembar tugas kelas *Amazing Figural 2027 Part 1* (Al Faiz)."
+                }
+              ]
             }
           ]
         }
@@ -1104,6 +1322,44 @@
               ]
             },
             { "type": "paragraph", "text": "Pembahasan di video referensi: menit 09.00–15.00." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-tugas-04",
+              "pertanyaan": [
+                {
+                  "type": "paragraph",
+                  "text": "Gambar manakah yang tepat untuk mengisi tanda tanya pada deret berikut?"
+                },
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/soal-tugas-04.svg",
+                  "width": 1036,
+                  "height": 500,
+                  "alt": "Tiap kotak berisi kartu domino dengan bagian atas dan bawah. (1) atas satu bulatan besar, bawah enam titik; (2) atas empat titik, bawah tiga titik; (3) atas dua titik, bawah lima titik; (4) tanda tanya. Opsi (atas, bawah): A empat dan empat titik; B satu bulatan besar dan lima titik; C enam titik dan satu bulatan besar; D tiga dan lima titik; E enam dan dua titik."
+                }
+              ],
+              "opsi": { "A": "Gambar A", "B": "Gambar B", "C": "Gambar C", "D": "Gambar D", "E": "Gambar E" },
+              "jawaban": "C",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Letak titiknya tidak berpola, jadi coba **hitung**. Jumlah titik atas + bawah tiap kartu: 1 + 6 = 7, 4 + 3 = 7, 2 + 5 = 7. Jumlahnya **selalu 7**, seperti dua sisi dadu yang berseberangan."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Hitung opsinya: A 4 + 4 = 8, B 1 + 5 = 6, **C 6 + 1 = 7**, D 3 + 5 = 8, E 6 + 2 = 8. Jawabannya **C**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Kalau gambar tampak acak, cek hal yang tetap: jumlah, selisih, atau total keseluruhan."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 4 di lembar tugas kelas *Amazing Figural 2027 Part 1* (Al Faiz)."
+                }
+              ]
+            }
           ]
         },
         {
@@ -1288,6 +1544,89 @@
                 },
                 { "type": "paragraph", "text": "Soal nomor 3 di video referensi, dibahas mulai menit 18.15." }
               ]
+            },
+            {
+              "id": "tiu-tugas-01",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Gambar manakah yang tepat untuk melanjutkan deret berikut?" },
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/soal-tugas-01.svg",
+                  "width": 1018,
+                  "height": 498,
+                  "alt": "Lima kotak berisi lengkung kecil seperti huruf C. (1) satu di kiri atas; (2) dua: kiri atas dan tengah; (3) tiga: kiri atas, tengah, kanan atas; (4) empat di keempat pojok; (5) lima: keempat pojok dan tengah. Opsi: A tujuh lengkung (empat pojok dan tiga di baris tengah); B tujuh (tiga di atas, satu di tengah, tiga di bawah); C enam (tiga di atas, tiga di bawah); D delapan (tiga di atas, dua di tengah, tiga di bawah); E lima (dua di atas, tiga di bawah)."
+                }
+              ],
+              "opsi": { "A": "Gambar A", "B": "Gambar B", "C": "Gambar C", "D": "Gambar D", "E": "Gambar E" },
+              "jawaban": "C",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Cukup **hitung lengkungnya**: 1, 2, 3, 4, 5. Tiap langkah bertambah satu, jadi gambar berikutnya berisi **6 lengkung**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Hitung tiap opsi: A 7, B 7, **C 6**, D 8, E 5. Jawabannya **C**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Susunannya pun seperti mata dadu: 1, 2, 3, 4, 5, lalu 6 tersusun dua baris tiga."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 1 di lembar tugas kelas *Amazing Figural 2027 Part 1* (Al Faiz)."
+                }
+              ]
+            },
+            {
+              "id": "tiu-tugas-02",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Gambar manakah yang tepat untuk melanjutkan deret berikut?" },
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/soal-tugas-02.svg",
+                  "width": 1018,
+                  "height": 498,
+                  "alt": "Tiap kotak berisi huruf c kecil dan titik hitam yang mengisi kolom dari atas ke bawah. (1) satu c; (2) c lalu dua titik di bawahnya; (3) kolom 1 berisi c, titik, titik, c, c, dan kolom 2 berisi c di atas; (4) seperti (3), kolom 2 menjadi c lalu empat titik; (5) seperti (4) ditambah kolom 3 berisi lima c. Opsi: A kolom 1–3 seperti gambar (5), kolom 4 lima titik, dan satu titik di atas kolom 5; B seperti A, tetapi kolom 5 berisi titik lalu empat c; C kolom 1 hanya c di atas, kolom 2 dan 3 seperti gambar (5), kolom 4 lima titik, kolom 5 lima c; D seperti A, tetapi bagian atas kolom 5 berisi c; E seperti A, tetapi kolom 1 hanya berisi c di atas."
+                }
+              ],
+              "opsi": { "A": "Gambar A", "B": "Gambar B", "C": "Gambar C", "D": "Gambar D", "E": "Gambar E" },
+              "jawaban": "A",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Baca isinya **seperti menulis**: kolom kiri dari atas ke bawah, lalu lanjut ke kolom berikutnya. Yang ditambahkan tiap langkah:"
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "(1)", "text": "1 huruf c." },
+                    { "label": "(2)", "text": "+2 titik." },
+                    { "label": "(3)", "text": "+3 huruf c (kolom 1 penuh, satu c tumpah ke atas kolom 2)." },
+                    { "label": "(4)", "text": "+4 titik." },
+                    { "label": "(5)", "text": "+5 huruf c." }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Jumlahnya naik satu dan jenisnya **berselang-seling** c dan titik. Berikutnya giliran **+6 titik**, ditulis melanjutkan urutan: lima titik memenuhi kolom 4, satu titik lagi di atas kolom 5. Isi yang lama tidak berubah. Itu **A**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Opsi B", "text": "Ikut menambah huruf c di kolom 5." },
+                    { "label": "Opsi D", "text": "Bagian atas kolom 5 berisi c, padahal harus titik." },
+                    {
+                      "label": "Opsi C dan E",
+                      "text": "Isi kolom 1 hilang, padahal isi lama tidak pernah dihapus."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 2 di lembar tugas kelas *Amazing Figural 2027 Part 1* (Al Faiz)."
+                }
+              ]
             }
           ]
         },
@@ -1447,6 +1786,39 @@
                   "text": "Bedakan D dan E lewat **simbol di tengah**. Simbolnya selalu baru: garis, bulatan, segitiga, bentuk U, belah ketupat. E memakai bulatan hitam yang sudah muncul di gambar (2), sedangkan bintang di D belum pernah muncul. Jawabannya **D**."
                 },
                 { "type": "paragraph", "text": "Soal nomor 6 di video referensi, dibahas mulai menit 31.50." }
+              ]
+            },
+            {
+              "id": "tiu-tugas-06",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Gambar manakah yang tepat untuk melanjutkan deret berikut?" },
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/soal-tugas-06.svg",
+                  "width": 1018,
+                  "height": 498,
+                  "alt": "Lima kotak berisi garis mendatar dan titik di bawahnya. (1) lima garis dan satu titik; (2) empat garis dan dua titik; (3) tiga garis dan tiga titik; (4) dua garis dan empat titik; (5) satu garis dan lima titik. Opsi: A satu garis dan enam titik; B satu garis saja; C lima titik saja; D satu garis dan lima titik; E enam titik saja."
+                }
+              ],
+              "opsi": { "A": "Gambar A", "B": "Gambar B", "C": "Gambar C", "D": "Gambar D", "E": "Gambar E" },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Ada dua elemen yang berubah berlawanan:" },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Garis", "text": "Berkurang satu: 5, 4, 3, 2, 1. Berikutnya **0 garis**." },
+                    { "label": "Titik", "text": "Bertambah satu: 1, 2, 3, 4, 5. Berikutnya **6 titik**." }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Tanpa garis dan enam titik hanya ada di **E**. A dan D masih punya garis, B tidak punya titik, dan C titiknya baru lima."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 6 di lembar tugas kelas *Amazing Figural 2027 Part 1* (Al Faiz)."
+                }
               ]
             }
           ]
@@ -1633,6 +2005,58 @@
                   "text": "Soal nomor 12 di video referensi, dibahas mulai menit 49.55."
                 }
               ]
+            },
+            {
+              "id": "tiu-tugas-03",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Gambar manakah yang tepat untuk melanjutkan deret berikut?" },
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/soal-tugas-03.svg",
+                  "width": 517,
+                  "height": 284,
+                  "alt": "Lima kotak, masing-masing berisi lima garis tegak dengan satu simbol di salah satu ujungnya: cabang (seperti huruf Y), palang (seperti huruf T), mata panah, persegi kecil, atau bulatan. Dibaca dari kiri ke kanan: (1) cabang di bawah, palang di atas, panah ke bawah, persegi di atas, bulatan di bawah; (2) palang di bawah, panah ke atas, persegi di bawah, bulatan di atas, cabang di atas; (3) bulatan di atas, cabang di atas, persegi di atas, palang di bawah, panah ke atas; (4) cabang di bawah, persegi di bawah, palang di atas, panah ke bawah, bulatan di bawah; (5) panah ke bawah, bulatan di bawah, palang di bawah, cabang di bawah, persegi di bawah. Opsi: A persegi di atas, panah ke bawah, cabang di bawah, bulatan di atas, palang di atas; B persegi di atas, panah ke atas, cabang di atas, bulatan di atas, palang di atas; C bulatan di atas, palang di atas, cabang di atas, persegi di atas, panah ke atas; D bulatan di bawah, palang di bawah, cabang di bawah, persegi di bawah, panah ke atas; E persegi di atas, panah ke atas, cabang di bawah, bulatan di atas, palang di atas."
+                }
+              ],
+              "opsi": { "A": "Gambar A", "B": "Gambar B", "C": "Gambar C", "D": "Gambar D", "E": "Gambar E" },
+              "jawaban": "C",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Setiap garis punya satu simbol di ujungnya. Ada **dua aturan yang bergantian**:"
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Aturan 1: (1)→(2) dan (3)→(4)",
+                      "text": "Semua garis **bergeser satu tempat ke kiri** (garis paling kiri pindah ke paling kanan), lalu **semua dibalik atas–bawah**: simbol yang tadinya di bawah pindah ke atas, dan sebaliknya."
+                    },
+                    {
+                      "label": "Aturan 2: (2)→(3) dan (4)→(5)",
+                      "text": "Dua garis kiri **bertukar tempat** dengan dua garis kanan, dan hanya garis tengah yang dibalik."
+                    }
+                  ]
+                },
+                { "type": "paragraph", "text": "Langkah berikutnya giliran **aturan 1**. Cara cepatnya:" },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Dibalik",
+                      "text": "Di (5) semua simbol ada di bawah, jadi setelah dibalik **semuanya di atas**. Tinggal B dan C; opsi lain masih punya simbol di bawah."
+                    },
+                    {
+                      "label": "Digeser",
+                      "text": "Urutan di (5): panah, bulatan, palang, cabang, persegi. Panah pindah ke paling kanan, jadi urutannya **bulatan, palang, cabang, persegi, panah**. Itu **C**; urutan B berbeda."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 3 di lembar tugas kelas *Amazing Figural 2027 Part 1* (Al Faiz)."
+                }
+              ]
             }
           ]
         },
@@ -1789,6 +2213,55 @@
                 {
                   "type": "paragraph",
                   "text": "Soal nomor 11 di video referensi, dibahas mulai menit 47.25."
+                }
+              ]
+            },
+            {
+              "id": "tiu-tugas-05",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Gambar manakah yang tepat untuk melanjutkan deret berikut?" },
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/soal-tugas-05.svg",
+                  "width": 529,
+                  "height": 259,
+                  "alt": "Lima kotak berisi enam lengkung kecil berjajar miring dari kiri atas ke kanan bawah; arah tiap lengkung ditulis berurutan dengan tanda kurung. (1) ) ( ) ( ) ( (tiga pasang yang saling membelakangi); (2) ( ) ) ( ) (; (3) ( ) ( ) ( (; (4) ) ) ( ) ( ); (5) ) ( ) ( ( ). Opsi: A ) ( ) ) ) ); B ) ( ) ( ( ); C ) ( ) ( ) (; D ) ( ) ( ( (; E ( ( ) ( ) (."
+                }
+              ],
+              "opsi": { "A": "Gambar A", "B": "Gambar B", "C": "Gambar C", "D": "Gambar D", "E": "Gambar E" },
+              "jawaban": "C",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Beri nomor lengkung 1 sampai 6 dari kiri atas. Tiap langkah ada lengkung yang **berbalik arah**, bergiliran:"
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "(1) → (2)", "text": "Lengkung 1 dan 2 berbalik (**2 lengkung**)." },
+                    { "label": "(2) → (3)", "text": "Lengkung 3, 4, dan 5 berbalik (**3 lengkung**)." },
+                    {
+                      "label": "(3) → (4)",
+                      "text": "Lengkung 6 dan 1 berbalik (2 lengkung; setelah lengkung 6 kembali ke 1)."
+                    },
+                    { "label": "(4) → (5)", "text": "Lengkung 2, 3, dan 4 berbalik (3 lengkung)." }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Polanya 2, 3, 2, 3 lengkung yang berurutan. Berikutnya giliran **2 lengkung: nomor 5 dan 6**. Balik lengkung 5 dan 6 di gambar (5), hasilnya tiga pasang **) (** yang saling membelakangi, sama seperti gambar (1). Itu **C**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Opsi B", "text": "Sama persis dengan gambar (5), tidak ada yang dibalik." },
+                    { "label": "Opsi D", "text": "Hanya lengkung 6 yang tidak dibalik." },
+                    { "label": "Opsi A dan E", "text": "Lengkung yang dibalik tidak sesuai giliran." }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 5 di lembar tugas kelas *Amazing Figural 2027 Part 1* (Al Faiz)."
                 }
               ]
             }
