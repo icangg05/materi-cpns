@@ -10,6 +10,7 @@ import { PengelolaGulir } from '../komponen/PengelolaGulir.jsx';
 import { SaranPasang } from '../komponen/SaranPasang.jsx';
 import { usePantauSesi } from '../lib/sesi.js';
 import { kirimTertunda } from '../lib/penyimpanan.js';
+import { kirimDibaca } from '../lib/dibaca.js';
 import { useAwal } from '../data.js';
 import { useJudul, SITUS } from '../lib/halaman.js';
 
@@ -40,16 +41,19 @@ export function Kerangka() {
 }
 
 /**
- * Riwayat Mini Tryout yang belum sampai di server (selesai saat offline, atau riwayat lama yang dulu
- * hanya disimpan di perangkat ini): dikirim saat aplikasi dibuka dan setiap kali koneksi kembali.
- * Tidak saat mode pantau (hanya untuk melihat).
+ * Riwayat Mini Tryout dan tanda sudah dibaca yang belum sampai di server (dibuat saat offline, atau
+ * riwayat lama yang dulu hanya disimpan di perangkat ini): dikirim saat aplikasi dibuka dan setiap
+ * kali koneksi kembali. Tidak saat mode pantau (hanya untuk melihat).
  */
-function useKirimRiwayat() {
+function useKirimTertunda() {
   const { pengguna } = useAwal();
   const akun = pengguna.pantau ? '' : pengguna.nama;
   useEffect(() => {
     if (!akun) return;
-    const kirim = () => kirimTertunda(akun);
+    const kirim = () => {
+      kirimTertunda(akun);
+      kirimDibaca();
+    };
     kirim();
     addEventListener('online', kirim);
     return () => removeEventListener('online', kirim);
@@ -59,7 +63,7 @@ function useKirimRiwayat() {
 /** Halaman yang butuh masuk: data awal sudah dimuat (loader muatAwal), sesi dipantau. */
 export function Akar() {
   usePantauSesi();
-  useKirimRiwayat();
+  useKirimTertunda();
   return (
     <>
       <Outlet />

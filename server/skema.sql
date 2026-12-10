@@ -54,3 +54,14 @@ create table if not exists riwayat_latihan (
   ragu jsonb not null default '[]',
   primary key (pengguna_id, subtes, no, id)
 );
+
+-- Tanda "sudah dibaca" per subbab per akun (server/dibaca.js): satu baris = satu subbab yang sudah
+-- dibaca; membatalkan tanda menghapus barisnya.
+create table if not exists dibaca (
+  pengguna_id text not null references pengguna (id) on delete cascade,
+  subtes text not null,
+  bab text not null,
+  subbab text not null,
+  waktu timestamptz not null default now(),
+  primary key (pengguna_id, subtes, bab, subbab)
+);

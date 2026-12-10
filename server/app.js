@@ -263,6 +263,8 @@ app.get('/data/cari', api.cari);
 app.get('/data/latihan/:id/:no', api.latihan);
 // Riwayat Mini Tryout: pengerjaan yang selesai dan riwayat lama dari perangkat (maks. 2 MB)
 app.post('/data/riwayat', asalSama, async (req, res) => api.simpanRiwayat(req, res, await bacaJson(req, 2 * 1024 * 1024)));
+// Tanda sudah dibaca: perubahan dari antrean perangkat (maks. 256 KB)
+app.post('/data/dibaca', asalSama, async (req, res) => api.simpanDibaca(req, res, await bacaJson(req, 256 * 1024)));
 app.use('/data', (req, res) => res.status(404).json({ pesan: 'Data tidak ditemukan.' }));
 
 // ---------- Halaman (kerangka SPA; isinya dirender client/main.jsx) ----------

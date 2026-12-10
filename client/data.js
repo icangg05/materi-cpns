@@ -3,7 +3,7 @@
 import { useRouteLoaderData } from 'react-router';
 import { keMasuk } from './lib/sesi.js';
 import { pasangRiwayat } from './lib/penyimpanan.js';
-import { pasangAkunDibaca } from './lib/dibaca.js';
+import { pasangDibaca } from './lib/dibaca.js';
 import { siapkanIndeks } from './lib/cari.js';
 
 /** Galat pengambilan data: `offline` (jaringan putus), `status` (kode HTTP), `detail` (pesan teknis). */
@@ -56,12 +56,12 @@ const cache = new Map();
 
 // Riwayat Mini Tryout akun yang tampil dipasang ke salinan di memori (lib/penyimpanan.js); antrean
 // kirim di perangkat ini ikut digabung, kecuali saat mode pantau (yang tampil akun lain). Tanda sudah
-// dibaca (lib/dibaca.js) juga mengikuti akun yang tampil, dan tidak ditulis saat mode pantau.
+// dibaca (lib/dibaca.js) dipasang dengan cara yang sama, dan tidak bisa diubah saat mode pantau.
 const ambilAwal = () =>
   simpanJanji(cache, 'awal', () =>
     ambil('/data/awal').then((awal) => {
       pasangRiwayat(awal.pengguna?.nama, awal.riwayat, { antrean: !awal.pengguna?.pantau });
-      pasangAkunDibaca(awal.pengguna?.nama, { pantau: Boolean(awal.pengguna?.pantau) });
+      pasangDibaca(awal.pengguna?.nama, awal.dibaca, { pantau: Boolean(awal.pengguna?.pantau) });
       return awal;
     }),
   );

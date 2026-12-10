@@ -1,6 +1,6 @@
 // Database Neon (Postgres) lewat HTTP (@neondatabase/serverless): tiap query satu permintaan HTTPS,
 // jadi cocok untuk fungsi Vercel yang tidak bisa menahan koneksi. Isinya: akun, sesi aktif, riwayat
-// masuk dan aktivitas, serta riwayat Mini Tryout (skema di server/skema.sql).
+// masuk dan aktivitas, riwayat Mini Tryout, serta tanda sudah dibaca (skema di server/skema.sql).
 //
 // DATABASE_URL diisi otomatis oleh integrasi Neon di Vercel (Storage → Neon → Connect). Di lokal,
 // isi .env dengan URL branch Neon `dev`, JANGAN branch produksi: login lokal akan mengeluarkan sesi
