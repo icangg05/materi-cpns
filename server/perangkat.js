@@ -3,8 +3,8 @@
 // Nama perangkat dibaca dari User-Agent. Chrome/Edge menyamarkan model HP & versi Android di
 // User-Agent ("Android 10; K"), jadi halaman masuk meminta Client Hints lewat header Accept-CH
 // (MINTA_HINT); saat form dikirim, browser Chromium menyertakan model HP dan versi OS aslinya.
-// Lokasi diambil dari header geolokasi Vercel (perkiraan dari alamat IP, sering hanya kota besar).
-import { HTTPS } from './config.js';
+// Lokasi hanya ada di Vercel (header geolokasi, perkiraan dari alamat IP); di server sendiri kosong.
+import { VERCEL } from './config.js';
 
 /** Nilai header Accept-CH untuk GET /masuk. */
 export const MINTA_HINT = 'Sec-CH-UA-Model, Sec-CH-UA-Platform-Version';
@@ -84,9 +84,9 @@ try {
   namaNegara = null;
 }
 
-/** "Makassar, Indonesia" dari header geolokasi Vercel; kosong di lokal. */
+/** "Makassar, Indonesia" dari header geolokasi Vercel; selain di Vercel kosong (header-nya bisa dipalsukan). */
 function lokasi(req) {
-  if (!HTTPS) return '';
+  if (!VERCEL) return '';
   let kota = String(req.get('x-vercel-ip-city') || '');
   try {
     kota = decodeURIComponent(kota);

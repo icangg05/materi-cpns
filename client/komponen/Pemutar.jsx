@@ -16,7 +16,7 @@ import { useDialog } from './Dialog.jsx';
 import { useAwal } from '../data.js';
 import { usePantau } from '../lib/pantau.js';
 import { pasangVideo, sudahBesar, tutupVideo, useVideo, titikLanjut, tulisPosisi, bacaSubtitle, tulisSubtitle } from '../lib/pemutar.js';
-import { catatGagal, pesanGagal, sumberDrive } from '../lib/drive.js';
+import { pesanGagal, sumberDrive } from '../lib/drive.js';
 import { mesinBerkas, mesinYouTube, BISA_PENUH } from '../lib/mesinVideo.js';
 import { formatWaktu, waktuTerbaca } from '../../shared/latihan.js';
 
@@ -214,7 +214,7 @@ function Jendela({ video, besar, onBesar, onKecil, onTutup }) {
     const opsi = { judul, mulai: titikLanjut(info.kunci) || info.mulai || 0, otomatis: video.otomatis || percobaan > 0, subtitle: bacaSubtitle() };
     setSt(AWAL);
     const m = info.jenis === 'youtube' ? mesinYouTube(wadah, { id: info.idVideo, ...opsi }, lapor)
-      : info.jenis === 'drive' ? mesinBerkas(wadah, { sumber: sumberDrive(info.idFile, kunciDrive), saatGagal: catatGagal, ...opsi }, lapor)
+      : info.jenis === 'drive' ? mesinBerkas(wadah, { sumber: sumberDrive(info.idFile, kunciDrive), ...opsi }, lapor)
       : mesinBerkas(wadah, { sumber: [video.url], ...opsi }, lapor);
     mesin.current = m;
     return () => {

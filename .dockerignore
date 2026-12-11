@@ -1,0 +1,16 @@
+.git
+.claude
+.impeccable
+.cache
+.vscode
+node_modules
+public/assets/css/app.css
+public/assets/spa
+.env
+.env.*
+api_key_*
+materi/sumber
+deploy
+Dockerfile
+compose.prod.yml
+*.md

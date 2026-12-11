@@ -1,21 +1,21 @@
-// Isi file Google Drive (video dan PDF referensi) lewat server ini: GET /materi/drive/<id file>.
-// Aplikasi mengambilnya langsung dari Drive API dulu (client/lib/drive.js) dan baru ke sini bila ditolak: Google
-// kadang memblokir jaringan rumah atau HP untuk sementara ("automated queries", 403), walau API key-nya benar.
-// Permintaan dari server ini memakai jaringan Vercel, jadi tidak ikut terblokir.
+// Isi video dan PDF referensi dari Google Drive: GET /materi/drive/<id file>. Google kadang memblokir jaringan
+// rumah atau HP untuk sementara ("automated queries", 403); permintaan dari sini memakai jaringan server, jadi
+// tidak ikut terblokir. Bila server yang ditolak, browser mencoba langsung ke Drive API (client/lib/drive.js).
 //
-// Lalu lintas server dijatah Vercel (paket Hobby: Fast Origin Transfer 10 GB per bulan), dan situsnya bisa
-// dihentikan bila lewat. Karena itu pemakaian tiap bulan dicatat (tabel lalu_lintas) dan ada batasnya.
+// Di Vercel lalu lintas server dijatah (paket Hobby: Fast Origin Transfer 10 GB per bulan), dan situsnya bisa
+// dihentikan bila lewat. Karena itu di sana pemakaian tiap bulan dicatat (tabel lalu_lintas) dan ada batasnya.
 import https from 'node:https';
 import { pipeline } from 'node:stream';
-import { KUNCI_DRIVE, SITUS } from './config.js';
+import { KUNCI_DRIVE, SITUS, VERCEL } from './config.js';
 import * as data from './data.js';
 import { sql, tersedia } from './db.js';
 import { denganSkema } from './skema.js';
 import { kumpulkanReferensi } from '../shared/materi.js';
 
-const POTONG = 4 * 1024 * 1024; // per jawaban; browser meminta potongan berikutnya sendiri
+// Per jawaban; browser meminta potongan berikutnya sendiri. Jawaban fungsi Vercel maksimal sekitar 4,5 MB
+const POTONG = (VERCEL ? 4 : 16) * 1024 * 1024;
 const BATAS_BULAN = 8 * 1024 ** 3;
-const TUNGGU = 6000; // ms tanpa kabar dari Google
+const TUNGGU = 6000; // ms menunggu Google mulai menjawab
 const JEDA_DITOLAK = 10 * 60 * 1000; // ms
 
 /** Hanya file yang ditautkan di materi. */
@@ -25,7 +25,7 @@ function terdaftar(id) {
 
 /** Tambah pemakaian bulan ini. @returns {Promise<boolean>} masih di bawah batas */
 async function catatPemakaian(byte) {
-  if (!tersedia) return true;
+  if (!VERCEL || !tersedia) return true;
   const bulan = new Date().toISOString().slice(0, 7);
   try {
     const [baris] = await denganSkema(() => sql`
@@ -50,7 +50,10 @@ const sambungan = new https.Agent({ keepAlive: true });
 
 function minta(alamat, headers) {
   return new Promise((selesai, gagal) => {
-    const req = https.get(alamat, { headers, agent: sambungan }, selesai);
+    const req = https.get(alamat, { headers, agent: sambungan }, (jawab) => {
+      req.setTimeout(0); // isinya boleh tersendat: browser berhenti mengambil saat videonya dijeda
+      selesai(jawab);
+    });
     req.setTimeout(TUNGGU, () => req.destroy(new Error('Google Drive tidak menjawab.')));
     req.on('error', gagal);
   });

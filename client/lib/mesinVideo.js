@@ -8,24 +8,18 @@
 /** Browser bisa menampilkan elemen apa pun selayar penuh (semua kecuali Safari iPhone). */
 export const BISA_PENUH = Boolean(document.fullscreenEnabled);
 
-const SEPI = 4000; // ms
-
 /**
  * <video> biasa: file video di proyek, dan video Drive.
  * `sumber` = alamat-alamat video yang sama. Yang gagal (dari awal atau di tengah jalan) digantikan yang berikutnya,
- * melanjutkan dari detik yang sama; galat baru dilaporkan setelah semuanya gagal dua kali berturut-turut. Sumber
- * pertama yang di situs lain dianggap gagal juga bila sama sekali tidak mengirim data (Google menahan jawaban
- * sekitar 10 detik sebelum menolak).
+ * melanjutkan dari detik yang sama; galat baru dilaporkan setelah semuanya gagal dua kali berturut-turut.
  * Elemennya tetap sama, supaya izin memutar dari ketukan pengguna tidak hilang.
- * @param {(alamat: string) => void} [o.saatGagal] satu sumber gagal
  */
-export function mesinBerkas(wadah, { sumber, judul, mulai = 0, otomatis = false, saatGagal }, lapor) {
+export function mesinBerkas(wadah, { sumber, judul, mulai = 0, otomatis = false }, lapor) {
   const el = document.createElement('video');
   let ke = 0; // sumber yang sedang dipakai
   let gagal = 0; // kegagalan berturut-turut
   let dari = mulai; // detik untuk melanjutkan
   let jam = 0;
-  let jamSepi = 0;
   el.src = sumber[ke];
   el.preload = 'metadata';
   el.playsInline = true;
@@ -58,10 +52,8 @@ export function mesinBerkas(wadah, { sumber, judul, mulai = 0, otomatis = false,
     if (gagal && el.currentTime > dari + 5) gagal = 0; // sudah jalan lagi
   });
   function ganti() {
-    clearTimeout(jamSepi);
     const main = !el.paused;
     if (el.currentTime > 0) dari = el.currentTime;
-    saatGagal?.(sumber[ke]);
     gagal++;
     if (gagal >= sumber.length * 2) {
       lapor({ galat: 'Video ini tidak bisa diputar. Filenya mungkin tidak ada, formatnya tidak didukung browser, atau koneksi terputus.', main: false, tunggu: false });
@@ -75,14 +67,10 @@ export function mesinBerkas(wadah, { sumber, judul, mulai = 0, otomatis = false,
     }, gagal >= sumber.length ? 1500 : 0);
   }
   el.addEventListener('error', ganti);
-  el.addEventListener('progress', () => clearTimeout(jamSepi)); // ada data
   // Ditolak browser (autoplay) → tombol putar tetap tampil
   const putar = () => el.play().catch(() => {});
   wadah.append(el);
-  if (otomatis) {
-    putar();
-    if (sumber.length > 1 && !sumber[0].startsWith('/')) jamSepi = setTimeout(() => !gagal && el.readyState === 0 && ganti(), SEPI);
-  }
+  if (otomatis) putar();
   return {
     putar,
     jeda: () => el.pause(),
@@ -94,7 +82,6 @@ export function mesinBerkas(wadah, { sumber, judul, mulai = 0, otomatis = false,
     penuh: el.webkitEnterFullscreen ? () => el.webkitEnterFullscreen() : undefined,
     hancurkan() {
       clearTimeout(jam);
-      clearTimeout(jamSepi);
       el.removeEventListener('error', ganti);
       el.pause();
       el.removeAttribute('src');

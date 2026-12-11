@@ -1,0 +1,3 @@
+# /etc/cron.d/ruangskd: perpanjangan sertifikat HTTPS (baru diperpanjang bila sisanya kurang dari 30 hari).
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+17 3 * * * root certbot renew -q --cert-name ruangskd.ilmifaizan.cloud >> /var/log/ruangskd.log 2>&1

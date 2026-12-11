@@ -1,5 +1,4 @@
-// Menjalankan server/skema.sql. Driver HTTP Neon hanya menerima satu perintah per query, jadi file
-// dipisah per perintah (titik koma di akhir baris; baris komentar -- dibuang).
+// Menjalankan server/skema.sql, dipisah per perintah (titik koma di akhir baris; baris komentar -- dibuang).
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT } from './config.js';

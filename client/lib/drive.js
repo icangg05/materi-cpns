@@ -1,41 +1,14 @@
 // Isi file Google Drive untuk pemutar video (komponen/Pemutar.jsx) dan penampil PDF (komponen/PenampilPdf.jsx).
 // Filenya harus dibagikan "Siapa saja yang memiliki link". Ada dua jalur:
-// 1. langsung ke Drive API, dengan API key situs ini (server/config.js, dikirim ke aplikasi sebagai `kunciDrive`);
-// 2. lewat server ini (server/drive.js), bila Google menolak jaringan pengguna (403 "automated queries"; bisa
-//    terjadi walau key-nya benar) atau key-nya belum diisi.
+// 1. lewat server ini (server/drive.js);
+// 2. langsung ke Drive API dengan API key situs ini (`kunciDrive` di /data/awal, boleh kosong), bila Google menolak
+//    server. Tidak didahulukan karena Google sering menolak jaringan rumah dan HP (403 "automated queries").
 const enc = encodeURIComponent;
 const urlLangsung = (id, kunci) => `https://www.googleapis.com/drive/v3/files/${enc(id)}?alt=media&key=${enc(kunci)}`;
 const urlServer = (id) => `/materi/drive/${enc(id)}`;
 
-// Jalur langsung yang ditolak tidak didahulukan selama 1 jam, juga setelah halaman dimuat ulang
-const KUNCI = 'cpns2026.driveDitolak'; // sampai kapan (ms)
-const JEDA_LANGSUNG = 60 * 60 * 1000; // ms
-let ditolakSampai = bacaDitolak();
-
-function bacaDitolak() {
-  try {
-    return Number(localStorage.getItem(KUNCI)) || 0;
-  } catch {
-    return 0;
-  }
-}
-
 /** Alamat isi file, urut yang dicoba dulu. */
-export function sumberDrive(id, kunci) {
-  if (!kunci) return [urlServer(id)];
-  return Date.now() < ditolakSampai ? [urlServer(id), urlLangsung(id, kunci)] : [urlLangsung(id, kunci), urlServer(id)];
-}
-
-/** Alamat dari sumberDrive yang baru saja gagal. */
-export function catatGagal(alamat) {
-  if (alamat.startsWith('/') || !navigator.onLine) return;
-  ditolakSampai = Date.now() + JEDA_LANGSUNG;
-  try {
-    localStorage.setItem(KUNCI, ditolakSampai);
-  } catch {
-    // Penyimpanan penuh atau diblokir: diingat sampai halaman dimuat ulang
-  }
-}
+export const sumberDrive = (id, kunci) => [urlServer(id), ...(kunci ? [urlLangsung(id, kunci)] : [])];
 
 /** Kenapa isi file tidak bisa dibuka, untuk ditampilkan ke pengguna. */
 export async function pesanGagal(id) {
@@ -74,7 +47,6 @@ export async function unduhDrive(id, kunci, { sinyal, kabar }) {
       return isi.arrayBuffer();
     } catch (e) {
       if (sinyal.aborted || i === sumber.length - 1) throw e;
-      catatGagal(alamat);
     }
   }
 }

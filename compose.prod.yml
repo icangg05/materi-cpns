@@ -1,0 +1,47 @@
+# Server sendiri: https://ruangskd.ilmifaizan.cloud. Deploy ulang:
+#   git pull && docker compose -f compose.prod.yml up -d --build
+#
+# Port hanya terikat ke 127.0.0.1; yang menghadap internet adalah nginx (deploy/nginx.conf). Database tidak
+# membuka port sama sekali. Rahasia ada di .env di folder ini (tidak ikut git): DB_PASSWORD, dan bila perlu
+# DRIVE_API_KEY.
+name: ruangskd
+
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8020:3000"
+    environment:
+      HTTPS: "1"
+      DATABASE_URL: postgres://skd:${DB_PASSWORD:?isi DB_PASSWORD di .env}@db:5432/skd
+      DRIVE_API_KEY: ${DRIVE_API_KEY:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    init: true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:3000/robots.txt"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: skd
+      POSTGRES_DB: skd
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?isi DB_PASSWORD di .env}
+    volumes:
+      - dbdata:/var/lib/postgresql
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "skd", "-d", "skd"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  dbdata:

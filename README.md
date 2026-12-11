@@ -6,11 +6,11 @@ Stack: aplikasi satu halaman (SPA) **React 19** + **React Router 8** (di-build d
 
 ## Menjalankan
 
-Perlu Node.js 22 atau lebih baru, dan database Neon (lihat [Database (Neon)](#database-neon)): di lokal pakai branch `dev`, jangan branch produksi.
+Perlu Node.js 22 atau lebih baru, dan Postgres (lihat [Database](#database)): di lokal pakai database percobaan, jangan database situs live.
 
 ```bash
 npm install
-echo "DATABASE_URL='<url branch Neon dev>'" > .env   # sekali; .env tidak di-commit
+echo "DATABASE_URL='<url database percobaan>'" > .env   # sekali; .env tidak di-commit
 npm run db:siapkan # buat tabel (aman diulang)
 npm run sandi -- icang --pemantau                     # akun untuk mencoba di lokal
 npm run dev        # Tailwind (watch) + Vite (watch) + server (restart otomatis), buka http://localhost:3000
@@ -33,7 +33,7 @@ Semua perintah di atas yang menyentuh database membaca `DATABASE_URL` dari `.env
 
 ## Akses masuk
 
-Masuk memakai nama pengguna + kata sandi yang diperiksa di server. Data pengguna ada di tabel `pengguna` (database Neon). Isinya hanya salt dan sidik kunci (scrypt + SHA-256), bukan kata sandi.
+Masuk memakai nama pengguna + kata sandi yang diperiksa di server. Data pengguna ada di tabel `pengguna` di database. Isinya hanya salt dan sidik kunci (scrypt + SHA-256), bukan kata sandi.
 
 ```bash
 npm run sandi -- icang                   # buat kata sandi acak baru (ditampilkan sekali), atau tambah pengguna baru
@@ -42,21 +42,21 @@ npm run sandi -- icang --pemantau        # sekaligus jadikan akun pemantau (--bu
 npm run sandi -- icang --hapus           # hapus pengguna beserta riwayatnya
 ```
 
-`npm run sandi` menulis ke database di `DATABASE_URL`, jadi di lokal ke branch `dev`. Untuk akun di situs live, jalankan sekali dengan URL produksi yang ditempel di terminal, tanpa menyimpannya ke file: `DATABASE_URL='<url produksi>' node scripts/atur-sandi.js <nama>`. Perubahan langsung berlaku tanpa commit atau deploy (paling lama 1 menit, karena daftar pengguna diingat sebentar per instance). Mengganti kata sandi otomatis mengeluarkan sesi lama pengguna itu di semua perangkat.
+`npm run sandi` menulis ke database di `DATABASE_URL`, jadi di lokal ke database percobaan. Untuk akun di situs live, jalankan di server: `cd /var/www/ruangskd && docker compose -f compose.prod.yml exec app node scripts/atur-sandi.js <nama>`. Perubahan langsung berlaku tanpa commit atau deploy (paling lama 1 menit, karena daftar pengguna diingat sebentar per instance). Mengganti kata sandi otomatis mengeluarkan sesi lama pengguna itu di semua perangkat.
 
 - **Satu akun, satu perangkat (khusus `icang` dua).** Masuk di perangkat baru otomatis mengeluarkan perangkat sebelumnya (tidak dikunci ke alamat IP, jadi pindah WiFi ↔ data seluler tetap aman). Perangkat lama diarahkan ke halaman masuk (tanpa pesan khusus) saat membuka materi yang belum dimuat, saat tab dibuka lagi, atau paling lama ±1 menit kalau halamannya sedang terbuka (`client/lib/sesi.js` mengecek `/sesi`). Detailnya di `server/sesi.js`.
 - **Dua perangkat untuk `icang`** (diminta pengguna 2026-12-11; daftar akunnya `DUA_PERANGKAT` di `server/sesi.js`). Dua login terakhir tetap berlaku, dan login ketiga mengeluarkan yang paling lama. Masuk ulang di browser yang sama menggantikan sesi browser itu sendiri, jadi perangkat satunya tidak ikut keluar; browsernya dikenali dari cookie `alat` (id acak, `HttpOnly`, 1 tahun, tidak memberi akses apa pun). Keluar hanya mengakhiri perangkat itu. Dua browser di satu HP, atau mode samaran, dihitung dua perangkat.
-- **Riwayat masuk** di `/info-login` (butuh masuk): akun pemantau (`icang`) melihat semua akun, akun lain hanya akunnya sendiri. Isinya 20 login terakhir dengan waktu, nama perangkat (mis. "Chrome di Android 14 (Samsung SM-A525F)"), kota perkiraan, dan status sesinya (sedang aktif, keluar, digantikan, berakhir). Panel tiap akun menampilkan status login dan kotak Aktivitas; seluruh riwayat login dibuka lewat tombol **Lihat riwayat login**, yang tampil sebagai modal.
+- **Riwayat masuk** di `/info-login` (butuh masuk): akun pemantau (`icang`) melihat semua akun, akun lain hanya akunnya sendiri. Isinya 20 login terakhir dengan waktu, nama perangkat (mis. "Chrome di Android 14 (Samsung SM-A525F)"), kota perkiraan (hanya login lewat Vercel dulu; di server sendiri tidak ada), dan status sesinya (sedang aktif, keluar, digantikan, berakhir). Panel tiap akun menampilkan status login dan kotak Aktivitas; seluruh riwayat login dibuka lewat tombol **Lihat riwayat login**, yang tampil sebagai modal.
 - **Status login dan aktivitas dibedakan.** Status login perangkat ("Masih login", "Digantikan", "Keluar", "Berakhir") ditandai titik diam. Kotak **Aktivitas** menunjukkan apakah aplikasinya sedang dibuka ("Sedang membuka aplikasi" bila tercatat dalam 3 menit terakhir; hanya titik ini yang berkedip) atau tidak ("Tidak sedang membuka aplikasi" + kapan terakhir dibuka), beserta halamannya (mis. "TWK › Pancasila › Sila ke-1"). Login yang masih berlaku ikut menampilkan aktivitas terakhirnya. Aplikasi melaporkan alamat halaman lewat `/sesi?hal=<alamat>` setiap pindah halaman, lalu tiap 1 menit selama tab terlihat (`client/lib/sesi.js`). Server menyimpannya di baris login sesi itu (`sesi_masuk.akses_*`: waktu dan alamat), tetapi halaman yang sama paling sering ditulis sekali per menit per instance agar database tidak ditulis terus-menerus; pindah halaman selalu ditulis. Hanya alamat berbentuk `/…` yang diterima. Nama halaman disusun dari judul materi di `server/api.js` (`namaHalaman`). Halaman riwayat memuat ulang datanya tiap menit selama tab terlihat (2 query untuk semua akun tiap kali) dan saat tab dibuka lagi. Membuka halaman riwayat sendiri tidak dihitung sebagai aktivitas. Sejak 2026-12-09 halaman ini butuh masuk (sebelumnya terbuka tanpa masuk); tanpa sesi, `/info-login` dialihkan ke `/masuk?lanjut=/info-login` dan `/data/info-login` dijawab 401. Server yang menyaring datanya (`riwayatUntuk` di `server/auth.js`, `infoLogin` di `server/api.js`), bukan aplikasi, dan alamat IP tetap tidak dikirim. Tautannya ada di menu akun. Model HP dan versi OS asli didapat dari Client Hints Chrome/Edge (`server/perangkat.js`); Safari dan Firefox tidak mengirimnya, jadi di sana hanya tampil "Safari di iPhone" dan sejenisnya.
 - **Mode pantau** (hanya akun yang kolom `pemantau`-nya aktif di tabel `pengguna`, diatur dengan `npm run sandi -- <nama> --pemantau`; sekarang `icang`): dari menu akun, **Lihat sebagai Imam/Esyhaska** membuka aplikasi sebagai akun itu, tanpa kata sandinya dan tanpa membuatnya keluar. Form `POST /pantau` (`sebagai=<id>`) memasang cookie `HttpOnly` terpisah (`pantau`, `__Host-pantau` di HTTPS; cookie sesi browser) di perangkat pemantau, dan `POST /pantau/selesai` (tombol **Kembali ke akun Icang**) menghapusnya. Keluar atau masuk lagi juga menghapusnya. Server hanya menghormati cookie itu bila sesi utama perangkat itu sah milik akun pemantau, jadi akun lain yang memasang cookie sendiri tidak berpengaruh. Sesi aktif akun yang dipantau tidak disentuh. Selama mode ini, avatar di header menjadi ikon mata merah (tanpa watermark di layar, dihapus atas permintaan 2026-12-09), dan pengerjaan soal dimatikan: opsi, **Cek jawaban**, dan **Buka semua kunci** di latihan subbab, serta **Mulai latihan** dan **Ulangi latihan** di Mini Tryout (`client/lib/pantau.js`). Aplikasi juga tidak menulis penanda **Lanjutkan**, riwayat Mini Tryout, dan tanda sudah dibaca (baris penandanya tidak tampil), dan server menolak `POST /data/riwayat` dan `POST /data/dibaca` (403). Riwayat Mini Tryout akun yang dipantau, beserta hasil dan pembahasannya, serta centang sudah dibacanya bisa dilihat karena tersimpan di server. Halaman yang dibuka saat memantau dicatat di akses sesi pemantau dengan `sebagai`, dan `/info-login` pemantau menampilkannya sebagai "Login sebagai Imam → TWK › Pancasila", serta di panel akun yang dipantau kapan terakhir dilihat dan di halaman apa (kolom `pengguna.dipantau_*`). Akun yang dipantau tidak melihat apa pun tentang itu: `/data/info-login` miliknya tidak memuat kolom `dipantau` maupun akun lain, dan status "Sedang membuka aplikasi" miliknya tidak berubah saat dipantau (diminta pengguna 2026-12-09; sebelumnya catatan itu sengaja terbuka bagi pemilik akun).
 - Sesi disimpan di cookie `HttpOnly` yang tidak bisa dibaca JavaScript. Centang **Ingat saya** agar tetap masuk selama 3 hari. Tanpa ceklis, sesi berakhir saat browser ditutup atau paling lama 12 jam setelah masuk (`DURASI_SESI_MS` di `server/auth.js`). Batas 12 jam ini perlu karena Chrome dengan "Lanjutkan dari posisi terakhir" dan browser HP sering tetap menyimpan sesi walau browser ditutup.
-- Salah 3 kali dari alamat IP yang sama dikunci 60 detik. Penghitungnya disimpan di memori server, jadi di Vercel hanya berlaku per instance.
+- Salah 3 kali dari alamat IP yang sama dikunci 60 detik. Penghitungnya disimpan di memori server.
 - Permintaan masuk/keluar dari situs lain ditolak (cek `Origin`), dan halaman memakai Content Security Policy ketat (`helmet`).
-- **Tidak diindeks mesin pencari.** Setiap halaman memuat `<meta name="robots" content="noindex, nofollow">` (`views/layout.eta`), dan setiap respons membawa header `X-Robots-Tag: noindex, nofollow`: dari Express (`server/app.js`) untuk halaman dan data, dari `vercel.json` untuk file statis yang disajikan CDN Vercel (CSS, JS, gambar, manifest). `public/robots.txt` sengaja **tidak** memblokir perayapan: mesin pencari harus bisa membuka halaman untuk membaca `noindex`, sedangkan halaman yang diblokir robots.txt justru bisa tetap muncul di hasil pencarian (tanpa isi) bila ditautkan dari situs lain.
+- **Tidak diindeks mesin pencari.** Setiap halaman memuat `<meta name="robots" content="noindex, nofollow">` (`views/layout.eta`), dan setiap respons, termasuk file statis, membawa header `X-Robots-Tag: noindex, nofollow` (`server/app.js`). `public/robots.txt` sengaja **tidak** memblokir perayapan: mesin pencari harus bisa membuka halaman untuk membaca `noindex`, sedangkan halaman yang diblokir robots.txt justru bisa tetap muncul di hasil pencarian (tanpa isi) bila ditautkan dari situs lain.
 
-### Database (Neon)
+### Database
 
-Akun, sesi aktif, riwayat masuk, riwayat Mini Tryout, dan tanda sudah dibaca disimpan di Postgres [Neon](https://neon.tech) lewat `server/db.js` (driver `@neondatabase/serverless` lewat HTTP, cocok untuk fungsi Vercel karena tidak menahan koneksi). Skemanya ada di `server/skema.sql`, berisi lima tabel:
+Akun, sesi aktif, riwayat masuk, riwayat Mini Tryout, dan tanda sudah dibaca disimpan di Postgres lewat `server/db.js` (driver `pg`). Di server, Postgres berjalan sebagai kontainer `db` di `compose.prod.yml`, tanpa port terbuka. Skemanya ada di `server/skema.sql`, berisi lima tabel:
 
 - `pengguna`: akun, termasuk sesi aktif (`sid_aktif`, dan `sid_lain` untuk perangkat kedua icang) dan catatan "terakhir dipantau";
 - `sesi_masuk`: satu baris per login, maks. 50 per akun;
@@ -64,20 +64,21 @@ Akun, sesi aktif, riwayat masuk, riwayat Mini Tryout, dan tanda sudah dibaca dis
 - `dibaca`: satu baris per subbab yang sudah dibaca per akun;
 - `lalu_lintas`: byte video dan PDF Google Drive yang dikirim lewat server, per bulan (lihat [Pemutar video](#pemutar-video)).
 
-Menyambungkan:
+Tabel dan kolom yang belum ada dibuat sendiri: `denganSkema` di `server/skema.js` menjalankan `server/skema.sql` saat Postgres menjawab galat `42P01` atau `42703`, lalu mengulang permintaannya. Skemanya idempoten, jadi `npm run db:siapkan` juga aman dijalankan berkali-kali.
 
-1. Dashboard Vercel → proyek → **Storage** → **Neon** (Marketplace) → buat database di wilayah **Singapore (aws-ap-southeast-1)**, lalu **Connect** ke proyek ini. `DATABASE_URL` terisi otomatis; `POSTGRES_URL` juga dibaca. Fungsi Vercel diset ke wilayah `sin1` di `vercel.json`, jadi dekat dengan database dan dengan pengguna di Indonesia.
-2. Di konsol Neon, buat branch `dev` dari `main`. Taruh URL branch itu di `.env` lokal (`DATABASE_URL=...`). `.env` tidak di-commit, dan lokal tidak pernah memakai branch produksi.
-3. Jalankan `npm run db:siapkan` sekali per branch. Perintah ini juga dijalankan untuk produksi sebelum deploy pertama. Tabel `dibaca` dan kolom `riwayat_latihan.urutan` (keduanya ditambahkan 2026-12-10) serta kolom dua perangkat (`pengguna.sid_lain*`, `sesi_masuk.alat` dan `diganti`, 2026-12-11) tidak perlu menunggu perintah ini: `denganSkema` di `server/skema.js` menjalankan skema sendiri saat tabel atau kolomnya belum ada (galat Postgres `42P01` atau `42703`), sekali per instance, lalu mengulang permintaannya. Skemanya idempoten (`if not exists`), jadi aman dijalankan berkali-kali.
+- **Mencadangkan**: `deploy/cadangkan-db.sh` di server menyimpan salinan ke `/var/backups/ruangskd` (14 hari terakhir). Dijalankan manual; belum ada jadwalnya.
+- **Memulihkan**: `docker compose -f compose.prod.yml exec -T db pg_restore -U skd -d skd --clean --if-exists < <file .dump>`.
+- **Memindahkan dari Neon**: `deploy/pindah-dari-neon.sh` di server. Skrip ini menanyakan `DATABASE_URL` Neon, menyalin semua data, lalu membandingkan jumlah barisnya. Neon hanya dibaca.
 
 Perilaku lain:
 
 - **Cache.** Daftar pengguna diingat 60 detik per instance, dan sid yang cocok 10 detik, supaya tidak setiap permintaan (termasuk gambar materi) bertanya ke database.
 - **Database bermasalah.** Halaman bagi yang sudah masuk tetap bisa dibuka: cek sesi aktif dilewati dan galatnya dicatat di log. Riwayat Mini Tryout dan centang sudah dibaca kosong sementara, dan pengerjaan baru serta tanda baru menunggu di antrean HP. Masuk baru menampilkan "Server sedang bermasalah".
-- **Database tidur.** Neon versi gratis tidur setelah ±5 menit tanpa permintaan. Permintaan pertama sesudahnya ±0,5–1 detik lebih lambat.
 - **Tanpa `DATABASE_URL`** (mis. `.env` belum diisi), server lokal memperingatkan saat mulai dan halaman masuk gagal.
 
-#### Sebelum Neon
+#### Sebelum server sendiri
+
+Sampai 2026-12-11 situs ini di Vercel dengan database Neon.
 
 Sampai 2026-12-09 akun ada di `server/pengguna.json` dan sesi di Upstash Redis. Semuanya dipindah ke database produksi dengan skrip sekali jalan, sebelum dan sesudah deploy, jadi tidak ada yang ter-logout. Yang dipindah: tiga akun, sesi aktif beserta sisa waktunya, riwayat masuk, halaman terakhir tiap sesi, dan catatan dipantau. Setelah itu `pengguna.json`, Upstash, dan skrip pindahnya dihapus. Skripnya masih ada di riwayat git (commit `1cb9145`).
 
@@ -158,15 +159,17 @@ server/
 ├── sesi.js              Sesi aktif per akun (satu perangkat) & riwayat masuk (tabel pengguna, sesi_masuk)
 ├── riwayat.js           Riwayat Mini Tryout per akun (tabel riwayat_latihan)
 ├── dibaca.js            Tanda sudah dibaca per akun (tabel dibaca)
-├── db.js                Sambungan database Neon (DATABASE_URL)
+├── db.js                Sambungan database Postgres (DATABASE_URL)
 ├── skema.sql, skema.js  Skema tabel & penjalannya (npm run db:siapkan)
 ├── perangkat.js         Nama perangkat (User-Agent + Client Hints) & kota perkiraan untuk riwayat masuk
 ├── views.js, config.js  Pengaturan Eta & konstanta situs
-└── index.js             Menjalankan server lokal
+└── index.js             Menjalankan server
 views/                   Template Eta: layout, spa (kerangka SPA), masuk, offline, galat, sw.js
 src/css/app.css          Sumber Tailwind v4 (tema, warna, font, gaya kustom)
 public/                  File statis: assets/ (css hasil build, js, fonts, img), favicon, manifest, robots.txt
 api/index.js             Pintu masuk fungsi Vercel (meng-export app Express)
+Dockerfile, compose.prod.yml  Menjalankan situs di server sendiri (aplikasi + Postgres)
+deploy/                  Untuk server: nginx.conf, cron, cadangkan-db.sh, pindah-dari-neon.sh
 scripts/                 atur-sandi.js (mengelola pengguna), siapkan-db.js (membuat tabel), gambar-figural.js (ilustrasi SVG figural TIU), jiplak-figural.py + .json (gambar soal figural TIU dari bingkai video atau PDF), jawaban-figural.js + .json (gambar jawaban untuk pembahasan soal figural)
 materi/
 ├── kisi-kisi.json       Daftar subtes & topik kisi-kisi
@@ -271,11 +274,11 @@ Semua video referensi diputar di dalam web (diminta pengguna 2026-12-11) oleh sa
 - **Posisi terakhir** tiap video diingat per perangkat (localStorage `cpns2026.video`, maks. 50 video) dan dilanjutkan saat dibuka lagi; kartu referensi menampilkannya ("Sampai 12:30"). Tidak ditulis saat mode pantau.
 - **YouTube** memakai IFrame Player API (`youtube-nocookie.com`). Video yang pemiliknya melarang disematkan menampilkan pesan dan tautan ke YouTube. YouTube menampilkan subtitle otomatis sendiri, jadi disembunyikan sejak awal (diminta pengguna 2026-12-11); tombol subtitle hanya ada di video yang punya subtitle, dan pilihannya diingat per perangkat (`cpns2026.subtitle`).
 - **Google Drive**: isi videonya diambil lewat dua jalur (`client/lib/drive.js`), selalu dengan pemutar kita; pemutar Drive (iframe) tidak dipakai lagi (diminta pengguna 2026-12-11).
-  - *Langsung* dari Drive API dengan `DRIVE_API_KEY`. Dicoba lebih dulu karena tidak memakai jatah data Vercel.
-  - *Lewat server* (`/materi/drive/<id>`, `server/drive.js`) bila jalur langsung ditolak, diam lebih dari 4 detik, atau key belum diisi. Google kadang memblokir jaringan rumah atau HP untuk sementara (403 "your computer or network may be sending automated queries"), walau key-nya benar. Pergantiannya otomatis, juga di tengah video, dan jalur langsung baru didahulukan lagi 1 jam kemudian. Hanya file yang ditautkan di materi yang dilayani, 4 MB per permintaan.
-  - Jatah jalur server: 8 GB per bulan, dicatat di tabel `lalu_lintas` (`BATAS_BULAN` di `server/drive.js`). Paket Hobby Vercel hanya memberi Fast Origin Transfer 10 GB per bulan, dan situsnya bisa dihentikan bila lewat.
+  - *Lewat server* (`/materi/drive/<id>`, `server/drive.js`), dicoba lebih dulu. Server mengambilnya dari Drive API (bila `DRIVE_API_KEY` terisi), atau dari tautan unduhnya. Hanya file yang ditautkan di materi yang dilayani, 16 MB per permintaan.
+  - *Langsung* dari Drive API dengan `DRIVE_API_KEY`, bila server ditolak Google. Pergantiannya otomatis, juga di tengah video. Tidak didahulukan karena Google sering memblokir jaringan rumah atau HP untuk sementara (403 "your computer or network may be sending automated queries"), walau key-nya benar.
+  - Di situs lama (Vercel) jalur server dijatah 8 GB per bulan (`BATAS_BULAN`, tabel `lalu_lintas`).
   - Sebelum diunggah, pindahkan indeks video ke depan file: `ffmpeg -i masuk.mp4 -c copy -movflags +faststart keluar.mp4`. Tanpa itu pemutar harus mengambil bagian akhir file dulu (beberapa MB) sebelum mulai, yang lama di koneksi HP. File yang sudah ada di Drive diganti lewat **Kelola versi**, supaya tautannya tetap.
-- **File di proyek** (`materi/video/`) dilayani `server/app.js` setelah masuk, sepotong-sepotong (maks. 4 MB per permintaan, karena jawaban fungsi Vercel dibatasi sekitar 4,5 MB). Pakai MP4 H.264 + AAC, hanya untuk klip pendek: GitHub menolak file di atas 100 MB dan fungsi Vercel menampung sekitar 250 MB. Repo ini publik, jadi rekaman kelas berbayar taruh di Drive.
+- **File di proyek** (`materi/video/`) dilayani `server/app.js` setelah masuk. Pakai MP4 H.264 + AAC, hanya untuk klip pendek: GitHub menolak file di atas 100 MB. Repo ini publik, jadi rekaman kelas berbayar taruh di Drive.
 
 Mesin tiap sumber ada di `client/lib/mesinVideo.js`, keadaan pemutar dan posisi terakhir di `client/lib/pemutar.js`. Alamat luar yang diizinkan diatur di CSP `server/app.js`.
 
@@ -283,8 +286,8 @@ Membuat `DRIVE_API_KEY` (gratis, opsional):
 
 1. Di https://console.cloud.google.com buat proyek, lalu **APIs & Services → Library → Google Drive API → Enable**.
 2. **Credentials → Create credentials → API key**.
-3. Buka key itu. **Application restrictions**: *Websites*, isi `https://materi-skd.vercel.app/*` (tambahkan `http://localhost:3000/*` untuk mencoba di lokal). **API restrictions**: *Google Drive API* saja.
-4. Vercel → proyek → **Settings → Environment Variables**: `DRIVE_API_KEY`, lalu deploy ulang. Di lokal: `.env`.
+3. Buka key itu. **Application restrictions**: *Websites*, isi `https://ruangskd.ilmifaizan.cloud/*` (tambahkan `http://localhost:3000/*` untuk mencoba di lokal). **API restrictions**: *Google Drive API* saja.
+4. Tulis `DRIVE_API_KEY=...` di `.env` (di server: `/var/www/ruangskd/.env`), lalu jalankan ulang.
 
 ### Penampil PDF
 
@@ -376,7 +379,7 @@ Ambang berlaku untuk subtes penuh (TWK 30 soal = 150). Untuk latihan yang jumlah
 
 ### Menambah latihan
 
-Satu latihan adalah satu file `materi/latihan/<subtes>-<nomor>.json`, misalnya `twk-2.json`. Nomor dimulai dari 1 tanpa nol di depan, dan daftar diurutkan menurut nomor. Di mode dev, file baru langsung tampil setelah halaman dimuat ulang. Di Vercel folder ini ikut dibundel lewat `includeFiles` di `vercel.json`, jadi latihan baru tampil setelah deploy.
+Satu latihan adalah satu file `materi/latihan/<subtes>-<nomor>.json`, misalnya `twk-2.json`. Nomor dimulai dari 1 tanpa nol di depan, dan daftar diurutkan menurut nomor. Di mode dev, file baru langsung tampil setelah halaman dimuat ulang. Di server, latihan baru tampil setelah deploy.
 
 ```json
 {
@@ -492,10 +495,10 @@ Warnanya diatur di bagian "Tema gelap" di `src/css/app.css`, dengan cara memutar
 Saat tautan dibagikan (WhatsApp, Telegram, dll.), semua alamat dialihkan ke halaman masuk, dan pratinjaunya diambil dari tag Open Graph halaman itu (`views/layout.eta`, aktif lewat `og: true`):
 
 - `public/assets/img/og-image.png` (1200×630): logo header di atas latar biru batik. Bisa diganti PNG lain berukuran sama.
-- URL gambar dan halaman ditulis absolut dari `SITUS.url` di `server/config.js` (`https://materi-skd.vercel.app`). Jika domain berubah, cukup ganti di sana.
+- URL gambar dan halaman ditulis absolut dari `SITUS.url` di `server/config.js` (`https://ruangskd.ilmifaizan.cloud`). Jika domain berubah, cukup ganti di sana.
 - Ikon: `public/favicon.ico` dan `public/assets/img/logo-pns.svg` (tab browser), `public/apple-touch-icon.png` (layar utama iPhone), `public/site.webmanifest` + `public/assets/img/ikon-*.png` (layar utama Android).
 
-WhatsApp menyimpan pratinjau lama cukup lama. Untuk memaksa pratinjau baru, bagikan tautan dengan tambahan seperti `https://materi-skd.vercel.app/?v=2`.
+WhatsApp menyimpan pratinjau lama cukup lama. Untuk memaksa pratinjau baru, bagikan tautan dengan tambahan seperti `https://ruangskd.ilmifaizan.cloud/?v=2`.
 
 ## Aplikasi (PWA)
 
@@ -515,15 +518,26 @@ Selain tombol di menu akun, situs menampilkan saran memasang aplikasi (`client/k
 - Untuk melihat sarannya lagi saat menguji: keluar lalu masuk lagi.
 
 - `public/site.webmanifest`: nama, ikon, warna. `background_color` biru tua (`#183A67`) dipakai sebagai layar pembuka (splash) supaya tidak putih menyilaukan. Aplikasi yang sudah terpasang memperbarui warnanya sendiri dalam beberapa hari; pasang ulang untuk melihatnya langsung.
-- `views/sw.js`: service worker, disajikan di `/sw.js` dengan versi aset (commit) sehingga tiap deploy memasang cache baru. Halaman materi **tidak** disimpan (privat, butuh masuk); yang disimpan hanya CSS/JS/font/logo dan halaman `/offline` (`views/offline.eta`) yang tampil saat tanpa jaringan.
+- `views/sw.js`: service worker, disajikan di `/sw.js` dengan versi aset sehingga tiap deploy memasang cache baru. Halaman materi **tidak** disimpan (privat, butuh masuk); yang disimpan hanya CSS/JS/font/logo dan halaman `/offline` (`views/offline.eta`) yang tampil saat tanpa jaringan.
 - `client/lib/pwa.js` (aplikasi) dan `public/assets/js/pwa.js` (halaman masuk): mendaftarkan service worker dan menampilkan tombol pasang / petunjuk iPhone. `client/lib/pwa.js` juga memuat aturan kapan saran pasang tampil dan ditutup (`usePerluSaranPasang`, `tutupSaranPasang`).
 - Endpoint `/data/...` juga tidak disimpan service worker. Subbab yang sudah dibuka tetap bisa dibaca saat offline selama tab belum ditutup (disimpan di memori aplikasi); subbab lain menampilkan "Sedang offline" dengan tombol **Coba lagi**.
 
-## Deploy (Vercel)
+## Deploy
 
-Push ke `main` otomatis di-deploy ke https://materi-skd.vercel.app/. Pengaturannya di `vercel.json`: `npm run build` membuat CSS dan JS (React) ke `public/`, file di `public/` dilayani langsung oleh CDN, dan semua alamat lain diteruskan ke fungsi `api/index.js` (Express). Template, skema database (`server/skema.sql`, dibaca `server/skema.js` saat tabel atau kolom baru belum ada), JSON materi (termasuk `materi/latihan/`), serta gambar dan video materi ikut dibundel ke fungsi lewat `includeFiles`. File yang dibaca dengan `fs` tidak terlacak otomatis oleh Vercel, jadi file baru semacam itu harus ditambahkan ke daftar ini; fungsinya berjalan di wilayah `sin1` (Singapura) dan butuh `DATABASE_URL` dari integrasi Neon (`DRIVE_API_KEY` opsional, lihat [Pemutar video](#pemutar-video)); `materi/sumber/` dikecualikan lewat `.vercelignore`. `vercel.json` juga memasang header `X-Robots-Tag: noindex, nofollow` untuk semua alamat, termasuk file statis.
+Situs berjalan di server sendiri, https://ruangskd.ilmifaizan.cloud, dari folder `/var/www/ruangskd`. Setelah push ke `main`, jalankan di server:
 
-CSS dan JS (`/assets/css`, `/assets/js`, `/assets/spa`) diberi `?v=<commit>` dan cache 1 tahun, jadi tiap deploy otomatis memakai versi baru. Gambar materi (`/materi/gambar`, cache 1 hari) juga diberi `?v=<commit>` oleh `srcGambar` di `client/lib/teks.js`, jadi gambar yang diubah tanpa ganti nama langsung tampil versi barunya. Folder `client/` dan `shared/` tidak perlu `includeFiles`: `client/` sudah menjadi `app.js`, dan `shared/` ikut terbawa karena di-`import` server.
+```bash
+cd /var/www/ruangskd && git pull && docker compose -f compose.prod.yml up -d --build
+```
+
+- `compose.prod.yml` menjalankan dua kontainer: `app` (image dari `Dockerfile`, hanya bisa dihubungi dari server itu sendiri di port 8020) dan `db` (Postgres 18, datanya di volume `dbdata`).
+- nginx (`deploy/nginx.conf`) menghadap internet dan mengurus HTTPS.
+- `deploy/cron` (disalin ke `/etc/cron.d/ruangskd`) memperpanjang sertifikat HTTPS. Timer bawaan certbot di server itu dimatikan, jadi tanpa ini sertifikatnya habis setelah 90 hari.
+- Rahasia ada di `/var/www/ruangskd/.env`: `DB_PASSWORD`, dan bila perlu `DRIVE_API_KEY`.
+
+Selama proyek Vercel lama belum dilepas, push ke `main` juga masih ter-deploy ke https://materi-skd.vercel.app (`vercel.json`, `api/index.js`), dengan database Neon.
+
+CSS dan JS (`/assets/css`, `/assets/js`, `/assets/spa`) diberi `?v=<versi>` (waktu build, `VERSI_ASET` di `server/config.js`) dan cache 1 tahun, jadi tiap deploy otomatis memakai versi baru. Gambar materi (`/materi/gambar`, cache 1 hari) juga diberi `?v=<versi>` oleh `srcGambar` di `client/lib/teks.js`, jadi gambar yang diubah tanpa ganti nama langsung tampil versi barunya.
 
 > Repo GitHub ini berstatus publik, sehingga file materi tetap bisa dibaca di GitHub. Jadikan repo **private** agar materi benar-benar hanya bisa dibuka lewat situs setelah masuk.
 >

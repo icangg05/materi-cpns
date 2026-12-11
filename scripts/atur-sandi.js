@@ -7,9 +7,9 @@
 //   npm run sandi -- <nama> --bukan-pemantau
 //   npm run sandi -- <nama> --hapus       → hapus pengguna beserta riwayatnya
 //
-// Butuh DATABASE_URL: di lokal dibaca dari .env (branch Neon `dev`). Untuk akun di situs live, jalankan
-// dengan URL branch produksi yang ditempel sementara di terminal, mis.
-//   DATABASE_URL='postgres://…' node scripts/atur-sandi.js <nama>
+// Butuh DATABASE_URL: di lokal dibaca dari .env (database percobaan). Untuk akun di situs live, jalankan di
+// server:
+//   cd /var/www/ruangskd && docker compose -f compose.prod.yml exec app node scripts/atur-sandi.js <nama>
 // Mengganti kata sandi mengosongkan sesi aktif akun itu, jadi perangkat yang masih masuk dengan sandi
 // lama langsung keluar. Database hanya berisi salt + sidik (bukan kata sandi).
 import crypto from 'node:crypto';

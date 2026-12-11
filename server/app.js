@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import express from 'express';
 import helmet from 'helmet';
-import { ROOT, HTTPS, SITUS, VERSI_ASET } from './config.js';
+import { ROOT, HTTPS, PROD, VERCEL, SITUS, VERSI_ASET } from './config.js';
 import * as auth from './auth.js';
 import { kenali, MINTA_HINT } from './perangkat.js';
 import * as api from './api.js';
@@ -14,8 +14,9 @@ import { DOKUMEN } from '../shared/dokumen.js';
 
 const app = express();
 app.disable('x-powered-by');
-// Di Vercel, alamat IP pengunjung datang lewat X-Forwarded-For (ditimpa Vercel, tidak bisa dipalsukan)
-if (HTTPS) app.set('trust proxy', true);
+// Alamat IP pengunjung datang lewat X-Forwarded-For, ditimpa nginx (satu perantara) atau Vercel, jadi tidak
+// bisa dipalsukan
+if (HTTPS) app.set('trust proxy', VERCEL ? true : 1);
 
 // ---------- Header keamanan ----------
 app.use(
@@ -53,8 +54,15 @@ app.use((req, res, next) => {
   next();
 });
 
-// File statis untuk server lokal. Di Vercel, public/ disajikan CDN sebelum permintaan sampai ke sini.
-app.use(express.static(path.join(ROOT, 'public'), { index: false, redirect: false }));
+// File statis (di Vercel disajikan CDN sebelum permintaan sampai ke sini). Alamat CSS, JS, dan font berganti
+// tiap deploy (?v=), jadi boleh disimpan browser selamanya.
+app.use(express.static(path.join(ROOT, 'public'), {
+  index: false,
+  redirect: false,
+  setHeaders(res, file) {
+    if (PROD && /[\\/]assets[\\/](css|js|spa|fonts)[\\/]/.test(file)) res.set('Cache-Control', 'public, max-age=31536000, immutable');
+  },
+}));
 
 // ---------- Alamat lama (situs statis) ----------
 app.get('/index.html', (req, res) => res.redirect(301, '/'));
@@ -302,13 +310,12 @@ app.get('/materi/gambar/*jalur', (req, res, next) => {
   }, (err) => err && next(err.status === 404 || err.code === 'ENOENT' ? undefined : err));
 });
 
-// File video di proyek (materi/video/), ikut dilindungi sesi. Browser meminta video sepotong-sepotong
-// (Range); tiap jawaban dibatasi 4 MB karena jawaban fungsi Vercel ada batasnya (sekitar 4,5 MB), dan
-// browser meminta potongan berikutnya sendiri.
-const POTONGAN_VIDEO = 4 * 1024 * 1024;
+// File video di proyek (materi/video/), ikut dilindungi sesi. Di Vercel tiap jawaban dibatasi 4 MB (jawaban
+// fungsinya maksimal sekitar 4,5 MB), dan browser meminta potongan berikutnya sendiri.
+const POTONGAN_VIDEO = VERCEL ? 4 * 1024 * 1024 : Infinity;
 app.get('/materi/video/*jalur', (req, res, next) => {
   const [, awal, akhir] = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || '') || [];
-  if (awal) req.headers.range = `bytes=${awal}-${Math.min(akhir ? Number(akhir) : Infinity, Number(awal) + POTONGAN_VIDEO - 1)}`;
+  if (awal && VERCEL) req.headers.range = `bytes=${awal}-${Math.min(akhir ? Number(akhir) : Infinity, Number(awal) + POTONGAN_VIDEO - 1)}`;
   res.sendFile(req.params.jalur.join('/'), {
     root: path.join(ROOT, 'materi', 'video'),
     dotfiles: 'deny',
@@ -316,7 +323,7 @@ app.get('/materi/video/*jalur', (req, res, next) => {
   }, (err) => err && next(err.status === 404 || err.code === 'ENOENT' ? undefined : err));
 });
 
-// Video dan PDF referensi di Google Drive, bila Google menolak permintaan langsung dari browser
+// Video dan PDF referensi di Google Drive, diambilkan lewat server ini
 app.get('/materi/drive/:id', isiFile);
 
 // Dokumen PDF (shared/dokumen.js): ikut dilindungi sesi. "inline" agar browser menampilkannya di
