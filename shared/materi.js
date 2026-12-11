@@ -60,12 +60,15 @@ export function namaPoin(topik) {
   return String(topik?.nama || '').replace(/(^|[\s-])(\p{Ll})/gu, (_, a, b) => a + b.toUpperCase());
 }
 
+/** Awal alamat file video di proyek (folder materi/video/), dilayani server/app.js. */
+export const JALUR_VIDEO = '/materi/video/';
+
 /**
- * Jenis tautan referensi untuk halaman Referensi: `video` (YouTube, atau Google Drive bertanda
- * "video": true) atau `teks` (PDF, dokumen, dan tautan bacaan lain).
+ * Jenis tautan referensi untuk halaman Referensi: `video` (YouTube, Google Drive bertanda
+ * "video": true, atau file video di proyek) atau `teks` (PDF, dokumen, dan tautan bacaan lain).
  */
 export function jenisReferensi(r) {
-  if (r?.video) return 'video';
+  if (r?.video || String(r?.url).startsWith(JALUR_VIDEO)) return 'video';
   try {
     const host = new URL(r.url).hostname.replace(/^(www|m)\./, '');
     if (/(^|\.)youtube\.com$|^youtu\.be$|^youtube-nocookie\.com$/.test(host)) return 'video';

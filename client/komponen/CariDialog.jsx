@@ -58,7 +58,7 @@ export function CariDialog() {
     const saatTombol = (e) => {
       const ketik = e.target.closest?.('input, textarea, select, [contenteditable="true"]');
       const pintas = (e.key === '/' && !ketik && !e.ctrlKey && !e.metaKey && !e.altKey) || ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'k');
-      if (!pintas || document.querySelector('.sedang-ujian, dialog[open]')) return;
+      if (!pintas || document.querySelector('.sedang-ujian, dialog:modal')) return;
       e.preventDefault();
       bukaRef.current();
     };

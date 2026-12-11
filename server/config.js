@@ -20,6 +20,12 @@ export const VERSI_ASET =
   process.env.VERCEL_DEPLOYMENT_ID?.slice(-10) ||
   Date.now().toString(36);
 
+/**
+ * API key Google (hanya Drive API, dibatasi ke alamat situs ini) untuk memutar video Drive di pemutar
+ * sendiri. Dikirim ke browser pengguna yang sudah masuk. Kosong = video Drive memakai pemutar Drive.
+ */
+export const KUNCI_DRIVE = (process.env.DRIVE_API_KEY || '').trim();
+
 export const SITUS = {
   nama: 'Materi SKD CPNS 2026',
   url: 'https://materi-skd.vercel.app',

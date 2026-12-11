@@ -475,8 +475,235 @@ dialog.menutup::backdrop {
   to { opacity: 0; }
 }
 
-body:has(dialog[open]) {
+/* Hanya dialog modal: pemutar video kecil juga <dialog open>, tetapi halaman di belakangnya tetap bisa digulir */
+body:has(dialog:modal) {
   overflow: hidden;
+}
+
+/* ---------- Pemutar video (client/komponen/Pemutar.jsx) ----------
+   Satu <dialog> untuk dua ukuran. Besar: selayar penuh di HP, jendela di tengah mulai sm (bila layarnya
+   cukup tinggi). Kecil: kartu di kanan bawah, di HP tepat di atas bar bawah; tombol "Isi halaman" naik
+   ke atasnya. */
+:root {
+  --lebar-video-kecil: min(60vw, 15rem);
+  --tinggi-video-kecil: calc(var(--lebar-video-kecil) * 9 / 16 + 2.75rem); /* video + sebaris tombol */
+}
+
+@media (width >= 40rem) {
+  :root {
+    --lebar-video-kecil: 20rem;
+  }
+}
+
+dialog.pemutar {
+  position: fixed;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  color: #fff;
+  background: var(--color-korpri-950);
+}
+
+dialog.pemutar[data-mode="besar"] {
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+}
+
+dialog.pemutar[data-mode="kecil"] {
+  inset: auto 1rem calc(var(--tinggi-nav-bawah) + 0.75rem) auto;
+  z-index: 35; /* di atas halaman, di bawah header & bar bawah */
+  width: var(--lebar-video-kecil);
+  border-radius: 0.75rem;
+  box-shadow: 0 12px 32px -8px rgb(5 12 25 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.2);
+  animation: none;
+}
+
+@media (width >= 48rem) {
+  dialog.pemutar[data-mode="kecil"] {
+    right: 1.5rem;
+    bottom: max(1.25rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* Ruang di akhir halaman, supaya tombol paling bawah (mis. Subbab berikutnya) tidak tertutup video kecil */
+body:has(.pemutar[data-mode="kecil"]) main {
+  padding-bottom: calc(var(--tinggi-video-kecil) + 1rem);
+}
+
+body:has(.pemutar[data-mode="kecil"]) .tombol-isi {
+  translate: 0 calc(-1 * (var(--tinggi-video-kecil) + 0.75rem));
+}
+
+.pemutar-isi {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-korpri-950);
+}
+
+.pemutar[data-mode="besar"] .pemutar-isi {
+  height: 100%;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+.pemutar-bingkai {
+  position: relative;
+  flex: none;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.pemutar-layar {
+  position: absolute;
+  inset: 0;
+}
+
+.pemutar-layar > * {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: contain;
+}
+
+/* HP tegak: video dan tombolnya di tengah layar, judul tetap di atas */
+.pemutar[data-mode="besar"] .pemutar-bingkai {
+  margin-top: auto;
+}
+
+.pemutar-kaki {
+  margin-bottom: auto;
+}
+
+.pemutar-kendali {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 0.5rem;
+  padding: 0.25rem 0.5rem 0.5rem;
+}
+
+.pemutar-garis {
+  order: -1;
+  width: 100%;
+  min-height: 2.5rem;
+  padding-inline: 0.5rem;
+}
+
+/* Cukup lebar (atau HP mendatar): semua tombol sebaris dengan garis waktu */
+@media (width >= 40rem), (orientation: landscape) {
+  .pemutar-kendali {
+    flex-wrap: nowrap;
+    padding-block: 0.25rem;
+  }
+
+  .pemutar-garis {
+    order: 0;
+    flex: 1;
+    width: auto;
+  }
+}
+
+/* HP mendatar dan layar penuh: video mengisi sisa tinggi layar */
+@media (height < 30rem) and (orientation: landscape) {
+  .pemutar[data-mode="besar"] .pemutar-bingkai {
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    aspect-ratio: auto;
+  }
+
+  .pemutar-kaki {
+    margin: 0;
+  }
+}
+
+.pemutar .pemutar-isi:fullscreen .pemutar-bingkai {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  aspect-ratio: auto;
+}
+
+.pemutar-isi:fullscreen .pemutar-kaki {
+  margin: 0;
+}
+
+.pemutar-isi:fullscreen .pemutar-atas {
+  display: none;
+}
+
+@media (width >= 40rem) and (height >= 30rem) {
+  dialog.pemutar[data-mode="besar"] {
+    margin: auto;
+    /* Judul + tombol sekitar 7rem, sisanya jarak ke tepi layar */
+    width: min(100vw - 3rem, 72rem, (100dvh - 11rem) * 16 / 9);
+    height: fit-content;
+    border-radius: 1rem;
+    box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.15);
+  }
+}
+
+/* Garis tipis kemajuan di pemutar kecil */
+.pemutar-sisa {
+  height: 3px;
+  background: linear-gradient(var(--color-emas-400), var(--color-emas-400)) left / var(--isi, 0%) 100% no-repeat rgb(255 255 255 / 0.2);
+}
+
+/* Geseran (garis waktu dan suara): --isi = bagian yang sudah lewat, --muat = yang sudah terunduh.
+   Tinggi sentuhnya 1.75rem, garisnya sendiri 4px. */
+.geser {
+  --garis: linear-gradient(to right, var(--color-emas-400) var(--isi, 0%), rgb(255 255 255 / 0.45) var(--isi, 0%) var(--muat, 0%), rgb(255 255 255 / 0.2) var(--muat, 0%));
+  height: 1.75rem;
+  appearance: none;
+  background: var(--garis) center / 100% 4px no-repeat;
+  cursor: pointer;
+}
+
+.geser:disabled {
+  cursor: default;
+}
+
+.geser:focus {
+  outline: none;
+}
+
+.geser::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-emas-300);
+}
+
+.geser::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-emas-300);
+}
+
+.geser::-moz-range-track {
+  background: none;
+}
+
+.geser:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgb(230 198 107 / 0.4);
+}
+
+.geser:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 4px rgb(230 198 107 / 0.4);
+}
+
+.geser:disabled::-webkit-slider-thumb {
+  visibility: hidden;
 }
 
 /* ---------- Isi halaman (client/komponen/IsiHalaman.jsx): tombol mengambang kanan bawah + panel di atasnya ---------- */

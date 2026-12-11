@@ -1,9 +1,25 @@
+import { JALUR_VIDEO } from '../../shared/materi.js';
+
+/** Menit awal di tautan YouTube (?t=90, ?t=1h2m3s, ?start=90) → detik. */
+function detikAwal(u) {
+  const t = u.searchParams.get('t') || u.searchParams.get('start') || '';
+  if (/^\d+s?$/.test(t)) return Number.parseInt(t, 10);
+  const [, j, m, d] = t.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/) || [];
+  return (Number(j) || 0) * 3600 + (Number(m) || 0) * 60 + (Number(d) || 0);
+}
+
 /**
- * Kenali sumber tautan referensi agar tombolnya bisa memakai gaya sumbernya.
- * @returns {{jenis:'youtube'|'drive'|'lain', sumber:string, ket:string, aksi:string, idVideo?:string}}
+ * Kenali sumber tautan referensi agar tampilannya bisa memakai gaya sumbernya.
+ * @returns {{jenis:'youtube'|'drive'|'lokal'|'lain', sumber:string, ket:string, aksi:string, kunci?:string, idVideo?:string, idFile?:string, mulai?:number}}
+ * `kunci` ada hanya bila tautannya video yang bisa diputar di dalam web (komponen/Pemutar.jsx): penanda
+ * tetap video itu, dipakai juga untuk mengingat posisi terakhirnya (lib/pemutar.js).
  * `video`: tandai tautan Drive sebagai video (tidak terlihat dari URL-nya).
  */
 export function infoTautan(alamat, { video = false } = {}) {
+  // File video di proyek (materi/video/), dilayani server kita sendiri
+  if (String(alamat).startsWith(JALUR_VIDEO)) {
+    return { jenis: 'lokal', sumber: '', ket: 'Video', aksi: 'Putar video', kunci: `lokal:${String(alamat).slice(JALUR_VIDEO.length)}` };
+  }
   let u;
   try {
     u = new URL(alamat);
@@ -15,11 +31,17 @@ export function infoTautan(alamat, { video = false } = {}) {
     const jalur = u.pathname.split('/').filter(Boolean);
     const kandidat = host === 'youtu.be' ? jalur[0] : u.searchParams.get('v') || (['shorts', 'embed', 'live'].includes(jalur[0]) ? jalur[1] : '');
     const idVideo = /^[\w-]{11}$/.test(kandidat || '') ? kandidat : undefined;
-    return { jenis: 'youtube', sumber: 'YouTube', ket: idVideo ? 'Video YouTube' : 'YouTube', aksi: 'Tonton di YouTube', idVideo };
+    if (!idVideo) return { jenis: 'youtube', sumber: 'YouTube', ket: 'YouTube', aksi: 'Tonton di YouTube' };
+    return { jenis: 'youtube', sumber: 'YouTube', ket: 'Video YouTube', aksi: 'Putar video YouTube', idVideo, kunci: `yt:${idVideo}`, mulai: detikAwal(u) };
   }
   if (host === 'drive.google.com' || host === 'docs.google.com') {
     const p = u.pathname;
-    if (video) return { jenis: 'drive', sumber: 'Google Drive', ket: 'Video Google Drive', aksi: 'Tonton di Google Drive' };
+    if (video) {
+      const [, idJalur] = p.match(/\/file\/d\/([\w-]+)/) || [];
+      const idFile = idJalur || (/^[\w-]+$/.test(u.searchParams.get('id') || '') ? u.searchParams.get('id') : undefined);
+      if (!idFile) return { jenis: 'drive', sumber: 'Google Drive', ket: 'Video Google Drive', aksi: 'Tonton di Google Drive' };
+      return { jenis: 'drive', sumber: 'Google Drive', ket: 'Video Google Drive', aksi: 'Putar video Drive', idFile, kunci: `drive:${idFile}` };
+    }
     const ket = /\/folders\//.test(p) ? 'Folder Google Drive'
       : /^\/document\//.test(p) ? 'Google Dokumen'
       : /^\/spreadsheets\//.test(p) ? 'Google Spreadsheet'

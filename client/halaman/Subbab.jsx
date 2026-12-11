@@ -12,6 +12,7 @@ import { PenandaBaca } from '../komponen/PenandaBaca.jsx';
 import { useBukaKisi } from '../komponen/KisiDialog.jsx';
 import { useSubtes, Ringkasan } from './Subtes.jsx';
 import { KartuReferensi } from '../komponen/KartuReferensi.jsx';
+import { usePutarVideo } from '../komponen/Pemutar.jsx';
 import { SalinMateri } from '../komponen/SalinMateri.jsx';
 import { siapkanSubbab } from '../data.js';
 import { useJudul, SITUS } from '../lib/halaman.js';
@@ -25,17 +26,20 @@ import { url, adaIsi, namaPoin } from '../../shared/materi.js';
 const BARU = <span className="sr-only"> (membuka tab baru)</span>;
 const FOKUS = 'focus:outline-hidden focus-visible:ring-4';
 
-/** Tombol referensi: tampilannya mengikuti sumbernya (YouTube merah, Google Drive putih + logo). */
+/**
+ * Tombol referensi: tampilannya mengikuti sumbernya (YouTube merah, Google Drive putih + logo). Video
+ * diputar di dalam web (komponen/Pemutar.jsx), selain itu tautan ke tab baru.
+ */
 function TombolSumber({ r }) {
-  const { jenis, aksi } = r.info;
+  const { jenis, aksi, kunci } = r.info;
+  const putar = usePutarVideo();
   const dasar = `inline-flex min-h-[44px] items-center gap-2 rounded-full px-3.5 py-1 font-display text-sm font-bold transition ${FOKUS}`;
-  if (jenis === 'youtube') {
-    return <a href={r.url} target="_blank" rel="noopener noreferrer" className={`${dasar} bg-[#CC0000] text-white hover:bg-[#A80000] focus-visible:ring-red-200`}><IkonYouTube className="h-4 w-[1.4rem] shrink-0" putih />{aksi}{BARU}</a>;
-  }
-  if (jenis === 'drive') {
-    return <a href={r.url} target="_blank" rel="noopener noreferrer" className={`${dasar} border border-[#c4c7c5] bg-white text-[#1f1f1f] hover:bg-[#f1f4f9] focus-visible:ring-[#d3e3fd] gelap:border-slate-300 gelap:text-slate-900 gelap:hover:bg-slate-100`}><IkonDrive className="h-4 w-[1.1rem] shrink-0" />{aksi}{BARU}</a>;
-  }
-  return <a href={r.url} target="_blank" rel="noopener noreferrer" className={`${dasar} bg-white text-korpri-800 ring-1 ring-korpri-300 hover:bg-korpri-50 focus-visible:ring-korpri-200`}><Ikon n="luar" className="h-4 w-4 shrink-0" />{aksi}{BARU}</a>;
+  const tombol = (gaya, isi) => (kunci
+    ? <button type="button" onClick={() => putar(r)} aria-haspopup="dialog" className={`${dasar} ${gaya}`}>{isi}{aksi}</button>
+    : <a href={r.url} target="_blank" rel="noopener noreferrer" className={`${dasar} ${gaya}`}>{isi}{aksi}{BARU}</a>);
+  if (jenis === 'youtube') return tombol('bg-[#CC0000] text-white hover:bg-[#A80000] focus-visible:ring-red-200', <IkonYouTube className="h-4 w-[1.4rem] shrink-0" putih />);
+  if (jenis === 'drive') return tombol('border border-[#c4c7c5] bg-white text-[#1f1f1f] hover:bg-[#f1f4f9] focus-visible:ring-[#d3e3fd] gelap:border-slate-300 gelap:text-slate-900 gelap:hover:bg-slate-100', <IkonDrive className="h-4 w-[1.1rem] shrink-0" />);
+  return tombol('bg-white text-korpri-800 ring-1 ring-korpri-300 hover:bg-korpri-50 focus-visible:ring-korpri-200', <Ikon n={kunci ? 'video' : 'luar'} className="h-4 w-4 shrink-0" />);
 }
 
 /** Kartu Sebelumnya/Berikutnya. Pindah bab disebutkan, supaya tidak diam-diam menyeberang ke materi lain. */
@@ -83,9 +87,9 @@ function IsiSubbab({ s }) {
   const judul = useMemo(() => siapkanJudul(s.konten, s.soal), [s]);
   // "video": true di JSON menandai video Google Drive (dari URL Drive, video dan PDF tidak bisa dibedakan)
   const referensi = useMemo(() => (s.referensi || []).filter((r) => r?.url).map((r) => ({ ...r, info: infoTautan(r.url, { video: r.video }) })), [s]);
-  // Tombol cepat di bawah judul: satu per jenis tombol (YouTube, Google Drive, video Google Drive), labelnya tak kembar
+  // Tombol cepat di bawah judul: satu per jenis tombol (video YouTube, Drive, video Drive, video di proyek), labelnya tak kembar
   const tombolCepat = [];
-  for (const j of ['youtube', 'drive']) {
+  for (const j of ['youtube', 'drive', 'lokal']) {
     for (const r of referensi) if (r.info.jenis === j && !tombolCepat.some((t) => t.info.aksi === r.info.aksi)) tombolCepat.push(r);
   }
   const judulBagian = [...judul.headings];

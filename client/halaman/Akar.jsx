@@ -8,6 +8,7 @@ import { KisiDialog } from '../komponen/KisiDialog.jsx';
 import { CariDialog } from '../komponen/CariDialog.jsx';
 import { PengelolaGulir } from '../komponen/PengelolaGulir.jsx';
 import { SaranPasang } from '../komponen/SaranPasang.jsx';
+import { Pemutar } from '../komponen/Pemutar.jsx';
 import { usePantauSesi } from '../lib/sesi.js';
 import { kirimTertunda } from '../lib/penyimpanan.js';
 import { kirimDibaca } from '../lib/dibaca.js';
@@ -69,7 +70,8 @@ export function Akar() {
       <Outlet />
       <KisiDialog />
       <CariDialog />
-      {/* Di sini, bukan di tiap halaman, supaya saran tetap ada saat pindah halaman */}
+      {/* Di sini, bukan di tiap halaman, supaya video dan saran tetap ada saat pindah halaman */}
+      <Pemutar />
       <SaranPasang />
     </>
   );

@@ -101,7 +101,7 @@ export default function Referensi() {
       <header className="mb-6">
         <h1 className="text-2xl font-extrabold leading-tight tracking-tight text-korpri-900 focus:outline-hidden sm:text-4xl" tabIndex={-1}>Referensi {subtes.kode}</h1>
         <p className="mt-2 max-w-baca leading-relaxed text-slate-700">
-          Video dan PDF/materi teks yang dipakai di subbab {subtes.kode}, dikelompokkan per materi. Tautan dibuka di tab baru.
+          Video dan PDF/materi teks yang dipakai di subbab {subtes.kode}, dikelompokkan per materi. Video diputar di sini; PDF dan tautan lain dibuka di tab baru.
         </p>
       </header>
 

@@ -23,9 +23,14 @@ app.use(
       useDefaults: false,
       directives: {
         defaultSrc: ["'self'"],
-        scriptSrc: ["'self'"],
+        // YouTube: skrip IFrame API untuk pemutar video (client/lib/mesinVideo.js), hanya dua alamat ini
+        scriptSrc: ["'self'", 'https://www.youtube.com/iframe_api', 'https://www.youtube.com/s/player/'],
         styleSrc: ["'self'"],
-        imgSrc: ["'self'", 'data:', 'https://i.ytimg.com'],
+        // Gambar mini video YouTube dan Drive
+        imgSrc: ["'self'", 'data:', 'https://i.ytimg.com', 'https://lh3.googleusercontent.com'],
+        // Pemutar video: iframe YouTube dan Drive, <video> dari server ini atau Drive API
+        frameSrc: ['https://www.youtube-nocookie.com', 'https://www.youtube.com', 'https://drive.google.com'],
+        mediaSrc: ["'self'", 'https://www.googleapis.com'],
         fontSrc: ["'self'"],
         connectSrc: ["'self'"],
         manifestSrc: ["'self'"],
@@ -290,6 +295,20 @@ app.get('/subtes/:id/latihan/:no/pembahasan', kecil, halaman);
 app.get('/materi/gambar/*jalur', (req, res, next) => {
   res.sendFile(req.params.jalur.join('/'), {
     root: path.join(ROOT, 'materi', 'gambar'),
+    dotfiles: 'deny',
+    headers: { 'Cache-Control': 'private, max-age=86400' },
+  }, (err) => err && next(err.status === 404 || err.code === 'ENOENT' ? undefined : err));
+});
+
+// File video di proyek (materi/video/), ikut dilindungi sesi. Browser meminta video sepotong-sepotong
+// (Range); tiap jawaban dibatasi 4 MB karena jawaban fungsi Vercel ada batasnya (sekitar 4,5 MB), dan
+// browser meminta potongan berikutnya sendiri.
+const POTONGAN_VIDEO = 4 * 1024 * 1024;
+app.get('/materi/video/*jalur', (req, res, next) => {
+  const [, awal, akhir] = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || '') || [];
+  if (awal) req.headers.range = `bytes=${awal}-${Math.min(akhir ? Number(akhir) : Infinity, Number(awal) + POTONGAN_VIDEO - 1)}`;
+  res.sendFile(req.params.jalur.join('/'), {
+    root: path.join(ROOT, 'materi', 'video'),
     dotfiles: 'deny',
     headers: { 'Cache-Control': 'private, max-age=86400' },
   }, (err) => err && next(err.status === 404 || err.code === 'ENOENT' ? undefined : err));

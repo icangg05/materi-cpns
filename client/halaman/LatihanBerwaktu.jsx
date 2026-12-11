@@ -31,6 +31,7 @@ import { TOMBOL, IsiSoal, PilihanJawaban, PetaSoal, AlokasiWaktu, SorotanWaktu, 
 import { useAwal } from '../data.js';
 import { usePantau } from '../lib/pantau.js';
 import { useJudul, SITUS } from '../lib/halaman.js';
+import { tutupVideo } from '../lib/pemutar.js';
 import { tambahRiwayatLatihan, MAKS_RIWAYAT, kurangiGerak } from '../lib/penyimpanan.js';
 import { TEKS_WAKTU } from '../lib/waktu.js';
 import { url } from '../../shared/materi.js';
@@ -369,6 +370,11 @@ function Sesi({ subtes, latihan }) {
     if (window.confirm(PESAN_KELUAR)) blocker.proceed();
     else blocker.reset();
   }, [blocker]);
+
+  // Mode fokus: video yang sedang diputar (lib/pemutar.js) ditutup begitu ujian dimulai
+  useEffect(() => {
+    if (fase === 'ujian') tutupVideo();
+  }, [fase]);
 
   // ---- Masuk/keluar mode ujian, pindah soal: mulai dari atas, fokus ke judulnya ----
   // Persiapan ↔ hasil berpindah lewat alamat, jadi gulir dan fokusnya diurus PengelolaGulir

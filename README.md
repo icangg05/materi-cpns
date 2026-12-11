@@ -137,12 +137,12 @@ client/                  Aplikasi React (SPA), dibuild Vite ke public/assets/spa
 ├── data.js              Loader: mengambil /data/... dan menyimpannya di memori
 ├── halaman/             Halaman: Akar (kerangka + galat), Beranda, Subtes (ringkasan), Subbab, InfoLogin,
 │                        Mini Tryout (MiniTryout, DaftarLatihan, LatihanBerwaktu, PembahasanLatihan)
-├── komponen/            Header/footer/pita, daftar materi, modal kisi-kisi & jadwal, dialog cari, blok materi,
+├── komponen/            Header/footer/pita, pemutar video, daftar materi, modal kisi-kisi & jadwal, dialog cari, blok materi,
 │                        latihan soal, bagian bersama latihan berwaktu (Ujian), panel Isi halaman,
 │                        garis kemajuan baca, penanda sudah dibaca, pengelola posisi gulir
 └── lib/                 Format teks & judul, jadwal, tautan referensi, sesi, PWA, penyimpanan browser
                          (termasuk salinan & antrean kirim riwayat Mini Tryout), pencarian, tanda sudah
-                         dibaca, ukuran teks & tema pilihan pengguna
+                         dibaca, ukuran teks & tema pilihan pengguna, pemutar video (pemutar, mesinVideo)
 shared/                  Dipakai server dan React: ikon SVG, struktur kisi-kisi & statistik materi, pola URL,
                          id judul bagian materi, penilaian, ambang batas & pilihan durasi latihan berwaktu
 server/
@@ -171,6 +171,7 @@ materi/
 ├── twk.json, tiu.json, tkp.json   Materi per subtes: bab → subbab → konten + soal
 ├── latihan/             Latihan berwaktu: satu file per latihan, <subtes>-<nomor>.json
 ├── gambar/              Gambar yang dipakai di materi (figural/: ilustrasi SVG dari scripts/gambar-figural.js, soal-*.svg jiplakan video/PDF dari scripts/jiplak-figural.py, jawab-*.svg gambar jawaban dari scripts/jawaban-figural.js)
+├── video/               File video referensi (opsional, klip pendek; lihat Pemutar video)
 └── sumber/              File sumber asli (PDF), tidak ikut di-deploy
 ```
 
@@ -237,9 +238,36 @@ Gambar soal memuat deret soal dan opsi A–E sekaligus, seperti di CAT, sehingga
 
 Pengecualian format: `og-image.png`, `apple-touch-icon.png`, ikon `site.webmanifest`, dan `favicon.ico` tetap PNG/ICO karena WhatsApp, iPhone, dan Android memerlukannya.
 
-`referensi` (opsional) tampil sebagai bagian **Referensi Materi** di akhir materi. Sumbernya dikenali otomatis dari URL: tautan YouTube tampil dengan thumbnail video dan tombol merah **Tonton di YouTube**, tautan Google Drive/Docs dengan logo Drive dan tombol **Buka di Google Drive** (jenisnya, misalnya folder atau file, ikut terbaca). Tautan lain tampil netral. Tombol cepat di bawah judul subbab dibuat untuk tautan YouTube dan Drive pertama. Dari URL Drive, video dan PDF tidak bisa dibedakan, jadi tautan video Drive diberi `"video": true` agar tombolnya menjadi **Tonton di Google Drive**.
+`referensi` (opsional) tampil sebagai bagian **Referensi Materi** di akhir materi. Sumbernya dikenali otomatis dari URL (`client/lib/tautan.js`). Video diputar langsung di web (lihat [Pemutar video](#pemutar-video)); tautan lain dibuka di tab baru. Tombol cepat di bawah judul subbab dibuat untuk tautan video dan Drive pertama tiap jenis.
+
+| Sumber | Ditulis di JSON | Tampil sebagai |
+| --- | --- | --- |
+| YouTube | `"url": "https://www.youtube.com/watch?v=…"` (juga `youtu.be`, `/live/`, `/shorts/`; `&t=90` = mulai dari detik itu) | Video, tombol **Putar video YouTube** |
+| Video Google Drive | `"url": "https://drive.google.com/file/d/…/view"` dan `"video": true` (dari URL Drive, video dan PDF tidak bisa dibedakan). Berbagi: siapa saja yang punya tautan | Video, tombol **Putar video Drive** |
+| File video di proyek | `"url": "/materi/video/nama-file.mp4"`, filenya di `materi/video/` | Video, tombol **Putar video** |
+| PDF, folder, atau dokumen Drive | `"url": "https://drive.google.com/…"` | Tautan **Buka di Google Drive** |
+| Lainnya | `"url": "https://…"` | Tautan biasa |
 
 **Halaman Referensi** (`/subtes/<id>/referensi`, `client/halaman/Referensi.jsx`) mengumpulkan semua referensi satu subtes. Halaman ini dibuka lewat kartu **Semua referensi** di ringkasan subtes atau menu **Referensi** di daftar materi; keduanya hanya tampil bila subtes punya referensi. Tautan yang dipakai beberapa subbab cukup tampil sekali (`kumpulkanReferensi` di `shared/materi.js`). Isinya dipisah dua tab: **Video** (YouTube dan Drive bertanda `"video": true`) dan **PDF & Teks** (file Drive, dokumen, dan tautan bacaan lain). Lalu dikelompokkan per bab mengikuti urutan kisi-kisi. Di bawah tiap tautan tertulis pemakaiannya: "Dipakai di semua subbab Nasionalisme (6)", atau tautan ke subbab tertentu ("Dibahas di Sila ke-1"). Tab yang dipilih disimpan di riwayat, jadi Kembali dari subbab membuka tab yang sama. Jumlah referensi per jenis ikut di kerangka materi (`/data/awal`), sedangkan daftarnya diambil saat halaman dibuka.
+
+### Pemutar video
+
+Semua video referensi diputar di dalam web (diminta pengguna 2026-12-11) oleh satu pemutar, `client/komponen/Pemutar.jsx`, yang dipasang sekali di `Akar`. Pemutarnya dibuka besar, lalu bisa dikecilkan ke kanan bawah; videonya tetap jalan saat membaca materi atau pindah halaman. Tombol Kembali, Esc, dan klik latar mengecilkan; tombol X menutup. Mulai Mini Tryout menutupnya juga.
+
+- **Kendali**: putar/jeda, mundur/maju 10 detik, garis waktu, kecepatan 0,75–2×, suara, layar penuh. Papan ketik (saat fokus di pemutar): spasi atau K, ←/→, M, F. Letaknya di bawah video, tidak menumpuk di atasnya, sesuai aturan pemutar sematan YouTube.
+- **Posisi terakhir** tiap video diingat per perangkat (localStorage `cpns2026.video`, maks. 50 video) dan dilanjutkan saat dibuka lagi; kartu referensi menampilkannya ("Sampai 12:30"). Tidak ditulis saat mode pantau.
+- **YouTube** memakai IFrame Player API (`youtube-nocookie.com`). Video yang pemiliknya melarang disematkan menampilkan pesan dan tautan ke YouTube.
+- **Google Drive** menolak `<video>` langsung dari situs lain, jadi ada dua cara. Bila `DRIVE_API_KEY` diisi, video diambil lewat Drive API dan memakai kendali kita. Tanpa key, atau bila Google menolaknya, dipakai pemutar Drive (iframe) dengan tombolnya sendiri; posisi terakhirnya tidak bisa diingat.
+- **File di proyek** (`materi/video/`) dilayani `server/app.js` setelah masuk, sepotong-sepotong (maks. 4 MB per permintaan, karena jawaban fungsi Vercel dibatasi sekitar 4,5 MB). Pakai MP4 H.264 + AAC, hanya untuk klip pendek: GitHub menolak file di atas 100 MB dan fungsi Vercel menampung sekitar 250 MB. Repo ini publik, jadi rekaman kelas berbayar taruh di Drive.
+
+Mesin tiap sumber ada di `client/lib/mesinVideo.js`, keadaan pemutar dan posisi terakhir di `client/lib/pemutar.js`. Alamat luar yang diizinkan diatur di CSP `server/app.js`.
+
+Membuat `DRIVE_API_KEY` (gratis, opsional):
+
+1. Di https://console.cloud.google.com buat proyek, lalu **APIs & Services → Library → Google Drive API → Enable**.
+2. **Credentials → Create credentials → API key**.
+3. Buka key itu. **Application restrictions**: *Websites*, isi `https://materi-skd.vercel.app/*` (tambahkan `http://localhost:3000/*` untuk mencoba di lokal). **API restrictions**: *Google Drive API* saja.
+4. Vercel → proyek → **Settings → Environment Variables**: `DRIVE_API_KEY`, lalu deploy ulang. Di lokal: `.env`.
 
 **Salin materi** (chip terakhir di bawah judul subbab, `client/komponen/SalinMateri.jsx`) menyalin isi subbab sebagai teks Markdown, untuk ditempel ke model AI saat ada yang kurang jelas (diminta pengguna 2026-12-09). Isinya sama dengan halaman: judul dan posisinya (mis. "TWK › Pancasila › Sila ke-1"), materi, Referensi Materi, lalu Latihan Soal beserta kunci (atau skor TKP) dan pembahasannya. Teks materi sudah memakai `**tebal**`/`*miring*`, jadi dipakai apa adanya; tabel menjadi tabel Markdown, callout menjadi kutipan berjudul, dan gambar ditulis sebagai `[Gambar: alt — caption]` karena gambarnya hanya bisa dibuka setelah masuk (`client/lib/markdown.js`). Tombol unduh di sebelahnya menyimpan isi yang sama sebagai file `<subtes>-<bab>-<subbab>.md`. Bila Clipboard API ditolak browser, salinan memakai cara lama (textarea tersembunyi). Label tombol berganti "Tersalin" selama 2,5 detik tanpa mengubah lebarnya, dan tombol ini tidak ikut dicetak.
 
@@ -467,7 +495,7 @@ Selain tombol di menu akun, situs menampilkan saran memasang aplikasi (`client/k
 
 ## Deploy (Vercel)
 
-Push ke `main` otomatis di-deploy ke https://materi-skd.vercel.app/. Pengaturannya di `vercel.json`: `npm run build` membuat CSS dan JS (React) ke `public/`, file di `public/` dilayani langsung oleh CDN, dan semua alamat lain diteruskan ke fungsi `api/index.js` (Express). Template, skema database (`server/skema.sql`, dibaca `server/skema.js` saat tabel atau kolom baru belum ada), JSON materi (termasuk `materi/latihan/`), dan gambar materi ikut dibundel ke fungsi lewat `includeFiles`. File yang dibaca dengan `fs` tidak terlacak otomatis oleh Vercel, jadi file baru semacam itu harus ditambahkan ke daftar ini; fungsinya berjalan di wilayah `sin1` (Singapura) dan butuh `DATABASE_URL` dari integrasi Neon; `materi/sumber/` dikecualikan lewat `.vercelignore`. `vercel.json` juga memasang header `X-Robots-Tag: noindex, nofollow` untuk semua alamat, termasuk file statis.
+Push ke `main` otomatis di-deploy ke https://materi-skd.vercel.app/. Pengaturannya di `vercel.json`: `npm run build` membuat CSS dan JS (React) ke `public/`, file di `public/` dilayani langsung oleh CDN, dan semua alamat lain diteruskan ke fungsi `api/index.js` (Express). Template, skema database (`server/skema.sql`, dibaca `server/skema.js` saat tabel atau kolom baru belum ada), JSON materi (termasuk `materi/latihan/`), serta gambar dan video materi ikut dibundel ke fungsi lewat `includeFiles`. File yang dibaca dengan `fs` tidak terlacak otomatis oleh Vercel, jadi file baru semacam itu harus ditambahkan ke daftar ini; fungsinya berjalan di wilayah `sin1` (Singapura) dan butuh `DATABASE_URL` dari integrasi Neon (`DRIVE_API_KEY` opsional, lihat [Pemutar video](#pemutar-video)); `materi/sumber/` dikecualikan lewat `.vercelignore`. `vercel.json` juga memasang header `X-Robots-Tag: noindex, nofollow` untuk semua alamat, termasuk file statis.
 
 CSS dan JS (`/assets/css`, `/assets/js`, `/assets/spa`) diberi `?v=<commit>` dan cache 1 tahun, jadi tiap deploy otomatis memakai versi baru. Gambar materi (`/materi/gambar`, cache 1 hari) juga diberi `?v=<commit>` oleh `srcGambar` di `client/lib/teks.js`, jadi gambar yang diubah tanpa ganti nama langsung tampil versi barunya. Folder `client/` dan `shared/` tidak perlu `includeFiles`: `client/` sudah menjadi `app.js`, dan `shared/` ikut terbawa karena di-`import` server.
 

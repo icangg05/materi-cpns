@@ -7,7 +7,7 @@
   "rewrites": [{ "source": "/(.*)", "destination": "/api" }],
   "functions": {
     "api/index.js": {
-      "includeFiles": "{views/**,server/skema.sql,materi/*.json,materi/latihan/*.json,materi/gambar/**,materi/dokumen/**}"
+      "includeFiles": "{views/**,server/skema.sql,materi/*.json,materi/latihan/*.json,materi/gambar/**,materi/video/**,materi/dokumen/**}"
     }
   },
   "headers": [

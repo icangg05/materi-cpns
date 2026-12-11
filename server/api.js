@@ -6,7 +6,7 @@ import * as riwayat from './riwayat.js';
 import * as dibaca from './dibaca.js';
 import { tersedia as riwayatTersedia } from './sesi.js';
 import { render } from './views.js';
-import { SITUS } from './config.js';
+import { SITUS, KUNCI_DRIVE } from './config.js';
 import { ringkasMateri, kumpulkanReferensi } from '../shared/materi.js';
 import { ringkasLatihan } from '../shared/latihan.js';
 import { indeksCari } from './cari.js';
@@ -110,6 +110,8 @@ export async function awal(req, res) {
     materi,
     latihan,
     jadwal,
+    // Pemutar video (client/komponen/Pemutar.jsx): API key untuk video Drive, atau '' bila belum diisi
+    kunciDrive: KUNCI_DRIVE,
     riwayat: riwayatAkun,
     // { [subtes]: { "<bab>/<subbab>": ms } }, atau null bila database bermasalah
     dibaca: dibacaAkun,
