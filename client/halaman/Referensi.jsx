@@ -40,7 +40,7 @@ export default function Referensi() {
       if (!babPertama) continue;
       const peta = hasil[r.jenis] || hasil.teks;
       if (!peta.has(babPertama)) peta.set(babPertama, { e: struktur.urutan[posisi.get(babPertama)], isi: [] });
-      peta.get(babPertama).isi.push({ ...r, info: infoTautan(r.url, { video: r.video }) });
+      peta.get(babPertama).isi.push({ ...r, info: infoTautan(r.url, r) });
     }
     const urut = (peta) => [...peta.values()].sort((a, b) => posisi.get(a.e.bab.id) - posisi.get(b.e.bab.id));
     return { video: urut(hasil.video), teks: urut(hasil.teks) };

@@ -13,9 +13,10 @@ function detikAwal(u) {
  * @returns {{jenis:'youtube'|'drive'|'lokal'|'lain', sumber:string, ket:string, aksi:string, kunci?:string, idVideo?:string, idFile?:string, mulai?:number}}
  * `kunci` ada hanya bila tautannya video yang bisa diputar di dalam web (komponen/Pemutar.jsx): penanda
  * tetap video itu, dipakai juga untuk mengingat posisi terakhirnya (lib/pemutar.js).
- * `video`: tandai tautan Drive sebagai video (tidak terlihat dari URL-nya).
+ * `video` dan `judul`: dari URL Drive tidak terlihat isinya, jadi video ditandai `video`, PDF dikenali
+ * dari judulnya ("… (PDF)").
  */
-export function infoTautan(alamat, { video = false } = {}) {
+export function infoTautan(alamat, { video = false, judul = '' } = {}) {
   // File video di proyek (materi/video/), dilayani server kita sendiri
   if (String(alamat).startsWith(JALUR_VIDEO)) {
     return { jenis: 'lokal', sumber: '', ket: 'Video', aksi: 'Putar video', kunci: `lokal:${String(alamat).slice(JALUR_VIDEO.length)}` };
@@ -42,6 +43,7 @@ export function infoTautan(alamat, { video = false } = {}) {
       if (!idFile) return { jenis: 'drive', sumber: 'Google Drive', ket: 'Video Google Drive', aksi: 'Tonton di Google Drive' };
       return { jenis: 'drive', sumber: 'Google Drive', ket: 'Video Google Drive', aksi: 'Putar video Drive', idFile, kunci: `drive:${idFile}` };
     }
+    if (/\bPDF\b/i.test(judul)) return { jenis: 'drive', sumber: 'Google Drive', ket: 'PDF Google Drive', aksi: 'Buka PDF materi' };
     const ket = /\/folders\//.test(p) ? 'Folder Google Drive'
       : /^\/document\//.test(p) ? 'Google Dokumen'
       : /^\/spreadsheets\//.test(p) ? 'Google Spreadsheet'

@@ -86,8 +86,8 @@ function IsiSubbab({ s }) {
   // Id judul bagian disiapkan dulu: dipakai panel Isi halaman dan judul di isi materi
   const judul = useMemo(() => siapkanJudul(s.konten, s.soal), [s]);
   // "video": true di JSON menandai video Google Drive (dari URL Drive, video dan PDF tidak bisa dibedakan)
-  const referensi = useMemo(() => (s.referensi || []).filter((r) => r?.url).map((r) => ({ ...r, info: infoTautan(r.url, { video: r.video }) })), [s]);
-  // Tombol cepat di bawah judul: satu per jenis tombol (video YouTube, Drive, video Drive, video di proyek), labelnya tak kembar
+  const referensi = useMemo(() => (s.referensi || []).filter((r) => r?.url).map((r) => ({ ...r, info: infoTautan(r.url, r) })), [s]);
+  // Tombol cepat di bawah judul: satu per jenis tombol (video YouTube, PDF atau file Drive, video Drive, video di proyek), labelnya tak kembar
   const tombolCepat = [];
   for (const j of ['youtube', 'drive', 'lokal']) {
     for (const r of referensi) if (r.info.jenis === j && !tombolCepat.some((t) => t.info.aksi === r.info.aksi)) tombolCepat.push(r);

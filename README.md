@@ -245,7 +245,8 @@ Pengecualian format: `og-image.png`, `apple-touch-icon.png`, ikon `site.webmanif
 | YouTube | `"url": "https://www.youtube.com/watch?v=…"` (juga `youtu.be`, `/live/`, `/shorts/`; `&t=90` = mulai dari detik itu) | Video, tombol **Putar video YouTube** |
 | Video Google Drive | `"url": "https://drive.google.com/file/d/…/view"` dan `"video": true` (dari URL Drive, video dan PDF tidak bisa dibedakan). Berbagi: siapa saja yang punya tautan | Video, tombol **Putar video Drive** |
 | File video di proyek | `"url": "/materi/video/nama-file.mp4"`, filenya di `materi/video/` | Video, tombol **Putar video** |
-| PDF, folder, atau dokumen Drive | `"url": "https://drive.google.com/…"` | Tautan **Buka di Google Drive** |
+| PDF di Google Drive | `"url": "https://drive.google.com/…"`, judulnya memuat "PDF" | Tautan **Buka PDF materi** |
+| Folder atau dokumen Drive lain | `"url": "https://drive.google.com/…"` | Tautan **Buka di Google Drive** |
 | Lainnya | `"url": "https://…"` | Tautan biasa |
 
 **Halaman Referensi** (`/subtes/<id>/referensi`, `client/halaman/Referensi.jsx`) mengumpulkan semua referensi satu subtes. Halaman ini dibuka lewat kartu **Semua referensi** di ringkasan subtes atau menu **Referensi** di daftar materi; keduanya hanya tampil bila subtes punya referensi. Tautan yang dipakai beberapa subbab cukup tampil sekali (`kumpulkanReferensi` di `shared/materi.js`). Isinya dipisah dua tab: **Video** (YouTube dan Drive bertanda `"video": true`) dan **PDF & Teks** (file Drive, dokumen, dan tautan bacaan lain). Lalu dikelompokkan per bab mengikuti urutan kisi-kisi. Di bawah tiap tautan tertulis pemakaiannya: "Dipakai di semua subbab Nasionalisme (6)", atau tautan ke subbab tertentu ("Dibahas di Sila ke-1"). Tab yang dipilih disimpan di riwayat, jadi Kembali dari subbab membuka tab yang sama. Jumlah referensi per jenis ikut di kerangka materi (`/data/awal`), sedangkan daftarnya diambil saat halaman dibuka.

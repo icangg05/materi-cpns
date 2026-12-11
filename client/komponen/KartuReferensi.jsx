@@ -19,7 +19,8 @@ function gambarMini({ jenis, idVideo, idFile }) {
 
 /**
  * Kartu video bergaya daftar video: gambar mini 16:9 di kiri, judul + sumber di kanan. Seluruh kartu
- * memutar video (tombol judulnya dibentangkan), kecuali tautan kecil ke sumber aslinya.
+ * memutar video (tombol judulnya dibentangkan), kecuali tautan kecil ke YouTube. Video Drive tanpa tautan
+ * ke Drive: cukup diputar di sini (diminta pengguna 2026-12-11).
  */
 function KartuVideo({ r }) {
   const { jenis, sumber, kunci } = r.info;
@@ -51,12 +52,12 @@ function KartuVideo({ r }) {
           <span className="line-clamp-3 wrap-break-word font-display font-bold leading-snug text-slate-900">{r.judul || r.info.ket}</span>
         </button>
         <span className="flex flex-wrap items-center gap-x-2 text-sm text-slate-600">
-          {sumber ? (
+          {jenis === 'youtube' ? (
             <a href={r.url} target="_blank" rel="noopener noreferrer" title={`Buka di ${sumber}`} className="relative inline-flex min-h-8 items-center gap-1.5 rounded-md underline-offset-4 hover:text-korpri-800 hover:underline focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400">
-              <IkonSumber jenis={jenis} className={jenis === 'youtube' ? 'h-3 w-[1.05rem] shrink-0' : 'h-3.5 w-4 shrink-0'} /> <span className="sr-only">Buka di </span>{sumber} <Ikon n="luar" className="h-3.5 w-3.5 shrink-0 text-slate-500" />{BARU}
+              <IkonSumber jenis={jenis} className="h-3 w-[1.05rem] shrink-0" /> <span className="sr-only">Buka di </span>{sumber} <Ikon n="luar" className="h-3.5 w-3.5 shrink-0 text-slate-500" />{BARU}
             </a>
           ) : (
-            <span className="inline-flex min-h-8 items-center gap-1.5"><Ikon n="video" className="h-4 w-4 shrink-0" /> Video</span>
+            <span className="inline-flex min-h-8 items-center gap-1.5"><IkonSumber jenis={jenis} className="h-3.5 w-4 shrink-0" /> {sumber || 'Video'}</span>
           )}
           {(lanjut > 0 || tamat) && <span className="tabular-nums">{tamat ? 'Selesai ditonton' : `Sampai ${formatWaktu(lanjut)}`}</span>}
         </span>
