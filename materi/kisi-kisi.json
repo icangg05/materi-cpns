@@ -51,7 +51,7 @@
       "ambang": 166,
       "topik": [
         { "id": "pelayanan-publik", "nama": "Pelayanan publik", "jumlah": 8, "bentuk": ["Studi kasus sebagai pemimpin, karyawan, empati, solutif"] },
-        { "id": "profesional", "nama": "Profesional", "jumlah": 8, "bentuk": ["Tanggung jawab, disiplin sesuai SOP"] },
+        { "id": "profesionalisme", "nama": "Profesionalisme", "jumlah": 8, "bentuk": ["Tanggung jawab, disiplin sesuai SOP"] },
         { "id": "jejaring-kerja", "nama": "Jejaring kerja", "jumlah": 8, "bentuk": ["Bekerja sama, paham menempatkan posisi"] },
         { "id": "sosial-budaya", "nama": "Sosial budaya", "jumlah": 7, "bentuk": ["Menghargai budaya, mudah adaptasi"] },
         { "id": "adaptasi-tik", "nama": "Adaptasi TIK", "jumlah": 7, "bentuk": ["Kreatif menggunakan teknologi"] },

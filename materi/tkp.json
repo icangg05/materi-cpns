@@ -2850,6 +2850,2734 @@
       ]
     },
     {
+      "id": "profesionalisme",
+      "judul": "Profesionalisme",
+      "deskripsi": "Bekerja sesuai peran, aturan, dan tenggat: lima kata kunci, cara menjawab, dan 40 latihan soal (30 dari video kelas, 10 dari lembar Amazing TKP).",
+      "topik": "profesionalisme",
+      "subbab": [
+        {
+          "id": "konsep-kata-kunci",
+          "judul": "Konsep & Kata Kunci",
+          "subjudul": "Apa yang diuji, lima kata kunci, dan ciri opsi bernilai rendah",
+          "referensi": [
+            {
+              "judul": "Video kelas SKD TKP: Profesionalisme (Al Faiz)",
+              "url": "https://drive.google.com/file/d/1CD9ZhCMOp9SaQHUoT2YRl1pQ77onu-9p/view?usp=sharing",
+              "video": true
+            }
+          ],
+          "konten": [
+            {
+              "type": "paragraph",
+              "text": "Profesionalisme berarti **paham terhadap profesi**: bertanggung jawab, menjaga mutu kerja, dan beretika sesuai jabatan. Yang diuji: cara Anda **bekerja sesuai peran**, hampir selalu di lingkungan kantor."
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Rumus utama: SOP + kualitas kerja",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "text": "**SOP** tidak boleh dilanggar, walau yang meminta atasan atau teman dekat."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Kerja disebut **berkualitas** kalau **sesuai yang diminta** dan **tepat waktu**. Diminta 4 baju dalam 3 hari: 3 baju belum cukup, 5 hari juga terlambat."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Ciri Soal"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "text": "Jabatan Anda **selalu disebut**: staf, guru baru, kepala seksi, kepala dinas, wali kota."
+                },
+                {
+                  "text": "Ada **2–3 masalah sekaligus**: tugas bertepatan, tenggat mepet, data belum lengkap."
+                },
+                {
+                  "text": "Atau ada **pelanggaran**: titip presensi, amplop, angka laporan dinaikkan."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Lima Kata Kunci"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Kata kunci",
+                "Dipakai saat soal menyebut…",
+                "Opsi bernilai 5"
+              ],
+              "rows": [
+                [
+                  "**Integritas**",
+                  "Titip presensi, bingkisan, uang, data rahasia, laporan palsu",
+                  "Menolak lalu memberi jalan keluar, atau melapor"
+                ],
+                [
+                  "**Kualitas kerja**",
+                  "Tenggat, ajakan mengambil jalan pintas",
+                  "Sesuai yang diminta **dan** tepat waktu"
+                ],
+                [
+                  "**Skala prioritas**",
+                  "Beberapa tugas sekaligus",
+                  "Yang paling mendesak dulu, semuanya tetap selesai"
+                ],
+                [
+                  "**Maksimalkan peran**",
+                  "Jabatan: kepala, wali kota, petugas",
+                  "Memakai wewenangnya, atau menyerahkan ke ahlinya"
+                ],
+                [
+                  "**Pengembangan diri**",
+                  "Pindah bagian, tugas baru, evaluasi buruk",
+                  "Belajar dan mau memperbaiki diri"
+                ]
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Empat pelanggaran yang wajib dilaporkan",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "text": "**Korupsi, kolusi, nepotisme, dan gratifikasi.** Langsung lapor, walau baru indikasi dan walau Anda pegawai baru."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Cara cepat membedakan: diberi **sebelum** urusan selesai = suap, **sesudahnya** = gratifikasi."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Urutan Pengembangan Diri"
+            },
+            {
+              "type": "paragraph",
+              "text": "Kalau ada beberapa di opsi, pilih yang urutannya paling atas:"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "text": "**Pelatihan** atau kursus"
+                },
+                {
+                  "text": "**Seminar**"
+                },
+                {
+                  "text": "**Bertanya** kepada ahli atau senior"
+                },
+                {
+                  "text": "**Belajar mandiri**"
+                }
+              ],
+              "ordered": true
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Prinsip Pendukung"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Akuntabel",
+                  "text": "berani mempertanggungjawabkan tindakan dan keputusan sendiri"
+                },
+                {
+                  "label": "Adaptif",
+                  "text": "menyesuaikan diri dengan perubahan dan keterbatasan"
+                },
+                {
+                  "label": "Menghargai rekan dan atasan",
+                  "text": "berkomunikasi baik dan mendukung keputusan"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Ciri Opsi Bernilai Rendah"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Menunggu",
+                  "text": "menunggu data, arahan, atau laporan lengkap tanpa bertindak"
+                },
+                {
+                  "label": "Jalan pintas",
+                  "text": "memeriksa secara acak, mengira-ngira, menandatangani dulu"
+                },
+                {
+                  "label": "Mengorbankan satu tugas",
+                  "text": "meninggalkan atau melemparnya ke rekan"
+                },
+                {
+                  "label": "Menghindar",
+                  "text": "menolak tugas, minta dipindahkan"
+                },
+                {
+                  "label": "Membela diri",
+                  "text": "“orang lain juga begitu”, “evaluasinya berlebihan”"
+                },
+                {
+                  "label": "Membiarkan pelanggaran",
+                  "text": "diam, “bukan urusan saya”, ikut memanipulasi data"
+                }
+              ]
+            }
+          ],
+          "soal": []
+        },
+        {
+          "id": "cara-menjawab",
+          "judul": "Cara Menjawab Soal",
+          "subjudul": "Empat langkah, pembeda skor 5 dan 4, dan pola yang sering keluar",
+          "referensi": [
+            {
+              "judul": "Video kelas SKD TKP: Profesionalisme (Al Faiz)",
+              "url": "https://drive.google.com/file/d/1CD9ZhCMOp9SaQHUoT2YRl1pQ77onu-9p/view?usp=sharing",
+              "video": true
+            }
+          ],
+          "konten": [
+            {
+              "type": "paragraph",
+              "text": "**Masalah ada di soal, solusi ada di opsi.** Yang menang adalah opsi yang menyelesaikan masalah paling tuntas."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Empat Langkah"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Kenali jabatan Anda",
+                  "text": "**Kepala** boleh mendelegasikan, memberi instruksi, dan memberi sanksi. **Staf** hanya mengusulkan, berkoordinasi, dan melapor."
+                },
+                {
+                  "label": "Hitung masalahnya",
+                  "text": "Biasanya 2–3. Cari opsi yang menyelesaikan **semuanya**."
+                },
+                {
+                  "label": "Cek SOP dan tenggat",
+                  "text": "Coret yang melanggar aturan, terlambat, atau tidak sesuai permintaan."
+                },
+                {
+                  "label": "Pilih yang paling proaktif",
+                  "text": "**Memberi tahu** lebih baik daripada menunggu arahan, **meminta data** lebih baik daripada menunggu data."
+                }
+              ],
+              "ordered": true
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Pembeda Skor 5 dan 4"
+            },
+            {
+              "type": "paragraph",
+              "text": "Opsi di kiri tanda **>** bernilai 5, di kanannya 4."
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Ada jalan keluar",
+                  "text": "menolak dan memintanya mengabari atasan **>** menolak saja"
+                },
+                {
+                  "label": "Ada penjelasan",
+                  "text": "menolak sambil menjelaskan aturan **>** menolak sambil melarang"
+                },
+                {
+                  "label": "Ditangani ahlinya",
+                  "text": "tim kesehatan **>** mengobati sendiri"
+                },
+                {
+                  "label": "Yang berwenang",
+                  "text": "melaporkan KKN **>** menegur sendiri"
+                },
+                {
+                  "label": "Bersama rekan",
+                  "text": "berinisiatif dan berkoordinasi **>** belajar dan minta arahan"
+                },
+                {
+                  "label": "Jangka panjang",
+                  "text": "membeli perangkat kerja **>** meminjam, kecuali soal menyebut dananya terbatas"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Pola yang Sering Keluar"
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Dua tugas sekaligus"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Tenggatnya berbeda",
+                  "text": "kerjakan yang paling dekat dulu"
+                },
+                {
+                  "label": "Tenggat sama, masih lama",
+                  "text": "susun skala prioritas"
+                },
+                {
+                  "label": "Sama-sama mendesak, Anda kepala",
+                  "text": "delegasikan salah satunya"
+                },
+                {
+                  "label": "Sama-sama mendesak, Anda staf",
+                  "text": "tanya atasan mana yang didahulukan"
+                },
+                {
+                  "label": "Data dari orang lain macet",
+                  "text": "kerjakan yang ada, laporkan kendalanya"
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Multitasking tidak pernah bernilai 5",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "text": "Mengerjakan **dua tugas sekaligus** menurunkan kualitas, jadi nilainya 3 atau 4. Kata “sambil” tetap aman kalau masih dalam **satu tugas**."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Kantor atau urusan pribadi"
+            },
+            {
+              "type": "paragraph",
+              "text": "**Kantor menang**, kecuali **ibadah** dan **kesehatan** (anak demam tinggi, istri melahirkan). Keduanya pun tetap harus **berkoordinasi dengan atasan**."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Ada pelanggaran"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Anda diminta ikut",
+                  "text": "tolak dengan sopan, beri jalan keluar"
+                },
+                {
+                  "label": "Rekan, baru sekali",
+                  "text": "ingatkan"
+                },
+                {
+                  "label": "Rekan, berulang",
+                  "text": "lapor atasan"
+                },
+                {
+                  "label": "KKN atau gratifikasi",
+                  "text": "langsung lapor"
+                },
+                {
+                  "label": "Pelakunya atasan",
+                  "text": "lapor ke saluran resmi atau yang lebih tinggi"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Anda pemimpin"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Satu staf bermasalah",
+                  "text": "panggil pribadi, tegur, tanya alasannya; sanksi kalau mengulangi"
+                },
+                {
+                  "label": "Banyak staf bermasalah",
+                  "text": "evaluasi bersama atau pelatihan"
+                },
+                {
+                  "label": "Laporan tidak cocok dengan kenyataan",
+                  "text": "periksa dulu, baru tindak lanjuti"
+                },
+                {
+                  "label": "Anggota menolak",
+                  "text": "bahas sampai ada solusi bersama"
+                },
+                {
+                  "label": "Usulan baru saat tenggat ketat",
+                  "text": "pertimbangkan, cara lama tetap jalan"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Soal pandangan"
+            },
+            {
+              "type": "paragraph",
+              "text": "Opsinya diawali *menyadari*, *memahami*, atau *menganggap*. Pilih yang **introspeksi sampai mau memperbaiki diri**, atau yang paling **adil**."
+            }
+          ],
+          "soal": []
+        },
+        {
+          "id": "integritas-sop",
+          "judul": "Integritas & SOP",
+          "subjudul": "Titip presensi, bingkisan, suap, data rahasia, dan laporan yang tidak benar",
+          "referensi": [
+            {
+              "judul": "Video kelas SKD TKP: Profesionalisme (Al Faiz)",
+              "url": "https://drive.google.com/file/d/1CD9ZhCMOp9SaQHUoT2YRl1pQ77onu-9p/view?usp=sharing",
+              "video": true
+            }
+          ],
+          "konten": [
+            {
+              "type": "paragraph",
+              "text": "Ada yang **melanggar aturan**: jangan ikut, jangan diam."
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Anda diminta atau diberi",
+                  "text": "tolak, lalu jelaskan atau beri jalan keluar (soal 1, 2, dan 3)."
+                },
+                {
+                  "label": "Rekan membocorkan data",
+                  "text": "ingatkan dengan tegas (soal 4)."
+                },
+                {
+                  "label": "KKN, suap, gratifikasi",
+                  "text": "lapor (soal 5 dan 6)."
+                },
+                {
+                  "label": "Laporan tidak cocok dengan kenyataan",
+                  "text": "periksa dan luruskan (soal 7)."
+                }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tkp-pr-01",
+              "pertanyaan": "Anda ASN di sebuah dinas yang memakai presensi dengan kartu pegawai. Pagi ini rekan satu ruangan mengabarkan akan terlambat karena urusan keluarga dan meminta Anda menempelkan kartu presensinya yang tertinggal di meja. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Menempelkan kartu presensinya karena ia hanya terlambat sebentar dan sering membantu Anda.",
+                "B": "Menolak permintaannya karena presensi harus dilakukan sendiri oleh pegawai yang bersangkutan.",
+                "C": "Menolak permintaannya dan meminta rekan menyampaikan keterlambatannya kepada atasan.",
+                "D": "Membantu menempelkan kartunya kali ini saja sambil mengingatkannya agar tidak terlambat lagi.",
+                "E": "Tidak menanggapi pesan itu dan membiarkan kartu presensinya tetap di meja."
+              },
+              "skor": {
+                "A": 1,
+                "B": 4,
+                "C": 5,
+                "D": 2,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Menitip presensi **melanggar SOP**, jadi jawabannya pasti **menolak** (B atau C). Pembedanya: mana yang sampai ke **solusi**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: **menolak** dan meminta rekan **mengabari atasan sendiri**. Aturan terjaga, dan rekan tahu harus berbuat apa."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi B (skor 4)",
+                      "text": "Penolakannya benar, tetapi rekan tidak diberi jalan keluar."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Tidak ikut melanggar, tetapi pesannya didiamkan."
+                    },
+                    {
+                      "label": "Opsi D (skor 2)",
+                      "text": "Tetap melanggar, walau hanya sekali."
+                    },
+                    {
+                      "label": "Opsi A (skor 1)",
+                      "text": "Melanggar aturan karena balas budi."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 1 di video referensi, dibahas mulai menit 32.35."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pr-14",
+              "pertanyaan": "Anda ASN yang baru mengikuti sosialisasi larangan gratifikasi. Seminggu kemudian, seorang warga yang urusannya sudah selesai memberi Anda bingkisan sebagai ucapan terima kasih. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Menerima bingkisan itu lalu membagikannya kepada rekan satu ruangan.",
+                "B": "Menolak sambil menjelaskan bahwa ASN dilarang menerima pemberian terkait layanan.",
+                "C": "Menerima bingkisan itu karena urusannya sudah selesai sehingga tidak memengaruhi layanan.",
+                "D": "Meminta warga menitipkan bingkisan itu ke bagian umum kantor.",
+                "E": "Menolak bingkisan itu lalu mengingatkan warga agar tidak mengulanginya lagi."
+              },
+              "skor": {
+                "A": 2,
+                "B": 5,
+                "C": 1,
+                "D": 3,
+                "E": 4
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Bingkisan setelah urusan selesai = **gratifikasi**, jadi pasti **menolak** (B atau E)."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: menolak **sambil menjelaskan** aturannya, karena warga berhak atas informasi."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi E (skor 4)",
+                      "text": "Menolak, tetapi warga tidak tahu alasannya."
+                    },
+                    {
+                      "label": "Opsi D (skor 3)",
+                      "text": "Tidak diambil sendiri, tetapi bingkisannya tetap diterima kantor."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Dibagikan pun tetap menerima."
+                    },
+                    {
+                      "label": "Opsi C (skor 1)",
+                      "text": "Menerima sambil mencari pembenaran."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 14 di video referensi, dibahas mulai menit 01.20.30."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pr-16",
+              "pertanyaan": "Anda staf puskesmas yang menyusun laporan cakupan imunisasi. Hasilnya belum mencapai target, lalu atasan meminta angkanya dinaikkan agar terlihat baik. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Menaikkan angka sedikit sambil tetap menyimpan data aslinya.",
+                "B": "Menaikkan angka sesuai permintaan atasan demi nama baik puskesmas.",
+                "C": "Menolak dengan sopan dan mengusulkan rencana untuk mengejar target.",
+                "D": "Menonjolkan capaian program lain agar laporan tetap terlihat baik.",
+                "E": "Menunda pengiriman laporan sampai capaian benar-benar memenuhi target."
+              },
+              "skor": {
+                "A": 2,
+                "B": 1,
+                "C": 5,
+                "D": 3,
+                "E": 4
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Menaikkan angka = **memanipulasi data**. Tolak, walau yang meminta atasan. Sebagai staf, Anda bisa **mengusulkan**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: **menolak dengan sopan** dan **mengusulkan rencana** mengejar target."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi E (skor 4)",
+                      "text": "Tidak memanipulasi, tetapi laporannya tertunda."
+                    },
+                    {
+                      "label": "Opsi D (skor 3)",
+                      "text": "Datanya tidak diubah, tetapi kekurangannya ditutupi."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Sedikit pun tetap manipulasi."
+                    },
+                    {
+                      "label": "Opsi B (skor 1)",
+                      "text": "Ikut memanipulasi data."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 16 di video referensi, dibahas mulai menit 01.25.35."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pr-21",
+              "pertanyaan": "Anda staf keuangan yang mengetahui rincian anggaran proyek yang belum diumumkan. Anda mendengar rekan kerja membagikan nominal anggaran itu kepada temannya di luar kantor lewat pesan pribadi. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Mengingatkan rekan dengan tegas bahwa data anggaran itu wajib dirahasiakan.",
+                "B": "Mengajak rekan bicara secara pribadi agar tidak mengulanginya lagi.",
+                "C": "Mencatat kejadian itu sebagai bahan evaluasi tanpa menegur rekan.",
+                "D": "Tidak ikut campur karena menegur rekan bukan kewenangan Anda.",
+                "E": "Mengimbau semua pegawai di grup kantor agar berhati-hati membagikan informasi."
+              },
+              "skor": {
+                "A": 5,
+                "B": 4,
+                "C": 2,
+                "D": 1,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Rekan **membocorkan data rahasia**. Tidak ada opsi melapor, jadi pilih teguran yang **paling tegas**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **A**: mengingatkan **dengan tegas** bahwa datanya **wajib dirahasiakan**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi B (skor 4)",
+                      "text": "Menegur baik-baik, tetapi tidak menegaskan aturannya."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Imbauan umum, pelakunya tidak ditegur."
+                    },
+                    {
+                      "label": "Opsi C (skor 2)",
+                      "text": "Dicatat saja, kebocorannya dibiarkan."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Membiarkan pelanggaran."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 21 di video referensi, dibahas mulai menit 01.42.00."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pr-10",
+              "pertanyaan": "Anda guru baru di sebuah SD negeri. Anda mengetahui seorang guru senior memasukkan keponakannya sebagai siswa padahal tidak masuk kuota, dan orang tua anak itu memberinya sejumlah uang. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Melaporkan kejadian itu kepada kepala sekolah agar ditindaklanjuti.",
+                "B": "Menegur guru senior itu secara pribadi agar membatalkan penerimaan tersebut.",
+                "C": "Membicarakan kejadian itu dengan rekan guru lain.",
+                "D": "Diam karena Anda masih baru dan tidak ingin berselisih.",
+                "E": "Mengumpulkan bukti tambahan sebelum memutuskan untuk melapor."
+              },
+              "skor": {
+                "A": 5,
+                "B": 4,
+                "C": 2,
+                "D": 1,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Memasukkan keponakan di luar kuota dan menerima uang = **nepotisme** dan **suap**. Pelanggaran fatal → **lapor**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **A**: melapor ke **kepala sekolah** agar **ditindaklanjuti**. Cukup dengan indikasi; yang memeriksa adalah pihak yang berwenang."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi B (skor 4)",
+                      "text": "Berani menegur, tetapi Anda guru baru. Teguran kepala sekolah lebih kuat."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Hati-hati, tetapi laporannya masih ditunda."
+                    },
+                    {
+                      "label": "Opsi C (skor 2)",
+                      "text": "Hanya jadi bahan pembicaraan."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Membiarkan pelanggaran."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 10 di video referensi, dibahas mulai menit 01.01.35."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pr-22",
+              "pertanyaan": "Anda staf bagian perizinan. Anda melihat atasan menerima amplop dari pengusaha yang izinnya sedang diproses agar izin itu cepat keluar, dan pemberian itu tidak dilaporkan. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Mencatat apa yang Anda lihat lalu melaporkannya melalui saluran pengaduan resmi.",
+                "B": "Diam dan tetap bekerja seperti biasa karena hal tersebut urusan pribadi atasan.",
+                "C": "Meminta rekan senior yang Anda percaya untuk melaporkan hal tersebut.",
+                "D": "Mengingatkan atasan secara pribadi bahwa pemberian itu melanggar aturan.",
+                "E": "Mengingatkan tim secara umum agar tidak menerima pemberian dari pemohon izin."
+              },
+              "skor": {
+                "A": 5,
+                "B": 1,
+                "C": 3,
+                "D": 4,
+                "E": 2
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Amplop supaya izin cepat keluar = **suap**, dan pelakunya **atasan**. Lapor ke pihak yang **lebih tinggi atau resmi**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **A**: dicatat, lalu dilaporkan lewat **saluran pengaduan resmi**. Yang menindak memang pihak yang berwenang."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Berani mengingatkan, tetapi staf sulit menegur atasan."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Laporannya dititipkan ke orang lain."
+                    },
+                    {
+                      "label": "Opsi E (skor 2)",
+                      "text": "Imbauan umum, atasannya tidak tersentuh."
+                    },
+                    {
+                      "label": "Opsi B (skor 1)",
+                      "text": "Membiarkan suap."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 22 di video referensi, dibahas mulai menit 01.43.00."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pr-28",
+              "pertanyaan": "Anda kepala dinas pertanian. Laporan menyebut bantuan pupuk sudah tersalurkan seluruhnya, tetapi saat kunjungan lapangan banyak petani mengaku belum menerima. Bupati berencana menjadikan program itu contoh sukses. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Tetap memakai laporan itu karena sudah disusun bawahan sesuai prosedur.",
+                "B": "Memeriksa ulang data penyaluran dan meluruskan laporan sebelum dipakai bupati.",
+                "C": "Menegur bawahan penyusun laporan lalu memintanya merevisi laporan.",
+                "D": "Menyampaikan temuan itu kepada bupati agar program belum dijadikan contoh.",
+                "E": "Menyalurkan pupuk susulan kepada petani tanpa mengubah laporan yang ada."
+              },
+              "skor": {
+                "A": 1,
+                "B": 5,
+                "C": 3,
+                "D": 4,
+                "E": 2
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Laporan dan **kenyataan di lapangan berbeda**. Anda **kepala dinas** → **periksa dulu**, lalu **luruskan**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: data **diperiksa ulang** dan laporan **diluruskan** sebelum dipakai bupati."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Jujur ke bupati, tetapi datanya belum diperiksa."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Laporannya direvisi, tetapi dimulai dengan menyalahkan bawahan."
+                    },
+                    {
+                      "label": "Opsi E (skor 2)",
+                      "text": "Petani tertolong, tetapi laporan yang keliru dibiarkan."
+                    },
+                    {
+                      "label": "Opsi A (skor 1)",
+                      "text": "Memakai laporan yang tidak sesuai kenyataan."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 28 di video referensi, dibahas mulai menit 01.56.15."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "waktu-prioritas",
+          "judul": "Waktu & Prioritas",
+          "subjudul": "Tugas bertepatan, tenggat mepet, dan bentrok dengan urusan keluarga",
+          "referensi": [
+            {
+              "judul": "Video kelas SKD TKP: Profesionalisme (Al Faiz)",
+              "url": "https://drive.google.com/file/d/1CD9ZhCMOp9SaQHUoT2YRl1pQ77onu-9p/view?usp=sharing",
+              "video": true
+            }
+          ],
+          "konten": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Tenggat berbeda",
+                  "text": "yang paling dekat dulu (soal 1 dan 2)."
+                },
+                {
+                  "label": "Sama-sama mendesak",
+                  "text": "staf bertanya ke atasan (soal 3), kepala membagi tugas (soal 4 dan 6)."
+                },
+                {
+                  "label": "Masih ada waktu",
+                  "text": "skala prioritas (soal 5)."
+                },
+                {
+                  "label": "Bentrok dengan keluarga",
+                  "text": "koordinasikan dengan atasan (soal 7 dan 8)."
+                },
+                {
+                  "label": "Tenggat mepet",
+                  "text": "tetap sesuai yang diminta (soal 9 dan 10)."
+                }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tkp-pr-02",
+              "pertanyaan": "Anda staf humas di dinas kesehatan. Pada awal bulan Anda diminta menyiapkan materi sosialisasi imunisasi untuk acara lusa dan memperbarui papan informasi kantor yang biasanya diganti setiap akhir bulan. Sebagian isi materi masih menunggu data cakupan imunisasi dari bidang lain. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Meminta data ke bidang terkait sambil menyusun bagian materi yang tidak membutuhkan data tersebut.",
+                "B": "Menyampaikan kedua tugas kepada atasan dan meminta arahan tugas mana yang didahulukan.",
+                "C": "Meminta data ke bidang terkait sambil memperbarui papan informasi selama menunggu data.",
+                "D": "Menunggu data dari bidang terkait masuk sebelum mulai menyusun materi sosialisasi.",
+                "E": "Memperbarui papan informasi dulu karena cepat selesai, lalu fokus pada materi sosialisasi."
+              },
+              "skor": {
+                "A": 5,
+                "B": 2,
+                "C": 4,
+                "D": 1,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "**Materi untuk lusa**, sedangkan papan informasi baru **akhir bulan**. Jadi materi yang didahulukan."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **A**: **meminta data** sambil **menyusun bagian lain dari materi**. Fokusnya tetap pada tugas yang paling mendesak."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi C (skor 4)",
+                      "text": "Datanya juga diminta, tetapi waktu menunggu dipakai untuk papan yang belum mendesak."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Mendahulukan papan karena cepat selesai, bukan karena mendesak."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Bertanya ke atasan, padahal sudah jelas mana yang tenggatnya lebih dekat."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Pasif menunggu data."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 2 di video referensi, dibahas mulai menit 36.30."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pr-15",
+              "pertanyaan": "Anda staf kepegawaian yang harus mengirim data kenaikan pangkat siang ini. Tiba-tiba rekan dari bagian lain meminta diajari cara mengisi aplikasi cuti yang baru. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Menunda pekerjaan Anda lalu segera mengajari rekan tersebut.",
+                "B": "Mengarahkan rekan membaca panduan aplikasi cuti terlebih dahulu.",
+                "C": "Menolak karena aplikasi cuti bukan urusan bagian Anda.",
+                "D": "Mengajari rekan sambil tetap mengerjakan data kenaikan pangkat.",
+                "E": "Mengajari rekan setelah data kenaikan pangkat selesai dikirim."
+              },
+              "skor": {
+                "A": 2,
+                "B": 4,
+                "C": 1,
+                "D": 3,
+                "E": 5
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Data pangkat harus terkirim **siang ini**, sedangkan permintaan rekan tidak ada tenggatnya. **Selesaikan yang mendesak dulu**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **E**: data dikirim dulu, lalu rekan **diajari langsung**. Dua-duanya selesai."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi B (skor 4)",
+                      "text": "Rekan tetap terbantu, tetapi bukan Anda yang mengajarinya."
+                    },
+                    {
+                      "label": "Opsi D (skor 3)",
+                      "text": "Mengerjakan dua hal sekaligus (*multitasking*) menurunkan kualitas, jadi tidak bernilai 5."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Pekerjaan mendesak malah ditunda."
+                    },
+                    {
+                      "label": "Opsi C (skor 1)",
+                      "text": "Menolak membantu, padahal Anda staf kepegawaian."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 15 di video referensi, dibahas mulai menit 01.22.30."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pr-20",
+              "pertanyaan": "Anda sedang menyiapkan materi rapat yang diminta atasan untuk sore ini. Lalu atasan yang sama meminta Anda membuat surat undangan yang juga harus dikirim hari ini. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Meminta atasan memberikan tugas surat undangan kepada pegawai lain.",
+                "B": "Langsung berhenti menyiapkan materi dan fokus membuat surat undangan.",
+                "C": "Menyelesaikan materi rapat dulu lalu membuat surat undangan setelahnya.",
+                "D": "Mengerjakan materi rapat dan surat undangan secara bergantian.",
+                "E": "Melaporkan perkembangan materi rapat lalu menanyakan tugas mana yang didahulukan."
+              },
+              "skor": {
+                "A": 1,
+                "B": 2,
+                "C": 3,
+                "D": 4,
+                "E": 5
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Dua tugas dari **atasan yang sama**, **tenggatnya sama**, dan Anda **staf**. Staf tidak memutuskan sepihak."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **E**: **perkembangan dilaporkan**, lalu **ditanya mana yang didahulukan**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Keduanya dikerjakan, tetapi bergantian tanpa prioritas yang jelas."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Masuk akal, tetapi diputuskan sendiri."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Materi untuk sore ini ditinggalkan begitu saja."
+                    },
+                    {
+                      "label": "Opsi A (skor 1)",
+                      "text": "Menolak tugas tambahan."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 20 di video referensi, dibahas mulai menit 01.34.55."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pr-06",
+              "pertanyaan": "Anda kepala bidang. Pada saat yang sama, Anda harus menghadiri rapat koordinasi dengan pimpinan daerah dan memantau verifikasi lapangan program bantuan. Keduanya sama pentingnya. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Menghadiri rapat lalu memantau verifikasi lapangan setelah rapat selesai.",
+                "B": "Menghadiri rapat dan menugaskan wakil kepala untuk memantau verifikasi lapangan.",
+                "C": "Membiarkan verifikasi berjalan tanpa pemantauan karena petugas sudah berpengalaman.",
+                "D": "Meminta pimpinan menunda rapat agar Anda dapat memantau verifikasi lapangan.",
+                "E": "Memantau verifikasi lapangan dan meminta notulen rapat dari peserta lain."
+              },
+              "skor": {
+                "A": 4,
+                "B": 5,
+                "C": 1,
+                "D": 2,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Dua tugas penting di **waktu yang sama**, dan Anda **kepala bidang**. Kepala boleh **mendelegasikan**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: Anda **hadir di rapat**, dan **wakil kepala memantau** verifikasi. Dua tugas selesai di waktu yang sama."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Keduanya selesai, tetapi verifikasi tertunda sampai rapat usai."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Verifikasi terpantau, tetapi rapat dengan pimpinan ditinggalkan."
+                    },
+                    {
+                      "label": "Opsi D (skor 2)",
+                      "text": "Meminta pimpinan menyesuaikan jadwal Anda."
+                    },
+                    {
+                      "label": "Opsi C (skor 1)",
+                      "text": "Verifikasi berjalan tanpa pengawasan."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 6 di video referensi, dibahas mulai menit 51.50."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pr-25",
+              "pertanyaan": "Anda pustakawan di perpustakaan daerah. Anda ditugasi mendampingi dua pegawai baru, sementara katalog buku baru yang Anda kerjakan harus selesai minggu ini. Keduanya sama-sama butuh waktu dan perhatian. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Menyusun skala prioritas agar pendampingan pegawai baru dan penyelesaian katalog tetap berjalan efektif.",
+                "B": "Fokus menyelesaikan katalog terlebih dahulu lalu mendampingi pegawai baru setelah pekerjaan selesai.",
+                "C": "Mendampingi pegawai baru secara penuh dan menunda penyelesaian katalog hingga waktu memungkinkan.",
+                "D": "Membagi waktu secara langsung antara pendampingan dan katalog tanpa perencanaan khusus.",
+                "E": "Menyerahkan tugas pendampingan kepada rekan lain agar katalog dapat selesai tepat waktu."
+              },
+              "skor": {
+                "A": 5,
+                "B": 3,
+                "C": 2,
+                "D": 4,
+                "E": 1
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Dua tugas, dan waktunya **masih beberapa hari** → susun **skala prioritas**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **A**: **skala prioritas** membuat keduanya **berjalan efektif**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Keduanya berjalan, tetapi tanpa rencana, jadi hasilnya kurang maksimal."
+                    },
+                    {
+                      "label": "Opsi B (skor 3)",
+                      "text": "Katalog selesai, tetapi pegawai baru didampingi belakangan."
+                    },
+                    {
+                      "label": "Opsi C (skor 2)",
+                      "text": "Katalog lewat tenggat."
+                    },
+                    {
+                      "label": "Opsi E (skor 1)",
+                      "text": "Tugas sendiri dilempar ke rekan."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 25 di video referensi, dibahas mulai menit 01.51.45."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pr-17",
+              "pertanyaan": "Anda adalah kepala instalasi gizi di sebuah rumah sakit daerah. Dalam dua minggu terakhir terjadi keterlambatan pasokan bahan makanan sekaligus keluhan penurunan kualitas sajian untuk pasien. Deadline audit internal tinggal dua minggu dan tim terlihat kebingungan menentukan prioritas. Langkah pertama yang paling tepat adalah…",
+              "opsi": {
+                "A": "Meminta tim mutu memperbaiki standar pengolahan makanan terlebih dahulu lalu menyesuaikan jadwal pasokan bahan.",
+                "B": "Menangani keterlambatan pasokan terlebih dahulu karena dampaknya lebih cepat terlihat dan diperhatikan oleh tim audit.",
+                "C": "Meminta anggota tim untuk berdiskusi secara mandiri kemudian melaporkan kepada Anda hasil diskusi dan progres penyelesaian masalah.",
+                "D": "Menghubungi pemasok untuk percepatan distribusi lalu menginstruksikan tim melakukan pengecekan ulang kualitas menu.",
+                "E": "Meminta kepala rumah sakit menambah anggaran dan staf agar dua masalah ini cepat selesai dengan efektif."
+              },
+              "skor": {
+                "A": 4,
+                "B": 3,
+                "C": 2,
+                "D": 5,
+                "E": 1
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Dua masalah: **pasokan terlambat** dan **kualitas sajian turun**. Anda **kepala**, jadi bisa menangani keduanya."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **D**: **menghubungi pemasok** untuk pasokan, lalu **menginstruksikan tim** mengecek kualitas."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Keduanya disentuh, tetapi pasokan yang terlambat ditaruh belakangan."
+                    },
+                    {
+                      "label": "Opsi B (skor 3)",
+                      "text": "Hanya satu masalah, itu pun demi penilaian audit."
+                    },
+                    {
+                      "label": "Opsi C (skor 2)",
+                      "text": "Tim yang bingung malah disuruh mencari solusi sendiri."
+                    },
+                    {
+                      "label": "Opsi E (skor 1)",
+                      "text": "Melempar ke atasan dan menambah anggaran."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 17 di video referensi, dibahas mulai menit 01.27.10."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pr-18",
+              "pertanyaan": "Anda harus menyerahkan bahan presentasi untuk rapat besok pagi. Malam ini anak Anda demam tinggi dan perlu dibawa ke rumah sakit. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Membawa anak ke rumah sakit sambil menyelesaikan bahan rapat besok pagi.",
+                "B": "Menyerahkan sisa tugas kepada rekan tanpa memberi penjelasan yang cukup.",
+                "C": "Tetap menyelesaikan tugas dan meminta keluarga lain membawa anak ke rumah sakit.",
+                "D": "Membawa anak ke rumah sakit tanpa berkoordinasi kepada atasan terkait tugas.",
+                "E": "Mengabari atasan dan mengoordinasikan sisa tugas kepada rekan dengan jelas."
+              },
+              "skor": {
+                "A": 4,
+                "B": 2,
+                "C": 3,
+                "D": 1,
+                "E": 5
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Kesehatan anak termasuk **pengecualian**: boleh didahulukan, asalkan **berkoordinasi**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **E**: **atasan dikabari** dan sisa tugas **dikoordinasikan** ke rekan. Anak tertangani, tugas tetap jalan."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Dua-duanya dikerjakan, tetapi *multitasking*."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Tugas selesai, tetapi anak lebih baik Anda temani."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Rekan tidak tahu apa yang harus dikerjakan."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Pergi tanpa memberi kabar."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 18 di video referensi, dibahas mulai menit 01.29.00."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pr-19",
+              "pertanyaan": "Di kantor Anda sedang berlangsung proyek besar dengan tenggat ketat. Atasan meminta seluruh karyawan lembur 7 hari berturut-turut. Di sisi lain, Anda sudah memiliki janji penting dengan keluarga yang direncanakan jauh hari. Sikap paling profesional adalah…",
+              "opsi": {
+                "A": "Tetap mengikuti seluruh jadwal lembur tanpa menyampaikan kondisi pribadi karena ingin menunjukkan loyalitas penuh kepada kantor.",
+                "B": "Tetap bekerja sesuai jam normal dan menyerahkan tambahan beban lembur kepada rekan yang lebih bersedia.",
+                "C": "Mengomunikasikan kondisi ke atasan dan menawarkan skema kontribusi alternatif agar target tercapai tanpa mengabaikan keluarga.",
+                "D": "Mengikuti sebagian jadwal lembur serta mengatur ulang waktu keluarga secara proporsional agar kedua tanggung jawab tetap berjalan.",
+                "E": "Meminta izin tidak mengikuti lembur karena merasa janji keluarga lebih penting untuk diprioritaskan saat ini."
+              },
+              "skor": {
+                "A": 3,
+                "B": 1,
+                "C": 5,
+                "D": 4,
+                "E": 2
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Janji keluarga **bukan pengecualian** (hanya ibadah dan kesehatan), jadi target kantor tetap utama. Cari **jalan tengah lewat atasan**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: **kondisi disampaikan** ke atasan dan **cara lain ditawarkan** supaya target tetap tercapai. Dua masalah selesai."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Membagi waktu dengan adil, tetapi diputuskan sendiri tanpa bicara dengan atasan."
+                    },
+                    {
+                      "label": "Opsi A (skor 3)",
+                      "text": "Loyal, tetapi kondisinya tidak disampaikan."
+                    },
+                    {
+                      "label": "Opsi E (skor 2)",
+                      "text": "Mendahulukan urusan pribadi."
+                    },
+                    {
+                      "label": "Opsi B (skor 1)",
+                      "text": "Membebankan lembur ke rekan."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 19 di video referensi, dibahas mulai menit 01.31.35."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pr-04",
+              "pertanyaan": "Anda staf perencanaan yang harus menyusun rekap program semua bidang paling lambat Jumat. Hingga Rabu, dua bidang belum mengirim data meski sudah diminta sejak minggu lalu. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Menyusun rekap dari data yang ada dan mengosongkan bagian dua bidang itu tanpa keterangan.",
+                "B": "Menunggu semua data masuk lalu menyerahkan rekap setelah lengkap.",
+                "C": "Menyerahkan rekap tepat waktu dengan keterangan bahwa data dua bidang itu belum masuk.",
+                "D": "Melaporkan kepada atasan bahwa rekap akan terlambat karena data dua bidang belum masuk.",
+                "E": "Menyusun data yang sudah ada dan melaporkan kendala data dua bidang itu kepada atasan."
+              },
+              "skor": {
+                "A": 2,
+                "B": 1,
+                "C": 4,
+                "D": 3,
+                "E": 5
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Tenggat **Jumat**, sekarang **Rabu**, dan data sudah diminta sejak minggu lalu. Anda perlu **atasan** untuk menagihnya."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **E**: **mengerjakan yang sudah ada** dan **melaporkan kendalanya**. Waktunya masih ada, jadi rekap bisa lengkap dan tepat waktu."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi C (skor 4)",
+                      "text": "Tepat waktu, tetapi rekapnya tidak lengkap, jadi tidak sesuai yang diminta."
+                    },
+                    {
+                      "label": "Opsi D (skor 3)",
+                      "text": "Berkoordinasi, tetapi sudah menyerah pada tenggat."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Bagian yang kosong tidak dijelaskan."
+                    },
+                    {
+                      "label": "Opsi B (skor 1)",
+                      "text": "Pasif menunggu, tenggat bisa lewat."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 4 di video referensi, dibahas mulai menit 46.10."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pr-05",
+              "pertanyaan": "Anda staf verifikasi berkas beasiswa daerah. Ada 300 berkas yang harus diperiksa dalam tiga hari dan masih bisa selesai jika dikerjakan teratur. Seorang rekan menyarankan cukup memeriksa sebagian berkas secara acak agar cepat. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Memeriksa sebagian berkas secara acak sesuai saran rekan agar cepat selesai.",
+                "B": "Memeriksa semua berkas sesuai daftar syarat dengan membagi target per hari.",
+                "C": "Memeriksa semua berkas hanya dari kelengkapannya tanpa mencocokkan isi.",
+                "D": "Memeriksa semua berkas dengan teliti dan memberi tahu atasan jika lewat dari tiga hari.",
+                "E": "Meminta tambahan waktu kepada atasan sebelum mulai memeriksa agar lebih teliti."
+              },
+              "skor": {
+                "A": 1,
+                "B": 5,
+                "C": 2,
+                "D": 4,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "300 berkas dalam 3 hari **masih bisa selesai**. Ukurannya **kualitas kerja**: sesuai yang diminta **dan** tepat waktu."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: semua berkas diperiksa **sesuai syarat** dengan **target per hari**. Dua ukurannya terpenuhi."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Teliti, tetapi membuka kemungkinan lewat tenggat."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Minta tambahan waktu sebelum mulai, padahal waktunya cukup."
+                    },
+                    {
+                      "label": "Opsi C (skor 2)",
+                      "text": "Semua berkas dilihat, tetapi hanya sekilas."
+                    },
+                    {
+                      "label": "Opsi A (skor 1)",
+                      "text": "Jalan pintas: banyak berkas tidak diperiksa."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 5 di video referensi, dibahas mulai menit 49.50."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "peran-tanggung-jawab",
+          "judul": "Peran & Tanggung Jawab",
+          "subjudul": "Memaksimalkan peran sebagai staf, petugas, dan pemimpin",
+          "referensi": [
+            {
+              "judul": "Video kelas SKD TKP: Profesionalisme (Al Faiz)",
+              "url": "https://drive.google.com/file/d/1CD9ZhCMOp9SaQHUoT2YRl1pQ77onu-9p/view?usp=sharing",
+              "video": true
+            }
+          ],
+          "konten": [
+            {
+              "type": "paragraph",
+              "text": "Tanya: **dengan jabatan ini, apa hal terbaik yang bisa Anda lakukan?**"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Staf",
+                  "text": "proaktif dan tuntaskan tugas dengan benar (soal 1 dan 2)."
+                },
+                {
+                  "label": "Bukan bidang Anda",
+                  "text": "serahkan ke ahlinya (soal 3)."
+                },
+                {
+                  "label": "Pemimpin",
+                  "text": "bentuk tim, tegur secara pribadi, atau periksa dulu (soal 4, 5, dan 6)."
+                },
+                {
+                  "label": "Pemimpin dan usulan anggota",
+                  "text": "bahas atau pertimbangkan, jangan langsung menolak (soal 7 dan 8)."
+                }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tkp-pr-03",
+              "pertanyaan": "Anda ASN yang menjalankan dinas luar kota selama tiga hari. Ternyata seluruh kegiatan sudah selesai pada hari kedua. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Tetap berada di lokasi hingga hari ketiga karena masa tugas masih berlaku.",
+                "B": "Memanfaatkan sisa hari untuk berwisata sebelum pulang sesuai jadwal.",
+                "C": "Menyelesaikan laporan dinas di penginapan pada hari ketiga sebelum pulang.",
+                "D": "Kembali lebih awal dan memberi tahu atasan bahwa Anda masuk kantor besok.",
+                "E": "Kembali lebih awal lalu menunggu arahan atasan sebelum masuk kantor lagi."
+              },
+              "skor": {
+                "A": 2,
+                "B": 1,
+                "C": 3,
+                "D": 5,
+                "E": 4
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Tugas sudah selesai dan masih ada sisa hari. Pilih yang **memaksimalkan peran** dan **proaktif**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **D**: **pulang lebih awal** dan **memberi tahu atasan**. Atasan tahu kabarnya, dan Anda langsung bekerja lagi."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi E (skor 4)",
+                      "text": "Pulang lebih awal, tetapi menunggu arahan, jadi kurang proaktif."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Laporannya dikerjakan, tetapi itu bisa di kantor dan atasan tidak diberi kabar."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Sesuai jadwal, tetapi tidak mengerjakan apa-apa."
+                    },
+                    {
+                      "label": "Opsi B (skor 1)",
+                      "text": "Memakai waktu dinas untuk berwisata."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 3 di video referensi, dibahas mulai menit 41.40."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pr-29",
+              "pertanyaan": "Anda staf baru di dinas tata kota yang ditugasi mengukur lahan untuk taman kota. Di lokasi, alat ukur tiba-tiba rusak, lalu rekan menyarankan agar ukurannya diperkirakan saja supaya cepat selesai. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Memperkirakan ukuran lahan sesuai saran rekan agar tugas cepat selesai.",
+                "B": "Mengukur dengan meteran biasa walaupun hasilnya kurang tepat.",
+                "C": "Menunda pengukuran tanpa memberi kabar kepada atasan.",
+                "D": "Meminjam alat ukur dari bagian lain lalu mengukur lahan dengan benar.",
+                "E": "Melaporkan kerusakan alat kepada atasan lalu menunggu alat diperbaiki."
+              },
+              "skor": {
+                "A": 1,
+                "B": 3,
+                "C": 2,
+                "D": 5,
+                "E": 4
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Tugasnya **mengukur**, jadi hasilnya harus **tepat**: kualitas kerja **sesuai yang diminta**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **D**: **meminjam alat** lalu mengukur **dengan benar**. Hasilnya tepat tanpa menunggu."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi E (skor 4)",
+                      "text": "Melapor itu baik, tetapi pekerjaan berhenti menunggu alat."
+                    },
+                    {
+                      "label": "Opsi B (skor 3)",
+                      "text": "Tetap bekerja, tetapi hasilnya kurang tepat."
+                    },
+                    {
+                      "label": "Opsi C (skor 2)",
+                      "text": "Menunda tanpa kabar."
+                    },
+                    {
+                      "label": "Opsi A (skor 1)",
+                      "text": "Ukuran dikira-kira, hasilnya tidak bisa dipertanggungjawabkan."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 29 di video referensi, dibahas mulai menit 01.57.30."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pr-08",
+              "pertanyaan": "Anda petugas pemadam kebakaran yang sedang memadamkan kebakaran hutan dan lahan. Saat api mulai padam, seorang warga yang ikut membantu terkena luka bakar ringan di lengannya. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Mengobati sendiri luka warga itu dengan perlengkapan yang Anda bawa.",
+                "B": "Meminta warga itu bersabar dan akan menolongnya setelah pemadaman selesai.",
+                "C": "Meminta tim kesehatan di lokasi segera menangani luka warga itu.",
+                "D": "Meminta warga itu membersihkan lukanya sendiri dengan air.",
+                "E": "Meminta warga lain membantu mengobati luka warga tersebut."
+              },
+              "skor": {
+                "A": 4,
+                "B": 1,
+                "C": 5,
+                "D": 2,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Dua masalah: **api belum padam** sepenuhnya dan **warga terluka**. Cari yang menyelesaikan keduanya **di tangan yang tepat**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: **tim kesehatan** menangani luka, dan Anda tetap **memadamkan api**. Opsinya menyebut tim kesehatan ada di lokasi, jadi anggap memang ada."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Menolong langsung, tetapi Anda bukan ahlinya dan tugas utama tertinggal."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Lukanya ditangani, tetapi oleh warga yang bukan ahlinya."
+                    },
+                    {
+                      "label": "Opsi D (skor 2)",
+                      "text": "Warga yang terluka disuruh mengurus sendiri."
+                    },
+                    {
+                      "label": "Opsi B (skor 1)",
+                      "text": "Warga dibiarkan menunggu."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 8 di video referensi, dibahas mulai menit 58.10."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pr-09",
+              "pertanyaan": "Anda wali kota. Anda menerima laporan bahwa kasus demam berdarah melonjak di beberapa kecamatan dalam sepekan dan rumah sakit daerah mulai penuh. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Meminta dinas kesehatan menangani kasus tersebut sesuai tugas rutinnya.",
+                "B": "Mengimbau warga melalui media sosial agar menjaga kebersihan lingkungan.",
+                "C": "Turun langsung ke lokasi untuk melihat kondisi warga yang terdampak.",
+                "D": "Menunggu laporan lengkap dari dinas sebelum menentukan langkah penanganan.",
+                "E": "Segera membentuk tim khusus lintas dinas untuk menangani lonjakan kasus tersebut."
+              },
+              "skor": {
+                "A": 4,
+                "B": 2,
+                "C": 3,
+                "D": 1,
+                "E": 5
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Kasusnya sudah **melonjak**, dan Anda **wali kota** → **tangani cepat** dengan wewenang yang luas."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **E**: **tim khusus lintas dinas** lebih cepat dan menyeluruh daripada satu dinas."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Ditangani dinas yang tepat, tetapi hanya tugas rutin, padahal kasusnya melonjak."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Melihat lokasi belum menghasilkan solusi."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Imbauan adalah pencegahan, padahal sekarang perlu penanganan."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Menunggu laporan lengkap, padahal rumah sakit mulai penuh."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 9 di video referensi, dibahas mulai menit 59.55."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pr-11",
+              "pertanyaan": "Anda kepala proyek. Seorang staf beberapa kali tidak hadir saat jadwal lembur, padahal surat perintah lembur sudah diberikan secara resmi. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Menegur staf tersebut di depan anggota tim saat rapat.",
+                "B": "Membiarkannya karena lembur berada di luar jam kerja utama.",
+                "C": "Memanggil staf secara pribadi untuk menegur dan menanyakan alasannya.",
+                "D": "Mengalihkan tugas lemburnya kepada staf lain yang lebih disiplin.",
+                "E": "Langsung memberikan sanksi tertulis kepada staf tersebut agar jera."
+              },
+              "skor": {
+                "A": 3,
+                "B": 1,
+                "C": 5,
+                "D": 2,
+                "E": 4
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda **kepala**, yang bermasalah **satu staf**, dan ia belum pernah ditegur → selesaikan **secara pribadi** dulu."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: dipanggil **pribadi**, **ditegur**, dan **ditanya alasannya**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi E (skor 4)",
+                      "text": "Kepala berwenang memberi sanksi, tetapi belum ada teguran sebelumnya."
+                    },
+                    {
+                      "label": "Opsi A (skor 3)",
+                      "text": "Menegur juga, tetapi di depan tim, padahal hanya satu orang."
+                    },
+                    {
+                      "label": "Opsi D (skor 2)",
+                      "text": "Masalahnya dipindahkan ke staf yang disiplin."
+                    },
+                    {
+                      "label": "Opsi B (skor 1)",
+                      "text": "Membiarkan, padahal surat perintahnya resmi."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 11 di video referensi, dibahas mulai menit 01.12.25."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pr-23",
+              "pertanyaan": "Anda kepala dinas pendidikan. Pihak sekolah melaporkan atap ruang kelas baru di sebuah SD sudah bocor, padahal baru satu bulan dipakai. Pembangunnya kontraktor langganan yang dikenal bagus. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Meminta laporan tertulis dari kontraktor lalu menyampaikan hasilnya kepada pihak sekolah.",
+                "B": "Menganggap kebocoran itu wajar karena kontraktornya sudah terbukti bagus.",
+                "C": "Memeriksa bangunan secara menyeluruh dan menindaklanjutinya sesuai prosedur.",
+                "D": "Menghubungi kontraktor untuk meminta penjelasan dan perbaikan segera.",
+                "E": "Membahas solusi sementara di internal dinas sebelum menghubungi kontraktor."
+              },
+              "skor": {
+                "A": 3,
+                "B": 1,
+                "C": 5,
+                "D": 4,
+                "E": 2
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Ada yang **janggal**: kontraktornya dikenal bagus, tetapi bangunan sebulan sudah bocor. Penyebabnya belum jelas → **periksa dulu**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: **diperiksa menyeluruh**, lalu **ditindaklanjuti sesuai prosedur**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Cepat diperbaiki, tetapi langsung menganggap kontraktornya yang salah."
+                    },
+                    {
+                      "label": "Opsi A (skor 3)",
+                      "text": "Hanya bergantung pada laporan kontraktor."
+                    },
+                    {
+                      "label": "Opsi E (skor 2)",
+                      "text": "Solusi sementara, penyebabnya belum dicari."
+                    },
+                    {
+                      "label": "Opsi B (skor 1)",
+                      "text": "Menganggap wajar karena nama baik kontraktor."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 23 di video referensi, dibahas mulai menit 01.45.40."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pr-26",
+              "pertanyaan": "Anda ketua panitia seminar pendidikan di instansi. Dananya terbatas, tetapi beberapa anggota menolak mencari dukungan dari pihak luar, padahal acara harus tetap berjalan sesuai jadwal. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Mengajak anggota tim membahas opsi kerja sama agar tercapai solusi yang dapat diterima bersama.",
+                "B": "Memutuskan untuk mencari dukungan tambahan meskipun ada anggota yang kurang setuju.",
+                "C": "Meminta anggota lain mencari solusi dan meminta mereka melaporkan secara berkala kepada Anda.",
+                "D": "Menunda pelaksanaan seminar hingga dana yang ada mencukupi seluruh kebutuhan acara.",
+                "E": "Menyesuaikan konsep seminar dengan dana yang ada tanpa mencari dukungan tambahan dana."
+              },
+              "skor": {
+                "A": 5,
+                "B": 4,
+                "C": 2,
+                "D": 1,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Dana kurang, tetapi anggota **menolak** mencari dukungan. Walau Anda ketua, ini acara **bersama** → **bahas bersama**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **A**: membahas **opsi kerja sama** sampai ada solusi yang **diterima bersama**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi B (skor 4)",
+                      "text": "Masalah dana selesai, tetapi diputuskan sepihak."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Acara tetap jalan, tetapi hasilnya kurang maksimal."
+                    },
+                    {
+                      "label": "Opsi C (skor 2)",
+                      "text": "Solusinya dilempar ke anggota."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Menunda, padahal jadwalnya harus ditepati."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 26 di video referensi, dibahas mulai menit 01.53.40."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pr-27",
+              "pertanyaan": "Anda memimpin proyek besar dengan waktu pengerjaan yang sangat ketat. Seorang rekan mengusulkan metode kerja baru yang menurutnya lebih efisien, padahal metode saat ini sudah cukup efektif. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Menerima usulan rekan dan mencoba menerapkannya agar kerja lebih efisien.",
+                "B": "Menolak usulan rekan karena proyek sudah berjalan dan tidak ada waktu untuk berubah.",
+                "C": "Meminta rekan menerapkan usulannya di tugas lain tanpa memengaruhi proyek ini.",
+                "D": "Mengabaikan usulan rekan dan tetap memakai metode yang sudah direncanakan.",
+                "E": "Mempertimbangkan usulan rekan sambil tetap menjalankan metode yang sudah berjalan."
+              },
+              "skor": {
+                "A": 4,
+                "B": 2,
+                "C": 3,
+                "D": 1,
+                "E": 5
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Usulannya bagus, tetapi **tenggat sangat ketat** dan metode sekarang **sudah efektif**. Jaga hasil kerja **tanpa menolak** rekan."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **E**: usulannya **dipertimbangkan**, metode yang ada **tetap berjalan**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Menghargai rekan, tetapi berganti metode di tengah jalan berisiko."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Tidak ditolak, tetapi dialihkan ke tugas lain."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Alasannya jelas, tetapi usulannya langsung ditolak."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Usulan rekan tidak ditanggapi."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 27 di video referensi, dibahas mulai menit 01.55.05."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "adaptasi-introspeksi",
+          "judul": "Adaptasi & Introspeksi",
+          "subjudul": "Tugas baru, dievaluasi, naik jabatan, dan tidak terpilih",
+          "referensi": [
+            {
+              "judul": "Video kelas SKD TKP: Profesionalisme (Al Faiz)",
+              "url": "https://drive.google.com/file/d/1CD9ZhCMOp9SaQHUoT2YRl1pQ77onu-9p/view?usp=sharing",
+              "video": true
+            }
+          ],
+          "konten": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Bidang baru",
+                  "text": "ikut pelatihan atau berinisiatif belajar (soal 1 dan 2)."
+                },
+                {
+                  "label": "Dievaluasi",
+                  "text": "akui dan perbaiki (soal 3)."
+                },
+                {
+                  "label": "Naik jabatan",
+                  "text": "adil kepada semua (soal 4)."
+                },
+                {
+                  "label": "Tidak terpilih",
+                  "text": "dukung rekan, tingkatkan kontribusi (soal 5)."
+                }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tkp-pr-07",
+              "pertanyaan": "Anda pegawai administrasi yang baru dipindahkan ke bagian penganggaran. Anda belum pernah menangani penyusunan anggaran sebelumnya. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Meminta rekan senior mengerjakan bagian anggaran yang belum Anda pahami.",
+                "B": "Mempelajari dokumen anggaran tahun lalu sebagai contoh dalam bekerja.",
+                "C": "Meminta atasan mengembalikan Anda ke bagian administrasi.",
+                "D": "Mengikuti pelatihan teknis penyusunan anggaran agar cepat menguasai tugas.",
+                "E": "Mengikuti seminar pengelolaan keuangan daerah untuk menambah wawasan."
+              },
+              "skor": {
+                "A": 2,
+                "B": 3,
+                "C": 1,
+                "D": 5,
+                "E": 4
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Bidang baru yang belum pernah dipegang → **pengembangan diri**. Urutannya: pelatihan, seminar, bertanya ke ahli, belajar mandiri."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **D**: **pelatihan teknis** paling menjamin Anda cepat menguasai tugas."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi E (skor 4)",
+                      "text": "Seminar bagus, tetapi lebih umum dan hanya menambah wawasan."
+                    },
+                    {
+                      "label": "Opsi B (skor 3)",
+                      "text": "Belajar mandiri, padahal belum punya dasarnya."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Tugasnya dikerjakan orang lain, Anda tidak berkembang."
+                    },
+                    {
+                      "label": "Opsi C (skor 1)",
+                      "text": "Menyerah dan menghindari tugas."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 7 di video referensi, dibahas mulai menit 56.10."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pr-24",
+              "pertanyaan": "Anda adalah ASN yang baru dimutasi ke unit kerja yang berbeda dari bidang sebelumnya. Meskipun masa kerja Anda sudah cukup lama, bidang tugas di unit baru ini benar-benar belum pernah Anda tangani. Beberapa rekan menganggap Anda sudah senior dan pasti langsung mampu beradaptasi. Sikap paling profesional yang Anda lakukan adalah…",
+              "opsi": {
+                "A": "Mempelajari tugas dan regulasi di unit baru serta meminta arahan agar dapat bekerja sesuai standar yang berlaku.",
+                "B": "Mengandalkan pengalaman kerja sebelumnya dan menyesuaikan seperlunya dengan pola kerja yang sudah ada.",
+                "C": "Menunggu penugasan dan arahan rinci dari atasan sebelum mulai mendalami bidang baru tersebut.",
+                "D": "Berinisiatif memahami alur kerja unit baru dan menjalin koordinasi dengan rekan untuk mempercepat proses adaptasi.",
+                "E": "Menyampaikan bahwa Anda membutuhkan waktu penyesuaian sehingga target awal tugas seharusnya dapat ditoleransi."
+              },
+              "skor": {
+                "A": 4,
+                "B": 2,
+                "C": 1,
+                "D": 5,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Bidang baru → **adaptasi**. Opsi A dan D sama-sama belajar; pembedanya **inisiatif** dan **koordinasi dengan rekan**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **D**: **berinisiatif memahami alur kerja** dan **berkoordinasi dengan rekan** supaya cepat beradaptasi."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Mau belajar, tetapi masih meminta arahan."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Jujur butuh waktu, tetapi meminta kelonggaran target."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Mengandalkan pengalaman lama, padahal bidangnya berbeda."
+                    },
+                    {
+                      "label": "Opsi C (skor 1)",
+                      "text": "Pasif menunggu arahan."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 24 di video referensi, dibahas mulai menit 01.49.20."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pr-12",
+              "pertanyaan": "Anda staf administrasi. Dalam evaluasi bulanan, atasan menyampaikan bahwa laporan Anda sering terlambat dan banyak salah ketik. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Menyadari bahwa ketelitian dan ketepatan waktu penting bagi kualitas kerja.",
+                "B": "Menganggap kesalahan itu wajar karena staf lain juga pernah mengalaminya.",
+                "C": "Menyadari bahwa evaluasi itu menunjukkan cara kerja Anda perlu segera diperbaiki.",
+                "D": "Memahami bahwa laporan yang terlambat dan salah ketik dapat menghambat kerja unit.",
+                "E": "Menganggap evaluasi itu berlebihan karena laporan tetap selesai dikerjakan."
+              },
+              "skor": {
+                "A": 3,
+                "B": 2,
+                "C": 5,
+                "D": 4,
+                "E": 1
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Soal **pandangan** saat Anda **dievaluasi**. Pilih yang **introspeksi sampai mau memperbaiki diri**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: mengakui **cara kerja sendiri perlu segera diperbaiki**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Sadar dampaknya bagi unit, tetapi belum sampai mau memperbaiki."
+                    },
+                    {
+                      "label": "Opsi A (skor 3)",
+                      "text": "Tahu ketelitian itu penting, tetapi tidak melihat kesalahan sendiri."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Mencari pembenaran karena orang lain juga begitu."
+                    },
+                    {
+                      "label": "Opsi E (skor 1)",
+                      "text": "Menolak evaluasi."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 12 di video referensi, dibahas mulai menit 01.17.00."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pr-13",
+              "pertanyaan": "Anda ASN yang baru diangkat menjadi kepala seksi. Kini Anda membawahi rekan-rekan yang sebelumnya setingkat dengan Anda, termasuk beberapa teman dekat. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Memahami bahwa hubungan baik dengan rekan lama perlu dijaga agar kerja tim tetap lancar.",
+                "B": "Memahami bahwa jabatan baru membuat Anda pantas diperlakukan lebih istimewa oleh staf.",
+                "C": "Menyadari bahwa Anda perlu waktu untuk menyesuaikan diri dengan peran sebagai atasan.",
+                "D": "Menyadari bahwa jabatan baru menuntut Anda bersikap adil kepada semua staf, termasuk teman dekat.",
+                "E": "Menyadari bahwa rekan lama mungkin sulit menerima arahan sehingga Anda tidak perlu terlalu tegas."
+              },
+              "skor": {
+                "A": 3,
+                "B": 1,
+                "C": 4,
+                "D": 5,
+                "E": 2
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Soal **pandangan** saat **naik jabatan** dan membawahi teman sendiri. Kuncinya **adil**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **D**: **adil kepada semua staf**, termasuk teman dekat. Urusan pribadi dipisahkan dari jabatan."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi C (skor 4)",
+                      "text": "Sadar perlu beradaptasi, tetapi belum menyentuh sikap terhadap teman."
+                    },
+                    {
+                      "label": "Opsi A (skor 3)",
+                      "text": "Hubungan baik itu penting, tetapi bisa membuat segan bersikap tegas."
+                    },
+                    {
+                      "label": "Opsi E (skor 2)",
+                      "text": "Tidak tegas karena sungkan."
+                    },
+                    {
+                      "label": "Opsi B (skor 1)",
+                      "text": "Minta diistimewakan."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 13 di video referensi, dibahas mulai menit 01.19.25."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pr-30",
+              "pertanyaan": "Anda adalah ASN senior di sebuah instansi yang sudah lama menangani program strategis. Namun, ketika ada kesempatan mewakili instansi dalam forum nasional, pimpinan justru menunjuk pegawai yang lebih baru. Anda merasa pengalaman Anda lebih memadai. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Tetap mendukung rekan tersebut dan fokus meningkatkan kontribusi Anda.",
+                "B": "Meminta klarifikasi kepada pimpinan tentang alasan pemilihan tersebut.",
+                "C": "Menunjukkan hasil kerja Anda agar lebih diperhatikan ke depan.",
+                "D": "Mengurangi keterlibatan karena merasa tidak dihargai.",
+                "E": "Membandingkan pengalaman Anda dengan rekan tersebut di depan tim."
+              },
+              "skor": {
+                "A": 5,
+                "B": 4,
+                "C": 3,
+                "D": 1,
+                "E": 2
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Pimpinan **sudah memutuskan**, walau Anda merasa lebih mampu. Kuncinya **lapang dada** dan tetap bekerja baik."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **A**: **mendukung rekan** dan **meningkatkan kontribusi** sendiri."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi B (skor 4)",
+                      "text": "Bertanya masih wajar, tetapi terkesan mempertanyakan keputusan."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Tetap bekerja, tetapi demi diperhatikan."
+                    },
+                    {
+                      "label": "Opsi E (skor 2)",
+                      "text": "Merendahkan rekan di depan tim."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Mundur karena kecewa, pekerjaan jadi korban."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 30 di video referensi, dibahas mulai menit 01.58.30."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "amazing-tkp",
+          "judul": "Amazing TKP",
+          "subjudul": "10 soal campuran dari lembar tugas kelas untuk menguji diri",
+          "referensi": [
+            {
+              "judul": "Video kelas SKD TKP: Profesionalisme (Al Faiz)",
+              "url": "https://drive.google.com/file/d/1CD9ZhCMOp9SaQHUoT2YRl1pQ77onu-9p/view?usp=sharing",
+              "video": true
+            }
+          ],
+          "konten": [
+            {
+              "type": "paragraph",
+              "text": "Semua pola tercampur di sini. Tentukan dulu **jabatan Anda** dan **jumlah masalahnya**, baru lihat opsinya."
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Dua masalah",
+                  "text": "pilih yang menyelesaikan keduanya (soal 3, 5, 7, dan 10)."
+                },
+                {
+                  "label": "Aturan dan kerahasiaan",
+                  "text": "tidak ada pengecualian untuk atasan atau teman (soal 4 dan 6)."
+                },
+                {
+                  "label": "ASN di media sosial",
+                  "text": "netral (soal 9)."
+                },
+                {
+                  "label": "Nilai yang dipakai di kunci",
+                  "text": "Akuntabel, Kompeten, Adaptif, Loyal, dan Berorientasi Pelayanan (BerAKHLAK)."
+                }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tkp-pr-amazing-01",
+              "pertanyaan": "Anda staf Bappeda yang dijadwalkan memaparkan usulan program di hadapan kepala daerah. Di perjalanan, kendaraan Anda mogok, padahal waktu paparan makin dekat dan kepala daerah dikenal tegas soal ketepatan waktu. Sikap Anda?",
+              "opsi": {
+                "A": "Menghubungi protokol untuk menjelaskan kendala dan meminta penjadwalan ulang paparan.",
+                "B": "Menunggu bantuan warga sekitar sambil berharap dimaklumi karena kendala di luar kendali.",
+                "C": "Segera mencari transportasi alternatif agar tetap tiba tepat waktu sesuai jadwal.",
+                "D": "Meminta rekan kantor menjemput agar tetap hadir meski mungkin sedikit terlambat.",
+                "E": "Menginformasikan kondisi kepada protokol sambil mencari transportasi tercepat."
+              },
+              "skor": {
+                "A": 2,
+                "B": 1,
+                "C": 5,
+                "D": 4,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Yang dinilai **ketepatan waktu**. Kendaraan mogok, jadi cari cara supaya Anda tetap **tiba sesuai jadwal**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: **segera mencari transportasi alternatif**. Masalahnya diatasi dan paparan tetap berjalan tepat waktu."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Tetap berusaha hadir, tetapi sudah siap terlambat."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Terbuka memberi kabar, tetapi belum memastikan tiba tepat waktu."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Meminta jadwal ulang, padahal masih ada peluang hadir."
+                    },
+                    {
+                      "label": "Opsi B (skor 1)",
+                      "text": "Pasif dan hanya berharap dimaklumi."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 1 di lembar tugas Amazing TKP Profesionalisme."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pr-amazing-02",
+              "pertanyaan": "Anda kepala subbagian keuangan di sebuah rumah sakit daerah. Tiga bulan berturut-turut tim Anda gagal mencapai target kinerja. Anggota tim mengeluhkan beban kerja yang meningkat dan koordinasi antarbagian yang kurang efektif. Sikap Anda?",
+              "opsi": {
+                "A": "Mengevaluasi proses kerja dan menyusun perbaikan strategi berbasis data agar target berikutnya terukur.",
+                "B": "Memotivasi tim agar meningkatkan usaha sehingga target bulan depan tercapai.",
+                "C": "Melaporkan kondisi kepada pimpinan dan meminta penyesuaian target sesuai kapasitas tim.",
+                "D": "Membenahi kendala utama lalu menetapkan rencana aksi disertai pembagian peran dan pemantauan rutin.",
+                "E": "Mempertahankan pola kerja yang ada sambil berharap capaian membaik."
+              },
+              "skor": {
+                "A": 5,
+                "B": 2,
+                "C": 3,
+                "D": 4,
+                "E": 1
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Target gagal **tiga bulan berturut-turut**, jadi yang bermasalah **cara kerjanya**. Anda kepala, maka benahi dari akarnya."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **A**: **mengevaluasi proses kerja** dulu, lalu menyusun **strategi berbasis data** yang terukur."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Rencana aksi dan pemantauannya baik, tetapi tidak diawali evaluasi menyeluruh."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Terbuka kepada pimpinan, tetapi menurunkan standar, bukan memperbaiki kinerja."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Hanya memotivasi, beban kerja dan koordinasinya tidak dibenahi."
+                    },
+                    {
+                      "label": "Opsi E (skor 1)",
+                      "text": "Pasif, kinerja terus menurun."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 2 di lembar tugas Amazing TKP Profesionalisme."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pr-amazing-03",
+              "pertanyaan": "Anda penyuluh pertanian yang ditugaskan di daerah terpencil dengan akses terbatas, sarana minim, dan administrasi yang sering terhambat sehingga target kerja sulit tercapai. Sebagian rekan mulai mengeluh dan motivasi tim menurun. Sikap Anda?",
+              "opsi": {
+                "A": "Tetap bertugas sesuai kemampuan sambil menunggu tambahan fasilitas dari pusat.",
+                "B": "Melaporkan kondisi secara rinci dan menyusun strategi kerja realistis sesuai keterbatasan wilayah.",
+                "C": "Mendahulukan target yang paling mudah dicapai agar hasil tetap terlihat.",
+                "D": "Menginisiasi pembagian peran yang lebih terarah agar hambatan diatasi bersama secara bertahap.",
+                "E": "Menyatakan keberatan atas penugasan dan mengusulkan pindah ke wilayah yang lebih mendukung."
+              },
+              "skor": {
+                "A": 2,
+                "B": 5,
+                "C": 3,
+                "D": 4,
+                "E": 1
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Ditugaskan di **daerah sulit** → **adaptif**, tetapi target tetap dikejar."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: **melaporkan kondisi** secara rinci **dan** menyusun **strategi yang realistis**. Dua masalah selesai."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Kerja sama timnya baik, tetapi kondisi lapangan tidak dilaporkan."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Ada hasil, tetapi hanya target yang mudah."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Pasif menunggu bantuan pusat."
+                    },
+                    {
+                      "label": "Opsi E (skor 1)",
+                      "text": "Menghindari penugasan."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 3 di lembar tugas Amazing TKP Profesionalisme."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pr-amazing-04",
+              "pertanyaan": "Anda apoteker di rumah sakit yang memiliki akses ke riwayat pengobatan pasien. Seorang teman lama meminta melihat riwayat salah satu pasien karena mengaku masih kerabatnya dan berjanji tidak akan menyebarkannya. Sikap Anda?",
+              "opsi": {
+                "A": "Meminta teman menunjukkan bukti foto bersama pasien sebelum mempertimbangkan permintaannya.",
+                "B": "Mengarahkan teman mengajukan permohonan resmi melalui manajemen rumah sakit sesuai prosedur.",
+                "C": "Memberikan informasi secara terbatas tanpa dokumen tertulis agar tetap membantu.",
+                "D": "Menyampaikan gambaran umum kondisi pasien tanpa detail sensitif sambil mengingatkan batasan akses data.",
+                "E": "Menolak dan menjelaskan bahwa data pasien bersifat rahasia hanya dapat diakses sesuai prosedur resmi."
+              },
+              "skor": {
+                "A": 2,
+                "B": 4,
+                "C": 1,
+                "D": 3,
+                "E": 5
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Riwayat pasien adalah **data rahasia**. Teman atau kerabat tetap harus lewat **prosedur**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **E**: **menolak** sekaligus **menjelaskan** bahwa datanya rahasia dan ada prosedur resminya."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi B (skor 4)",
+                      "text": "Mengarahkan ke jalur resmi sudah benar, tetapi tidak menegaskan bahwa datanya rahasia."
+                    },
+                    {
+                      "label": "Opsi D (skor 3)",
+                      "text": "Gambaran umum pun tetap membocorkan kondisi pasien."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Foto bersama bukan bukti yang sah."
+                    },
+                    {
+                      "label": "Opsi C (skor 1)",
+                      "text": "Memberikan data rahasia diam-diam."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 4 di lembar tugas Amazing TKP Profesionalisme."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pr-amazing-05",
+              "pertanyaan": "Anda staf humas dinas pariwisata yang juga menjadi panitia inti festival budaya daerah. Tenggat laporan kinerja bulanan bertepatan dengan persiapan festival tersebut. Sikap Anda?",
+              "opsi": {
+                "A": "Memilih fokus menyelesaikan laporan agar target kerja tercapai.",
+                "B": "Menyelesaikan laporan dengan mengorbankan waktu persiapan festival.",
+                "C": "Menyelesaikan laporan tepat waktu lalu membantu persiapan festival di sisa waktu.",
+                "D": "Menyusun laporan dengan format yang efisien namun tetap sesuai standar agar cepat selesai.",
+                "E": "Mengatur waktu dengan baik agar kedua tanggung jawab tuntas tanpa saling mengganggu."
+              },
+              "skor": {
+                "A": 2,
+                "B": 1,
+                "C": 4,
+                "D": 3,
+                "E": 5
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "**Dua tugas bertepatan**, dan keduanya tanggung jawab Anda → **manajemen waktu**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **E**: waktu diatur supaya **keduanya tuntas**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi C (skor 4)",
+                      "text": "Laporan selesai, tetapi festival hanya mendapat sisa waktu."
+                    },
+                    {
+                      "label": "Opsi D (skor 3)",
+                      "text": "Laporan lebih cepat selesai, tetapi waktu untuk festival belum diatur."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Hanya laporan, peran panitia diabaikan."
+                    },
+                    {
+                      "label": "Opsi B (skor 1)",
+                      "text": "Sengaja mengorbankan festival."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 5 di lembar tugas Amazing TKP Profesionalisme."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pr-amazing-06",
+              "pertanyaan": "Anda pejabat pembuat komitmen (PPK) yang diminta menandatangani berita acara serah terima pekerjaan. Pekerjaan sudah selesai, tetapi sebagian laporan belum diverifikasi. Atasan meminta dokumen segera ditandatangani demi percepatan administrasi. Sikap Anda?",
+              "opsi": {
+                "A": "Segera menandatangani karena pekerjaan sudah terlaksana dan hanya administrasi yang tertunda.",
+                "B": "Menandatangani lebih dulu sambil berkomitmen melengkapi laporan setelahnya.",
+                "C": "Memastikan seluruh data diverifikasi pihak terkait sebelum menandatangani.",
+                "D": "Berdiskusi dengan rekan yang lebih senior agar laporan terverifikasi sebelum memutuskan.",
+                "E": "Menyampaikan kepada atasan bahwa dokumen dapat ditandatangani setelah data dinyatakan lengkap."
+              },
+              "skor": {
+                "A": 2,
+                "B": 1,
+                "C": 5,
+                "D": 4,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Diminta menandatangani dokumen yang **belum diverifikasi**. Percepatan **tidak boleh mengalahkan aturan**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: **memastikan semua data diverifikasi** dulu, baru menandatangani."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Arahnya verifikasi, tetapi masih bergantung pada rekan senior."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Syaratnya disampaikan, tetapi Anda belum bertindak memverifikasi."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Menandatangani laporan yang belum pasti benar."
+                    },
+                    {
+                      "label": "Opsi B (skor 1)",
+                      "text": "Menandatangani dulu, melengkapi belakangan: paling berisiko secara hukum."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 6 di lembar tugas Amazing TKP Profesionalisme."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pr-amazing-07",
+              "pertanyaan": "Anda koordinator relawan PMI yang menyalurkan bantuan makanan bagi korban banjir. Saat distribusi, muncul informasi bahwa warga lebih membutuhkan obat-obatan karena banyak yang sakit, sementara logistik sudah dialokasikan berupa bahan pangan. Sikap Anda?",
+              "opsi": {
+                "A": "Saya langsung mengalihkan bantuan menjadi pengadaan obat karena kebutuhannya lebih mendesak.",
+                "B": "Saya tetap menyalurkan makanan karena sudah direncanakan matang.",
+                "C": "Saya mengevaluasi kebutuhan warga dan mempertimbangkan penyesuaian bantuan tanpa mengganggu distribusi.",
+                "D": "Saya menunggu distribusi berjalan dan melihat dampaknya sebelum mempertimbangkan perubahan di tahap berikutnya.",
+                "E": "Saya mengabaikan informasi tersebut dan tetap menjalankan distribusi sesuai rencana awal."
+              },
+              "skor": {
+                "A": 4,
+                "B": 3,
+                "C": 5,
+                "D": 2,
+                "E": 1
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Ada **informasi baru** saat bantuan berjalan. Sesuaikan, tetapi **pastikan dulu** dan jangan hentikan yang sedang berjalan."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: **mengevaluasi kebutuhan warga** dan menyesuaikan bantuan **tanpa mengganggu distribusi**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Tanggap, tetapi langsung mengalihkan tanpa memastikan dan distribusinya terganggu."
+                    },
+                    {
+                      "label": "Opsi B (skor 3)",
+                      "text": "Makanan tetap sampai, tetapi kebutuhan obat tidak ditanggapi."
+                    },
+                    {
+                      "label": "Opsi D (skor 2)",
+                      "text": "Menunggu dulu, jadi terlambat."
+                    },
+                    {
+                      "label": "Opsi E (skor 1)",
+                      "text": "Mengabaikan kondisi korban."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 7 di lembar tugas Amazing TKP Profesionalisme."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pr-amazing-08",
+              "pertanyaan": "Anda pranata komputer di sebuah instansi yang terbiasa bekerja di balik layar. Pimpinan meminta Anda memaparkan hasil evaluasi sistem informasi di forum besar yang dihadiri banyak pimpinan dan pegawai. Sikap Anda?",
+              "opsi": {
+                "A": "Mengusulkan waktu paparan yang lebih sesuai agar dapat bersiap lebih matang.",
+                "B": "Berlatih intensif dan meminta masukan rekan agar tampil lebih percaya diri.",
+                "C": "Tetap tampil dengan persiapan seperlunya agar tidak terlalu terbebani.",
+                "D": "Meminta rekan yang lebih terbiasa tampil di forum untuk menggantikan.",
+                "E": "Meminta pimpinan agar tidak menugaskan Anda sebagai pemapar karena merasa belum siap."
+              },
+              "skor": {
+                "A": 4,
+                "B": 5,
+                "C": 3,
+                "D": 2,
+                "E": 1
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Diberi tugas **di luar kebiasaan** → **terima dan kembangkan diri**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: **berlatih** dan **meminta masukan rekan** supaya siap tampil."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Ingin bersiap lebih matang, tetapi jadwal forum harus mengikuti Anda."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Tetap tampil, tetapi persiapannya seadanya."
+                    },
+                    {
+                      "label": "Opsi D (skor 2)",
+                      "text": "Melimpahkan tugas ke rekan."
+                    },
+                    {
+                      "label": "Opsi E (skor 1)",
+                      "text": "Menolak tugas pimpinan."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 8 di lembar tugas Amazing TKP Profesionalisme."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pr-amazing-09",
+              "pertanyaan": "Anda guru berstatus ASN yang aktif di media sosial. Sedang viral isu kebijakan pemerintah yang menuai pro dan kontra, dan banyak teman menandai akun Anda serta meminta pendapat di kolom komentar. Sikap Anda?",
+              "opsi": {
+                "A": "Menyampaikan pendapat pribadi secara terbuka karena Anda juga bagian dari masyarakat.",
+                "B": "Menjaga netralitas di ruang publik dan fokus pada tugas sesuai kewenangan.",
+                "C": "Memberi komentar singkat agar tidak dianggap diam terhadap isu tersebut.",
+                "D": "Menghapus komentar yang menandai Anda agar tidak terlibat perdebatan.",
+                "E": "Berdiskusi lewat pesan pribadi agar tidak memicu polemik di ruang publik."
+              },
+              "skor": {
+                "A": 2,
+                "B": 5,
+                "C": 3,
+                "D": 1,
+                "E": 4
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda **ASN**, dan isunya **pro dan kontra** → jaga **netralitas**, termasuk di media sosial."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: **netral di ruang publik** dan **fokus pada tugas**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi E (skor 4)",
+                      "text": "Tidak ribut di depan umum, tetapi tetap ikut dalam perdebatannya."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Komentar singkat pun bisa terlihat memihak."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Pendapat pribadi terbuka, melanggar netralitas."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Menghapus komentar hanya menghindar."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 9 di lembar tugas Amazing TKP Profesionalisme."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pr-amazing-10",
+              "pertanyaan": "Anda adalah staf pengelola administrasi proyek di sebuah instansi. Beban kerja sedang tinggi dan dokumen diproses sesuai antrean. Seorang mitra kerja mengeluh karena merasa prosesnya lambat dan mulai menyampaikan keluhan ke pihak lain. Sikap Anda?",
+              "opsi": {
+                "A": "Menyerahkan penanganan keluhan kepada bagian lain yang dianggap lebih berwenang.",
+                "B": "Memilih fokus pada pekerjaan utama tanpa merespons keluhan secara langsung.",
+                "C": "Tetap menjalankan prosedur kerja sesuai aturan yang berlaku.",
+                "D": "Menyampaikan kondisi unit dan meminta mitra memahami situasi yang ada.",
+                "E": "Menjelaskan proses secara tenang serta berupaya meningkatkan efisiensi kerja."
+              },
+              "skor": {
+                "A": 2,
+                "B": 1,
+                "C": 3,
+                "D": 4,
+                "E": 5
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Mitra **mengeluh prosesnya lambat**. Tanggapi keluhannya **dan** perbaiki penyebabnya."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **E**: **menjelaskan prosesnya** dengan tenang **dan meningkatkan efisiensi** kerja."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Kondisinya dijelaskan, tetapi tidak ada upaya mempercepat."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Sesuai aturan, tetapi keluhannya tidak ditanggapi."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Melempar ke bagian lain."
+                    },
+                    {
+                      "label": "Opsi B (skor 1)",
+                      "text": "Mengabaikan keluhan."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 10 di lembar tugas Amazing TKP Profesionalisme."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "jejaring-kerja",
       "judul": "Jejaring Kerja",
       "deskripsi": "Membangun hubungan kerja yang baik: kerja sama, kolaborasi dalam keberagaman, dan diskusi saat beda pendapat, beserta kata kunci, cara menjawab, 30 latihan soal dari video kelas, dan 15 soal Amazing TKP.",
