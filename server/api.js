@@ -153,7 +153,7 @@ export function subbab(req, res) {
   if (!m) return res.status(404).json({ pesan: 'Subtes tidak ditemukan.' });
   const s = (m.bab || []).find((b) => b.id === req.params.bab)?.subbab?.find((x) => x.id === req.params.sub);
   if (!s) return res.status(404).json({ pesan: 'Subbab tidak ditemukan.' });
-  res.json(s);
+  res.json(s.referensi?.length ? { ...s, referensi: data.lengkapiReferensi(s.referensi) } : s);
 }
 
 /** GET /data/cari: indeks pencarian rangkuman semua subbab (server/cari.js); dicari di browser. */
@@ -165,7 +165,7 @@ export function cari(req, res) {
 export function referensi(req, res) {
   const m = data.materiSubtes(req.params.id);
   if (!m) return res.status(404).json({ pesan: 'Subtes tidak ditemukan.' });
-  res.json({ referensi: kumpulkanReferensi(m) });
+  res.json({ referensi: data.lengkapiReferensi(kumpulkanReferensi(m)) });
 }
 
 /**

@@ -11,7 +11,7 @@ import { KemajuanBaca } from '../komponen/KemajuanBaca.jsx';
 import { PenandaBaca } from '../komponen/PenandaBaca.jsx';
 import { useBukaKisi } from '../komponen/KisiDialog.jsx';
 import { useSubtes, Ringkasan } from './Subtes.jsx';
-import { KartuReferensi } from '../komponen/KartuReferensi.jsx';
+import { KartuReferensi, KISI_VIDEO, KISI_BERKAS } from '../komponen/KartuReferensi.jsx';
 import { usePutarVideo } from '../komponen/Pemutar.jsx';
 import { SalinMateri } from '../komponen/SalinMateri.jsx';
 import { siapkanSubbab } from '../data.js';
@@ -165,9 +165,13 @@ function IsiSubbab({ s }) {
             <span className="h-6 w-1.5 shrink-0 rounded-full bg-emas-500" aria-hidden="true" />
             Referensi Materi
           </h2>
-          <ul role="list" className="max-w-baca space-y-2">
-            {referensi.map((r, i) => <li key={i}><KartuReferensi r={r} /></li>)}
-          </ul>
+          <div className="max-w-baca space-y-6">
+            {[[referensi.filter((r) => r.info.kunci), KISI_VIDEO], [referensi.filter((r) => !r.info.kunci), KISI_BERKAS]].map(([isi, kisi]) => isi.length > 0 && (
+              <ul key={kisi} role="list" className={kisi}>
+                {isi.map((r) => <li key={r.url}><KartuReferensi r={r} /></li>)}
+              </ul>
+            ))}
+          </div>
         </section>
       )}
 

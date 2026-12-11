@@ -1,27 +1,83 @@
 // Halaman Referensi satu subtes (/subtes/:id/referensi): semua video dan PDF/materi teks dari semua
-// subbab, tanpa duplikat (tautan yang dipakai beberapa subbab tampil sekali). Dipisah dua tab, Video
-// dan PDF & Teks, lalu dikelompokkan per bab mengikuti urutan kisi-kisi. Di bawah tiap tautan tertulis
-// subbab yang memakainya (bisa diklik), atau "semua subbab" bila tautan itu untuk seluruh bab.
-// Tab yang dipilih disimpan di state riwayat, jadi Kembali dari subbab membuka tab yang sama.
-import { useMemo } from 'react';
+// subbab, tanpa duplikat (tautan yang dipakai beberapa subbab tampil sekali). Dipisah dua tab: Video
+// (seperti beranda YouTube) dan PDF & Teks (seperti kisi file Google Drive), urut kisi-kisi, dengan chip
+// untuk menyaring per materi. Tombol ⋮ tiap kartu membuka rincian: subbab yang memakai tautan itu.
+// Tab dan chip yang dipilih disimpan di state riwayat, jadi Kembali dari subbab membuka keadaan yang sama.
+import { useMemo, useRef } from 'react';
 import { Link, useLoaderData, useLocation, useNavigate } from 'react-router';
-import { Ikon } from '../komponen/Ikon.jsx';
-import { KartuReferensi } from '../komponen/KartuReferensi.jsx';
+import { Dialog, useDialog } from '../komponen/Dialog.jsx';
+import { Ikon, IkonYouTube } from '../komponen/Ikon.jsx';
+import { KartuReferensi, KISI_VIDEO, KISI_BERKAS } from '../komponen/KartuReferensi.jsx';
 import { useSubtes } from './Subtes.jsx';
 import { useJudul, SITUS } from '../lib/halaman.js';
 import { infoTautan } from '../lib/tautan.js';
-import { url, namaPoin } from '../../shared/materi.js';
+import { url } from '../../shared/materi.js';
 
 const TAB = [
   { id: 'video', label: 'Video', ikon: 'video', kosong: 'Belum ada video referensi.' },
   { id: 'teks', label: 'PDF & Teks', ikon: 'dokumen', kosong: 'Belum ada PDF atau materi teks.' },
 ];
 
-/** Ubin di depan judul kelompok: nomor poin kisi-kisi, bintang (materi khusus), atau buku. */
-function UbinKelompok({ e }) {
-  if (e.poin) return <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-korpri-700 font-display text-sm font-bold tabular-nums text-emas-300" aria-hidden="true">{e.poin.no}</span>;
-  if (e.khusus) return <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-emas-500 text-korpri-950" aria-hidden="true"><Ikon n="bintang" className="h-4 w-4" /></span>;
-  return <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-slate-200 text-slate-700" aria-hidden="true"><Ikon n="buku" className="h-4 w-4" /></span>;
+/** Subbab yang memakai satu tautan, per bab: [{bab, subs, semua}]; `semua` = seluruh subbab bab itu. */
+function pemakaian(r, struktur) {
+  return struktur.urutan.flatMap(({ bab }) => {
+    const subs = (bab.subbab || []).filter((s) => r.di.includes(`${bab.id}/${s.id}`));
+    return subs.length ? [{ bab, subs, semua: subs.length > 1 && subs.length === bab.subbab.length }] : [];
+  });
+}
+
+const BARIS = 'flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 text-slate-800 transition-colors hover:bg-slate-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400';
+
+/** Rincian satu tautan (tombol ⋮): lembar dari bawah di HP, jendela di tengah mulai sm. */
+function RincianReferensi({ r, subtes, struktur, dialog }) {
+  // Saat menutup, isinya dipertahankan sampai animasinya selesai
+  const terakhir = useRef(null);
+  if (r) terakhir.current = r;
+  const isi = terakhir.current;
+  return (
+    <Dialog
+      terbuka={Boolean(r)}
+      onTutup={dialog.tutup}
+      latar
+      labelledBy="rincian-referensi-judul"
+      className="m-0 mt-auto max-h-[80dvh] w-full max-w-none overflow-hidden rounded-t-2xl bg-white p-0 text-slate-800 shadow-2xl sm:m-auto sm:max-w-md sm:rounded-2xl"
+    >
+      {isi && (
+        <div className="flex max-h-[80dvh] flex-col">
+          <div className="flex items-start gap-2 border-b border-slate-200 py-2 pl-5 pr-2">
+            <h2 id="rincian-referensi-judul" className="min-w-0 flex-1 py-2 font-display font-bold leading-snug text-slate-900">{isi.judul || isi.info.ket}</h2>
+            <button type="button" onClick={dialog.tutup} className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-slate-600 hover:bg-slate-100 hover:text-slate-800 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400" aria-label="Tutup rincian">
+              <Ikon n="tutup" />
+            </button>
+          </div>
+          <div className="min-h-0 overflow-y-auto overscroll-contain p-2 pb-[max(1rem,env(safe-area-inset-bottom))]">
+            {isi.info.jenis === 'youtube' && (
+              <a href={isi.url} target="_blank" rel="noopener noreferrer" className={BARIS}>
+                <IkonYouTube className="h-4 w-5 shrink-0" /> <span className="min-w-0 flex-1">Buka di YouTube</span>
+                <Ikon n="luar" className="h-4 w-4 shrink-0 text-slate-500" /><span className="sr-only"> (membuka tab baru)</span>
+              </a>
+            )}
+            <p className="px-3 pb-1 pt-3 text-sm font-semibold text-slate-600">Dipakai di</p>
+            <ul role="list">
+              {pemakaian(isi, struktur).flatMap(({ bab, subs, semua }) =>
+                (semua ? [{ id: bab.id, ke: url.bab(subtes.id, bab.id), judul: bab.judul, ket: `Semua ${subs.length} subbab` }] : subs.map((sub) => ({ id: sub.id, ke: url.subbab(subtes.id, bab.id, sub.id), judul: sub.judul, ket: bab.judul }))).map((x) => (
+                  <li key={`${bab.id}/${x.id}`}>
+                    <Link to={x.ke} className={BARIS}>
+                      <Ikon n="buku" className="h-5 w-5 shrink-0 text-korpri-700" />
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-semibold leading-snug">{x.judul}</span>
+                        <span className="block text-sm leading-snug text-slate-600">{x.ket}</span>
+                      </span>
+                    </Link>
+                  </li>
+                )),
+              )}
+            </ul>
+          </div>
+        </div>
+      )}
+    </Dialog>
+  );
 }
 
 export default function Referensi() {
@@ -31,26 +87,31 @@ export default function Referensi() {
   const navigate = useNavigate();
   useJudul(`Referensi ${subtes.kode} · ${SITUS}`);
 
-  // Kelompok per bab (urutan kisi-kisi). Tautan yang dipakai beberapa bab masuk bab pertamanya.
-  const kelompok = useMemo(() => {
+  // Urut kisi-kisi. Tautan yang dipakai beberapa bab masuk bab pertamanya.
+  const daftarTab = useMemo(() => {
     const posisi = new Map(struktur.urutan.map((e, i) => [e.bab.id, i]));
-    const hasil = { video: new Map(), teks: new Map() };
+    const hasil = { video: [], teks: [] };
     for (const r of referensi) {
-      const babPertama = r.di.map((k) => k.split('/')[0]).filter((id) => posisi.has(id)).sort((a, b) => posisi.get(a) - posisi.get(b))[0];
-      if (!babPertama) continue;
-      const peta = hasil[r.jenis] || hasil.teks;
-      if (!peta.has(babPertama)) peta.set(babPertama, { e: struktur.urutan[posisi.get(babPertama)], isi: [] });
-      peta.get(babPertama).isi.push({ ...r, info: infoTautan(r.url, r) });
+      const no = r.di.map((k) => posisi.get(k.split('/')[0])).filter((i) => i !== undefined);
+      if (no.length) hasil[r.jenis === 'video' ? 'video' : 'teks'].push({ ...r, info: infoTautan(r.url, r), no: Math.min(...no) });
     }
-    const urut = (peta) => [...peta.values()].sort((a, b) => posisi.get(a.e.bab.id) - posisi.get(b.e.bab.id));
-    return { video: urut(hasil.video), teks: urut(hasil.teks) };
+    for (const xs of Object.values(hasil)) xs.sort((a, b) => a.no - b.no);
+    return hasil;
   }, [referensi, struktur]);
-  const jumlah = { video: kelompok.video.reduce((n, g) => n + g.isi.length, 0), teks: kelompok.teks.reduce((n, g) => n + g.isi.length, 0) };
+  const jumlah = { video: daftarTab.video.length, teks: daftarTab.teks.length };
 
   const disimpan = location.state?.jenis;
   const tab = disimpan === 'video' || disimpan === 'teks' ? disimpan : jumlah.video || !jumlah.teks ? 'video' : 'teks';
+  const babDi = (r) => struktur.urutan[r.no].bab;
+  const saringan = [...new Map(daftarTab[tab].map((r) => [babDi(r).id, babDi(r)])).values()];
+  const saring = saringan.find((x) => x.id === location.state?.bab)?.id;
+  const daftar = saring ? daftarTab[tab].filter((r) => babDi(r).id === saring) : daftarTab[tab];
   // Hanya state riwayat yang berubah: halaman tidak digulir (PengelolaGulir)
-  const pilih = (id) => navigate({ pathname: location.pathname, search: location.search, hash: location.hash }, { replace: true, state: { ...location.state, jenis: id } });
+  const pilih = (jenis, bab) => navigate({ pathname: location.pathname, search: location.search, hash: location.hash }, { replace: true, state: { ...location.state, jenis, bab } });
+
+  const dialog = useDialog('rincian-referensi');
+  const dirinci = dialog.terbuka ? [...daftarTab.video, ...daftarTab.teks].find((r) => r.url === dialog.state.tautan) : null;
+
   function saatTombol(ev) {
     const i = TAB.findIndex((t) => t.id === tab);
     const j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? TAB.length - 1 : null;
@@ -61,47 +122,13 @@ export default function Referensi() {
     document.getElementById(`tab-ref-${t.id}`)?.focus();
   }
 
-  /**
-   * "Dipakai di": bab yang seluruh subbabnya memakai tautan ini cukup disebut namanya ("semua subbab
-   * UUD 1945 dan Lembaga Negara"); subbab lain disebut satu per satu sebagai tautan ke subbabnya.
-   */
-  function dipakai(r) {
-    const babs = new Map(struktur.urutan.map((e) => [e.bab.id, e.bab]));
-    const perBab = new Map();
-    for (const k of r.di) {
-      const [babId, subId] = k.split('/');
-      const bab = babs.get(babId);
-      const sub = bab?.subbab?.find((x) => x.id === subId);
-      if (!bab || !sub) continue;
-      if (!perBab.has(bab)) perBab.set(bab, []);
-      perBab.get(bab).push(sub);
-    }
-    const penuh = [];
-    const sebagian = [];
-    for (const [bab, subs] of perBab) {
-      if (subs.length > 1 && subs.length === (bab.subbab || []).length) penuh.push({ bab, n: subs.length });
-      else sebagian.push(...subs.map((sub) => ({ bab, sub })));
-    }
-    const gabung = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} dan ${xs.at(-1)}`);
-    const tautan = sebagian.map((d, i) => (
-      <span key={`${d.bab.id}/${d.sub.id}`}>
-        {i > 0 && ', '}
-        <Link to={url.subbab(subtes.id, d.bab.id, d.sub.id)} className="font-semibold text-korpri-700 underline-offset-4 hover:underline focus:outline-hidden focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-korpri-400">{d.sub.judul}</Link>
-      </span>
-    ));
-    if (!penuh.length) return <>Dibahas di {tautan}</>;
-    const teksPenuh = `semua subbab ${gabung(penuh.map((p) => p.bab.judul))} (${penuh.reduce((n, p) => n + p.n, 0)})`;
-    return sebagian.length ? <>Dipakai di {teksPenuh}, serta {tautan}</> : <>Dipakai di {teksPenuh}</>;
-  }
-
   const t = TAB.find((x) => x.id === tab);
-  const daftar = kelompok[tab];
   return (
     <>
       <header className="mb-6">
         <h1 className="text-2xl font-extrabold leading-tight tracking-tight text-korpri-900 focus:outline-hidden sm:text-4xl" tabIndex={-1}>Referensi {subtes.kode}</h1>
         <p className="mt-2 max-w-baca leading-relaxed text-slate-700">
-          Video dan PDF/materi teks yang dipakai di subbab {subtes.kode}, dikelompokkan per materi. Video diputar di sini; PDF dan tautan lain dibuka di tab baru.
+          Video diputar di sini; PDF dan tautan lain dibuka di tab baru.
         </p>
       </header>
 
@@ -135,37 +162,37 @@ export default function Referensi() {
             })}
           </div>
 
-          <div role="tabpanel" id="panel-referensi" aria-labelledby={`tab-ref-${tab}`} className="mt-6 space-y-8">
+          <div role="tabpanel" id="panel-referensi" aria-labelledby={`tab-ref-${tab}`} className="mt-5">
+            {saringan.length > 1 && (
+              <div role="group" aria-label="Saring per materi" className="-mx-4 mb-5 flex gap-2 overflow-x-auto px-4 py-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
+                {[{ id: undefined, judul: 'Semua' }, ...saringan].map((x) => (
+                  <button
+                    key={x.id || 'semua'}
+                    type="button"
+                    aria-pressed={x.id === saring}
+                    onClick={() => pilih(tab, x.id)}
+                    className={`h-9 shrink-0 whitespace-nowrap rounded-lg px-3 text-sm font-semibold transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400 ${x.id === saring ? 'bg-korpri-700 text-white' : 'bg-slate-200/70 text-slate-800 hover:bg-slate-200'}`}
+                  >
+                    {x.judul}
+                  </button>
+                ))}
+              </div>
+            )}
             {daftar.length === 0 ? (
               <p className="rounded-xl border border-slate-300 bg-white px-4 py-4 text-slate-700 shadow-xs">{t.kosong}</p>
             ) : (
-              daftar.map((g) => {
-                const p = g.e.poin;
-                const ket = p ? `Poin ${p.no} kisi-kisi${p.tunggal ? '' : ` · ${namaPoin(p.topik)}`}` : g.e.khusus ? 'Materi khusus' : 'Materi lainnya';
-                return (
-                  <section key={g.e.bab.id} aria-labelledby={`ref-${tab}-${g.e.bab.id}`}>
-                    <div className="mb-3 flex items-center gap-2.5">
-                      <UbinKelompok e={g.e} />
-                      <div className="min-w-0">
-                        <h2 id={`ref-${tab}-${g.e.bab.id}`} className="font-display text-lg font-extrabold leading-tight tracking-tight text-korpri-900">{g.e.bab.judul}</h2>
-                        <p className="text-xs text-slate-600">{ket} · {g.isi.length} {tab === 'video' ? 'video' : 'tautan'}</p>
-                      </div>
-                    </div>
-                    <ul role="list" className="space-y-4">
-                      {g.isi.map((r) => (
-                        <li key={r.url}>
-                          <KartuReferensi r={r} />
-                          <p className="mt-1.5 px-1 text-sm leading-snug text-slate-600">{dipakai(r)}</p>
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                );
-              })
+              <ul role="list" className={tab === 'video' ? KISI_VIDEO : `${KISI_BERKAS} md:grid-cols-3`}>
+                {daftar.map((r) => (
+                  <li key={r.url}>
+                    <KartuReferensi r={r} bab={babDi(r).judul} onRincian={(x) => dialog.buka({ tautan: x.url })} />
+                  </li>
+                ))}
+              </ul>
             )}
           </div>
         </>
       )}
+      <RincianReferensi r={dirinci} subtes={subtes} struktur={struktur} dialog={dialog} />
     </>
   );
 }

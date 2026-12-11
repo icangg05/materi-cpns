@@ -1,89 +1,121 @@
 // Kartu satu tautan referensi, dipakai di bagian Referensi Materi halaman subbab dan di halaman
-// Referensi subtes. Video (YouTube, Google Drive, file di proyek) diputar di dalam web
-// (komponen/Pemutar.jsx); PDF, dokumen, dan tautan lain dibuka di tab baru.
+// Referensi subtes (gayanya diminta pengguna 2026-12-11).
+// - Video seperti daftar video YouTube: gambar mini 16:9 lebar, durasi di sudutnya, lalu logo sumber,
+//   judul, dan keterangan. Diputar di dalam web (komponen/Pemutar.jsx).
+// - PDF, dokumen, dan tautan lain seperti kisi file Google Drive: ikon jenis berkas + nama di atas,
+//   pratinjau di bawahnya. Dibuka di tab baru.
 import { useState } from 'react';
-import { Ikon, IkonYouTube, IkonDrive } from './Ikon.jsx';
+import { Ikon, IkonBerkas } from './Ikon.jsx';
 import { IkonSumber, usePutarVideo } from './Pemutar.jsx';
 import { bacaPosisi, titikLanjut, useVideo } from '../lib/pemutar.js';
-import { formatWaktu } from '../../shared/latihan.js';
+import { umurTerbit } from '../lib/waktu.js';
+import { formatWaktu, waktuTerbaca } from '../../shared/latihan.js';
 
-const BARU = <span className="sr-only"> (membuka tab baru)</span>;
-const KARTU = 'group flex rounded-xl border border-slate-300 bg-white shadow-xs transition hover:border-korpri-300 hover:bg-slate-50';
+/** Susunan kartu: pasang di <ul> yang memuatnya. */
+export const KISI_VIDEO = 'grid gap-x-4 gap-y-7 sm:grid-cols-2';
+export const KISI_BERKAS = 'grid grid-cols-2 gap-2.5 sm:gap-4';
 
-/** Gambar mini video dari sumbernya; file di proyek tidak punya. */
-function gambarMini({ jenis, idVideo, idFile }) {
-  if (jenis === 'youtube') return `https://i.ytimg.com/vi_webp/${idVideo}/mqdefault.webp`;
-  if (jenis === 'drive') return `https://lh3.googleusercontent.com/d/${idFile}=w320`;
-  return '';
+const TOMBOL = 'relative grid h-10 w-10 shrink-0 place-items-center rounded-full text-slate-700 transition-colors hover:bg-slate-900/10 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400';
+
+/** Tombol ⋮ di kanan judul kartu. */
+function TombolRincian({ r, onRincian, className = '' }) {
+  return (
+    <button type="button" onClick={() => onRincian(r)} aria-haspopup="dialog" aria-label={`Rincian: ${r.judul || r.info.ket}`} title="Rincian" className={`${TOMBOL} ${className}`}>
+      <Ikon n="titikTiga" className="h-5 w-5" />
+    </button>
+  );
+}
+
+/** Gambar mini dari sumbernya, dari yang terbaik; kosong bila sumbernya tidak punya. */
+function gambarMini({ jenis, idVideo, idFile }, lebar) {
+  if (idVideo) return ['hq720', 'mqdefault'].map((n) => `https://i.ytimg.com/vi_webp/${idVideo}/${n}.webp`);
+  if (jenis === 'drive' && idFile) return [`https://lh3.googleusercontent.com/d/${idFile}=w${lebar}-h${Math.round((lebar * 9) / 16)}-n-rw`];
+  return [];
+}
+
+/** Gambar mini 16:9 (induknya `relative`); gagal dimuat (offline/diblokir) → `ganti`. */
+function Gambar({ info, lebar, ganti, className = '' }) {
+  const [gagal, setGagal] = useState(0);
+  const src = gambarMini(info, lebar)[gagal];
+  if (!src) return <span className="absolute inset-0 grid place-items-center">{ganti}</span>;
+  return <img key={src} src={src} alt="" width="640" height="360" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setGagal(gagal + 1)} className={`absolute inset-0 h-full w-full object-cover ${className}`} />;
 }
 
 /**
- * Kartu video bergaya daftar video: gambar mini 16:9 di kiri, judul + sumber di kanan. Seluruh kartu
- * memutar video (tombol judulnya dibentangkan), kecuali tautan kecil ke YouTube. Video Drive tanpa tautan
- * ke Drive: cukup diputar di sini (diminta pengguna 2026-12-11).
+ * Seluruh kartu memutar video (tombol judulnya dibentangkan), kecuali tombol di kanan judul. Video
+ * Drive tanpa tautan ke Drive: cukup diputar di sini (diminta pengguna 2026-12-11).
  */
-function KartuVideo({ r }) {
+function KartuVideo({ r, bab, onRincian }) {
   const { jenis, sumber, kunci } = r.info;
-  const [thumb, setThumb] = useState(true);
   const putar = usePutarVideo();
   useVideo(); // pemutar dibuka/ditutup: posisi terakhir dibaca ulang
   const posisi = bacaPosisi(kunci);
   const lanjut = titikLanjut(kunci);
   const tamat = Boolean(posisi) && posisi.t >= posisi.d - 20;
-  const gambar = gambarMini(r.info);
+  const durasi = r.durasi || posisi?.d;
+  const ket = [r.kanal || sumber || 'Video', bab, r.terbit && umurTerbit(r.terbit), tamat ? 'Selesai ditonton' : lanjut > 0 && `Sampai ${formatWaktu(lanjut)}`].filter(Boolean);
   return (
-    <div className={`${KARTU} relative items-start gap-3 p-2.5 has-[button:focus-visible]:ring-4 has-[button:focus-visible]:ring-korpri-200`}>
-      <span className="relative aspect-video w-36 shrink-0 overflow-hidden rounded-lg bg-[#0f0f0f] sm:w-44">
-        {/* Gagal dimuat (offline/diblokir): sisakan kotak gelap + tombol putar */}
-        {thumb && gambar && <img src={gambar} alt="" width="320" height="180" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setThumb(false)} className="absolute inset-0 h-full w-full object-cover" />}
-        <span className="absolute inset-0 grid place-items-center">
-          {jenis === 'youtube' ? (
-            <IkonYouTube className="h-6 w-[2.1rem] opacity-90 transition group-hover:opacity-100" />
-          ) : (
-            <span className="grid h-9 w-9 place-items-center rounded-full bg-black/65 pl-0.5 text-white transition group-hover:bg-black/80"><Ikon n="putar" className="h-4 w-4" /></span>
-          )}
-        </span>
+    <div className="group relative rounded-xl has-[[data-putar]:focus-visible]:ring-4 has-[[data-putar]:focus-visible]:ring-korpri-200">
+      <span className="relative block aspect-video overflow-hidden rounded-xl bg-slate-200">
+        <Gambar info={r.info} lebar={640} className="transition duration-300 group-hover:brightness-90" ganti={<span className="grid h-12 w-12 place-items-center rounded-full bg-black/60 pl-0.5 text-white"><Ikon n="putar" className="h-5 w-5" /></span>} />
+        {durasi > 0 && (
+          <span className="absolute bottom-2 right-2 rounded-md bg-black/80 px-1.5 py-0.5 text-xs font-semibold leading-tight tabular-nums text-white">
+            <span aria-hidden="true">{formatWaktu(durasi)}</span>
+            <span className="sr-only">Durasi {waktuTerbaca(durasi)}</span>
+          </span>
+        )}
         {/* Garis kemajuan tonton (posisi terakhir di perangkat ini) */}
-        {(lanjut > 0 || tamat) && <span className="absolute inset-x-0 bottom-0 h-1 bg-white/35"><span className="block h-full bg-[#FF0000]" style={{ width: `${tamat ? 100 : (posisi.t / posisi.d) * 100}%` }} /></span>}
+        {(lanjut > 0 || tamat) && <span className="absolute inset-x-0 bottom-0 h-1 bg-white/40"><span className="block h-full bg-[#FF0000]" style={{ width: `${tamat ? 100 : (posisi.t / posisi.d) * 100}%` }} /></span>}
       </span>
-      <span className="min-w-0 flex-1 py-0.5">
-        <button type="button" onClick={() => putar(r)} aria-haspopup="dialog" className="w-full text-left before:absolute before:inset-0 before:rounded-xl focus:outline-hidden">
-          <span className="sr-only">Putar video: </span>
-          <span className="line-clamp-3 wrap-break-word font-display font-bold leading-snug text-slate-900">{r.judul || r.info.ket}</span>
-        </button>
-        <span className="flex flex-wrap items-center gap-x-2 text-sm text-slate-600">
-          {jenis === 'youtube' ? (
-            <a href={r.url} target="_blank" rel="noopener noreferrer" title={`Buka di ${sumber}`} className="relative inline-flex min-h-8 items-center gap-1.5 rounded-md underline-offset-4 hover:text-korpri-800 hover:underline focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400">
-              <IkonSumber jenis={jenis} className="h-3 w-[1.05rem] shrink-0" /> <span className="sr-only">Buka di </span>{sumber} <Ikon n="luar" className="h-3.5 w-3.5 shrink-0 text-slate-500" />{BARU}
-            </a>
-          ) : (
-            <span className="inline-flex min-h-8 items-center gap-1.5"><IkonSumber jenis={jenis} className="h-3.5 w-4 shrink-0" /> {sumber || 'Video'}</span>
-          )}
-          {(lanjut > 0 || tamat) && <span className="tabular-nums">{tamat ? 'Selesai ditonton' : `Sampai ${formatWaktu(lanjut)}`}</span>}
-        </span>
-      </span>
+      <div className="mt-3 flex items-start gap-3">
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white ring-1 ring-slate-200"><IkonSumber jenis={jenis} className={jenis === 'youtube' ? 'h-3.5 w-5' : 'h-4.5 w-4.5'} /></span>
+        <div className="min-w-0 flex-1">
+          <button type="button" data-putar="" onClick={() => putar(r)} aria-haspopup="dialog" className="w-full cursor-pointer text-left before:absolute before:inset-0 before:rounded-xl focus:outline-hidden">
+            <span className="sr-only">Putar video: </span>
+            <span className="line-clamp-2 wrap-break-word font-display font-bold leading-snug text-slate-900">{r.judul || r.info.ket}</span>
+          </button>
+          <p className="mt-0.5 line-clamp-2 text-sm leading-snug tabular-nums text-slate-600">{ket.join(' · ')}</p>
+        </div>
+        {onRincian ? (
+          <TombolRincian r={r} onRincian={onRincian} className="-mr-2.5 -mt-1.5" />
+        ) : jenis === 'youtube' ? (
+          <a href={r.url} target="_blank" rel="noopener noreferrer" aria-label={`Buka di YouTube: ${r.judul} (membuka tab baru)`} title="Buka di YouTube" className={`${TOMBOL} -mr-2.5 -mt-1.5`}><Ikon n="luar" className="h-4.5 w-4.5" /></a>
+        ) : null}
+      </div>
     </div>
   );
 }
 
-export function KartuReferensi({ r }) {
-  const { jenis, ket, kunci } = r.info;
-  if (kunci) return <KartuVideo r={r} />;
-  const ikon = jenis === 'youtube' ? (
-    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-slate-200 bg-white"><IkonYouTube className="h-5 w-7" /></span>
-  ) : jenis === 'drive' ? (
-    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-slate-200 bg-white"><IkonDrive className="h-6 w-6" /></span>
-  ) : (
-    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-korpri-50 text-korpri-700"><Ikon n="luar" className="h-5 w-5" /></span>
-  );
+function KartuBerkas({ r, bab, onRincian }) {
+  const { jenis, sumber, tipe, ket } = r.info;
+  const ikon = (className) => (jenis === 'youtube' ? <IkonSumber jenis="youtube" className={className} /> : <IkonBerkas tipe={tipe} className={className} />);
+  const nama = (r.judul || r.url).replace(/\s*\(PDF\)$/i, ''); // sudah terlihat dari ikonnya
+  const kaki = [bab, jenis === 'lain' && sumber].filter(Boolean).join(' · ') || ket;
   return (
-    <a href={r.url} target="_blank" rel="noopener noreferrer" className={`${KARTU} min-h-[64px] items-center gap-3 px-3 py-2.5 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-korpri-200`}>
-      {ikon}
-      <span className="min-w-0 flex-1">
-        <span className="block font-display font-bold leading-snug text-slate-900">{r.judul || r.url}</span>
-        <span className="mt-0.5 block text-sm text-slate-600">{ket}{BARU}</span>
+    <div className="group relative flex h-full flex-col rounded-xl bg-korpri-50 p-2 transition-colors hover:bg-korpri-100 has-[a:focus-visible]:ring-4 has-[a:focus-visible]:ring-korpri-200">
+      {/* Nama berbaris berbeda dalam satu baris kisi: pratinjaunya tetap sejajar */}
+      <div className="flex flex-1 items-center gap-1.5 pl-0.5 sm:gap-2 sm:pl-1">
+        {ikon('h-5 w-5 shrink-0')}
+        <a href={r.url} target="_blank" rel="noopener noreferrer" title={nama} className={`min-w-0 flex-1 before:absolute before:inset-0 before:rounded-xl focus:outline-hidden ${onRincian ? '' : 'py-2 pr-1'}`}>
+          <span className="line-clamp-3 wrap-break-word text-[0.8125rem] font-semibold leading-tight sm:text-sm text-slate-900">{nama}</span>
+          <span className="sr-only"> (membuka tab baru)</span>
+        </a>
+        {onRincian && <TombolRincian r={r} onRincian={onRincian} className="-mr-2 -ml-1 w-9!" />}
+      </div>
+      <span className="relative mt-1 block aspect-video overflow-hidden rounded-lg bg-white">
+        <Gambar info={r.info} lebar={480} className="object-top" ganti={ikon('h-12 w-12')} />
       </span>
-      <Ikon n="luar" className="h-4 w-4 shrink-0 text-slate-500" />
-    </a>
+      <p className="mt-2 truncate px-1 pb-0.5 text-xs text-slate-600">{kaki}</p>
+    </div>
   );
+}
+
+/**
+ * @param {object} p
+ * @param {object} p.r tautan referensi + `info` (lib/tautan.js)
+ * @param {string} [p.bab] judul bab, ditulis di keterangan kartu
+ * @param {(r: object) => void} [p.onRincian] tombol ⋮ (halaman Referensi)
+ */
+export function KartuReferensi(p) {
+  return p.r.info.kunci ? <KartuVideo {...p} /> : <KartuBerkas {...p} />;
 }

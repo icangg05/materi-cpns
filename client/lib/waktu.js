@@ -23,6 +23,17 @@ function teksRelatif(ms) {
   return 'baru saja';
 }
 
+/** Umur tanggal seperti di YouTube: "3 hari lalu", "8 bulan lalu", "1 tahun lalu". */
+export function umurTerbit(tanggal) {
+  const hari = Math.floor((Date.now() - new Date(tanggal).getTime()) / 86400000);
+  if (!(hari >= 0)) return '';
+  if (hari < 1) return 'Hari ini';
+  if (hari < 7) return `${hari} hari lalu`;
+  if (hari < 30) return `${Math.floor(hari / 7)} minggu lalu`;
+  if (hari < 365) return `${Math.floor(hari / 30.4) || 1} bulan lalu`;
+  return `${Math.floor(hari / 365)} tahun lalu`;
+}
+
 /** Teks waktu per format: jam ("14.15"), tanggal ("Hari ini", "Kam, 3 Des"), waktu (keduanya), relatif. */
 export const TEKS_WAKTU = {
   jam: (ms) => FORMAT_JAM.format(ms),

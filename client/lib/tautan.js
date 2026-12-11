@@ -10,11 +10,12 @@ function detikAwal(u) {
 
 /**
  * Kenali sumber tautan referensi agar tampilannya bisa memakai gaya sumbernya.
- * @returns {{jenis:'youtube'|'drive'|'lokal'|'lain', sumber:string, ket:string, aksi:string, kunci?:string, idVideo?:string, idFile?:string, mulai?:number}}
+ * @returns {{jenis:'youtube'|'drive'|'lokal'|'lain', sumber:string, ket:string, aksi:string, kunci?:string, idVideo?:string, idFile?:string, mulai?:number, tipe?:string}}
  * `kunci` ada hanya bila tautannya video yang bisa diputar di dalam web (komponen/Pemutar.jsx): penanda
  * tetap video itu, dipakai juga untuk mengingat posisi terakhirnya (lib/pemutar.js).
  * `video` dan `judul`: dari URL Drive tidak terlihat isinya, jadi video ditandai `video`, PDF dikenali
  * dari judulnya ("… (PDF)").
+ * `tipe`: jenis berkas untuk ikonnya (IkonBerkas), hanya pada tautan yang bukan video.
  */
 export function infoTautan(alamat, { video = false, judul = '' } = {}) {
   // File video di proyek (materi/video/), dilayani server kita sendiri
@@ -43,14 +44,15 @@ export function infoTautan(alamat, { video = false, judul = '' } = {}) {
       if (!idFile) return { jenis: 'drive', sumber: 'Google Drive', ket: 'Video Google Drive', aksi: 'Tonton di Google Drive' };
       return { jenis: 'drive', sumber: 'Google Drive', ket: 'Video Google Drive', aksi: 'Putar video Drive', idFile, kunci: `drive:${idFile}` };
     }
-    if (/\bPDF\b/i.test(judul)) return { jenis: 'drive', sumber: 'Google Drive', ket: 'PDF Google Drive', aksi: 'Buka PDF materi' };
-    const ket = /\/folders\//.test(p) ? 'Folder Google Drive'
-      : /^\/document\//.test(p) ? 'Google Dokumen'
-      : /^\/spreadsheets\//.test(p) ? 'Google Spreadsheet'
-      : /^\/presentation\//.test(p) ? 'Google Slide'
-      : /^\/forms\//.test(p) ? 'Google Formulir'
-      : 'File Google Drive';
-    return { jenis: 'drive', sumber: 'Google Drive', ket, aksi: 'Buka di Google Drive' };
+    const [, idFile] = p.match(/\/d\/([\w-]{20,})/) || [];
+    if (/\bPDF\b/i.test(judul)) return { jenis: 'drive', sumber: 'Google Drive', ket: 'PDF Google Drive', aksi: 'Buka PDF materi', tipe: 'pdf', idFile };
+    const [ket, tipe] = /\/folders\//.test(p) ? ['Folder Google Drive', 'folder']
+      : /^\/document\//.test(p) ? ['Google Dokumen', 'dokumen']
+      : /^\/spreadsheets\//.test(p) ? ['Google Spreadsheet', 'spreadsheet']
+      : /^\/presentation\//.test(p) ? ['Google Slide', 'slide']
+      : /^\/forms\//.test(p) ? ['Google Formulir', 'formulir']
+      : ['File Google Drive', 'lain'];
+    return { jenis: 'drive', sumber: 'Google Drive', ket, aksi: 'Buka di Google Drive', tipe, idFile };
   }
-  return { jenis: 'lain', sumber: host, ket: host, aksi: 'Buka tautan' };
+  return { jenis: 'lain', sumber: host, ket: host, aksi: 'Buka tautan', tipe: /\.pdf$/i.test(u.pathname) ? 'pdf' : 'lain' };
 }

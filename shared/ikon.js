@@ -56,6 +56,8 @@ export const PATH_IKON = {
   hp: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
   laptop: '<rect x="4" y="4" width="16" height="12" rx="1"/><path d="M2 20h20"/>',
   lokasi: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  // Tombol rincian di kartu referensi (tiga titik tegak)
+  titikTiga: '<g fill="currentColor" stroke="none"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></g>',
   // Dokumen PDF di beranda (shared/dokumen.js)
   dokumen: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/>',
   // Referensi subtes (rak buku: kumpulan video dan bacaan)

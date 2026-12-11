@@ -34,6 +34,15 @@ export const kisiKisi = () => bacaJSON('materi/kisi-kisi.json');
 export const jadwal = () => bacaJSON('materi/jadwal.json');
 
 /**
+ * Tambahkan durasi (detik), kanal, dan tanggal terbit video ke daftar referensi. Keterangannya dari
+ * materi/info-video.json, per ID video YouTube atau ID file Drive; video yang belum tercatat dibiarkan.
+ */
+export function lengkapiReferensi(daftar = []) {
+  const info = Object.entries(bacaJSON('materi/info-video.json'));
+  return daftar.map((r) => ({ ...r, ...info.find(([id]) => String(r?.url).includes(id))?.[1] }));
+}
+
+/**
  * Materi satu subtes (isi file materi/<id>.json), `{bab: []}` bila belum punya file materi,
  * atau null bila subtesnya tidak ada di kisi-kisi.
  */

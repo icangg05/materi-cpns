@@ -168,6 +168,7 @@ scripts/                 atur-sandi.js (mengelola pengguna), siapkan-db.js (memb
 materi/
 ├── kisi-kisi.json       Daftar subtes & topik kisi-kisi
 ├── jadwal.json          Jadwal seleksi CPNS (modal + hitung mundur SKD di beranda)
+├── info-video.json      Durasi, kanal, dan tanggal terbit video referensi
 ├── twk.json, tiu.json, tkp.json   Materi per subtes: bab → subbab → konten + soal
 ├── latihan/             Latihan berwaktu: satu file per latihan, <subtes>-<nomor>.json
 ├── gambar/              Gambar yang dipakai di materi (figural/: ilustrasi SVG dari scripts/gambar-figural.js, soal-*.svg jiplakan video/PDF dari scripts/jiplak-figural.py, jawab-*.svg gambar jawaban dari scripts/jawaban-figural.js)
@@ -249,7 +250,14 @@ Pengecualian format: `og-image.png`, `apple-touch-icon.png`, ikon `site.webmanif
 | Folder atau dokumen Drive lain | `"url": "https://drive.google.com/…"` | Tautan **Buka di Google Drive** |
 | Lainnya | `"url": "https://…"` | Tautan biasa |
 
-**Halaman Referensi** (`/subtes/<id>/referensi`, `client/halaman/Referensi.jsx`) mengumpulkan semua referensi satu subtes. Halaman ini dibuka lewat kartu **Semua referensi** di ringkasan subtes atau menu **Referensi** di daftar materi; keduanya hanya tampil bila subtes punya referensi. Tautan yang dipakai beberapa subbab cukup tampil sekali (`kumpulkanReferensi` di `shared/materi.js`). Isinya dipisah dua tab: **Video** (YouTube dan Drive bertanda `"video": true`) dan **PDF & Teks** (file Drive, dokumen, dan tautan bacaan lain). Lalu dikelompokkan per bab mengikuti urutan kisi-kisi. Di bawah tiap tautan tertulis pemakaiannya: "Dipakai di semua subbab Nasionalisme (6)", atau tautan ke subbab tertentu ("Dibahas di Sila ke-1"). Tab yang dipilih disimpan di riwayat, jadi Kembali dari subbab membuka tab yang sama. Jumlah referensi per jenis ikut di kerangka materi (`/data/awal`), sedangkan daftarnya diambil saat halaman dibuka.
+**Halaman Referensi** (`/subtes/<id>/referensi`, `client/halaman/Referensi.jsx`) mengumpulkan semua referensi satu subtes. Halaman ini dibuka lewat kartu **Semua referensi** di ringkasan subtes atau menu **Referensi** di daftar materi; keduanya hanya tampil bila subtes punya referensi. Tautan yang dipakai beberapa subbab cukup tampil sekali (`kumpulkanReferensi` di `shared/materi.js`). Isinya dipisah dua tab: **Video** (YouTube dan Drive bertanda `"video": true`) dan **PDF & Teks** (file Drive, dokumen, dan tautan bacaan lain). Urutannya mengikuti kisi-kisi, dan chip di atas daftar menyaringnya per bab. Tombol ⋮ tiap kartu membuka rincian: subbab yang memakai tautan itu, dan tautan ke YouTube bila sumbernya YouTube. Tab dan chip yang dipilih disimpan di riwayat, jadi Kembali dari subbab membuka keadaan yang sama. Jumlah referensi per jenis ikut di kerangka materi (`/data/awal`), sedangkan daftarnya diambil saat halaman dibuka.
+
+**Kartu referensi** (`client/komponen/KartuReferensi.jsx`) dipakai di halaman ini dan di bagian **Referensi Materi** subbab (gayanya diminta pengguna 2026-12-11):
+
+- **Video** seperti beranda YouTube: gambar mini 16:9 selebar kolom, durasi di sudut kanan bawah, garis merah untuk bagian yang sudah ditonton, lalu logo sumber, judul, dan keterangan (kanal, bab, umur video).
+- **PDF dan tautan lain** seperti kisi file Google Drive: ikon jenis berkas dan nama di atas, pratinjau halaman pertama di bawahnya (hanya file Drive; yang lain ikon besar), dua kolom di HP.
+
+Durasi, kanal, dan tanggal terbit video ditulis di `materi/info-video.json`, per ID video YouTube atau ID file Drive (`durasi` dalam detik). **Video baru: tambahkan entrinya di situ.** Tanpa entri, kartunya tetap tampil; durasinya baru muncul setelah video pernah diputar di perangkat itu.
 
 ### Pemutar video
 

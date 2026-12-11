@@ -23,7 +23,8 @@ export function useDialog(nama) {
 
   const buka = useCallback((ekstra = {}) => {
     if (location.state?.dialog) return; // dialog lain masih terbuka
-    navigate(alamat(location), { state: { ...ekstra, dialog: nama } });
+    // State halaman (mis. tab halaman Referensi) ikut dibawa, supaya halaman di belakang dialog tidak berubah
+    navigate(alamat(location), { state: { ...location.state, ...ekstra, dialog: nama } });
   }, [location, navigate, nama]);
 
   const tutup = useCallback(() => {
