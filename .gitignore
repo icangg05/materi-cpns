@@ -32,6 +32,7 @@ public/assets/spa/
 # Kredensial (DATABASE_URL branch Neon `dev` untuk lokal, hasil vercel env pull). Jangan di-commit.
 .env
 .env.*
+client_secret_*
 
 # PDF sumber yang melarang penyebarluasan: disimpan lokal saja selama repo publik
 materi/sumber/strategi-twk.pdf
