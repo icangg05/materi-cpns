@@ -98,8 +98,8 @@ const JARAK = 12;
 const TEPI = 14;
 const LEBAR5 = TEPI * 2 + KOTAK * 5 + JARAK * 4;
 
-const kotak = (x, y, isiK, { tebal = 2.5, latar = '#fff', ukuran = KOTAK } = {}) =>
-  `<g transform="translate(${x} ${y})"><rect x="0" y="0" width="${ukuran}" height="${ukuran}" fill="${latar}" stroke="${TINTA}" stroke-width="${tebal}"/>`
+const kotak = (x, y, isiK, { tebal = 2.5, latar = '#fff', ukuran = KOTAK, tepi = TINTA } = {}) =>
+  `<g transform="translate(${x} ${y})"><rect x="0" y="0" width="${ukuran}" height="${ukuran}" fill="${latar}" stroke="${tepi}" stroke-width="${tebal}"/>`
   + `<svg x="0" y="0" width="${ukuran}" height="${ukuran}" viewBox="0 0 100 100" overflow="hidden">${isiK}</svg></g>`;
 const tanya = `<text x="50" y="66" text-anchor="middle" font-family="${FONT}" font-size="48" font-weight="700" fill="${TINTA}">?</text>`;
 const label = (x, y, t, besar = false) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="${FONT}" font-size="${besar ? 19 : 16}" font-weight="700" fill="${TINTA}">${t}</text>`;
@@ -108,6 +108,7 @@ const pemisah = (x, y, t) => `<text x="${x}" y="${y}" text-anchor="middle" font-
 const ORANYE = '#b45309';
 const BIRU = '#1d4ed8';
 const ABU = '#9ca3af';
+const HIJAU = '#15803d'; // bingkai kotak jawaban
 // Ujung panah garis: mO oranye, mB biru, mA abu-abu, mK oranye kecil (untuk panah pendek di dalam kotak).
 const ujung = (id, warna, ukuran = 5) => `<marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="${ukuran}" markerHeight="${ukuran}" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${warna}"/></marker>`;
 const DEFS = `<defs>${ujung('mO', ORANYE)}${ujung('mB', BIRU)}${ujung('mA', '#6b7280', 4)}${ujung('mK', ORANYE, 3.2)}</defs>`;
@@ -116,6 +117,8 @@ function bungkus(lebar, tinggi, isiS) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${lebar}" height="${tinggi}" viewBox="0 0 ${lebar} ${tinggi}">`
     + `<rect width="${lebar}" height="${tinggi}" fill="#fff"/>${isiS.includes('url(#m') ? DEFS : ''}${isiS}</svg>\n`;
 }
+
+const BINGKAI_JAWABAN = { tepi: HIJAU, tebal: 6 };
 
 /** Teks bebas (keterangan di luar kotak). */
 const tulisan = (x, y, t, { ukuran = 21, warna = ORANYE, rata = 'middle' } = {}) =>
@@ -165,7 +168,7 @@ function analogi(soal) {
 }
 
 /** Satu baris kotak berketerangan (ilustrasi materi). */
-function deret(isiKotak, labels, { atas = [], lebarKotak = KOTAK, kanvas = 0, sela = JARAK, panahSela = false } = {}) {
+function deret(isiKotak, labels, { atas = [], lebarKotak = KOTAK, kanvas = 0, sela = JARAK, panahSela = false, jawab = -1 } = {}) {
   const n = isiKotak.length;
   const isiLebar = TEPI * 2 + n * lebarKotak + (n - 1) * sela;
   // `kanvas`: lebar gambar minimal, isi di tengah. Gambar materi selalu dibentangkan selebar
@@ -176,8 +179,10 @@ function deret(isiKotak, labels, { atas = [], lebarKotak = KOTAK, kanvas = 0, se
   let s = '';
   isiKotak.forEach((k, i) => {
     const x = geser + TEPI + i * (lebarKotak + sela);
-    s += kotak(x, yKotak, k === '?' ? tanya : k, { ukuran: lebarKotak });
-    if (labels[i]) s += label(x + lebarKotak / 2, yKotak + lebarKotak + 20, labels[i], lebarKotak > KOTAK);
+    s += kotak(x, yKotak, k === '?' ? tanya : k, i === jawab ? { ukuran: lebarKotak, ...BINGKAI_JAWABAN } : { ukuran: lebarKotak });
+    // `jawab`: indeks kotak jawaban, dibingkai hijau
+    if (i === jawab) s += tulisan(x + lebarKotak / 2, yKotak + lebarKotak + 21, labels[i], { ukuran: 18, warna: HIJAU });
+    else if (labels[i]) s += label(x + lebarKotak / 2, yKotak + lebarKotak + 20, labels[i], lebarKotak > KOTAK);
     // Keterangan perubahan di atas celah antara kotak i dan i+1
     if (atas[i]) s += `<text x="${x + lebarKotak + sela / 2}" y="${TEPI + 18}" text-anchor="middle" font-family="${FONT}" font-size="21" font-weight="700" fill="#b45309">${atas[i]}</text>`;
     if (panahSela && i < n - 1) s += pemisah(x + lebarKotak + sela / 2, yKotak + lebarKotak / 2 + 12, '→');
@@ -232,8 +237,9 @@ function alur(isiKotak, { teks = [], labels = [], ukuran = 130, sela = 130, kanv
 /**
  * Analogi (1) : (2) = (3) : (4) dengan busur panah urutan berpikir.
  * `busur`: [{dari, ke, teks, warna: 'biru'|'oranye', bawah}] (indeks kotak 0–3).
+ * `jawab`: baris kedua yang menunjukkan jawabannya, {asal: nomor kotak, teks: aturan, isi, ke: nomor kotak}.
  */
-function analogiArah(soal, busur) {
+function analogiArah(soal, busur, jawab) {
   const sela = [26, 40, 26];
   const lebarAtas = KOTAK * 4 + sela.reduce((a, b) => a + b, 0);
   const yK = TEPI + (busur.some((b) => !b.bawah) ? 62 : 0);
@@ -266,6 +272,21 @@ function analogiArah(soal, busur) {
     const yT = b.bawah ? y0 + h + 26 : y0 - h - 10;
     s += tulisan((x1 + x2) / 2, yT, b.teks, { warna });
     if (b.bawah) tinggi = Math.max(tinggi, yT + 12);
+  }
+  if (jawab) {
+    const sisi = 118;
+    const celah = 178;
+    const xA = (LEBAR5 - 2 * sisi - celah) / 2;
+    const xB = xA + sisi + celah;
+    const y = tinggi + 20;
+    const yP = y + sisi / 2 + 16;
+    const baris = jawab.teks.split('\n');
+    s += `<line x1="${TEPI}" y1="${tinggi + 3}" x2="${LEBAR5 - TEPI}" y2="${tinggi + 3}" stroke="#d1d5db" stroke-width="1.5"/>`;
+    s += kotak(xA, y, soal[jawab.asal - 1], { ukuran: sisi }) + label(xA + sisi / 2, y + sisi + 23, `(${jawab.asal})`, true);
+    s += `<line x1="${xA + sisi + 12}" y1="${yP}" x2="${xB - 14}" y2="${yP}" stroke="${ORANYE}" stroke-width="3" marker-end="url(#mO)"/>`;
+    baris.forEach((t, j) => { s += tulisan(xA + sisi + celah / 2, yP - 14 - (baris.length - 1 - j) * 24, t); });
+    s += kotak(xB, y, jawab.isi, { ukuran: sisi, ...BINGKAI_JAWABAN }) + tulisan(xB + sisi / 2, y + sisi + 25, `jawaban (${jawab.ke})`, { warna: HIJAU });
+    tinggi = y + sisi + 38;
   }
   return { lebar: LEBAR5, tinggi, svg: bungkus(LEBAR5, tinggi, s) };
 }
@@ -355,11 +376,17 @@ gambar['serial-konsep-01'] = serial(
   [titikGaris(0, 0), titikGaris(2, 45), titikGaris(4, 90), titikGaris(6, 135), '?'],
   [titikGaris(0, 45), titikGaris(6, 0), titikGaris(0, 0), titikGaris(2, 0), titikGaris(0, 90)],
 );
+// Deret yang sama, sudah terisi jawabannya
+gambar['serial-konsep-01-jawaban'] = deret(
+  [titikGaris(0, 0), titikGaris(2, 45), titikGaris(4, 90), titikGaris(6, 135), titikGaris(0, 0)],
+  ['(1)', '(2)', '(3)', '(4)', 'jawaban C'],
+  { jawab: 4 },
+);
 // Contoh paling dasar: bertambah satu tiap langkah
 gambar['serial-pola-dasar'] = deret(
-  [kisiTitik(1), kisiTitik(2), kisiTitik(3), kisiTitik(4), '?'],
-  ['(1)', '(2)', '(3)', '(4)', '(5)'],
-  { atas: ['+1', '+1', '+1', '+1'] },
+  [kisiTitik(1), kisiTitik(2), kisiTitik(3), kisiTitik(4), kisiTitik(5, { kolom: 5, jarak: 17 })],
+  ['(1)', '(2)', '(3)', '(4)', 'jawaban'],
+  { atas: ['+1', '+1', '+1', '+1'], jawab: 4 },
 );
 
 // ---------- Penambahan elemen ----------
@@ -458,10 +485,12 @@ gambar['analogi-posisi-contoh'] = deret(
 gambar['analogi-arah-4'] = analogiArah(
   [persegi(50, 50, 38), persegi(50, 50, 20, true), lingkaran(50, 50, 30), '?'],
   [{ dari: 0, ke: 1, teks: 'cari aturan', warna: 'biru' }, { dari: 2, ke: 3, teks: 'terapkan' }],
+  { asal: 3, teks: 'mengecil,\njadi hitam', isi: lingkaran(50, 50, 16, true), ke: 4 },
 );
 gambar['analogi-arah-3'] = analogiArah(
   [panah(0), panah(90), '?', panah(180)],
   [{ dari: 1, ke: 0, teks: 'cari aturan', warna: 'biru' }, { dari: 3, ke: 2, teks: 'terapkan' }],
+  { asal: 4, teks: 'putar 90°\nke kiri', isi: panah(90), ke: 3 },
 );
 // (1) → (2) dua perubahan (putar 180° + warna dibalik), (1) → (3) hanya satu: tambah titik
 {
@@ -470,6 +499,7 @@ gambar['analogi-arah-3'] = analogiArah(
   gambar['analogi-arah-silang'] = analogiArah(
     [atas(false, false), bawah(false), atas(false, true), '?'],
     [{ dari: 0, ke: 2, teks: 'cari aturan', warna: 'biru' }, { dari: 1, ke: 3, teks: 'terapkan', bawah: true }],
+    { asal: 2, teks: 'tambah titik', isi: bawah(true), ke: 4 },
   );
 }
 

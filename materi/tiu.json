@@ -49,9 +49,9 @@
               "type": "image",
               "src": "materi/gambar/figural/analogi-arah-4.svg",
               "width": 576,
-              "height": 210,
-              "alt": "Analogi empat kotak: (1) persegi besar putih, (2) persegi kecil hitam, (3) lingkaran besar putih, (4) tanda tanya. Panah biru dari (1) ke (2) bertuliskan cari aturan; panah oranye dari (3) ke (4) bertuliskan terapkan.",
-              "caption": "Persegi besar putih menjadi persegi kecil hitam, jadi jawabannya lingkaran kecil hitam."
+              "height": 386,
+              "alt": "Analogi empat kotak: (1) persegi besar putih, (2) persegi kecil hitam, (3) lingkaran besar putih, (4) tanda tanya. Panah biru dari (1) ke (2) bertuliskan cari aturan; panah oranye dari (3) ke (4) bertuliskan terapkan. Baris bawah: lingkaran besar putih (3) mengecil dan jadi hitam, jawabannya lingkaran kecil hitam.",
+              "caption": "Jawaban: lingkaran kecil hitam."
             },
             {
               "type": "paragraph",
@@ -61,9 +61,9 @@
               "type": "image",
               "src": "materi/gambar/figural/analogi-arah-3.svg",
               "width": 576,
-              "height": 210,
-              "alt": "Analogi empat kotak: (1) panah ke atas, (2) panah ke kanan, (3) tanda tanya, (4) panah ke bawah. Panah biru dari (2) kembali ke (1) bertuliskan cari aturan; panah oranye dari (4) kembali ke (3) bertuliskan terapkan.",
-              "caption": "Dari (2) ke (1) panah diputar 90° berlawanan arah jarum jam. Panah (4) diputar dengan cara yang sama, jadi jawabannya panah ke kanan."
+              "height": 386,
+              "alt": "Analogi empat kotak: (1) panah ke atas, (2) panah ke kanan, (3) tanda tanya, (4) panah ke bawah. Panah biru dari (2) kembali ke (1) bertuliskan cari aturan; panah oranye dari (4) kembali ke (3) bertuliskan terapkan. Baris bawah: panah ke bawah (4) diputar 90° ke kiri, jawabannya panah ke kanan.",
+              "caption": "Jawaban: panah ke kanan."
             },
             {
               "type": "paragraph",
@@ -73,9 +73,9 @@
               "type": "image",
               "src": "materi/gambar/figural/analogi-arah-silang.svg",
               "width": 576,
-              "height": 274,
-              "alt": "Analogi empat kotak: (1) segitiga putih, (2) segitiga hitam terbalik, (3) segitiga putih dengan titik hitam di tengah, (4) tanda tanya. Panah biru melengkung di atas dari (1) ke (3) bertuliskan cari aturan; panah oranye melengkung di bawah dari (2) ke (4) bertuliskan terapkan.",
-              "caption": "(1) → (3) hanya menambah titik di tengah, lebih sederhana daripada (1) → (2) yang diputar 180° sekaligus dibalik warnanya. Jadi (4) adalah (2) yang diberi titik: segitiga hitam terbalik dengan titik putih."
+              "height": 450,
+              "alt": "Analogi empat kotak: (1) segitiga putih, (2) segitiga hitam terbalik, (3) segitiga putih dengan titik hitam di tengah, (4) tanda tanya. Panah biru melengkung di atas dari (1) ke (3) bertuliskan cari aturan; panah oranye melengkung di bawah dari (2) ke (4) bertuliskan terapkan. Baris bawah: segitiga hitam terbalik (2) ditambah titik, jawabannya segitiga hitam terbalik dengan titik putih.",
+              "caption": "(1) → (3) hanya menambah titik. Jawaban: gambar (2) ditambah titik."
             },
             { "type": "heading", "level": 2, "text": "Jenis Hubungan yang Sering Muncul" },
             {
@@ -223,22 +223,15 @@
               "jawaban": "A",
               "pembahasan": [
                 {
-                  "type": "paragraph",
-                  "text": "Lingkaran **dibelah tegak di tengah**, lalu kedua belahannya **bertukar tempat**: belahan kanan pindah ke kiri dan belahan kiri pindah ke kanan, sehingga terbentuk )( . Garis belahannya tidak digambar."
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-analogi-25.svg",
+                  "width": 576,
+                  "height": 452,
+                  "alt": "Pasangan gambar (1) → (2) dan (3) → jawaban, yaitu opsi A: lingkaran dibelah dan belahannya bertukar tempat menjadi )( ; segitiga dengan cara yang sama menjadi V dengan garis alas"
                 },
                 {
                   "type": "paragraph",
-                  "text": "Lakukan hal yang sama pada segitiga. Belahan kanan (sisi miring kanan dan separuh alas) pindah ke kiri, belahan kiri pindah ke kanan. Kedua sisi miring bertemu di bawah menjadi **V**, dan kedua separuh alas menyambung menjadi garis di bawahnya. Jawabannya **A**."
-                },
-                {
-                  "type": "list",
-                  "items": [
-                    {
-                      "label": "Opsi C",
-                      "text": "Ada garis tegak bekas belahan, padahal di gambar (2) belahannya tidak meninggalkan garis."
-                    },
-                    { "label": "Opsi B, D, E", "text": "Tidak tersusun dari potongan segitiga." }
-                  ]
+                  "text": "Bentuk dibelah tegak, lalu belahan kiri (biru) dan kanan (oranye) **bertukar tempat**. Segitiga menjadi V dengan garis alas. Di C garis belahannya ikut digambar, jadi salah."
                 },
                 {
                   "type": "paragraph",
@@ -265,16 +258,15 @@
               "jawaban": "E",
               "pembahasan": [
                 {
-                  "type": "paragraph",
-                  "text": "Fokus pada bentuk yang paling mencolok berubah, yaitu **segitiga**: ia pindah dari tengah ke **paling kiri** dan menjadi **hitam**. Bentuk pertama bergeser ke tengah."
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-analogi-26.svg",
+                  "width": 576,
+                  "height": 452,
+                  "alt": "Pasangan gambar (1) → (2) dan (3) → jawaban, yaitu opsi E: Bentuk tengah pindah ke kiri dan jadi hitam; bentuk ketiga tetap. Elips harus tetap hitam, jadi A gugur."
                 },
                 {
                   "type": "paragraph",
-                  "text": "Di gambar (3), bentuk tengahnya persegi panjang, jadi persegi panjang harus pindah ke kiri dan menjadi hitam. Tinggal A dan E. Bedanya hanya pada **bentuk ketiga**: di (1)→(2) bentuk D tidak berubah, jadi elips di (3) juga **tetap hitam**. Jawabannya **E**."
-                },
-                {
-                  "type": "paragraph",
-                  "text": "Jangan habiskan waktu membandingkan bagian yang sama di kedua opsi; cukup bagian yang berbeda."
+                  "text": "Bentuk tengah pindah ke **kiri** dan jadi **hitam**; bentuk ketiga **tetap**. Elips harus tetap hitam, jadi A gugur."
                 },
                 {
                   "type": "paragraph",
@@ -301,28 +293,16 @@
               "jawaban": "C",
               "pembahasan": [
                 {
-                  "type": "paragraph",
-                  "text": "Dari (1) ke (2) gambar **diputar 180°** (setengah putaran). Cek bagian putihnya: yang di bawah pindah ke atas, yang di kiri atas pindah ke kanan bawah."
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-tugas-07.svg",
+                  "width": 576,
+                  "height": 451,
+                  "alt": "Pasangan gambar (1) → (2) dan (3) → jawaban, yaitu opsi C: Diputar 180°: ujung putih (oranye) pindah ke bawah, elips putih (biru) pindah ke atas."
                 },
-                { "type": "paragraph", "text": "Putar bulan sabit (3) setengah putaran juga:" },
                 {
-                  "type": "list",
-                  "items": [
-                    {
-                      "label": "Lekukan",
-                      "text": "Yang tadinya menghadap kanan jadi **menghadap kiri**. A dan D gugur karena lekukannya menghadap ke bawah (baru diputar seperempat putaran)."
-                    },
-                    {
-                      "label": "Ujung putih",
-                      "text": "Di atas pindah ke **bawah**. E gugur karena tidak punya ujung putih."
-                    },
-                    {
-                      "label": "Elips putih",
-                      "text": "Di bawah pindah ke **atas**. B gugur karena tidak punya elips putih."
-                    }
-                  ]
+                  "type": "paragraph",
+                  "text": "**Diputar 180°**: ujung putih (oranye) pindah ke bawah, elips putih (biru) pindah ke atas."
                 },
-                { "type": "paragraph", "text": "Yang tersisa **C**." },
                 {
                   "type": "paragraph",
                   "text": "Soal nomor 7 di lembar tugas kelas *Amazing Figural 2027 Part 1* (Al Faiz)."
@@ -465,16 +445,15 @@
               "jawaban": "A",
               "pembahasan": [
                 {
-                  "type": "paragraph",
-                  "text": "Bentuk utama (bentuk bebas besar) **diputar 180°**. Cara cepat membayangkannya: letakkan \"orang\" di gambar dan tentukan kanan–kirinya, atau balik saja gambarnya. Yang bentuk bebasnya cocok dengan putaran 180° gambar (3) hanya **A dan D**."
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-analogi-32.svg",
+                  "width": 576,
+                  "height": 451,
+                  "alt": "Pasangan gambar (1) → (2) dan (3) → jawaban, yaitu opsi A: Bentuk besar diputar 180°, tinggal A dan D. Persegi panjang (biru) kini di depan bentuk besar: A."
                 },
                 {
                   "type": "paragraph",
-                  "text": "Bedanya ada di **siapa yang menimpa siapa**. Di (1), bentuk bebas menutupi kedua benda kecil. Di (2), bentuk bebas masih menutupi setengah lingkaran, tetapi **persegi panjang kini berada di depan** bentuk bebas. Pada A, garis bentuk bebas berhenti di tepi persegi panjang (persegi panjang di depan); pada D, bentuk bebas menutupi persegi panjang. Jawabannya **A**."
-                },
-                {
-                  "type": "paragraph",
-                  "text": "Setengah lingkaran juga mengikuti aturan: pindah ke sisi seberang dan warnanya dibalik (putih → hitam di (2), hitam → putih di (4))."
+                  "text": "Bentuk besar **diputar 180°**, tinggal A dan D. Persegi panjang (biru) kini **di depan** bentuk besar: A."
                 },
                 {
                   "type": "paragraph",
@@ -501,24 +480,15 @@
               "jawaban": "D",
               "pembahasan": [
                 {
-                  "type": "paragraph",
-                  "text": "Dari (1) ke (2), gambar **diputar 180°**: panah di kiri atas yang menunjuk kanan atas menjadi di kanan bawah menunjuk kiri bawah, dan segitiga hitam pindah dari bawah garis ke atas garis."
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-analogi-33.svg",
+                  "width": 576,
+                  "height": 452,
+                  "alt": "Pasangan gambar (1) → (2) dan (3) → jawaban, yaitu opsi D: Diputar 180°: persegi kecil (oranye) dari atas ke bawah, lingkaran (biru) dari kiri ke kanan. Di A letak keduanya tertukar."
                 },
                 {
                   "type": "paragraph",
-                  "text": "Putar gambar (3) sejauh 180°: persegi kecil di atas tengah pindah ke **bawah tengah**, dan lingkaran di kiri bawah pindah ke **kanan atas**. Jawabannya **D**."
-                },
-                {
-                  "type": "list",
-                  "items": [
-                    {
-                      "label": "Opsi A",
-                      "text": "Jebakan: garis labirinnya sudah diputar 180°, tetapi letak lingkaran dan persegi kecil tertukar."
-                    },
-                    { "label": "Opsi B", "text": "Tidak diputar." },
-                    { "label": "Opsi C", "text": "Dicerminkan atas–bawah, bukan diputar." },
-                    { "label": "Opsi E", "text": "Hanya diputar 90°." }
-                  ]
+                  "text": "**Diputar 180°**: persegi kecil (oranye) dari atas ke bawah, lingkaran (biru) dari kiri ke kanan. Di A letak keduanya tertukar."
                 },
                 {
                   "type": "paragraph",
@@ -545,16 +515,15 @@
               "jawaban": "B",
               "pembahasan": [
                 {
-                  "type": "paragraph",
-                  "text": "Semua bentuk berpindah tempat dan **diputar 90° searah jarum jam** (1 langkah). Bentuk putih di kanan atas juga dicerminkan dan **berubah warna** menjadi hitam."
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-analogi-35.svg",
+                  "width": 576,
+                  "height": 453,
+                  "alt": "Pasangan gambar (1) → (2) dan (3) → jawaban, yaitu opsi B: Bentuk kiri (oranye) dan bawah (biru) bertukar tempat sambil berputar 90°: yang turun berputar ke kiri, yang naik berputar ke kanan. Bentuk kanan atas dicerminkan dan jadi hitam."
                 },
                 {
                   "type": "paragraph",
-                  "text": "Mulai dari bentuk yang paling mudah dicek, yaitu **jajar genjang**. Di (3) sisi miringnya condong ke kanan; setelah diputar 90° searah jarum jam, sisi tegaknya di kiri–kanan dan sisi atasnya menurun ke kanan. Cek juga hati dan bentuk tangga: hanya di **B** ketiganya sesuai."
-                },
-                {
-                  "type": "paragraph",
-                  "text": "Opsi lain menjebak dengan memutar salah satu bentuk ke arah lain, jadi cek semua bentuk satu per satu."
+                  "text": "Bentuk kiri (oranye) dan bawah (biru) **bertukar tempat** sambil berputar 90°: yang turun berputar ke kiri, yang naik berputar ke kanan. Bentuk kanan atas dicerminkan dan jadi **hitam**."
                 },
                 {
                   "type": "paragraph",
@@ -581,12 +550,15 @@
               "jawaban": "D",
               "pembahasan": [
                 {
-                  "type": "paragraph",
-                  "text": "Satu elemen langsung menentukan jawaban: **panah**. Dari (1) ke (2) panah berputar dari arah kanan ke kiri bawah, yaitu **135° searah jarum jam** (1 langkah 90° ditambah ½ langkah 45°)."
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-analogi-36.svg",
+                  "width": 576,
+                  "height": 451,
+                  "alt": "Pasangan gambar (1) → (2) dan (3) → jawaban, yaitu opsi D: Cukup lihat panahnya: berputar 135° searah jarum jam, dari kanan atas menjadi ke bawah."
                 },
                 {
                   "type": "paragraph",
-                  "text": "Panah di (3) menunjuk kanan atas. Putar 135° searah jarum jam: kanan atas → kanan bawah (90°) → **bawah** (45° lagi). Hanya D yang panahnya ke bawah, jadi jawabannya **D**."
+                  "text": "Cukup lihat **panahnya**: berputar 135° searah jarum jam, dari kanan atas menjadi ke **bawah**."
                 },
                 {
                   "type": "paragraph",
@@ -613,29 +585,15 @@
               "jawaban": "C",
               "pembahasan": [
                 {
-                  "type": "paragraph",
-                  "text": "Ada empat elemen, tetapi dua atau tiga sudah cukup untuk menjawab."
-                },
-                {
-                  "type": "list",
-                  "items": [
-                    {
-                      "label": "Bulatan",
-                      "text": "Putih di kanan bawah menjadi hitam di kiri bawah: bergeser **90° searah jarum jam** dan **warnanya dibalik**. Bulatan hitam di kiri (3) menjadi **putih di atas**. Tersisa A, C, E."
-                    },
-                    {
-                      "label": "Panah besar",
-                      "text": "Atas menjadi kiri: berputar **90° berlawanan arah jarum jam**. Panah kanan bawah di (3) menjadi **kanan atas**, sehingga A gugur."
-                    },
-                    {
-                      "label": "Segitiga dan siku",
-                      "text": "Keduanya juga bergeser 90° searah jarum jam dan warnanya dibalik, dan arah hadapnya ikut berputar. Segitiga hitam di bawah menjadi segitiga putih di kiri yang **menghadap keluar (ke kiri)**, seperti segitiga di (2) yang menghadap ke luar lingkaran. Siku putih kanan atas menjadi siku hitam kanan bawah, ikut berputar 90° searah jarum jam."
-                    }
-                  ]
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-analogi-37.svg",
+                  "width": 576,
+                  "height": 451,
+                  "alt": "Pasangan gambar (1) → (2) dan (3) → jawaban, yaitu opsi C: Tiga penanda di tepi bergeser 90° searah jarum jam dan berganti warna; panah tengah berputar 90° ke arah sebaliknya. Di E segitiga dan sikunya salah arah."
                 },
                 {
                   "type": "paragraph",
-                  "text": "Di E segitiganya menghadap ke bawah dan sikunya berputar ke arah lain. Jawabannya **C**."
+                  "text": "Tiga penanda di tepi **bergeser 90° searah jarum jam dan berganti warna**; panah tengah berputar 90° ke **arah sebaliknya**. Di E segitiga dan sikunya salah arah."
                 },
                 {
                   "type": "paragraph",
@@ -662,30 +620,15 @@
               "jawaban": "D",
               "pembahasan": [
                 {
-                  "type": "paragraph",
-                  "text": "Dari (1) ke (2), kisinya **diputar lalu dicerminkan** sehingga **baris menjadi kolom** (baris atas menjadi kolom kiri, baris tengah menjadi kolom tengah, baris bawah menjadi kolom kanan), kemudian **semua warnanya dibalik**. Cek: baris atas (1) hitam-hitam-hitam menjadi kolom kiri (2) putih-putih-putih."
-                },
-                { "type": "paragraph", "text": "Terapkan ke (3):" },
-                {
-                  "type": "list",
-                  "items": [
-                    {
-                      "label": "Kolom kiri",
-                      "text": "Dari baris atas hitam-hitam-putih, dibalik menjadi putih-putih-hitam."
-                    },
-                    {
-                      "label": "Kolom tengah",
-                      "text": "Dari baris tengah putih-putih-putih, dibalik menjadi hitam-hitam-hitam."
-                    },
-                    {
-                      "label": "Kolom kanan",
-                      "text": "Dari baris bawah hitam-putih-hitam, dibalik menjadi putih-hitam-putih."
-                    }
-                  ]
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-analogi-39.svg",
+                  "width": 576,
+                  "height": 364,
+                  "alt": "Pasangan gambar (1) → (2) dan (3) → jawaban, yaitu opsi D: Baris menjadi kolom (baris atas → kolom kiri), lalu warnanya dibalik."
                 },
                 {
                   "type": "paragraph",
-                  "text": "Hasilnya baris atas putih-hitam-putih, tengah putih-hitam-hitam, bawah hitam-hitam-putih, yaitu **D**."
+                  "text": "**Baris menjadi kolom** (baris atas → kolom kiri), lalu **warnanya dibalik**."
                 },
                 {
                   "type": "paragraph",
@@ -711,27 +654,16 @@
               "opsi": { "A": "Gambar A", "B": "Gambar B", "C": "Gambar C", "D": "Gambar D", "E": "Gambar E" },
               "jawaban": "E",
               "pembahasan": [
-                { "type": "paragraph", "text": "Ada dua perubahan dari (1) ke (2):" },
                 {
-                  "type": "list",
-                  "items": [
-                    {
-                      "label": "Diputar",
-                      "text": "Kelima bentuk bergeser **satu posisi searah jarum jam** (segitiga atas → kanan, bulatan kanan → kanan bawah, persegi → kiri bawah, segi lima → kiri, belah ketupat → atas)."
-                    },
-                    {
-                      "label": "Dilawankan",
-                      "text": "Pasangan yang tadinya **terhubung menjadi tidak terhubung**, dan yang tadinya tidak terhubung menjadi terhubung."
-                    }
-                  ]
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-analogi-40.svg",
+                  "width": 576,
+                  "height": 364,
+                  "alt": "Pasangan gambar (1) → (2) dan (3) → jawaban, yaitu opsi E: Bentuk bergeser satu posisi searah jarum jam, lalu garisnya dibalik: yang terhubung (putus-putus) jadi tidak, yang tidak jadi terhubung."
                 },
                 {
                   "type": "paragraph",
-                  "text": "Geser bentuk di (3) satu posisi searah jarum jam: segi lima di atas, persegi di kanan, belah ketupat di kanan bawah, bulatan di kiri bawah, segitiga di kiri. A dan C gugur karena posisinya lain."
-                },
-                {
-                  "type": "paragraph",
-                  "text": "Cek garisnya. Di (3) persegi dan segi lima terhubung, jadi di (4) **tidak boleh terhubung**; B dan D gugur. Di E, pasangan yang terhubung (persegi–belah ketupat, persegi–segitiga, belah ketupat–bulatan, segi lima–segitiga, segi lima–bulatan) tepat kebalikan dari (3). Jawabannya **E**."
+                  "text": "Bentuk **bergeser satu posisi** searah jarum jam, lalu garisnya **dibalik**: yang terhubung (putus-putus) jadi tidak, yang tidak jadi terhubung."
                 },
                 {
                   "type": "paragraph",
@@ -758,33 +690,15 @@
               "jawaban": "B",
               "pembahasan": [
                 {
-                  "type": "paragraph",
-                  "text": "Kelima simbol berubah sendiri-sendiri. Bandingkan simbol di **posisi yang sama** dari (1) ke (2), lalu terapkan ke (3):"
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-tugas-08.svg",
+                  "width": 576,
+                  "height": 452,
+                  "alt": "Pasangan gambar (1) → (2) dan (3) → jawaban, yaitu opsi B: Bandingkan simbol di posisi yang sama. Tengah (oranye) diputar 90° ke kiri: tinggal B dan C. Kanan bawah (biru) bentuknya tetap, hanya ujungnya pindah; di C bingkainya ikut dibalik."
                 },
                 {
-                  "type": "list",
-                  "items": [
-                    {
-                      "label": "Kiri atas",
-                      "text": "Panah ke atas dibalik jadi ke bawah. Y terbalik di (3) dibalik jadi **Y**. Semua opsi sama."
-                    },
-                    {
-                      "label": "Kanan atas",
-                      "text": "⊥ diputar 90° searah jarum jam jadi ⊢. Huruf T diputar sama jadi **⊣**. Semua opsi sama."
-                    },
-                    {
-                      "label": "Kiri bawah",
-                      "text": "S direbahkan dan bulatannya pindah dari kanan atas ke kanan bawah (putar 90° searah jarum jam). S rebah di (3) diputar sama: berdiri dengan **bulatan di kiri atas**. E gugur."
-                    },
-                    {
-                      "label": "Tengah",
-                      "text": "Panah setengah diputar 90° **berlawanan** arah jarum jam: menunjuk bawah jadi menunjuk kanan. Kaitnya ikut berputar: di (3) kaitnya di kiri, jadi setelah diputar **kaitnya di bawah**. A gugur (kaitnya di atas) dan D gugur (menunjuk kiri). Tinggal B dan C."
-                    },
-                    {
-                      "label": "Kanan bawah",
-                      "text": "Lengkungnya **tidak berubah**, hanya bulatannya pindah dari ujung bawah ke ujung atas. Di (3), bingkai ⊏ tetap terbuka ke kanan, dan hanya garis miringnya yang pindah dari ujung atas ke **ujung bawah**. Itu **B**. Di C bingkainya ikut dicerminkan (terbuka ke kiri)."
-                    }
-                  ]
+                  "type": "paragraph",
+                  "text": "Bandingkan simbol di **posisi yang sama**. Tengah (oranye) diputar 90° ke kiri: tinggal B dan C. Kanan bawah (biru) bentuknya tetap, hanya ujungnya pindah; di C bingkainya ikut dibalik."
                 },
                 {
                   "type": "paragraph",
@@ -810,43 +724,20 @@
               "opsi": { "A": "Gambar A", "B": "Gambar B", "C": "Gambar C", "D": "Gambar D", "E": "Gambar E" },
               "jawaban": "A",
               "pembahasan": [
-                { "type": "paragraph", "text": "Dari (1) ke (2) ada dua perubahan:" },
                 {
-                  "type": "list",
-                  "items": [
-                    {
-                      "label": "Ukuran bertukar",
-                      "text": "Yang besar jadi kecil dan pindah ke **atas**, yang kecil jadi besar di **bawah**."
-                    },
-                    {
-                      "label": "Arah",
-                      "text": "Kedua bentuk **diputar 90° berlawanan arah jarum jam, lalu dibalik atas–bawah**. Puncak segitiga yang tadinya di atas jadi di kiri."
-                    }
-                  ]
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-tugas-09.svg",
+                  "width": 576,
+                  "height": 342,
+                  "alt": "Pasangan gambar (1) → (2) dan (3) → jawaban, yaitu opsi A: Diputar 90° ke kiri, dibalik atas–bawah, lalu ukurannya bertukar."
                 },
                 {
                   "type": "paragraph",
-                  "text": "Kenapa ada \"dibalik\"? Lihat S. Kalau hanya diputar, lengkung kiri S rebah melengkung ke bawah. Di (2) lengkung kirinya justru melengkung ke **atas**, tanda bahwa bentuknya juga dibalik."
+                  "text": "**Diputar 90° ke kiri**, **dibalik atas–bawah**, lalu **ukurannya bertukar**."
                 },
-                { "type": "paragraph", "text": "Terapkan ke (3):" },
-                {
-                  "type": "list",
-                  "items": [
-                    {
-                      "label": "Panah besar → kecil di atas",
-                      "text": "Ujung atasnya (cabang) pindah ke **kiri**, mata panah menunjuk **kanan**. C gugur (panahnya ke kiri) dan E gugur (tidak ada mata panah)."
-                    },
-                    {
-                      "label": "Angka 1 kecil → besar di bawah",
-                      "text": "Badannya rebah jadi garis mendatar, dan garis miring di puncak angka 1 menjadi garis yang **naik** dari ujung kiri (seperti ∠). D gugur karena garis miringnya turun (hanya diputar, belum dibalik)."
-                    },
-                    { "label": "Letak", "text": "B gugur karena yang besar malah di atas." }
-                  ]
-                },
-                { "type": "paragraph", "text": "Jawabannya **A**." },
                 {
                   "type": "paragraph",
-                  "text": "Catatan: lembar jawaban kelas menandai **C**. Di C cabangnya di kanan dan panahnya menunjuk kiri, artinya bagian atas bentuk berputar ke kanan. Padahal puncak segitiga dari (1) ke (2) berputar ke kiri. Karena itu kunci di sini **A**."
+                  "text": "Lembar jawaban kelas menandai C, tetapi panah di C terbalik arahnya, jadi kunci di sini **A**."
                 },
                 {
                   "type": "paragraph",
@@ -1011,12 +902,15 @@
               "jawaban": "D",
               "pembahasan": [
                 {
-                  "type": "paragraph",
-                  "text": "Elemen atas: bentuk luar dan bentuk dalam **bertukar** (persegi berisi lingkaran menjadi lingkaran berisi persegi), bentuk yang kini di dalam menjadi **hitam**, dan pasangannya pindah dari kanan atas ke **kiri atas**. Maka persegi berisi belah ketupat menjadi **belah ketupat berisi persegi hitam**. Tinggal B dan D."
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-analogi-27.svg",
+                  "width": 576,
+                  "height": 452,
+                  "alt": "Pasangan gambar (1) → (2) dan (3) → jawaban, yaitu opsi D: Oranye: luar dan dalam bertukar, yang di dalam jadi hitam. Biru: ditambah satu bentuk sama di atasnya, warna kebalikan. Di B susunan elipsnya terbalik."
                 },
                 {
                   "type": "paragraph",
-                  "text": "Elemen bawah: segitiga putih tetap di tempatnya dan **ditambah satu segitiga yang sama berwarna kebalikan di atasnya** (hitam). Elips hitam di (3) tetap di bawah dan ditambah **elips putih di atasnya**. Jawabannya **D**; susunan elips di B terbalik."
+                  "text": "Oranye: luar dan dalam **bertukar**, yang di dalam jadi hitam. Biru: **ditambah satu** bentuk sama di atasnya, warna kebalikan. Di B susunan elipsnya terbalik."
                 },
                 {
                   "type": "paragraph",
@@ -1042,27 +936,16 @@
               "opsi": { "A": "Gambar A", "B": "Gambar B", "C": "Gambar C", "D": "Gambar D", "E": "Gambar E" },
               "jawaban": "C",
               "pembahasan": [
-                { "type": "paragraph", "text": "Lacak perpindahan tiap simbol dari (1) ke (2):" },
                 {
-                  "type": "list",
-                  "items": [
-                    { "label": "Tengah → kiri atas", "text": "Persegi." },
-                    { "label": "Kanan atas → tengah", "text": "Silang." },
-                    { "label": "Kiri atas → kanan bawah", "text": "Panah." },
-                    { "label": "Kanan bawah → kiri bawah", "text": "Huruf C." },
-                    {
-                      "label": "Kiri bawah hilang",
-                      "text": "Huruf S tidak muncul lagi, dan kanan atas diisi simbol **baru** (lingkaran)."
-                    }
-                  ]
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-analogi-28.svg",
+                  "width": 576,
+                  "height": 452,
+                  "alt": "Pasangan gambar (1) → (2) dan (3) → jawaban, yaitu opsi C: Ikuti warna lingkarannya: simbol pindah tempat, yang di kiri bawah hilang (×), kanan atas diisi simbol baru. Di A segitiga masih ada."
                 },
                 {
                   "type": "paragraph",
-                  "text": "Terapkan ke (3): bintang ke kiri atas, setengah lingkaran ke tengah, sama dengan ke kanan bawah, Y ke kiri bawah, segitiga hilang, dan kanan atas diisi simbol baru. Jawabannya **C**."
-                },
-                {
-                  "type": "paragraph",
-                  "text": "A susunannya hampir sama, tetapi kanan atasnya segitiga, padahal segitiga harus hilang dan diganti simbol yang belum pernah ada."
+                  "text": "Ikuti warna lingkarannya: simbol pindah tempat, yang di kiri bawah **hilang** (×), kanan atas diisi simbol **baru**. Di A segitiga masih ada."
                 },
                 {
                   "type": "paragraph",
@@ -1089,29 +972,15 @@
               "jawaban": "C",
               "pembahasan": [
                 {
-                  "type": "paragraph",
-                  "text": "Soal ini punya banyak elemen; pilih yang paling mudah dan uraikan satu per satu."
-                },
-                {
-                  "type": "list",
-                  "items": [
-                    {
-                      "label": "Pasangan kecil",
-                      "text": "Sepasang segitiga di kiri bawah pindah ke kanan atas dan susunan warnanya terbalik: hitam di kiri atas–putih di kanan bawah menjadi **putih di kiri atas–hitam di kanan bawah**. Tanda tambah di gambar ketiga pun harus putih di kiri atas dan hitam di kanan bawah, sehingga A dan E gugur."
-                    },
-                    {
-                      "label": "Segitiga tengah",
-                      "text": "Segitiga putih yang menghadap atas menjadi **dua segitiga hitam berhadapan atas–bawah** di dalam lingkaran putih; bulatan hitam kecil menjadi lingkaran wadahnya dan warnanya dibalik. Maka segitiga hitam yang menghadap kanan menjadi **dua segitiga putih berhadapan kiri–kanan**, dan persegi putih kecil menjadi wadah persegi yang **hitam**. Hasilnya persegi hitam dengan segitiga putih di kiri dan kanan, sehingga yang tampak hitam adalah segitiga atas dan bawah."
-                    },
-                    {
-                      "label": "Bunga dan awan",
-                      "text": "Bunga putih bertitik hitam menjadi bunga hitam di dalam lingkaran putih (warna bertukar, bagian kecil menjadi wadah). Awan putih berisi persegi hitam menjadi awan hitam di dalam persegi putih; semua opsi sudah begitu."
-                    }
-                  ]
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-analogi-29.svg",
+                  "width": 576,
+                  "height": 452,
+                  "alt": "Pasangan gambar (1) → (2) dan (3) → jawaban, yaitu opsi C: Oranye: pasangan kecil pindah ke kanan atas dan warnanya bertukar; A dan E gugur. Biru: segitiga jadi dua berhadapan dan warnanya dibalik, sehingga segitiga putih di kiri–kanan; B dan D terbalik."
                 },
                 {
                   "type": "paragraph",
-                  "text": "Yang segitiga hitamnya atas–bawah dan tanda tambahnya putih di kiri atas hanya **C**. B dan D salah karena segitiga hitamnya di kiri–kanan."
+                  "text": "Oranye: pasangan kecil pindah ke kanan atas dan warnanya **bertukar**; A dan E gugur. Biru: segitiga jadi **dua** berhadapan dan **warnanya dibalik**, sehingga segitiga putih di kiri–kanan; B dan D terbalik."
                 },
                 {
                   "type": "paragraph",
@@ -1138,29 +1007,15 @@
               "jawaban": "B",
               "pembahasan": [
                 {
-                  "type": "paragraph",
-                  "text": "Tanda tanya ada di gambar ketiga, jadi baca hubungan gambar pertama → kedua, lalu terapkan **mundur** dari gambar keempat."
-                },
-                {
-                  "type": "list",
-                  "items": [
-                    {
-                      "label": "Lengkung",
-                      "text": "Dua lengkung yang **saling bercermin** digabung menjadi satu bentuk simetris. Boneka salju di gambar keempat juga simetris dan perut bawahnya gendut, jadi asalnya dua lengkung yang bercermin dengan bagian bawah besar. C gugur (lengkungnya searah) dan E gugur (bentuknya tidak cocok)."
-                    },
-                    {
-                      "label": "Benda di pojok",
-                      "text": "Ranting di kanan bawah pindah ke kiri atas. Tulang di kiri atas gambar keempat berarti asalnya di **kanan bawah**, sehingga A gugur."
-                    },
-                    {
-                      "label": "Pasangan dua warna",
-                      "text": "Siku L: bagian atas hitam–bawah putih menjadi atas putih–bawah hitam. Segienam di gambar keempat putih di atas dan hitam di bawah, jadi asalnya **hitam di atas, putih di bawah**."
-                    }
-                  ]
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-analogi-30.svg",
+                  "width": 576,
+                  "height": 451,
+                  "alt": "Pasangan gambar (2) → (1) dan (4) → jawaban, yaitu opsi B: Tanda tanya di (3), jadi baca mundur. Oranye: dari kiri atas ke kanan bawah. Biru: warnanya bertukar, jadi segienam hitam di atas. C dan E salah di lengkungnya."
                 },
                 {
                   "type": "paragraph",
-                  "text": "Tinggal B dan D, dan yang segienamnya hitam di atas adalah **B**."
+                  "text": "Tanda tanya di (3), jadi baca **mundur**. Oranye: dari kiri atas ke **kanan bawah**. Biru: warnanya bertukar, jadi segienam **hitam di atas**. C dan E salah di lengkungnya."
                 },
                 {
                   "type": "paragraph",
@@ -1180,36 +1035,22 @@
                   "src": "materi/gambar/figural/soal-analogi-31.svg",
                   "width": 630,
                   "height": 336,
-                  "alt": "Gambar pertama: bercak hitam kecil berujung tiga di kiri atas, bentuk bebek putih di kanan atas, bentuk tangga dari dua persegi putih di kiri bawah, bulatan hitam di kanan bawah. Gambar kedua: bebek putih menghadap sebaliknya tanpa kaki di kiri atas, bulatan hitam di kanan atas, bentuk tangga tiga persegi di tengah, bercak hitam berujung empat di kiri bawah. Gambar ketiga: bercak hitam berujung lima di kiri atas, coretan putih seperti angka 2 berkaki di kanan atas, kepala tikus putih (tiga lingkaran) di kiri bawah, bentuk hitam seperti angka 4 di kanan bawah. Gambar keempat: tanda tanya. Opsi: A coretan putih masih berkaki di kiri atas, kepala tikus empat lingkaran di tengah, bercak hitam di kiri bawah, bentuk 4 di kanan atas. B coretan tanpa kaki (bumerang), bentuk dari lima lingkaran di tengah, bercak hitam di kiri bawah, bentuk 4 di kanan bawah. C bumerang, lima lingkaran di tengah, bercak hitam di kiri bawah, bentuk 4 di kanan atas. D bumerang, kepala tikus empat lingkaran di tengah, bercak hitam berujung enam di kiri bawah, bentuk 4 di kanan atas. E bumerang, kepala tikus empat lingkaran di tengah, bercak hitam berujung lima di kiri bawah, bentuk 4 di kanan atas."
+                  "alt": "Gambar pertama: bercak hitam kecil berujung tiga di kiri atas, bentuk bebek putih di kanan atas, bentuk tangga dari dua persegi putih di kiri bawah, bulatan hitam di kanan bawah. Gambar kedua: bebek putih tanpa kaki di kiri atas, bulatan hitam di kanan atas, bentuk tangga tiga persegi di tengah, bercak hitam berujung empat di kiri bawah. Gambar ketiga: bercak hitam berujung lima di kiri atas, coretan putih seperti angka 2 berkaki di kanan atas, kepala tikus putih (tiga lingkaran) di kiri bawah, bentuk hitam seperti angka 4 di kanan bawah. Gambar keempat: tanda tanya. Opsi: A coretan putih masih berkaki di kiri atas, kepala tikus empat lingkaran di tengah, bercak hitam di kiri bawah, bentuk 4 di kanan atas. B coretan tanpa kaki (bumerang), bentuk dari lima lingkaran di tengah, bercak hitam di kiri bawah, bentuk 4 di kanan bawah. C bumerang, lima lingkaran di tengah, bercak hitam di kiri bawah, bentuk 4 di kanan atas. D bumerang, kepala tikus empat lingkaran di tengah, bercak hitam berujung enam di kiri bawah, bentuk 4 di kanan atas. E bumerang, kepala tikus empat lingkaran di tengah, bercak hitam berujung lima di kiri bawah, bentuk 4 di kanan atas."
                 }
               ],
               "opsi": { "A": "Gambar A", "B": "Gambar B", "C": "Gambar C", "D": "Gambar D", "E": "Gambar E" },
               "jawaban": "D",
               "pembahasan": [
                 {
-                  "type": "list",
-                  "items": [
-                    {
-                      "label": "Bentuk putih kanan atas",
-                      "text": "Bebek pindah ke kiri atas, **dicerminkan, dan kakinya hilang**. Coretan di gambar ketiga juga harus pindah ke kiri atas tanpa kaki, sehingga A gugur."
-                    },
-                    {
-                      "label": "Bentuk kiri bawah",
-                      "text": "Tangga dua persegi pindah ke tengah dan **bertambah satu persegi**. Kepala tikus (tiga lingkaran) pindah ke tengah dan menjadi **empat lingkaran**. B dan C punya lima, jadi gugur."
-                    },
-                    {
-                      "label": "Bulatan kanan bawah",
-                      "text": "Naik ke kanan atas tanpa berubah; bentuk 4 hitam juga pindah ke kanan atas."
-                    },
-                    {
-                      "label": "Bercak hitam kiri atas",
-                      "text": "Turun ke kiri bawah dan ujungnya **bertambah satu** (3 menjadi 4)."
-                    }
-                  ]
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-analogi-31.svg",
+                  "width": 576,
+                  "height": 452,
+                  "alt": "Pasangan gambar (1) → (2) dan (3) → jawaban, yaitu opsi D: Biru: pindah ke tengah, bertambah satu bagian (3 → 4 lingkaran); B dan C gugur. Oranye: pindah ke kiri bawah, ujungnya bertambah satu (5 → 6); E gugur. Di A kaki bentuk putih belum hilang."
                 },
                 {
                   "type": "paragraph",
-                  "text": "Tinggal D dan E, yang bedanya hanya di bercak hitam. Bercak di gambar ketiga berujung lima, jadi harus menjadi **enam**. E masih lima. Jawabannya **D**."
+                  "text": "Biru: pindah ke tengah, **bertambah satu bagian** (3 → 4 lingkaran); B dan C gugur. Oranye: pindah ke kiri bawah, **ujungnya bertambah satu** (5 → 6); E gugur. Di A kaki bentuk putih belum hilang."
                 },
                 {
                   "type": "paragraph",
@@ -1236,25 +1077,15 @@
               "jawaban": "A",
               "pembahasan": [
                 {
-                  "type": "paragraph",
-                  "text": "Kunci soal ini ada pada **dua benda yang bergabung**. Persegi dan spiral di (1) menyatu: spiral masuk ke dalam persegi. Persegi tetap putih dan spiral hanya dicerminkan, **warnanya tidak berubah**."
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-analogi-34.svg",
+                  "width": 576,
+                  "height": 452,
+                  "alt": "Pasangan gambar (1) → (2) dan (3) → jawaban, yaitu opsi A: Dua bentuk bergabung tanpa ganti warna: segitiga hitam + balon hitam = segitiga hitam polos. Di C, D, E balonnya jadi putih; di B warna bentuk bergerigi tertukar."
                 },
                 {
                   "type": "paragraph",
-                  "text": "Di (3), yang bergabung adalah **segitiga dan balon bicara**: balon masuk ke dalam segitiga. Keduanya hitam dan warnanya tidak berubah, jadi hitam bertemu hitam menghasilkan **segitiga hitam pekat**. Jawabannya **A**."
-                },
-                {
-                  "type": "list",
-                  "items": [
-                    {
-                      "label": "Opsi C, D, E",
-                      "text": "Balon di dalam segitiga berubah menjadi putih, padahal warnanya tidak boleh berubah."
-                    },
-                    {
-                      "label": "Opsi B",
-                      "text": "Bintang putih di (1) pindah ke kanan atas dengan warna tetap, lalu muncul salinan berwarna kebalikan di kiri bawah. Maka bentuk bergerigi hitam harus hitam di kanan atas dan putih di kiri bawah; B terbalik."
-                    }
-                  ]
+                  "text": "Dua bentuk **bergabung tanpa ganti warna**: segitiga hitam + balon hitam = **segitiga hitam polos**. Di C, D, E balonnya jadi putih; di B warna bentuk bergerigi tertukar."
                 },
                 {
                   "type": "paragraph",
@@ -1281,23 +1112,16 @@
               "jawaban": "A",
               "pembahasan": [
                 {
-                  "type": "paragraph",
-                  "text": "Satu elemen saja belum cukup; jawaban harus **divalidasi** dengan elemen lain. Ada dua cara yang sama-sama benar."
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-analogi-38.svg",
+                  "width": 576,
+                  "height": 452,
+                  "alt": "Pasangan gambar (1) → (2) dan (3) → jawaban, yaitu opsi A: Posisi dicerminkan kiri–kanan, warna dibalik, bentuk berganti: segitiga → lingkaran → persegi → segitiga."
                 },
                 {
-                  "type": "list",
-                  "items": [
-                    {
-                      "label": "Cara 1: asal → tujuan",
-                      "text": "Dari (1) ke (2), setiap bentuk berganti (segitiga → lingkaran, lingkaran → persegi, persegi → segitiga), **warnanya dibalik**, dan posisinya **dicerminkan kiri–kanan**. Di (3): persegi putih atas tengah → segitiga hitam atas tengah; segitiga hitam kiri tengah → lingkaran putih kanan tengah; lingkaran putih kanan bawah → persegi hitam kiri bawah."
-                    },
-                    {
-                      "label": "Cara 2: bandingkan (1) dengan (3)",
-                      "text": "Setiap bentuk turun satu baris (bentuk di baris bawah muncul lagi di baris atas), dan hanya bentuk yang berpindah dari bawah ke atas yang berubah warna. Terapkan ke (2): lingkaran ke kanan tengah, persegi ke kiri bawah, segitiga putih naik ke atas tengah dan menjadi hitam."
-                    }
-                  ]
+                  "type": "paragraph",
+                  "text": "Posisi **dicerminkan kiri–kanan**, warna **dibalik**, bentuk **berganti**: segitiga → lingkaran → persegi → segitiga."
                 },
-                { "type": "paragraph", "text": "Kedua cara menghasilkan **A**." },
                 {
                   "type": "paragraph",
                   "text": "Soal nomor 38 di video referensi, dibahas mulai menit 02.18.25."
@@ -1323,36 +1147,15 @@
               "jawaban": "D",
               "pembahasan": [
                 {
-                  "type": "paragraph",
-                  "text": "Beri nama tiap petak menurut polanya: **mendatar, miring, siku, tegak**. Dari (1) ke (2):"
-                },
-                {
-                  "type": "list",
-                  "items": [
-                    {
-                      "label": "Pindah",
-                      "text": "Keempat petak **berpindah satu langkah searah jarum jam**: kiri atas → kanan atas → kanan bawah → kiri bawah → kiri atas."
-                    },
-                    {
-                      "label": "Diputar",
-                      "text": "Petak miring dan petak siku juga ikut diputar 90°, sehingga garis miring \"/\" berubah menjadi \"\\\"."
-                    }
-                  ]
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-tugas-10.svg",
+                  "width": 576,
+                  "height": 452,
+                  "alt": "Pasangan gambar (1) → (2) dan (3) → jawaban, yaitu opsi D: Tiap petak pindah satu langkah searah jarum jam; garis miring ikut berputar, / jadi \\. Di A dan E petak mendatar dan tegak tertukar."
                 },
                 {
                   "type": "paragraph",
-                  "text": "Terapkan ke (3): mendatar pindah ke **kanan atas**, siku ke **kanan bawah**, tegak ke **kiri bawah**, dan miring ke **kiri atas** sambil berubah menjadi \"\\\". Itu **D**."
-                },
-                {
-                  "type": "list",
-                  "items": [
-                    { "label": "Opsi A dan E", "text": "Petak mendatar dan tegak tertukar." },
-                    { "label": "Opsi B", "text": "Sama dengan gambar (2)." },
-                    {
-                      "label": "Opsi C",
-                      "text": "Petaknya belum dipindah; hanya garis miringnya yang dibalik."
-                    }
-                  ]
+                  "text": "Tiap petak **pindah satu langkah** searah jarum jam; garis miring ikut berputar, / jadi \\. Di A dan E petak mendatar dan tegak tertukar."
                 },
                 {
                   "type": "paragraph",
@@ -1405,8 +1208,8 @@
               "src": "materi/gambar/figural/serial-pola-dasar.svg",
               "width": 576,
               "height": 178,
-              "alt": "Deret lima kotak: (1) 1 titik, (2) 2 titik, (3) 3 titik, (4) 4 titik, (5) tanda tanya. Di atas tiap celah tertulis +1.",
-              "caption": "Pola paling dasar: tiap kotak bertambah satu titik, jadi kotak (5) berisi lima titik."
+              "alt": "Deret lima kotak: (1) 1 titik, (2) 2 titik, (3) 3 titik, (4) 4 titik, (5) jawaban, 5 titik. Di atas tiap celah tertulis +1.",
+              "caption": "Pola paling dasar: tiap kotak bertambah satu titik."
             },
             {
               "type": "paragraph",
@@ -1502,9 +1305,16 @@
                 },
                 {
                   "label": "Bandingkan sisa opsi",
-                  "text": "A, C, dan E hanya berbeda di garisnya. Garis berputar 45° searah jarum jam: tegak → miring / → mendatar → miring \\. Putaran 45° berikutnya membuatnya **tegak** lagi. Jawabannya **C**."
+                  "text": "A, C, dan E hanya berbeda di garisnya. Garis berputar 45° searah jarum jam, jadi berikutnya **tegak** lagi: jawabannya **C**."
                 }
               ]
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/serial-konsep-01-jawaban.svg",
+              "width": 576,
+              "height": 148,
+              "alt": "Deret contoh yang sudah lengkap: kotak kelima adalah jawaban C, titik di pojok kiri atas dan garis tegak."
             },
             {
               "type": "callout",
@@ -1538,17 +1348,13 @@
               "jawaban": "C",
               "pembahasan": [
                 {
-                  "type": "paragraph",
-                  "text": "Letak titiknya tidak berpola, jadi coba **hitung**. Jumlah titik atas + bawah tiap kartu: 1 + 6 = 7, 4 + 3 = 7, 2 + 5 = 7. Jumlahnya **selalu 7**, seperti dua sisi dadu yang berseberangan."
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-tugas-04.svg",
+                  "width": 576,
+                  "height": 200,
+                  "alt": "Deret gambar lengkap dengan jawabannya, yaitu opsi C: Jumlah titik atas + bawah selalu 7."
                 },
-                {
-                  "type": "paragraph",
-                  "text": "Hitung opsinya: A 4 + 4 = 8, B 1 + 5 = 6, **C 6 + 1 = 7**, D 3 + 5 = 8, E 6 + 2 = 8. Jawabannya **C**."
-                },
-                {
-                  "type": "paragraph",
-                  "text": "Kalau gambar tampak acak, cek hal yang tetap: jumlah, selisih, atau total keseluruhan."
-                },
+                { "type": "paragraph", "text": "Jumlah titik atas + bawah **selalu 7**." },
                 {
                   "type": "paragraph",
                   "text": "Soal nomor 4 di lembar tugas kelas *Amazing Figural 2027 Part 1* (Al Faiz)."
@@ -1668,25 +1474,15 @@
               "jawaban": "C",
               "pembahasan": [
                 {
-                  "type": "paragraph",
-                  "text": "Fokus pada **daun di atas kepala**; bagian wajahnya sama di semua kotak. Tiap langkah bertambah **satu daun** di sebelah kiri dengan warna **bergantian**: hitam, putih, hitam, putih, hitam."
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-serial-01.svg",
+                  "width": 576,
+                  "height": 473,
+                  "alt": "Deret gambar lengkap dengan jawabannya, yaitu opsi C: Daun bertambah satu ke kiri, warnanya bergantian. Gambar (4) dari kanan: hitam, putih, hitam, putih."
                 },
                 {
                   "type": "paragraph",
-                  "text": "Gambar (4) harus punya empat daun, dari kanan: **hitam, putih, hitam, putih**. Itu **C**."
-                },
-                {
-                  "type": "list",
-                  "items": [
-                    {
-                      "label": "Opsi A dan B",
-                      "text": "Ada dua daun hitam yang bersebelahan, padahal warnanya harus berganti."
-                    },
-                    {
-                      "label": "Opsi D dan E",
-                      "text": "Daun paling kanan putih, padahal daun pertama selalu hitam."
-                    }
-                  ]
+                  "text": "Daun **bertambah satu** ke kiri, warnanya **bergantian**. Gambar (4) dari kanan: hitam, putih, hitam, putih."
                 },
                 { "type": "paragraph", "text": "Soal nomor 1 di video referensi, dibahas mulai menit 13.20." }
               ]
@@ -1707,26 +1503,15 @@
               "jawaban": "D",
               "pembahasan": [
                 {
-                  "type": "paragraph",
-                  "text": "Tiap langkah menambah **satu jenis simbol baru** dengan jumlah yang naik satu: +1 silang, +2 hati, +3 tetes, +4 centang, +5 buah pir. Gambar berikutnya harus menambah **6 simbol jenis baru**."
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-serial-02.svg",
+                  "width": 576,
+                  "height": 397,
+                  "alt": "Deret gambar lengkap dengan jawabannya, yaitu opsi D: Tiap langkah menambah jenis simbol baru, jumlahnya naik satu; berikutnya +6 simbol baru. A dan E memakai simbol lama, B hanya +5, C campur dua jenis."
                 },
                 {
                   "type": "paragraph",
-                  "text": "D menambah enam penanda lokasi, jenis yang belum pernah muncul. Jawabannya **D**."
-                },
-                {
-                  "type": "list",
-                  "items": [
-                    {
-                      "label": "Opsi A dan E",
-                      "text": "Memang menambah enam, tetapi hati dan silang sudah dipakai sebelumnya. Simbol yang ditambahkan selalu jenis baru."
-                    },
-                    { "label": "Opsi B", "text": "Hanya menambah lima." },
-                    {
-                      "label": "Opsi C",
-                      "text": "Jumlahnya enam, tetapi bercampur dua jenis (lima segitiga dan satu penanda lokasi)."
-                    }
-                  ]
+                  "text": "Tiap langkah menambah **jenis simbol baru**, jumlahnya naik satu; berikutnya **+6 simbol baru**. A dan E memakai simbol lama, B hanya +5, C campur dua jenis."
                 },
                 { "type": "paragraph", "text": "Soal nomor 2 di video referensi, dibahas mulai menit 16.00." }
               ]
@@ -1747,22 +1532,15 @@
               "jawaban": "A",
               "pembahasan": [
                 {
-                  "type": "paragraph",
-                  "text": "Hitung **ruas yang bertambah** dari satu kotak ke kotak berikutnya. Dari (1) ke (2) bertambah dua (busur kiri atas dan jari-jari kanan), dari (2) ke (3) dua lagi, dari (3) ke (4) dua lagi. Polanya selalu **+2 ruas**."
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-serial-03.svg",
+                  "width": 576,
+                  "height": 429,
+                  "alt": "Deret gambar lengkap dengan jawabannya, yaitu opsi A: Tiap langkah bertambah 2 ruas (oranye), ruas lama tidak hilang."
                 },
                 {
                   "type": "paragraph",
-                  "text": "Cukup cek pola tiga kali; kalau sudah konsisten, tidak perlu menghitung semua kotak. Dari gambar (5), hanya **A** yang menambah tepat dua ruas tanpa menghapus ruas yang sudah ada."
-                },
-                {
-                  "type": "list",
-                  "items": [
-                    { "label": "Opsi C", "text": "Menambah tiga ruas." },
-                    {
-                      "label": "Opsi B, D, E",
-                      "text": "Ada ruas dari gambar (5) yang hilang atau pindah, atau tambahannya terlalu banyak."
-                    }
-                  ]
+                  "text": "Tiap langkah bertambah **2 ruas** (oranye), ruas lama tidak hilang."
                 },
                 { "type": "paragraph", "text": "Soal nomor 3 di video referensi, dibahas mulai menit 18.15." }
               ]
@@ -1783,17 +1561,13 @@
               "jawaban": "C",
               "pembahasan": [
                 {
-                  "type": "paragraph",
-                  "text": "Cukup **hitung lengkungnya**: 1, 2, 3, 4, 5. Tiap langkah bertambah satu, jadi gambar berikutnya berisi **6 lengkung**."
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-tugas-01.svg",
+                  "width": 576,
+                  "height": 397,
+                  "alt": "Deret gambar lengkap dengan jawabannya, yaitu opsi C: Lengkung bertambah satu: 1, 2, 3, 4, 5, 6."
                 },
-                {
-                  "type": "paragraph",
-                  "text": "Hitung tiap opsi: A 7, B 7, **C 6**, D 8, E 5. Jawabannya **C**."
-                },
-                {
-                  "type": "paragraph",
-                  "text": "Susunannya pun seperti mata dadu: 1, 2, 3, 4, 5, lalu 6 tersusun dua baris tiga."
-                },
+                { "type": "paragraph", "text": "Lengkung bertambah satu: 1, 2, 3, 4, 5, **6**." },
                 {
                   "type": "paragraph",
                   "text": "Soal nomor 1 di lembar tugas kelas *Amazing Figural 2027 Part 1* (Al Faiz)."
@@ -1816,33 +1590,15 @@
               "jawaban": "A",
               "pembahasan": [
                 {
-                  "type": "paragraph",
-                  "text": "Baca isinya **seperti menulis**: kolom kiri dari atas ke bawah, lalu lanjut ke kolom berikutnya. Yang ditambahkan tiap langkah:"
-                },
-                {
-                  "type": "list",
-                  "items": [
-                    { "label": "(1)", "text": "1 huruf c." },
-                    { "label": "(2)", "text": "+2 titik." },
-                    { "label": "(3)", "text": "+3 huruf c (kolom 1 penuh, satu c tumpah ke atas kolom 2)." },
-                    { "label": "(4)", "text": "+4 titik." },
-                    { "label": "(5)", "text": "+5 huruf c." }
-                  ]
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-tugas-02.svg",
+                  "width": 576,
+                  "height": 397,
+                  "alt": "Deret gambar lengkap dengan jawabannya, yaitu opsi A: Jumlahnya naik satu, jenisnya berselang-seling c dan titik. Berikutnya +6 titik; isi lama tetap."
                 },
                 {
                   "type": "paragraph",
-                  "text": "Jumlahnya naik satu dan jenisnya **berselang-seling** c dan titik. Berikutnya giliran **+6 titik**, ditulis melanjutkan urutan: lima titik memenuhi kolom 4, satu titik lagi di atas kolom 5. Isi yang lama tidak berubah. Itu **A**."
-                },
-                {
-                  "type": "list",
-                  "items": [
-                    { "label": "Opsi B", "text": "Ikut menambah huruf c di kolom 5." },
-                    { "label": "Opsi D", "text": "Bagian atas kolom 5 berisi c, padahal harus titik." },
-                    {
-                      "label": "Opsi C dan E",
-                      "text": "Isi kolom 1 hilang, padahal isi lama tidak pernah dihapus."
-                    }
-                  ]
+                  "text": "Jumlahnya naik satu, jenisnya **berselang-seling** c dan titik. Berikutnya **+6 titik**; isi lama tetap."
                 },
                 {
                   "type": "paragraph",
@@ -1945,25 +1701,15 @@
               "jawaban": "D",
               "pembahasan": [
                 {
-                  "type": "paragraph",
-                  "text": "Tiap langkah **menghapus satu bagian terluar**: bingkai, bingkai, bentuk U, busur luar. Gambar (5) tinggal satu busur kecil dan titik, jadi berikutnya busur itu hilang dan **tinggal titiknya**. Jawabannya **D**."
-                },
-                {
-                  "type": "list",
-                  "items": [
-                    {
-                      "label": "Opsi B",
-                      "text": "Kosong berarti busur dan titik hilang bersamaan. Penghapusannya satu bagian per langkah, jadi titik masih tersisa."
-                    },
-                    {
-                      "label": "Opsi A, C, E",
-                      "text": "Masih memuat bagian yang sudah dihapus atau justru menambah bagian."
-                    }
-                  ]
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-serial-04.svg",
+                  "width": 576,
+                  "height": 397,
+                  "alt": "Deret gambar lengkap dengan jawabannya, yaitu opsi D: Lapisan terluar hilang satu per satu. Titiknya masih tersisa, jadi bukan kotak kosong (B)."
                 },
                 {
                   "type": "paragraph",
-                  "text": "Pola pengurangan tidak selalu berkurang terus. Bisa juga **berkurang, tetap, berkurang, tetap**, jadi tetap periksa setiap langkah."
+                  "text": "Lapisan terluar **hilang satu per satu**. Titiknya masih tersisa, jadi bukan kotak kosong (B)."
                 },
                 { "type": "paragraph", "text": "Soal nomor 4 di video referensi, dibahas mulai menit 24.40." }
               ]
@@ -1987,16 +1733,15 @@
               "jawaban": "B",
               "pembahasan": [
                 {
-                  "type": "paragraph",
-                  "text": "Fokus pada **bangun paling atas**. Jumlah sisinya 6, 5, 5, ?, 4: berkurang, tetap, berkurang, tetap. Gambar (4) harus **persegi**, sehingga tinggal B, D, dan E."
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-serial-05.svg",
+                  "width": 576,
+                  "height": 519,
+                  "alt": "Deret gambar lengkap dengan jawabannya, yaitu opsi B: Hitung sisinya. Bangun atas: 6, 5, 5, 4, 4, bergantian di depan–belakang. Bangun bawah: 3, 3, 4, 4, 5."
                 },
                 {
                   "type": "paragraph",
-                  "text": "Letak bangun atas juga berpola: **di depan, di belakang, di depan, di belakang, di depan**. Di gambar (4) persegi harus tertutup bangun tengah, sehingga E gugur dan tinggal B dan D."
-                },
-                {
-                  "type": "paragraph",
-                  "text": "Bedanya hanya di **bangun bawah**: segitiga, segitiga, persegi, ?, segilima (3, 3, 4, ?, 5). Gambar (4) harus persegi, yaitu **B**. Bangun tengah (4, 5, 6, 7, 8 sisi) tidak perlu dicek karena B dan D sama-sama segitujuh."
+                  "text": "Hitung sisinya. Bangun **atas**: 6, 5, 5, **4**, 4, bergantian di depan–belakang. Bangun **bawah**: 3, 3, 4, **4**, 5."
                 },
                 { "type": "paragraph", "text": "Soal nomor 5 di video referensi, dibahas mulai menit 27.10." }
               ]
@@ -2017,12 +1762,15 @@
               "jawaban": "D",
               "pembahasan": [
                 {
-                  "type": "paragraph",
-                  "text": "Kalau simbolnya terlalu ramai, hitung saja **tanda silangnya**: 14, 12, 10, 8, 6. Berkurang dua tiap langkah, jadi gambar berikutnya punya **4 silang**. Tinggal D dan E."
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-serial-06.svg",
+                  "width": 576,
+                  "height": 398,
+                  "alt": "Deret gambar lengkap dengan jawabannya, yaitu opsi D: Silang berkurang dua: tinggal D dan E. Simbol tengah selalu baru; bulatan di E sudah dipakai di (2)."
                 },
                 {
                   "type": "paragraph",
-                  "text": "Bedakan D dan E lewat **simbol di tengah**. Simbolnya selalu baru: garis, bulatan, segitiga, bentuk U, belah ketupat. E memakai bulatan hitam yang sudah muncul di gambar (2), sedangkan bintang di D belum pernah muncul. Jawabannya **D**."
+                  "text": "Silang **berkurang dua**: tinggal D dan E. Simbol tengah **selalu baru**; bulatan di E sudah dipakai di (2)."
                 },
                 { "type": "paragraph", "text": "Soal nomor 6 di video referensi, dibahas mulai menit 31.50." }
               ]
@@ -2042,17 +1790,16 @@
               "opsi": { "A": "Gambar A", "B": "Gambar B", "C": "Gambar C", "D": "Gambar D", "E": "Gambar E" },
               "jawaban": "E",
               "pembahasan": [
-                { "type": "paragraph", "text": "Ada dua elemen yang berubah berlawanan:" },
                 {
-                  "type": "list",
-                  "items": [
-                    { "label": "Garis", "text": "Berkurang satu: 5, 4, 3, 2, 1. Berikutnya **0 garis**." },
-                    { "label": "Titik", "text": "Bertambah satu: 1, 2, 3, 4, 5. Berikutnya **6 titik**." }
-                  ]
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-tugas-06.svg",
+                  "width": 576,
+                  "height": 443,
+                  "alt": "Deret gambar lengkap dengan jawabannya, yaitu opsi E: Garis berkurang satu, titik bertambah satu: 0 garis, 6 titik."
                 },
                 {
                   "type": "paragraph",
-                  "text": "Tanpa garis dan enam titik hanya ada di **E**. A dan D masih punya garis, B tidak punya titik, dan C titiknya baru lima."
+                  "text": "Garis **berkurang satu**, titik **bertambah satu**: 0 garis, 6 titik."
                 },
                 {
                   "type": "paragraph",
@@ -2213,12 +1960,15 @@
               "jawaban": "A",
               "pembahasan": [
                 {
-                  "type": "paragraph",
-                  "text": "Tanda tambah bergerak **berlawanan arah jarum jam** di sepanjang tepi kotak. Jaraknya: kiri tengah → bawah tengah **1 langkah**, → kanan bawah **½ langkah**, → kanan atas **1 langkah**, → atas tengah **½ langkah**."
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-serial-07.svg",
+                  "width": 576,
+                  "height": 421,
+                  "alt": "Deret gambar lengkap dengan jawabannya, yaitu opsi A: Bergerak berlawanan arah jarum jam: 1, ½, 1, ½, lalu 1 langkah."
                 },
                 {
                   "type": "paragraph",
-                  "text": "Polanya 1, ½, 1, ½, jadi berikutnya **1 langkah** (90°): dari atas tengah melewati pojok kiri atas lalu berhenti di **tengah sisi kiri**. Jawabannya **A**."
+                  "text": "Bergerak **berlawanan arah jarum jam**: 1, ½, 1, ½, lalu **1 langkah**."
                 },
                 { "type": "paragraph", "text": "Soal nomor 7 di video referensi, dibahas mulai menit 38.20." }
               ]
@@ -2242,12 +1992,15 @@
               "jawaban": "E",
               "pembahasan": [
                 {
-                  "type": "paragraph",
-                  "text": "Opsi berbeda-beda di letak lingkaran, jadi uji **lingkaran** dulu. Lingkaran: kanan bawah, kanan bawah (diam), kanan atas (bergerak 1 langkah), ?, kiri atas. Polanya diam, bergerak, diam, bergerak, sehingga di gambar (4) lingkaran **tetap di kanan atas**. Tinggal C dan E."
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-serial-08.svg",
+                  "width": 576,
+                  "height": 473,
+                  "alt": "Deret gambar lengkap dengan jawabannya, yaitu opsi E: Lingkaran (oranye) diam, pindah, diam, pindah, jadi tetap di kanan atas: C atau E. Persegi kecil (biru) pindah satu pojok berlawanan arah jarum jam, jadi di kanan bawah."
                 },
                 {
                   "type": "paragraph",
-                  "text": "Bedakan C dan E lewat **persegi kecil**. Persegi kecil berpindah satu pojok berlawanan arah jarum jam tiap langkah: kanan atas → kiri atas → kiri bawah → **kanan bawah** → kanan atas. Hanya E yang persegi kecilnya di kanan bawah. Diagonalnya pun cocok (selalu berganti arah). Jawabannya **E**."
+                  "text": "Lingkaran (oranye) **diam, pindah, diam, pindah**, jadi tetap di kanan atas: C atau E. Persegi kecil (biru) **pindah satu pojok** berlawanan arah jarum jam, jadi di kanan bawah."
                 },
                 { "type": "paragraph", "text": "Soal nomor 8 di video referensi, dibahas mulai menit 39.45." }
               ]
@@ -2268,16 +2021,15 @@
               "jawaban": "A",
               "pembahasan": [
                 {
-                  "type": "paragraph",
-                  "text": "**Tanda dua garis** bergeser ½ langkah (45°) berlawanan arah jarum jam: pojok bawah → sisi kanan bawah → pojok kanan → sisi kanan atas → **pojok atas**. Tinggal A, B, dan C."
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-serial-12.svg",
+                  "width": 576,
+                  "height": 520,
+                  "alt": "Deret gambar lengkap dengan jawabannya, yaitu opsi A: Dua garis (oranye) bergeser ½ langkah berlawanan arah jarum jam, jadi di atas. Lingkaran putih (biru) bergantian dalam–luar, jadi di dalam, bulatan hitam di luar."
                 },
                 {
                   "type": "paragraph",
-                  "text": "Bedakan dengan **lingkaran putih**, yang posisinya berganti-ganti: dalam, luar, dalam, luar, jadi berikutnya **di dalam**. Bulatan hitam kebalikannya: luar, dalam, luar, dalam, lalu **di luar**. Yang bulatan hitamnya di luar dan lingkaran putihnya di dalam hanya **A**."
-                },
-                {
-                  "type": "paragraph",
-                  "text": "Tips dari video: kalau satu elemen sama di banyak opsi (bulatan hitam), cek elemen yang **selalu berbeda** di tiap opsi (lingkaran putih). Satu elemen itu bisa langsung menjawab."
+                  "text": "Dua garis (oranye) bergeser **½ langkah** berlawanan arah jarum jam, jadi di **atas**. Lingkaran putih (biru) bergantian **dalam–luar**, jadi di **dalam**, bulatan hitam di luar."
                 },
                 {
                   "type": "paragraph",
@@ -2301,35 +2053,15 @@
               "jawaban": "C",
               "pembahasan": [
                 {
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-tugas-03.svg",
+                  "width": 576,
+                  "height": 489,
+                  "alt": "Deret gambar lengkap dengan jawabannya, yaitu opsi C: Dua aturan bergantian. Geser + balik: garis paling kiri pindah ke paling kanan, lalu semua dibalik. Tukar pinggir: dua garis kiri ↔ dua garis kanan, garis tengah dibalik. Berikutnya geser + balik."
+                },
+                {
                   "type": "paragraph",
-                  "text": "Setiap garis punya satu simbol di ujungnya. Ada **dua aturan yang bergantian**:"
-                },
-                {
-                  "type": "list",
-                  "items": [
-                    {
-                      "label": "Aturan 1: (1)→(2) dan (3)→(4)",
-                      "text": "Semua garis **bergeser satu tempat ke kiri** (garis paling kiri pindah ke paling kanan), lalu **semua dibalik atas–bawah**: simbol yang tadinya di bawah pindah ke atas, dan sebaliknya."
-                    },
-                    {
-                      "label": "Aturan 2: (2)→(3) dan (4)→(5)",
-                      "text": "Dua garis kiri **bertukar tempat** dengan dua garis kanan, dan hanya garis tengah yang dibalik."
-                    }
-                  ]
-                },
-                { "type": "paragraph", "text": "Langkah berikutnya giliran **aturan 1**. Cara cepatnya:" },
-                {
-                  "type": "list",
-                  "items": [
-                    {
-                      "label": "Dibalik",
-                      "text": "Di (5) semua simbol ada di bawah, jadi setelah dibalik **semuanya di atas**. Tinggal B dan C; opsi lain masih punya simbol di bawah."
-                    },
-                    {
-                      "label": "Digeser",
-                      "text": "Urutan di (5): panah, bulatan, palang, cabang, persegi. Panah pindah ke paling kanan, jadi urutannya **bulatan, palang, cabang, persegi, panah**. Itu **C**; urutan B berbeda."
-                    }
-                  ]
+                  "text": "Dua aturan **bergantian**. **Geser + balik**: garis paling kiri pindah ke paling kanan, lalu semua dibalik. **Tukar pinggir**: dua garis kiri ↔ dua garis kanan, garis tengah dibalik. Berikutnya **geser + balik**."
                 },
                 {
                   "type": "paragraph",
@@ -2458,12 +2190,15 @@
               "jawaban": "B",
               "pembahasan": [
                 {
-                  "type": "paragraph",
-                  "text": "Ada dua aturan. **Jumlah dan jenis**: 1 panah, 1 panah, 2 garis bercabang, 2 garis bercabang, 3 jarum pentul, jadi berikutnya tetap **3 jarum pentul**. A, C, dan E gugur."
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-serial-09.svg",
+                  "width": 576,
+                  "height": 443,
+                  "alt": "Deret gambar lengkap dengan jawabannya, yaitu opsi B: Gambar berputar 90° berlawanan arah jarum jam; jenisnya berganti tiap dua kotak. Jarum tetap 3, di bawah, kepala di kiri (D di kanan)."
                 },
                 {
                   "type": "paragraph",
-                  "text": "**Posisi dan arah**: seluruh gambar berputar **90° berlawanan arah jarum jam** tiap langkah (sisi kiri → bawah → kanan → atas → kiri → bawah). Jarum pentul di (5) tegak dengan kepala di atas; setelah diputar 90° berlawanan arah jarum jam ia mendatar di sisi bawah dengan **kepala di kiri**. Jawabannya **B**; D kepalanya di kanan."
+                  "text": "Gambar **berputar 90° berlawanan arah jarum jam**; jenisnya berganti tiap dua kotak. Jarum tetap 3, di bawah, kepala di **kiri** (D di kanan)."
                 },
                 { "type": "paragraph", "text": "Soal nomor 9 di video referensi, dibahas mulai menit 43.15." }
               ]
@@ -2484,9 +2219,13 @@
               "jawaban": "B",
               "pembahasan": [
                 {
-                  "type": "paragraph",
-                  "text": "Panah berputar **45° searah jarum jam** tiap langkah: atas → kanan atas → kanan → kanan bawah → bawah. Berikutnya **kiri bawah**, yaitu **B**."
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-serial-10.svg",
+                  "width": 576,
+                  "height": 406,
+                  "alt": "Deret gambar lengkap dengan jawabannya, yaitu opsi B: Panah berputar 45° searah jarum jam tiap langkah."
                 },
+                { "type": "paragraph", "text": "Panah berputar **45° searah jarum jam** tiap langkah." },
                 {
                   "type": "paragraph",
                   "text": "Soal nomor 10 di video referensi, dibahas mulai menit 46.50."
@@ -2512,19 +2251,15 @@
               "jawaban": "C",
               "pembahasan": [
                 {
-                  "type": "paragraph",
-                  "text": "Bingkai panahnya tidak berubah, jadi cukup amati simbolnya. Keempat simbol **berputar 90° searah jarum jam** tiap langkah, dan ujung segitiga ikut berputar."
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-serial-11.svg",
+                  "width": 576,
+                  "height": 472,
+                  "alt": "Deret gambar lengkap dengan jawabannya, yaitu opsi C: Semua simbol berputar 90° searah jarum jam. Ikuti persegi (oranye): kiri → atas → kanan → bawah."
                 },
                 {
                   "type": "paragraph",
-                  "text": "Pilih satu simbol untuk mengeliminasi, misalnya **persegi**: kiri → atas → kanan → **bawah** → kiri. Yang perseginya di bawah hanya C. Cek dengan simbol lain: segitiga di (3) menghadap bawah, lalu di (4) harus di kiri menghadap kiri. Jawabannya **C**."
-                },
-                {
-                  "type": "list",
-                  "items": [
-                    { "label": "Opsi D", "text": "Persegi dan lingkaran tertukar." },
-                    { "label": "Opsi A dan E", "text": "Sama dengan susunan gambar (1)/(5) dan (2)." }
-                  ]
+                  "text": "Semua simbol **berputar 90° searah jarum jam**. Ikuti persegi (oranye): kiri → atas → kanan → **bawah**."
                 },
                 {
                   "type": "paragraph",
@@ -2548,32 +2283,15 @@
               "jawaban": "C",
               "pembahasan": [
                 {
-                  "type": "paragraph",
-                  "text": "Beri nomor lengkung 1 sampai 6 dari kiri atas. Tiap langkah ada lengkung yang **berbalik arah**, bergiliran:"
-                },
-                {
-                  "type": "list",
-                  "items": [
-                    { "label": "(1) → (2)", "text": "Lengkung 1 dan 2 berbalik (**2 lengkung**)." },
-                    { "label": "(2) → (3)", "text": "Lengkung 3, 4, dan 5 berbalik (**3 lengkung**)." },
-                    {
-                      "label": "(3) → (4)",
-                      "text": "Lengkung 6 dan 1 berbalik (2 lengkung; setelah lengkung 6 kembali ke 1)."
-                    },
-                    { "label": "(4) → (5)", "text": "Lengkung 2, 3, dan 4 berbalik (3 lengkung)." }
-                  ]
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-tugas-05.svg",
+                  "width": 576,
+                  "height": 484,
+                  "alt": "Deret gambar lengkap dengan jawabannya, yaitu opsi C: Lengkung berbalik bergiliran 2, 3, 2, 3, lalu 2 lengkung terakhir (5 dan 6)."
                 },
                 {
                   "type": "paragraph",
-                  "text": "Polanya 2, 3, 2, 3 lengkung yang berurutan. Berikutnya giliran **2 lengkung: nomor 5 dan 6**. Balik lengkung 5 dan 6 di gambar (5), hasilnya tiga pasang **) (** yang saling membelakangi, sama seperti gambar (1). Itu **C**."
-                },
-                {
-                  "type": "list",
-                  "items": [
-                    { "label": "Opsi B", "text": "Sama persis dengan gambar (5), tidak ada yang dibalik." },
-                    { "label": "Opsi D", "text": "Hanya lengkung 6 yang tidak dibalik." },
-                    { "label": "Opsi A dan E", "text": "Lengkung yang dibalik tidak sesuai giliran." }
-                  ]
+                  "text": "Lengkung berbalik bergiliran **2, 3, 2, 3**, lalu **2 lengkung** terakhir (5 dan 6)."
                 },
                 {
                   "type": "paragraph",
