@@ -22,7 +22,7 @@ Perintah lain:
 | --- | --- |
 | `npm run build` | Build CSS dan JS sekali (`build:css` + `build:js`, keduanya diminify) |
 | `npm run build:css` | `src/css/app.css` → `public/assets/css/app.css` (Tailwind) |
-| `npm run build:js` | `client/` → `public/assets/spa/app.js` (Vite) |
+| `npm run build:js` | `client/` → `public/assets/spa/app.js`, dan PDF.js di file terpisah (Vite) |
 | `npm start` | Jalankan mode produksi (jalankan `npm run build` dulu) |
 | `npm run sandi -- <nama>` | Tambah pengguna / ganti kata sandi (lihat di bawah) |
 | `npm run db:siapkan` | Buat tabel database yang belum ada (`server/skema.sql`) |
@@ -137,12 +137,13 @@ client/                  Aplikasi React (SPA), dibuild Vite ke public/assets/spa
 ├── data.js              Loader: mengambil /data/... dan menyimpannya di memori
 ├── halaman/             Halaman: Akar (kerangka + galat), Beranda, Subtes (ringkasan), Subbab, InfoLogin,
 │                        Mini Tryout (MiniTryout, DaftarLatihan, LatihanBerwaktu, PembahasanLatihan)
-├── komponen/            Header/footer/pita, pemutar video, daftar materi, modal kisi-kisi & jadwal, dialog cari, blok materi,
+├── komponen/            Header/footer/pita, pemutar video, penampil PDF, daftar materi, modal kisi-kisi & jadwal, dialog cari, blok materi,
 │                        latihan soal, bagian bersama latihan berwaktu (Ujian), panel Isi halaman,
 │                        garis kemajuan baca, penanda sudah dibaca, pengelola posisi gulir
 └── lib/                 Format teks & judul, jadwal, tautan referensi, sesi, PWA, penyimpanan browser
                          (termasuk salinan & antrean kirim riwayat Mini Tryout), pencarian, tanda sudah
-                         dibaca, ukuran teks & tema pilihan pengguna, pemutar video (pemutar, mesinVideo)
+                         dibaca, ukuran teks & tema pilihan pengguna, pemutar video (pemutar, mesinVideo),
+                         penampil PDF (pdf, mesinPdf), isi file Google Drive (drive)
 shared/                  Dipakai server dan React: ikon SVG, struktur kisi-kisi & statistik materi, pola URL,
                          id judul bagian materi, penilaian, ambang batas & pilihan durasi latihan berwaktu
 server/
@@ -239,14 +240,14 @@ Gambar soal memuat deret soal dan opsi A–E sekaligus, seperti di CAT, sehingga
 
 Pengecualian format: `og-image.png`, `apple-touch-icon.png`, ikon `site.webmanifest`, dan `favicon.ico` tetap PNG/ICO karena WhatsApp, iPhone, dan Android memerlukannya.
 
-`referensi` (opsional) tampil sebagai bagian **Referensi Materi** di akhir materi. Sumbernya dikenali otomatis dari URL (`client/lib/tautan.js`). Video diputar langsung di web (lihat [Pemutar video](#pemutar-video)); tautan lain dibuka di tab baru. Tombol cepat di bawah judul subbab dibuat untuk tautan video dan Drive pertama tiap jenis.
+`referensi` (opsional) tampil sebagai bagian **Referensi Materi** di akhir materi. Sumbernya dikenali otomatis dari URL (`client/lib/tautan.js`). Video diputar langsung di web (lihat [Pemutar video](#pemutar-video)), begitu juga PDF di Google Drive (lihat [Penampil PDF](#penampil-pdf)); tautan lain dibuka di tab baru. Tombol cepat di bawah judul subbab dibuat untuk tautan video dan Drive pertama tiap jenis.
 
 | Sumber | Ditulis di JSON | Tampil sebagai |
 | --- | --- | --- |
 | YouTube | `"url": "https://www.youtube.com/watch?v=…"` (juga `youtu.be`, `/live/`, `/shorts/`; `&t=90` = mulai dari detik itu) | Video, tombol **Putar video YouTube** |
 | Video Google Drive | `"url": "https://drive.google.com/file/d/…/view"` dan `"video": true` (dari URL Drive, video dan PDF tidak bisa dibedakan). Berbagi: siapa saja yang punya tautan | Video, tombol **Putar video** |
 | File video di proyek | `"url": "/materi/video/nama-file.mp4"`, filenya di `materi/video/` | Video, tombol **Putar video** |
-| PDF di Google Drive | `"url": "https://drive.google.com/…"`, judulnya memuat "PDF" | Tautan **Buka PDF materi** |
+| PDF di Google Drive | `"url": "https://drive.google.com/…"`, judulnya memuat "PDF". Berbagi: siapa saja yang punya tautan | Tombol **Buka PDF materi** |
 | Folder atau dokumen Drive lain | `"url": "https://drive.google.com/…"` | Tautan **Buka di Google Drive** |
 | Lainnya | `"url": "https://…"` | Tautan biasa |
 
@@ -255,7 +256,7 @@ Pengecualian format: `og-image.png`, `apple-touch-icon.png`, ikon `site.webmanif
 **Kartu referensi** (`client/komponen/KartuReferensi.jsx`) dipakai di halaman ini dan di bagian **Referensi Materi** subbab (gayanya diminta pengguna 2026-12-11):
 
 - **Video** seperti beranda YouTube: gambar mini 16:9 selebar kolom, durasi di sudut kanan bawah, garis merah untuk bagian yang sudah ditonton, lalu ikon video, judul, dan keterangan (kanal, bab, umur video). Asalnya dari Google Drive tidak disebut (diminta pengguna 2026-12-11).
-- **PDF dan tautan lain** seperti kisi file Google Drive: ikon jenis berkas dan nama di atas, pratinjau halaman pertama di bawahnya (hanya file Drive; yang lain ikon besar), dua kolom di HP.
+- **PDF dan tautan lain** seperti kisi file Google Drive: ikon jenis berkas dan nama di atas, pratinjau halaman pertama di bawahnya (hanya file Drive; yang lain ikon besar), dua kolom di HP. PDF di Drive dibuka di [penampil PDF](#penampil-pdf), dan halaman terakhirnya tampil di sudut pratinjau ("12 / 61").
 
 Durasi, kanal, dan tanggal terbit video ditulis di `materi/info-video.json`, per ID video YouTube atau ID file Drive (`durasi` dalam detik). **Video baru: tambahkan entrinya di situ.** Tanpa entri, kartunya tetap tampil; durasinya baru muncul setelah video pernah diputar di perangkat itu.
 
@@ -263,11 +264,12 @@ Durasi, kanal, dan tanggal terbit video ditulis di `materi/info-video.json`, per
 
 Semua video referensi diputar di dalam web (diminta pengguna 2026-12-11) oleh satu pemutar, `client/komponen/Pemutar.jsx`, yang dipasang sekali di `Akar`. Pemutarnya dibuka besar, lalu bisa dikecilkan ke kanan bawah; videonya tetap jalan saat membaca materi atau pindah halaman. Tombol Kembali, Esc, dan klik latar mengecilkan; tombol X menutup. Mulai Mini Tryout menutupnya juga.
 
-- **Kendali**: putar/jeda, mundur/maju 10 detik, garis waktu, kecepatan 0,75–2×, suara, subtitle (YouTube), layar penuh. Papan ketik (saat fokus di pemutar): spasi atau K, ←/→, M, C, F. Bilah tombolnya melayang di tepi bawah video, jadi ukuran video tidak berubah saat bilahnya muncul atau hilang (diminta pengguna 2026-12-11; di HP tegak letaknya di bawah video dan tempatnya selalu disediakan). Bilahnya hilang setelah 3 detik diam selama video diputar, baik di jendela maupun layar penuh, atau begitu kursor keluar dari video, lalu muncul lagi saat kursor digerakkan, layar diketuk, atau Tab ditekan. Pintasan papan ketik (mis. ←/→ dan spasi) dan ketuk dua kali tidak memunculkannya, juga saat video dijeda. Video yang sedang memuat ditandai lingkaran berputar di tengahnya.
+- **Kendali**: putar/jeda, mundur/maju 10 detik, garis waktu, kecepatan 0,75–2×, suara, subtitle (YouTube), layar penuh. Papan ketik (saat fokus di pemutar): spasi atau K, ←/→, M, C, F. Bilah tombolnya melayang di tepi bawah video, jadi ukuran video tidak berubah saat bilahnya muncul atau hilang (diminta pengguna 2026-12-11; di HP tegak letaknya di bawah video dan tempatnya selalu disediakan). Di HP mendatar baris judulnya juga melayang, jadi video memakai seluruh layar. Bilahnya hilang setelah 3 detik diam selama video diputar, baik di jendela maupun layar penuh, atau begitu kursor keluar dari video, lalu muncul lagi saat kursor digerakkan, layar diketuk, atau Tab ditekan. Pintasan papan ketik (mis. ←/→ dan spasi) dan ketuk dua kali tidak memunculkannya, juga saat video dijeda. Video yang sedang memuat ditandai lingkaran berputar di tengahnya.
 - **Klik dan ketukan di video** (`saatKlik` di `Pemutar.jsx`): klik tetikus memutar/menjeda. Di layar sentuh, ketuk dua kali di sepertiga kiri/kanan mundur/maju 10 detik (ketukan berikutnya di sisi itu melompat lagi) dan di sepertiga tengah memutar/menjeda (diminta pengguna 2026-12-11). Berlaku untuk video yang memakai pemutar kita: file di proyek dan Drive dengan `DRIVE_API_KEY`. Ketukan di YouTube dan pemutar Drive (iframe) tidak sampai ke halaman ini, jadi mengikuti pemutar masing-masing.
 - **Posisi terakhir** tiap video diingat per perangkat (localStorage `cpns2026.video`, maks. 50 video) dan dilanjutkan saat dibuka lagi; kartu referensi menampilkannya ("Sampai 12:30"). Tidak ditulis saat mode pantau.
 - **YouTube** memakai IFrame Player API (`youtube-nocookie.com`). Video yang pemiliknya melarang disematkan menampilkan pesan dan tautan ke YouTube. YouTube menampilkan subtitle otomatis sendiri, jadi disembunyikan sejak awal (diminta pengguna 2026-12-11); tombol subtitle hanya ada di video yang punya subtitle, dan pilihannya diingat per perangkat (`cpns2026.subtitle`).
-- **Google Drive** menolak `<video>` langsung dari situs lain, jadi ada dua cara. Bila `DRIVE_API_KEY` diisi, video diambil lewat Drive API dan memakai kendali kita. Tanpa key, atau bila Google menolaknya, dipakai pemutar Drive (iframe) dengan tombolnya sendiri; posisi terakhirnya tidak bisa diingat.
+- **Google Drive** menolak `<video>` langsung dari situs lain, jadi ada dua cara. Bila `DRIVE_API_KEY` diisi, video diambil lewat Drive API dan memakai kendali kita. Tanpa key, atau bila Google menolaknya, dipakai pemutar Drive (iframe) dengan tombolnya sendiri; gestur ketuk dua kali dan posisi terakhir tidak bisa dipakai di sana. Sebelum menyerah, video dicoba lagi dua kali. Bila pemutar Drive yang terpakai, di bawah judul tertulis alasannya, mis. "Pemutar cadangan (Google 403)", dan tombol panah melingkar mencoba pemutar utama lagi.
+  - Sebelum diunggah, pindahkan indeks video ke depan file: `ffmpeg -i masuk.mp4 -c copy -movflags +faststart keluar.mp4`. Tanpa itu pemutar harus mengambil bagian akhir file dulu (beberapa MB) sebelum mulai, yang lama di koneksi HP. File yang sudah ada di Drive diganti lewat **Kelola versi**, supaya tautannya tetap.
 - **File di proyek** (`materi/video/`) dilayani `server/app.js` setelah masuk, sepotong-sepotong (maks. 4 MB per permintaan, karena jawaban fungsi Vercel dibatasi sekitar 4,5 MB). Pakai MP4 H.264 + AAC, hanya untuk klip pendek: GitHub menolak file di atas 100 MB dan fungsi Vercel menampung sekitar 250 MB. Repo ini publik, jadi rekaman kelas berbayar taruh di Drive.
 
 Mesin tiap sumber ada di `client/lib/mesinVideo.js`, keadaan pemutar dan posisi terakhir di `client/lib/pemutar.js`. Alamat luar yang diizinkan diatur di CSP `server/app.js`.
@@ -278,6 +280,15 @@ Membuat `DRIVE_API_KEY` (gratis, opsional):
 2. **Credentials → Create credentials → API key**.
 3. Buka key itu. **Application restrictions**: *Websites*, isi `https://materi-skd.vercel.app/*` (tambahkan `http://localhost:3000/*` untuk mencoba di lokal). **API restrictions**: *Google Drive API* saja.
 4. Vercel → proyek → **Settings → Environment Variables**: `DRIVE_API_KEY`, lalu deploy ulang. Di lokal: `.env`.
+
+### Penampil PDF
+
+PDF referensi di Google Drive dibaca di dalam web (diminta pengguna 2026-12-11) lewat `client/komponen/PenampilPdf.jsx`, dialog yang dipasang sekali di `Akar`: selayar penuh di HP, jendela besar di layar lebar. Tombol Kembali, Esc, X, dan klik latar menutupnya.
+
+- **Kendali**: gulir, pindah atau ketik nomor halaman, perbesar 1–4×. HP: cubit dan ketuk dua kali. Papan ketik: ←/→, Home/End, +/−/0, Ctrl + roda tetikus.
+- **Halaman terakhir** tiap PDF diingat per perangkat (localStorage `cpns2026.pdf`, maks. 50 PDF) dan dilanjutkan saat dibuka lagi. Tidak ditulis saat mode pantau.
+- **Isi PDF** diunduh lewat Drive API (`client/lib/drive.js`) dengan `DRIVE_API_KEY` yang sama dengan video, lalu digambar [PDF.js](https://mozilla.github.io/pdf.js/) (`client/lib/mesinPdf.js`). Hanya halaman di sekitar layar yang digambar. Tanpa key, atau bila gagal, dipakai penampil Drive (iframe).
+- PDF.js dibuild ke file terpisah (`public/assets/spa/mesinPdf-*.js` dan `pdf.worker.min-*.js`, sekitar 1,8 MB) yang baru diunduh saat PDF pertama dibuka.
 
 **Salin materi** (chip terakhir di bawah judul subbab, `client/komponen/SalinMateri.jsx`) menyalin isi subbab sebagai teks Markdown, untuk ditempel ke model AI saat ada yang kurang jelas (diminta pengguna 2026-12-09). Isinya sama dengan halaman: judul dan posisinya (mis. "TWK › Pancasila › Sila ke-1"), materi, Referensi Materi, lalu Latihan Soal beserta kunci (atau skor TKP) dan pembahasannya. Teks materi sudah memakai `**tebal**`/`*miring*`, jadi dipakai apa adanya; tabel menjadi tabel Markdown, callout menjadi kutipan berjudul, dan gambar ditulis sebagai `[Gambar: alt — caption]` karena gambarnya hanya bisa dibuka setelah masuk (`client/lib/markdown.js`). Tombol unduh di sebelahnya menyimpan isi yang sama sebagai file `<subtes>-<bab>-<subbab>.md`. Bila Clipboard API ditolak browser, salinan memakai cara lama (textarea tersembunyi). Label tombol berganti "Tersalin" selama 2,5 detik tanpa mengubah lebarnya, dan tombol ini tidak ikut dicetak.
 

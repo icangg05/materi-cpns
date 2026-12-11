@@ -7,15 +7,16 @@
 // Keduanya satu elemen <dialog> yang sama (showModal ↔ open): iframe yang dipindah tempat akan memuat
 // ulang videonya. Karena itu juga komponen Dialog (yang selalu modal) tidak dipakai di sini.
 // Di pemutar besar, bilah tombolnya melayang di tepi bawah video (HP tegak: di bawah video, tempatnya selalu
-// disediakan), jadi ukuran video tidak pernah berubah. Bilahnya hilang setelah beberapa detik diam (useDiam)
-// dan muncul lagi saat kursor digerakkan atau layar diketuk; pintasan papan ketik dan ketuk dua kali tidak
-// memunculkannya (diminta pengguna 2026-12-11).
+// disediakan), jadi ukuran video tidak pernah berubah; di HP mendatar baris judulnya ikut melayang. Bilahnya
+// hilang setelah beberapa detik diam (useDiam) dan muncul lagi saat kursor digerakkan atau layar diketuk;
+// pintasan papan ketik dan ketuk dua kali tidak memunculkannya (diminta pengguna 2026-12-11).
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Ikon, IkonYouTube } from './Ikon.jsx';
 import { useDialog } from './Dialog.jsx';
 import { useAwal } from '../data.js';
 import { usePantau } from '../lib/pantau.js';
-import { pasangVideo, tutupVideo, useVideo, titikLanjut, tulisPosisi, bacaSubtitle, tulisSubtitle } from '../lib/pemutar.js';
+import { pasangVideo, sudahBesar, tutupVideo, useVideo, titikLanjut, tulisPosisi, bacaSubtitle, tulisSubtitle } from '../lib/pemutar.js';
+import { alasanGagal, urlDrive } from '../lib/drive.js';
 import { mesinBerkas, mesinDrive, mesinYouTube, BISA_PENUH } from '../lib/mesinVideo.js';
 import { formatWaktu, waktuTerbaca } from '../../shared/latihan.js';
 
@@ -28,7 +29,7 @@ const TOMBOL = `grid h-11 w-11 shrink-0 place-items-center rounded-full text-whi
 
 const DIAM = 3000; // ms tanpa gerakan sampai dianggap diam
 const INTIP = 500; // ms
-const KETUK_DUA = 300; // ms antarketukan supaya dihitung ketuk dua kali
+const KETUK_DUA = 350; // ms antarketukan supaya dihitung ketuk dua kali
 
 /**
  * Pengguna diam (tidak menggerakkan kursor atau mengetuk) selama `aktif`: 0 = tidak, 1 = hampir, 2 = ya.
@@ -60,7 +61,7 @@ function useDiam(refIsi, aktif, main, saatKlik) {
     let alat = ''; // 'mouse' | 'touch' | 'pen'
     const diLapisan = (e) => e.target.matches('.pemutar-lapis');
     // Tombol sedang ditekan (mis. garis waktu digeser), dijelajahi dengan Tab, atau menu kecepatan terbuka
-    const dipakai = () => isi.querySelector('.pemutar-kaki :is(:active, :focus-visible)') || (CSS.supports('selector(:open)') && isi.querySelector('select:open'));
+    const dipakai = () => isi.querySelector(':is(.pemutar-atas, .pemutar-kaki) :is(:active, :focus-visible)') || (CSS.supports('selector(:open)') && isi.querySelector('select:open'));
     function mulai() {
       clearTimeout(jam);
       clearTimeout(jamKetuk.current);
@@ -140,9 +141,10 @@ export function usePutarVideo() {
   const { buka } = useDialog('video');
   return (r) => {
     pemicu = document.activeElement;
-    pasangVideo(r, { otomatis: true });
     // Ikut disimpan di riwayat: halaman yang dimuat ulang (atau Maju) membuka video yang sama
-    buka({ video: { url: r.url, judul: r.judul, video: r.video } });
+    const membuka = buka({ video: { url: r.url, judul: r.judul, video: r.video } });
+    // Langsung besar, tanpa menunggu navigasinya: kalau tidak, pemutar kecil sempat terlihat sekejap
+    pasangVideo(r, { otomatis: true, membuka });
   };
 }
 
@@ -154,6 +156,9 @@ export function Pemutar() {
     if (dialog.state?.video) pasangVideo(dialog.state.video);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dialog.kunci]);
+  useEffect(() => {
+    if (dialog.terbuka) sudahBesar();
+  }, [dialog.terbuka]);
   // Keluar dari Akar (mis. ke riwayat masuk): video berhenti
   useEffect(() => tutupVideo, []);
 
@@ -167,9 +172,12 @@ export function Pemutar() {
     <Jendela
       key={video.info.kunci}
       video={video}
-      besar={dialog.terbuka}
+      besar={dialog.terbuka || video.membuka}
       onBesar={() => dialog.buka({ video: { url: video.url, judul: video.judul, video: video.info.jenis === 'drive' } })}
-      onKecil={dialog.tutup}
+      onKecil={() => {
+        sudahBesar();
+        dialog.tutup();
+      }}
       onTutup={tutup}
     />
   );
@@ -186,9 +194,10 @@ function Jendela({ video, besar, onBesar, onKecil, onTutup }) {
   const [st, setSt] = useState(AWAL);
   const [penuh, setPenuh] = useState(false);
   const [percobaan, setPercobaan] = useState(0);
-  // Video Drive: pemutar sendiri lewat API key; tanpa key atau ditolak Google → pemutar Drive (iframe)
-  const [driveDitolak, setDriveDitolak] = useState(false);
-  const pakaiDrive = info.jenis === 'drive' && (!kunciDrive || driveDitolak);
+  // Video Drive: pemutar sendiri lewat API key; tanpa key atau ditolak Google → pemutar Drive (iframe).
+  // driveDitolak = alasannya (lihat alasanGagal), null = tidak ditolak
+  const [driveDitolak, setDriveDitolak] = useState(null);
+  const pakaiDrive = info.jenis === 'drive' && (!kunciDrive || driveDitolak !== null);
 
   const kini = useRef(AWAL);
   kini.current = st;
@@ -202,17 +211,23 @@ function Jendela({ video, besar, onBesar, onKecil, onTutup }) {
     const wadah = refLayar.current;
     let mati = false;
     let pernahSiap = false;
+    const src = info.jenis === 'drive' ? urlDrive(info.idFile, kunciDrive) : video.url;
     const lapor = (x) => {
       if (mati) return;
       if (x.siap) pernahSiap = true;
-      if (x.galat && info.jenis === 'drive' && !pernahSiap) setDriveDitolak(true);
-      else setSt((s) => ({ ...s, ...x }));
+      if (x.galat && info.jenis === 'drive' && !pernahSiap) {
+        alasanGagal(src).then((alasan) => {
+          if (mati) return;
+          if (alasan === 'offline') setSt((s) => ({ ...s, galat: 'Tidak ada koneksi internet. Sambungkan lagi, lalu coba lagi.' }));
+          else setDriveDitolak(alasan);
+        });
+      } else setSt((s) => ({ ...s, ...x }));
     };
     const opsi = { judul, mulai: titikLanjut(info.kunci) || info.mulai || 0, otomatis: video.otomatis || percobaan > 0, subtitle: bacaSubtitle() };
     setSt(AWAL);
     const m = info.jenis === 'youtube' ? mesinYouTube(wadah, { id: info.idVideo, ...opsi }, lapor)
       : pakaiDrive ? mesinDrive(wadah, { id: info.idFile, judul })
-      : mesinBerkas(wadah, { src: info.jenis === 'drive' ? `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(info.idFile)}?alt=media&key=${encodeURIComponent(kunciDrive)}` : video.url, ...opsi }, lapor);
+      : mesinBerkas(wadah, { src, ulang: info.jenis === 'drive' ? 2 : 0, ...opsi }, lapor);
     mesin.current = m;
     return () => {
       simpan();
@@ -270,6 +285,11 @@ function Jendela({ video, besar, onBesar, onKecil, onTutup }) {
     refIsi.current.requestFullscreen().then(() => window.screen.orientation?.lock?.('landscape').catch(() => {})).catch(() => {});
   }
 
+  function ulangi() {
+    setDriveDitolak(null);
+    setPercobaan((n) => n + 1);
+  }
+
   const gantiPutar = () => (st.main ? mesin.current.jeda() : mesin.current.putar());
   const ke = (t) => mesin.current.ke(Math.max(0, Math.min(t, st.d || t)));
 
@@ -280,7 +300,7 @@ function Jendela({ video, besar, onBesar, onKecil, onTutup }) {
   useLayoutEffect(() => {
     // Tombol yang sedang fokus ikut hilang: fokus dipindah, supaya papan ketik tetap sampai ke pemutar
     const isi = refIsi.current;
-    if (bersih && isi.querySelector('.pemutar-kaki')?.contains(document.activeElement)) isi.focus({ preventScroll: true });
+    if (bersih && document.activeElement?.closest('.pemutar-atas, .pemutar-kaki') && isi.contains(document.activeElement)) isi.focus({ preventScroll: true });
   }, [bersih]);
 
   function gantiSubtitle() {
@@ -371,7 +391,11 @@ function Jendela({ video, besar, onBesar, onKecil, onTutup }) {
       >
         {besar && (
           <div className="pemutar-atas flex items-center gap-1 py-1 pl-4 pr-1.5">
-            <p className="mr-auto line-clamp-2 min-w-0 font-display text-sm font-bold leading-snug text-white sm:line-clamp-1">{judul}</p>
+            <div className="mr-auto min-w-0">
+              <p className={`font-display text-sm font-bold leading-snug text-white sm:line-clamp-1 ${pakaiDrive ? 'line-clamp-1' : 'line-clamp-2'}`}>{judul}</p>
+              {pakaiDrive && <p className="line-clamp-1 text-xs leading-snug text-korpri-200">Pemutar cadangan{driveDitolak !== null && ` (Google ${driveDitolak || 'tidak menjawab'})`}, tanpa gestur</p>}
+            </div>
+            {pakaiDrive && kunciDrive && <button type="button" onClick={ulangi} className={TOMBOL} aria-label="Coba pemutar utama lagi" title="Coba pemutar utama lagi"><Ikon n="ulang" /></button>}
             <button type="button" onClick={onKecil} className={TOMBOL} aria-label="Kecilkan video" title="Kecilkan"><Ikon n="kecilkan" /></button>
             <button type="button" onClick={onTutup} className={TOMBOL} aria-label="Tutup video" title="Tutup"><Ikon n="tutup" /></button>
           </div>
@@ -386,11 +410,12 @@ function Jendela({ video, besar, onBesar, onKecil, onTutup }) {
               {kilas.teks}
             </span>
           )}
-          {st.galat && <Galat video={video} besar={besar} pesan={st.galat} onUlang={() => setPercobaan((n) => n + 1)} />}
+          {st.galat && <Galat video={video} besar={besar} pesan={st.galat} onUlang={ulangi} />}
         </div>
         {diam > 0 && <div className="pemutar-lapis" aria-hidden="true" />}
         {besar ? (
-          pakaiDrive ? <KakiDrive url={video.url} /> : <KendaliBesar {...kendali} gantiSubtitle={gantiSubtitle} penuh={penuh} gantiPenuh={bisaPenuh ? gantiPenuh : null} />
+          // Pemutar Drive (iframe, cadangan) memakai tombolnya sendiri
+          !pakaiDrive && <KendaliBesar {...kendali} gantiSubtitle={gantiSubtitle} penuh={penuh} gantiPenuh={bisaPenuh ? gantiPenuh : null} />
         ) : (
           <KendaliKecil {...kendali} tanpaKendali={pakaiDrive} judul={judul} onBesar={onBesar} onTutup={onTutup} />
         )}
@@ -399,9 +424,9 @@ function Jendela({ video, besar, onBesar, onKecil, onTutup }) {
   );
 }
 
-/** Pesan di tempat video saat gagal diputar, dengan jalan ke sumber aslinya. */
+/** Pesan di tempat video saat gagal diputar, dengan jalan ke sumber aslinya (YouTube). */
 function Galat({ video, besar, pesan, onUlang }) {
-  const { sumber } = video.info;
+  const { jenis, sumber } = video.info;
   return (
     <div className="absolute inset-0 grid place-items-center overflow-y-auto bg-black p-3 text-center text-white" role="alert">
       {besar ? (
@@ -409,21 +434,12 @@ function Galat({ video, besar, pesan, onUlang }) {
           <p className="text-sm leading-snug">{pesan}</p>
           <div className="mt-3 flex flex-wrap justify-center gap-2">
             <button type="button" onClick={onUlang} className={`inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 font-display text-sm font-bold text-korpri-950 hover:bg-korpri-100 ${FOKUS}`}><Ikon n="ulang" className="h-4 w-4" /> Coba lagi</button>
-            {sumber && <a href={video.url} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 font-display text-sm font-bold text-white ring-1 ring-inset ring-white/40 hover:bg-white/15 ${FOKUS}`}>Buka di {sumber} <Ikon n="luar" className="h-4 w-4" /></a>}
+            {jenis === 'youtube' && <a href={video.url} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 font-display text-sm font-bold text-white ring-1 ring-inset ring-white/40 hover:bg-white/15 ${FOKUS}`}>Buka di {sumber} <Ikon n="luar" className="h-4 w-4" /></a>}
           </div>
         </div>
       ) : (
         <p className="text-xs leading-snug">Video tidak bisa diputar.</p>
       )}
-    </div>
-  );
-}
-
-/** Pemutar Drive (iframe, cadangan) memakai tombolnya sendiri: di sini cukup tautan ke videonya. */
-function KakiDrive({ url }) {
-  return (
-    <div className="pemutar-kaki flex items-center justify-end gap-3 px-4 py-1 text-xs text-korpri-100">
-      <a href={url} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center gap-1.5 rounded-full font-semibold text-white underline-offset-4 hover:underline ${FOKUS}`}>Buka di tab baru <Ikon n="luar" className="h-3.5 w-3.5" /></a>
     </div>
   );
 }
@@ -513,7 +529,7 @@ function KendaliBesar({ st, gantiPutar, ke, mesin, gantiSubtitle, penuh, gantiPe
           onChange={(e) => mesin.current.aturSuara(Number(e.target.value))}
           disabled={!st.siap}
           aria-label="Besar suara"
-          className="geser mr-2 hidden w-20 md:block"
+          className="geser mr-2 hidden w-20 md:pointer-fine:block"
           style={{ '--isi': `${(st.bisu ? 0 : st.suara) * 100}%`, '--muat': '0%' }}
         />
         {st.subtitle !== null && <button type="button" onClick={gantiSubtitle} disabled={!st.siap} className={TOMBOL} aria-label={st.subtitle ? 'Sembunyikan subtitle' : 'Tampilkan subtitle'} title={st.subtitle ? 'Sembunyikan subtitle (C)' : 'Tampilkan subtitle (C)'}><Ikon n={st.subtitle ? 'subtitle' : 'subtitleMati'} /></button>}

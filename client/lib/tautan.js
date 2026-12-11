@@ -10,9 +10,10 @@ function detikAwal(u) {
 
 /**
  * Kenali sumber tautan referensi agar tampilannya bisa memakai gaya sumbernya.
- * @returns {{jenis:'youtube'|'drive'|'lokal'|'lain', sumber:string, ket:string, aksi:string, kunci?:string, idVideo?:string, idFile?:string, mulai?:number, tipe?:string}}
+ * @returns {{jenis:'youtube'|'drive'|'lokal'|'lain', sumber:string, ket:string, aksi:string, kunci?:string, idVideo?:string, idFile?:string, idPdf?:string, mulai?:number, tipe?:string}}
  * `kunci` ada hanya bila tautannya video yang bisa diputar di dalam web (komponen/Pemutar.jsx): penanda
  * tetap video itu, dipakai juga untuk mengingat posisi terakhirnya (lib/pemutar.js).
+ * `idPdf` ada hanya bila tautannya PDF di Drive, yang dibaca di dalam web (komponen/PenampilPdf.jsx).
  * `video` dan `judul`: dari URL Drive tidak terlihat isinya, jadi video ditandai `video`, PDF dikenali
  * dari judulnya ("… (PDF)").
  * `tipe`: jenis berkas untuk ikonnya (IkonBerkas), hanya pada tautan yang bukan video.
@@ -45,7 +46,7 @@ export function infoTautan(alamat, { video = false, judul = '' } = {}) {
       return { jenis: 'drive', sumber: 'Google Drive', ket: 'Video', aksi: 'Putar video', idFile, kunci: `drive:${idFile}` };
     }
     const [, idFile] = p.match(/\/d\/([\w-]{20,})/) || [];
-    if (/\bPDF\b/i.test(judul)) return { jenis: 'drive', sumber: 'Google Drive', ket: 'PDF Google Drive', aksi: 'Buka PDF materi', tipe: 'pdf', idFile };
+    if (/\bPDF\b/i.test(judul)) return { jenis: 'drive', sumber: 'Google Drive', ket: 'PDF', aksi: 'Buka PDF materi', tipe: 'pdf', idFile, idPdf: idFile };
     const [ket, tipe] = /\/folders\//.test(p) ? ['Folder Google Drive', 'folder']
       : /^\/document\//.test(p) ? ['Google Dokumen', 'dokumen']
       : /^\/spreadsheets\//.test(p) ? ['Google Spreadsheet', 'spreadsheet']

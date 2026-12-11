@@ -9,6 +9,7 @@ import { CariDialog } from '../komponen/CariDialog.jsx';
 import { PengelolaGulir } from '../komponen/PengelolaGulir.jsx';
 import { SaranPasang } from '../komponen/SaranPasang.jsx';
 import { Pemutar } from '../komponen/Pemutar.jsx';
+import { PenampilPdf } from '../komponen/PenampilPdf.jsx';
 import { usePantauSesi } from '../lib/sesi.js';
 import { kirimTertunda } from '../lib/penyimpanan.js';
 import { kirimDibaca } from '../lib/dibaca.js';
@@ -72,6 +73,7 @@ export function Akar() {
       <CariDialog />
       {/* Di sini, bukan di tiap halaman, supaya video dan saran tetap ada saat pindah halaman */}
       <Pemutar />
+      <PenampilPdf />
       <SaranPasang />
     </>
   );

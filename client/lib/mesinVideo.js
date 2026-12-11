@@ -8,8 +8,14 @@
 /** Browser bisa menampilkan elemen apa pun selayar penuh (semua kecuali Safari iPhone). */
 export const BISA_PENUH = Boolean(document.fullscreenEnabled);
 
-/** <video> biasa: file video di proyek, dan video Drive lewat API key. */
-export function mesinBerkas(wadah, { src, judul, mulai = 0, otomatis = false }, lapor) {
+const JEDA_ULANG = 1500; // ms
+
+/**
+ * <video> biasa: file video di proyek, dan video Drive lewat API key.
+ * `ulang` = berapa kali dicoba lagi sendiri bila gagal sebelum sempat terbuka (Drive kadang menolak sesaat, dan
+ * koneksi HP sering tersendat). Tetap elemen yang sama, supaya izin memutar dari ketukan pengguna tidak hilang.
+ */
+export function mesinBerkas(wadah, { src, judul, mulai = 0, otomatis = false, ulang = 0 }, lapor) {
   const el = document.createElement('video');
   el.src = src;
   el.preload = 'metadata';
@@ -33,10 +39,23 @@ export function mesinBerkas(wadah, { src, judul, mulai = 0, otomatis = false }, 
   for (const e of ['durationchange', 'timeupdate', 'progress', 'play', 'playing', 'pause', 'waiting', 'seeking', 'seeked', 'ended', 'ratechange', 'volumechange', 'canplay']) el.addEventListener(e, kabar);
   el.addEventListener('loadedmetadata', () => {
     if (mulai > 0 && mulai < el.duration) el.currentTime = mulai;
+    sisa = 0;
     lapor({ siap: true });
     kabar();
   }, { once: true });
-  el.addEventListener('error', () => lapor({ galat: 'Video ini tidak bisa diputar. Filenya mungkin tidak ada, formatnya tidak didukung browser, atau koneksi terputus.', main: false, tunggu: false }));
+  let sisa = ulang;
+  let jam = 0;
+  el.addEventListener('error', () => {
+    if (sisa > 0) {
+      sisa--;
+      jam = setTimeout(() => {
+        el.src = src;
+        if (otomatis) putar();
+      }, JEDA_ULANG);
+      return;
+    }
+    lapor({ galat: 'Video ini tidak bisa diputar. Filenya mungkin tidak ada, formatnya tidak didukung browser, atau koneksi terputus.', main: false, tunggu: false });
+  });
   // Ditolak browser (autoplay) → tombol putar tetap tampil
   const putar = () => el.play().catch(() => {});
   wadah.append(el);
@@ -51,6 +70,7 @@ export function mesinBerkas(wadah, { src, judul, mulai = 0, otomatis = false }, 
     // iPhone: hanya <video> yang bisa selayar penuh, dengan pemutar bawaannya
     penuh: el.webkitEnterFullscreen ? () => el.webkitEnterFullscreen() : undefined,
     hancurkan() {
+      clearTimeout(jam);
       el.pause();
       el.removeAttribute('src');
       el.load(); // hentikan unduhan yang masih berjalan

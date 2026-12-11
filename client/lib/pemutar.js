@@ -12,12 +12,20 @@ const kabari = () => pendengar.forEach((f) => f());
 /**
  * Pasang video di pemutar. Video yang sama dibiarkan apa adanya (tidak mulai ulang).
  * @param {{url: string, judul?: string, video?: boolean}} r satu tautan referensi
- * @param {{otomatis?: boolean}} [o] langsung diputar (dibuka lewat ketukan, bukan halaman dimuat ulang)
+ * @param {{otomatis?: boolean, membuka?: boolean}} [o] otomatis: langsung diputar (dibuka lewat ketukan, bukan
+ *   halaman dimuat ulang); membuka: pemutar besarnya sedang dibuka, navigasinya menyusul (lihat sudahBesar)
  */
-export function pasangVideo(r, { otomatis = false } = {}) {
+export function pasangVideo(r, { otomatis = false, membuka = false } = {}) {
   const info = infoTautan(r.url, { video: r.video });
   if (!info.kunci || kini?.info.kunci === info.kunci) return;
-  kini = { url: r.url, judul: r.judul || info.ket, info, otomatis };
+  kini = { url: r.url, judul: r.judul || info.ket, info, otomatis, membuka };
+  kabari();
+}
+
+/** Navigasi pembuka pemutar besar sudah selesai (atau dibatalkan): selanjutnya ukurannya ikut riwayat saja. */
+export function sudahBesar() {
+  if (!kini?.membuka) return;
+  kini = { ...kini, membuka: false };
   kabari();
 }
 
@@ -33,7 +41,7 @@ function langgan(f) {
   return () => pendengar.delete(f);
 }
 
-/** Video yang sedang dibuka ({url, judul, info, otomatis}), atau null. */
+/** Video yang sedang dibuka ({url, judul, info, otomatis, membuka}), atau null. */
 export const useVideo = () => useSyncExternalStore(langgan, () => kini);
 
 // ---------- Posisi terakhir (localStorage, per perangkat) ----------

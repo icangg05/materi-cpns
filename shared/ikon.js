@@ -3,6 +3,8 @@
 export const PATH_IKON = {
   panahKanan: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
   panahKiri: '<path d="M19 12H5"/><path d="m11 6-6 6 6 6"/>',
+  kurang: '<path d="M5 12h14"/>',
+  tambah: '<path d="M12 5v14M5 12h14"/>',
   chevron: '<path d="m9 6 6 6-6 6"/>',
   chevronBawah: '<path d="m6 9 6 6 6-6"/>',
   tabel: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M9 4v16"/>',

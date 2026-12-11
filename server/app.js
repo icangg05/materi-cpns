@@ -28,11 +28,12 @@ app.use(
         styleSrc: ["'self'"],
         // Gambar mini video YouTube dan Drive
         imgSrc: ["'self'", 'data:', 'https://i.ytimg.com', 'https://lh3.googleusercontent.com'],
-        // Pemutar video: iframe YouTube dan Drive, <video> dari server ini atau Drive API
+        // Pemutar video: iframe YouTube dan Drive (juga cadangan penampil PDF), <video> dari server ini atau Drive API
         frameSrc: ['https://www.youtube-nocookie.com', 'https://www.youtube.com', 'https://drive.google.com'],
         mediaSrc: ["'self'", 'https://www.googleapis.com'],
         fontSrc: ["'self'"],
-        connectSrc: ["'self'"],
+        // Isi PDF dari Drive API (client/lib/drive.js)
+        connectSrc: ["'self'", 'https://www.googleapis.com'],
         manifestSrc: ["'self'"],
         formAction: ["'self'"],
         frameAncestors: ["'none'"],

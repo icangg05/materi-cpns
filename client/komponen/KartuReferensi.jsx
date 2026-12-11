@@ -3,10 +3,13 @@
 // - Video seperti daftar video YouTube: gambar mini 16:9 lebar, durasi di sudutnya, lalu ikon video,
 //   judul, dan keterangan. Diputar di dalam web (komponen/Pemutar.jsx).
 // - PDF, dokumen, dan tautan lain seperti kisi file Google Drive: ikon jenis berkas + nama di atas,
-//   pratinjau di bawahnya. Dibuka di tab baru.
+//   pratinjau di bawahnya. PDF dibaca di dalam web (komponen/PenampilPdf.jsx), dengan halaman terakhirnya di
+//   sudut pratinjau; yang lain dibuka di tab baru.
 import { useState } from 'react';
 import { Ikon, IkonBerkas } from './Ikon.jsx';
 import { IkonSumber, usePutarVideo } from './Pemutar.jsx';
+import { useBukaPdf } from './PenampilPdf.jsx';
+import { bacaHalaman } from '../lib/pdf.js';
 import { bacaPosisi, titikLanjut, useVideo } from '../lib/pemutar.js';
 import { umurTerbit } from '../lib/waktu.js';
 import { formatWaktu, waktuTerbaca } from '../../shared/latihan.js';
@@ -88,23 +91,42 @@ function KartuVideo({ r, bab, onRincian }) {
 }
 
 function KartuBerkas({ r, bab, onRincian }) {
-  const { jenis, sumber, tipe, ket } = r.info;
+  const { jenis, sumber, tipe, ket, idPdf } = r.info;
+  const bukaPdf = useBukaPdf(); // juga dirender ulang saat penampilnya ditutup: halaman terakhir dibaca ulang
+  const posisi = idPdf && bacaHalaman(idPdf);
   const ikon = (className) => (jenis === 'youtube' ? <IkonSumber jenis="youtube" className={className} /> : <IkonBerkas tipe={tipe} className={className} />);
   const nama = (r.judul || r.url).replace(/\s*\(PDF\)$/i, ''); // sudah terlihat dari ikonnya
   const kaki = [bab, jenis === 'lain' && sumber].filter(Boolean).join(' · ') || ket;
+  // Seluruh kartu membuka berkasnya: tautan atau tombol namanya dibentangkan
+  const gaya = `min-w-0 flex-1 before:absolute before:inset-0 before:rounded-xl focus:outline-hidden ${onRincian ? '' : 'py-2 pr-1'}`;
+  const teks = <span className="line-clamp-3 wrap-break-word text-[0.8125rem] font-semibold leading-tight sm:text-sm text-slate-900">{nama}</span>;
   return (
-    <div className="group relative flex h-full flex-col rounded-xl bg-korpri-50 p-2 transition-colors hover:bg-korpri-100 has-[a:focus-visible]:ring-4 has-[a:focus-visible]:ring-korpri-200">
+    <div className="group relative flex h-full flex-col rounded-xl bg-korpri-50 p-2 transition-colors hover:bg-korpri-100 has-[[data-buka]:focus-visible]:ring-4 has-[[data-buka]:focus-visible]:ring-korpri-200">
       {/* Nama berbaris berbeda dalam satu baris kisi: pratinjaunya tetap sejajar */}
       <div className="flex flex-1 items-center gap-1.5 pl-0.5 sm:gap-2 sm:pl-1">
         {ikon('h-5 w-5 shrink-0')}
-        <a href={r.url} target="_blank" rel="noopener noreferrer" title={nama} className={`min-w-0 flex-1 before:absolute before:inset-0 before:rounded-xl focus:outline-hidden ${onRincian ? '' : 'py-2 pr-1'}`}>
-          <span className="line-clamp-3 wrap-break-word text-[0.8125rem] font-semibold leading-tight sm:text-sm text-slate-900">{nama}</span>
-          <span className="sr-only"> (membuka tab baru)</span>
-        </a>
+        {idPdf ? (
+          <button type="button" data-buka="" onClick={() => bukaPdf(r)} aria-haspopup="dialog" title={nama} className={`${gaya} cursor-pointer text-left`}>
+            <span className="sr-only">Buka PDF: </span>
+            {teks}
+          </button>
+        ) : (
+          <a data-buka="" href={r.url} target="_blank" rel="noopener noreferrer" title={nama} className={gaya}>
+            {teks}
+            <span className="sr-only"> (membuka tab baru)</span>
+          </a>
+        )}
         {onRincian && <TombolRincian r={r} onRincian={onRincian} className="-mr-2 -ml-1 w-9!" />}
       </div>
-      <span className="relative mt-1 block aspect-video overflow-hidden rounded-lg bg-white">
+      {/* Klik menembus gambarnya, ke tombol nama yang dibentangkan di baliknya */}
+      <span className="pointer-events-none relative mt-1 block aspect-video overflow-hidden rounded-lg bg-white">
         <Gambar info={r.info} lebar={480} className="object-top" ganti={ikon('h-12 w-12')} />
+        {posisi?.h > 1 && (
+          <span className="absolute bottom-1.5 right-1.5 rounded-md bg-black/80 px-1.5 py-0.5 text-xs font-semibold leading-tight tabular-nums text-white">
+            <span aria-hidden="true">{posisi.h} / {posisi.n}</span>
+            <span className="sr-only">Terakhir di halaman {posisi.h} dari {posisi.n}</span>
+          </span>
+        )}
       </span>
       <p className="mt-2 truncate px-1 pb-0.5 text-xs text-slate-600">{kaki}</p>
     </div>

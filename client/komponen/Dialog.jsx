@@ -13,8 +13,9 @@ const alamat = (loc) => loc.pathname + loc.search + loc.hash;
 
 /**
  * Keadaan dialog `nama` dari riwayat.
- * @returns {{terbuka: boolean, buka: (ekstra?: object) => void, tutup: () => void, state: object|null, kunci: string|null}}
+ * @returns {{terbuka: boolean, buka: (ekstra?: object) => boolean, tutup: () => void, state: object|null, kunci: string|null}}
  *   `ekstra` ikut disimpan di state riwayat (mis. tab kisi-kisi yang dibuka); `kunci` berganti tiap kali dibuka.
+ *   `terbuka` baru berganti beberapa saat setelah buka() (navigasinya asinkron); hasil buka() = jadi dibuka.
  */
 export function useDialog(nama) {
   const location = useLocation();
@@ -22,9 +23,10 @@ export function useDialog(nama) {
   const terbuka = location.state?.dialog === nama;
 
   const buka = useCallback((ekstra = {}) => {
-    if (location.state?.dialog) return; // dialog lain masih terbuka
+    if (location.state?.dialog) return false; // dialog lain masih terbuka
     // State halaman (mis. tab halaman Referensi) ikut dibawa, supaya halaman di belakang dialog tidak berubah
     navigate(alamat(location), { state: { ...location.state, ...ekstra, dialog: nama } });
+    return true;
   }, [location, navigate, nama]);
 
   const tutup = useCallback(() => {

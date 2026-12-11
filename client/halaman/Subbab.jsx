@@ -3,7 +3,7 @@
 // dibaca di akhir rangkuman. Isinya dari loader (data.js → muatSubbab).
 import { useEffect, useMemo, useRef } from 'react';
 import { Link, useLoaderData, useParams } from 'react-router';
-import { Ikon, IkonYouTube, IkonDrive } from '../komponen/Ikon.jsx';
+import { Ikon, IkonBerkas, IkonYouTube, IkonDrive } from '../komponen/Ikon.jsx';
 import { Bloks } from '../komponen/Blok.jsx';
 import { Latihan } from '../komponen/Latihan.jsx';
 import { IsiHalaman } from '../komponen/IsiHalaman.jsx';
@@ -13,6 +13,7 @@ import { useBukaKisi } from '../komponen/KisiDialog.jsx';
 import { useSubtes, Ringkasan } from './Subtes.jsx';
 import { KartuReferensi, KISI_VIDEO, KISI_BERKAS } from '../komponen/KartuReferensi.jsx';
 import { usePutarVideo } from '../komponen/Pemutar.jsx';
+import { useBukaPdf } from '../komponen/PenampilPdf.jsx';
 import { SalinMateri } from '../komponen/SalinMateri.jsx';
 import { siapkanSubbab } from '../data.js';
 import { useJudul, SITUS } from '../lib/halaman.js';
@@ -28,19 +29,22 @@ const FOKUS = 'focus:outline-hidden focus-visible:ring-4';
 
 /**
  * Tombol referensi. Video diputar di dalam web (komponen/Pemutar.jsx): biru, cukup "Putar video" tanpa
- * menyebut Google Drive (diminta pengguna 2026-12-11), kecuali YouTube merah berlogo. Selain video: tautan
- * ke tab baru, file Google Drive putih berlogo.
+ * menyebut Google Drive (diminta pengguna 2026-12-11), kecuali YouTube merah berlogo. PDF di Drive dibaca di dalam
+ * web (komponen/PenampilPdf.jsx). Selain itu: tautan ke tab baru, file Google Drive putih berlogo.
  */
 function TombolSumber({ r }) {
-  const { jenis, aksi, kunci } = r.info;
+  const { jenis, aksi, kunci, idPdf } = r.info;
   const putar = usePutarVideo();
+  const bukaPdf = useBukaPdf();
   const dasar = `inline-flex min-h-[44px] items-center gap-2 rounded-full px-3.5 py-1 font-display text-sm font-bold transition ${FOKUS}`;
-  const tombol = (gaya, isi) => (kunci
-    ? <button type="button" onClick={() => putar(r)} aria-haspopup="dialog" className={`${dasar} ${gaya}`}>{isi}{aksi}</button>
+  const PUTIH = 'border border-[#c4c7c5] bg-white text-[#1f1f1f] hover:bg-[#f1f4f9] focus-visible:ring-[#d3e3fd] gelap:border-slate-300 gelap:text-slate-900 gelap:hover:bg-slate-100';
+  const tombol = (gaya, isi) => (kunci || idPdf
+    ? <button type="button" onClick={() => (idPdf ? bukaPdf(r) : putar(r))} aria-haspopup="dialog" className={`${dasar} ${gaya}`}>{isi}{aksi}</button>
     : <a href={r.url} target="_blank" rel="noopener noreferrer" className={`${dasar} ${gaya}`}>{isi}{aksi}{BARU}</a>);
   if (jenis === 'youtube') return tombol('bg-[#CC0000] text-white hover:bg-[#A80000] focus-visible:ring-red-200', <IkonYouTube className="h-4 w-[1.4rem] shrink-0" putih />);
   if (kunci) return tombol('bg-korpri-700 text-white hover:bg-korpri-800 focus-visible:ring-korpri-200', <Ikon n="putar" className="h-4 w-4 shrink-0" />);
-  if (jenis === 'drive') return tombol('border border-[#c4c7c5] bg-white text-[#1f1f1f] hover:bg-[#f1f4f9] focus-visible:ring-[#d3e3fd] gelap:border-slate-300 gelap:text-slate-900 gelap:hover:bg-slate-100', <IkonDrive className="h-4 w-[1.1rem] shrink-0" />);
+  if (idPdf) return tombol(PUTIH, <IkonBerkas tipe="pdf" className="h-5 w-5 shrink-0" />);
+  if (jenis === 'drive') return tombol(PUTIH, <IkonDrive className="h-4 w-[1.1rem] shrink-0" />);
   return tombol('bg-white text-korpri-800 ring-1 ring-korpri-300 hover:bg-korpri-50 focus-visible:ring-korpri-200', <Ikon n="luar" className="h-4 w-4 shrink-0" />);
 }
 

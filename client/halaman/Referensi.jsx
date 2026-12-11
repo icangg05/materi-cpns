@@ -128,7 +128,7 @@ export default function Referensi() {
       <header className="mb-6">
         <h1 className="text-2xl font-extrabold leading-tight tracking-tight text-korpri-900 focus:outline-hidden sm:text-4xl" tabIndex={-1}>Referensi {subtes.kode}</h1>
         <p className="mt-2 max-w-baca leading-relaxed text-slate-700">
-          Video diputar di sini; PDF dan tautan lain dibuka di tab baru.
+          Video dan PDF dibuka di sini; tautan lain di tab baru.
         </p>
       </header>
 
