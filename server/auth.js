@@ -8,9 +8,9 @@
 // Tiap permintaan dicek dengan sha256(token) === kunci, jadi mengganti kata sandi (npm run sandi)
 // otomatis mengeluarkan semua perangkat yang masih masuk dengan sandi lama.
 //
-// Satu akun hanya boleh masuk di satu perangkat: cookie juga membawa id sesi acak (sid) yang harus
-// sama dengan sesi aktif akun itu (server/sesi.js). Masuk di perangkat lain menimpa sesi aktif, jadi
-// perangkat sebelumnya keluar.
+// Satu akun hanya boleh masuk di satu perangkat (khusus icang dua, lihat DUA_PERANGKAT di
+// server/sesi.js): cookie juga membawa id sesi acak (sid) yang harus sama dengan sesi aktif akun itu.
+// Masuk di perangkat lain menimpa sesi aktif, jadi perangkat sebelumnya keluar.
 import crypto from 'node:crypto';
 import { promisify } from 'node:util';
 import { PROD, HTTPS } from './config.js';
@@ -91,8 +91,8 @@ export async function periksaSandi(nama, sandi) {
 }
 
 // ---------- Cookie sesi ----------
-/** Mulai sesi baru di perangkat ini (perangkat lain akun ini keluar) dan catat di riwayat masuk.
- *  `perangkat` = hasil kenali() dari server/perangkat.js. Isi cookie:
+/** Mulai sesi baru di perangkat ini (perangkat lain akun ini keluar, lihat server/sesi.js) dan catat di
+ *  riwayat masuk. `perangkat` = hasil kenali() dari server/perangkat.js + `alat` (alatDari). Isi cookie:
  *  "<id>.<kedaluwarsa ms>.<1 = Ingat saya | 0>.<sid>.<token>". */
 export async function mulaiSesi(id, token, ingat, perangkat = {}) {
   const durasi = ingat ? DURASI_INGAT_MS : DURASI_SESI_MS;
@@ -109,6 +109,17 @@ export async function mulaiSesi(id, token, ingat, perangkat = {}) {
       ...(ingat ? { maxAge: durasi } : {}),
     },
   };
+}
+
+// Id acak browser ini, dibuat saat pertama masuk dan tetap ada setelah keluar. Bukan bukti masuk: hanya
+// untuk mengenali masuk ulang di browser yang sama, supaya tidak dihitung sebagai perangkat baru.
+export const NAMA_KUKI_ALAT = HTTPS ? '__Host-alat' : 'alat';
+export const opsiKukiAlat = { httpOnly: true, secure: HTTPS, sameSite: 'lax', path: '/', maxAge: 365 * 24 * 60 * 60 * 1000 };
+
+/** Id browser yang mengirim permintaan ini (baru bila belum punya). */
+export function alatDari(req) {
+  const alat = bacaKuki(req.headers.cookie)[NAMA_KUKI_ALAT] || '';
+  return /^[\w-]{22}$/.test(alat) ? alat : sesi.sidBaru();
 }
 
 export const opsiHapusKuki = { httpOnly: true, secure: HTTPS, sameSite: 'lax', path: '/' };
@@ -189,7 +200,7 @@ export async function catatAkses(p, hal) {
   await sesi.catatAkses(p.id, p.sid, jalur, p.pantau?.id || '');
 }
 
-/** Keluar: sesi aktif akun ini dihapus bila memang milik perangkat ini. */
+/** Keluar: sesi perangkat ini dihapus bila memang masih berlaku. */
 export const akhiriSesi = (p) => sesi.akhiri(p.id, p.sid);
 
 /**

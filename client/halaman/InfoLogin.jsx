@@ -134,11 +134,11 @@ function AksesTerakhir({ akses, online, dipantau }) {
 }
 
 function PanelAkun({ a, no }) {
-  const kini = a.masuk.find((p) => p.status === 'aktif');
+  const kini = a.masuk.filter((p) => p.status === 'aktif'); // bisa dua (DUA_PERANGKAT di server/sesi.js)
   const terakhir = a.masuk[0];
   const idJudul = `akun-${no}`;
   const dialog = useDialog(`riwayat-${no}`);
-  const online = sedangBuka(kini?.akses);
+  const online = kini.some((p) => sedangBuka(p.akses));
   return (
     <section className="rounded-2xl border border-white/15 bg-korpri-950/60 shadow-[0_24px_48px_-24px_rgb(0_0_0/0.7)]" aria-labelledby={idJudul}>
       <div className="flex items-center gap-3.5 border-b border-white/10 px-4 py-4 sm:px-5">
@@ -147,10 +147,13 @@ function PanelAkun({ a, no }) {
           <h2 id={idJudul} className="text-xl font-extrabold leading-tight text-white">{a.nama}</h2>
           {a.aktif ? (
             <>
-              <p className="mt-1 flex items-center gap-2 text-sm font-bold text-green-200"><Titik kelas="bg-green-400" />Masih login</p>
-              <p className="mt-0.5 break-words text-sm text-korpri-100">
-                {kini ? <>di {kini.perangkat || 'perangkat tidak dikenal'} · sejak <Waktu ms={kini.t} format="jam" className="tabular-nums" /></> : 'Perangkatnya belum tercatat (login sebelum riwayat dicatat)'}
-              </p>
+              <p className="mt-1 flex items-center gap-2 text-sm font-bold text-green-200"><Titik kelas="bg-green-400" />Masih login{kini.length > 1 && ` di ${kini.length} perangkat`}</p>
+              {kini.map((p) => (
+                <p key={p.t} className="mt-0.5 break-words text-sm text-korpri-100">
+                  di {p.perangkat || 'perangkat tidak dikenal'} · sejak <Waktu ms={p.t} format="jam" className="tabular-nums" />
+                </p>
+              ))}
+              {!kini.length && <p className="mt-0.5 text-sm text-korpri-100">Perangkatnya belum tercatat (login sebelum riwayat dicatat)</p>}
             </>
           ) : (
             <>

@@ -2,7 +2,7 @@
 -- Tiap perintah diakhiri titik koma di akhir baris (dipisah oleh server/skema.js).
 
 -- Akun. Kata sandi tidak disimpan: hanya salt dan kunci = sha256(scrypt(sandi, salt)), lihat server/auth.js.
--- sid_aktif/sid_sampai = satu-satunya sesi yang berlaku (1 akun 1 perangkat).
+-- sid_aktif/sid_sampai = sesi terbaru, satu-satunya yang berlaku (1 akun 1 perangkat) kecuali sid_lain.
 -- dipantau_* = terakhir kali akun ini dilihat lewat mode pantau (siapa, kapan, halaman apa).
 create table if not exists pengguna (
   id text primary key,
@@ -17,6 +17,10 @@ create table if not exists pengguna (
   dipantau_hal text,
   dibuat timestamptz not null default now()
 );
+-- sid_lain/sid_lain_sampai = sesi di perangkat kedua, hanya untuk akun yang boleh dua perangkat
+-- (DUA_PERANGKAT di server/sesi.js); akun lain selalu null.
+alter table pengguna add column if not exists sid_lain text;
+alter table pengguna add column if not exists sid_lain_sampai timestamptz;
 
 -- Riwayat masuk: satu baris per login, beserta halaman terakhir yang dibuka sesi itu (akses_*).
 -- Status (aktif/keluar/digantikan/berakhir) dihitung saat dibaca, lihat server/sesi.js.
@@ -34,6 +38,10 @@ create table if not exists sesi_masuk (
   akses_hal text,
   akses_sebagai text
 );
+-- alat = id acak browser yang dipakai masuk (kuki "alat"); null = login sebelum 2026-12-11.
+-- diganti = kapan sesi ini dikeluarkan oleh login yang lebih baru.
+alter table sesi_masuk add column if not exists alat text;
+alter table sesi_masuk add column if not exists diganti timestamptz;
 create index if not exists sesi_masuk_pengguna on sesi_masuk (pengguna_id, masuk desc);
 
 -- Riwayat Mini Tryout: paling banyak 5 pengerjaan terakhir per latihan per akun.

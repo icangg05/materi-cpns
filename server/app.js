@@ -184,15 +184,17 @@ app.post('/masuk', asalSama, async (req, res) => {
   }
 
   auth.bersihkanGagal(req.ip);
+  const alat = auth.alatDari(req);
   let sesiBaru;
   try {
-    sesiBaru = await auth.mulaiSesi(hasil.id, hasil.token, ingat, kenali(req));
+    sesiBaru = await auth.mulaiSesi(hasil.id, hasil.token, ingat, { ...kenali(req), alat });
   } catch (err) {
     console.error('[masuk] Gagal menyimpan sesi:', err.message);
     return gangguan();
   }
   const { nilai, opsi } = sesiBaru;
   res.cookie(auth.NAMA_KUKI, nilai, opsi);
+  res.cookie(auth.NAMA_KUKI_ALAT, alat, auth.opsiKukiAlat);
   res.clearCookie(auth.NAMA_KUKI_PANTAU, auth.opsiKukiPantau);
   res.redirect(303, lanjut);
 });

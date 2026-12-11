@@ -76,7 +76,8 @@ const pemantau = opsi.includes('--pemantau') ? true : opsi.includes('--bukan-pem
 await sql`insert into pengguna (id, nama, salt, kunci, pemantau)
           values (${id}, ${nama}, ${salt}, ${kunci}, ${pemantau ?? false})
           on conflict (id) do update set salt = excluded.salt, kunci = excluded.kunci,
-            pemantau = coalesce(${pemantau}, pengguna.pemantau), sid_aktif = null, sid_sampai = null`;
+            pemantau = coalesce(${pemantau}, pengguna.pemantau), sid_aktif = null, sid_sampai = null,
+            sid_lain = null, sid_lain_sampai = null`;
 
 console.log(`Kata sandi "${id}" disimpan di database.${pemantau === true ? ' Akun ini pemantau.' : pemantau === false ? ' Akun ini bukan pemantau.' : ''}`);
 if (!opsi.includes('--tanya')) console.log(`Kata sandi: ${sandi}   (catat sekarang, tidak ditampilkan lagi)`);

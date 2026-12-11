@@ -1,4 +1,4 @@
-// Satu akun satu perangkat: bila akun ini masuk di perangkat lain, aplikasi yang masih terbuka di sini
+// Satu akun satu perangkat (icang dua, lihat server/sesi.js): bila akun ini masuk di perangkat lain, aplikasi yang masih terbuka di sini
 // pindah ke halaman masuk. Dicek saat tab dibuka lagi, saat kembali lewat tombol Kembali (bfcache),
 // dan tiap menit selama tab terlihat. Permintaan data yang ditolak (401) juga berakhir di sini.
 // Pengecekan yang sama membawa halaman yang sedang dibuka (?hal=), dicatat server sebagai akses
