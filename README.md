@@ -171,7 +171,7 @@ materi/
 ├── info-video.json      Durasi, kanal, dan tanggal terbit video referensi
 ├── twk.json, tiu.json, tkp.json   Materi per subtes: bab → subbab → konten + soal
 ├── latihan/             Latihan berwaktu: satu file per latihan, <subtes>-<nomor>.json
-├── gambar/              Gambar yang dipakai di materi (figural/: ilustrasi SVG dari scripts/gambar-figural.js, soal-*.svg jiplakan video/PDF dari scripts/jiplak-figural.py, jawab-*.svg gambar jawaban dari scripts/jawaban-figural.js)
+├── gambar/              Gambar yang dipakai di materi (figural/: ilustrasi SVG dari scripts/gambar-figural.js, soal-*.svg jiplakan video/PDF dari scripts/jiplak-figural.py, jawab-*.svg gambar jawaban dari scripts/jawaban-figural.js; kecukupan-data/: bagan SVG yang ditulis langsung)
 ├── video/               File video referensi (opsional, klip pendek; lihat Pemutar video)
 └── sumber/              File sumber asli (PDF), tidak ikut di-deploy
 ```
@@ -280,7 +280,7 @@ Membuat `DRIVE_API_KEY` (gratis, opsional):
 
 **Salin materi** (chip terakhir di bawah judul subbab, `client/komponen/SalinMateri.jsx`) menyalin isi subbab sebagai teks Markdown, untuk ditempel ke model AI saat ada yang kurang jelas (diminta pengguna 2026-12-09). Isinya sama dengan halaman: judul dan posisinya (mis. "TWK › Pancasila › Sila ke-1"), materi, Referensi Materi, lalu Latihan Soal beserta kunci (atau skor TKP) dan pembahasannya. Teks materi sudah memakai `**tebal**`/`*miring*`, jadi dipakai apa adanya; tabel menjadi tabel Markdown, callout menjadi kutipan berjudul, dan gambar ditulis sebagai `[Gambar: alt — caption]` karena gambarnya hanya bisa dibuka setelah masuk (`client/lib/markdown.js`). Tombol unduh di sebelahnya menyimpan isi yang sama sebagai file `<subtes>-<bab>-<subbab>.md`. Bila Clipboard API ditolak browser, salinan memakai cara lama (textarea tersembunyi). Label tombol berganti "Tersalin" selama 2,5 detik tanpa mengubah lebarnya, dan tombol ini tidak ikut dicetak.
 
-Latihan soal ditampilkan satu per satu dengan deret nomor soal dan tombol Sebelumnya/Berikutnya. Setelah kunci semua soal terlihat, muncul rekap sesi dengan tombol **Materi berikutnya: <judul>** yang menuju subbab berisi sesudahnya (ada latihannya atau tidak). Saat dicetak, semua soal tampil berurutan.
+Latihan soal ditampilkan satu per satu dengan deret nomor soal dan tombol Sebelumnya/Berikutnya. Tabel di dalam soal tetap berbentuk tabel di HP, sama seperti di Mini Tryout (`IsiSoal` di `client/komponen/Ujian.jsx`); hanya tabel materi yang berubah menjadi kartu per baris. Setelah kunci semua soal terlihat, muncul rekap sesi dengan tombol **Materi berikutnya: <judul>** yang menuju subbab berisi sesudahnya (ada latihannya atau tidak). Saat dicetak, semua soal tampil berurutan.
 
 Daftar bagian halaman subbab (judul materi, Referensi Materi, Latihan Soal) tidak ada di sidebar. Daftar itu dibuka lewat tombol **Isi halaman** yang mengambang di kanan bawah (`client/komponen/IsiHalaman.jsx`). Panel ini tidak memakai titik poin. Bagian materi diberi nomor 01, 02, dan seterusnya dalam kotak kecil: yang sudah dilewati berwarna biru muda, yang sedang dibaca biru penuh dan disorot. Di bawah judul panel ada keterangan "Sampai bagian N dari M" dan garis kemajuan baca. Referensi Materi dan Latihan Soal dipisah di bawahnya dengan ikon buku dan tanda tanya, dan Latihan Soal diberi lencana jumlah soal.
 

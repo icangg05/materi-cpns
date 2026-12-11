@@ -3,6 +3,954 @@
   "judul": "Rangkuman Materi TIU",
   "bab": [
     {
+      "id": "kecukupan-data",
+      "judul": "Kecukupan Data",
+      "deskripsi": "Menilai apakah informasi cukup untuk menjawab: arti opsi A–E, cara nakal tanpa menghitung, trik tiap model soal, dan 25 latihan soal (15 dari video kelas, 10 dari lembar Amazing TIU).",
+      "topik": "perbandingan-kuantitatif",
+      "subbab": [
+        {
+          "id": "konsep-arti-opsi",
+          "judul": "Konsep & Arti Opsi",
+          "subjudul": "Kapan data disebut cukup, dan arti opsi A sampai E",
+          "referensi": [
+            { "judul": "Video kelas TIU: Kecukupan Data Part 1 (Al Faiz)", "url": "https://drive.google.com/file/d/1Qnh0osWAOPWJckjzwwgNk4xHVzhw1tvz/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Soal kecukupan data **tidak meminta hasil hitungan**. Yang ditanya hanya satu: informasinya **cukup atau tidak** untuk menjawab?" },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Cukup = jawabannya pasti",
+              "content": [
+                { "type": "paragraph", "text": "**Cukup** kalau jawabannya hanya **satu**. **Tidak cukup** kalau masih ada dua kemungkinan atau lebih." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Dua Jenis Pertanyaan" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "“Berapa…?”", "text": "cukup kalau ketemu **satu angka**" },
+                { "label": "“Apakah…?”", "text": "cukup kalau **pasti ya** atau **pasti tidak**; kalau bisa ya bisa tidak, berarti tidak cukup" }
+              ]
+            },
+            { "type": "heading", "level": 3, "text": "Contoh “berapa”" },
+            { "type": "paragraph", "text": "Berapa jumlah kelereng di dalam kotak?" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "8 merah dan 4 biru", "text": "pasti 12 → **cukup**" },
+                { "label": "8 merah dan beberapa biru", "text": "jumlah yang biru tidak diketahui → **tidak cukup**" }
+              ]
+            },
+            { "type": "heading", "level": 3, "text": "Contoh “apakah”" },
+            { "type": "paragraph", "text": "n bilangan bulat di antara 3 dan 7, jadi n bisa **4, 5, atau 6**." },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Apakah n lebih dari 3", "text": "semuanya ya → **cukup**" },
+                { "label": "Apakah n lebih dari 10", "text": "semuanya tidak → **cukup**" },
+                { "label": "Apakah n genap", "text": "4 dan 6 ya, tetapi 5 tidak → **tidak cukup**" }
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "Jawaban “tidak” juga bisa cukup",
+              "content": [
+                { "type": "paragraph", "text": "Syarat lulus di atas 70, nilaimu 50. Apakah kamu lulus? **Pasti tidak.** Pertanyaannya terjawab, jadi datanya **cukup**." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Arti Opsi A–E" },
+            { "type": "paragraph", "text": "Susunannya sama di semua soal kelas ini, jadi cukup dihafal sekali." },
+            {
+              "type": "list",
+              "items": [
+                { "label": "A", "text": "hanya (1) yang cukup" },
+                { "label": "B", "text": "hanya (2) yang cukup" },
+                { "label": "C", "text": "sendiri-sendiri tidak cukup, **digabung cukup**" },
+                { "label": "D", "text": "(1) saja cukup, (2) saja juga cukup" },
+                { "label": "E", "text": "digabung pun **tetap tidak cukup**" }
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "Cara ingat: mengangkat meja",
+              "content": [
+                { "type": "paragraph", "text": "Kalau satu orang saja sudah kuat, tidak perlu berdua (**A, B, D**). Kalau **sendiri-sendiri tidak kuat**, baru diangkat berdua: kuat = **C**, tetap tidak kuat = **E**." }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tiu-kd-03",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Berapakah nilai y?" },
+                { "type": "paragraph", "text": "Diketahui y merupakan bilangan bulat positif kurang dari 5. Apakah informasi tersebut cukup untuk menentukan nilai y?" }
+              ],
+              "opsi": {
+                "A": "Cukup, karena nilai y dapat ditentukan secara pasti.",
+                "B": "Tidak cukup, karena terdapat beberapa kemungkinan nilai y."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Pertanyaan **“berapa”** butuh **satu angka**. Di sini y bisa 1, 2, 3, atau 4, jadi **tidak cukup**." },
+                { "type": "paragraph", "text": "Soal nomor 3 di video referensi, dibahas mulai menit 33.31." }
+              ]
+            },
+            {
+              "id": "tiu-kd-04",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Apakah A > B?" },
+                { "type": "paragraph", "text": "Diketahui A = 4 dan B = 7. Apakah informasi tersebut cukup untuk menjawab pertanyaan?" }
+              ],
+              "opsi": {
+                "A": "Cukup, karena dapat dipastikan bahwa A tidak lebih besar daripada B.",
+                "B": "Tidak cukup, karena informasi hanya dianggap cukup jika jawabannya “ya”."
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "Apakah 4 > 7? **Pasti tidak.** Jawaban “tidak” yang pasti tetap berarti **cukup**." },
+                { "type": "paragraph", "text": "Soal nomor 4 di video referensi, dibahas mulai menit 34.45." }
+              ]
+            },
+            {
+              "id": "tiu-kd-06",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Berapakah nilai x?" },
+                { "type": "paragraph", "text": "Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut." },
+                { "type": "paragraph", "text": "**(1)** x + 3 = 9\n**(2)** x merupakan bilangan genap positif." }
+              ],
+              "opsi": {
+                "A": "Pernyataan (1) saja cukup, tetapi pernyataan (2) saja tidak cukup.",
+                "B": "Pernyataan (2) saja cukup, tetapi pernyataan (1) saja tidak cukup.",
+                "C": "Kedua pernyataan bersama-sama cukup, tetapi masing-masing pernyataan saja tidak cukup.",
+                "D": "Pernyataan (1) saja cukup dan pernyataan (2) saja cukup.",
+                "E": "Kedua pernyataan tetap tidak cukup meskipun digunakan bersama-sama."
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kalau tinggal huruf yang ditanya, pasti bisa dicari." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "(1) saja", "text": "x + 3 = 9, tinggal x → **cukup**." },
+                    { "label": "(2) saja", "text": "x bisa 2, 4, 6, 8, dan seterusnya → **tidak cukup**." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 6 di video referensi, dibahas mulai menit 40.17." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "trik-menjawab",
+          "judul": "Trik Menjawab",
+          "subjudul": "Empat langkah, cara nakal tanpa menghitung, dan trik tiap model soal",
+          "referensi": [
+            { "judul": "Video kelas TIU: Kecukupan Data Part 1 (Al Faiz)", "url": "https://drive.google.com/file/d/1Qnh0osWAOPWJckjzwwgNk4xHVzhw1tvz/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Target: **di bawah 1 menit per soal**. Cukup pastikan jawabannya **bisa dicari**, lalu berhenti. Angkanya tidak perlu ketemu." },
+            { "type": "heading", "level": 2, "text": "Empat Langkah" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                { "label": "Lihat yang ditanya", "text": "tulis pendek saja, misalnya z = ? atau A > B?" },
+                { "label": "Uji (1) saja", "text": "anggap (2) tidak ada" },
+                { "label": "Uji (2) saja", "text": "anggap (1) tidak ada; yang boleh dibawa hanya informasi di soal" },
+                { "label": "Gabungkan kalau keduanya tidak cukup", "text": "kalau salah satu sudah cukup, **dilarang** menggabungkan" }
+              ]
+            },
+            { "type": "image", "src": "materi/gambar/kecukupan-data/bagan-cara-menjawab.svg", "width": 576, "height": 476, "alt": "Bagan cara menjawab. Uji (1) saja. Kalau cukup, uji (2) saja: cukup berarti D, tidak berarti A. Kalau (1) tidak cukup, uji (2) saja: cukup berarti B; tidak, gabungkan keduanya: cukup berarti C, tidak berarti E.", "caption": "Ikuti hasil ujinya, huruf opsinya langsung ketemu." },
+            { "type": "heading", "level": 2, "text": "Cara Nakal: Lihat Huruf yang Tersisa" },
+            { "type": "paragraph", "text": "Masukkan pernyataan ke persamaan di soal, lalu lihat huruf (variabel) apa yang **belum diketahui**." },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Tinggal huruf yang ditanya", "text": "pasti **cukup**, langsung berhenti" },
+                { "label": "Masih ada huruf lain", "text": "**tidak cukup**, jangan dihitung; kecuali punya dua persamaan (lihat di bawah)" }
+              ]
+            },
+            { "type": "paragraph", "text": "**Contoh.** xyz = 120, berapa nilai z? (1) x = 4, (2) y = 5." },
+            {
+              "type": "list",
+              "items": [
+                { "label": "(1) saja", "text": "4 · y · z = 120, masih ada y → **tidak cukup**" },
+                { "label": "(2) saja", "text": "x · 5 · z = 120, masih ada x → **tidak cukup**" },
+                { "label": "Digabung", "text": "4 · 5 · z = 120, tinggal z → **cukup**" }
+              ]
+            },
+            { "type": "paragraph", "text": "Jawabannya **C**. Nilai z tidak perlu dihitung." },
+            { "type": "heading", "level": 2, "text": "Trik Tiap Model Soal" },
+            { "type": "heading", "level": 3, "text": "Mencari satu huruf" },
+            { "type": "paragraph", "text": "**Tutup huruf yang ditanya. Sisanya itulah yang dibutuhkan**, dan boleh diketahui sekaligus." },
+            { "type": "paragraph", "text": "Misalnya x + y + z = 15, berapa z? Yang dibutuhkan **x + y**. Pernyataan *x + y = 10* langsung cukup, walau x dan y tidak diketahui satu per satu." },
+            { "type": "heading", "level": 3, "text": "Mencari nilai bentuk, misalnya 3x − 2y" },
+            { "type": "paragraph", "text": "Jangan mencari x dan y. **Kali, bagi, jumlahkan, atau kurangkan** pernyataannya sampai sama dengan yang ditanya." },
+            {
+              "type": "list",
+              "items": [
+                { "label": "6x − 4y = 28", "text": "dibagi 2 jadi 3x − 2y = 14 → **cukup**" },
+                { "label": "x + y = 5", "text": "dikali berapa pun tidak jadi 3x − 2y → **tidak cukup**" },
+                { "label": "x − y = 4 dan x + z = 6", "text": "dijumlahkan jadi 2x − y + z = 10 → **cukup** kalau itu yang ditanya" }
+              ]
+            },
+            { "type": "heading", "level": 3, "text": "Dua huruf, dua persamaan" },
+            { "type": "paragraph", "text": "Soal memberi satu persamaan, pernyataan memberi satu lagi. Bandingkan keduanya:" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Berbeda", "text": "x dan y pasti ketemu lewat eliminasi atau substitusi → **cukup**" },
+                { "label": "Hanya kelipatannya", "text": "*x + y = 5* dan *2x + 2y = 10* itu persamaan yang sama → **tidak cukup**" }
+              ]
+            },
+            { "type": "heading", "level": 3, "text": "Selisih, lalu “apakah A > B?”" },
+            { "type": "paragraph", "text": "“Selisihnya 10” punya **dua kemungkinan**: A − B = 10 (A lebih besar) atau B − A = 10 (B lebih besar). Cari pernyataan yang **memilih salah satunya**." },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Cukup", "text": "A = B + 10, B < A, atau A : B = 5 : 3" },
+                { "label": "Tidak cukup", "text": "A + B = 60, karena A dan B masih bisa bertukar" }
+              ]
+            },
+            { "type": "heading", "level": 3, "text": "Tabel harga dan jumlah terjual" },
+            { "type": "paragraph", "text": "Pendapatan = harga × jumlah. Kalau barangnya dua, yang dibutuhkan **jumlah masing-masing**." },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Total terjual saja", "text": "tidak cukup" },
+                { "label": "Perbandingan saja, misalnya 3 : 2 atau sama banyak", "text": "tidak cukup" },
+                { "label": "Total + perbandingan", "text": "**cukup** → C" },
+                { "label": "Total + “lebih banyak”", "text": "tetap **tidak cukup** → E" }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Jebakan" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Buru-buru memilih C", "text": "kalau (1) atau (2) sendiri sudah cukup, jawabannya A, B, atau D" },
+                { "label": "Isi (1) terbawa ke (2)", "text": "“harga naik Rp500” di (1) tidak berlaku di (2)" },
+                { "label": "Petunjuk yang longgar", "text": "“bilangan genap”, “prima kurang dari 10”, “kurang dari Rp10.000” hampir selalu **tidak cukup**" },
+                { "label": "Kuadrat", "text": "x² = 9 bisa 3 atau −3 → **tidak cukup**, kecuali x disebut positif" }
+              ]
+            }
+          ],
+          "soal": []
+        },
+        {
+          "id": "mencari-nilai",
+          "judul": "Mencari Nilai",
+          "subjudul": "Satu huruf, nilai bentuk, dan dua persamaan",
+          "referensi": [
+            { "judul": "Video kelas TIU: Kecukupan Data Part 1 (Al Faiz)", "url": "https://drive.google.com/file/d/1Qnh0osWAOPWJckjzwwgNk4xHVzhw1tvz/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            {
+              "type": "list",
+              "items": [
+                { "label": "Yang ditanya satu huruf", "text": "lihat huruf yang tersisa (soal 1, 2, dan 3)." },
+                { "label": "Soal punya persamaan lain", "text": "eliminasi atau substitusi (soal 4)." },
+                { "label": "Yang ditanya bentuk, tanpa persamaan lain", "text": "kali, bagi, atau jumlahkan (soal 5 dan 6)." }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tiu-kd-09",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Misalkan x, y, dan z menyatakan bilangan real yang memenuhi persamaan x + y + z = 10. Berapakah nilai z?" },
+                { "type": "paragraph", "text": "Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut." },
+                { "type": "paragraph", "text": "**(1)** x = y\n**(2)** x + y = 6" }
+              ],
+              "opsi": {
+                "A": "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.",
+                "B": "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.",
+                "C": "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
+                "D": "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.",
+                "E": "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** tutup z. Yang dibutuhkan **x + y**, tidak perlu x dan y satu per satu." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "(1) saja", "text": "jadi y + y + z = 10, masih ada y → **tidak cukup**." },
+                    { "label": "(2) saja", "text": "jadi 6 + z = 10, tinggal z → **cukup**." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 9 di video referensi, dibahas mulai menit 50.29." }
+              ]
+            },
+            {
+              "id": "tiu-kd-10",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Misalkan x, y, dan z menyatakan bilangan real yang memenuhi persamaan xyz = 256. Berapakah nilai z?" },
+                { "type": "paragraph", "text": "Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut." },
+                { "type": "paragraph", "text": "**(1)** x = y\n**(2)** y = 2z" }
+              ],
+              "opsi": {
+                "A": "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.",
+                "B": "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.",
+                "C": "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
+                "D": "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.",
+                "E": "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** ubah semua huruf menjadi **z**." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "(1) saja", "text": "jadi y · y · z = 256, masih ada y → **tidak cukup**." },
+                    { "label": "(2) saja", "text": "jadi x · 2z · z = 256, masih ada x → **tidak cukup**." },
+                    { "label": "Digabung", "text": "x = y = 2z, jadi 2z · 2z · z = 256. Tinggal z → **cukup**." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 10 di video referensi, dibahas mulai menit 55.02." }
+              ]
+            },
+            {
+              "id": "tiu-kd-11",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Berapakah 0,03 dari z?" },
+                { "type": "paragraph", "text": "Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut." },
+                { "type": "paragraph", "text": "**(1)** 0,0008 adalah 0,02 dari z.\n**(2)** 0,01 dari z adalah 0,0004." }
+              ],
+              "opsi": {
+                "A": "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.",
+                "B": "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.",
+                "C": "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
+                "D": "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.",
+                "E": "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** “0,03 dari z” artinya 0,03 × z. Jadi yang dibutuhkan hanya **z**." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "(1) saja", "text": "0,0008 = 0,02 × z, tinggal z → **cukup**." },
+                    { "label": "(2) saja", "text": "0,01 × z = 0,0004, tinggal z → **cukup**." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 11 di video referensi, dibahas mulai menit 01.01.18." }
+              ]
+            },
+            {
+              "id": "tiu-kd-12",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Variabel x dan y merupakan bilangan real yang memenuhi persamaan 5x − y = 13. Berapakah nilai x + y?" },
+                { "type": "paragraph", "text": "Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut." },
+                { "type": "paragraph", "text": "**(1)** 3x + y = 11\n**(2)** x = 2y − 1" }
+              ],
+              "opsi": {
+                "A": "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.",
+                "B": "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.",
+                "C": "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
+                "D": "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.",
+                "E": "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** soal sudah memberi satu persamaan. Cukup **satu lagi yang berbeda**, lalu x dan y pasti ketemu." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "(1) saja", "text": "berbeda dari 5x − y = 13, bisa dieliminasi → **cukup**." },
+                    { "label": "(2) saja", "text": "berbeda juga, bisa disubstitusi → **cukup**." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Dua-duanya menghasilkan x = 3 dan y = 2, tetapi di ujian tidak perlu dihitung." },
+                { "type": "paragraph", "text": "Soal nomor 12 di video referensi (model soal TIU SKD 2026), dibahas mulai menit 01.05.34." }
+              ]
+            },
+            {
+              "id": "tiu-kd-13",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Berapakah nilai dari 3x − 2y?" },
+                { "type": "paragraph", "text": "Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut." },
+                { "type": "paragraph", "text": "**(1)** 6x − 4y = 28\n**(2)** x + y = 5" }
+              ],
+              "opsi": {
+                "A": "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.",
+                "B": "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.",
+                "C": "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
+                "D": "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.",
+                "E": "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** tidak ada persamaan lain di soal, jadi coba **kali atau bagi** saja." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "(1) saja", "text": "dibagi 2 jadi 3x − 2y = 14 → **cukup**." },
+                    { "label": "(2) saja", "text": "dikali atau dibagi berapa pun tidak jadi 3x − 2y → **tidak cukup**." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 13 di video referensi (model soal TIU SKD 2026), dibahas mulai menit 01.24.26." }
+              ]
+            },
+            {
+              "id": "tiu-kd-14",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Diketahui tiga bilangan x, y, dan z. Berapakah nilai 2x − y + z?" },
+                { "type": "paragraph", "text": "Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut." },
+                { "type": "paragraph", "text": "**(1)** x − y = 4\n**(2)** x + z = 6" }
+              ],
+              "opsi": {
+                "A": "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.",
+                "B": "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.",
+                "C": "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
+                "D": "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.",
+                "E": "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** cari cara supaya kedua pernyataan **membentuk yang ditanya**." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "(1) saja", "text": "tidak ada z → **tidak cukup**." },
+                    { "label": "(2) saja", "text": "tidak ada y → **tidak cukup**." },
+                    { "label": "Digabung", "text": "(x − y) + (x + z) jadi 2x − y + z = 10 → **cukup**." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 14 di video referensi (model soal TIU SKD 2026), dibahas mulai menit 01.29.02." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pertanyaan-apakah",
+          "judul": "Pertanyaan “Apakah”",
+          "subjudul": "Membandingkan dua bilangan, termasuk soal selisih",
+          "referensi": [
+            { "judul": "Video kelas TIU: Kecukupan Data Part 1 (Al Faiz)", "url": "https://drive.google.com/file/d/1Qnh0osWAOPWJckjzwwgNk4xHVzhw1tvz/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Yang dicari **kepastian ya atau tidak**. Begitu soal menyebut **selisih** (soal 2 dan 3), ingat dua kemungkinannya: A lebih besar, atau B lebih besar." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-kd-16",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Diketahui dua bilangan positif A dan B. Apakah A > B?" },
+                { "type": "paragraph", "text": "Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut." },
+                { "type": "paragraph", "text": "**(1)** A = 8\n**(2)** B = 5" }
+              ],
+              "opsi": {
+                "A": "Pernyataan (1) saja cukup, tetapi pernyataan (2) saja tidak cukup.",
+                "B": "Pernyataan (2) saja cukup, tetapi pernyataan (1) saja tidak cukup.",
+                "C": "Kedua pernyataan bersama-sama cukup, tetapi masing-masing pernyataan saja tidak cukup.",
+                "D": "Pernyataan (1) saja cukup dan pernyataan (2) saja cukup.",
+                "E": "Kedua pernyataan tetap tidak cukup meskipun digunakan bersama-sama."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** untuk membandingkan, **dua-duanya** harus diketahui." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "(1) saja", "text": "B tidak diketahui → **tidak cukup**." },
+                    { "label": "(2) saja", "text": "A tidak diketahui → **tidak cukup**." },
+                    { "label": "Digabung", "text": "8 > 5, pasti ya → **cukup**." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 16 di video referensi, dibahas mulai menit 01.35.47." }
+              ]
+            },
+            {
+              "id": "tiu-kd-18",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Diketahui dua bilangan positif A dan B. Selisih kedua bilangan tersebut adalah 20. Apakah A > B?" },
+                { "type": "paragraph", "text": "Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut." },
+                { "type": "paragraph", "text": "**(1)** A = B + 20\n**(2)** A + B = 60" }
+              ],
+              "opsi": {
+                "A": "Pernyataan (1) saja cukup, tetapi pernyataan (2) saja tidak cukup.",
+                "B": "Pernyataan (2) saja cukup, tetapi pernyataan (1) saja tidak cukup.",
+                "C": "Kedua pernyataan bersama-sama cukup, tetapi masing-masing pernyataan saja tidak cukup.",
+                "D": "Pernyataan (1) saja cukup dan pernyataan (2) saja cukup.",
+                "E": "Kedua pernyataan tetap tidak cukup meskipun digunakan bersama-sama."
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** selisih 20 berarti A − B = 20 **atau** B − A = 20. Cari pernyataan yang memilih salah satunya." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "(1) saja", "text": "A = B + 20, jadi A pasti lebih besar → **cukup**." },
+                    { "label": "(2) saja", "text": "bisa A = 40 dan B = 20, bisa juga A = 20 dan B = 40 → **tidak cukup**." }
+                  ]
+                },
+                { "type": "paragraph", "text": "**Jebakan:** kalau hanya dicoba dengan A − B = 20, pernyataan (2) terlihat cukup. B − A = 20 juga harus dicoba." },
+                { "type": "paragraph", "text": "Soal nomor 18 di video referensi, dibahas mulai menit 01.43.13." }
+              ]
+            },
+            {
+              "id": "tiu-kd-19",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Diketahui dua bilangan positif A dan B. Selisih kedua bilangan tersebut adalah 180. Apakah A > B?" },
+                { "type": "paragraph", "text": "Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut." },
+                { "type": "paragraph", "text": "**(1)** A = B + 180\n**(2)** B < A" }
+              ],
+              "opsi": {
+                "A": "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.",
+                "B": "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.",
+                "C": "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
+                "D": "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.",
+                "E": "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** cari pernyataan yang memastikan **siapa yang lebih besar**." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "(1) saja", "text": "A = B + 180, jadi A pasti lebih besar → **cukup**." },
+                    { "label": "(2) saja", "text": "B < A sama artinya dengan A > B → **cukup**." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 19 di video referensi (model soal TIU SKD 2026), dibahas mulai menit 01.51.52." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "soal-tabel",
+          "judul": "Soal Tabel",
+          "subjudul": "Harga, jumlah terjual, dan total pendapatan",
+          "referensi": [
+            { "judul": "Video kelas TIU: Kecukupan Data Part 1 (Al Faiz)", "url": "https://drive.google.com/file/d/1Qnh0osWAOPWJckjzwwgNk4xHVzhw1tvz/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Ubah dulu tabelnya menjadi **pendapatan = harga × jumlah**, lalu lihat huruf apa yang dibutuhkan: satu barang butuh **n** saja (soal 1), dua barang butuh **a dan b** (soal 2 dan 3)." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-kd-20",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebuah toko menjual pensil dengan harga yang sama untuk setiap pensil. Perhatikan tabel berikut." },
+                {
+                  "type": "table",
+                  "columns": ["Barang", "Harga per buah", "Jumlah terjual"],
+                  "rows": [
+                    ["Pensil", "Rp2.000", "n"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Berapakah jumlah pensil yang terjual?" },
+                { "type": "paragraph", "text": "Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut." },
+                { "type": "paragraph", "text": "**(1)** Jika harga setiap pensil naik Rp500, total pendapatan dari penjualan pensil menjadi Rp12.500.\n**(2)** Total pendapatan dari penjualan pensil adalah Rp10.000." }
+              ],
+              "opsi": {
+                "A": "Pernyataan (1) saja cukup, tetapi pernyataan (2) saja tidak cukup.",
+                "B": "Pernyataan (2) saja cukup, tetapi pernyataan (1) saja tidak cukup.",
+                "C": "Kedua pernyataan bersama-sama cukup, tetapi masing-masing pernyataan saja tidak cukup.",
+                "D": "Pernyataan (1) saja cukup dan pernyataan (2) saja cukup.",
+                "E": "Kedua pernyataan tetap tidak cukup meskipun digunakan bersama-sama."
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** pendapatan = harga × n, jadi yang dicari tinggal **n**." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "(1) saja", "text": "harganya jadi 2.500, maka 2.500 × n = 12.500 → **cukup**." },
+                    { "label": "(2) saja", "text": "2.000 × n = 10.000 → **cukup**." }
+                  ]
+                },
+                { "type": "paragraph", "text": "**Jebakan:** kenaikan Rp500 hanya ada di (1). Di (2), harganya tetap Rp2.000." },
+                { "type": "paragraph", "text": "Soal nomor 20 di video referensi, dibahas mulai menit 01.54.28." }
+              ]
+            },
+            {
+              "id": "tiu-kd-24",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebuah toko hanya menjual dua jenis paket alat tulis, yaitu Paket X dan Paket Y, dengan rincian sebagai berikut." },
+                {
+                  "type": "table",
+                  "columns": ["Jenis paket", "Harga paket", "Jumlah terjual"],
+                  "rows": [
+                    ["Paket X", "Rp50.000", "a"],
+                    ["Paket Y", "Rp65.000", "b"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Berapakah total pendapatan toko dari penjualan kedua jenis paket tersebut?" },
+                { "type": "paragraph", "text": "Pilihlah informasi yang dapat digunakan untuk menjawab pertanyaan tersebut!" },
+                { "type": "paragraph", "text": "**(1)** Jumlah seluruh paket yang terjual adalah 295 paket.\n**(2)** Perbandingan jumlah Paket X dan Paket Y yang terjual adalah 3 : 2." }
+              ],
+              "opsi": {
+                "A": "Cukup (1)",
+                "B": "Cukup (2)",
+                "C": "Informasi (1) dan (2)",
+                "D": "Menggunakan (1) saja atau (2) saja",
+                "E": "Kedua informasi tidak cukup"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** pendapatan = 50.000a + 65.000b, jadi butuh **a dan b**. Total + perbandingan = **C**." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "(1) saja", "text": "a + b = 295, pasangannya masih banyak → **tidak cukup**." },
+                    { "label": "(2) saja", "text": "a : b = 3 : 2, bisa 3 dan 2, bisa 30 dan 20 → **tidak cukup**." },
+                    { "label": "Digabung", "text": "295 dibagi menurut 3 : 2, jadi a dan b pasti ketemu → **cukup**." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 24 di video referensi (model soal TIU SKD 2026), dibahas mulai menit 02.12.27." }
+              ]
+            },
+            {
+              "id": "tiu-kd-25",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Pada hari keberangkatan, sebuah layanan transportasi daerah menjual tiket kelas Eksekutif dan Bisnis. Rincian harga dan jumlah tiket terjual ditunjukkan pada tabel berikut." },
+                {
+                  "type": "table",
+                  "columns": ["Kelas tiket", "Harga tiket per orang", "Jumlah tiket terjual"],
+                  "rows": [
+                    ["Eksekutif", "Rp150.000", "a"],
+                    ["Bisnis", "Rp100.000", "b"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Berapakah total pendapatan dari penjualan tiket pada hari keberangkatan tersebut?" },
+                { "type": "paragraph", "text": "Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut." },
+                { "type": "paragraph", "text": "**(1)** Jumlah seluruh tiket kelas Eksekutif dan Bisnis yang terjual adalah 200 tiket.\n**(2)** Perbandingan jumlah tiket kelas Eksekutif dan Bisnis yang terjual adalah 3 : 2." }
+              ],
+              "opsi": {
+                "A": "Pernyataan (1) SAJA cukup, tetapi (2) SAJA tidak cukup.",
+                "B": "Pernyataan (2) SAJA cukup, tetapi (1) SAJA tidak cukup.",
+                "C": "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan.",
+                "D": "Pernyataan (1) SAJA cukup DAN pernyataan (2) SAJA cukup.",
+                "E": "Pernyataan (1) dan (2) TIDAK cukup."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** ceritanya beda, modelnya sama: total + perbandingan = **C**." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "(1) saja", "text": "a + b = 200, pasangannya masih banyak → **tidak cukup**." },
+                    { "label": "(2) saja", "text": "a : b = 3 : 2, jumlahnya belum pasti → **tidak cukup**." },
+                    { "label": "Digabung", "text": "200 dibagi menurut 3 : 2, jadi a dan b pasti ketemu → **cukup**." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 25 di video referensi (model soal TIU SKD 2026), dibahas mulai menit 02.13.31." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "amazing-tiu",
+          "judul": "Amazing TIU",
+          "subjudul": "10 soal campuran dari lembar tugas kelas untuk menguji diri",
+          "referensi": [
+            { "judul": "Video kelas TIU: Kecukupan Data Part 1 (Al Faiz)", "url": "https://drive.google.com/file/d/1Qnh0osWAOPWJckjzwwgNk4xHVzhw1tvz/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Campuran semua model. Coba **tanpa menghitung sampai selesai**, di bawah 1 menit per soal." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-kd-amazing-01",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Misalkan x, y, dan z menyatakan bilangan real yang memenuhi persamaan x + 2y + z = 8. Berapakah nilai x?" },
+                { "type": "paragraph", "text": "Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut." },
+                { "type": "paragraph", "text": "**(1)** x + y = 3\n**(2)** z = 2" }
+              ],
+              "opsi": {
+                "A": "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.",
+                "B": "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.",
+                "C": "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
+                "D": "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.",
+                "E": "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** hitung huruf yang belum diketahui. Dua huruf butuh **dua persamaan yang berbeda**." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "(1) saja", "text": "z belum diketahui → **tidak cukup**." },
+                    { "label": "(2) saja", "text": "jadi x + 2y = 6, masih ada y → **tidak cukup**." },
+                    { "label": "Digabung", "text": "x + y = 3 dan x + 2y = 6, dua persamaan berbeda → **cukup**." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 1 di lembar tugas *Amazing Kecukupan Data Part 1* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-kd-amazing-02",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Berapa nilai dari 2x + 2y?" },
+                { "type": "paragraph", "text": "Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut." },
+                { "type": "paragraph", "text": "**(1)** 4x + 4y = 32\n**(2)** x = 8 − y" }
+              ],
+              "opsi": {
+                "A": "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.",
+                "B": "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.",
+                "C": "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
+                "D": "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.",
+                "E": "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** jangan mencari x dan y. **Kali atau bagi** sampai jadi 2x + 2y." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "(1) saja", "text": "dibagi 2 jadi 2x + 2y = 16 → **cukup**." },
+                    { "label": "(2) saja", "text": "x + y = 8, dikali 2 jadi 2x + 2y = 16 → **cukup**." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 2 di lembar tugas *Amazing Kecukupan Data Part 1* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-kd-amazing-03",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Misalkan x, y, dan z menyatakan bilangan real yang memenuhi persamaan x + 2y + 4z = 10. Berapakah nilai x?" },
+                { "type": "paragraph", "text": "Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut." },
+                { "type": "paragraph", "text": "**(1)** z = 2\n**(2)** y + 2z = 3" }
+              ],
+              "opsi": {
+                "A": "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.",
+                "B": "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.",
+                "C": "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
+                "D": "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.",
+                "E": "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** tutup x. Yang dibutuhkan **2y + 4z**, yaitu 2 × (y + 2z)." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "(1) saja", "text": "jadi x + 2y = 2, masih ada y → **tidak cukup**." },
+                    { "label": "(2) saja", "text": "y + 2z dikali 2 jadi 2y + 4z = 6, tinggal x → **cukup**." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 3 di lembar tugas *Amazing Kecukupan Data Part 1* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-kd-amazing-04",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Diketahui y merupakan suatu bilangan bulat positif. Berapakah nilai y?" },
+                { "type": "paragraph", "text": "Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut." },
+                { "type": "paragraph", "text": "**(1)** 3y − 5 = 16\n**(2)** y adalah bilangan prima kurang dari 10." }
+              ],
+              "opsi": {
+                "A": "Pernyataan (1) SAJA cukup, pernyataan (2) SAJA tidak cukup.",
+                "B": "Pernyataan (2) SAJA cukup, pernyataan (1) SAJA tidak cukup.",
+                "C": "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
+                "D": "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.",
+                "E": "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** “berapa” butuh **satu angka**." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "(1) saja", "text": "3y − 5 = 16, tinggal y → **cukup**." },
+                    { "label": "(2) saja", "text": "y bisa 2, 3, 5, atau 7 → **tidak cukup**." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 4 di lembar tugas *Amazing Kecukupan Data Part 1* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-kd-amazing-05",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebuah toko menjual buku tulis seharga Rp6.000 per buah dan pensil seharga Rp4.000 per buah. Berapakah total pendapatan dari penjualan kedua jenis barang tersebut?" },
+                { "type": "paragraph", "text": "Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut." },
+                { "type": "paragraph", "text": "**(1)** Jumlah seluruh buku tulis dan pensil yang terjual adalah 20 buah.\n**(2)** Jumlah buku tulis yang terjual lebih banyak daripada jumlah pensil yang terjual." }
+              ],
+              "opsi": {
+                "A": "Pernyataan (1) saja cukup, tetapi pernyataan (2) saja tidak cukup.",
+                "B": "Pernyataan (2) saja cukup, tetapi pernyataan (1) saja tidak cukup.",
+                "C": "Kedua pernyataan bersama-sama cukup, tetapi masing-masing pernyataan saja tidak cukup.",
+                "D": "Pernyataan (1) saja cukup dan pernyataan (2) saja cukup.",
+                "E": "Kedua pernyataan tetap tidak cukup meskipun digunakan bersama-sama."
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** dua barang, jadi butuh jumlah masing-masing. Kata **“lebih banyak”** tidak sama dengan perbandingan." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "(1) saja", "text": "hanya tahu totalnya → **tidak cukup**." },
+                    { "label": "(2) saja", "text": "tidak tahu berapa lebihnya → **tidak cukup**." },
+                    { "label": "Digabung", "text": "masih bisa 19 dan 1, 18 dan 2, 17 dan 3, dan seterusnya → **tetap tidak cukup**." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 5 di lembar tugas *Amazing Kecukupan Data Part 1* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-kd-amazing-06",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Jika 3a + 2b = 21, berapa nilai b?" },
+                { "type": "paragraph", "text": "Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut." },
+                { "type": "paragraph", "text": "**(1)** b merupakan bilangan bulat positif.\n**(2)** 3a = 5b" }
+              ],
+              "opsi": {
+                "A": "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.",
+                "B": "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.",
+                "C": "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
+                "D": "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.",
+                "E": "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** bagian **3a** di soal bisa langsung diganti." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "(1) saja", "text": "b bisa 1, 2, 3, dan seterusnya → **tidak cukup**." },
+                    { "label": "(2) saja", "text": "3a diganti 5b, jadi 5b + 2b = 21. Tinggal b → **cukup**." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 6 di lembar tugas *Amazing Kecukupan Data Part 1* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-kd-amazing-07",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Berapakah harga satu buku tulis?" },
+                { "type": "paragraph", "text": "Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut." },
+                { "type": "paragraph", "text": "**(1)** Harga satu buku tulis kurang dari Rp10.000.\n**(2)** Harga total dua buku tulis adalah Rp12.000, dengan harga setiap buku sama." }
+              ],
+              "opsi": {
+                "A": "Pernyataan (1) saja cukup, tetapi pernyataan (2) saja tidak cukup.",
+                "B": "Pernyataan (2) saja cukup, tetapi pernyataan (1) saja tidak cukup.",
+                "C": "Kedua pernyataan bersama-sama cukup, tetapi masing-masing pernyataan saja tidak cukup.",
+                "D": "Pernyataan (1) saja cukup dan pernyataan (2) saja cukup.",
+                "E": "Kedua pernyataan tetap tidak cukup meskipun digunakan bersama-sama."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** “kurang dari” itu petunjuk longgar, hampir selalu tidak cukup." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "(1) saja", "text": "bisa Rp9.000, Rp8.000, Rp7.000, dan seterusnya → **tidak cukup**." },
+                    { "label": "(2) saja", "text": "Rp12.000 dibagi 2 → **cukup**." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 7 di lembar tugas *Amazing Kecukupan Data Part 1* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-kd-amazing-08",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebuah kantin sekolah menjual dua jenis paket makan siang dengan rincian sebagai berikut." },
+                {
+                  "type": "table",
+                  "columns": ["Jenis paket", "Harga per paket", "Jumlah terjual"],
+                  "rows": [
+                    ["Paket Hemat", "Rp3.000", "p"],
+                    ["Paket Spesial", "Rp6.000", "q"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Berapakah total pendapatan kantin dari penjualan kedua jenis paket tersebut?" },
+                { "type": "paragraph", "text": "Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut." },
+                { "type": "paragraph", "text": "**(1)** Jumlah seluruh paket makan siang yang terjual adalah 12 paket.\n**(2)** Banyak Paket Hemat yang terjual sama dengan banyak Paket Spesial yang terjual." }
+              ],
+              "opsi": {
+                "A": "Pernyataan (1) saja cukup, tetapi pernyataan (2) saja tidak cukup.",
+                "B": "Pernyataan (2) saja cukup, tetapi pernyataan (1) saja tidak cukup.",
+                "C": "Kedua pernyataan bersama-sama cukup, tetapi masing-masing pernyataan saja tidak cukup.",
+                "D": "Pernyataan (1) saja cukup dan pernyataan (2) saja cukup.",
+                "E": "Kedua pernyataan tetap tidak cukup meskipun digunakan bersama-sama."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** butuh **p dan q**. “Sama banyak” itu perbandingan 1 : 1, jadi total + perbandingan = **C**." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "(1) saja", "text": "p + q = 12, pasangannya masih banyak → **tidak cukup**." },
+                    { "label": "(2) saja", "text": "p = q, jumlahnya belum pasti → **tidak cukup**." },
+                    { "label": "Digabung", "text": "p + p = 12, jadi p dan q pasti ketemu → **cukup**." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 8 di lembar tugas *Amazing Kecukupan Data Part 1* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-kd-amazing-09",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebuah kedai minuman menjual dua jenis minuman dengan rincian sebagai berikut." },
+                {
+                  "type": "table",
+                  "columns": ["Jenis minuman", "Harga per gelas", "Jumlah terjual"],
+                  "rows": [
+                    ["Minuman M", "Rp7.000", "m"],
+                    ["Minuman N", "Rp4.000", "n"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Berapakah total pendapatan kedai dari penjualan kedua jenis minuman tersebut?" },
+                { "type": "paragraph", "text": "Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut." },
+                { "type": "paragraph", "text": "**(1)** Jumlah seluruh minuman yang terjual adalah 40 gelas.\n**(2)** Perbandingan banyak Minuman M dan Minuman N yang terjual adalah 3 : 5." }
+              ],
+              "opsi": {
+                "A": "Pernyataan (1) saja cukup, tetapi pernyataan (2) saja tidak cukup.",
+                "B": "Pernyataan (2) saja cukup, tetapi pernyataan (1) saja tidak cukup.",
+                "C": "Kedua pernyataan bersama-sama cukup, tetapi masing-masing pernyataan saja tidak cukup.",
+                "D": "Pernyataan (1) saja cukup dan pernyataan (2) saja cukup.",
+                "E": "Kedua pernyataan tetap tidak cukup meskipun digunakan bersama-sama."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** butuh **m dan n**. Total + perbandingan = **C**." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "(1) saja", "text": "m + n = 40, pasangannya masih banyak → **tidak cukup**." },
+                    { "label": "(2) saja", "text": "m : n = 3 : 5, jumlahnya belum pasti → **tidak cukup**." },
+                    { "label": "Digabung", "text": "40 dibagi menurut 3 : 5, jadi m dan n pasti ketemu → **cukup**." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 9 di lembar tugas *Amazing Kecukupan Data Part 1* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-kd-amazing-10",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Diketahui P dan Q adalah dua bilangan positif dengan selisih kedua bilangan tersebut sama dengan 120. Apakah P > Q?" },
+                { "type": "paragraph", "text": "Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut." },
+                { "type": "paragraph", "text": "**(1)** P : Q = 5 : 3\n**(2)** P + Q = 480" }
+              ],
+              "opsi": {
+                "A": "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.",
+                "B": "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.",
+                "C": "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
+                "D": "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.",
+                "E": "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** selisih 120 berarti P − Q = 120 **atau** Q − P = 120. Cari yang memilih salah satunya." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "(1) saja", "text": "5 lebih besar dari 3, jadi P pasti lebih besar → **cukup**." },
+                    { "label": "(2) saja", "text": "bisa P = 300 dan Q = 180, bisa juga sebaliknya → **tidak cukup**." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 10 di lembar tugas *Amazing Kecukupan Data Part 1* (Al Faiz)." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "analogi-gambar",
       "judul": "Analogi Gambar",
       "deskripsi": "Mencari hubungan dua gambar lalu menerapkannya ke pasangan lain: rotasi, pencerminan, perubahan warna, pertukaran posisi, dan perubahan bentuk, beserta latihan soalnya.",
