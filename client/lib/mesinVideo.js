@@ -1,8 +1,9 @@
 // Mesin pemutar video: satu bentuk kendali untuk beberapa sumber, dipakai komponen/Pemutar.jsx.
 // Tiap mesin menaruh elemennya sendiri di `wadah` (div kosong yang tidak diisi React), mengabarkan
-// keadaannya lewat lapor({siap, main, tunggu, selesai, t, d, muat, laju, bisu, suara, galat}) (hanya yang
-// berubah pun boleh; t, d, dan muat dalam detik), dan mengembalikan kendali:
-//   putar() · jeda() · ke(detik) · aturLaju(x) · aturSuara(0–1) · bisukan(ya) · penuh?() · hancurkan()
+// keadaannya lewat lapor({siap, main, tunggu, selesai, t, d, muat, laju, bisu, suara, subtitle, galat})
+// (hanya yang berubah pun boleh; t, d, dan muat dalam detik; subtitle null = videonya tidak punya), dan
+// mengembalikan kendali:
+//   putar() · jeda() · ke(detik) · aturLaju(x) · aturSuara(0–1) · bisukan(ya) · aturSubtitle?(ya) · penuh?() · hancurkan()
 
 /** Browser bisa menampilkan elemen apa pun selayar penuh (semua kecuali Safari iPhone). */
 export const BISA_PENUH = Boolean(document.fullscreenEnabled);
@@ -96,12 +97,26 @@ const GALAT_YOUTUBE = {
   150: 'Pemilik video ini hanya mengizinkan pemutaran di YouTube.',
 };
 
-export function mesinYouTube(wadah, { id, judul, mulai = 0, otomatis = false }, lapor) {
+export function mesinYouTube(wadah, { id, judul, mulai = 0, otomatis = false, subtitle = false }, lapor) {
   let p = null; // YT.Player, setelah siap
   let mati = false;
   let detak = 0;
   // Setelah melompat, YouTube masih melaporkan posisi lama sebentar: jangan sampai garis waktu mundur lagi
   let tahan = { t: 0, sampai: 0 };
+  let teks = subtitle; // subtitle yang diminta pengguna
+  let pernahMain = false;
+
+  /**
+   * Tampilkan/sembunyikan subtitle, bila videonya punya (modul 'captions' ada). YouTube menampilkannya
+   * sendiri, jadi dipanggil juga saat modulnya dimuat dan saat video mulai. Trek kosong = tanpa subtitle;
+   * unloadModule('captions') tidak dipakai karena dibatalkan YouTube begitu video mulai.
+   */
+  function pasangSubtitle(pemutar) {
+    if (mati || !pemutar.getOptions?.()?.includes('captions')) return;
+    const bahasa = pemutar.getOption('captions', 'track')?.languageCode || 'id';
+    pemutar.setOption('captions', 'track', teks ? { languageCode: bahasa } : {});
+    lapor({ subtitle: teks });
+  }
 
   const kabar = () => {
     if (!p) return;
@@ -152,7 +167,14 @@ export function mesinYouTube(wadah, { id, judul, mulai = 0, otomatis = false }, 
           kabar();
           detak = setInterval(kabar, 250);
         },
-        onStateChange: kabar,
+        onStateChange(e) {
+          kabar();
+          if (e.data === 1 && !pernahMain) {
+            pernahMain = true;
+            pasangSubtitle(pemutar);
+          }
+        },
+        onApiChange: () => pasangSubtitle(pemutar),
         onError: (e) => lapor({ galat: GALAT_YOUTUBE[e.data] || 'Video YouTube ini tidak bisa diputar di sini.', main: false, tunggu: false }),
       },
     });
@@ -176,6 +198,10 @@ export function mesinYouTube(wadah, { id, judul, mulai = 0, otomatis = false }, 
       if (ya) p?.mute();
       else p?.unMute();
       lapor({ bisu: ya });
+    },
+    aturSubtitle(ya) {
+      teks = ya;
+      if (p) pasangSubtitle(p);
     },
     hancurkan() {
       mati = true;

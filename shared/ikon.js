@@ -41,6 +41,8 @@ export const PATH_IKON = {
   maju10: '<path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/><path d="m8.4 10.9 1.5-1V15" stroke-width="1.6"/><rect x="12.4" y="9.9" width="3.4" height="5.1" rx="1.7" stroke-width="1.6"/>',
   suara: '<path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="M15 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18 6.5a8 8 0 0 1 0 11"/>',
   bisu: '<path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="m15.5 9.5 5 5"/><path d="m20.5 9.5-5 5"/>',
+  subtitle: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 11.5h3"/><path d="M13 11.5h4"/><path d="M7 15h6"/><path d="M16 15h1"/>',
+  subtitleMati: '<path d="M8 5h11a2 2 0 0 1 2 2v10a2 2 0 0 1-.4 1.2"/><path d="M17 19H5a2 2 0 0 1-2-2V7a2 2 0 0 1 1-1.7"/><path d="M7 11.5h2.5"/><path d="M15 11.5h2"/><path d="M7 15h5"/><path d="m3 3 18 18"/>',
   layarPenuh: '<path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/>',
   layarBiasa: '<path d="M9 4v5H4"/><path d="M15 4v5h5"/><path d="M9 20v-5H4"/><path d="M15 20v-5h5"/>',
   kecilkan: '<rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="11.5" width="6" height="4.5" rx="0.5" fill="currentColor"/>',

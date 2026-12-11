@@ -1,4 +1,5 @@
-// Keadaan pemutar video (komponen/Pemutar.jsx): video yang sedang dibuka, dan posisi terakhir tiap video.
+// Keadaan pemutar video (komponen/Pemutar.jsx): video yang sedang dibuka, posisi terakhir tiap video, dan
+// pilihan subtitle.
 // Keadaannya di luar React supaya kartu referensi di halaman mana pun bisa membuka video di pemutar yang
 // dipasang sekali di Akar, dan video tetap jalan saat pindah halaman.
 import { useSyncExternalStore } from 'react';
@@ -66,5 +67,25 @@ export function tulisPosisi(kunci, t, d) {
     localStorage.setItem(KUNCI, JSON.stringify(Object.fromEntries(terbaru)));
   } catch {
     // Penyimpanan penuh atau diblokir: video berikutnya mulai dari awal
+  }
+}
+
+// ---------- Subtitle (localStorage, per perangkat) ----------
+const KUNCI_SUBTITLE = 'cpns2026.subtitle'; // '1' = tampil; belum dipilih = disembunyikan
+
+/** Subtitle ditampilkan? Pilihan terakhir di perangkat ini, berlaku untuk semua video. */
+export function bacaSubtitle() {
+  try {
+    return localStorage.getItem(KUNCI_SUBTITLE) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function tulisSubtitle(ya) {
+  try {
+    localStorage.setItem(KUNCI_SUBTITLE, ya ? '1' : '0');
+  } catch {
+    // Penyimpanan penuh atau diblokir: pilihannya hanya berlaku untuk video ini
   }
 }

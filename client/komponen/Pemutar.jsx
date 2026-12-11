@@ -12,13 +12,13 @@ import { Ikon, IkonDrive, IkonYouTube } from './Ikon.jsx';
 import { useDialog } from './Dialog.jsx';
 import { useAwal } from '../data.js';
 import { usePantau } from '../lib/pantau.js';
-import { pasangVideo, tutupVideo, useVideo, titikLanjut, tulisPosisi } from '../lib/pemutar.js';
+import { pasangVideo, tutupVideo, useVideo, titikLanjut, tulisPosisi, bacaSubtitle, tulisSubtitle } from '../lib/pemutar.js';
 import { mesinBerkas, mesinDrive, mesinYouTube, BISA_PENUH } from '../lib/mesinVideo.js';
 import { formatWaktu, waktuTerbaca } from '../../shared/latihan.js';
 
 const LOMPAT = 10;
 const LAJU = [0.75, 1, 1.25, 1.5, 1.75, 2];
-const AWAL = { siap: false, main: false, tunggu: false, selesai: false, t: 0, d: 0, muat: 0, laju: 1, bisu: false, suara: 1, galat: '' };
+const AWAL = { siap: false, main: false, tunggu: false, selesai: false, t: 0, d: 0, muat: 0, laju: 1, bisu: false, suara: 1, subtitle: null, galat: '' };
 
 const FOKUS = 'focus:outline-hidden focus-visible:ring-2 focus-visible:ring-emas-300';
 const TOMBOL = `grid h-11 w-11 shrink-0 place-items-center rounded-full text-white transition-colors hover:bg-white/15 active:bg-white/25 disabled:pointer-events-none disabled:opacity-40 ${FOKUS}`;
@@ -99,7 +99,7 @@ function Jendela({ video, besar, onBesar, onKecil, onTutup }) {
       if (x.galat && info.jenis === 'drive' && !pernahSiap) setDriveDitolak(true);
       else setSt((s) => ({ ...s, ...x }));
     };
-    const opsi = { judul, mulai: titikLanjut(info.kunci) || info.mulai || 0, otomatis: video.otomatis || percobaan > 0 };
+    const opsi = { judul, mulai: titikLanjut(info.kunci) || info.mulai || 0, otomatis: video.otomatis || percobaan > 0, subtitle: bacaSubtitle() };
     setSt(AWAL);
     const m = info.jenis === 'youtube' ? mesinYouTube(wadah, { id: info.idVideo, ...opsi }, lapor)
       : pakaiDrive ? mesinDrive(wadah, { id: info.idFile, judul })
@@ -163,6 +163,10 @@ function Jendela({ video, besar, onBesar, onKecil, onTutup }) {
 
   const gantiPutar = () => (st.main ? mesin.current.jeda() : mesin.current.putar());
   const ke = (t) => mesin.current.ke(Math.max(0, Math.min(t, st.d || t)));
+  function gantiSubtitle() {
+    tulisSubtitle(!st.subtitle);
+    mesin.current.aturSubtitle(!st.subtitle);
+  }
 
   function saatTombol(e) {
     const el = e.target;
@@ -172,6 +176,7 @@ function Jendela({ video, besar, onBesar, onKecil, onTutup }) {
     else if (k === 'arrowright') ke(st.t + LOMPAT);
     else if (k === 'k' || (k === ' ' && !el.closest('button, a'))) gantiPutar();
     else if (k === 'm') mesin.current.bisukan(!st.bisu);
+    else if (k === 'c' && st.subtitle !== null) gantiSubtitle();
     else if (k === 'f' && besar && bisaPenuh) gantiPenuh();
     else return;
     e.preventDefault();
@@ -212,7 +217,7 @@ function Jendela({ video, besar, onBesar, onKecil, onTutup }) {
           {st.galat && <Galat video={video} besar={besar} pesan={st.galat} onUlang={() => setPercobaan((n) => n + 1)} />}
         </div>
         {besar ? (
-          pakaiDrive ? <KakiDrive url={video.url} /> : <KendaliBesar {...kendali} penuh={penuh} gantiPenuh={bisaPenuh ? gantiPenuh : null} />
+          pakaiDrive ? <KakiDrive url={video.url} /> : <KendaliBesar {...kendali} gantiSubtitle={gantiSubtitle} penuh={penuh} gantiPenuh={bisaPenuh ? gantiPenuh : null} />
         ) : (
           <KendaliKecil {...kendali} tanpaKendali={pakaiDrive} judul={judul} onBesar={onBesar} onTutup={onTutup} />
         )}
@@ -300,7 +305,7 @@ function GarisWaktu({ st, ke }) {
   );
 }
 
-function KendaliBesar({ st, gantiPutar, ke, mesin, penuh, gantiPenuh }) {
+function KendaliBesar({ st, gantiPutar, ke, mesin, gantiSubtitle, penuh, gantiPenuh }) {
   return (
     <div className="pemutar-kaki pemutar-kendali" role="group" aria-label="Kendali video">
       <div className="flex items-center">
@@ -335,6 +340,7 @@ function KendaliBesar({ st, gantiPutar, ke, mesin, penuh, gantiPenuh }) {
           className="geser mr-2 hidden w-20 md:block"
           style={{ '--isi': `${(st.bisu ? 0 : st.suara) * 100}%`, '--muat': '0%' }}
         />
+        {st.subtitle !== null && <button type="button" onClick={gantiSubtitle} disabled={!st.siap} className={TOMBOL} aria-label={st.subtitle ? 'Sembunyikan subtitle' : 'Tampilkan subtitle'} title={st.subtitle ? 'Sembunyikan subtitle (C)' : 'Tampilkan subtitle (C)'}><Ikon n={st.subtitle ? 'subtitle' : 'subtitleMati'} /></button>}
         {gantiPenuh && <button type="button" onClick={gantiPenuh} className={TOMBOL} aria-label={penuh ? 'Keluar dari layar penuh' : 'Layar penuh'} title={penuh ? 'Keluar dari layar penuh (F)' : 'Layar penuh (F)'}><Ikon n={penuh ? 'layarBiasa' : 'layarPenuh'} /></button>}
       </div>
     </div>

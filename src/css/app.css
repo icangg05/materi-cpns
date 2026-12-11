@@ -596,6 +596,18 @@ body:has(.pemutar[data-mode="kecil"]) .tombol-isi {
   padding-inline: 0.5rem;
 }
 
+/* HP tersempit (320px): enam tombol dan kecepatan tetap sebaris */
+@media (width < 22.5rem) {
+  .pemutar-kendali {
+    column-gap: 0;
+    padding-inline: 0.25rem;
+  }
+
+  .pemutar-kendali button {
+    width: 2.625rem;
+  }
+}
+
 /* Cukup lebar (atau HP mendatar): semua tombol sebaris dengan garis waktu */
 @media (width >= 40rem), (orientation: landscape) {
   .pemutar-kendali {
