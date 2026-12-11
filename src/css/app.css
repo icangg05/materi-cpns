@@ -507,9 +507,15 @@ dialog.pemutar {
 }
 
 dialog.pemutar[data-mode="besar"] {
+  --luar: 3.5rem; /* tinggi baris judul */
   inset: 0;
   width: 100%;
   height: 100dvh;
+}
+
+/* Pemutar Drive (iframe): ditambah baris tautan ke Drive di bawah videonya */
+dialog.pemutar[data-mode="besar"]:not(:has(.pemutar-kendali)) {
+  --luar: 7rem;
 }
 
 dialog.pemutar[data-mode="kecil"] {
@@ -538,6 +544,8 @@ body:has(.pemutar[data-mode="kecil"]) .tombol-isi {
 }
 
 .pemutar-isi {
+  --gerak: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
   display: flex;
   flex-direction: column;
   background: var(--color-korpri-950);
@@ -571,10 +579,30 @@ body:has(.pemutar[data-mode="kecil"]) .tombol-isi {
   object-fit: contain;
 }
 
-/* Penangkap gerakan kursor saat pengguna diam (useDiam) */
+/* Penangkap gerakan kursor dan ketukan saat pengguna diam (useDiam); judul dan tombol tetap di atasnya */
 .pemutar-lapis {
   position: absolute;
   inset: 0;
+}
+
+.pemutar-atas,
+.pemutar-kaki {
+  position: relative;
+  z-index: 1;
+}
+
+/* Sedang memuat: baru tampil bila lebih dari sekejap (tombol putar yang ikut berputar bisa sedang hilang) */
+.pemutar-muat {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  animation: latar-in 0.2s 0.4s both;
+}
+
+.pemutar-muat svg {
+  filter: drop-shadow(0 0 6px rgb(0 0 0 / 0.8));
 }
 
 /* Ketuk dua kali di video (layar sentuh): tanpa perbesaran halaman, dengan tanda sekejap di sisi yang diketuk */
@@ -680,7 +708,7 @@ body:has(.pemutar[data-mode="kecil"]) .tombol-isi {
   }
 }
 
-/* HP mendatar dan layar penuh: video mengisi sisa tinggi layar */
+/* HP mendatar: video mengisi sisa tinggi layar */
 @media (height < 30rem) and (orientation: landscape) {
   .pemutar[data-mode="besar"] .pemutar-bingkai {
     flex: 1;
@@ -694,10 +722,20 @@ body:has(.pemutar[data-mode="kecil"]) .tombol-isi {
   }
 }
 
-/* Layar penuh: video 16:9 di tengah layar, tombol menempel di tepi bawah. Saat tombolnya tampil, video naik
-   (--naik) dan mengecil (--skala) seperlunya supaya tidak tertutup; keduanya dihitung Pemutar.jsx. */
+/* Bilah tombol melayang di tepi bawah video, jadi ukuran video tetap sama saat bilahnya muncul atau hilang.
+   Kecuali di HP tegak: bilahnya dua baris, tempatnya di bawah video. */
+@media (width >= 40rem), (orientation: landscape) {
+  .pemutar[data-mode="besar"] .pemutar-kendali {
+    position: absolute;
+    inset: auto 0 0;
+    margin: 0;
+    padding: 0.25rem calc(var(--tepi) + env(safe-area-inset-right)) calc(0.25rem + env(safe-area-inset-bottom)) calc(var(--tepi) + env(safe-area-inset-left));
+    background: color-mix(in srgb, var(--color-korpri-950) 88%, transparent);
+  }
+}
+
+/* Layar penuh: video 16:9 di tengah layar, bilah tombol di tepi bawah layar */
 .pemutar .pemutar-isi:fullscreen {
-  --gerak: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
   background: #000;
 }
 
@@ -708,42 +746,33 @@ body:has(.pemutar[data-mode="kecil"]) .tombol-isi {
   width: min(100vw, 100dvh * 16 / 9);
   height: min(100dvh, 100vw * 9 / 16);
   aspect-ratio: auto;
-  transform-origin: 50% 0;
-  translate: 0 var(--naik, 0);
-  scale: var(--skala, 1);
-  transition: translate var(--gerak), scale var(--gerak);
 }
 
-.pemutar-isi:fullscreen .pemutar-kaki {
+.pemutar .pemutar-isi:fullscreen .pemutar-kendali {
   position: absolute;
-  inset: auto 0 0;
-  z-index: 1;
+  inset: auto 0 env(safe-area-inset-bottom);
   margin: 0;
-  padding: 0.25rem calc(var(--tepi) + env(safe-area-inset-right)) calc(0.25rem + env(safe-area-inset-bottom)) calc(var(--tepi) + env(safe-area-inset-left));
-  background: var(--color-korpri-950);
-  transition: translate var(--gerak), opacity var(--gerak), visibility var(--gerak);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pemutar .pemutar-isi:fullscreen {
-    --gerak: 0s;
-  }
 }
 
 /* Pengguna diam: hanya video */
+.pemutar-kendali {
+  transition: translate var(--gerak), opacity var(--gerak), visibility var(--gerak);
+}
+
 .pemutar .pemutar-isi[data-bersih] {
   cursor: none;
 }
 
-.pemutar .pemutar-isi[data-bersih] .pemutar-bingkai {
-  translate: none;
-  scale: none;
-}
-
-.pemutar .pemutar-isi[data-bersih] .pemutar-kaki {
+.pemutar .pemutar-isi[data-bersih] .pemutar-kendali {
   translate: 0 100%;
   opacity: 0;
   visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pemutar-isi {
+    --gerak: 0s;
+  }
 }
 
 .pemutar-isi:fullscreen .pemutar-atas {
@@ -753,8 +782,7 @@ body:has(.pemutar[data-mode="kecil"]) .tombol-isi {
 @media (width >= 40rem) and (height >= 30rem) {
   dialog.pemutar[data-mode="besar"] {
     margin: auto;
-    /* Judul + tombol sekitar 7rem, sisanya jarak ke tepi layar */
-    width: min(100vw - 3rem, 72rem, (100dvh - 11rem) * 16 / 9);
+    width: min(100vw - 3rem, 72rem, (100dvh - var(--luar) - 4rem) * 16 / 9);
     height: fit-content;
     border-radius: 1rem;
     box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.15);

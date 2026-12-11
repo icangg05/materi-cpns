@@ -1,6 +1,6 @@
 // Kartu satu tautan referensi, dipakai di bagian Referensi Materi halaman subbab dan di halaman
 // Referensi subtes (gayanya diminta pengguna 2026-12-11).
-// - Video seperti daftar video YouTube: gambar mini 16:9 lebar, durasi di sudutnya, lalu logo sumber,
+// - Video seperti daftar video YouTube: gambar mini 16:9 lebar, durasi di sudutnya, lalu ikon video,
 //   judul, dan keterangan. Diputar di dalam web (komponen/Pemutar.jsx).
 // - PDF, dokumen, dan tautan lain seperti kisi file Google Drive: ikon jenis berkas + nama di atas,
 //   pratinjau di bawahnya. Dibuka di tab baru.
@@ -53,7 +53,8 @@ function KartuVideo({ r, bab, onRincian }) {
   const lanjut = titikLanjut(kunci);
   const tamat = Boolean(posisi) && posisi.t >= posisi.d - 20;
   const durasi = r.durasi || posisi?.d;
-  const ket = [r.kanal || sumber || 'Video', bab, r.terbit && umurTerbit(r.terbit), tamat ? 'Selesai ditonton' : lanjut > 0 && `Sampai ${formatWaktu(lanjut)}`].filter(Boolean);
+  // Sumber (Google Drive) tidak disebut, diminta pengguna 2026-12-11
+  const ket = [r.kanal || (jenis === 'youtube' ? sumber : !bab && 'Video'), bab, r.terbit && umurTerbit(r.terbit), tamat ? 'Selesai ditonton' : lanjut > 0 && `Sampai ${formatWaktu(lanjut)}`].filter(Boolean);
   return (
     <div className="group relative rounded-xl has-[[data-putar]:focus-visible]:ring-4 has-[[data-putar]:focus-visible]:ring-korpri-200">
       <span className="relative block aspect-video overflow-hidden rounded-xl bg-slate-200">
@@ -68,7 +69,7 @@ function KartuVideo({ r, bab, onRincian }) {
         {(lanjut > 0 || tamat) && <span className="absolute inset-x-0 bottom-0 h-1 bg-white/40"><span className="block h-full bg-[#FF0000]" style={{ width: `${tamat ? 100 : (posisi.t / posisi.d) * 100}%` }} /></span>}
       </span>
       <div className="mt-3 flex items-start gap-3">
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white ring-1 ring-slate-200"><IkonSumber jenis={jenis} className={jenis === 'youtube' ? 'h-3.5 w-5' : 'h-4.5 w-4.5'} /></span>
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-korpri-700 ring-1 ring-slate-200"><IkonSumber jenis={jenis} className={jenis === 'youtube' ? 'h-3.5 w-5' : 'h-4.5 w-4.5'} /></span>
         <div className="min-w-0 flex-1">
           <button type="button" data-putar="" onClick={() => putar(r)} aria-haspopup="dialog" className="w-full cursor-pointer text-left before:absolute before:inset-0 before:rounded-xl focus:outline-hidden">
             <span className="sr-only">Putar video: </span>

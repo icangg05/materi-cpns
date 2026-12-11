@@ -41,8 +41,8 @@ export function infoTautan(alamat, { video = false, judul = '' } = {}) {
     if (video) {
       const [, idJalur] = p.match(/\/file\/d\/([\w-]+)/) || [];
       const idFile = idJalur || (/^[\w-]+$/.test(u.searchParams.get('id') || '') ? u.searchParams.get('id') : undefined);
-      if (!idFile) return { jenis: 'drive', sumber: 'Google Drive', ket: 'Video Google Drive', aksi: 'Tonton di Google Drive' };
-      return { jenis: 'drive', sumber: 'Google Drive', ket: 'Video Google Drive', aksi: 'Putar video Drive', idFile, kunci: `drive:${idFile}` };
+      if (!idFile) return { jenis: 'drive', sumber: 'Google Drive', ket: 'Video', aksi: 'Tonton video' };
+      return { jenis: 'drive', sumber: 'Google Drive', ket: 'Video', aksi: 'Putar video', idFile, kunci: `drive:${idFile}` };
     }
     const [, idFile] = p.match(/\/d\/([\w-]{20,})/) || [];
     if (/\bPDF\b/i.test(judul)) return { jenis: 'drive', sumber: 'Google Drive', ket: 'PDF Google Drive', aksi: 'Buka PDF materi', tipe: 'pdf', idFile };
