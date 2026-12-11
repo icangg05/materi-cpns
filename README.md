@@ -68,7 +68,7 @@ Tabel dan kolom yang belum ada dibuat sendiri: `denganSkema` di `server/skema.js
 
 - **Mencadangkan**: `deploy/cadangkan-db.sh` di server menyimpan salinan ke `/var/backups/ruangskd` (14 hari terakhir). Dijalankan manual; belum ada jadwalnya.
 - **Memulihkan**: `docker compose -f compose.prod.yml exec -T db pg_restore -U skd -d skd --clean --if-exists < <file .dump>`.
-- **Memindahkan dari Neon**: `deploy/pindah-dari-neon.sh` di server. Skrip ini menanyakan `DATABASE_URL` Neon, menyalin semua data, lalu membandingkan jumlah barisnya. Neon hanya dibaca.
+- **Memindahkan dari Neon**: `deploy/pindah-dari-neon.sh` di server. Skrip ini menanyakan `DATABASE_URL` Neon, lalu menggabungkan semua datanya ke server (yang sudah ada di server tetap ada; kata sandi mengikuti Neon). Neon hanya dibaca.
 
 Perilaku lain:
 

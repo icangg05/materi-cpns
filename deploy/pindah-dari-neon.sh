@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Menyalin semua data dari database Neon (situs lama di Vercel) ke database server ini. Neon hanya dibaca.
+# Menggabungkan semua data dari database Neon (situs lama di Vercel) ke database server ini. Neon hanya dibaca, dan
+# data yang sudah ada di server tetap ada. Kata sandi akun mengikuti Neon. Aman dijalankan berulang.
 # Dijalankan di server:  /var/www/ruangskd/deploy/pindah-dari-neon.sh
 set -euo pipefail
 umask 077
 cd "$(dirname "$0")/.."
-tabel=(pengguna sesi_masuk riwayat_latihan dibaca)
 db=$(docker compose -f compose.prod.yml ps -q db)
 sini() { docker exec -i "$db" psql -U skd -d skd -qAt -v ON_ERROR_STOP=1 "$@"; }
 # Satu query; tanpa /dev/null, docker exec -i ikut menelan ketikan berikutnya
@@ -18,29 +18,33 @@ pola='postgres(ql)?://([^:@/]+):([^@/]+)@([^:/?]+)(:([0-9]+))?/([^?"'"'"'[:space
 export PGUSER=${BASH_REMATCH[2]} PGPASSWORD=${BASH_REMATCH[3]} PGHOST=${BASH_REMATCH[4]/-pooler./.} PGPORT=${BASH_REMATCH[6]:-5432} PGDATABASE=${BASH_REMATCH[7]} PGSSLMODE=require
 neon() { docker exec -i -e PGUSER -e PGPASSWORD -e PGHOST -e PGPORT -e PGDATABASE -e PGSSLMODE "$db" "$@"; }
 
-ada=$(tanya "select case when to_regclass('pengguna') is null then 0 else 1 end")
-[[ $ada == 1 ]] && ada=$(tanya 'select count(*) from pengguna')
-if [[ $ada != 0 ]]; then
-  echo "Database server ini sudah berisi $ada akun. Semua isinya akan DIGANTI dengan isi Neon (yang lama dicadangkan dulu)."
-  read -rp "Ketik 'timpa' untuk melanjutkan: " jawab
-  [[ $jawab == timpa ]] || { echo 'Dibatalkan, tidak ada yang berubah.'; exit 1; }
-  ./deploy/cadangkan-db.sh
-fi
+docker compose -f compose.prod.yml exec -T app node scripts/siapkan-db.js < /dev/null > /dev/null
+./deploy/cadangkan-db.sh
 
-salinan=$(mktemp)
-trap 'rm -f "$salinan"' EXIT
+akun=$(mktemp) isi=$(mktemp)
+trap 'rm -f "$akun" "$isi"' EXIT
+kolom='id, nama, salt, kunci, pemantau, dibuat'
 echo 'Mengambil data dari Neon...'
-neon pg_dump --no-owner --no-privileges --clean --if-exists "${tabel[@]/#/--table=public.}" < /dev/null > "$salinan"
+neon psql -qAt -v ON_ERROR_STOP=1 -c "copy (select $kolom from public.pengguna) to stdout" < /dev/null > "$akun"
+neon pg_dump --data-only --column-inserts --on-conflict-do-nothing --table=public.{sesi_masuk,riwayat_latihan,dibaca} < /dev/null > "$isi"
 echo 'Memasukkan ke database server...'
-sini -1 < "$salinan" > /dev/null
+{
+  echo "create temp table akun_neon as select $kolom from pengguna with no data;"
+  echo "copy akun_neon ($kolom) from stdin;"
+  cat "$akun"
+  echo '\.'
+  echo "insert into pengguna ($kolom) select $kolom from akun_neon on conflict (id) do update
+    set nama = excluded.nama, salt = excluded.salt, kunci = excluded.kunci, pemantau = excluded.pemantau, dibuat = excluded.dibuat;"
+  cat "$isi" # terakhir: pg_dump mengosongkan search_path
+} | sini -1 > /dev/null
 docker compose -f compose.prod.yml restart app 2> /dev/null
 
-beda=0
-for t in "${tabel[@]}"; do
+kurang=0
+for t in pengguna sesi_masuk riwayat_latihan dibaca; do
   a=$(neon psql -qAt -c "select count(*) from public.$t" < /dev/null)
   b=$(tanya "select count(*) from public.$t")
-  [[ $a == "$b" ]] || beda=1
+  (( b >= a )) || kurang=1
   printf '%-16s Neon %5s baris   server %5s baris\n' "$t" "$a" "$b"
 done
-if [[ $beda == 1 ]]; then echo 'Jumlahnya BERBEDA: jangan matikan situs lama dulu.'; exit 1; fi
+if [[ $kurang == 1 ]]; then echo 'Ada yang BELUM pindah: jangan matikan situs lama dulu.'; exit 1; fi
 echo 'Selesai. Semua data sudah pindah.'
