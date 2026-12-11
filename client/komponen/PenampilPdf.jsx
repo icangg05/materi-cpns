@@ -1,7 +1,7 @@
 // Penampil PDF di dalam web (diminta pengguna 2026-12-11): PDF referensi di Google Drive dibuka di sini, bukan di
 // tab baru. Dialog yang terhubung riwayat browser (selayar penuh di HP, jendela besar di layar lebar), jadi tombol
 // Kembali dan Esc menutupnya. Halaman terakhir diingat di perangkat ini (lib/pdf.js).
-// Isi PDF diambil lewat Drive API dan digambar PDF.js (lib/mesinPdf.js). Tanpa API key, atau bila gagal, dipakai
+// Isi PDF diambil dari Google Drive (lib/drive.js) dan digambar PDF.js (lib/mesinPdf.js). Bila gagal, dipakai
 // penampil Google Drive (iframe).
 import { useEffect, useRef, useState } from 'react';
 import { Dialog, useDialog } from './Dialog.jsx';
@@ -56,13 +56,12 @@ function Isi({ id, judul, onTutup }) {
   const pantau = usePantau();
   const refGulir = useRef(null);
   const mesin = useRef(null);
-  const [tahap, setTahap] = useState(kunciDrive ? 'muat' : 'cadangan'); // 'muat' | 'baca' | 'offline' | 'cadangan' (iframe Drive)
+  const [tahap, setTahap] = useState('muat'); // 'muat' | 'baca' | 'offline' | 'cadangan' (iframe Drive)
   const [unduhan, setUnduhan] = useState([0, 0]);
   const [st, setSt] = useState({ halaman: 1, jumlah: 0, zoom: 1 });
   const [percobaan, setPercobaan] = useState(0);
 
   useEffect(() => {
-    if (!kunciDrive) return;
     const batal = new AbortController();
     const { signal: sinyal } = batal;
     setTahap('muat');

@@ -56,12 +56,13 @@ npm run sandi -- icang --hapus           # hapus pengguna beserta riwayatnya
 
 ### Database (Neon)
 
-Akun, sesi aktif, riwayat masuk, riwayat Mini Tryout, dan tanda sudah dibaca disimpan di Postgres [Neon](https://neon.tech) lewat `server/db.js` (driver `@neondatabase/serverless` lewat HTTP, cocok untuk fungsi Vercel karena tidak menahan koneksi). Skemanya ada di `server/skema.sql`, berisi empat tabel:
+Akun, sesi aktif, riwayat masuk, riwayat Mini Tryout, dan tanda sudah dibaca disimpan di Postgres [Neon](https://neon.tech) lewat `server/db.js` (driver `@neondatabase/serverless` lewat HTTP, cocok untuk fungsi Vercel karena tidak menahan koneksi). Skemanya ada di `server/skema.sql`, berisi lima tabel:
 
 - `pengguna`: akun, termasuk sesi aktif (`sid_aktif`, dan `sid_lain` untuk perangkat kedua icang) dan catatan "terakhir dipantau";
 - `sesi_masuk`: satu baris per login, maks. 50 per akun;
 - `riwayat_latihan`: 5 pengerjaan terakhir per latihan per akun, termasuk susunan opsi tiap soal saat dikerjakan (kolom `urutan`);
-- `dibaca`: satu baris per subbab yang sudah dibaca per akun.
+- `dibaca`: satu baris per subbab yang sudah dibaca per akun;
+- `lalu_lintas`: byte video dan PDF Google Drive yang dikirim lewat server, per bulan (lihat [Pemutar video](#pemutar-video)).
 
 Menyambungkan:
 
@@ -148,6 +149,7 @@ shared/                  Dipakai server dan React: ikon SVG, struktur kisi-kisi 
                          id judul bagian materi, penilaian, ambang batas & pilihan durasi latihan berwaktu
 server/
 ├── app.js               Aplikasi Express: keamanan, masuk/keluar, gerbang, rute halaman & data
+├── drive.js             Video & PDF Google Drive lewat server (cadangan jalur langsung)
 ├── api.js               Endpoint /data/... dan kerangka HTML SPA
 ├── cari.js              Indeks pencarian materi (/data/cari)
 ├── helpers.js           Fungsi template Eta yang tersisa (escape, ikon)
@@ -265,10 +267,13 @@ Durasi, kanal, dan tanggal terbit video ditulis di `materi/info-video.json`, per
 Semua video referensi diputar di dalam web (diminta pengguna 2026-12-11) oleh satu pemutar, `client/komponen/Pemutar.jsx`, yang dipasang sekali di `Akar`. Pemutarnya dibuka besar, lalu bisa dikecilkan ke kanan bawah; videonya tetap jalan saat membaca materi atau pindah halaman. Tombol Kembali, Esc, dan klik latar mengecilkan; tombol X menutup. Mulai Mini Tryout menutupnya juga.
 
 - **Kendali**: putar/jeda, mundur/maju 10 detik, garis waktu, kecepatan 0,75–2×, suara, subtitle (YouTube), layar penuh. Papan ketik (saat fokus di pemutar): spasi atau K, ←/→, M, C, F. Bilah tombolnya melayang di tepi bawah video, jadi ukuran video tidak berubah saat bilahnya muncul atau hilang (diminta pengguna 2026-12-11; di HP tegak letaknya di bawah video dan tempatnya selalu disediakan). Di HP mendatar baris judulnya juga melayang, jadi video memakai seluruh layar. Bilahnya hilang setelah 3 detik diam selama video diputar, baik di jendela maupun layar penuh, atau begitu kursor keluar dari video, lalu muncul lagi saat kursor digerakkan, layar diketuk, atau Tab ditekan. Pintasan papan ketik (mis. ←/→ dan spasi) dan ketuk dua kali tidak memunculkannya, juga saat video dijeda. Video yang sedang memuat ditandai lingkaran berputar di tengahnya.
-- **Klik dan ketukan di video** (`saatKlik` di `Pemutar.jsx`): klik tetikus memutar/menjeda. Di layar sentuh, ketuk dua kali di sepertiga kiri/kanan mundur/maju 10 detik (ketukan berikutnya di sisi itu melompat lagi) dan di sepertiga tengah memutar/menjeda (diminta pengguna 2026-12-11). Berlaku untuk video yang memakai pemutar kita: file di proyek dan Drive dengan `DRIVE_API_KEY`. Ketukan di YouTube dan pemutar Drive (iframe) tidak sampai ke halaman ini, jadi mengikuti pemutar masing-masing.
+- **Klik dan ketukan di video** (`saatKlik` di `Pemutar.jsx`): klik tetikus memutar/menjeda. Di layar sentuh, ketuk dua kali di sepertiga kiri/kanan mundur/maju 10 detik (ketukan berikutnya di sisi itu melompat lagi) dan di sepertiga tengah memutar/menjeda (diminta pengguna 2026-12-11). Berlaku untuk file di proyek dan Drive. Ketukan di YouTube (iframe) tidak sampai ke halaman ini, jadi mengikuti pemutarnya.
 - **Posisi terakhir** tiap video diingat per perangkat (localStorage `cpns2026.video`, maks. 50 video) dan dilanjutkan saat dibuka lagi; kartu referensi menampilkannya ("Sampai 12:30"). Tidak ditulis saat mode pantau.
 - **YouTube** memakai IFrame Player API (`youtube-nocookie.com`). Video yang pemiliknya melarang disematkan menampilkan pesan dan tautan ke YouTube. YouTube menampilkan subtitle otomatis sendiri, jadi disembunyikan sejak awal (diminta pengguna 2026-12-11); tombol subtitle hanya ada di video yang punya subtitle, dan pilihannya diingat per perangkat (`cpns2026.subtitle`).
-- **Google Drive** menolak `<video>` langsung dari situs lain, jadi ada dua cara. Bila `DRIVE_API_KEY` diisi, video diambil lewat Drive API dan memakai kendali kita. Tanpa key, atau bila Google menolaknya, dipakai pemutar Drive (iframe) dengan tombolnya sendiri; gestur ketuk dua kali dan posisi terakhir tidak bisa dipakai di sana. Sebelum menyerah, video dicoba lagi dua kali. Bila pemutar Drive yang terpakai, di bawah judul tertulis alasannya, mis. "Pemutar cadangan (Google 403)", dan tombol panah melingkar mencoba pemutar utama lagi.
+- **Google Drive**: isi videonya diambil lewat dua jalur (`client/lib/drive.js`), selalu dengan pemutar kita; pemutar Drive (iframe) tidak dipakai lagi (diminta pengguna 2026-12-11).
+  - *Langsung* dari Drive API dengan `DRIVE_API_KEY`. Dicoba lebih dulu karena tidak memakai jatah data Vercel.
+  - *Lewat server* (`/materi/drive/<id>`, `server/drive.js`) bila jalur langsung ditolak, diam lebih dari 4 detik, atau key belum diisi. Google kadang memblokir jaringan rumah atau HP untuk sementara (403 "your computer or network may be sending automated queries"), walau key-nya benar. Pergantiannya otomatis, juga di tengah video, dan jalur langsung baru didahulukan lagi 1 jam kemudian. Hanya file yang ditautkan di materi yang dilayani, 4 MB per permintaan.
+  - Jatah jalur server: 8 GB per bulan, dicatat di tabel `lalu_lintas` (`BATAS_BULAN` di `server/drive.js`). Paket Hobby Vercel hanya memberi Fast Origin Transfer 10 GB per bulan, dan situsnya bisa dihentikan bila lewat.
   - Sebelum diunggah, pindahkan indeks video ke depan file: `ffmpeg -i masuk.mp4 -c copy -movflags +faststart keluar.mp4`. Tanpa itu pemutar harus mengambil bagian akhir file dulu (beberapa MB) sebelum mulai, yang lama di koneksi HP. File yang sudah ada di Drive diganti lewat **Kelola versi**, supaya tautannya tetap.
 - **File di proyek** (`materi/video/`) dilayani `server/app.js` setelah masuk, sepotong-sepotong (maks. 4 MB per permintaan, karena jawaban fungsi Vercel dibatasi sekitar 4,5 MB). Pakai MP4 H.264 + AAC, hanya untuk klip pendek: GitHub menolak file di atas 100 MB dan fungsi Vercel menampung sekitar 250 MB. Repo ini publik, jadi rekaman kelas berbayar taruh di Drive.
 
@@ -287,7 +292,7 @@ PDF referensi di Google Drive dibaca di dalam web (diminta pengguna 2026-12-11) 
 
 - **Kendali**: gulir, pindah atau ketik nomor halaman, perbesar 1–4×. HP: cubit dan ketuk dua kali. Papan ketik: ←/→, Home/End, +/−/0, Ctrl + roda tetikus.
 - **Halaman terakhir** tiap PDF diingat per perangkat (localStorage `cpns2026.pdf`, maks. 50 PDF) dan dilanjutkan saat dibuka lagi. Tidak ditulis saat mode pantau.
-- **Isi PDF** diunduh lewat Drive API (`client/lib/drive.js`) dengan `DRIVE_API_KEY` yang sama dengan video, lalu digambar [PDF.js](https://mozilla.github.io/pdf.js/) (`client/lib/mesinPdf.js`). Hanya halaman di sekitar layar yang digambar. Tanpa key, atau bila gagal, dipakai penampil Drive (iframe).
+- **Isi PDF** diunduh lewat dua jalur yang sama dengan video (`client/lib/drive.js`), lalu digambar [PDF.js](https://mozilla.github.io/pdf.js/) (`client/lib/mesinPdf.js`). Hanya halaman di sekitar layar yang digambar. Bila keduanya gagal, dipakai penampil Drive (iframe).
 - PDF.js dibuild ke file terpisah (`public/assets/spa/mesinPdf-*.js` dan `pdf.worker.min-*.js`, sekitar 1,8 MB) yang baru diunduh saat PDF pertama dibuka.
 
 **Salin materi** (chip terakhir di bawah judul subbab, `client/komponen/SalinMateri.jsx`) menyalin isi subbab sebagai teks Markdown, untuk ditempel ke model AI saat ada yang kurang jelas (diminta pengguna 2026-12-09). Isinya sama dengan halaman: judul dan posisinya (mis. "TWK › Pancasila › Sila ke-1"), materi, Referensi Materi, lalu Latihan Soal beserta kunci (atau skor TKP) dan pembahasannya. Teks materi sudah memakai `**tebal**`/`*miring*`, jadi dipakai apa adanya; tabel menjadi tabel Markdown, callout menjadi kutipan berjudul, dan gambar ditulis sebagai `[Gambar: alt — caption]` karena gambarnya hanya bisa dibuka setelah masuk (`client/lib/markdown.js`). Tombol unduh di sebelahnya menyimpan isi yang sama sebagai file `<subtes>-<bab>-<subbab>.md`. Bila Clipboard API ditolak browser, salinan memakai cara lama (textarea tersembunyi). Label tombol berganti "Tersalin" selama 2,5 detik tanpa mengubah lebarnya, dan tombol ini tidak ikut dicetak.

@@ -76,3 +76,9 @@ create table if not exists dibaca (
   waktu timestamptz not null default now(),
   primary key (pengguna_id, subtes, bab, subbab)
 );
+
+-- Byte yang dikirim server ini untuk video dan PDF Google Drive, per bulan (server/drive.js).
+create table if not exists lalu_lintas (
+  bulan text primary key,
+  byte bigint not null default 0
+);

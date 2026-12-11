@@ -7,6 +7,7 @@ import { ROOT, HTTPS, SITUS, VERSI_ASET } from './config.js';
 import * as auth from './auth.js';
 import { kenali, MINTA_HINT } from './perangkat.js';
 import * as api from './api.js';
+import { isiFile } from './drive.js';
 import { render } from './views.js';
 import { url } from '../shared/materi.js';
 import { DOKUMEN } from '../shared/dokumen.js';
@@ -28,7 +29,7 @@ app.use(
         styleSrc: ["'self'"],
         // Gambar mini video YouTube dan Drive
         imgSrc: ["'self'", 'data:', 'https://i.ytimg.com', 'https://lh3.googleusercontent.com'],
-        // Pemutar video: iframe YouTube dan Drive (juga cadangan penampil PDF), <video> dari server ini atau Drive API
+        // Pemutar video: iframe YouTube, <video> dari server ini atau Drive API. Iframe Drive: cadangan penampil PDF
         frameSrc: ['https://www.youtube-nocookie.com', 'https://www.youtube.com', 'https://drive.google.com'],
         mediaSrc: ["'self'", 'https://www.googleapis.com'],
         fontSrc: ["'self'"],
@@ -314,6 +315,9 @@ app.get('/materi/video/*jalur', (req, res, next) => {
     headers: { 'Cache-Control': 'private, max-age=86400' },
   }, (err) => err && next(err.status === 404 || err.code === 'ENOENT' ? undefined : err));
 });
+
+// Video dan PDF referensi di Google Drive, bila Google menolak permintaan langsung dari browser
+app.get('/materi/drive/:id', isiFile);
 
 // Dokumen PDF (shared/dokumen.js): ikut dilindungi sesi. "inline" agar browser menampilkannya di
 // tab, bukan mengunduh. CSP halaman dilepas karena penampil PDF bawaan browser bisa terblokir olehnya

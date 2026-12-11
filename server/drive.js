@@ -1,0 +1,106 @@
+// Isi file Google Drive (video dan PDF referensi) lewat server ini: GET /materi/drive/<id file>.
+// Aplikasi mengambilnya langsung dari Drive API dulu (client/lib/drive.js) dan baru ke sini bila ditolak: Google
+// kadang memblokir jaringan rumah atau HP untuk sementara ("automated queries", 403), walau API key-nya benar.
+// Permintaan dari server ini memakai jaringan Vercel, jadi tidak ikut terblokir.
+//
+// Lalu lintas server dijatah Vercel (paket Hobby: Fast Origin Transfer 10 GB per bulan), dan situsnya bisa
+// dihentikan bila lewat. Karena itu pemakaian tiap bulan dicatat (tabel lalu_lintas) dan ada batasnya.
+import https from 'node:https';
+import { pipeline } from 'node:stream';
+import { KUNCI_DRIVE, SITUS } from './config.js';
+import * as data from './data.js';
+import { sql, tersedia } from './db.js';
+import { denganSkema } from './skema.js';
+import { kumpulkanReferensi } from '../shared/materi.js';
+
+const POTONG = 4 * 1024 * 1024; // per jawaban; browser meminta potongan berikutnya sendiri
+const BATAS_BULAN = 8 * 1024 ** 3;
+const TUNGGU = 6000; // ms tanpa kabar dari Google
+const JEDA_DITOLAK = 10 * 60 * 1000; // ms
+
+/** Hanya file yang ditautkan di materi. */
+function terdaftar(id) {
+  return data.kisiKisi().subtes.some((s) => kumpulkanReferensi(data.materiSubtes(s.id)).some((r) => String(r.url).includes(`/d/${id}/`)));
+}
+
+/** Tambah pemakaian bulan ini. @returns {Promise<boolean>} masih di bawah batas */
+async function catatPemakaian(byte) {
+  if (!tersedia) return true;
+  const bulan = new Date().toISOString().slice(0, 7);
+  try {
+    const [baris] = await denganSkema(() => sql`
+      insert into lalu_lintas (bulan, byte) values (${bulan}, ${byte})
+      on conflict (bulan) do update set byte = lalu_lintas.byte + excluded.byte
+      returning byte`);
+    return Number(baris.byte) <= BATAS_BULAN;
+  } catch (e) {
+    console.error('Pemakaian lalu lintas gagal dicatat:', e);
+    return true;
+  }
+}
+
+// Drive API (Referer: key-nya dibatasi ke alamat situs ini), lalu tautan unduh file yang dibagikan. Yang baru saja
+// menolak dicoba belakangan.
+const ALAMAT = [
+  KUNCI_DRIVE && { buat: (id) => `https://www.googleapis.com/drive/v3/files/${id}?alt=media&key=${encodeURIComponent(KUNCI_DRIVE)}`, headers: { Referer: `${SITUS.url}/` }, ditolak: 0 },
+  { buat: (id) => `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`, headers: {}, ditolak: 0 },
+].filter(Boolean);
+
+const sambungan = new https.Agent({ keepAlive: true });
+
+function minta(alamat, headers) {
+  return new Promise((selesai, gagal) => {
+    const req = https.get(alamat, { headers, agent: sambungan }, selesai);
+    req.setTimeout(TUNGGU, () => req.destroy(new Error('Google Drive tidak menjawab.')));
+    req.on('error', gagal);
+  });
+}
+
+/** Jawaban Google untuk sepotong isi file, dari alamat pertama yang berhasil. */
+async function ambil(id, awal, akhir) {
+  let kode = 0;
+  const baruDitolak = (a) => Date.now() - a.ditolak < JEDA_DITOLAK;
+  for (const a of [...ALAMAT].sort((x, y) => baruDitolak(x) - baruDitolak(y))) {
+    try {
+      const jawab = await minta(a.buat(id), { ...a.headers, Range: `bytes=${awal}-${akhir}` });
+      if (jawab.statusCode === 206 || jawab.statusCode === 416) return jawab;
+      kode ||= jawab.statusCode;
+      jawab.destroy();
+    } catch (e) {
+      console.warn(`Google Drive: ${e.message}`);
+    }
+    a.ditolak = Date.now();
+  }
+  throw Object.assign(new Error('Google Drive menolak.'), { kode });
+}
+
+export async function isiFile(req, res) {
+  const { id } = req.params;
+  if (!/^[\w-]{20,}$/.test(id) || !terdaftar(id)) return res.status(404).json({ pesan: 'File tidak ditemukan.' });
+  const [, dari, sampai] = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || '') || [];
+  if (!dari) return res.status(416).json({ pesan: 'Isi file hanya dikirim sepotong-sepotong (Range).' });
+  const awal = Number(dari);
+  const akhir = Math.min(sampai ? Number(sampai) : Infinity, awal + POTONG - 1);
+
+  res.set('Cache-Control', 'no-store');
+  if (!(await catatPemakaian(akhir - awal + 1))) {
+    return res.status(503).json({ pesan: 'Jatah data server bulan ini sudah habis, dan Google sedang menolak jaringan ini. Coba lagi nanti, atau pakai jaringan lain.' });
+  }
+  let jawab;
+  try {
+    jawab = await ambil(id, awal, akhir);
+  } catch (e) {
+    return res.status(502).json({ pesan: `Google Drive sedang menolak permintaan${e.kode ? ` (kode ${e.kode})` : ''}. Tunggu beberapa menit, lalu coba lagi.` });
+  }
+  if (jawab.statusCode === 416) {
+    jawab.destroy();
+    return res.status(416).end(); // melewati akhir file
+  }
+  res.status(206);
+  for (const h of ['content-type', 'content-range', 'content-length']) if (jawab.headers[h]) res.set(h, jawab.headers[h]);
+  res.set('Accept-Ranges', 'bytes');
+  // Boleh disimpan browser, jadi mengulang bagian yang sama tidak memakai jatah lagi
+  res.set('Cache-Control', 'private, max-age=86400');
+  // Browser memutus sambungan (mis. garis waktu digeser): unduhan dari Google ikut dihentikan
+  pipeline(jawab, res, () => {});
+}

@@ -656,10 +656,6 @@ body:has(.pemutar[data-mode="kecil"]) .tombol-isi {
   margin-top: auto;
 }
 
-.pemutar[data-mode="besar"] .pemutar-bingkai:last-child {
-  margin-bottom: auto; /* pemutar Drive: tanpa bilah tombol */
-}
-
 .pemutar-kaki {
   margin-bottom: auto;
 }
@@ -720,9 +716,8 @@ body:has(.pemutar[data-mode="kecil"]) .tombol-isi {
     margin: 0;
   }
 
-  /* Judulnya melayang dan hilang bersama bilah tombol, jadi video memakai seluruh tinggi layar. Tidak di pemutar
-     Drive: ketukan di iframe tidak terlihat dari sini, jadi judul yang hilang tidak bisa dimunculkan lagi. */
-  .pemutar[data-mode="besar"] .pemutar-isi:has(.pemutar-kendali) .pemutar-atas {
+  /* Judulnya melayang dan hilang bersama bilah tombol, jadi video memakai seluruh tinggi layar */
+  .pemutar[data-mode="besar"] .pemutar-atas {
     position: absolute;
     inset: 0 0 auto;
     padding: calc(0.25rem + env(safe-area-inset-top)) calc(0.375rem + env(safe-area-inset-right)) 0.25rem calc(1rem + env(safe-area-inset-left));

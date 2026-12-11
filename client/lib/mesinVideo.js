@@ -8,16 +8,25 @@
 /** Browser bisa menampilkan elemen apa pun selayar penuh (semua kecuali Safari iPhone). */
 export const BISA_PENUH = Boolean(document.fullscreenEnabled);
 
-const JEDA_ULANG = 1500; // ms
+const SEPI = 4000; // ms
 
 /**
- * <video> biasa: file video di proyek, dan video Drive lewat API key.
- * `ulang` = berapa kali dicoba lagi sendiri bila gagal sebelum sempat terbuka (Drive kadang menolak sesaat, dan
- * koneksi HP sering tersendat). Tetap elemen yang sama, supaya izin memutar dari ketukan pengguna tidak hilang.
+ * <video> biasa: file video di proyek, dan video Drive.
+ * `sumber` = alamat-alamat video yang sama. Yang gagal (dari awal atau di tengah jalan) digantikan yang berikutnya,
+ * melanjutkan dari detik yang sama; galat baru dilaporkan setelah semuanya gagal dua kali berturut-turut. Sumber
+ * pertama yang di situs lain dianggap gagal juga bila sama sekali tidak mengirim data (Google menahan jawaban
+ * sekitar 10 detik sebelum menolak).
+ * Elemennya tetap sama, supaya izin memutar dari ketukan pengguna tidak hilang.
+ * @param {(alamat: string) => void} [o.saatGagal] satu sumber gagal
  */
-export function mesinBerkas(wadah, { src, judul, mulai = 0, otomatis = false, ulang = 0 }, lapor) {
+export function mesinBerkas(wadah, { sumber, judul, mulai = 0, otomatis = false, saatGagal }, lapor) {
   const el = document.createElement('video');
-  el.src = src;
+  let ke = 0; // sumber yang sedang dipakai
+  let gagal = 0; // kegagalan berturut-turut
+  let dari = mulai; // detik untuk melanjutkan
+  let jam = 0;
+  let jamSepi = 0;
+  el.src = sumber[ke];
   el.preload = 'metadata';
   el.playsInline = true;
   el.setAttribute('aria-label', judul);
@@ -36,41 +45,57 @@ export function mesinBerkas(wadah, { src, judul, mulai = 0, otomatis = false, ul
       suara: el.volume,
     });
   };
-  for (const e of ['durationchange', 'timeupdate', 'progress', 'play', 'playing', 'pause', 'waiting', 'seeking', 'seeked', 'ended', 'ratechange', 'volumechange', 'canplay']) el.addEventListener(e, kabar);
+  for (const e of ['durationchange', 'timeupdate', 'progress', 'play', 'playing', 'pause', 'waiting', 'seeking', 'seeked', 'ended', 'ratechange', 'volumechange', 'canplay']) {
+    // Selama berganti sumber keadaannya sementara kosong (detik 0, tanpa durasi): jangan ditampilkan
+    el.addEventListener(e, () => el.readyState > 0 && kabar());
+  }
   el.addEventListener('loadedmetadata', () => {
-    if (mulai > 0 && mulai < el.duration) el.currentTime = mulai;
-    sisa = 0;
+    if (dari > 0 && dari < el.duration) el.currentTime = dari;
     lapor({ siap: true });
     kabar();
-  }, { once: true });
-  let sisa = ulang;
-  let jam = 0;
-  el.addEventListener('error', () => {
-    if (sisa > 0) {
-      sisa--;
-      jam = setTimeout(() => {
-        el.src = src;
-        if (otomatis) putar();
-      }, JEDA_ULANG);
+  });
+  el.addEventListener('timeupdate', () => {
+    if (gagal && el.currentTime > dari + 5) gagal = 0; // sudah jalan lagi
+  });
+  function ganti() {
+    clearTimeout(jamSepi);
+    const main = !el.paused;
+    if (el.currentTime > 0) dari = el.currentTime;
+    saatGagal?.(sumber[ke]);
+    gagal++;
+    if (gagal >= sumber.length * 2) {
+      lapor({ galat: 'Video ini tidak bisa diputar. Filenya mungkin tidak ada, formatnya tidak didukung browser, atau koneksi terputus.', main: false, tunggu: false });
       return;
     }
-    lapor({ galat: 'Video ini tidak bisa diputar. Filenya mungkin tidak ada, formatnya tidak didukung browser, atau koneksi terputus.', main: false, tunggu: false });
-  });
+    ke = (ke + 1) % sumber.length;
+    lapor({ tunggu: true });
+    jam = setTimeout(() => {
+      el.src = sumber[ke];
+      if (main) putar();
+    }, gagal >= sumber.length ? 1500 : 0);
+  }
+  el.addEventListener('error', ganti);
+  el.addEventListener('progress', () => clearTimeout(jamSepi)); // ada data
   // Ditolak browser (autoplay) → tombol putar tetap tampil
   const putar = () => el.play().catch(() => {});
   wadah.append(el);
-  if (otomatis) putar();
+  if (otomatis) {
+    putar();
+    if (sumber.length > 1 && !sumber[0].startsWith('/')) jamSepi = setTimeout(() => !gagal && el.readyState === 0 && ganti(), SEPI);
+  }
   return {
     putar,
     jeda: () => el.pause(),
-    ke: (t) => { el.currentTime = t; },
-    aturLaju: (x) => { el.playbackRate = x; },
+    ke: (t) => { dari = t; el.currentTime = t; },
+    aturLaju: (x) => { el.defaultPlaybackRate = el.playbackRate = x; }, // default: tetap dipakai setelah berganti sumber
     aturSuara: (v) => { el.volume = v; el.muted = v === 0; },
     bisukan: (ya) => { el.muted = ya; },
     // iPhone: hanya <video> yang bisa selayar penuh, dengan pemutar bawaannya
     penuh: el.webkitEnterFullscreen ? () => el.webkitEnterFullscreen() : undefined,
     hancurkan() {
       clearTimeout(jam);
+      clearTimeout(jamSepi);
+      el.removeEventListener('error', ganti);
       el.pause();
       el.removeAttribute('src');
       el.load(); // hentikan unduhan yang masih berjalan
@@ -227,39 +252,6 @@ export function mesinYouTube(wadah, { id, judul, mulai = 0, otomatis = false, su
       clearInterval(detak);
       p?.destroy();
       p = null;
-      wadah.replaceChildren();
-    },
-  };
-}
-
-/**
- * Pemutar Google Drive apa adanya (iframe): dipakai bila API key belum ada atau ditolak Google. Tombolnya
- * milik Drive dan keadaannya tidak bisa dibaca dari luar, jadi tanpa kendali.
- * Pemutar Drive terpotong bila ruangnya kurang dari DRIVE_MIN (HP, pemutar kecil), jadi di sana iframe
- * digambar sebesar itu lalu diperkecil.
- */
-const DRIVE_MIN = { w: 640, h: 360 };
-
-export function mesinDrive(wadah, { id, judul }) {
-  const el = document.createElement('iframe');
-  el.src = `https://drive.google.com/file/d/${encodeURIComponent(id)}/preview`;
-  el.title = `Video: ${judul}`;
-  el.allow = 'autoplay; fullscreen';
-  const pas = () => {
-    const { clientWidth: w, clientHeight: h } = wadah;
-    if (!w || !h) return;
-    const skala = Math.min(1, w / DRIVE_MIN.w, h / DRIVE_MIN.h);
-    el.style.width = `${w / skala}px`;
-    el.style.height = `${h / skala}px`;
-    el.style.transform = skala < 1 ? `scale(${skala})` : '';
-  };
-  const pengamat = new ResizeObserver(pas);
-  pengamat.observe(wadah);
-  wadah.append(el);
-  pas();
-  return {
-    hancurkan() {
-      pengamat.disconnect();
       wadah.replaceChildren();
     },
   };
