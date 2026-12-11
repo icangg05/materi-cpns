@@ -90,9 +90,10 @@ function KartuBesar({ k, kelas }) {
           <span className="mt-1 block text-sm text-slate-700 md:mt-3"><Rangkai bagian={info} /></span>
           {gagal && <span className="mt-2 inline-flex rounded-full bg-red-50 px-2 py-0.5 font-display text-xs font-bold text-red-800 ring-1 ring-inset ring-red-200">Gagal dimuat</span>}
         </span>
-        <span className="inline-flex shrink-0 items-center gap-1 pb-0.5 font-display text-sm font-bold text-korpri-700 transition-[gap] group-hover:gap-2">
+        <span className="inline-flex shrink-0 items-center gap-1 pb-0.5 font-display text-sm font-bold text-korpri-700">
+          {/* Panah digeser dengan transform: bila jaraknya yang diubah, kolom teks menyempit dan barisnya bergeser */}
           <span className="hidden md:inline">Pelajari</span>
-          <Ikon n="panahKanan" className="h-5 w-5 md:h-4 md:w-4" />
+          <Ikon n="panahKanan" className="h-5 w-5 md:h-4 md:w-4 transition-transform group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0" />
         </span>
       </span>
     </Link>
@@ -261,9 +262,9 @@ export default function Beranda() {
                 </span>
               </span>
               <img src="/assets/img/latar-kisi.svg" alt="" width="100" height="120" className="h-12 w-auto shrink-0 sm:h-16 md:h-20 hp-mini:h-10" />
-              <span className="inline-flex shrink-0 items-center gap-1 font-display text-sm font-bold text-emas-800 transition-[gap] group-hover:gap-2">
+              <span className="inline-flex shrink-0 items-center gap-1 font-display text-sm font-bold text-emas-800">
                 <span className="hidden md:inline">Lihat</span>
-                <Ikon n="panahKanan" className="h-5 w-5 md:h-4 md:w-4" />
+                <Ikon n="panahKanan" className="h-5 w-5 md:h-4 md:w-4 transition-transform group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0" />
               </span>
             </button>
           </div>

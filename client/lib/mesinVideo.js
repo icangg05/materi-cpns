@@ -39,7 +39,6 @@ export function mesinBerkas(wadah, { src, judul, mulai = 0, otomatis = false }, 
   el.addEventListener('error', () => lapor({ galat: 'Video ini tidak bisa diputar. Filenya mungkin tidak ada, formatnya tidak didukung browser, atau koneksi terputus.', main: false, tunggu: false }));
   // Ditolak browser (autoplay) → tombol putar tetap tampil
   const putar = () => el.play().catch(() => {});
-  el.addEventListener('click', () => (el.paused ? putar() : el.pause()));
   wadah.append(el);
   if (otomatis) putar();
   return {

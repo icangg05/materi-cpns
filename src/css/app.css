@@ -577,6 +577,57 @@ body:has(.pemutar[data-mode="kecil"]) .tombol-isi {
   inset: 0;
 }
 
+/* Ketuk dua kali di video (layar sentuh): tanpa perbesaran halaman, dengan tanda sekejap di sisi yang diketuk */
+.pemutar[data-mode="besar"] .pemutar-isi {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pemutar-kilas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.125rem;
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: rgb(0 0 0 / 0.6);
+  translate: -50% -50%;
+  pointer-events: none;
+  animation: pemutar-kilas 0.7s ease-out both;
+}
+
+.pemutar-kilas[data-sisi="kiri"] {
+  left: 16.666%;
+}
+
+.pemutar-kilas[data-sisi="kanan"] {
+  left: 83.333%;
+}
+
+@keyframes pemutar-kilas {
+  0% { opacity: 0; scale: 0.8; }
+  15%, 55% { opacity: 1; scale: 1; }
+  100% { opacity: 0; }
+}
+
+/* Gerak dikurangi: tetap tampil selama itu (lihat aturan umum di akhir file), hanya tanpa membesar */
+@media (prefers-reduced-motion: reduce) {
+  .pemutar-kilas {
+    animation: pemutar-kilas-diam 0.7s steps(1) both !important;
+  }
+}
+
+@keyframes pemutar-kilas-diam {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
 /* HP tegak: video dan tombolnya di tengah layar, judul tetap di atas */
 .pemutar[data-mode="besar"] .pemutar-bingkai {
   margin-top: auto;
