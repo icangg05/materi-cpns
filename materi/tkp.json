@@ -2852,7 +2852,7 @@
     {
       "id": "jejaring-kerja",
       "judul": "Jejaring Kerja",
-      "deskripsi": "Membangun hubungan kerja yang baik: kerja sama, kolaborasi dalam keberagaman, dan diskusi saat beda pendapat, beserta kata kunci, cara menjawab, dan 30 latihan soal dari video kelas.",
+      "deskripsi": "Membangun hubungan kerja yang baik: kerja sama, kolaborasi dalam keberagaman, dan diskusi saat beda pendapat, beserta kata kunci, cara menjawab, 30 latihan soal dari video kelas, dan 15 soal Amazing TKP.",
       "topik": "jejaring-kerja",
       "subbab": [
         {
@@ -2944,11 +2944,19 @@
                 },
                 {
                   "label": "Saling menghargai",
-                  "text": "Hargai rekan yang lebih muda maupun jauh lebih senior, dan cegah konflik."
+                  "text": "Hargai rekan yang lebih muda maupun jauh lebih senior, apresiasi kontribusi tiap anggota, dan cegah konflik."
+                },
+                {
+                  "label": "Komunikasi terbuka",
+                  "text": "Sampaikan pendapat dengan sopan, beri masukan yang membangun, dan terima kritik dengan positif."
+                },
+                {
+                  "label": "Menyesuaikan gaya kerja",
+                  "text": "Ritme dan cara kerja tiap orang berbeda. Cari cara yang membuat semua anggota bisa berkontribusi."
                 },
                 {
                   "label": "Integritas dan SOP",
-                  "text": "Jejaring kerja termasuk subtes “kantoran”: bila bertentangan dengan SOP, SOP yang menang. Jangan memilih mitra karena kenal secara pribadi."
+                  "text": "Jejaring kerja termasuk subtes “kantoran”: bila bertentangan dengan SOP, SOP yang menang. Jangan memilih mitra karena kenal secara pribadi. Bertanggung jawab atas tugas dan jangan menyalahgunakan kepercayaan tim."
                 }
               ]
             },
@@ -2966,7 +2974,7 @@
                 },
                 {
                   "label": "Menghindar",
-                  "text": "mengurangi interaksi, minta pindah tim, membuat kegiatan terpisah"
+                  "text": "mengurangi interaksi, menolak berkomunikasi dengan rekan yang berbeda cara berpikir, minta pindah tim, membuat kegiatan terpisah"
                 },
                 {
                   "label": "Sepihak",
@@ -2979,6 +2987,10 @@
                 {
                   "label": "Pasif atau melempar",
                   "text": "menunggu ditawari, menunda, minta atasan memilih, menyerahkan ke staf"
+                },
+                {
+                  "label": "Bersaing secara negatif",
+                  "text": "menonjolkan diri supaya terlihat unggul, mengabaikan kepentingan tim"
                 },
                 {
                   "label": "Mempermalukan",
@@ -4873,6 +4885,848 @@
                 {
                   "type": "paragraph",
                   "text": "Soal nomor 30 di video referensi, dibahas mulai menit 01.59.00."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "amazing-tkp",
+          "judul": "Amazing TKP",
+          "subjudul": "15 soal campuran dari lembar tugas kelas untuk menguji diri",
+          "referensi": [
+            {
+              "judul": "Video kelas SKD Part 2 TKP: Jejaring Kerja (Al Faiz)",
+              "url": "https://www.youtube.com/live/3dNVR0vc9bQ"
+            }
+          ],
+          "konten": [
+            {
+              "type": "paragraph",
+              "text": "Semua pola tercampur di sini. Tentukan dulu **peran Anda** dan **masalah intinya**, baru lihat opsinya."
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Menjalin dan menjaga relasi",
+                  "text": "mulai lebih dulu, jangan menunggu atau datang hanya saat butuh (soal 1, 4, dan 15)."
+                },
+                {
+                  "label": "Instansi lain minta bantuan",
+                  "text": "tanyakan kebutuhannya, lalu bantu sesuai prosedur (soal 2)."
+                },
+                {
+                  "label": "Ritme atau cara kerja berbeda",
+                  "text": "sesuaikan cara kerja, jangan menyeragamkan atau menyingkirkan (soal 3 dan 13)."
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Skornya belum dari pengajar",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "text": "Lembar tugas ini belum ada kuncinya, jadi skornya disusun mengikuti pola video kelas. Yang paling tipis bedanya **soal 3, 8, dan 14**."
+                }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tkp-jk-amazing-01",
+              "pertanyaan": "Anda baru pindah instansi sebagai ASN. Meski sudah bekerja di tempat baru, Anda ingin tetap menjaga hubungan baik dengan rekan kerja di instansi lama untuk membangun jejaring kerja yang sehat. Apa yang paling tepat Anda lakukan?",
+              "opsi": {
+                "A": "Meminta bantuan atau dukungan dari rekan lama saat dibutuhkan tanpa banyak menjaga hubungan sebelumnya.",
+                "B": "Menghubungi rekan lama sesekali untuk menjaga komunikasi dan saling berbagi kabar secara profesional.",
+                "C": "Mengajak rekan lama berbincang atau bertemu di luar jam kerja agar hubungan tetap baik dan bermanfaat.",
+                "D": "Fokus pada proses adaptasi lingkungan kerja yang baru dan menunggu rekan lama menghubungi lebih dulu.",
+                "E": "Mengirim kabar secara resmi ketika ada kegiatan penting di instansi baru agar hubungan tetap terjaga."
+              },
+              "skor": {
+                "A": 1,
+                "B": 5,
+                "C": 4,
+                "D": 2,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Hubungan lama ingin **tetap dijaga** walau sudah pindah. Yang dicari: **mulai lebih dulu**, **rutin**, dan tetap **profesional**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: **menghubungi sesekali** dan saling berbagi kabar. Komunikasinya dua arah dan tidak menunggu ada keperluan."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi C (skor 4)",
+                      "text": "Hubungan tetap hangat, tetapi lebih ke pertemanan pribadi di luar jam kerja dan menekankan manfaatnya."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Kabarnya resmi dan hanya saat ada acara, jadi kurang hangat."
+                    },
+                    {
+                      "label": "Opsi D (skor 2)",
+                      "text": "Pasif: menunggu dihubungi lebih dulu."
+                    },
+                    {
+                      "label": "Opsi A (skor 1)",
+                      "text": "Datang hanya saat butuh: memanfaatkan rekan, bukan menjaga relasi."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 1 di lembar tugas Amazing TKP Jejaring Kerja."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-amazing-02",
+              "pertanyaan": "Anda staf pengelola data di kantor dinas. Petugas BPBD meminta data warga di wilayah rawan banjir untuk menyusun program penanganan bencana. Apa yang Anda lakukan?",
+              "opsi": {
+                "A": "Mengirim seluruh data yang ada agar kebutuhan BPBD cepat terpenuhi.",
+                "B": "Meminta BPBD mengirim surat resmi sebelum data dapat diberikan.",
+                "C": "Menanyakan kebutuhan datanya lalu menyiapkannya sesuai prosedur kantor.",
+                "D": "Menyiapkan data yang tersedia sambil melaporkan permintaan itu ke atasan.",
+                "E": "Menyarankan BPBD mencari data dari sumber lain yang lebih lengkap."
+              },
+              "skor": {
+                "A": 2,
+                "B": 3,
+                "C": 5,
+                "D": 4,
+                "E": 1
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Instansi lain **butuh data** untuk kepentingan warga. Bantu, tetapi **sesuai prosedur**: data warga tidak boleh dibagikan sembarangan."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: **menanyakan kebutuhannya** dulu, lalu menyiapkan data **sesuai prosedur kantor**. Komunikasinya dua arah, datanya tepat, dan aturannya terjaga."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Sudah membantu dan berkoordinasi dengan atasan, tetapi data yang dibutuhkan belum ditanyakan."
+                    },
+                    {
+                      "label": "Opsi B (skor 3)",
+                      "text": "Surat resmi memang prosedur, tetapi kaku: berhenti di syarat, belum membantu."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Cepat, tetapi semua data warga dibuka tanpa prosedur."
+                    },
+                    {
+                      "label": "Opsi E (skor 1)",
+                      "text": "Melempar ke pihak lain, kerja samanya tidak terjadi."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 2 di lembar tugas Amazing TKP Jejaring Kerja."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-amazing-03",
+              "pertanyaan": "Anda diminta bekerja sama dengan rekan dari divisi lain dalam sebuah proyek. Rekan tersebut adalah pegawai difabel sehingga memiliki ritme kerja yang sedikit berbeda. Apa sikap Anda?",
+              "opsi": {
+                "A": "Membagi tugas sesuai kemampuan masing-masing sambil menyesuaikan pekerjaan agar tetap berjalan baik.",
+                "B": "Mengatur ritme kerja tim agar sesuai dengan kondisinya namun target proyek tetap dapat tercapai.",
+                "C": "Meminta atasan untuk mengganti rekan tersebut dengan pegawai lain yang dapat bekerja lebih cepat.",
+                "D": "Mengambil sebagian besar tugas dalam tim agar pekerjaan tetap berjalan lancar dan tidak merepotkan rekan tersebut.",
+                "E": "Membiarkan rekan tersebut mengerjakan bagiannya sendiri tanpa banyak melakukan penyesuaian agar lebih efisien."
+              },
+              "skor": {
+                "A": 5,
+                "B": 4,
+                "C": 1,
+                "D": 3,
+                "E": 2
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Rekan setara dengan **ritme kerja berbeda**. Kata kuncinya **kerja sama**: sesuaikan cara kerja supaya keduanya bisa berkontribusi."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **A**: tugas dibagi **sesuai kemampuan masing-masing** sambil menyesuaikan pekerjaan. Rekan difabel tetap berperan penuh."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi B (skor 4)",
+                      "text": "Target tetap dijaga, tetapi ritme seluruh tim harus mengikuti satu orang, dan mengatur tim bukan peran Anda sebagai rekan."
+                    },
+                    {
+                      "label": "Opsi D (skor 3)",
+                      "text": "Niatnya membantu, tetapi perannya diambil alih seolah ia tidak mampu."
+                    },
+                    {
+                      "label": "Opsi E (skor 2)",
+                      "text": "Masing-masing bekerja sendiri, kesulitannya dibiarkan."
+                    },
+                    {
+                      "label": "Opsi C (skor 1)",
+                      "text": "Diskriminatif: menyingkirkan rekan karena kondisinya."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 3 di lembar tugas Amazing TKP Jejaring Kerja."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-amazing-04",
+              "pertanyaan": "Anda mengikuti pelatihan kerja yang dihadiri peserta dari berbagai instansi. Kegiatan ini menjadi kesempatan untuk saling mengenal dan membangun hubungan kerja. Apa yang Anda lakukan untuk memanfaatkan kesempatan tersebut?",
+              "opsi": {
+                "A": "Berkenalan dengan beberapa peserta saat istirahat sambil berbagi pengalaman kerja masing-masing.",
+                "B": "Mengikuti seluruh sesi pelatihan sampai akhir lalu menunggu kesempatan lain untuk berdiskusi lebih lanjut.",
+                "C": "Lebih banyak berinteraksi dengan peserta yang sudah Anda kenal sebelumnya karena merasa komunikasi akan lebih mudah dan nyaman.",
+                "D": "Aktif berdiskusi dalam sesi pelatihan lalu berkenalan dengan peserta lain untuk membangun hubungan kerja.",
+                "E": "Menyiapkan beberapa pertanyaan lalu berbincang dengan para peserta yang hadir untuk menambah wawasan."
+              },
+              "skor": {
+                "A": 4,
+                "B": 2,
+                "C": 1,
+                "D": 5,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Pelatihan lintas instansi adalah **kesempatan membangun relasi** → **proaktif**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **D**: **aktif berdiskusi** di sesi pelatihan, lalu **berkenalan** untuk membangun hubungan kerja. Pelatihan dan relasinya sama-sama dapat."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Berkenalan dan berbagi pengalaman sudah baik, tetapi hanya saat istirahat dan dengan beberapa orang."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Aktif bertanya, tetapi tujuannya menambah wawasan, bukan membangun hubungan kerja."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Tertib ikut pelatihan, tetapi pasif dan menunggu kesempatan lain."
+                    },
+                    {
+                      "label": "Opsi C (skor 1)",
+                      "text": "Hanya bergaul dengan yang sudah dikenal karena nyaman, relasinya tidak bertambah."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 4 di lembar tugas Amazing TKP Jejaring Kerja."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-amazing-05",
+              "pertanyaan": "Sebagai pegawai baru yang paling senior secara usia, Anda menyadari rekan-rekan baru lebih mahir memanfaatkan platform digital untuk pekerjaan. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Mengalihkan pembicaraan ke topik yang Anda kuasai agar tetap berkontribusi.",
+                "B": "Lebih banyak diam agar kekurangan Anda tidak terlihat.",
+                "C": "Mengakui keahlian rekan, lalu bertanya dan belajar dari mereka secara terbuka.",
+                "D": "Mengamati cara mereka bekerja lalu mempelajarinya sendiri.",
+                "E": "Bertanya secara pribadi setelah pertemuan agar diskusi tetap lancar."
+              },
+              "skor": {
+                "A": 2,
+                "B": 1,
+                "C": 5,
+                "D": 3,
+                "E": 4
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Rekan lebih muda tetapi **lebih mahir**. Hadapi kekurangan diri: **hargai keahlian rekan dan belajar**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: **mengakui keahlian** rekan, lalu **bertanya dan belajar secara terbuka**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi E (skor 4)",
+                      "text": "Mau belajar, tetapi diam-diam setelah pertemuan, jadi kurang terbuka."
+                    },
+                    {
+                      "label": "Opsi D (skor 3)",
+                      "text": "Belajar sendiri tanpa berinteraksi."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Menghindari topik, kekurangannya tetap ada."
+                    },
+                    {
+                      "label": "Opsi B (skor 1)",
+                      "text": "Diam untuk menutupi kekurangan: tidak belajar dan tidak berkontribusi."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 5 di lembar tugas Amazing TKP Jejaring Kerja."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-amazing-06",
+              "pertanyaan": "Anda menyiapkan kegiatan pelayanan masyarakat di kelurahan bersama beberapa unit kerja. Dalam rapat, tiap unit punya prioritas program berbeda sehingga diskusi berlarut. Apa sikap Anda?",
+              "opsi": {
+                "A": "Mendengarkan semua pendapat lalu menggabungkan ide yang paling memungkinkan.",
+                "B": "Mengusulkan agar tiap unit menjalankan programnya masing-masing.",
+                "C": "Menunggu keputusan pemerintah pusat agar arah kegiatan lebih jelas.",
+                "D": "Menyarankan kegiatan mengikuti rencana unit yang paling siap.",
+                "E": "Mengajak tiap unit menyampaikan prioritasnya lalu mencari kegiatan yang disepakati bersama."
+              },
+              "skor": {
+                "A": 4,
+                "B": 2,
+                "C": 1,
+                "D": 3,
+                "E": 5
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Tiap unit punya **prioritas berbeda** → **diskusi** sampai sepakat."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **E**: tiap unit **menyampaikan prioritasnya**, lalu kegiatannya **disepakati bersama**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Semua didengar, tetapi Anda sendiri yang menggabungkan idenya."
+                    },
+                    {
+                      "label": "Opsi D (skor 3)",
+                      "text": "Cepat selesai, tetapi usulan unit lain diabaikan."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Berjalan sendiri-sendiri, bukan kegiatan bersama."
+                    },
+                    {
+                      "label": "Opsi C (skor 1)",
+                      "text": "Pasif, padahal urusan kelurahan bisa diputuskan di rapat."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 6 di lembar tugas Amazing TKP Jejaring Kerja."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-amazing-07",
+              "pertanyaan": "Anda adalah ketua karang taruna yang sedang mengadakan kegiatan gotong royong di lingkungan desa. Anda melihat beberapa warga baru yang ikut kegiatan tampak kurang aktif karena baru pertama kali terlibat dalam kegiatan bersama. Apa yang Anda lakukan?",
+              "opsi": {
+                "A": "Meminta anggota karang taruna yang lain membantu membimbing warga baru selama kegiatan berlangsung.",
+                "B": "Membiarkan warga baru mengamati kegiatan terlebih dahulu tanpa perlu terlibat langsung dalam pekerjaan.",
+                "C": "Mengajak warga baru berbincang dan menjelaskan kegiatan agar mereka merasa lebih nyaman berpartisipasi.",
+                "D": "Mengarahkan warga baru pada tugas yang sederhana agar mereka bisa mulai terlibat dalam kegiatan bersama.",
+                "E": "Membiarkan mereka mengikuti kegiatan sesuai kemampuan sambil melihat bagaimana mereka menyesuaikan diri."
+              },
+              "skor": {
+                "A": 3,
+                "B": 1,
+                "C": 5,
+                "D": 4,
+                "E": 2
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda **ketua**, dan warga baru kurang aktif karena **baru pertama kali ikut**. Akar masalahnya belum kenal dan belum paham kegiatannya."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: **mengajak berbincang dan menjelaskan kegiatan** supaya mereka nyaman, lalu ikut dengan sendirinya."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Mereka jadi terlibat, tetapi langsung diberi tugas sebelum merasa nyaman."
+                    },
+                    {
+                      "label": "Opsi A (skor 3)",
+                      "text": "Solusinya ada, tetapi dilempar ke anggota lain."
+                    },
+                    {
+                      "label": "Opsi E (skor 2)",
+                      "text": "Pasif: hanya melihat bagaimana mereka menyesuaikan diri."
+                    },
+                    {
+                      "label": "Opsi B (skor 1)",
+                      "text": "Membiarkan mereka hanya menonton."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 7 di lembar tugas Amazing TKP Jejaring Kerja."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-amazing-08",
+              "pertanyaan": "Anda pegawai baru di puskesmas. Rekan senior sering menjelaskan prosedur pelayanan secara tidak lengkap sehingga Anda sulit memahami alur kerja. Saat Anda bertanya lagi, ia menyuruh Anda belajar sendiri seperti dirinya dulu. Apa sikap Anda?",
+              "opsi": {
+                "A": "Mengamati cara kerjanya lalu mencari informasi tambahan sendiri.",
+                "B": "Tetap menjaga komunikasi baik sambil belajar dari pengalamannya.",
+                "C": "Menjalankan tugas semampunya meski informasi belum lengkap.",
+                "D": "Bertanya kepada rekan lain yang lebih terbuka.",
+                "E": "Mengabaikan rekan tersebut karena sikapnya kurang mendukung."
+              },
+              "skor": {
+                "A": 3,
+                "B": 5,
+                "C": 2,
+                "D": 4,
+                "E": 1
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Senior kurang membantu, tetapi Anda **pegawai baru** yang masih perlu belajar darinya. Kuncinya **hubungan tetap dijaga sambil belajar**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: **komunikasi tetap baik** dan Anda tetap **belajar dari pengalamannya**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Informasinya didapat, tetapi hubungan dengan senior itu ditinggalkan."
+                    },
+                    {
+                      "label": "Opsi A (skor 3)",
+                      "text": "Mau berusaha, tetapi sendirian tanpa komunikasi."
+                    },
+                    {
+                      "label": "Opsi C (skor 2)",
+                      "text": "Alur kerja yang belum dipahami dibiarkan, pelayanan bisa keliru."
+                    },
+                    {
+                      "label": "Opsi E (skor 1)",
+                      "text": "Memutus hubungan karena tersinggung."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 8 di lembar tugas Amazing TKP Jejaring Kerja."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-amazing-09",
+              "pertanyaan": "Anda koordinator lapangan dinas perhubungan saat ada acara besar di kota. Tim pengatur lalu lintas dan tim pengawas lapangan sering salah paham sehingga pengaturan kendaraan jadi terlambat. Apa langkah terbaik Anda?",
+              "opsi": {
+                "A": "Mengadakan rapat harian agar kedua tim satu pemahaman dan bersinergi.",
+                "B": "Meminta tim pengawas menyesuaikan diri dengan tim pengatur lalu lintas.",
+                "C": "Mengandalkan laporan tertulis dari tiap tim tanpa banyak campur tangan.",
+                "D": "Melaporkan masalah komunikasi antartim kepada atasan.",
+                "E": "Membiarkan tiap tim mengatur ritme kerjanya sendiri."
+              },
+              "skor": {
+                "A": 5,
+                "B": 3,
+                "C": 2,
+                "D": 4,
+                "E": 1
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda **koordinator**, dan dua tim **salah paham**. Maksimalkan peran: **pertemukan keduanya**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **A**: **rapat harian** menyatukan pemahaman, jadi akar masalahnya selesai."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Masalahnya ditindaklanjuti, tetapi dilempar ke atasan padahal masih wewenang koordinator."
+                    },
+                    {
+                      "label": "Opsi B (skor 3)",
+                      "text": "Mencoba menyelaraskan, tetapi hanya satu tim yang diminta menyesuaikan diri."
+                    },
+                    {
+                      "label": "Opsi C (skor 2)",
+                      "text": "Komunikasinya satu arah, salah pahamnya tetap ada."
+                    },
+                    {
+                      "label": "Opsi E (skor 1)",
+                      "text": "Membiarkan kedua tim berjalan sendiri-sendiri."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 9 di lembar tugas Amazing TKP Jejaring Kerja."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-amazing-10",
+              "pertanyaan": "Anda ketua tim riset kampus. Dua anggota tim sering berdebat soal metode penelitian sehingga proyek jadi terhambat. Apa yang Anda lakukan?",
+              "opsi": {
+                "A": "Mengabaikan konflik dan fokus pada tugas Anda sendiri.",
+                "B": "Mengusulkan kepada dosen pembimbing agar salah satu anggota diganti.",
+                "C": "Mengajak kedua anggota berdiskusi untuk mencari titik temu.",
+                "D": "Menyarankan tiap anggota bekerja sendiri lalu membandingkan hasilnya.",
+                "E": "Mendukung pihak yang menurut Anda benar agar ada keputusan."
+              },
+              "skor": {
+                "A": 1,
+                "B": 2,
+                "C": 5,
+                "D": 4,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda **ketua**, dan dua anggota **beda pendapat** → **diskusi** untuk mencari titik temu."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: **mengajak keduanya berdiskusi** sampai ketemu jalan tengah."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Keputusannya bisa berdasar hasil, tetapi bekerja terpisah dan pekerjaannya jadi dua kali."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Ada keputusan, tetapi memihak dan hubungan tim bisa memburuk."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Menyingkirkan anggota, bukan menyelesaikan perbedaannya."
+                    },
+                    {
+                      "label": "Opsi A (skor 1)",
+                      "text": "Ketua membiarkan konflik, proyek tetap terhambat."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 10 di lembar tugas Amazing TKP Jejaring Kerja."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-amazing-11",
+              "pertanyaan": "Anda baru menjabat sebagai kepala puskesmas dan ingin membangun komunikasi yang baik dengan tenaga medis dan staf administrasi. Apa yang sebaiknya Anda lakukan?",
+              "opsi": {
+                "A": "Mengadakan pelatihan bersama untuk meningkatkan koordinasi pelayanan.",
+                "B": "Berbagi informasi kebijakan kesehatan yang membantu penanganan pasien.",
+                "C": "Memberikan umpan balik dan evaluasi kinerja secara berkala.",
+                "D": "Mendorong tenaga medis terlibat dalam program baru puskesmas.",
+                "E": "Mengadakan pertemuan rutin dengan tenaga medis dan staf untuk membahas kendala dan memperkuat kerja sama."
+              },
+              "skor": {
+                "A": 4,
+                "B": 2,
+                "C": 3,
+                "D": 1,
+                "E": 5
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Tujuannya **membangun komunikasi** dengan **tenaga medis dan staf**. Cari yang dua arah dan melibatkan semuanya."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **E**: **pertemuan rutin** dengan kedua pihak untuk **membahas kendala** dan memperkuat kerja sama."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Melibatkan semua dan meningkatkan koordinasi, tetapi fokusnya pelatihan, bukan saling bicara."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Berkala, tetapi arahnya dari atasan ke bawahan."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Informasi satu arah dan hanya soal penanganan pasien."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Hanya tenaga medis, dan mendorong program tidak membangun komunikasi."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 11 di lembar tugas Amazing TKP Jejaring Kerja."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-amazing-12",
+              "pertanyaan": "Target kerja tim Anda minggu ini sangat padat. Rekan satu tim mengajukan cuti dua hari untuk merayakan Idulfitri sehingga beban kerja Anda akan bertambah jika cutinya disetujui. Apa yang Anda lakukan?",
+              "opsi": {
+                "A": "Menyampaikan keberatan kepada rekan karena merasa tidak adil.",
+                "B": "Meminta atasan meninjau ulang permohonan cuti rekan.",
+                "C": "Menyarankan rekan mengurangi jumlah hari cutinya.",
+                "D": "Menerima tambahan beban kerja karena cuti adalah hak rekan.",
+                "E": "Membagi pekerjaan bersama rekan sebelum ia cuti agar target tercapai."
+              },
+              "skor": {
+                "A": 1,
+                "B": 2,
+                "C": 3,
+                "D": 4,
+                "E": 5
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Cuti Idulfitri adalah **hak** rekan, tetapi target tim juga harus tercapai → **kerja sama**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **E**: pekerjaan **dibagi bersama sebelum cuti**, jadi haknya dihargai dan **target tercapai**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Haknya dihargai, tetapi beban ditanggung sendiri tanpa mengatur pekerjaannya."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Mencari jalan tengah, tetapi mengurangi hak rekan."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Menghalangi cuti lewat atasan."
+                    },
+                    {
+                      "label": "Opsi A (skor 1)",
+                      "text": "Mementingkan diri sendiri dan memicu konflik."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 12 di lembar tugas Amazing TKP Jejaring Kerja."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-amazing-13",
+              "pertanyaan": "Anda baru bekerja di organisasi yang anggotanya berasal dari berbagai daerah. Ada rekan yang sangat kompeten, tetapi cara kerjanya berbeda sehingga kerja tim kadang kurang selaras. Bagaimana sikap Anda?",
+              "opsi": {
+                "A": "Mengusulkan agar semua anggota memakai cara kerja yang sama.",
+                "B": "Menerima perbedaan cara kerjanya dan tetap bekerja sama secara profesional.",
+                "C": "Memahami cara kerjanya agar ritme tim bisa disesuaikan.",
+                "D": "Mengurangi interaksi dengannya agar pekerjaan Anda lancar.",
+                "E": "Meminta rekan tersebut mengurangi keterlibatannya dalam proyek."
+              },
+              "skor": {
+                "A": 3,
+                "B": 4,
+                "C": 5,
+                "D": 2,
+                "E": 1
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Rekan kompeten, tetapi **cara kerjanya berbeda** sehingga tim **kurang selaras**. Sesuaikan cara kerjanya."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: **memahami cara kerjanya** supaya **ritme tim bisa disesuaikan**. Akar masalahnya selesai."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi B (skor 4)",
+                      "text": "Menghargai perbedaan, tetapi tim tetap kurang selaras."
+                    },
+                    {
+                      "label": "Opsi A (skor 3)",
+                      "text": "Tim jadi seragam, tetapi kelebihan cara kerja tiap orang hilang."
+                    },
+                    {
+                      "label": "Opsi D (skor 2)",
+                      "text": "Menghindari rekan, kerja tim makin renggang."
+                    },
+                    {
+                      "label": "Opsi E (skor 1)",
+                      "text": "Menyingkirkan rekan yang justru kompeten."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 13 di lembar tugas Amazing TKP Jejaring Kerja."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-amazing-14",
+              "pertanyaan": "Sebagai mahasiswa baru, Anda sering mendapat tugas kelompok dan dosen membebaskan pembentukan kelompok. Anda melihat banyak mahasiswa memilih kelompok berdasarkan latar belakang yang sama, padahal hal itu membatasi kesempatan belajar dari sudut pandang berbeda. Apa sikap Anda?",
+              "opsi": {
+                "A": "Mengusulkan kepada dosen agar pembagian kelompok dibuat lebih beragam.",
+                "B": "Mengajak teman membentuk kelompok yang beragam sebagai contoh.",
+                "C": "Membaur dengan mahasiswa dari berbagai latar belakang.",
+                "D": "Tetap berkelompok dengan yang berlatar belakang sama karena lebih nyaman.",
+                "E": "Membiarkan saja karena setiap mahasiswa berhak memilih kelompoknya."
+              },
+              "skor": {
+                "A": 4,
+                "B": 5,
+                "C": 3,
+                "D": 1,
+                "E": 2
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Masalahnya **banyak mahasiswa** berkelompok dengan latar yang sama. Latar berbeda → **kolaborasi**, dan Anda bisa **memulainya sendiri**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: **mengajak teman** membentuk kelompok beragam sekaligus **memberi contoh**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Manfaatnya untuk semua, tetapi bergantung pada dosen yang sudah membebaskan pembagian kelompok."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Baik untuk diri sendiri, tetapi belum mengajak teman lain."
+                    },
+                    {
+                      "label": "Opsi E (skor 2)",
+                      "text": "Pasif, kebiasaannya tidak berubah."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Ikut membatasi diri karena nyaman."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 14 di lembar tugas Amazing TKP Jejaring Kerja."
+                }
+              ]
+            },
+            {
+              "id": "tkp-jk-amazing-15",
+              "pertanyaan": "Sebagai kepala sekolah, Anda ingin bekerja sama dengan komunitas literasi untuk meningkatkan minat baca siswa. Apa langkah awal yang Anda lakukan?",
+              "opsi": {
+                "A": "Meminta komunitas literasi segera mengadakan kegiatan untuk siswa.",
+                "B": "Bertemu komunitas literasi untuk membahas bentuk keterlibatan mereka.",
+                "C": "Menawarkan fasilitas sekolah untuk kegiatan membaca warga sekitar.",
+                "D": "Mengundang komunitas literasi melihat kegiatan membaca di sekolah.",
+                "E": "Menyusun rencana kerja sama yang menguntungkan kedua pihak."
+              },
+              "skor": {
+                "A": 2,
+                "B": 5,
+                "C": 1,
+                "D": 3,
+                "E": 4
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Yang ditanya **langkah awal** kerja sama dengan pihak baru → **bertemu dan membahas bersama** dulu."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: **bertemu** untuk membahas **bentuk keterlibatan** mereka."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi E (skor 4)",
+                      "text": "Menguntungkan kedua pihak, tetapi disusun sebelum berbicara dengan komunitasnya."
+                    },
+                    {
+                      "label": "Opsi D (skor 3)",
+                      "text": "Membuka perkenalan, tetapi bentuk kerja samanya belum dibahas."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Sepihak: langsung menyuruh tanpa kesepakatan."
+                    },
+                    {
+                      "label": "Opsi C (skor 1)",
+                      "text": "Sasarannya warga sekitar, bukan minat baca siswa."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 15 di lembar tugas Amazing TKP Jejaring Kerja."
                 }
               ]
             }
