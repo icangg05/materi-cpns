@@ -6,7 +6,8 @@
 // - kecil: kartu di kanan bawah; halaman di belakangnya tetap bisa dipakai.
 // Keduanya satu elemen <dialog> yang sama (showModal ↔ open): iframe yang dipindah tempat akan memuat
 // ulang videonya. Karena itu juga komponen Dialog (yang selalu modal) tidak dipakai di sini.
-// Tombolnya di bawah video, tidak menumpuk di atasnya (aturan pemutar sematan YouTube).
+// Tombolnya di bawah video, tidak menumpuk di atasnya (aturan pemutar sematan YouTube). Di layar penuh
+// tombolnya hilang setelah beberapa detik diam (useDiam).
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Ikon, IkonDrive, IkonYouTube } from './Ikon.jsx';
 import { useDialog } from './Dialog.jsx';
@@ -22,6 +23,71 @@ const AWAL = { siap: false, main: false, tunggu: false, selesai: false, t: 0, d:
 
 const FOKUS = 'focus:outline-hidden focus-visible:ring-2 focus-visible:ring-emas-300';
 const TOMBOL = `grid h-11 w-11 shrink-0 place-items-center rounded-full text-white transition-colors hover:bg-white/15 active:bg-white/25 disabled:pointer-events-none disabled:opacity-40 ${FOKUS}`;
+
+const BISA_HOVER = matchMedia('(hover: hover) and (pointer: fine)').matches; // memakai tetikus, bukan layar sentuh
+const DIAM = 3000; // ms tanpa gerakan sampai dianggap diam
+const INTIP = 500; // ms
+
+/**
+ * Pengguna diam (tidak menggerakkan kursor, mengetuk, atau mengetik) selama `aktif`: 0 = tidak, 1 = hampir,
+ * 2 = ya. Gerakan kursor di atas iframe YouTube tidak terlihat dari halaman ini, jadi mulai tahap 1 videonya
+ * ditutup lapisan bening (.pemutar-lapis) yang menangkapnya; kursor juga jadi keluar dari iframe, sehingga
+ * tulisan YouTube di atas video ikut hilang. Tahap 1 memberi kesempatan gerakan yang sedang berlangsung
+ * terlihat dulu, supaya tombol tidak hilang lalu langsung muncul lagi.
+ * @param {() => void} saatKlik lapisan diklik dengan tetikus (layar sentuh: ketukannya hanya memunculkan tombol)
+ */
+function useDiam(refIsi, aktif, saatKlik) {
+  const [diam, setDiam] = useState(0);
+  const klik = useRef(saatKlik);
+  klik.current = saatKlik;
+  useEffect(() => {
+    if (!aktif) return;
+    const isi = refIsi.current;
+    let jam = 0;
+    let titik = null; // letak kursor saat pertama terlihat di lapisan
+    let alat = ''; // 'mouse' | 'touch' | 'pen'
+    const diLapisan = (e) => e.target.matches('.pemutar-lapis');
+    // Tombol sedang ditekan (mis. garis waktu digeser) atau menu kecepatan terbuka
+    const dipakai = () => isi.querySelector('.pemutar-kaki :active') || (CSS.supports('selector(:open)') && isi.querySelector('select:open'));
+    function mulai() {
+      clearTimeout(jam);
+      setDiam(0);
+      jam = setTimeout(hampir, DIAM);
+    }
+    function hampir() {
+      if (dipakai()) return mulai();
+      titik = null;
+      setDiam(1);
+      jam = setTimeout(() => setDiam(2), INTIP);
+    }
+    function gerak(e) {
+      if (diLapisan(e)) {
+        // Lapisan yang baru muncul di bawah kursor diam juga mengabarkan "gerakan": harus benar-benar bergeser
+        titik ??= [e.clientX, e.clientY];
+        if (e.pointerType !== 'mouse' || Math.hypot(e.clientX - titik[0], e.clientY - titik[1]) < 4) return;
+      }
+      mulai();
+    }
+    // Lapisan baru dilepas saat click, supaya ketukannya tidak tembus ke video di baliknya
+    function tekan(e) {
+      alat = e.pointerType;
+      if (!diLapisan(e)) mulai();
+    }
+    function ketuk(e) {
+      if (alat === 'mouse' && diLapisan(e)) klik.current();
+      mulai();
+    }
+    const daftar = { pointermove: gerak, pointerdown: tekan, click: ketuk, keydown: mulai };
+    for (const [e, f] of Object.entries(daftar)) isi.addEventListener(e, f);
+    mulai();
+    return () => {
+      clearTimeout(jam);
+      for (const [e, f] of Object.entries(daftar)) isi.removeEventListener(e, f);
+      setDiam(0);
+    };
+  }, [refIsi, aktif]);
+  return diam;
+}
 
 /** Elemen yang membuka pemutar: fokus dikembalikan ke sana saat pemutar ditutup. */
 let pemicu = null;
@@ -161,6 +227,15 @@ function Jendela({ video, besar, onBesar, onKecil, onTutup }) {
     refIsi.current.requestFullscreen().then(() => window.screen.orientation?.lock?.('landscape').catch(() => {})).catch(() => {});
   }
 
+  // ---- Layar penuh: tombol hilang saat diam. Video YouTube di jendela besar: tulisan YouTube-nya saja ----
+  const diam = useDiam(refIsi, besar && st.main && !st.galat && (penuh || (BISA_HOVER && info.jenis === 'youtube')), () => mesin.current.jeda());
+  const bersih = penuh && diam === 2;
+  useLayoutEffect(() => {
+    // Tombol yang sedang fokus ikut hilang: fokus dipindah, supaya papan ketik tetap sampai ke pemutar
+    const isi = refIsi.current;
+    if (bersih && isi.querySelector('.pemutar-kaki')?.contains(document.activeElement)) isi.focus({ preventScroll: true });
+  }, [bersih]);
+
   const gantiPutar = () => (st.main ? mesin.current.jeda() : mesin.current.putar());
   const ke = (t) => mesin.current.ke(Math.max(0, Math.min(t, st.d || t)));
   function gantiSubtitle() {
@@ -203,7 +278,7 @@ function Jendela({ video, besar, onBesar, onKecil, onTutup }) {
       onClick={(e) => besar && e.target === e.currentTarget && onKecil()}
       onKeyDown={saatTombol}
     >
-      <div ref={refIsi} tabIndex={-1} className="pemutar-isi focus:outline-hidden">
+      <div ref={refIsi} tabIndex={-1} className="pemutar-isi focus:outline-hidden" data-bersih={bersih ? '' : undefined}>
         {besar && (
           <div className="pemutar-atas flex items-center gap-1 py-1 pl-4 pr-1.5">
             <p className="mr-auto line-clamp-2 min-w-0 font-display text-sm font-bold leading-snug text-white sm:line-clamp-1">{judul}</p>
@@ -214,6 +289,7 @@ function Jendela({ video, besar, onBesar, onKecil, onTutup }) {
         <div className="pemutar-bingkai">
           {/* Diisi mesin (lib/mesinVideo.js), tidak diisi React */}
           <div ref={refLayar} className="pemutar-layar" />
+          {diam > 0 && <div className="pemutar-lapis" aria-hidden="true" />}
           {st.galat && <Galat video={video} besar={besar} pesan={st.galat} onUlang={() => setPercobaan((n) => n + 1)} />}
         </div>
         {besar ? (

@@ -571,6 +571,21 @@ body:has(.pemutar[data-mode="kecil"]) .tombol-isi {
   object-fit: contain;
 }
 
+/* Penangkap gerakan kursor saat pengguna diam (useDiam) */
+.pemutar-lapis {
+  position: absolute;
+  inset: 0;
+}
+
+/* Layar penuh dan pengguna diam: hanya video */
+.pemutar-isi[data-bersih] {
+  cursor: none;
+}
+
+.pemutar-isi[data-bersih] .pemutar-kaki {
+  display: none;
+}
+
 /* HP tegak: video dan tombolnya di tengah layar, judul tetap di atas */
 .pemutar[data-mode="besar"] .pemutar-bingkai {
   margin-top: auto;
