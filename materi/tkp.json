@@ -3,6 +3,2853 @@
   "judul": "Rangkuman Materi TKP",
   "bab": [
     {
+      "id": "pelayanan-publik",
+      "judul": "Pelayanan Publik",
+      "deskripsi": "Melayani masyarakat dengan prima tanpa melanggar SOP: lima kata kunci, cara menjawab, dan 43 latihan soal (30 dari video kelas, 13 dari lembar Amazing TKP).",
+      "topik": "pelayanan-publik",
+      "subbab": [
+        {
+          "id": "konsep-kata-kunci",
+          "judul": "Konsep & Kata Kunci",
+          "subjudul": "Apa yang diuji, lima kata kunci, dan ciri opsi bernilai rendah",
+          "referensi": [
+            {
+              "judul": "Video kelas SKD TKP: Pelayanan Publik (Al Faiz)",
+              "url": "https://drive.google.com/file/d/1El5AJtoQ7ZSMnHaXoYwbeInnAycfCP25/view?usp=sharing",
+              "video": true
+            }
+          ],
+          "konten": [
+            {
+              "type": "paragraph",
+              "text": "Pelayanan publik adalah kegiatan memenuhi kebutuhan warga akan barang, jasa, dan layanan administrasi **sesuai peraturan** (UU No. 25 Tahun 2009). Yang diuji: cara Anda **melayani masyarakat**."
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Rumus utama: pelayanan prima + SOP",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "text": "Layani sebaik mungkin, tetapi **SOP adalah batasnya**. Teller yang ramah tetap tidak boleh membocorkan saldo nasabah lain; kenalan yang terburu-buru tetap ikut antrean."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Ciri Soal"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "text": "Anda **petugas layanan**: loket, kelurahan, customer service, teller, perawat, guru, admin media sosial."
+                },
+                {
+                  "text": "Atau **pemangku kepentingan** (pengambil kebijakan): manajer, kepala dinas, wali kota, gubernur."
+                },
+                {
+                  "text": "Ada **warga** yang bingung, mengeluh, minta didahulukan, atau sulit mengakses layanan."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Lima Kata Kunci"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Kata kunci",
+                "Dipakai saat soal menyebut…",
+                "Opsi bernilai 5"
+              ],
+              "rows": [
+                [
+                  "**Kebutuhan warga**",
+                  "Warga kesulitan: lansia, difabel, sakit, tidak paham",
+                  "Bantuan yang langsung menyelesaikan masalahnya"
+                ],
+                [
+                  "**Manfaat luas**",
+                  "Anda kepala, manajer, atau gubernur",
+                  "Kebijakan atau program yang dirasakan banyak orang"
+                ],
+                [
+                  "**SOP**",
+                  "Minta didahulukan, minta data orang lain, bingkisan, rekan melanggar aturan",
+                  "Ikuti aturan, lalu jelaskan alasannya"
+                ],
+                [
+                  "**Hak atas informasi**",
+                  "Keluhan, layanan tertahan, menanyakan kepastian",
+                  "Penyebab **dan** jalan keluarnya dijelaskan"
+                ],
+                [
+                  "**Sopan, informatif, komunikatif**",
+                  "Warga marah, protes, atau bingung",
+                  "Ramah, jelas, dan **dimengerti** warga"
+                ]
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Informatif belum tentu komunikatif",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "text": "Informatif: isinya benar. Komunikatif: warga **mengerti**. Lansia yang hanya paham bahasa daerah tidak tertolong oleh penjelasan yang diulang lebih keras."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Siapa yang Boleh Didahulukan"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "text": "**Pasien darurat, lansia, ibu hamil, penyandang disabilitas, dan anak kecil.** Mendahulukan mereka tetap sesuai SOP."
+                },
+                {
+                  "text": "Kalau bertemu, yang paling **darurat** menang: korban kecelakaan didahulukan dari lansia yang batuk pilek."
+                },
+                {
+                  "text": "“Buru-buru” atau “ingin cepat pulang” **bukan** alasan."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Ciri Opsi Bernilai Rendah"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Menyuruh menunggu",
+                  "text": "bersabar, kembali besok, menunggu pengumuman, jadwal, atau arahan atasan"
+                },
+                {
+                  "label": "Membebani warga",
+                  "text": "membawa pendamping, membaca ulang petunjuk, bertanya sendiri ke bagian lain"
+                },
+                {
+                  "label": "Menebak",
+                  "text": "memperkirakan, mengandalkan ingatan, “berdasarkan pengalaman”"
+                },
+                {
+                  "label": "Memihak",
+                  "text": "mendahulukan kenalan, menerima bingkisan"
+                },
+                {
+                  "label": "Membela diri",
+                  "text": "“sudah sesuai aturan”, menghapus komentar, menyalahkan warga"
+                },
+                {
+                  "label": "Membiarkan",
+                  "text": "kesalahan atau pelanggaran tidak ditindaklanjuti"
+                }
+              ]
+            }
+          ],
+          "soal": []
+        },
+        {
+          "id": "cara-menjawab",
+          "judul": "Cara Menjawab Soal",
+          "subjudul": "Empat langkah, pembeda skor 5 dan 4, dan pola yang sering keluar",
+          "referensi": [
+            {
+              "judul": "Video kelas SKD TKP: Pelayanan Publik (Al Faiz)",
+              "url": "https://drive.google.com/file/d/1El5AJtoQ7ZSMnHaXoYwbeInnAycfCP25/view?usp=sharing",
+              "video": true
+            }
+          ],
+          "konten": [
+            {
+              "type": "paragraph",
+              "text": "Di soal terbaru, semua opsi sering terdengar baik. Pembedanya ada di **peran Anda** dan **masalah inti** di soal."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Empat Langkah"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Kenali peran Anda",
+                  "text": "**Petugas** melayani langsung sesuai tugasnya. **Pemangku kepentingan** membuat kebijakan. Contoh sampah menumpuk: petugas kebersihan membersihkan, gubernur membuat aturan."
+                },
+                {
+                  "label": "Cari masalah intinya",
+                  "text": "Selalu tertulis di soal, dan jawabannya harus menyentuh itu. Korban banjir butuh sandang dan pangan, bukan sekolah gratis."
+                },
+                {
+                  "label": "Coret opsi bernilai rendah",
+                  "text": "Biasanya tersisa dua opsi."
+                },
+                {
+                  "label": "Pilih yang paling tuntas",
+                  "text": "Masalah selesai, **cepat**, sesuai SOP, dan **instansi** yang menyelesaikannya, bukan warga."
+                }
+              ],
+              "ordered": true
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Jangan menambah cerita sendiri",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "text": "Jawab sesuai yang tertulis, bukan pengalaman pribadi. Jangan berpikir “kalau tidak ada rekan yang bisa bahasa daerah, bagaimana?” Kalau soal tidak membatasinya, berarti **bisa dilakukan**."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Pembeda Skor 5 dan 4"
+            },
+            {
+              "type": "paragraph",
+              "text": "Opsi di kiri tanda **>** bernilai 5, di kanannya 4."
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Membantu langsung",
+                  "text": "menunjukkan raknya **>** menjelaskan arahnya"
+                },
+                {
+                  "label": "Ahlinya",
+                  "text": "menghubungi teknisi **>** mengecek sendiri"
+                },
+                {
+                  "label": "Sumber resmi",
+                  "text": "bertanya ke koordinator jadwal **>** mencocokkan tanggal pengumuman"
+                },
+                {
+                  "label": "Penyebab dan solusi",
+                  "text": "menjelaskan sebab dan cara memperbaiki **>** mengarahkan ke instansi lain"
+                },
+                {
+                  "label": "Suara warga",
+                  "text": "survei **>** mengamati sendiri atau meniru daerah lain"
+                },
+                {
+                  "label": "Dua arah",
+                  "text": "sosialisasi dengan tanya jawab **>** lewat tokoh masyarakat"
+                },
+                {
+                  "label": "Terbuka untuk semua",
+                  "text": "laporan yang bisa diakses publik **>** paparan untuk perwakilan warga"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Pola yang Sering Keluar"
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Warga meminta atau mengeluh"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Minta didahulukan",
+                  "text": "sesuai nomor antrean, jelaskan aturannya"
+                },
+                {
+                  "label": "Minta data orang lain",
+                  "text": "tolak, jelaskan bahwa itu rahasia"
+                },
+                {
+                  "label": "Memberi bingkisan",
+                  "text": "tolak dengan sopan, jelaskan larangannya"
+                },
+                {
+                  "label": "Bukan wewenang Anda",
+                  "text": "jelaskan cara mengurusnya ke yang berwenang"
+                },
+                {
+                  "label": "Anda atau instansi salah",
+                  "text": "minta maaf, lalu langsung perbaiki"
+                },
+                {
+                  "label": "Protes, padahal sudah sesuai SOP",
+                  "text": "jelaskan keadaannya dan perkiraan waktunya"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Rekan melanggar aturan"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Tidak disebut berulang",
+                  "text": "ingatkan rekannya"
+                },
+                {
+                  "label": "Sering, atau sudah diingatkan",
+                  "text": "lapor atasan"
+                },
+                {
+                  "label": "KKN atau gratifikasi",
+                  "text": "lapor atasan walau baru sekali"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Membenahi layanan"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Ingin tahu kebutuhan atau kepuasan warga",
+                  "text": "survei atau masukan langsung"
+                },
+                {
+                  "label": "Warga harus memahami kebijakan baru",
+                  "text": "sosialisasi dengan tanya jawab"
+                },
+                {
+                  "label": "Meningkatkan kepercayaan publik",
+                  "text": "transparansi"
+                },
+                {
+                  "label": "Banyak pegawai belum mampu",
+                  "text": "pelatihan (di atas seminar, belajar dari senior, dan belajar mandiri)"
+                },
+                {
+                  "label": "Proses lama atau berbelit",
+                  "text": "sistem digital atau alur yang disederhanakan, tanpa melanggar aturan"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Soal pandangan"
+            },
+            {
+              "type": "paragraph",
+              "text": "Soalnya bertanya “Pandangan Anda…”. Pilih yang **introspeksi**: layanan yang menyesuaikan warga, bukan menyalahkan warga."
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Waktu mepet? Cari “minta maaf”",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "text": "Menurut pengajar, opsi dengan **minta maaf** hampir tidak pernah bernilai 1 atau 2, jadi aman dipilih. Nilainya belum tentu 5: kalau layanan sudah sesuai SOP, yang menang adalah opsi yang **memberi kejelasan**."
+                }
+              ]
+            }
+          ],
+          "soal": []
+        },
+        {
+          "id": "antrean-sop",
+          "judul": "Antrean, SOP & Integritas",
+          "subjudul": "Minta didahulukan, data rahasia, bingkisan, dan rekan yang melanggar aturan",
+          "referensi": [
+            {
+              "judul": "Video kelas SKD TKP: Pelayanan Publik (Al Faiz)",
+              "url": "https://drive.google.com/file/d/1El5AJtoQ7ZSMnHaXoYwbeInnAycfCP25/view?usp=sharing",
+              "video": true
+            }
+          ],
+          "konten": [
+            {
+              "type": "paragraph",
+              "text": "Ada permintaan atau kebiasaan yang **melanggar aturan** → kembalikan ke **SOP**, lalu jelaskan alasannya."
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Dari warga",
+                  "text": "tolak dengan sopan dan jelaskan aturannya (soal 1, 3, dan 4)."
+                },
+                {
+                  "label": "Dari rekan",
+                  "text": "ingatkan dulu (soal 2); lapor atasan kalau **sering** atau **sudah diingatkan** (soal 6)."
+                },
+                {
+                  "label": "Kesalahan kecil",
+                  "text": "langsung perbaiki (soal 5)."
+                }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tkp-pp-05",
+              "pertanyaan": "Anda petugas loket. Seorang kenalan meminta didahulukan karena ingin segera pulang, sementara warga lain masih mengantre. Sikap Anda adalah ….",
+              "opsi": {
+                "A": "Menyarankannya datang kembali saat loket sedang sepi.",
+                "B": "Melayaninya setelah satu warga berikutnya selesai.",
+                "C": "Melayaninya sesuai nomor antrean yang dimiliki.",
+                "D": "Menyampaikan bahwa warga lain juga sedang menunggu.",
+                "E": "Meminta persetujuan warga untuk mendahulukan kenalan tersebut."
+              },
+              "skor": {
+                "A": 3,
+                "B": 1,
+                "C": 5,
+                "D": 4,
+                "E": 2
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "“Ingin segera pulang” bukan keadaan darurat, dan kenalan bukan alasan. Patokannya **SOP antrean**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: dilayani **sesuai nomor antrean**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Benar dan sopan, tetapi alasan yang lebih kuat adalah aturan antrean, bukan karena orang lain menunggu."
+                    },
+                    {
+                      "label": "Opsi A (skor 3)",
+                      "text": "Antrean tidak dilanggar, tetapi ia disuruh kembali lain waktu."
+                    },
+                    {
+                      "label": "Opsi E (skor 2)",
+                      "text": "Meminta izin pun tetap mendahulukan kenalan."
+                    },
+                    {
+                      "label": "Opsi B (skor 1)",
+                      "text": "Menyerobot antrean, walau hanya selang satu orang."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 5 di video referensi, dibahas mulai menit 52.45."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-07",
+              "pertanyaan": "Anda petugas pelayanan kecamatan. Rekan menutup pengambilan nomor antrean lebih awal tanpa alasan yang jelas, padahal waktu pendaftaran masih berlangsung dan warga baru datang. Sikap Anda adalah ….",
+              "opsi": {
+                "A": "Meminta warga datang lebih pagi pada hari berikutnya.",
+                "B": "Menanyakan alasan rekan menutup pengambilan nomor antrean.",
+                "C": "Mencatat kejadian untuk dibahas dalam rapat pelayanan.",
+                "D": "Menenangkan warga sambil menunggu keputusan rekan.",
+                "E": "Mengingatkan rekan agar pendaftaran tetap sesuai jadwal."
+              },
+              "skor": {
+                "A": 1,
+                "B": 4,
+                "C": 2,
+                "D": 3,
+                "E": 5
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Rekan **melanggar SOP**, tetapi tidak disebut berulang. Cukup **ingatkan** supaya kembali ke SOP."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **E**: pendaftaran kembali **sesuai jadwal**, dan warga terlayani saat itu juga."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi B (skor 4)",
+                      "text": "Bertanya itu baik, tetapi apa pun alasannya, pendaftaran masih harus dibuka."
+                    },
+                    {
+                      "label": "Opsi D (skor 3)",
+                      "text": "Warga ditenangkan, tetapi nasibnya bergantung pada rekan."
+                    },
+                    {
+                      "label": "Opsi C (skor 2)",
+                      "text": "Belum konkret: rapatnya entah kapan."
+                    },
+                    {
+                      "label": "Opsi A (skor 1)",
+                      "text": "Kesalahan instansi dibebankan ke warga."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 7 di video referensi, dibahas mulai menit 01.05.50."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-10",
+              "pertanyaan": "Anda petugas pendaftaran puskesmas. Seorang warga meminta Anda memberitahukan hasil pemeriksaan tetangganya dengan alasan ingin membantu mengurusnya. Sikap Anda adalah ….",
+              "opsi": {
+                "A": "Memperlihatkan hasil pemeriksaan karena niat warga baik.",
+                "B": "Menjelaskan bahwa hasil pemeriksaan hanya diberikan kepada pasien.",
+                "C": "Menyampaikan gambaran umum hasil tanpa menyebut rinciannya.",
+                "D": "Menyarankan warga menanyakannya langsung kepada tetangganya.",
+                "E": "Meminta warga menanyakannya kepada dokter pemeriksa."
+              },
+              "skor": {
+                "A": 1,
+                "B": 5,
+                "C": 2,
+                "D": 4,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Hasil pemeriksaan adalah **data pribadi** pasien. Niat baik tidak mengubah SOP."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: menolak dengan **menjelaskan aturannya**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Memberi jalan lain, tetapi ia meminta kepada Anda, jadi alasan penolakannya harus dijelaskan dulu."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Melempar ke dokter, yang juga tidak boleh membocorkannya."
+                    },
+                    {
+                      "label": "Opsi C (skor 2)",
+                      "text": "Gambaran umum pun tetap membocorkan."
+                    },
+                    {
+                      "label": "Opsi A (skor 1)",
+                      "text": "Melanggar kerahasiaan pasien."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 10 di video referensi, dibahas mulai menit 01.18.45."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-13",
+              "pertanyaan": "Anda petugas pelayanan perizinan. Setelah izinnya selesai, seorang warga kembali dan memberikan bingkisan sebagai ucapan terima kasih atas pelayanan Anda. Sikap Anda adalah ….",
+              "opsi": {
+                "A": "Menerima bingkisan karena layanan sudah selesai diberikan.",
+                "B": "Menyarankan warga menyalurkan bingkisan ke panti sosial.",
+                "C": "Menerima bingkisan lalu membagikannya kepada rekan kantor.",
+                "D": "Menolak bingkisan dan meminta warga tidak mengulanginya.",
+                "E": "Menolak dengan sopan sambil menjelaskan larangan menerima pemberian."
+              },
+              "skor": {
+                "A": 1,
+                "B": 3,
+                "C": 2,
+                "D": 4,
+                "E": 5
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Bingkisan untuk petugas bisa menjadi **gratifikasi**, walaupun diberikan setelah layanan selesai."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **E**: **menolak dengan sopan** dan **menjelaskan larangannya**, jadi warga paham alasannya."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Menolak itu benar, tetapi tanpa penjelasan dan terkesan menegur."
+                    },
+                    {
+                      "label": "Opsi B (skor 3)",
+                      "text": "Tidak menerima, tetapi larangannya tidak dijelaskan."
+                    },
+                    {
+                      "label": "Opsi C (skor 2)",
+                      "text": "Tetap menerima, walau dibagikan."
+                    },
+                    {
+                      "label": "Opsi A (skor 1)",
+                      "text": "Layanan yang sudah selesai bukan alasan untuk menerima."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 13 di video referensi, dibahas mulai menit 01.33.00."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-20",
+              "pertanyaan": "Anda menemukan adanya ketidaksesuaian kecil dalam laporan pelayanan bulanan. Kesalahan tersebut tidak berdampak besar tetapi dapat memengaruhi akurasi data. Apa langkah Anda?",
+              "opsi": {
+                "A": "Saya melaporkan kepada atasan untuk meminta arahan terkait perbaikan.",
+                "B": "Saya membiarkan karena dampaknya tidak terlalu signifikan.",
+                "C": "Saya memperbaiki laporan tersebut sebelum diserahkan agar data tetap akurat.",
+                "D": "Saya mencatatnya sebagai bahan evaluasi di periode berikutnya.",
+                "E": "Saya mendiskusikannya dengan rekan kerja untuk mencari solusi bersama."
+              },
+              "skor": {
+                "A": 4,
+                "B": 1,
+                "C": 5,
+                "D": 2,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Kesalahannya kecil, tetapi memengaruhi **akurasi data**. Salahnya sudah diketahui, jadi **perbaiki sekarang**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: diperbaiki **sebelum diserahkan**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Meminta arahan itu baik, tetapi kesalahan kecil tidak perlu menunggu atasan."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Kesalahan yang sudah jelas tidak perlu didiskusikan dulu."
+                    },
+                    {
+                      "label": "Opsi D (skor 2)",
+                      "text": "Laporan yang salah tetap diserahkan."
+                    },
+                    {
+                      "label": "Opsi B (skor 1)",
+                      "text": "Mengabaikan kesalahan."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 20 di video referensi, dibahas mulai menit 01.43.50."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-22",
+              "pertanyaan": "Anda petugas loket kantor pertanahan. Rekan senior Anda sering mendahulukan kenalannya tanpa mengikuti sistem antrean, dan kebiasaan itu tetap berlanjut meskipun sudah Anda ingatkan. Sikap Anda adalah ….",
+              "opsi": {
+                "A": "Membiarkannya karena rekan tersebut lebih senior.",
+                "B": "Melaporkan kebiasaan rekan tersebut kepada atasan.",
+                "C": "Membicarakan kebiasaan rekan itu dengan rekan kerja lain.",
+                "D": "Mengingatkannya kembali dengan menunjukkan aturan antrean.",
+                "E": "Tetap melayani warga di loket Anda sesuai nomor antrean."
+              },
+              "skor": {
+                "A": 1,
+                "B": 5,
+                "C": 2,
+                "D": 4,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Perhatikan **sering** dan **sudah diingatkan**. Pelanggaran berulang → **lapor atasan**, walaupun ia senior. Bandingkan dengan soal 2, yang cukup diingatkan."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: dilaporkan kepada **atasan**, yang berwenang menindak."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Sudah pernah diingatkan dan tidak berhasil."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Loket Anda tertib, tetapi pelanggarannya dibiarkan."
+                    },
+                    {
+                      "label": "Opsi C (skor 2)",
+                      "text": "Menjadi gunjingan, bukan solusi."
+                    },
+                    {
+                      "label": "Opsi A (skor 1)",
+                      "text": "Senioritas tidak membenarkan pelanggaran."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 22 di video referensi, dibahas mulai menit 01.53.55."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "informasi-keluhan",
+          "judul": "Informasi & Keluhan Warga",
+          "subjudul": "Memberi informasi yang pasti dan menanggapi keluhan sampai selesai",
+          "referensi": [
+            {
+              "judul": "Video kelas SKD TKP: Pelayanan Publik (Al Faiz)",
+              "url": "https://drive.google.com/file/d/1El5AJtoQ7ZSMnHaXoYwbeInnAycfCP25/view?usp=sharing",
+              "video": true
+            }
+          ],
+          "konten": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Belum tahu jawabannya",
+                  "text": "pastikan ke sumber resmi, jangan menebak (soal 1 dan 3)."
+                },
+                {
+                  "label": "Sudah tahu masalahnya",
+                  "text": "beri tahu penyebab dan jalan keluarnya (soal 4 dan 7)."
+                },
+                {
+                  "label": "Keluhan yang beralasan",
+                  "text": "langsung ditangani; minta maaf kalau memang salah (soal 2, 5, dan 6)."
+                },
+                {
+                  "label": "Keluhan padahal sudah sesuai SOP",
+                  "text": "jelaskan keadaannya dan beri kepastian waktu (soal 8)."
+                }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tkp-pp-01",
+              "pertanyaan": "Anda petugas tata usaha sekolah. Orang tua murid menunjukkan dua pengumuman dengan jadwal pengambilan rapor berbeda. Sikap Anda adalah ….",
+              "opsi": {
+                "A": "Mengikuti jadwal pada pengumuman yang paling baru.",
+                "B": "Menyarankan orang tua memilih jadwal yang paling memungkinkan.",
+                "C": "Memastikan jadwal yang benar kepada koordinator jadwal.",
+                "D": "Memeriksa tanggal penerbitan kedua pengumuman tersebut.",
+                "E": "Meminta orang tua menunggu pengumuman berikutnya."
+              },
+              "skor": {
+                "A": 3,
+                "B": 2,
+                "C": 5,
+                "D": 4,
+                "E": 1
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Jadwalnya simpang siur, jadi warga butuh **informasi yang pasti**. Jangan menebak: tanya **sumber resminya**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: dipastikan dulu ke **koordinator jadwal**, pihak yang paling tahu, baru disampaikan ke orang tua."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Mengecek tanggal itu masuk akal, tetapi pengumuman terbaru belum tentu yang benar."
+                    },
+                    {
+                      "label": "Opsi A (skor 3)",
+                      "text": "Langsung mengikuti yang terbaru tanpa dicek."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Orang tua disuruh memilih sendiri; jadwalnya tetap tidak pasti."
+                    },
+                    {
+                      "label": "Opsi E (skor 1)",
+                      "text": "Hanya menunggu, tanpa solusi."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 1 di video referensi, dibahas mulai menit 36.20."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-04",
+              "pertanyaan": "Anda petugas gedung olahraga milik pemerintah. Pengguna mengeluhkan lampu lapangan yang redup, padahal waktu sewanya sudah berjalan. Tindakan Anda adalah ….",
+              "opsi": {
+                "A": "Mencatat keluhan untuk disampaikan saat evaluasi fasilitas.",
+                "B": "Menjelaskan bahwa pemeriksaan lampu dilakukan secara berkala.",
+                "C": "Meminta pengguna menunggu jadwal pemeliharaan gedung berikutnya.",
+                "D": "Mengecek lampu untuk mengetahui bagian yang bermasalah.",
+                "E": "Menghubungi teknisi agar keluhan segera diperiksa."
+              },
+              "skor": {
+                "A": 3,
+                "B": 2,
+                "C": 1,
+                "D": 4,
+                "E": 5
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Waktu sewa **sudah berjalan**, jadi lampu harus **segera** beres. Petugas gedung bukan ahli lampu → panggil **ahlinya**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **E**: **teknisi** bisa memeriksa sekaligus langsung memperbaiki."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Pengecoh yang banyak dipilih. Mengecek itu baik, tetapi kalau rusak tetap harus memanggil teknisi."
+                    },
+                    {
+                      "label": "Opsi A (skor 3)",
+                      "text": "Keluhan dicatat, tetapi baru dibahas saat evaluasi."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Hanya penjelasan; lampunya tetap redup."
+                    },
+                    {
+                      "label": "Opsi C (skor 1)",
+                      "text": "Disuruh menunggu, padahal sewanya sedang berjalan."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 4 di video referensi, dibahas mulai menit 49.00."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-08",
+              "pertanyaan": "Anda petugas informasi terminal. Penumpang menanyakan biaya penitipan barang, tetapi daftar tarif di meja sudah tidak terbaca. Tindakan Anda adalah ….",
+              "opsi": {
+                "A": "Menyampaikan perkiraan tarif berdasarkan ukuran barangnya.",
+                "B": "Mengarahkan penumpang bertanya langsung ke tempat penitipan.",
+                "C": "Mencari salinan daftar tarif pada arsip informasi.",
+                "D": "Memastikan tarif yang berlaku kepada petugas penitipan.",
+                "E": "Menyebutkan tarif yang Anda ingat dari sebelumnya."
+              },
+              "skor": {
+                "A": 1,
+                "B": 3,
+                "C": 4,
+                "D": 5,
+                "E": 2
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Polanya sama dengan soal 1. Anda **petugas informasi**, jadi Anda yang **memastikan** tarifnya ke sumber yang tahu."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **D**: ditanyakan ke **petugas penitipan**, jadi pasti tarif yang **berlaku sekarang**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi C (skor 4)",
+                      "text": "Anda yang berusaha, tetapi arsip bisa saja sudah tidak berlaku."
+                    },
+                    {
+                      "label": "Opsi B (skor 3)",
+                      "text": "Penumpang yang disuruh bertanya, padahal itu tugas Anda."
+                    },
+                    {
+                      "label": "Opsi E (skor 2)",
+                      "text": "Mengandalkan ingatan, bisa salah."
+                    },
+                    {
+                      "label": "Opsi A (skor 1)",
+                      "text": "Menebak tarif."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 8 di video referensi, dibahas mulai menit 01.09.35."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-09",
+              "pertanyaan": "Anda petugas administrasi sekolah. Orang tua meminta kepastian keringanan biaya, sedangkan keputusan tersebut menjadi kewenangan kepala sekolah. Sikap Anda adalah ….",
+              "opsi": {
+                "A": "Menjelaskan cara mengajukan permohonan kepada kepala sekolah.",
+                "B": "Menyarankan orang tua menunggu informasi dari sekolah.",
+                "C": "Memperkirakan peluang persetujuan berdasarkan pengalaman sebelumnya.",
+                "D": "Menjelaskan bahwa keputusan berada pada kepala sekolah.",
+                "E": "Menyarankan orang tua menyiapkan alasan pengajuan keringanan."
+              },
+              "skor": {
+                "A": 5,
+                "B": 2,
+                "C": 1,
+                "D": 3,
+                "E": 4
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Keputusannya **bukan wewenang Anda**, tetapi Anda bisa **menunjukkan jalannya**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **A**: menjelaskan **cara mengajukan** permohonan. Orang tua pulang membawa langkah yang jelas."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi E (skor 4)",
+                      "text": "Berguna, tetapi ia belum tahu cara mengajukannya."
+                    },
+                    {
+                      "label": "Opsi D (skor 3)",
+                      "text": "Benar, tetapi berhenti di situ: tidak ada langkah selanjutnya."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Hanya menunggu."
+                    },
+                    {
+                      "label": "Opsi C (skor 1)",
+                      "text": "Menebak; bisa memberi harapan palsu."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 9 di video referensi, dibahas mulai menit 01.14.20."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-12",
+              "pertanyaan": "Anda petugas Samsat. Seorang warga menemukan namanya salah ketik pada STNK yang baru dicetak, dan kesalahan itu berasal dari input data yang Anda lakukan. Tindakan Anda adalah ….",
+              "opsi": {
+                "A": "Menyarankan warga mengajukan perbaikan data di loket lain.",
+                "B": "Meminta maaf lalu segera memproses perbaikan datanya.",
+                "C": "Menjelaskan bahwa salah ketik tidak memengaruhi keabsahan dokumen.",
+                "D": "Mencatat kesalahan tersebut dan menjadwalkan perbaikan esok hari.",
+                "E": "Melaporkan kesalahan kepada atasan sebelum memperbaikinya."
+              },
+              "skor": {
+                "A": 2,
+                "B": 5,
+                "C": 1,
+                "D": 3,
+                "E": 4
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Kesalahannya **dari Anda** dan sudah jelas. **Minta maaf**, lalu **langsung perbaiki**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: ada permintaan maaf, dan perbaikannya **segera**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi E (skor 4)",
+                      "text": "Menghormati jenjang, tetapi kesalahan yang jelas dan bisa Anda perbaiki sendiri tidak perlu menunggu atasan."
+                    },
+                    {
+                      "label": "Opsi D (skor 3)",
+                      "text": "Diperbaiki, tetapi baru besok."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Warga disuruh ke loket lain karena kesalahan Anda."
+                    },
+                    {
+                      "label": "Opsi C (skor 1)",
+                      "text": "Membela diri; STNK-nya tetap salah."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 12 di video referensi, dibahas mulai menit 01.30.20."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-14",
+              "pertanyaan": "Anda admin media sosial dinas kependudukan. Seorang warga berkomentar bahwa pengajuan aktanya belum selesai padahal sudah melewati batas waktu yang dijanjikan. Tindakan Anda adalah ….",
+              "opsi": {
+                "A": "Membalas bahwa setiap pengajuan diproses sesuai urutan.",
+                "B": "Meneruskan komentar tersebut kepada bagian pengolahan akta.",
+                "C": "Meminta maaf dan menanyakan nomor pengajuan untuk dicek.",
+                "D": "Menghapus komentar agar tidak memengaruhi citra instansi.",
+                "E": "Meminta warga datang langsung ke kantor untuk menanyakan status."
+              },
+              "skor": {
+                "A": 2,
+                "B": 4,
+                "C": 5,
+                "D": 1,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Keluhannya beralasan: **melewati batas waktu**. Anda belum tahu penyebabnya, jadi perlu **dicek**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: **minta maaf**, lalu **minta nomor pengajuan** untuk dicek. Keluhan langsung ditindaklanjuti."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi B (skor 4)",
+                      "text": "Diteruskan ke bagian yang tepat, tetapi warga tidak mendapat jawaban."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Warga yang harus datang, padahal bisa dicek dari nomor pengajuannya."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Jawaban umum yang tidak menanggapi keterlambatan."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Menutupi keluhan."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 14 di video referensi, dibahas mulai menit 01.33.25."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-15",
+              "pertanyaan": "Anda petugas dinas sosial. Seorang warga menanyakan bantuan sosialnya yang belum cair, dan data menunjukkan NIK-nya tidak sesuai dengan data kependudukan. Tindakan Anda adalah ….",
+              "opsi": {
+                "A": "Menjelaskan penyebabnya serta cara memperbaiki data kependudukannya.",
+                "B": "Menyampaikan bahwa pencairan bantuan masih dalam proses.",
+                "C": "Menjelaskan bahwa bantuan tertahan karena masalah data.",
+                "D": "Menyarankan warga menunggu pencairan tahap berikutnya.",
+                "E": "Mengarahkan warga memeriksa datanya ke dinas kependudukan."
+              },
+              "skor": {
+                "A": 5,
+                "B": 1,
+                "C": 3,
+                "D": 2,
+                "E": 4
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Penyebabnya sudah ketahuan: **NIK tidak sesuai**. Warga berhak atas **informasi lengkap**: penyebab + jalan keluar."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **A**: **penyebab** dan **cara memperbaikinya** dijelaskan sekaligus."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi E (skor 4)",
+                      "text": "Arahnya tepat, tetapi penyebabnya tidak dijelaskan."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Penyebabnya disebut, tetapi cara memperbaikinya tidak."
+                    },
+                    {
+                      "label": "Opsi D (skor 2)",
+                      "text": "Menunggu tidak akan memperbaiki NIK."
+                    },
+                    {
+                      "label": "Opsi B (skor 1)",
+                      "text": "Tidak jujur: bantuannya tertahan, bukan sedang diproses."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 15 di video referensi, dibahas mulai menit 01.35.55."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-21",
+              "pertanyaan": "Anda perawat di poli umum rumah sakit daerah. Pada jam pelayanan yang sedang padat, seorang pasien memprotes Anda karena pelayanan dianggap lambat, padahal pemeriksaan sudah berjalan sesuai SOP. Sikap Anda adalah ….",
+              "opsi": {
+                "A": "Menyampaikan bahwa pemeriksaan sudah berjalan sesuai SOP.",
+                "B": "Mendahulukan pemeriksaan pasien tersebut agar protesnya berhenti.",
+                "C": "Menjelaskan kondisi antrean beserta perkiraan waktu tunggunya.",
+                "D": "Berjanji mempercepat pemeriksaan agar pasien tidak menunggu lama.",
+                "E": "Meminta maaf atas ketidaknyamanan lalu memintanya menunggu giliran."
+              },
+              "skor": {
+                "A": 3,
+                "B": 1,
+                "C": 5,
+                "D": 2,
+                "E": 4
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Diprotes, padahal pelayanan **sudah sesuai SOP**. Pasien butuh **kejelasan**: kenapa lama dan kira-kira sampai kapan."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: menjelaskan **kondisi antrean** dan **perkiraan waktu tunggu**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi E (skor 4)",
+                      "text": "Pengecoh: dipilih 61% peserta kelas. Minta maaf menenangkan, tetapi pasien tetap tidak tahu berapa lama lagi. Minta maaf bernilai 5 bila memang ada kesalahan (soal 5 dan 6)."
+                    },
+                    {
+                      "label": "Opsi A (skor 3)",
+                      "text": "Benar, tetapi terkesan membela diri dan penyebabnya tidak dijelaskan."
+                    },
+                    {
+                      "label": "Opsi D (skor 2)",
+                      "text": "Janji yang belum tentu bisa ditepati."
+                    },
+                    {
+                      "label": "Opsi B (skor 1)",
+                      "text": "Melanggar antrean demi meredam protes."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 21 di video referensi, dibahas mulai menit 01.51.40."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "warga-butuh-bantuan",
+          "judul": "Warga yang Butuh Bantuan",
+          "subjudul": "Lansia, penyandang disabilitas, warga yang bingung, dan keadaan darurat",
+          "referensi": [
+            {
+              "judul": "Video kelas SKD TKP: Pelayanan Publik (Al Faiz)",
+              "url": "https://drive.google.com/file/d/1El5AJtoQ7ZSMnHaXoYwbeInnAycfCP25/view?usp=sharing",
+              "video": true
+            }
+          ],
+          "konten": [
+            {
+              "type": "paragraph",
+              "text": "Tanya: **apa yang membuat warga itu kesulitan?** Pilih bantuan yang langsung mengatasinya, **saat itu juga**, tanpa merugikan warga lain."
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Sulit membaca",
+                  "text": "bacakan (soal 1)."
+                },
+                {
+                  "label": "Tidak menemukan",
+                  "text": "tunjukkan (soal 2)."
+                },
+                {
+                  "label": "Tidak paham bahasanya",
+                  "text": "pakai bahasanya (soal 4)."
+                },
+                {
+                  "label": "Darurat",
+                  "text": "serahkan ke tim kesehatan (soal 5)."
+                }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tkp-pp-02",
+              "pertanyaan": "Anda petugas kelurahan. Seorang warga kesulitan membaca formulir dan berulang kali salah mengisinya. Tindakan Anda adalah ….",
+              "opsi": {
+                "A": "Memberikan contoh formulir yang sudah terisi.",
+                "B": "Menjelaskan cara mengisi formulir secara umum.",
+                "C": "Menyarankan warga membawa pendamping saat kembali.",
+                "D": "Membacakan bagian formulir satu per satu.",
+                "E": "Menunjukkan bagian formulir yang masih salah."
+              },
+              "skor": {
+                "A": 3,
+                "B": 4,
+                "C": 1,
+                "D": 5,
+                "E": 2
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Akar masalahnya **sulit membaca**. Penjelasan saja tidak cukup; ia perlu **dibacakan**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **D**: **dibacakan satu per satu**, jadi ia tidak perlu membaca sendiri dan salahnya bisa dicegah."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi B (skor 4)",
+                      "text": "Penjelasan umum membantu, tetapi ia tetap harus membaca formulirnya sendiri."
+                    },
+                    {
+                      "label": "Opsi A (skor 3)",
+                      "text": "Contoh formulir pun harus dibaca."
+                    },
+                    {
+                      "label": "Opsi E (skor 2)",
+                      "text": "Hanya menunjukkan yang salah, belum membantu mengisi."
+                    },
+                    {
+                      "label": "Opsi C (skor 1)",
+                      "text": "Warga disuruh kembali lagi, padahal Anda bisa membantu sekarang."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 2 di video referensi, dibahas mulai menit 39.50."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-03",
+              "pertanyaan": "Anda petugas perpustakaan sekolah yang sedang merekap kunjungan untuk laporan akhir bulan. Seorang siswa meminta bantuan menemukan rak buku karena belum memahami petunjuknya. Sikap Anda adalah ….",
+              "opsi": {
+                "A": "Berhenti sebentar untuk menunjukkan rak yang dimaksud.",
+                "B": "Meminta siswa menunggu sampai rekap selesai dibuat.",
+                "C": "Menyarankan siswa bertanya kepada teman yang mengenalnya.",
+                "D": "Meminta siswa mencoba membaca kembali petunjuk rak.",
+                "E": "Menjelaskan arah menuju rak dengan patokan yang mudah."
+              },
+              "skor": {
+                "A": 5,
+                "B": 2,
+                "C": 3,
+                "D": 1,
+                "E": 4
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Ada dua pekerjaan: merekap laporan dan melayani siswa. Soal tidak menyebut laporannya **mendesak**, jadi **melayani didahulukan**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **A**: berhenti sebentar dan **menunjukkan** raknya sampai ketemu."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi E (skor 4)",
+                      "text": "Arahnya dijelaskan, tetapi siswa masih harus mencari sendiri."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Melempar tugas ke teman siswa."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Pelayanan ditunda demi pekerjaan yang tidak mendesak."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Justru petunjuk itu yang tidak ia pahami."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 3 di video referensi, dibahas mulai menit 45.40."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-06",
+              "pertanyaan": "Anda petugas layanan desa. Sebagian warga belum mampu memakai layanan daring meskipun sudah tersedia panduannya. Pandangan Anda adalah ….",
+              "opsi": {
+                "A": "Memahami bahwa warga memerlukan waktu untuk terbiasa.",
+                "B": "Menyadari bahwa akses layanan perlu mempertimbangkan kemampuan warga.",
+                "C": "Mengetahui bahwa panduan tersedia bagi warga yang membutuhkan.",
+                "D": "Memahami bahwa keterampilan digital menjadi tanggung jawab warga sepenuhnya.",
+                "E": "Menyadari bahwa kesulitan warga dapat menghambat pemenuhan kebutuhannya."
+              },
+              "skor": {
+                "A": 3,
+                "B": 5,
+                "C": 2,
+                "D": 1,
+                "E": 4
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "**Soal pandangan** (bukan tindakan). Panduan sudah ada, tetapi warga tetap belum mampu. Pilih yang **introspeksi**: layanannya yang menyesuaikan warga."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: layanan **mempertimbangkan kemampuan warga**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi E (skor 4)",
+                      "text": "Peduli, tetapi hanya melihat hambatannya, belum mengoreksi layanannya."
+                    },
+                    {
+                      "label": "Opsi A (skor 3)",
+                      "text": "Hanya menunggu warga terbiasa."
+                    },
+                    {
+                      "label": "Opsi C (skor 2)",
+                      "text": "Merasa cukup karena panduan sudah ada."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Menyalahkan warga."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 6 di video referensi, dibahas mulai menit 57.10."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-11",
+              "pertanyaan": "Anda petugas kecamatan. Seorang lansia hanya memahami bahasa daerah dan bingung dengan penjelasan syarat dari Anda. Sikap Anda adalah ….",
+              "opsi": {
+                "A": "Menjelaskan ulang syaratnya dengan kalimat sederhana dan perlahan.",
+                "B": "Mengulang penjelasan yang sama dengan suara lebih keras.",
+                "C": "Menyarankan warga kembali bersama keluarga yang dapat menerjemahkan.",
+                "D": "Meminta bantuan rekan yang memahami bahasa daerah tersebut.",
+                "E": "Memberikan daftar syarat tertulis untuk dibaca di rumah."
+              },
+              "skor": {
+                "A": 4,
+                "B": 1,
+                "C": 3,
+                "D": 5,
+                "E": 2
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Akar masalahnya **bahasa**. Penjelasan harus **informatif** sekaligus **komunikatif** (dimengerti)."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **D**: **rekan yang paham bahasa daerah** menjelaskan. Selesai saat itu juga, dan instansi yang menyelesaikannya."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Sabar dan ramah, tetapi bahasanya tetap tidak ia pahami."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Masalahnya dikembalikan ke warga: ia harus pulang dan datang lagi."
+                    },
+                    {
+                      "label": "Opsi E (skor 2)",
+                      "text": "Dibaca sendiri di rumah; kebingungannya tidak terjawab sekarang."
+                    },
+                    {
+                      "label": "Opsi B (skor 1)",
+                      "text": "Masalahnya bahasa, bukan suara."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 11 di video referensi, dibahas mulai menit 01.24.35."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-18",
+              "pertanyaan": "Anda petugas BNPB di posko kebakaran hutan yang dilengkapi tim kesehatan. Asap mulai masuk ke permukiman sekitar, dan beberapa lansia serta anak-anak mengalami sesak napas. Tindakan Anda adalah ….",
+              "opsi": {
+                "A": "Mendata warga terdampak untuk laporan harian posko.",
+                "B": "Membagikan masker kepada warga di permukiman tersebut.",
+                "C": "Menunggu arahan pimpinan sebelum memberikan penanganan.",
+                "D": "Mengimbau warga menutup pintu dan jendela rumah.",
+                "E": "Membawa warga yang sesak napas untuk ditangani tim kesehatan posko."
+              },
+              "skor": {
+                "A": 2,
+                "B": 4,
+                "C": 1,
+                "D": 3,
+                "E": 5
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Sudah ada yang **sesak napas** (darurat), dan posko punya **tim kesehatan**. Serahkan ke **ahlinya**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **E**: yang sesak segera **dibawa ke tim kesehatan**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi B (skor 4)",
+                      "text": "Masker melindungi warga lain, tetapi yang sudah sesak butuh penanganan."
+                    },
+                    {
+                      "label": "Opsi D (skor 3)",
+                      "text": "Mencegah asap masuk, tetapi tidak menolong yang sudah sesak."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Pendataan bisa belakangan."
+                    },
+                    {
+                      "label": "Opsi C (skor 1)",
+                      "text": "Menunggu di saat darurat."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 18 di video referensi, dibahas mulai menit 01.41.20."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-30",
+              "pertanyaan": "Anda adalah staf pelayanan di kantor dinas. Saat antrean cukup panjang, Anda melihat seorang penyandang disabilitas tampak kesulitan mengakses loket karena tata letak meja kurang ramah bagi pengguna kursi roda. Warga lain tetap menunggu sesuai nomor antrean. Apa sikap Anda?",
+              "opsi": {
+                "A": "Saya membantu penyandang disabilitas tersebut secara langsung sambil memastikan antrean tetap berjalan tertib sesuai prosedur.",
+                "B": "Saya memberikan waktu tambahan bagi penyandang disabilitas tersebut untuk mengakses meja loket agar ia tetap merasa nyaman.",
+                "C": "Saya meminta rekan kerja lain membantu warga difabel tersebut agar pelayanan tetap berlangsung sesuai sistem yang ada.",
+                "D": "Saya menjelaskan kepada warga lain bahwa kondisi khusus tersebut perlu perhatian agar suasana tetap kondusif.",
+                "E": "Saya tetap melayani sesuai urutan nomor sambil menunggu arahan atasan terkait fasilitas aksesibilitas bagi penyandang difabel."
+              },
+              "skor": {
+                "A": 5,
+                "B": 3,
+                "C": 4,
+                "D": 2,
+                "E": 1
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Penyandang disabilitas perlu **dibantu**, dan warga lain berhak atas antrean yang **tertib**. Cari yang memenuhi **keduanya**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **A**: **dibantu langsung**, dan antrean **tetap tertib**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi C (skor 4)",
+                      "text": "Ia tetap terbantu, tetapi Anda sendiri sebenarnya bisa membantu."
+                    },
+                    {
+                      "label": "Opsi B (skor 3)",
+                      "text": "Diberi waktu, tetapi mejanya tetap sulit dijangkau."
+                    },
+                    {
+                      "label": "Opsi D (skor 2)",
+                      "text": "Warga lain diberi tahu, tetapi ia belum dibantu."
+                    },
+                    {
+                      "label": "Opsi E (skor 1)",
+                      "text": "Menunggu arahan, padahal ia butuh bantuan sekarang."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 30 di video referensi, dibahas mulai menit 02.06.20."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kebijakan-perbaikan",
+          "judul": "Kebijakan & Perbaikan Layanan",
+          "subjudul": "Soal pemimpin: survei, sosialisasi, transparansi, pelatihan, dan anggaran",
+          "referensi": [
+            {
+              "judul": "Video kelas SKD TKP: Pelayanan Publik (Al Faiz)",
+              "url": "https://drive.google.com/file/d/1El5AJtoQ7ZSMnHaXoYwbeInnAycfCP25/view?usp=sharing",
+              "video": true
+            }
+          ],
+          "konten": [
+            {
+              "type": "paragraph",
+              "text": "Kalau Anda **pemimpin**, pilih langkah yang dampaknya **luas** dan menyentuh **akar masalah**, bukan pekerjaan teknis. Jawabannya biasanya salah satu dari ini:"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Survei atau masukan warga",
+                  "text": "soal 4, 5, dan 6"
+                },
+                {
+                  "label": "Sosialisasi dan transparansi",
+                  "text": "soal 7 dan 8"
+                },
+                {
+                  "label": "Pelatihan pegawai",
+                  "text": "soal 2"
+                },
+                {
+                  "label": "Program bantuan atau proposal anggaran",
+                  "text": "soal 1 dan 10"
+                },
+                {
+                  "label": "Digital atau penyederhanaan alur",
+                  "text": "soal 3 dan 9 (di sini Anda petugas, bukan pemimpin)"
+                }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tkp-pp-16",
+              "pertanyaan": "Anda gubernur yang baru dilantik. Angka putus sekolah di provinsi Anda tinggi, dan sebagian besar terjadi karena keluarga tidak mampu membiayai sekolah anaknya. Langkah Anda adalah ….",
+              "opsi": {
+                "A": "Mengampanyekan pentingnya pendidikan kepada para orang tua.",
+                "B": "Memberikan penghargaan kepada sekolah yang angka putus sekolahnya rendah.",
+                "C": "Menyerahkan penanganannya sepenuhnya kepada pihak sekolah.",
+                "D": "Menggagas program bantuan biaya sekolah bagi siswa dari keluarga tidak mampu.",
+                "E": "Mendata anak putus sekolah agar dapat kembali bersekolah."
+              },
+              "skor": {
+                "A": 3,
+                "B": 2,
+                "C": 1,
+                "D": 5,
+                "E": 4
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda **gubernur**, jadi pikirkan **kebijakan**. Akar masalahnya **biaya**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **D**: **program bantuan biaya** menyentuh akar masalah dan dirasakan banyak orang."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi E (skor 4)",
+                      "text": "Awal yang baik, tetapi masalah biayanya belum teratasi."
+                    },
+                    {
+                      "label": "Opsi A (skor 3)",
+                      "text": "Orang tua bukan tidak tahu pentingnya sekolah, melainkan tidak mampu."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Penghargaan tidak membantu keluarga yang kesulitan."
+                    },
+                    {
+                      "label": "Opsi C (skor 1)",
+                      "text": "Lepas tangan."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 16 di video referensi, dibahas mulai menit 01.37.35."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-17",
+              "pertanyaan": "Anda kepala bagian pelayanan. Hasil survei kepuasan menunjukkan banyak pegawai belum mampu memberikan pelayanan prima, terutama dalam berkomunikasi dengan warga. Langkah Anda adalah ….",
+              "opsi": {
+                "A": "Mengadakan pelatihan pelayanan prima bagi para pegawai.",
+                "B": "Membagikan buku panduan pelayanan prima kepada pegawai.",
+                "C": "Meminta pegawai senior mencontohkan cara melayani yang baik.",
+                "D": "Menegur pegawai yang pelayanannya dikeluhkan warga.",
+                "E": "Membiarkan pegawai belajar sendiri dari pengalaman melayani."
+              },
+              "skor": {
+                "A": 5,
+                "B": 3,
+                "C": 4,
+                "D": 2,
+                "E": 1
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda **kepala**, dan **banyak pegawai** belum mampu. Itu soal kompetensi → **pelatihan**. (Kalau hanya satu orang, cukup dibina secara pribadi.)"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **A**: **pelatihan** menjangkau semua pegawai sekaligus."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi C (skor 4)",
+                      "text": "Belajar dari senior itu baik, tetapi pelatihan lebih terarah."
+                    },
+                    {
+                      "label": "Opsi B (skor 3)",
+                      "text": "Panduan hanya dibaca sendiri, padahal komunikasi perlu dilatih."
+                    },
+                    {
+                      "label": "Opsi D (skor 2)",
+                      "text": "Teguran tidak menambah kemampuan."
+                    },
+                    {
+                      "label": "Opsi E (skor 1)",
+                      "text": "Dibiarkan tanpa pembinaan."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 17 di video referensi, dibahas mulai menit 01.39.25."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-19",
+              "pertanyaan": "Anda bekerja sebagai teller di bank. Pada jam sibuk, antrean memanjang karena proses verifikasi manual cukup lama. Anda melihat ada sistem digital yang belum dimanfaatkan maksimal. Apa yang Anda lakukan?",
+              "opsi": {
+                "A": "Saya akan tetap mengikuti prosedur manual seperti biasa agar tidak terjadi kesalahan administrasi yang fatal.",
+                "B": "Saya meminta bantuan rekan untuk membagi jumlah antrean agar beban pelayanan dan waktu tunggu tidak terlalu lama.",
+                "C": "Saya akan membatasi jumlah transaksi pada jam-jam sibuk agar pelayanan lebih terkendali dan efektif.",
+                "D": "Saya mengusulkan penggunaan sistem digital untuk mempercepat verifikasi tanpa mengurangi ketelitian.",
+                "E": "Saya mempercepat proses manual agar antrean tidak terlalu panjang dan mempersingkat waktu antrean."
+              },
+              "skor": {
+                "A": 2,
+                "B": 4,
+                "C": 1,
+                "D": 5,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Antrean panjang karena **verifikasi manual lama**, dan solusinya sudah ada di soal: **sistem digital** yang belum dipakai maksimal."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **D**: sistem digital **mempercepat** verifikasi **tanpa mengurangi ketelitian**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi B (skor 4)",
+                      "text": "Meringankan antrean, tetapi proses manualnya tetap lama."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Mempercepat cara manual berisiko salah."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Aman, tetapi antreannya tetap panjang."
+                    },
+                    {
+                      "label": "Opsi C (skor 1)",
+                      "text": "Merugikan nasabah."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 19 di video referensi, dibahas mulai menit 01.42.55."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-23",
+              "pertanyaan": "Anda kepala tim pengembangan sistem antrean online di kantor kecamatan. Sistem tersebut sering dikeluhkan masyarakat karena beberapa fiturnya kurang relevan. Agar sistem baru benar-benar bermanfaat bagi masyarakat, langkah Anda adalah ….",
+              "opsi": {
+                "A": "Melakukan uji coba sambil mengumpulkan masukan langsung dari warga pengguna layanan.",
+                "B": "Memperbarui sistem tersebut ketika masyarakat dan pengguna layanan sudah merasa siap.",
+                "C": "Mengadakan rapat lintas bagian untuk memperkirakan fitur yang dianggap penting.",
+                "D": "Mengadopsi sistem antrean dari daerah lain yang sudah berjalan dengan baik.",
+                "E": "Menggunakan hasil uji coba sebelumnya yang dimiliki kecamatan agar lebih praktis dan cepat."
+              },
+              "skor": {
+                "A": 5,
+                "B": 1,
+                "C": 3,
+                "D": 4,
+                "E": 2
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Keluhannya: fitur **kurang relevan** bagi warga. Supaya relevan, **tanya warganya langsung**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **A**: **uji coba** sambil **mengumpulkan masukan** dari pengguna."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Sudah terbukti, tetapi kebutuhan daerah lain belum tentu sama."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Fiturnya masih *diperkirakan* oleh orang dalam."
+                    },
+                    {
+                      "label": "Opsi E (skor 2)",
+                      "text": "Mengejar praktis dan cepat, padahal masalahnya relevansi."
+                    },
+                    {
+                      "label": "Opsi B (skor 1)",
+                      "text": "Menunggu tanpa langkah."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 23 di video referensi, dibahas mulai menit 01.54.55."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-24",
+              "pertanyaan": "Anda adalah kepala dinas perhubungan yang baru meluncurkan rute angkutan baru. Setelah berjalan dua bulan, Anda ingin memastikan rute tersebut benar-benar menjawab kebutuhan masyarakat. Apa langkah paling tepat?",
+              "opsi": {
+                "A": "Mengamati tingkat keterisian kendaraan setiap hari sebagai indikator keberhasilan.",
+                "B": "Mengadakan survei kepuasan penumpang untuk mengetahui kebutuhan dan kendala nyata di lapangan.",
+                "C": "Mengubah jadwal keberangkatan penumpang berdasarkan perkiraan dan analisis pribadi.",
+                "D": "Menunggu laporan tahunan dari peluncuran rute terbaru sebelum melakukan penyesuaian dan evaluasi.",
+                "E": "Membandingkan data rute baru dengan rute lama untuk melihat efektivitas penerapannya."
+              },
+              "skor": {
+                "A": 3,
+                "B": 5,
+                "C": 2,
+                "D": 1,
+                "E": 4
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Ingin tahu apakah warga terbantu → **survei**. Di opsi lain bisa tertulis *mengumpulkan masukan* atau *meminta umpan balik*."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: **survei** kepada penumpang."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi E (skor 4)",
+                      "text": "Memakai data, tetapi angka tidak menjelaskan kebutuhan penumpang."
+                    },
+                    {
+                      "label": "Opsi A (skor 3)",
+                      "text": "Kendaraan penuh belum tentu berarti kebutuhannya terjawab."
+                    },
+                    {
+                      "label": "Opsi C (skor 2)",
+                      "text": "Hanya perkiraan pribadi."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Menunggu setahun terlalu lama."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 24 di video referensi, dibahas mulai menit 01.57.10."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-25",
+              "pertanyaan": "Anda koordinator pelayanan di kantor imigrasi. Data menunjukkan waktu rata-rata pelayanan sudah sesuai standar, tetapi kepuasan masyarakat masih rendah. Langkah awal Anda untuk memperbaikinya adalah ….",
+              "opsi": {
+                "A": "Saya mengamati langsung proses pelayanan untuk melihat interaksi antara petugas dan masyarakat.",
+                "B": "Saya mengadakan rapat internal untuk membahas kemungkinan penyebab ketidakpuasan tersebut.",
+                "C": "Saya tetap mempertahankan sistem karena secara angka sudah memenuhi standar yang diharapkan.",
+                "D": "Saya menegaskan kepada petugas agar bekerja lebih cepat sesuai target waktu yang ditentukan.",
+                "E": "Saya mengadakan survei kepuasan untuk mengetahui aspek pelayanan yang perlu ditingkatkan."
+              },
+              "skor": {
+                "A": 4,
+                "B": 3,
+                "C": 1,
+                "D": 2,
+                "E": 5
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Sudah sesuai standar, tetapi warga **belum puas** dan sebabnya belum diketahui → **survei**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **E**: **survei** menunjukkan bagian mana yang perlu ditingkatkan, langsung dari warga."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Mengamati itu baik, tetapi hanya dari sudut pandang Anda."
+                    },
+                    {
+                      "label": "Opsi B (skor 3)",
+                      "text": "Orang dalam masih menduga-duga penyebabnya."
+                    },
+                    {
+                      "label": "Opsi D (skor 2)",
+                      "text": "Kecepatan bukan masalahnya."
+                    },
+                    {
+                      "label": "Opsi C (skor 1)",
+                      "text": "Puas dengan angka, warga diabaikan."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 25 di video referensi, dibahas mulai menit 01.59.35."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-26",
+              "pertanyaan": "Sebagai kepala dinas, Anda ingin meningkatkan kepercayaan publik terhadap pengelolaan anggaran layanan. Apa langkah yang paling tepat?",
+              "opsi": {
+                "A": "Menyampaikan ringkasan laporan anggaran saat rapat internal kantor.",
+                "B": "Menyediakan laporan penggunaan anggaran secara berkala yang dapat diakses publik.",
+                "C": "Menjelaskan penggunaan anggaran hanya jika ada pertanyaan dari masyarakat.",
+                "D": "Menyimpan hasil pengelolaan anggaran bagi internal tim karena hal tersebut sensitif.",
+                "E": "Mengundang perwakilan masyarakat untuk mendengarkan paparan laporan tahunan."
+              },
+              "skor": {
+                "A": 2,
+                "B": 5,
+                "C": 3,
+                "D": 1,
+                "E": 4
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Meningkatkan **kepercayaan publik** → **transparansi**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: laporan **berkala** dan **bisa diakses publik**, jadi siapa pun bisa melihatnya."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi E (skor 4)",
+                      "text": "Terbuka, tetapi hanya untuk perwakilan dan setahun sekali."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Baru terbuka kalau ditanya."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Hanya untuk orang dalam."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Ditutupi; kepercayaan justru turun."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 26 di video referensi, dibahas mulai menit 02.00.50."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-27",
+              "pertanyaan": "Anda adalah kepala bagian pelayanan yang akan menerapkan kebijakan baru terkait jadwal layanan. Agar masyarakat memahami perubahan tersebut, langkah paling efektif adalah?",
+              "opsi": {
+                "A": "Menyampaikan informasi kepada tokoh masyarakat untuk diteruskan kepada warga.",
+                "B": "Memberlakukan kebijakan baru secara langsung agar masyarakat menyesuaikan.",
+                "C": "Mengumumkan perubahan melalui papan informasi di kantor.",
+                "D": "Mengirim pemberitahuan resmi melalui media sosial dan situs instansi.",
+                "E": "Mengadakan sosialisasi terbuka dan memberikan ruang tanya jawab bagi masyarakat."
+              },
+              "skor": {
+                "A": 4,
+                "B": 1,
+                "C": 2,
+                "D": 3,
+                "E": 5
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Tujuannya warga **memahami**, bukan sekadar tahu. Perlu penjelasan **dua arah**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **E**: **sosialisasi** + **tanya jawab**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Tokoh masyarakat didengar warga, tetapi pesannya lewat perantara."
+                    },
+                    {
+                      "label": "Opsi D (skor 3)",
+                      "text": "Menjangkau banyak orang, tetapi satu arah."
+                    },
+                    {
+                      "label": "Opsi C (skor 2)",
+                      "text": "Hanya terbaca oleh yang datang ke kantor."
+                    },
+                    {
+                      "label": "Opsi B (skor 1)",
+                      "text": "Warga dipaksa menyesuaikan diri tanpa penjelasan."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 27 di video referensi, dibahas mulai menit 02.02.30."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-28",
+              "pertanyaan": "Anda petugas kantor layanan kependudukan. Beberapa warga merasa alur pelayanan terlalu panjang dan membingungkan, meskipun prosedur sudah sesuai aturan. Langkah Anda adalah ….",
+              "opsi": {
+                "A": "Menjelaskan prosedur secara rinci dan terbuka kepada setiap warga yang bertanya.",
+                "B": "Menyampaikan bahwa alur sudah sesuai regulasi dan meminta warga mengikuti ketentuan.",
+                "C": "Mengidentifikasi bagian proses yang dapat disederhanakan tanpa melanggar aturan.",
+                "D": "Mengarahkan warga untuk menyampaikan keluhan melalui kanal resmi pengaduan.",
+                "E": "Menyarankan warga datang kembali saat pelayanan tidak terlalu ramai."
+              },
+              "skor": {
+                "A": 4,
+                "B": 2,
+                "C": 5,
+                "D": 3,
+                "E": 1
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Akar masalahnya alur **terlalu panjang** → **sederhanakan**, tetapi tetap dalam SOP."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: disederhanakan **tanpa melanggar aturan**. Frasa itu yang membuatnya aman."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Warga jadi paham, tetapi alurnya tetap panjang."
+                    },
+                    {
+                      "label": "Opsi D (skor 3)",
+                      "text": "Keluhan disalurkan, belum diselesaikan."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Berlindung di balik aturan."
+                    },
+                    {
+                      "label": "Opsi E (skor 1)",
+                      "text": "Ramai bukan masalahnya."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 28 di video referensi, dibahas mulai menit 02.04.35."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-29",
+              "pertanyaan": "Anda adalah kepala klinik pemerintah di wilayah padat penduduk. Fasilitas ruang tunggu dan alat pemeriksaan sudah tidak memadai, sementara anggaran operasional terbatas. Anda ingin tetap meningkatkan kualitas layanan tanpa mengabaikan aturan keuangan yang berlaku. Langkah apa yang paling tepat?",
+              "opsi": {
+                "A": "Mengurangi pengeluaran di beberapa pos lain agar dapat dialihkan pada fasilitas utama pelayanan.",
+                "B": "Menunggu alokasi anggaran tahun berikutnya sambil menggunakan fasilitas yang ada.",
+                "C": "Mengoptimalkan fasilitas yang tersedia melalui pengaturan alur pelayanan yang lebih efisien.",
+                "D": "Mengajukan proposal anggaran kepada pemerintah daerah dengan disertai data kebutuhan riil layanan.",
+                "E": "Menggalang partisipasi sukarela masyarakat untuk membantu pengadaan fasilitas tambahan."
+              },
+              "skor": {
+                "A": 3,
+                "B": 1,
+                "C": 4,
+                "D": 5,
+                "E": 2
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Akar masalahnya **anggaran terbatas**, dan aturan keuangan tidak boleh dilanggar. Sebagai **kepala klinik**, ajukan lewat **jalur resmi**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **D**: **proposal anggaran** disertai **data kebutuhan riil**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi C (skor 4)",
+                      "text": "Alurnya lebih efisien, tetapi ruang dan alatnya tetap tidak memadai."
+                    },
+                    {
+                      "label": "Opsi A (skor 3)",
+                      "text": "Pos lain terganggu, dan pengalihannya belum tentu sesuai aturan."
+                    },
+                    {
+                      "label": "Opsi E (skor 2)",
+                      "text": "Fasilitas pemerintah dibebankan ke warga."
+                    },
+                    {
+                      "label": "Opsi B (skor 1)",
+                      "text": "Menunggu setahun."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 29 di video referensi, dibahas mulai menit 02.05.30."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "amazing-tkp",
+          "judul": "Amazing TKP",
+          "subjudul": "13 soal campuran dari lembar tugas kelas untuk menguji diri",
+          "referensi": [
+            {
+              "judul": "Video kelas SKD TKP: Pelayanan Publik (Al Faiz)",
+              "url": "https://drive.google.com/file/d/1El5AJtoQ7ZSMnHaXoYwbeInnAycfCP25/view?usp=sharing",
+              "video": true
+            }
+          ],
+          "konten": [
+            {
+              "type": "paragraph",
+              "text": "Semua pola tercampur di sini. Tentukan dulu **peran Anda** dan **masalah intinya**, baru lihat opsinya."
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Darurat atau ketertiban umum",
+                  "text": "tindakan paling cepat yang menang (soal 3, 6, 8, dan 11)."
+                },
+                {
+                  "label": "Sumber daya kurang",
+                  "text": "koordinasi, jangan ditangani sendiri (soal 2 dan 9)."
+                },
+                {
+                  "label": "Sedang melayani",
+                  "text": "tuntaskan dulu, baru yang lain (soal 4)."
+                }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tkp-pp-amazing-01",
+              "pertanyaan": "Anda petugas loket di kantor imigrasi. Rekan Anda kerap mendahulukan berkas temannya tanpa mengikuti antrean, dan beberapa pemohon mulai menyadarinya. Sikap Anda?",
+              "opsi": {
+                "A": "Saya menegur rekan secara pribadi agar kembali menaati aturan antrean.",
+                "B": "Saya tetap melayani pemohon di loket saya sesuai nomor antrean.",
+                "C": "Saya melaporkan kejadian tersebut secara objektif kepada atasan untuk evaluasi sistem antrean.",
+                "D": "Saya mengajak rekan berdiskusi agar layanan tetap cepat tanpa mengabaikan keadilan.",
+                "E": "Saya meminta dipindahkan ke loket lain agar tidak berurusan dengan rekan tersebut."
+              },
+              "skor": {
+                "A": 4,
+                "B": 2,
+                "C": 5,
+                "D": 3,
+                "E": 1
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Rekan **kerap** melanggar antrean, jadi bukan kejadian sekali, dan warga sudah menyadarinya. Pelanggaran SOP yang **berulang** → **lapor atasan**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: melapor secara **objektif** untuk **evaluasi sistem**, sehingga pelanggarannya ditangani pihak yang berwenang dan tidak terulang."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Menegur secara pribadi itu baik, tetapi belum menjamin kebiasaan yang sudah berulang itu berhenti."
+                    },
+                    {
+                      "label": "Opsi D (skor 3)",
+                      "text": "Diskusinya menekankan layanan cepat, padahal yang dilanggar adalah keadilan antrean."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Loket sendiri tertib, tetapi pelanggaran di sebelah dibiarkan."
+                    },
+                    {
+                      "label": "Opsi E (skor 1)",
+                      "text": "Pindah loket berarti menghindari masalah."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 1 di lembar tugas Amazing TKP Pelayanan Publik."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-amazing-02",
+              "pertanyaan": "Anda petugas loket pembayaran di kantor PDAM. Saat jam sibuk, rekan di loket sebelah harus pergi cukup lama karena urusan mendesak sehingga antrean pelanggannya menumpuk dan mulai tidak tertib. Apa sikap Anda?",
+              "opsi": {
+                "A": "Saya tetap fokus di loket sendiri sambil berharap rekan segera kembali.",
+                "B": "Saya berkoordinasi dengan tim dan atasan untuk segera mencari solusi agar antrean kembali tertib.",
+                "C": "Saya mengarahkan pelanggan membentuk antrean ulang yang rapi sambil tetap melayani di loket saya.",
+                "D": "Saya meminta pelanggan bersabar dan tidak saling menyerobot antrean.",
+                "E": "Saya menenangkan pelanggan sambil menjelaskan bahwa kendala sedang ditangani."
+              },
+              "skor": {
+                "A": 1,
+                "B": 5,
+                "C": 4,
+                "D": 2,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Akar masalahnya **loket sebelah kosong cukup lama**; antrean yang tidak tertib hanya akibatnya. Anda sendirian tidak bisa mengisi loket itu, jadi perlu **koordinasi**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: **berkoordinasi** dengan tim dan atasan supaya loket kosong segera terisi dan antrean kembali tertib."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi C (skor 4)",
+                      "text": "Menata antrean sambil tetap melayani sudah nyata, tetapi loket sebelah masih kosong."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Meredakan keresahan, tetapi antreannya belum ditata."
+                    },
+                    {
+                      "label": "Opsi D (skor 2)",
+                      "text": "Hanya imbauan, tanpa tindakan."
+                    },
+                    {
+                      "label": "Opsi A (skor 1)",
+                      "text": "Pasif: pelanggan di loket sebelah telantar."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 2 di lembar tugas Amazing TKP Pelayanan Publik."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-amazing-03",
+              "pertanyaan": "Anda perawat di sebuah klinik. Seorang bapak lansia meminta didahulukan karena tidak nyaman menunggu, sementara Anda sedang menangani pasien kecelakaan yang kondisinya lebih darurat. Bagaimana sikap Anda?",
+              "opsi": {
+                "A": "Saya menenangkannya dengan ramah sambil menjelaskan bahwa pasien darurat harus ditangani lebih dulu.",
+                "B": "Saya memberinya perkiraan waktu tunggu yang jelas tanpa meninggalkan pasien yang sedang ditangani.",
+                "C": "Saya menyarankannya menunggu sebentar sesuai prosedur prioritas yang berlaku.",
+                "D": "Saya memintanya bersabar karena semua pasien akan dilayani sesuai aturan.",
+                "E": "Saya menjelaskan bahwa haknya tetap terpenuhi sesuai sistem antrean dan prioritas."
+              },
+              "skor": {
+                "A": 5,
+                "B": 4,
+                "C": 3,
+                "D": 2,
+                "E": 1
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Pasien **darurat** tetap didahulukan; lansia itu hanya tidak nyaman menunggu. Yang dinilai adalah cara menyampaikannya: **empati** + **penjelasan**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **A**: **menenangkan dengan ramah** sekaligus **menjelaskan alasannya** (ada pasien darurat)."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi B (skor 4)",
+                      "text": "Kepastian waktu tunggu itu baik, tetapi rasa tidak nyamannya belum ditanggapi."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Sesuai prosedur, tetapi alasan prioritasnya tidak dijelaskan."
+                    },
+                    {
+                      "label": "Opsi D (skor 2)",
+                      "text": "Normatif (“semua akan dilayani”) dan kurang empati."
+                    },
+                    {
+                      "label": "Opsi E (skor 1)",
+                      "text": "Bicara hak secara formal, keluhannya tidak ditanggapi."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 3 di lembar tugas Amazing TKP Pelayanan Publik."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-amazing-04",
+              "pertanyaan": "Anda petugas layanan pelanggan di sebuah hotel. Saat Anda menangani keluhan tamu melalui telepon, seorang calon mitra bisnis penting datang dan ingin segera bertemu. Apa sikap Anda?",
+              "opsi": {
+                "A": "Saya meminta rekan menyambut calon mitra sementara saya menuntaskan telepon tamu.",
+                "B": "Saya menyelesaikan keluhan tamu secara profesional, lalu menemui calon mitra.",
+                "C": "Saya meminta tamu melanjutkan keluhannya lewat chat agar bisa segera menemui calon mitra.",
+                "D": "Saya meminta calon mitra datang lain kali karena saya sedang sibuk.",
+                "E": "Saya meminta calon mitra menunggu hingga telepon selesai sesuai urutan."
+              },
+              "skor": {
+                "A": 4,
+                "B": 5,
+                "C": 2,
+                "D": 1,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda petugas **layanan pelanggan** yang **sedang melayani** keluhan. Pelayanan yang sedang berjalan **dituntaskan dulu**, baru yang lain."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: keluhan tamu **diselesaikan**, lalu calon mitra ditemui. Keduanya terlayani oleh Anda sendiri."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Calon mitra tetap disambut, tetapi bergantung pada rekan."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Urutannya benar, tetapi kurang ramah: mitra hanya disuruh menunggu."
+                    },
+                    {
+                      "label": "Opsi C (skor 2)",
+                      "text": "Mengorbankan tamu yang sedang dilayani."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Menolak mitra dan menghilangkan peluang kerja sama."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 4 di lembar tugas Amazing TKP Pelayanan Publik."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-amazing-05",
+              "pertanyaan": "Anda petugas layanan di kantor Disdukcapil. Banyak warga menanyakan hal yang sama karena brosur persyaratan sulit dipahami sehingga pelayanan menjadi lambat. Apa langkah Anda?",
+              "opsi": {
+                "A": "Saya menjelaskan persyaratan satu per satu setiap kali warga bertanya.",
+                "B": "Saya mengusulkan perbaikan brosur agar warga memahami persyaratan sebelum mengantre.",
+                "C": "Saya meminta warga membaca brosur yang tersedia sebelum dilayani.",
+                "D": "Saya menunggu arahan atasan agar tidak salah mengambil langkah.",
+                "E": "Saya meminta atasan mengadakan sosialisasi ulang terkait persyaratan layanan."
+              },
+              "skor": {
+                "A": 4,
+                "B": 5,
+                "C": 2,
+                "D": 1,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Pertanyaan berulang karena **brosurnya sulit dipahami**. Akar masalahnya brosur, bukan warga."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: **memperbaiki brosur** menyelesaikan akar masalah, dan manfaatnya dirasakan semua warga."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Sabar melayani, tetapi pelayanan tetap lambat karena sumber kebingungannya masih ada."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Sosialisasi ulang membantu, tetapi brosurnya tetap sulit dipahami."
+                    },
+                    {
+                      "label": "Opsi C (skor 2)",
+                      "text": "Membebankan masalah ke warga, padahal brosurnya yang membingungkan."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Pasif, masalahnya berlarut."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 5 di lembar tugas Amazing TKP Pelayanan Publik."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-amazing-06",
+              "pertanyaan": "Anda panitia pasar murah di lapangan kecamatan. Saat antrean padat, ambulans datang menjemput warga yang pingsan, tetapi jalurnya terhalang meja pembagian sembako. Tindakan Anda adalah ….",
+              "opsi": {
+                "A": "Mengarahkan warga yang mengantre agar menepi dari jalur.",
+                "B": "Menanyakan kepada sopir ambulans jalur yang paling memungkinkan.",
+                "C": "Mencari jalur lain yang tidak terhalang meja.",
+                "D": "Memindahkan meja yang menghalangi agar jalur segera terbuka.",
+                "E": "Meminta panitia lain mengurus jalur agar pembagian sembako tetap berjalan."
+              },
+              "skor": {
+                "A": 3,
+                "B": 2,
+                "C": 4,
+                "D": 5,
+                "E": 1
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Keadaan **darurat**, dan penghalangnya jelas: **meja**. Pilih tindakan yang **paling cepat menghilangkan penghalang**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **D**: meja dipindahkan, jalur langsung terbuka."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi C (skor 4)",
+                      "text": "Juga solutif, tetapi mencari jalur lain memakan waktu."
+                    },
+                    {
+                      "label": "Opsi A (skor 3)",
+                      "text": "Warga menepi, tetapi mejanya masih menghalangi."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Masih bertanya, padahal penghalangnya sudah jelas."
+                    },
+                    {
+                      "label": "Opsi E (skor 1)",
+                      "text": "Melempar tugas dan mementingkan sembako di atas keselamatan."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 6 di lembar tugas Amazing TKP Pelayanan Publik."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-amazing-07",
+              "pertanyaan": "Anda kepala perpustakaan daerah. Sebuah komunitas mengusulkan agar ruang baca dipakai khusus untuk mereka setiap Sabtu, padahal hari itu ramai pengunjung umum. Apa sikap Anda?",
+              "opsi": {
+                "A": "Saya mempertimbangkan usulan tersebut karena bermanfaat bagi komunitas itu.",
+                "B": "Saya mengkaji dampaknya bagi seluruh pengunjung sebelum mengambil keputusan.",
+                "C": "Saya tetap memakai jadwal lama agar tidak ada perubahan.",
+                "D": "Saya berdiskusi dengan tim untuk mencari solusi yang adil bagi semua pihak.",
+                "E": "Saya langsung menyetujui usulan tersebut agar terlihat responsif."
+              },
+              "skor": {
+                "A": 2,
+                "B": 5,
+                "C": 1,
+                "D": 4,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda **kepala** (pemangku kepentingan), dan usulannya menguntungkan satu kelompok. Ukurannya **manfaat bagi seluruh pengunjung**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: **mengkaji dampak bagi seluruh pengunjung** dulu, baru memutuskan."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Mencari solusi yang adil bersama tim itu baik, tetapi belum didasari kajian dampak bagi pengunjung."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Cepat merespons, tetapi tergesa-gesa dan bisa mengurangi hak pengunjung umum."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Hanya melihat manfaat bagi komunitas itu."
+                    },
+                    {
+                      "label": "Opsi C (skor 1)",
+                      "text": "Menolak perubahan tanpa menimbang usulannya sama sekali."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 7 di lembar tugas Amazing TKP Pelayanan Publik."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-amazing-08",
+              "pertanyaan": "Anda koordinator seleksi calon anggota Paskibraka tingkat kabupaten. Sekelompok orang tua peserta memprotes aturan teknis dan membuat keributan di ruang tunggu sehingga berpotensi mengganggu peserta lain. Apa tindakan Anda?",
+              "opsi": {
+                "A": "Meminta petugas keamanan menertibkan situasi agar seleksi tetap berjalan tertib.",
+                "B": "Melaporkan kejadian tersebut kepada ketua panitia untuk meminta arahan.",
+                "C": "Menghentikan seleksi sementara hingga suasana benar-benar tenang.",
+                "D": "Membiarkan keributan mereda dengan sendirinya sambil melanjutkan seleksi.",
+                "E": "Mendatangi orang tua yang memprotes untuk memberikan penjelasan langsung."
+              },
+              "skor": {
+                "A": 5,
+                "B": 4,
+                "C": 2,
+                "D": 1,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Sudah terjadi **keributan** yang mengganggu peserta lain. Kepentingan **semua peserta** didahulukan: **ketertiban** dulu, penjelasan belakangan."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **A**: **petugas keamanan** menertibkan. Cepat, sesuai wewenang koordinator, dan seleksi tetap berjalan."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi B (skor 4)",
+                      "text": "Jalurnya benar, tetapi menunggu arahan membuat keributan berlanjut."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Mau menjelaskan itu baik, tetapi di tengah keributan belum tentu didengar."
+                    },
+                    {
+                      "label": "Opsi C (skor 2)",
+                      "text": "Merugikan semua peserta."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Membiarkan peserta lain terganggu."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 8 di lembar tugas Amazing TKP Pelayanan Publik."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-amazing-09",
+              "pertanyaan": "Anda ketua posko pengungsian korban tanah longsor. Pengungsi mulai mengeluh karena kiriman logistik dari provinsi belum tiba, sementara stok makanan dan obat kian menipis. Apa langkah Anda?",
+              "opsi": {
+                "A": "Saya meminta pengungsi memakai logistik yang ada karena belum pasti kapan kiriman tiba.",
+                "B": "Saya menjelaskan kondisi pengiriman logistik secara terbuka sambil menenangkan pengungsi.",
+                "C": "Saya berkoordinasi dengan pemerintah daerah dan relawan untuk mencari bantuan sementara.",
+                "D": "Saya meminta pengungsi bersabar karena pengiriman logistik butuh waktu sesuai prosedur.",
+                "E": "Saya mendata kebutuhan prioritas pengungsi agar logistik yang datang tepat sasaran."
+              },
+              "skor": {
+                "A": 1,
+                "B": 3,
+                "C": 5,
+                "D": 2,
+                "E": 4
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Masalahnya **stok menipis sekarang**. Sebagai ketua posko, cari **bantuan lain** lewat **koordinasi**, jangan menunggu kiriman."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: menggandeng **pemerintah daerah dan relawan** supaya kebutuhan segera terpenuhi."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi E (skor 4)",
+                      "text": "Pendataan membuat penyaluran tepat sasaran, tetapi stoknya tetap menipis."
+                    },
+                    {
+                      "label": "Opsi B (skor 3)",
+                      "text": "Terbuka, tetapi belum ada solusi."
+                    },
+                    {
+                      "label": "Opsi D (skor 2)",
+                      "text": "Hanya menyuruh bersabar."
+                    },
+                    {
+                      "label": "Opsi A (skor 1)",
+                      "text": "Menyerahkan keadaan kepada pengungsi."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 9 di lembar tugas Amazing TKP Pelayanan Publik."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-amazing-10",
+              "pertanyaan": "Anda petugas loket pajak kendaraan di kantor Samsat. Paman Anda datang dan minta didahulukan karena terburu-buru, padahal antreannya masih panjang. Beberapa warga yang mengenal Anda mulai memperhatikan. Apa sikap Anda?",
+              "opsi": {
+                "A": "Saya menawarkan bantuan mengecek kelengkapan berkasnya tanpa mengubah urutan antrean.",
+                "B": "Saya meminta rekan lain melayani paman saya agar tidak terjadi konflik kepentingan.",
+                "C": "Saya mendahulukan paman secara diam-diam agar hubungan keluarga tetap baik.",
+                "D": "Saya tetap melayani sesuai nomor antrean sambil menjelaskan bahwa semua warga berhak sama.",
+                "E": "Saya meminta paman menunggu dengan tenang agar tidak terkesan ada perlakuan khusus."
+              },
+              "skor": {
+                "A": 3,
+                "B": 2,
+                "C": 1,
+                "D": 5,
+                "E": 4
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Keluarga minta didahulukan tanpa alasan darurat → **sesuai nomor antrean**, siapa pun orangnya."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **D**: antrean dipatuhi **dan dijelaskan** bahwa semua warga berhak sama (SOP + informatif)."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi E (skor 4)",
+                      "text": "Tidak ada perlakuan khusus, tetapi alasannya hanya menjaga kesan, bukan kesetaraan hak."
+                    },
+                    {
+                      "label": "Opsi A (skor 3)",
+                      "text": "Urutannya tetap, tetapi paman mendapat perhatian lebih di depan warga lain."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Permintaannya tidak ditolak, hanya dipindahkan ke rekan."
+                    },
+                    {
+                      "label": "Opsi C (skor 1)",
+                      "text": "Melanggar keadilan pelayanan."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 10 di lembar tugas Amazing TKP Pelayanan Publik."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-amazing-11",
+              "pertanyaan": "Anda adalah ketua tenaga kesehatan di puskesmas dengan jumlah pasien cukup banyak sementara petugas terbatas. Agar pelayanan tetap optimal, apa yang Anda lakukan?",
+              "opsi": {
+                "A": "Saya melayani pasien satu per satu sesuai urutan tanpa perubahan sistem.",
+                "B": "Saya meminta pasien menunggu lebih lama karena keterbatasan petugas.",
+                "C": "Saya mengatur alur pelayanan agar pasien dengan kebutuhan mendesak dapat cepat ditangani.",
+                "D": "Saya membagi tugas dengan rekan lain agar proses pelayanan berjalan lebih efisien.",
+                "E": "Saya memberikan penjelasan kepada pasien tentang kondisi pelayanan saat itu."
+              },
+              "skor": {
+                "A": 2,
+                "B": 1,
+                "C": 5,
+                "D": 4,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda **ketua**, pasien banyak, petugas terbatas. Layanan kesehatan mengutamakan yang **mendesak**, dan ketua berwenang **mengatur alurnya**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: **mengatur alur** supaya pasien mendesak cepat ditangani. Memaksimalkan peran dan menjaga keselamatan pasien."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Membagi tugas membuat kerja efisien, tetapi belum mengatur siapa yang didahulukan."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Terbuka kepada pasien, tetapi antreannya tidak terurai."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Tidak menyesuaikan diri dengan keadaan."
+                    },
+                    {
+                      "label": "Opsi B (skor 1)",
+                      "text": "Menambah waktu tunggu tanpa solusi."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 11 di lembar tugas Amazing TKP Pelayanan Publik."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-amazing-12",
+              "pertanyaan": "Anda baru ditunjuk sebagai kepala unit pelayanan terpadu. Anda menemukan banyak formulir yang isinya berulang sehingga memperlambat proses layanan. Langkah paling tepat adalah?",
+              "opsi": {
+                "A": "Menghapus beberapa formulir yang dianggap tidak terlalu penting.",
+                "B": "Mengkaji ulang alur layanan dan menyusun prosedur yang lebih jelas bagi masyarakat.",
+                "C": "Menginstruksikan petugas agar membantu warga mengisi formulir lebih cepat.",
+                "D": "Menyampaikan usulan perubahan kepada atasan untuk dipertimbangkan lebih lanjut.",
+                "E": "Tetap menjalankan prosedur lama sambil melakukan evaluasi bertahap."
+              },
+              "skor": {
+                "A": 2,
+                "B": 5,
+                "C": 3,
+                "D": 4,
+                "E": 1
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda **kepala unit**, jadi berwenang membenahi. Akar masalahnya **alur** (formulir berulang)."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: **mengkaji ulang** alur, lalu **menyusun prosedur** yang lebih jelas. Ada kajian, ada hasil, dan dampaknya jangka panjang."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Menghormati jenjang, tetapi Anda kepalanya: peran belum dimaksimalkan."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Lebih cepat, tetapi formulirnya tetap berulang."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Menghapus tanpa kajian berisiko."
+                    },
+                    {
+                      "label": "Opsi E (skor 1)",
+                      "text": "Mempertahankan prosedur yang sudah terbukti lambat."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 12 di lembar tugas Amazing TKP Pelayanan Publik."
+                }
+              ]
+            },
+            {
+              "id": "tkp-pp-amazing-13",
+              "pertanyaan": "Anda adalah kepala sekolah negeri yang ingin meningkatkan mutu layanan akademik. Untuk mengetahui kebutuhan siswa dan orang tua secara objektif, tindakan apa yang paling tepat?",
+              "opsi": {
+                "A": "Mengkaji hasil ujian siswa sebagai dasar evaluasi.",
+                "B": "Mengadopsi metode sekolah lain yang dianggap berhasil.",
+                "C": "Menambah jam belajar agar prestasi siswa semakin meningkat.",
+                "D": "Mengadakan rapat guru untuk membahas peningkatan mutu pembelajaran.",
+                "E": "Melakukan survei kepada siswa dan orang tua untuk memperoleh masukan."
+              },
+              "skor": {
+                "A": 2,
+                "B": 4,
+                "C": 1,
+                "D": 3,
+                "E": 5
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Soal meminta cara **mengetahui kebutuhan** pengguna layanan secara **objektif** → **survei**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **E**: **survei** langsung kepada siswa dan orang tua."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi B (skor 4)",
+                      "text": "Terbuka pada praktik baik, tetapi belum tentu cocok dengan kebutuhan sekolah Anda."
+                    },
+                    {
+                      "label": "Opsi D (skor 3)",
+                      "text": "Guru dilibatkan, tetapi suara siswa dan orang tua tidak terdengar."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Hanya melihat nilai, bukan kebutuhan."
+                    },
+                    {
+                      "label": "Opsi C (skor 1)",
+                      "text": "Bertindak sebelum tahu kebutuhannya."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 13 di lembar tugas Amazing TKP Pelayanan Publik."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "jejaring-kerja",
       "judul": "Jejaring Kerja",
       "deskripsi": "Membangun hubungan kerja yang baik: kerja sama, kolaborasi dalam keberagaman, dan diskusi saat beda pendapat, beserta kata kunci, cara menjawab, dan 30 latihan soal dari video kelas.",
