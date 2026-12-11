@@ -227,40 +227,6 @@ app.get('/sesi', async (req, res) => {
   res.json({ ok: Boolean(pengguna) });
 });
 
-// SEMENTARA: memeriksa DRIVE_API_KEY dari server. Hanya melaporkan jawaban Google, tanpa isi key; satu kali per proses.
-let cekDrive;
-app.get('/cek-drive', async (req, res) => {
-  res.set('Cache-Control', 'no-store').json(await (cekDrive ??= periksaDrive()));
-});
-async function periksaDrive() {
-  const mentah = process.env.DRIVE_API_KEY || '';
-  const kunci = mentah.trim();
-  const bentuk = !kunci ? 'kosong' : kunci.startsWith('GOCSPX-') ? 'client secret' : /^AIza[\w-]{35}$/.test(kunci) ? 'API key' : kunci.startsWith('AQ.') ? 'API key (AQ.)' : 'lain';
-  if (!bentuk.startsWith('API key')) return { bentuk };
-  const minta = async (id, akhir, header = {}) => {
-    try {
-      const r = await fetch(`https://www.googleapis.com/drive/v3/files/${id}?${akhir}&key=${encodeURIComponent(kunci)}`, { headers: header, signal: AbortSignal.timeout(15000) });
-      const json = (r.headers.get('content-type') || '').includes('json');
-      const isi = json ? await r.json() : (await r.body?.cancel(), null);
-      return {
-        status: r.status, host: new URL(r.url).host, tipe: r.headers.get('content-type'), rentang: r.headers.get('content-range'), corp: r.headers.get('cross-origin-resource-policy'),
-        alasan: isi?.error ? [isi.error.errors?.[0]?.reason, isi.error.details?.map((d) => d.reason).filter(Boolean)[0]] : undefined,
-        ukuran: isi?.size, unduh: isi?.capabilities?.canDownload,
-      };
-    } catch (err) {
-      return { galat: err.name };
-    }
-  };
-  const asal = { Referer: `${SITUS.url}/` };
-  const video = ['1El5AJtoQ7ZSMnHaXoYwbeInnAycfCP25', '1ZwjfqgnD1W6bu7mssB9G7reQ3AT1HS6j', '1rMxSYC5Vung_pLDEAD2kru90Q5CQ9Pe3', '1DZtAyibbL-v7M2gudiBljYxOU8ghInPR', '1XxTSFqa95aDKZGCZPBObo6ArYx372Xos', '1zI6KZJD0Oo6nUFJ8wsKaGhocdCNgGOck', '1ioyhPRzGRyWwOSto3a1DNNw0zsiwAgkJ'];
-  return {
-    bentuk,
-    tanpaReferer: await minta(video[0], 'fields=id'),
-    refererLain: await minta(video[0], 'fields=id', { Referer: 'https://example.com/' }),
-    video: await Promise.all(video.map(async (id) => ({ id: id.slice(0, 6), info: await minta(id, 'fields=size,capabilities/canDownload', asal), putar: await minta(id, 'alt=media', { ...asal, Range: 'bytes=0-1023' }) }))),
-  };
-}
-
 // ---------- Gerbang: semua halaman di bawah ini hanya untuk pengguna yang sudah masuk ----------
 app.use(async (req, res, next) => {
   const { pengguna } = await auth.cekSesi(req);
