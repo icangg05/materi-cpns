@@ -488,7 +488,7 @@ function Sesi({ subtes, latihan }) {
           <h1 className="sr-only">{nama}: sedang dikerjakan</h1>
           <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_17.5rem] lg:items-start lg:gap-8">
             <div className="min-w-0">
-              <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6" aria-labelledby="judul-soal">
+              <article className="teks-penuh rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6" aria-labelledby="judul-soal">
                 <div className="mb-3 flex flex-wrap items-center gap-2">
                   <h2 id="judul-soal" data-fokus-soal data-fokus-tahap tabIndex={-1} className="inline-flex items-center rounded-full bg-korpri-700 px-3 py-1 font-display text-xs font-bold uppercase tracking-wide text-white focus:outline-hidden">
                     Soal {aktif + 1}{' '}

@@ -70,7 +70,7 @@ function KartuSoal({ q, nomor, j, tersembunyi, judul, terkunci, onPilih, onBuka 
   }
 
   return (
-    <article className="soal scroll-mt-28 rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6" id={`soal-${id}`} hidden={tersembunyi}>
+    <article className="soal teks-penuh scroll-mt-28 rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6" id={`soal-${id}`} hidden={tersembunyi}>
       <h3 className="soal-judul mb-3 inline-flex items-center rounded-full bg-korpri-700 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white focus:outline-hidden" tabIndex={-1}>Soal {nomor}</h3>
       <IsiSoal q={q} judul={judul} />
       <div className="mt-5 space-y-2.5" role="radiogroup" aria-label={`Pilihan jawaban soal ${nomor}`}>

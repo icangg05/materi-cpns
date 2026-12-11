@@ -1308,6 +1308,14 @@ body:has(.sedang-ujian) .saran-pasang {
   }
 }
 
+/* ---------- Kartu soal ----------
+   Teks soal, opsi, dan pembahasan memakai seluruh lebar kartu (latihan subbab & Mini Tryout): tanpa batas
+   max-w-baca, dan barisnya tidak dipotong lebih awal oleh text-wrap: pretty. */
+.teks-penuh {
+  --container-baca: none;
+  text-wrap: wrap;
+}
+
 /* ---------- Pilihan jawaban ---------- */
 .opsi {
   transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;

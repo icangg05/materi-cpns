@@ -193,7 +193,7 @@ function Tinjau({ subtes, latihan }) {
 
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_17.5rem] lg:items-start lg:gap-8">
         <div className="min-w-0">
-          <article ref={kartu} className="scroll-mt-24 rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6" aria-labelledby="judul-soal-tinjau">
+          <article ref={kartu} className="teks-penuh scroll-mt-24 rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6" aria-labelledby="judul-soal-tinjau">
             <div className="mb-3 flex flex-wrap items-center gap-2">
               <h2 id="judul-soal-tinjau" data-fokus-soal tabIndex={-1} className="inline-flex items-center rounded-full bg-korpri-700 px-3 py-1 font-display text-xs font-bold uppercase tracking-wide text-white focus:outline-hidden">Soal {i + 1}</h2>
               {topik && <span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-1 font-display text-xs font-bold text-slate-700 ring-1 ring-inset ring-slate-200">{namaPoin(topik)}</span>}
