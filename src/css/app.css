@@ -577,15 +577,6 @@ body:has(.pemutar[data-mode="kecil"]) .tombol-isi {
   inset: 0;
 }
 
-/* Layar penuh dan pengguna diam: hanya video */
-.pemutar-isi[data-bersih] {
-  cursor: none;
-}
-
-.pemutar-isi[data-bersih] .pemutar-kaki {
-  display: none;
-}
-
 /* HP tegak: video dan tombolnya di tengah layar, judul tetap di atas */
 .pemutar[data-mode="besar"] .pemutar-bingkai {
   margin-top: auto;
@@ -601,7 +592,8 @@ body:has(.pemutar[data-mode="kecil"]) .tombol-isi {
   align-items: center;
   justify-content: space-between;
   column-gap: 0.5rem;
-  padding: 0.25rem 0.5rem 0.5rem;
+  --tepi: 0.5rem;
+  padding: 0.25rem var(--tepi) 0.5rem;
 }
 
 .pemutar-garis {
@@ -615,7 +607,7 @@ body:has(.pemutar[data-mode="kecil"]) .tombol-isi {
 @media (width < 22.5rem) {
   .pemutar-kendali {
     column-gap: 0;
-    padding-inline: 0.25rem;
+    --tepi: 0.25rem;
   }
 
   .pemutar-kendali button {
@@ -651,15 +643,56 @@ body:has(.pemutar[data-mode="kecil"]) .tombol-isi {
   }
 }
 
+/* Layar penuh: video 16:9 di tengah layar, tombol menempel di tepi bawah. Saat tombolnya tampil, video naik
+   (--naik) dan mengecil (--skala) seperlunya supaya tidak tertutup; keduanya dihitung Pemutar.jsx. */
+.pemutar .pemutar-isi:fullscreen {
+  --gerak: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  background: #000;
+}
+
 .pemutar .pemutar-isi:fullscreen .pemutar-bingkai {
-  flex: 1;
-  min-height: 0;
-  margin: 0;
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(100vw, 100dvh * 16 / 9);
+  height: min(100dvh, 100vw * 9 / 16);
   aspect-ratio: auto;
+  transform-origin: 50% 0;
+  translate: 0 var(--naik, 0);
+  scale: var(--skala, 1);
+  transition: translate var(--gerak), scale var(--gerak);
 }
 
 .pemutar-isi:fullscreen .pemutar-kaki {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
   margin: 0;
+  padding: 0.25rem calc(var(--tepi) + env(safe-area-inset-right)) calc(0.25rem + env(safe-area-inset-bottom)) calc(var(--tepi) + env(safe-area-inset-left));
+  background: var(--color-korpri-950);
+  transition: translate var(--gerak), opacity var(--gerak), visibility var(--gerak);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pemutar .pemutar-isi:fullscreen {
+    --gerak: 0s;
+  }
+}
+
+/* Pengguna diam: hanya video */
+.pemutar .pemutar-isi[data-bersih] {
+  cursor: none;
+}
+
+.pemutar .pemutar-isi[data-bersih] .pemutar-bingkai {
+  translate: none;
+  scale: none;
+}
+
+.pemutar .pemutar-isi[data-bersih] .pemutar-kaki {
+  translate: 0 100%;
+  opacity: 0;
+  visibility: hidden;
 }
 
 .pemutar-isi:fullscreen .pemutar-atas {

@@ -235,6 +235,22 @@ function Jendela({ video, besar, onBesar, onKecil, onTutup }) {
     const isi = refIsi.current;
     if (bersih && isi.querySelector('.pemutar-kaki')?.contains(document.activeElement)) isi.focus({ preventScroll: true });
   }, [bersih]);
+  // Saat tombolnya tampil, video naik atau mengecil seperlunya supaya tidak tertutup. Lewat transform (app.css),
+  // bukan mengubah ukurannya: iframe yang berganti ukuran tersentak dan tidak bisa dianimasikan halus.
+  useLayoutEffect(() => {
+    if (!penuh) return;
+    const isi = refIsi.current;
+    const kaki = isi.querySelector('.pemutar-kaki');
+    const bingkai = isi.querySelector('.pemutar-bingkai');
+    const pengamat = new ResizeObserver(() => {
+      const sisa = isi.clientHeight - kaki.offsetHeight;
+      const skala = Math.min(1, sisa / bingkai.offsetHeight);
+      isi.style.setProperty('--skala', skala);
+      isi.style.setProperty('--naik', `${Math.min(0, sisa - bingkai.offsetHeight * skala - bingkai.offsetTop)}px`);
+    });
+    for (const el of [isi, kaki, bingkai]) pengamat.observe(el);
+    return () => pengamat.disconnect();
+  }, [penuh]);
 
   const gantiPutar = () => (st.main ? mesin.current.jeda() : mesin.current.putar());
   const ke = (t) => mesin.current.ke(Math.max(0, Math.min(t, st.d || t)));
@@ -289,9 +305,10 @@ function Jendela({ video, besar, onBesar, onKecil, onTutup }) {
         <div className="pemutar-bingkai">
           {/* Diisi mesin (lib/mesinVideo.js), tidak diisi React */}
           <div ref={refLayar} className="pemutar-layar" />
-          {diam > 0 && <div className="pemutar-lapis" aria-hidden="true" />}
+          {diam > 0 && !penuh && <div className="pemutar-lapis" aria-hidden="true" />}
           {st.galat && <Galat video={video} besar={besar} pesan={st.galat} onUlang={() => setPercobaan((n) => n + 1)} />}
         </div>
+        {diam > 0 && penuh && <div className="pemutar-lapis" aria-hidden="true" />}
         {besar ? (
           pakaiDrive ? <KakiDrive url={video.url} /> : <KendaliBesar {...kendali} gantiSubtitle={gantiSubtitle} penuh={penuh} gantiPenuh={bisaPenuh ? gantiPenuh : null} />
         ) : (
