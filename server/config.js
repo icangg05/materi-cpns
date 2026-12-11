@@ -24,7 +24,17 @@ export const VERSI_ASET =
  * API key Google (hanya Drive API, dibatasi ke alamat situs ini) untuk memutar video Drive di pemutar
  * sendiri. Dikirim ke browser pengguna yang sudah masuk. Kosong = video Drive memakai pemutar Drive.
  */
-export const KUNCI_DRIVE = (process.env.DRIVE_API_KEY || '').trim();
+export const KUNCI_DRIVE = kunciDrive((process.env.DRIVE_API_KEY || '').trim());
+
+/**
+ * Kredensial OAuth Google yang salah tempel (client secret "GOCSPX-…" atau client ID) bukan API key, dan
+ * client secret tidak boleh sampai ke browser: diabaikan.
+ */
+function kunciDrive(nilai) {
+  if (!nilai.startsWith('GOCSPX-') && !nilai.endsWith('.apps.googleusercontent.com')) return nilai;
+  console.warn('DRIVE_API_KEY berisi kredensial OAuth, bukan API key: diabaikan (lihat README › Pemutar video).');
+  return '';
+}
 
 export const SITUS = {
   nama: 'Materi SKD CPNS 2026',
