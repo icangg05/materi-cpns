@@ -387,14 +387,14 @@ export function Header({ aktif = '', kisiSubtes, kisiTopik = '', onDaftar }) {
         className="teks-bawaan pointer-events-none sticky top-0 z-40 px-2.5 pt-2 sm:px-4 md:pt-3 lg:px-6"
       >
         <div className={`pointer-events-auto mx-auto flex h-14 max-w-[69rem] items-center gap-1.5 p-1.5 ${KACA}`}>
-          <Link to="/" className={`mr-auto flex min-w-0 items-center gap-2.5 rounded-full pr-2 ${FOKUS_GELAP}`} aria-label="Materi SKD CPNS 2026 — Beranda">
+          <Link to="/" className={`mr-auto flex min-w-0 items-center gap-2.5 rounded-full pr-2 ${FOKUS_GELAP}`} aria-label="Ruang SKD CPNS 2026 — Beranda">
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/10 ring-1 ring-inset ring-white/15">
               <img src="/assets/img/logo-pns.webp" alt="" width="44" height="44" className="h-8 w-8" />
             </span>
             {/* Di HP sempit yang ada tombol Daftar Materi (dan tombol cari), nama situs cukup untuk pembaca
                 layar: di bawah 400px tulisannya bertumpuk dengan tombol Daftar Materi */}
             <span className={`whitespace-nowrap font-display leading-tight ${onDaftar ? 'max-[400px]:sr-only' : ''}`}>
-              <span className="block text-base font-extrabold text-white">Materi SKD</span>
+              <span className="block text-base font-extrabold text-white">Ruang SKD</span>
               <span className="block text-xs font-bold tracking-wide text-emas-300">CPNS 2026</span>
             </span>
           </Link>
@@ -452,7 +452,7 @@ export function Footer({ className = '', kelasIsi = '' }) {
     <footer id="site-footer" className={`border-t border-slate-200 bg-white ${className}`}>
       <div className={`mx-auto max-w-6xl px-4 py-4 text-center text-xs text-slate-600 sm:px-6 sm:text-sm ${kelasIsi}`}>
         <p>
-          <span className="font-bold text-korpri-800">Materi SKD CPNS 2026</span> · Dikembangkan oleh <span className="font-semibold text-slate-800">Ilmi Faizan</span>
+          <span className="font-bold text-korpri-800">Ruang SKD CPNS 2026</span> · Dikembangkan oleh <span className="font-semibold text-slate-800">Ilmi Faizan</span>
         </p>
       </div>
     </footer>

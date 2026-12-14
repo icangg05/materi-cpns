@@ -1,8 +1,8 @@
 {
-  "name": "materi-skd-cpns-2026",
+  "name": "ruang-skd-cpns-2026",
   "version": "3.0.0",
   "private": true,
-  "description": "Materi SKD CPNS 2026: kisi-kisi, rangkuman materi, dan latihan soal (Express + React SPA + Tailwind).",
+  "description": "Ruang SKD CPNS 2026: kisi-kisi, rangkuman materi, dan latihan soal (Express + React SPA + Tailwind).",
   "type": "module",
   "engines": {
     "node": ">=22"

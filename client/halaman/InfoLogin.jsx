@@ -238,7 +238,7 @@ export default function InfoLogin() {
           pilihan pengguna (.teks-bawaan). */}
       <header className="teks-bawaan">
         <div className="mx-auto flex h-14 max-w-5xl items-center gap-3 px-4 sm:px-6 md:h-16">
-          <Link to="/" className="mr-auto flex items-center gap-2.5 rounded-lg focus:outline-hidden focus-visible:ring-2 focus-visible:ring-emas-300" aria-label="Materi SKD CPNS 2026 — Beranda">
+          <Link to="/" className="mr-auto flex items-center gap-2.5 rounded-lg focus:outline-hidden focus-visible:ring-2 focus-visible:ring-emas-300" aria-label="Ruang SKD CPNS 2026 — Beranda">
             <LogoGelap />
           </Link>
           <Link to="/" className={tombol}>Lanjut belajar <Ikon n="panahKanan" className="h-4 w-4" /></Link>
@@ -278,7 +278,7 @@ function LogoGelap() {
     <>
       <img src="/assets/img/logo-pns.webp" alt="" width="44" height="44" className="h-9 w-9 shrink-0 drop-shadow md:h-11 md:w-11" />
       <span className="font-display leading-tight">
-        <span className="block text-base font-extrabold text-white">Materi SKD</span>
+        <span className="block text-base font-extrabold text-white">Ruang SKD</span>
         <span className="block text-xs font-bold tracking-wide text-emas-300">CPNS 2026</span>
       </span>
     </>

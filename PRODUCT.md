@@ -70,7 +70,8 @@ Bukan platform bimbel umum. Situs ini dibuat khusus untuk dua orang, dan isinya 
 
 ## Brand Commitments
 
-- Nama: "Materi SKD CPNS 2026" (header dua baris: "Materi SKD" / "CPNS 2026").
+- Nama: "Ruang SKD CPNS 2026" (header dua baris: "Ruang SKD" / "CPNS 2026"); sebelumnya "Materi SKD", diganti atas permintaan pengguna 2026-12-14.
+- Ikon aplikasi (layar pembuka/splash dan layar utama HP): emblem logo bertuliskan "RUANG SKD" di tempat "ABDI NEGARA" (diminta pengguna 2026-12-14). Logo di header, favicon, dan pratinjau tautan tetap memakai logo asli.
 - Semua teks antarmuka dan isi berbahasa Indonesia.
 
 ## Evidence on Hand

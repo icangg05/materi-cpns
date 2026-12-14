@@ -51,7 +51,7 @@ function kunciDrive(nilai) {
 }
 
 export const SITUS = {
-  nama: 'Materi SKD CPNS 2026',
+  nama: 'Ruang SKD CPNS 2026',
   url: VERCEL ? 'https://materi-skd.vercel.app' : 'https://ruangskd.ilmifaizan.cloud',
   penulis: 'Ilmi Faizan',
 };

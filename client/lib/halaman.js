@@ -1,7 +1,7 @@
 // Judul tab dan kelas <body> per halaman.
 import { useEffect, useLayoutEffect } from 'react';
 
-export const SITUS = 'Materi SKD CPNS 2026';
+export const SITUS = 'Ruang SKD CPNS 2026';
 
 export const BODY_TERANG = 'bg-latar font-sans text-base text-slate-800 antialiased';
 export const BODY_BATIK = 'bg-batik font-sans text-base text-white antialiased selection:bg-emas-300/35 selection:text-white';

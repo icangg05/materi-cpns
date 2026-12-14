@@ -28,7 +28,7 @@ export function SaranPasang() {
       <div className="flex items-start gap-3">
         <img src="/assets/img/ikon-192.png" alt="" width="44" height="44" className="h-11 w-11 shrink-0 rounded-xl ring-1 ring-white/25" />
         <div className="min-w-0 flex-1">
-          <p id="saran-pasang-judul" className="font-display font-bold leading-snug">Pasang Materi SKD sebagai aplikasi</p>
+          <p id="saran-pasang-judul" className="font-display font-bold leading-snug">Pasang Ruang SKD sebagai aplikasi</p>
           {pwa.bisaPasang ? (
             <p className="mt-0.5 text-sm leading-snug text-korpri-100">Lebih cepat dibuka dan tampil penuh tanpa bilah browser.</p>
           ) : (

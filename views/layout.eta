@@ -22,7 +22,7 @@
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Logo dan tulisan Materi SKD CPNS 2026 di atas latar biru bermotif batik">
+  <meta property="og:image:alt" content="Logo dan tulisan Ruang SKD CPNS 2026 di atas latar biru bermotif batik">
   <meta name="twitter:card" content="summary_large_image">
 <% } %>
 
@@ -30,7 +30,7 @@
   <link rel="icon" type="image/svg+xml" href="/assets/img/logo-pns.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="apple-mobile-web-app-title" content="Materi SKD">
+  <meta name="apple-mobile-web-app-title" content="Ruang SKD">
 
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>

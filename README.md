@@ -1,4 +1,4 @@
-# Materi SKD CPNS 2026
+# Ruang SKD CPNS 2026
 
 Situs privat berisi kisi-kisi dan rangkuman materi SKD CPNS 2026 (TWK, TIU, TKP) beserta latihan soal.
 
@@ -494,9 +494,9 @@ Warnanya diatur di bagian "Tema gelap" di `src/css/app.css`, dengan cara memutar
 
 Saat tautan dibagikan (WhatsApp, Telegram, dll.), semua alamat dialihkan ke halaman masuk, dan pratinjaunya diambil dari tag Open Graph halaman itu (`views/layout.eta`, aktif lewat `og: true`):
 
-- `public/assets/img/og-image.png` (1200×630): logo header di atas latar biru batik. Bisa diganti PNG lain berukuran sama.
+- `public/assets/img/og-image.png` (1200×630): logo header dan tulisan "Ruang SKD / CPNS 2026" di atas latar biru batik. Bisa diganti PNG lain berukuran sama.
 - URL gambar dan halaman ditulis absolut dari `SITUS.url` di `server/config.js` (`https://ruangskd.ilmifaizan.cloud`). Jika domain berubah, cukup ganti di sana.
-- Ikon: `public/favicon.ico` dan `public/assets/img/logo-pns.svg` (tab browser), `public/apple-touch-icon.png` (layar utama iPhone), `public/site.webmanifest` + `public/assets/img/ikon-*.png` (layar utama Android).
+- Ikon: `public/favicon.ico` dan `public/assets/img/logo-pns.svg` (tab browser), `public/apple-touch-icon.png` (layar utama iPhone), `public/site.webmanifest` + `public/assets/img/ikon-*.png` (layar utama dan layar pembuka Android). Ikon HP (`ikon-*.png`, `apple-touch-icon.png`) bertuliskan "RUANG SKD" di bawah emblem, menggantikan "ABDI NEGARA" di `logo-pns.svg`: hurufnya Arial Bold ±109 unit yang melengkung mengikuti busur tulisan asli. `favicon.ico` dan `logo-pns.svg/webp` (header) tetap logo asli.
 
 WhatsApp menyimpan pratinjau lama cukup lama. Untuk memaksa pratinjau baru, bagikan tautan dengan tambahan seperti `https://ruangskd.ilmifaizan.cloud/?v=2`.
 

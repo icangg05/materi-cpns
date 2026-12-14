@@ -87,7 +87,7 @@ function soal(q, nomor) {
  * Markdown satu subbab.
  * @param {{s: object, subtes: {kode: string, nama?: string}, bab: {judul: string}, situs?: string}} p
  */
-export function subbabMarkdown({ s, subtes, bab, situs = 'Materi SKD CPNS 2026' }) {
+export function subbabMarkdown({ s, subtes, bab, situs = 'Ruang SKD CPNS 2026' }) {
   const bagian = [`# ${teks(s.judul)}${s.subjudul ? `: ${teks(s.subjudul)}` : ''}`];
   const info = [`${situs} · ${subtes.kode}${subtes.nama ? ` (${subtes.nama})` : ''} › ${teks(bab.judul)} › ${teks(s.judul)}`];
   if (s.lambang) info.push(`Lambang: ${teks(s.lambang)}`);
