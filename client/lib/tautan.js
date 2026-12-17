@@ -1,3 +1,4 @@
+import { JALUR_DOKUMEN } from '../../shared/dokumen.js';
 import { JALUR_VIDEO } from '../../shared/materi.js';
 
 /** Menit awal di tautan YouTube (?t=90, ?t=1h2m3s, ?start=90) → detik. */
@@ -13,7 +14,8 @@ function detikAwal(u) {
  * @returns {{jenis:'youtube'|'drive'|'lokal'|'lain', sumber:string, ket:string, aksi:string, kunci?:string, idVideo?:string, idFile?:string, idPdf?:string, mulai?:number, tipe?:string}}
  * `kunci` ada hanya bila tautannya video yang bisa diputar di dalam web (komponen/Pemutar.jsx): penanda
  * tetap video itu, dipakai juga untuk mengingat posisi terakhirnya (lib/pemutar.js).
- * `idPdf` ada hanya bila tautannya PDF di Drive, yang dibaca di dalam web (komponen/PenampilPdf.jsx).
+ * `idPdf` ada hanya bila tautannya PDF yang dibaca dan bisa diunduh di dalam web (komponen/PenampilPdf.jsx): ID
+ * file Drive, atau alamat dokumen di server ini ("/dokumen/…").
  * `video` dan `judul`: dari URL Drive tidak terlihat isinya, jadi video ditandai `video`, PDF dikenali
  * dari judulnya ("… (PDF)").
  * `tipe`: jenis berkas untuk ikonnya (IkonBerkas), hanya pada tautan yang bukan video.
@@ -22,6 +24,9 @@ export function infoTautan(alamat, { video = false, judul = '' } = {}) {
   // File video di proyek (materi/video/), dilayani server kita sendiri
   if (String(alamat).startsWith(JALUR_VIDEO)) {
     return { jenis: 'lokal', sumber: '', ket: 'Video', aksi: 'Putar video', kunci: `lokal:${String(alamat).slice(JALUR_VIDEO.length)}` };
+  }
+  if (String(alamat).startsWith(JALUR_DOKUMEN)) {
+    return { jenis: 'lokal', sumber: '', ket: 'PDF', aksi: 'Buka PDF materi', tipe: 'pdf', idPdf: alamat };
   }
   let u;
   try {

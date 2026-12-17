@@ -1,15 +1,15 @@
-// Penampil PDF di dalam web (diminta pengguna 2026-12-11): PDF referensi di Google Drive dibuka di sini, bukan di
-// tab baru. Dialog yang terhubung riwayat browser (selayar penuh di HP, jendela besar di layar lebar), jadi tombol
+// Penampil PDF di dalam web: PDF referensi di Google Drive (diminta pengguna 2026-12-11) dan dokumen di beranda
+// (shared/dokumen.js, diminta pengguna 2026-12-17) dibuka di sini, bukan di tab baru. Dialog yang terhubung riwayat browser (selayar penuh di HP, jendela besar di layar lebar), jadi tombol
 // Kembali dan Esc menutupnya. Halaman terakhir diingat di perangkat ini (lib/pdf.js).
-// Isi PDF diambil dari Google Drive (lib/drive.js) dan digambar PDF.js (lib/mesinPdf.js). Bila gagal, dipakai
-// penampil Google Drive (iframe).
+// Isi PDF diambil lib/drive.js dan digambar PDF.js (lib/mesinPdf.js). Bila gagal, PDF Drive memakai penampil Google
+// Drive (iframe).
 import { useEffect, useRef, useState } from 'react';
 import { Dialog, useDialog } from './Dialog.jsx';
 import { Ikon } from './Ikon.jsx';
 import { useAwal } from '../data.js';
-import { unduhDrive } from '../lib/drive.js';
+import { diServer, unduhPdf } from '../lib/drive.js';
 import { usePantau } from '../lib/pantau.js';
-import { halamanLanjut, tulisHalaman } from '../lib/pdf.js';
+import { halamanLanjut, IKON_UNDUH, KABAR_UNDUH, namaPdf, tulisHalaman, useUnduhPdf } from '../lib/pdf.js';
 import { infoTautan } from '../lib/tautan.js';
 
 const TINGKAT = [1, 1.25, 1.5, 2, 2.5, 3, 4];
@@ -44,7 +44,7 @@ export function PenampilPdf() {
       labelledBy="penampil-pdf-judul"
       className="penampil-pdf tema-asli teks-bawaan no-print"
     >
-      {id && <Isi key={id} id={id} judul={pdf.judul.replace(/\s*\(PDF\)$/i, '')} onTutup={dialog.tutup} />}
+      {id && <Isi key={id} id={id} judul={namaPdf(pdf.judul)} onTutup={dialog.tutup} />}
     </Dialog>
   );
 }
@@ -56,7 +56,7 @@ function Isi({ id, judul, onTutup }) {
   const pantau = usePantau();
   const refGulir = useRef(null);
   const mesin = useRef(null);
-  const [tahap, setTahap] = useState('muat'); // 'muat' | 'baca' | 'offline' | 'cadangan' (iframe Drive)
+  const [tahap, setTahap] = useState('muat'); // 'muat' | 'baca' | 'offline' | 'gagal' | 'cadangan' (iframe Drive)
   const [unduhan, setUnduhan] = useState([0, 0]);
   const [st, setSt] = useState({ halaman: 1, jumlah: 0, zoom: 1 });
   const [percobaan, setPercobaan] = useState(0);
@@ -67,11 +67,11 @@ function Isi({ id, judul, onTutup }) {
     setTahap('muat');
     setUnduhan([0, 0]);
     (async () => {
-      const [isi, { mesinPdf }] = await Promise.all([
-        unduhDrive(id, kunciDrive, { sinyal, kabar: (...x) => !sinyal.aborted && setUnduhan(x) }),
+      const [pdf, { mesinPdf }] = await Promise.all([
+        unduhPdf(id, kunciDrive, { sinyal, kabar: (...x) => !sinyal.aborted && setUnduhan(x) }),
         import('../lib/mesinPdf.js'),
       ]);
-      const m = await mesinPdf(refGulir.current, isi, { mulai: halamanLanjut(id), sinyal }, (x) => !sinyal.aborted && setSt((s) => ({ ...s, ...x })));
+      const m = await mesinPdf(refGulir.current, await pdf.arrayBuffer(), { mulai: halamanLanjut(id), sinyal }, (x) => !sinyal.aborted && setSt((s) => ({ ...s, ...x })));
       if (sinyal.aborted) return m.hancurkan();
       mesin.current = m;
       setSt((s) => ({ ...s, jumlah: m.jumlah }));
@@ -79,7 +79,7 @@ function Isi({ id, judul, onTutup }) {
     })().catch((e) => {
       if (sinyal.aborted) return;
       console.warn('PDF gagal dibuka di penampil sendiri:', e);
-      setTahap(navigator.onLine ? 'cadangan' : 'offline');
+      setTahap(!navigator.onLine ? 'offline' : diServer(id) ? 'gagal' : 'cadangan');
     });
     return () => {
       batal.abort();
@@ -112,20 +112,37 @@ function Isi({ id, judul, onTutup }) {
   return (
     <div className="pdf-isi" onKeyDown={saatTombol}>
       <p id="penampil-pdf-judul" className="pdf-judul truncate font-display text-sm font-bold text-white">{judul}</p>
-      <button type="button" onClick={onTutup} className={`pdf-tutup ${TOMBOL}`} aria-label="Tutup PDF" title="Tutup"><Ikon n="tutup" /></button>
+      <div className="pdf-tutup flex">
+        {tahap === 'baca' && <TombolUnduh id={id} judul={judul} />}
+        <button type="button" onClick={onTutup} className={TOMBOL} aria-label="Tutup PDF" title="Tutup"><Ikon n="tutup" /></button>
+      </div>
       {tahap === 'baca' && <Bilah st={st} ke={ke} zoomLebih={zoomLebih} zoomPas={() => mesin.current.aturZoom(1)} onSelesaiKetik={() => refGulir.current.focus({ preventScroll: true })} />}
       <div className="pdf-bingkai">
         {tahap !== 'cadangan' && <div ref={refGulir} tabIndex={0} role="region" aria-label={`Isi PDF: ${judul}`} className="pdf-gulir focus:outline-hidden" />}
         {tahap === 'cadangan' && <iframe src={`https://drive.google.com/file/d/${encodeURIComponent(id)}/preview`} title={`PDF: ${judul}`} allow="fullscreen" className="pdf-cadangan" />}
         {tahap === 'muat' && <Memuat unduhan={unduhan} />}
-        {tahap === 'offline' && (
+        {(tahap === 'offline' || tahap === 'gagal') && (
           <div className="pdf-pesan" role="alert">
-            <p className="max-w-sm text-sm leading-snug">Tidak ada koneksi internet. Sambungkan lagi, lalu coba lagi.</p>
+            <p className="max-w-sm text-sm leading-snug">{tahap === 'offline' ? 'Tidak ada koneksi internet. Sambungkan lagi, lalu coba lagi.' : 'PDF gagal dibuka. Coba lagi sebentar lagi.'}</p>
             <button type="button" onClick={() => setPercobaan((n) => n + 1)} className={`mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 font-display text-sm font-bold text-korpri-950 hover:bg-korpri-100 ${FOKUS}`}><Ikon n="ulang" className="h-4 w-4" /> Coba lagi</button>
           </div>
         )}
       </div>
     </div>
+  );
+}
+
+/** Isinya sudah ada di memori setelah PDF terbuka, jadi langsung tersimpan. */
+function TombolUnduh({ id, judul }) {
+  const { tahap, unduh } = useUnduhPdf(id, judul);
+  const label = tahap === 'gagal' ? 'Gagal diunduh, coba lagi' : 'Unduh PDF';
+  return (
+    <>
+      <button type="button" onClick={unduh} className={TOMBOL} aria-label={label} title={label}>
+        <Ikon n={IKON_UNDUH[tahap]} className={`h-5 w-5 ${tahap === 'muat' ? 'animate-spin' : ''}`} />
+      </button>
+      <span role="status" className="sr-only">{KABAR_UNDUH[tahap]}</span>
+    </>
   );
 }
 

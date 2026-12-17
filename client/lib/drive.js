@@ -10,6 +10,9 @@ const urlServer = (id) => `/materi/drive/${enc(id)}`;
 /** Alamat isi file, urut yang dicoba dulu. */
 export const sumberDrive = (id, kunci) => [urlServer(id), ...(kunci ? [urlLangsung(id, kunci)] : [])];
 
+/** PDF di server ini (`idPdf` "/dokumen/…", lib/tautan.js), bukan di Drive. */
+export const diServer = (idPdf) => idPdf.startsWith('/');
+
 /** Kenapa isi file tidak bisa dibuka, untuk ditampilkan ke pengguna. */
 export async function pesanGagal(id) {
   const OFFLINE = 'Tidak ada koneksi internet. Sambungkan lagi, lalu coba lagi.';
@@ -30,21 +33,21 @@ const SIMPAN = 3; // file terakhir yang tetap di memori, supaya membukanya lagi 
 const tersimpan = new Map(); // id → Blob
 
 /**
- * Seluruh isi file, diunduh sepotong-sepotong (Range): kemajuannya terlihat, dan bila koneksi terputus di
+ * Seluruh isi PDF `id` (`idPdf` di lib/tautan.js), diunduh sepotong-sepotong (Range): kemajuannya terlihat, dan bila koneksi terputus di
  * tengah jalan cukup melanjutkan dari situ.
  * @param {(terunduh: number, total: number) => void} o.kabar total 0 = belum diketahui
- * @returns {Promise<ArrayBuffer>}
+ * @returns {Promise<Blob>}
  */
-export async function unduhDrive(id, kunci, { sinyal, kabar }) {
+export async function unduhPdf(id, kunci, { sinyal, kabar }) {
   const lama = tersimpan.get(id);
-  if (lama) return lama.arrayBuffer();
-  const sumber = sumberDrive(id, kunci);
+  if (lama) return lama;
+  const sumber = diServer(id) ? [id] : sumberDrive(id, kunci);
   for (const [i, alamat] of sumber.entries()) {
     try {
       const isi = await unduh(alamat, sinyal, kabar);
       tersimpan.set(id, isi);
       if (tersimpan.size > SIMPAN) tersimpan.delete(tersimpan.keys().next().value);
-      return isi.arrayBuffer();
+      return isi;
     } catch (e) {
       if (sinyal.aborted || i === sumber.length - 1) throw e;
     }
@@ -81,7 +84,7 @@ async function unduh(alamat, sinyal, kabar) {
       await new Promise((lanjut) => setTimeout(lanjut, 1000));
     }
   }
-  return new Blob(potongan);
+  return new Blob(potongan, { type: 'application/pdf' });
 }
 
 async function mintaPotong(alamat, dari, sinyal) {

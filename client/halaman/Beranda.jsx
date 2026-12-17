@@ -1,4 +1,4 @@
-// Beranda: hitung mundur SKD sebagai judul utama (→ modal jadwal), dokumen strategi (PDF, tab baru),
+// Beranda: hitung mundur SKD sebagai judul utama (→ modal jadwal), dokumen strategi (PDF, penampil di dalam web),
 // kartu subtes (besar bila sudah berisi, ringkas bila "Segera hadir"), dan kartu kisi-kisi.
 // Ilustrasi garis tiap kartu punya tempat sendiri di tata letak (tidak menjadi latar di bawah teks).
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -9,6 +9,7 @@ import { JadwalDialog } from '../komponen/JadwalDialog.jsx';
 import { useDialog } from '../komponen/Dialog.jsx';
 import { useBukaKisi } from '../komponen/KisiDialog.jsx';
 import { SegeraHadir, Rangkai } from '../komponen/Label.jsx';
+import { useBukaPdf } from '../komponen/PenampilPdf.jsx';
 import { useAwal } from '../data.js';
 import { useJudul, SITUS, KACA_TERANG } from '../lib/halaman.js';
 import { jadwalBeranda } from '../lib/jadwal.js';
@@ -125,6 +126,7 @@ export default function Beranda() {
   useJudul(`${SITUS} | Kisi-Kisi & Latihan Soal`);
   const { kisi, materi, jadwal: dataJadwal } = useAwal();
   const bukaKisi = useBukaKisi();
+  const bukaPdf = useBukaPdf();
   const dialogJadwal = useDialog('jadwal');
   const location = useLocation();
   const navigate = useNavigate();
@@ -200,22 +202,20 @@ export default function Beranda() {
                 </span>
               </button>
             )}
-            {/* Dokumen PDF: pil emas bersampul miniatur PDF dan lencana PDF merah; dibuka di tab baru dan
-                ditampilkan browser (server mengirimnya "inline") */}
+            {/* Dokumen PDF: pil emas bersampul miniatur PDF dan lencana PDF merah; dibuka di penampil PDF */}
             <div className="mt-3 flex flex-wrap justify-center gap-2 hp-rapat:mt-2.5 hp-pendek:mt-2">
               {DOKUMEN.map((d) => (
-                <a
+                <button
                   key={d.file}
-                  href={urlDokumen(d)}
-                  target="_blank"
-                  rel="noopener"
+                  type="button"
+                  onClick={() => bukaPdf({ url: urlDokumen(d), judul: d.judul })}
+                  aria-haspopup="dialog"
                   className="tombol-strategi inline-flex min-h-12 items-center gap-2.5 rounded-full py-1 pl-2 pr-4 font-display text-sm font-bold text-korpri-950 shadow-[0_8px_20px_-10px_rgb(0_0_0/0.6)] ring-1 ring-inset ring-white/40 transition hover:brightness-105 focus:outline-hidden focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-white hp-pendek:min-h-11"
                 >
                   <img src={d.sampul} alt="" width="120" height="170" className="h-9 w-[26px] shrink-0 rounded-[3px] bg-white object-cover object-top shadow-[0_1px_3px_rgb(0_0_0/0.3)] ring-1 ring-korpri-950/10" />
                   {d.label}
                   <span className="rounded-[4px] bg-red-600 px-1.5 py-px text-xs font-extrabold tracking-wide text-white shadow-[0_1px_2px_rgb(0_0_0/0.25)]">PDF</span>
-                  <span className="sr-only"> (membuka tab baru)</span>
-                </a>
+                </button>
               ))}
             </div>
           </div>

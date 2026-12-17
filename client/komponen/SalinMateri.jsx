@@ -4,6 +4,7 @@
 // baru disusun saat tombol ditekan. Tidak ikut dicetak.
 import { useEffect, useRef, useState } from 'react';
 import { Ikon } from './Ikon.jsx';
+import { simpanFile } from '../lib/simpanFile.js';
 
 const LABEL = { '': 'Salin materi', tersalin: 'Tersalin', gagal: 'Gagal disalin' };
 const UMUM = { '': '', tersalin: 'Materi tersalin sebagai teks Markdown.', gagal: 'Materi gagal disalin. Coba tombol unduh file .md.' };
@@ -34,16 +35,7 @@ async function salinTeks(teks) {
   return ok;
 }
 
-function unduhTeks(teks, nama) {
-  const alamat = URL.createObjectURL(new Blob([teks], { type: 'text/markdown;charset=utf-8' }));
-  const a = document.createElement('a');
-  a.href = alamat;
-  a.download = nama;
-  document.body.append(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(alamat), 10_000);
-}
+const unduhTeks = (teks, nama) => simpanFile(new Blob([teks], { type: 'text/markdown;charset=utf-8' }), nama);
 
 /** `buatTeks()` = isi Markdown; `namaFile` = nama file unduhan (mis. "twk-pancasila-sila-1.md"). */
 export function SalinMateri({ buatTeks, namaFile }) {

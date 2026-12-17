@@ -326,9 +326,9 @@ app.get('/materi/video/*jalur', (req, res, next) => {
 // Video dan PDF referensi di Google Drive, diambilkan lewat server ini
 app.get('/materi/drive/:id', isiFile);
 
-// Dokumen PDF (shared/dokumen.js): ikut dilindungi sesi. "inline" agar browser menampilkannya di
-// tab, bukan mengunduh. CSP halaman dilepas karena penampil PDF bawaan browser bisa terblokir olehnya
-// (file sendiri, tanpa JavaScript).
+// Dokumen PDF (shared/dokumen.js), diambil penampil PDF di dalam web: ikut dilindungi sesi. Bila alamatnya dibuka
+// langsung, browser menampilkannya ("inline"); CSP halaman dilepas karena penampil PDF bawaan browser bisa
+// terblokir olehnya (file sendiri, tanpa JavaScript).
 app.get('/dokumen/:file', (req, res, next) => {
   const d = DOKUMEN.find((x) => x.file === req.params.file);
   if (!d) return next();

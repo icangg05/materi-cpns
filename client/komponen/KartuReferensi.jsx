@@ -4,12 +4,12 @@
 //   judul, dan keterangan. Diputar di dalam web (komponen/Pemutar.jsx).
 // - PDF, dokumen, dan tautan lain seperti kisi file Google Drive: ikon jenis berkas + nama di atas,
 //   pratinjau di bawahnya. PDF dibaca di dalam web (komponen/PenampilPdf.jsx), dengan halaman terakhirnya di
-//   sudut pratinjau; yang lain dibuka di tab baru.
+//   sudut pratinjau dan tombol unduh di kanan bawah (diminta pengguna 2026-12-17); yang lain dibuka di tab baru.
 import { useState } from 'react';
 import { Ikon, IkonBerkas } from './Ikon.jsx';
 import { IkonSumber, usePutarVideo } from './Pemutar.jsx';
 import { useBukaPdf } from './PenampilPdf.jsx';
-import { bacaHalaman } from '../lib/pdf.js';
+import { bacaHalaman, IKON_UNDUH, KABAR_UNDUH, namaPdf, useUnduhPdf } from '../lib/pdf.js';
 import { bacaPosisi, titikLanjut, useVideo } from '../lib/pemutar.js';
 import { umurTerbit } from '../lib/waktu.js';
 import { formatWaktu, waktuTerbaca } from '../../shared/latihan.js';
@@ -95,7 +95,9 @@ function KartuBerkas({ r, bab, onRincian }) {
   const bukaPdf = useBukaPdf(); // juga dirender ulang saat penampilnya ditutup: halaman terakhir dibaca ulang
   const posisi = idPdf && bacaHalaman(idPdf);
   const ikon = (className) => (jenis === 'youtube' ? <IkonSumber jenis="youtube" className={className} /> : <IkonBerkas tipe={tipe} className={className} />);
-  const nama = (r.judul || r.url).replace(/\s*\(PDF\)$/i, ''); // sudah terlihat dari ikonnya
+  const nama = namaPdf(r.judul || r.url);
+  const { tahap, persen, unduh } = useUnduhPdf(idPdf, nama);
+  const kabar = { muat: persen ? `Mengunduh ${persen}%` : 'Mengunduh…', selesai: 'Sudah diunduh', gagal: 'Gagal, coba lagi' }[tahap];
   const kaki = [bab, jenis === 'lain' && sumber].filter(Boolean).join(' · ') || ket;
   // Seluruh kartu membuka berkasnya: tautan atau tombol namanya dibentangkan
   const gaya = `min-w-0 flex-1 before:absolute before:inset-0 before:rounded-xl focus:outline-hidden ${onRincian ? '' : 'py-2 pr-1'}`;
@@ -128,7 +130,15 @@ function KartuBerkas({ r, bab, onRincian }) {
           </span>
         )}
       </span>
-      <p className="mt-2 truncate px-1 pb-0.5 text-xs text-slate-600">{kaki}</p>
+      <div className="mt-1.5 flex min-h-10 items-center gap-1 pl-1">
+        <p className={`line-clamp-2 min-w-0 flex-1 wrap-break-word text-xs leading-tight tabular-nums ${tahap === 'gagal' ? 'text-red-800' : 'text-slate-600'}`}>{kabar || kaki}</p>
+        {idPdf && (
+          <button type="button" onClick={unduh} aria-label={`Unduh PDF: ${nama}`} title="Unduh PDF" className="relative grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white text-korpri-700 ring-1 ring-slate-200 transition-colors hover:bg-korpri-700 hover:text-white focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400">
+            <Ikon n={IKON_UNDUH[tahap]} className={`h-4.5 w-4.5 ${tahap === 'muat' ? 'animate-spin' : ''}`} />
+          </button>
+        )}
+        <span role="status" className="sr-only">{KABAR_UNDUH[tahap]}</span>
+      </div>
     </div>
   );
 }
