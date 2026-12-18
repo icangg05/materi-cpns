@@ -8468,6 +8468,3011 @@
           ]
         }
       ]
+    },
+    {
+      "id": "sosial-budaya",
+      "judul": "Sosial Budaya",
+      "deskripsi": "Menyikapi perbedaan suku, agama, dan budaya: enam kata kunci, cara menjawab, dan 43 latihan soal (30 dari video kelas, 13 dari lembar Amazing TKP).",
+      "topik": "sosial-budaya",
+      "subbab": [
+        {
+          "id": "konsep-kata-kunci",
+          "judul": "Konsep & Kata Kunci",
+          "subjudul": "Apa yang diuji, enam kata kunci, dan ciri opsi bernilai rendah",
+          "referensi": [
+            {
+              "judul": "Video kelas SKD TKP: Sosial Budaya (Al Faiz)",
+              "url": "https://drive.google.com/file/d/1qwp3O9RFF_wYWIkBY6CpuIC3serkIrp7/view?usp=sharing",
+              "video": true
+            }
+          ],
+          "konten": [
+            {
+              "type": "paragraph",
+              "text": "Sosial budaya menguji cara Anda menyikapi **perbedaan latar belakang**: suku, agama, ras, bahasa, adat, kebiasaan, generasi, gender, dan kemampuan. Latarnya kebanyakan **masyarakat** (RT, desa, karang taruna, kampus, posko relawan), kadang kantor."
+            },
+            {
+              "type": "paragraph",
+              "text": "Mirip Jejaring Kerja, tetapi yang berbeda di sini **budaya (SARA)**, bukan pendidikan atau divisi."
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Rumus utama: inklusif",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "text": "**Inklusif** (lawan katanya eksklusif): tidak ada suku, agama, atau budaya yang lebih tinggi dari yang lain. Bantuan, antrean, dan tugas berlaku sama untuk semua."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Adil berlaku ke dua pihak.** Minoritas dapat solusi, mayoritas juga."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Enam Kata Kunci"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Kata kunci",
+                "Dipakai saat soal menyebut…",
+                "Opsi bernilai 5"
+              ],
+              "rows": [
+                [
+                  "**Inklusif**",
+                  "Ada yang diejek, dikucilkan, atau tidak dilibatkan",
+                  "Merangkul dan melibatkan, tugas setara"
+                ],
+                [
+                  "**Toleransi**",
+                  "Kegiatan agama atau adat pihak lain",
+                  "Menghormati, tidak memaksakan pandangan"
+                ],
+                [
+                  "**Empati**",
+                  "Rekan minder, terkena musibah, atau sedang darurat",
+                  "Memahami perasaannya, lalu membantu secara nyata"
+                ],
+                [
+                  "**Adil & netral**",
+                  "Bantuan, antrean, dua kelompok",
+                  "Tanpa membedakan asal, tidak memihak"
+                ],
+                [
+                  "**Musyawarah**",
+                  "Dua pihak beda pendapat atau kebiasaan",
+                  "Mempertemukan keduanya sampai sepakat (bisa disebut diskusi, dialog, atau rapat)"
+                ],
+                [
+                  "**Adaptif**",
+                  "Anda di daerah atau negara baru",
+                  "Bertanya ke yang paham, mempelajari, lalu mengikuti"
+                ]
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Budaya boleh diikuti, agama cukup dihormati",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "text": "**Adat, bahasa, dan kebiasaan** (memakai batik, membungkuk, tata krama): pelajari dan ikuti."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Ibadah dan keyakinan**: hormati, tetapi jangan ikut. Membantu hal umum seperti parkir dan keamanan tetap boleh. Doa bersama bisa diganti dengan berdoa menurut cara sendiri. Keyakinan juga tidak bisa ditawar: makanan yang tidak sesuai keyakinan boleh ditolak dengan sopan."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Ciri Opsi Bernilai Rendah"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Membiarkan",
+                  "text": "“hanya bercanda”, “nanti juga akrab sendiri”"
+                },
+                {
+                  "label": "Menghindar",
+                  "text": "tidak keluar rumah, menolak undangan, menunda, menjaga jarak"
+                },
+                {
+                  "label": "Memisahkan",
+                  "text": "jadwal, tugas, atau bantuan dipisah per kelompok"
+                },
+                {
+                  "label": "Menyeragamkan",
+                  "text": "meminta minoritas atau korban mengikuti mayoritas"
+                },
+                {
+                  "label": "Memihak",
+                  "text": "mengikuti satu kelompok, atau memutuskan dari pertimbangan pribadi"
+                },
+                {
+                  "label": "Melempar",
+                  "text": "menyerahkan masalah sepenuhnya ke orang lain"
+                }
+              ]
+            }
+          ],
+          "soal": []
+        },
+        {
+          "id": "cara-menjawab",
+          "judul": "Cara Menjawab Soal",
+          "subjudul": "Empat langkah, pembeda skor 5 dan 4, dan pola yang sering keluar",
+          "referensi": [
+            {
+              "judul": "Video kelas SKD TKP: Sosial Budaya (Al Faiz)",
+              "url": "https://drive.google.com/file/d/1qwp3O9RFF_wYWIkBY6CpuIC3serkIrp7/view?usp=sharing",
+              "video": true
+            }
+          ],
+          "konten": [
+            {
+              "type": "paragraph",
+              "text": "Tanyakan: **siapa sumber masalahnya?** Arahkan solusi ke sana. Kalau yang bermasalah pelaku ejekan, yang ditegur pelakunya, bukan korbannya yang ditenangkan."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Empat Langkah"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Kenali peran Anda",
+                  "text": "**Ketua, admin, RT, atau kepala desa** boleh menegur dan memutuskan lewat musyawarah. **Anggota, staf, atau mahasiswa** mengajak, mengusulkan, atau melapor."
+                },
+                {
+                  "label": "Cari sumber masalah",
+                  "text": "Pelakunya, aturannya, atau salah paham? Solusi diarahkan ke situ."
+                },
+                {
+                  "label": "Coret yang tidak inklusif",
+                  "text": "Membiarkan, menghindar, memisahkan, menyeragamkan, memihak."
+                },
+                {
+                  "label": "Pilih yang paling tuntas",
+                  "text": "Semua pihak dapat solusi, dan solusinya konkret."
+                }
+              ],
+              "ordered": true
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Pembeda Skor 5 dan 4"
+            },
+            {
+              "type": "paragraph",
+              "text": "Opsi di kiri tanda **>** bernilai 5, di kanannya 4."
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Menyentuh pelaku",
+                  "text": "menegur pelaku ejekan **>** mengingatkan semua anggota secara umum"
+                },
+                {
+                  "label": "Dua pihak terjawab",
+                  "text": "menyepakati cara komunikasi bersama seluruh panitia **>** meminta anggota yang ragu lebih terbuka"
+                },
+                {
+                  "label": "Bertanya ke yang paham",
+                  "text": "menanyakan tata krama ke tokoh desa **>** langsung mengganti pakaian"
+                },
+                {
+                  "label": "Menjelaskan dulu",
+                  "text": "menjelaskan bahwa menjaga parkir bukan ibadah, lalu mengajak **>** langsung membagi tugas"
+                },
+                {
+                  "label": "Konkret",
+                  "text": "mengajak belajar bersama **>** memberi dukungan atau motivasi"
+                },
+                {
+                  "label": "Jangka panjang",
+                  "text": "mengusulkan rapat berbahasa Indonesia **>** menerjemahkan setiap selesai rapat"
+                },
+                {
+                  "label": "Sekarang dan nanti",
+                  "text": "mengecilkan suara lalu mempertemukan perwakilan **>** pertemuan resmi saja"
+                },
+                {
+                  "label": "Berdampak luas",
+                  "text": "menggalang bantuan bersama warga **>** membantu sendirian"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Pola yang Sering Keluar"
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Mengingatkan, menegur, atau melapor"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Baru sekali",
+                  "text": "ingatkan"
+                },
+                {
+                  "label": "Sering, urusan pergaulan",
+                  "text": "ejekan atau candaan: tegur langsung, tidak perlu melapor"
+                },
+                {
+                  "label": "Sering, urusan tugas kantor",
+                  "text": "ada atasan dan SOP (pembagian tugas, sering terlambat): lapor atasan"
+                },
+                {
+                  "label": "KKN atau gratifikasi",
+                  "text": "langsung lapor"
+                },
+                {
+                  "label": "Anda ketua, admin, atau kepala",
+                  "text": "boleh langsung menegur; sanksi hanya oleh kepala"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Menegur selalu **secara pribadi**, tidak di grup atau di depan rapat."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Kegiatan agama pihak lain"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Hari raya, sesekali",
+                  "text": "hormati dan maklumi, termasuk suara pengeras"
+                },
+                {
+                  "label": "Rutin dan mengganggu warga",
+                  "text": "cari kesepakatan bersama"
+                },
+                {
+                  "label": "Diminta membantu hal umum",
+                  "text": "bantu (parkir, keamanan)"
+                },
+                {
+                  "label": "Minoritas butuh penyesuaian",
+                  "text": "jadwal ibadah atau makanan: usulkan dan carikan; adil tidak harus sama"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Anda di tempat baru"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Diundang acara adat",
+                  "text": "tanya tata caranya ke yang mengundang, lalu hadir"
+                },
+                {
+                  "label": "Ditegur karena adat",
+                  "text": "minta maaf, lalu tanya tokoh setempat"
+                },
+                {
+                  "label": "Kebiasaan setempat",
+                  "text": "pelajari maknanya, lalu ikuti dengan wajar"
+                },
+                {
+                  "label": "Bahasa",
+                  "text": "rapat dan urusan kerja memakai bahasa Indonesia; di masyarakat, pelajari bahasa setempat"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Kegiatan bersama berbenturan"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Bencana dan acara",
+                  "text": "korban didahulukan, diputuskan lewat musyawarah"
+                },
+                {
+                  "label": "Urusan pribadi",
+                  "text": "kegiatan bersama menang, kecuali **kesehatan yang mendesak** dan **ibadah wajib**"
+                },
+                {
+                  "label": "Tugas kantor dan acara warga",
+                  "text": "tenggat terdekat dulu, keduanya tetap selesai"
+                },
+                {
+                  "label": "Perselisihan dua orang",
+                  "text": "pertemukan keduanya, bukan rapat seluruh warga"
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Jangan menganalogikan soal",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "text": "Jawab dari kalimat soal, bukan pengalaman pribadi. Kalau soal tidak menyebut batasan seperti biaya, jarak, atau ruangan, anggap semua opsi bisa dijalankan."
+                }
+              ]
+            }
+          ],
+          "soal": []
+        },
+        {
+          "id": "candaan-diskriminasi",
+          "judul": "Candaan & Diskriminasi",
+          "subjudul": "Ejekan soal suku, agama, gender, dan warna kulit; prasangka terhadap pendatang",
+          "referensi": [
+            {
+              "judul": "Video kelas SKD TKP: Sosial Budaya (Al Faiz)",
+              "url": "https://drive.google.com/file/d/1qwp3O9RFF_wYWIkBY6CpuIC3serkIrp7/view?usp=sharing",
+              "video": true
+            }
+          ],
+          "konten": [
+            {
+              "type": "paragraph",
+              "text": "Ada pelaku ejekan atau prasangka: solusinya ke **sumber masalah**, lalu rangkul korbannya."
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Anda admin atau ketua",
+                  "text": "tegur pelaku, lalu rangkul korban (soal 1 dan 3)."
+                },
+                {
+                  "label": "Warga berprasangka",
+                  "text": "ajak saling mengenal lewat kegiatan bersama (soal 2)."
+                },
+                {
+                  "label": "Rekan meremehkan rekan lain",
+                  "text": "ingatkan pelakunya, bukan korbannya (soal 4)."
+                },
+                {
+                  "label": "Berulang di kantor",
+                  "text": "sampaikan ke manajemen dan usulkan dialog (soal 5)."
+                },
+                {
+                  "label": "Teman diejek",
+                  "text": "tegur yang mengejek, rangkul temannya (soal 6)."
+                }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tkp-sb-03",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TKP"
+              },
+              "pertanyaan": "Anda admin grup percakapan warga yang berasal dari berbagai suku. Seorang warga sering mengirim candaan tentang suku tertentu dan banyak anggota menanggapinya dengan tertawa. Belakangan, seorang warga dari suku tersebut keluar dari grup. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Mengingatkan semua anggota agar berhati-hati bercanda karena latar belakang warga beragam.",
+                "B": "Menghapus candaan tersebut dan mengeluarkan pengirimnya dari grup agar tidak terulang.",
+                "C": "Meminta maaf kepada warga yang keluar atas nama pengurus lalu mengajaknya kembali.",
+                "D": "Membiarkannya karena candaan itu tidak dimaksudkan untuk menyakiti siapa pun.",
+                "E": "Menegur pengirim secara pribadi, lalu mengajak warga yang keluar kembali bergabung."
+              },
+              "skor": {
+                "A": 4,
+                "B": 2,
+                "C": 3,
+                "D": 1,
+                "E": 5
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Sumber masalahnya **pengirim candaan**, dan ia sudah **sering**. Sebagai **admin**, Anda boleh menegurnya."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **E**: **menegur pengirim secara pribadi**, lalu **mengajak warga yang keluar kembali**. Pelaku jera, korban dirangkul."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Mengingatkan semua anggota itu baik, tetapi pelakunya belum disentuh, jadi candaan bisa terulang."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Korban dirangkul, tetapi pelaku tidak ditegur."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Menghapus dan mengeluarkan pelaku hanya menghindari masalah."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Membiarkan candaan yang menyinggung suku."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 3 di video referensi, dibahas mulai menit 36.59."
+                }
+              ]
+            },
+            {
+              "id": "tkp-sb-04",
+              "sumber": {
+                "jenis": "asli",
+                "tahun": 2026
+              },
+              "pertanyaan": "Anda pengurus RT di lingkungan yang banyak dihuni mahasiswa perantau. Setelah ramai berita unjuk rasa yang ricuh, sebagian warga mulai menjauhi mahasiswa asal Papua yang indekos di sana, dan mereka pun enggan ikut kegiatan warga. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Meminta pemilik kos memantau kegiatan mahasiswa tersebut agar warga merasa lebih tenang.",
+                "B": "Mengimbau warga tetap waspada, tetapi tidak bersikap kasar kepada mahasiswa tersebut.",
+                "C": "Memperkenalkan mahasiswa tersebut kepada tokoh warga agar lebih mudah diterima di lingkungan.",
+                "D": "Mengajak mahasiswa tersebut ikut kegiatan warga agar saling mengenal dan prasangka berkurang.",
+                "E": "Menemui mahasiswa tersebut dan memberi dukungan agar tetap nyaman tinggal di lingkungan."
+              },
+              "skor": {
+                "A": 1,
+                "B": 2,
+                "C": 4,
+                "D": 5,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Warga menjauhi mereka hanya karena **berita**, tanpa bukti. Ini **prasangka dan pelabelan**, yang baru hilang kalau mereka **saling mengenal**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **D**: **mengajak mahasiswa ikut kegiatan warga** agar saling mengenal dan prasangka berkurang."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi C (skor 4)",
+                      "text": "Membuka jalan lewat tokoh warga, tetapi warga lain belum mengenal mereka."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Mahasiswa didukung, tetapi prasangka warga dibiarkan."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Meminta warga tetap waspada sama dengan membenarkan prasangka."
+                    },
+                    {
+                      "label": "Opsi A (skor 1)",
+                      "text": "Memantau mahasiswa memperlakukan mereka seperti tersangka."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 4 di video referensi, dibahas mulai menit 40.58. Menurut pengajar, soal ini keluar di SKD Sekolah Kedinasan 2026."
+                }
+              ]
+            },
+            {
+              "id": "tkp-sb-07",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TKP"
+              },
+              "pertanyaan": "Anda ketua karang taruna. Seorang anggota baru yang berbeda agama dari mayoritas anggota sering disindir soal cara ibadahnya dan jarang dilibatkan dalam pembagian tugas. Beberapa anggota menganggap sindiran itu hanya bercanda. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Mengingatkan semua anggota secara umum agar menjaga sikap saat berkumpul bersama.",
+                "B": "Menetapkan aturan organisasi agar tidak ada candaan yang menyinggung agama anggota.",
+                "C": "Menyarankan anggota baru itu tidak terlalu memikirkan sindiran yang dianggap bercanda.",
+                "D": "Menegur anggota yang menyindir, lalu memastikan anggota baru itu mendapat tugas setara.",
+                "E": "Menemui anggota baru tersebut dan memberi dukungan agar ia tetap aktif berorganisasi."
+              },
+              "skor": {
+                "A": 2,
+                "B": 4,
+                "C": 1,
+                "D": 5,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Ini bukan lagi rasa ragu, melainkan **sindiran yang sering**, ditambah anggota yang tidak dilibatkan. Anda **ketua**, jadi boleh menegur."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **D**: **menegur anggota yang menyindir**, lalu **memastikan anggota baru mendapat tugas setara**. Kedua masalahnya selesai."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi B (skor 4)",
+                      "text": "Aturan mencegah candaan berikutnya, tetapi pelaku belum ditegur dan pembagian tugas belum dibereskan."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Korban didukung, tetapi pelaku dibiarkan."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Mengingatkan secara umum terlalu lemah untuk sindiran yang sering."
+                    },
+                    {
+                      "label": "Opsi C (skor 1)",
+                      "text": "Meminta korban tidak memikirkannya, jadi masalahnya dibiarkan."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 7 di video referensi, dibahas mulai menit 54.32."
+                }
+              ]
+            },
+            {
+              "id": "tkp-sb-10",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TKP"
+              },
+              "pertanyaan": "Anda seorang dosen dan mengetahui ada rekan senior yang sering meremehkan pendapat dosen perempuan dalam rapat hanya karena gender mereka. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Mengingatkan rekan tersebut agar menghargai pendapat dosen perempuan secara profesional dan setara.",
+                "B": "Menyarankan dosen perempuan lebih berhati-hati agar tidak memancing perlakuan yang kurang menyenangkan.",
+                "C": "Mendampingi dosen perempuan dan mendorong komunikasi yang lebih terbuka dengan dosen senior.",
+                "D": "Membiarkan hal tersebut karena setiap dosen memiliki cara berkomunikasi yang berbeda dalam rapat.",
+                "E": "Menilai bahwa perbedaan gender seharusnya tidak menjadi dasar dalam menilai pendapat rekan kerja."
+              },
+              "skor": {
+                "A": 5,
+                "B": 2,
+                "C": 4,
+                "D": 1,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Yang bermasalah **rekan senior** yang meremehkan, jadi solusinya diarahkan kepadanya, bukan ke dosen perempuan."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **A**: **mengingatkan rekan senior** agar menghargai pendapat dosen perempuan secara profesional dan setara."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi C (skor 4)",
+                      "text": "Korban dibantu, tetapi pelakunya tidak disentuh."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Sikapnya benar, tetapi tidak ada tindakan."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Menyalahkan korban."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Membiarkan diskriminasi."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 10 di video referensi, dibahas mulai menit 01.02.26."
+                }
+              ]
+            },
+            {
+              "id": "tkp-sb-13",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TKP"
+              },
+              "pertanyaan": "Anda pegawai baru di kantor yang mayoritas pegawainya berbeda budaya dengan Anda. Anda pernah kurang dilibatkan dan menerima candaan yang menyinggung asal daerah Anda. Suatu hari, Anda melihat pegawai minoritas lain mengalami perlakuan serupa. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Tetap bersikap ramah kepada semua rekan agar pegawai tersebut merasa ada yang mendukungnya.",
+                "B": "Mengajak pegawai yang bernasib sama lebih sering berkumpul bersama agar merasa lebih nyaman.",
+                "C": "Menenangkan pegawai tersebut dan menyarankannya bersabar sambil menyesuaikan diri di kantor.",
+                "D": "Mengajak pegawai tersebut berdiskusi, lalu membantunya membangun komunikasi dengan rekan lain.",
+                "E": "Menyampaikan kondisi tersebut kepada manajemen dan mengusulkan ruang dialog antarpegawai."
+              },
+              "skor": {
+                "A": 3,
+                "B": 1,
+                "C": 2,
+                "D": 4,
+                "E": 5
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Candaan soal asal daerah dan pengucilan sudah **berulang** di kantor. Sumber masalahnya **sikap mayoritas**, jadi bawa ke pihak yang berwenang."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **E**: **menyampaikan kondisi ke manajemen** dan **mengusulkan ruang dialog** antarpegawai."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Korban dibantu berkomunikasi, tetapi perlakuan mayoritas belum dihentikan."
+                    },
+                    {
+                      "label": "Opsi A (skor 3)",
+                      "text": "Ramah itu baik, tetapi diskriminasinya tetap ada."
+                    },
+                    {
+                      "label": "Opsi C (skor 2)",
+                      "text": "Meminta korban bersabar dan menyesuaikan diri."
+                    },
+                    {
+                      "label": "Opsi B (skor 1)",
+                      "text": "Berkumpul dengan yang senasib malah membentuk kelompok sendiri."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 13 di video referensi, dibahas mulai menit 01.27.50."
+                }
+              ]
+            },
+            {
+              "id": "tkp-sb-19",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TKP"
+              },
+              "pertanyaan": "Anda mahasiswa yang melihat seorang teman dari Indonesia timur sering diejek karena warna kulitnya oleh beberapa teman sekelas. Ejekan itu dianggap candaan, tetapi teman tersebut mulai menarik diri dari kegiatan kelas. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Menghibur teman tersebut agar tidak terlalu memikirkan ejekan yang dianggap candaan.",
+                "B": "Melaporkan kejadian tersebut kepada dosen wali agar teman yang mengejek diberi sanksi.",
+                "C": "Membiarkannya karena ejekan tersebut hanya candaan dan tidak dimaksudkan menyakiti.",
+                "D": "Mengajak teman tersebut kembali aktif dalam kegiatan kelompok bersama teman lain.",
+                "E": "Menegur teman yang mengejek bahwa warna kulit bukan candaan lalu merangkul teman itu."
+              },
+              "skor": {
+                "A": 2,
+                "B": 3,
+                "C": 1,
+                "D": 4,
+                "E": 5
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Ejekan soal warna kulit sudah **sering**. Ini masalah pergaulan, bukan tugas kantor yang berjenjang, jadi Anda **boleh menegur langsung**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **E**: **menegur yang mengejek** bahwa warna kulit bukan candaan, lalu **merangkul temannya**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Korban dirangkul, tetapi pelaku dibiarkan."
+                    },
+                    {
+                      "label": "Opsi B (skor 3)",
+                      "text": "Melapor juga bisa, tetapi untuk masalah pergaulan menegur lebih tepat."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Korban ditenangkan, ejekannya tetap jalan."
+                    },
+                    {
+                      "label": "Opsi C (skor 1)",
+                      "text": "Membiarkan ejekan."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 19 di video referensi, dibahas mulai menit 01.41.13. Kapan menegur dan kapan melapor diterangkan lagi mulai menit 01.50.24."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "agama-keyakinan",
+          "judul": "Agama & Keyakinan",
+          "subjudul": "Kegiatan agama lain, waktu ibadah, makanan, dan bantuan lintas keyakinan",
+          "referensi": [
+            {
+              "judul": "Video kelas SKD TKP: Sosial Budaya (Al Faiz)",
+              "url": "https://drive.google.com/file/d/1qwp3O9RFF_wYWIkBY6CpuIC3serkIrp7/view?usp=sharing",
+              "video": true
+            }
+          ],
+          "konten": [
+            {
+              "type": "paragraph",
+              "text": "Hormati keyakinan orang lain, jangan ikut ibadahnya, dan bantu **tanpa melihat agama**."
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Diminta membantu acara agama lain",
+                  "text": "jelaskan bahwa itu bukan ibadah, lalu ajak (soal 1)."
+                },
+                {
+                  "label": "Hari raya sesekali",
+                  "text": "hormati dan maklumi (soal 2)."
+                },
+                {
+                  "label": "Kebutuhan ibadah atau makanan",
+                  "text": "sesuaikan jadwal, carikan yang sesuai (soal 3 dan 4)."
+                },
+                {
+                  "label": "Bantuan kemanusiaan",
+                  "text": "lintas keyakinan, ajak banyak orang (soal 5 dan 6)."
+                }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tkp-sb-05",
+              "sumber": {
+                "jenis": "asli",
+                "tahun": 2025
+              },
+              "pertanyaan": "Menjelang Natal dan Tahun Baru, Anda selaku ketua karang taruna diminta membantu mengatur parkir di sekitar gereja. Beberapa anggota menolak karena berbeda keyakinan dan merasa itu bukan urusan mereka. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Membagi tugas hanya kepada anggota yang bersedia agar kegiatan tetap berjalan lancar.",
+                "B": "Menolak permintaan tersebut karena sebagian besar anggota tidak bersedia untuk terlibat.",
+                "C": "Menjelaskan bahwa menjaga ketertiban bukan ikut beribadah, lalu mengajak anggota bertugas.",
+                "D": "Meminta pengurus gereja menyiapkan petugas parkir sendiri agar tidak timbul perdebatan.",
+                "E": "Mewajibkan seluruh anggota ikut bertugas sebagai bentuk toleransi antarumat beragama."
+              },
+              "skor": {
+                "A": 4,
+                "B": 1,
+                "C": 5,
+                "D": 3,
+                "E": 2
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Mengatur parkir **bukan ikut beribadah**, jadi boleh dibantu walau beda keyakinan. Anggota menolak karena belum paham."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: **menjelaskan** bahwa menjaga ketertiban bukan beribadah, **lalu mengajak** anggota bertugas."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Kegiatan tetap jalan, tetapi anggota yang menolak tidak diberi pemahaman."
+                    },
+                    {
+                      "label": "Opsi D (skor 3)",
+                      "text": "Melempar tugas ke pengurus gereja demi menghindari perdebatan."
+                    },
+                    {
+                      "label": "Opsi E (skor 2)",
+                      "text": "Mewajibkan tanpa menjelaskan. Penolakan karena keyakinan perlu dijelaskan dulu."
+                    },
+                    {
+                      "label": "Opsi B (skor 1)",
+                      "text": "Menolak permintaan, jadi tidak inklusif."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 5 di video referensi, dibahas mulai menit 47.46. Menurut pengajar, soal ini keluar di SKD Sekolah Kedinasan 2025, dan versi SKD CPNS 2024 memakai Idulfitri atau Iduladha."
+                }
+              ]
+            },
+            {
+              "id": "tkp-sb-20",
+              "sumber": {
+                "jenis": "asli",
+                "tahun": 2025
+              },
+              "pertanyaan": "Rumah Anda berdekatan dengan gedung serbaguna desa yang sedang dipakai warga beragama lain merayakan hari raya. Sepanjang acara, lagu-lagu rohani diputar dengan pengeras suara sehingga terdengar jelas dari rumah Anda. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Meminta panitia mematikan lagu karena tidak semua warga sekitar menganut agama yang sama.",
+                "B": "Menghormati perayaan tersebut dan memaklumi suara lagu karena acara hanya berlangsung sesekali.",
+                "C": "Menutup pintu dan jendela rumah agar suara lagu tidak terlalu terdengar selama acara berlangsung.",
+                "D": "Mengeluhkan suara lagu kepada tetangga lain agar mereka ikut menyampaikan keberatan kepada panitia.",
+                "E": "Meminta panitia dengan sopan mengecilkan volume agar acara tetap berjalan tanpa mengganggu warga."
+              },
+              "skor": {
+                "A": 1,
+                "B": 5,
+                "C": 3,
+                "D": 2,
+                "E": 4
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Ini perayaan **hari raya**, hanya **sesekali**, dan soal tidak menyebut ada yang mengeluh. Cukup **dihormati**. Kegiatan rutin yang mengganggu warga lain berbeda lagi: carikan kesepakatan."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: **menghormati perayaan** dan **memaklumi suaranya** karena hanya sesekali."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi E (skor 4)",
+                      "text": "Sopan, tetapi acara sesekali tidak perlu dipersoalkan."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Tidak mengganggu, tetapi juga tidak menunjukkan sikap menghormati."
+                    },
+                    {
+                      "label": "Opsi D (skor 2)",
+                      "text": "Mengajak tetangga ikut keberatan."
+                    },
+                    {
+                      "label": "Opsi A (skor 1)",
+                      "text": "Meminta lagu dimatikan, jadi tidak toleran."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 20 di video referensi, dibahas mulai menit 01.43.12. Menurut pengajar, soal ini keluar di SKD 2025, dan versi SKD 2024 memakai lapangan untuk salat Id."
+                }
+              ]
+            },
+            {
+              "id": "tkp-sb-21",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TKP"
+              },
+              "pertanyaan": "Anda anggota panitia kegiatan desa. Seorang anggota baru yang berbeda keyakinan dari mayoritas panitia sungkan meminta penyesuaian jadwal rapat yang bertepatan dengan waktu ibadahnya karena takut dianggap merepotkan. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Menyarankannya tetap ikut jadwal yang ada dan beribadah setelah rapat selesai.",
+                "B": "Mengusulkan jadwal rapat yang tidak berbenturan dengan waktu ibadah anggota.",
+                "C": "Mengingatkan panitia bahwa perbedaan keyakinan perlu dihargai bersama.",
+                "D": "Membiarkannya menyesuaikan diri dulu karena panitia lama-lama akan memahami.",
+                "E": "Mengajaknya menyampaikan kebutuhannya kepada panitia agar dipertimbangkan."
+              },
+              "skor": {
+                "A": 2,
+                "B": 5,
+                "C": 3,
+                "D": 1,
+                "E": 4
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "**Ibadah** termasuk urusan yang boleh dikompromikan. Masalahnya: jadwal rapat bertabrakan dengan waktu ibadah."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: **mengusulkan jadwal rapat yang tidak berbenturan** dengan waktu ibadah, sehingga semua anggota terbantu."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi E (skor 4)",
+                      "text": "Kebutuhannya tersampaikan, tetapi hasilnya hanya untuk dia."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Benar, tetapi tanpa solusi."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Meminta ibadah mengalah pada rapat."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Membiarkannya menyesuaikan diri."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 21 di video referensi, dibahas mulai menit 01.54.58."
+                }
+              ]
+            },
+            {
+              "id": "tkp-sb-24",
+              "sumber": {
+                "jenis": "asli",
+                "tahun": 2025
+              },
+              "pertanyaan": "Anda relawan di posko bantuan korban kebakaran. Seorang warga minoritas ragu menerima makanan karena ada bahan yang tidak sesuai keyakinannya, sementara relawan lain bingung karena semua warga sudah mendapat jatah yang sama. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Menjelaskan bahwa bantuan sudah disiapkan sama rata sehingga penerima perlu menyesuaikan.",
+                "B": "Memintanya menerima bantuan yang ada dulu sambil mencari pilihan lain jika masih tersedia.",
+                "C": "Menanyakan kebutuhannya dengan sopan, lalu meminta relawan menyesuaikan bantuan berikutnya.",
+                "D": "Mengajak relawan memahami keyakinannya agar tidak muncul anggapan ia menolak bantuan.",
+                "E": "Mencarikan makanan yang sesuai keyakinannya tanpa membedakan perlakuan kepada warga lain."
+              },
+              "skor": {
+                "A": 1,
+                "B": 2,
+                "C": 4,
+                "D": 3,
+                "E": 5
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Keyakinan **tidak bisa ditawar**, dan adil tidak harus sama. Ia butuh makanan yang sesuai keyakinannya sekarang. Repot atau tidak, soal tidak mempersoalkannya."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **E**: **mencarikan makanan yang sesuai keyakinannya**, tanpa membedakan perlakuan kepada warga lain."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi C (skor 4)",
+                      "text": "Kebutuhannya ditanyakan, tetapi baru dipenuhi di bantuan berikutnya."
+                    },
+                    {
+                      "label": "Opsi D (skor 3)",
+                      "text": "Relawan lain jadi paham, tetapi ia belum mendapat makanan."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Memintanya menerima makanan yang tidak sesuai keyakinannya."
+                    },
+                    {
+                      "label": "Opsi A (skor 1)",
+                      "text": "Memaksanya menyesuaikan diri."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 24 di video referensi, dibahas mulai menit 02.02.02. Menurut pengajar, soal ini keluar di SKD 2024 dan 2025."
+                }
+              ]
+            },
+            {
+              "id": "tkp-sb-25",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TKP"
+              },
+              "pertanyaan": "Anda bendahara kantor yang menggalang dana sukarela untuk rekan yang sedang sakit. Beberapa pegawai enggan menyumbang karena rekan tersebut berbeda agama, dan hal ini mulai menjadi perbincangan tidak sehat. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Melanjutkan penggalangan dana hanya dari pegawai yang bersedia tanpa memperpanjang isu.",
+                "B": "Mengubah bantuan menjadi donasi pribadi di luar forum kantor agar tidak memicu perdebatan.",
+                "C": "Menjelaskan bahwa bantuan bersifat kemanusiaan dan mengajak pegawai peduli lintas keyakinan.",
+                "D": "Mengajak perwakilan berbagai agama duduk bersama merumuskan cara yang diterima semua.",
+                "E": "Menegaskan bahwa seluruh pegawai wajib menyumbang agar tercipta rasa kebersamaan."
+              },
+              "skor": {
+                "A": 2,
+                "B": 3,
+                "C": 5,
+                "D": 4,
+                "E": 1
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Menolong orang sakit adalah urusan **kemanusiaan**, bukan agama. Pegawai yang enggan perlu diberi pemahaman."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: **menjelaskan bahwa bantuan bersifat kemanusiaan** dan mengajak pegawai peduli lintas keyakinan."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Melibatkan banyak pihak, tetapi menjadikan bantuan kemanusiaan urusan antaragama."
+                    },
+                    {
+                      "label": "Opsi B (skor 3)",
+                      "text": "Menghindari perdebatan, jadi pemahaman tidak terbangun."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Jalan terus tanpa meluruskan perbincangan."
+                    },
+                    {
+                      "label": "Opsi E (skor 1)",
+                      "text": "Mewajibkan sumbangan yang seharusnya sukarela."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 25 di video referensi, dibahas mulai menit 02.06.54."
+                }
+              ]
+            },
+            {
+              "id": "tkp-sb-29",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TKP"
+              },
+              "pertanyaan": "Rumah tetangga Anda yang berbeda agama rusak diterjang angin kencang. Anda tidak terlalu dekat dengannya, sementara beberapa warga masih ragu untuk membantu. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Mendatangi tetangga tersebut, menanyakan kebutuhannya, lalu menawarkan bantuan.",
+                "B": "Menyampaikan rasa prihatin seperlunya karena Anda tidak terlalu dekat dengannya.",
+                "C": "Mengajak warga menggalang bantuan bersama tanpa membedakan latar belakang agama.",
+                "D": "Mengusulkan tetangga tersebut pindah ke lingkungan yang seagama dengannya.",
+                "E": "Menunggu warga yang lebih dekat bergerak dulu, lalu ikut membantu bila perlu."
+              },
+              "skor": {
+                "A": 4,
+                "B": 3,
+                "C": 5,
+                "D": 1,
+                "E": 2
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Korban ditolong **tanpa melihat agama**. Warga lain masih ragu, jadi ajak mereka juga."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: **mengajak warga menggalang bantuan bersama** tanpa membedakan agama. Bantuannya lebih besar dan keraguan warga hilang."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Membantu langsung, tetapi sendirian."
+                    },
+                    {
+                      "label": "Opsi B (skor 3)",
+                      "text": "Prihatin tanpa membantu."
+                    },
+                    {
+                      "label": "Opsi E (skor 2)",
+                      "text": "Menunggu orang lain bergerak."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Mengusir secara halus, jadi diskriminatif."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 29 di video referensi, dibahas mulai menit 02.12.35."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "adaptasi-merangkul",
+          "judul": "Adaptasi & Merangkul",
+          "subjudul": "Adat setempat, bahasa, dan rekan yang tersisih",
+          "referensi": [
+            {
+              "judul": "Video kelas SKD TKP: Sosial Budaya (Al Faiz)",
+              "url": "https://drive.google.com/file/d/1qwp3O9RFF_wYWIkBY6CpuIC3serkIrp7/view?usp=sharing",
+              "video": true
+            }
+          ],
+          "konten": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Anggota berbeda kemampuan",
+                  "text": "sepakati cara komunikasi bersama semua (soal 1)."
+                },
+                {
+                  "label": "Adat atau kebiasaan setempat",
+                  "text": "tanya yang paham, lalu ikuti (soal 2, 3, dan 6)."
+                },
+                {
+                  "label": "Bahasa di kantor",
+                  "text": "usulkan bahasa Indonesia saat rapat (soal 4)."
+                },
+                {
+                  "label": "Rekan minder",
+                  "text": "ajak dengan solusi konkret (soal 5)."
+                }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tkp-sb-01",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TKP"
+              },
+              "pertanyaan": "Anda ketua karang taruna yang sedang membentuk panitia HUT RI. Seorang pemuda tunarungu ingin menjadi panitia, tetapi beberapa anggota ragu karena khawatir koordinasi akan terhambat. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Menerimanya dan menempatkannya di tugas dokumentasi agar tidak perlu banyak berkoordinasi.",
+                "B": "Menyarankannya ikut sebagai peserta lomba dulu sampai ada cara komunikasi yang sesuai.",
+                "C": "Menanyakan cara komunikasi yang nyaman baginya lalu menyepakatinya bersama seluruh panitia.",
+                "D": "Menyatakan susunan panitia sudah cukup agar tidak muncul perdebatan baru di antara anggota.",
+                "E": "Menerimanya dan meminta anggota yang ragu lebih terbuka terhadap perbedaan kemampuan."
+              },
+              "skor": {
+                "A": 3,
+                "B": 2,
+                "C": 5,
+                "D": 1,
+                "E": 4
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anggota yang ragu **wajar khawatir**, mereka tidak menolak. Yang adil: pemuda tunarungu **dan** anggota yang ragu sama-sama mendapat solusi."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: **menanyakan cara komunikasi** yang nyaman baginya, lalu **menyepakatinya bersama seluruh panitia**. Ia diterima, kekhawatiran anggota juga terjawab."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi E (skor 4)",
+                      "text": "Ia diterima, tetapi kekhawatiran anggota belum terjawab."
+                    },
+                    {
+                      "label": "Opsi A (skor 3)",
+                      "text": "Diterima, tetapi ditaruh di tugas yang menjauhkannya dari kerja sama."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Menunda tanpa solusi, jadi ia batal menjadi panitia."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Menolaknya secara halus."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 1 di video referensi, dibahas mulai menit 31.46."
+                }
+              ]
+            },
+            {
+              "id": "tkp-sb-08",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TKP"
+              },
+              "pertanyaan": "Anda relawan dari luar daerah yang membantu korban banjir di sebuah desa di Aceh. Saat membagikan bantuan, warga menegur Anda karena cara berpakaian dan cara menyapa yang dianggap kurang sesuai dengan adat setempat. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Meminta maaf, lalu menanyakan kepada tokoh desa tata krama yang perlu Anda perhatikan.",
+                "B": "Menjelaskan bahwa Anda datang untuk membantu sehingga cara berpakaian tidak perlu dipersoalkan.",
+                "C": "Tetap membagikan bantuan seperti biasa sambil berusaha tidak banyak berinteraksi dengan warga.",
+                "D": "Mengganti pakaian agar lebih sopan, lalu melanjutkan pembagian bantuan kepada warga setempat.",
+                "E": "Meminta relawan dari daerah setempat menggantikan Anda membagikan bantuan kepada warga."
+              },
+              "skor": {
+                "A": 5,
+                "B": 1,
+                "C": 2,
+                "D": 4,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Anda ditegur karena **adat setempat**, bukan sopan santun umum. Tanyakan ke orang yang paham adatnya."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **A**: **meminta maaf**, lalu **menanyakan tata krama ke tokoh desa**. Penyesuaian Anda pasti sesuai adat."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Mau menyesuaikan, tetapi pakaian yang menurut Anda sopan belum tentu sesuai adat setempat."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Bantuan tetap sampai, tetapi Anda tidak beradaptasi."
+                    },
+                    {
+                      "label": "Opsi C (skor 2)",
+                      "text": "Menghindari warga."
+                    },
+                    {
+                      "label": "Opsi B (skor 1)",
+                      "text": "Membela diri dan mengabaikan adat."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 8 di video referensi, dibahas mulai menit 58.31."
+                }
+              ]
+            },
+            {
+              "id": "tkp-sb-14",
+              "sumber": {
+                "jenis": "asli",
+                "tahun": 2024
+              },
+              "pertanyaan": "Anda ASN yang baru dipindahkan ke IKN. Warga Dayak di sekitar tempat tinggal Anda mengundang Anda ke upacara adat syukuran panen. Anda belum memahami tata caranya dan khawatir melakukan kesalahan yang menyinggung warga. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Menghadiri upacara dan mengikuti seluruh rangkaian sebisanya agar warga merasa dihargai.",
+                "B": "Mencari informasi tentang upacara adat Dayak di internet lalu hadir sesuai yang Anda pelajari.",
+                "C": "Menolak undangan dengan sopan karena khawatir melakukan kesalahan selama upacara berlangsung.",
+                "D": "Menanyakan tata krama upacara kepada warga yang mengundang lalu hadir dengan menghormatinya.",
+                "E": "Mengirimkan bingkisan sebagai pengganti kehadiran agar tetap menjaga hubungan baik dengan warga."
+              },
+              "skor": {
+                "A": 3,
+                "B": 4,
+                "C": 1,
+                "D": 5,
+                "E": 2
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Diundang ke acara adat dan belum paham tata caranya: **tanyakan ke yang mengundang**, lalu hadir."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **D**: **menanyakan tata krama upacara kepada warga yang mengundang**, lalu hadir dengan menghormatinya."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi B (skor 4)",
+                      "text": "Mau belajar, tetapi isi internet belum tentu sesuai adat setempat."
+                    },
+                    {
+                      "label": "Opsi A (skor 3)",
+                      "text": "Hadir, tetapi bisa keliru karena tidak bertanya."
+                    },
+                    {
+                      "label": "Opsi E (skor 2)",
+                      "text": "Bingkisan tidak menggantikan kehadiran."
+                    },
+                    {
+                      "label": "Opsi C (skor 1)",
+                      "text": "Menolak undangan berarti menghindar."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 14 di video referensi, dibahas mulai menit 01.30.15. Menurut pengajar, soal ini keluar di SKD 2024."
+                }
+              ]
+            },
+            {
+              "id": "tkp-sb-15",
+              "sumber": {
+                "jenis": "asli",
+                "tahun": 2026
+              },
+              "pertanyaan": "Anda staf di kantor daerah. Rekan-rekan sering memakai bahasa daerah setempat saat rapat dan di grup kerja, sehingga dua pegawai pindahan dari provinsi lain kerap tertinggal informasi. Mereka sungkan menegur karena takut dianggap tidak menghargai budaya lokal. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Menerjemahkan informasi penting secara pribadi kepada kedua pegawai pindahan setelah rapat selesai.",
+                "B": "Mengusulkan dalam rapat agar informasi kerja disampaikan dalam bahasa Indonesia yang dipahami semua.",
+                "C": "Menyarankan kedua pegawai pindahan segera belajar bahasa daerah agar tidak tertinggal informasi.",
+                "D": "Memakluminya karena penggunaan bahasa daerah merupakan bagian dari budaya kantor yang perlu dihormati.",
+                "E": "Meminta atasan menegur pegawai yang memakai bahasa daerah saat rapat dan di grup kerja kantor."
+              },
+              "skor": {
+                "A": 4,
+                "B": 5,
+                "C": 2,
+                "D": 1,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Rapat dan grup kerja adalah urusan **formal**, jadi wajar memakai **bahasa Indonesia** agar semua paham."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: **mengusulkan dalam rapat** agar informasi kerja disampaikan dalam bahasa Indonesia. Solusinya jangka panjang."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Membantu, tetapi harus diulang setiap rapat."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Teguran lewat atasan berlebihan, karena ini bukan pelanggaran."
+                    },
+                    {
+                      "label": "Opsi C (skor 2)",
+                      "text": "Membebani pegawai pindahan dengan bahasa daerah untuk urusan formal."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Membiarkan dua rekan tertinggal informasi."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 15 di video referensi, dibahas mulai menit 01.31.48. Menurut pengajar, soal seperti ini keluar di SKD 2024, 2025, dan 2026."
+                }
+              ]
+            },
+            {
+              "id": "tkp-sb-16",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TKP"
+              },
+              "pertanyaan": "Anda adalah mahasiswa baru yang memperhatikan salah satu teman di kelas mulai jarang berinteraksi dengan teman-temannya. Ia terlihat minder setelah beberapa kali mendapat nilai paling rendah pada tugas dan kuis mata kuliah. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Saya membiarkannya sampai ia sendiri merasa siap untuk kembali bergaul dengan teman sekelas yang lain.",
+                "B": "Saya menyarankannya berkonsultasi dengan dosen pembimbing akademik agar mendapat arahan yang lebih tepat.",
+                "C": "Saya mengajaknya ikut belajar bersama kelompok kecil agar lebih terbantu dan perlahan kembali percaya diri.",
+                "D": "Saya tetap menyapa dan sesekali berbincang dengannya sambil memberi waktu agar ia merasa lebih tenang.",
+                "E": "Saya mengajaknya berbicara santai dan memberi dukungan agar ia merasa tetap diterima oleh teman-temannya."
+              },
+              "skor": {
+                "A": 1,
+                "B": 3,
+                "C": 5,
+                "D": 2,
+                "E": 4
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Ia menarik diri karena **nilainya paling rendah**. Solusi yang menyentuh akarnya: **bantu nilainya naik**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: **mengajaknya belajar bersama kelompok kecil**. Solusinya konkret dan sekaligus mengembalikan percaya dirinya."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi E (skor 4)",
+                      "text": "Dukungan moral, belum solusi konkret."
+                    },
+                    {
+                      "label": "Opsi B (skor 3)",
+                      "text": "Hanya menyarankan, tidak ikut membantu."
+                    },
+                    {
+                      "label": "Opsi D (skor 2)",
+                      "text": "Menunggu ia tenang sendiri."
+                    },
+                    {
+                      "label": "Opsi A (skor 1)",
+                      "text": "Membiarkannya."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 16 di video referensi, dibahas mulai menit 01.35.03."
+                }
+              ]
+            },
+            {
+              "id": "tkp-sb-30",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TKP"
+              },
+              "pertanyaan": "Anda ditugaskan oleh atasan untuk bekerja sementara di kantor cabang di luar negeri. Di sana ada kebiasaan menyapa dengan membungkukkan badan setiap kali bertemu orang, sedangkan Anda tidak terbiasa melakukan itu di tempat kerja Anda sebelumnya. Suatu hari, Anda diundang menghadiri rapat dengan mitra kerja lokal. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Mempelajari makna kebiasaan tersebut lalu menerapkannya dengan wajar untuk menghormati budaya kerja setempat.",
+                "B": "Mengikuti cara menyapa tersebut saat rapat berlangsung sebagai bentuk penghargaan meskipun masih merasa canggung.",
+                "C": "Tetap menyapa dengan kebiasaan sendiri karena merasa sopan santun dapat ditunjukkan melalui banyak cara.",
+                "D": "Menghargai kebiasaan tersebut dalam sikap, tetapi belum merasa perlu menyesuaikan cara menyapa saat bertemu.",
+                "E": "Mengikuti cara menyapa tersebut selama rapat agar mitra lokal merasa dihargai selama berjalannya kerja sama."
+              },
+              "skor": {
+                "A": 5,
+                "B": 3,
+                "C": 1,
+                "D": 2,
+                "E": 4
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Membungkuk adalah **kebiasaan**, bukan keyakinan, jadi boleh diikuti."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **A**: **mempelajari maknanya**, lalu **menerapkannya dengan wajar** untuk menghormati budaya kerja setempat."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi E (skor 4)",
+                      "text": "Mengikuti, tetapi hanya selama rapat dan tanpa memahami maknanya."
+                    },
+                    {
+                      "label": "Opsi B (skor 3)",
+                      "text": "Mengikuti dengan canggung, hanya saat rapat."
+                    },
+                    {
+                      "label": "Opsi D (skor 2)",
+                      "text": "Menghargai dalam hati, tetapi tidak beradaptasi."
+                    },
+                    {
+                      "label": "Opsi C (skor 1)",
+                      "text": "Bertahan dengan kebiasaan sendiri."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 30 di video referensi, dibahas mulai menit 02.13.54."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "menengahi-perbedaan",
+          "judul": "Menengahi Perbedaan",
+          "subjudul": "Dua pihak yang beda pandangan, kebiasaan, atau kepentingan",
+          "referensi": [
+            {
+              "judul": "Video kelas SKD TKP: Sosial Budaya (Al Faiz)",
+              "url": "https://drive.google.com/file/d/1qwp3O9RFF_wYWIkBY6CpuIC3serkIrp7/view?usp=sharing",
+              "video": true
+            }
+          ],
+          "konten": [
+            {
+              "type": "paragraph",
+              "text": "Dua pihak sama-sama punya hak. Pilih opsi yang **mempertemukan** keduanya dan menjaga hak keduanya."
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Beda pandangan atau kebiasaan",
+                  "text": "pertemukan sampai sepakat (soal 1, 3, 5, dan 8)."
+                },
+                {
+                  "label": "Ada yang dirugikan saat ini",
+                  "text": "beri solusi sekarang, lalu musyawarah (soal 2 dan 4)."
+                },
+                {
+                  "label": "Kebiasaan mengganggu di ruang bersama",
+                  "text": "minta pindah dengan sopan, kebiasaannya tetap jalan (soal 6)."
+                },
+                {
+                  "label": "Perselisihan dua orang",
+                  "text": "pertemukan keduanya saja (soal 7)."
+                }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tkp-sb-02",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TKP"
+              },
+              "pertanyaan": "Anda ketua pemuda di desa yang rutin menggelar sedekah bumi. Sebagian pemuda ingin mengganti beberapa rangkaian adat dengan pentas musik modern, sedangkan para tetua menolak karena khawatir makna tradisi hilang. Kedua kelompok mulai saling menjauh. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Mendukung usulan pemuda agar generasi muda lebih tertarik mengikuti kegiatan desa.",
+                "B": "Mempertemukan tetua dan pemuda untuk menyepakati acara yang menghargai adat dan inovasi.",
+                "C": "Mengikuti keputusan para tetua karena mereka paling memahami makna tradisi tersebut.",
+                "D": "Menyarankan pentas musik diadakan pada hari lain agar rangkaian adat tetap utuh.",
+                "E": "Menyerahkan keputusan kepada kepala desa agar Anda tidak dianggap memihak salah satu kelompok."
+              },
+              "skor": {
+                "A": 2,
+                "B": 5,
+                "C": 3,
+                "D": 4,
+                "E": 1
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Dua kelompok **beda pandangan** dan mulai saling menjauh, jadi pakai **musyawarah**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: **mempertemukan tetua dan pemuda** untuk menyepakati acara yang menghargai adat **dan** inovasi."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Keduanya tetap jalan, tetapi diputuskan tanpa mempertemukan mereka."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Memihak tetua."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Memihak pemuda."
+                    },
+                    {
+                      "label": "Opsi E (skor 1)",
+                      "text": "Melempar masalah ke kepala desa, padahal Anda ketuanya."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 2 di video referensi, dibahas mulai menit 35.05."
+                }
+              ]
+            },
+            {
+              "id": "tkp-sb-06",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TKP"
+              },
+              "pertanyaan": "Anda pemandu wisata di gunung yang ramai pendaki. Seorang rekan pemandu meminta pendaki lokal pindah dari titik puncak agar tamu asingnya bisa leluasa berfoto. Pendaki lokal itu keberatan karena sudah lebih dulu berada di sana. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Meminta maaf kepada pendaki lokal atas sikap rekan Anda agar suasana tidak memanas.",
+                "B": "Meminta rekan Anda tidak mengusir pendaki lokal, lalu mengatur giliran berfoto bersama.",
+                "C": "Membiarkan rekan Anda karena tamu asing sudah membayar jasa pemandu untuk berfoto.",
+                "D": "Mengajak tamu asing menunggu sejenak sampai pendaki lokal selesai menikmati puncak.",
+                "E": "Menyarankan pendaki lokal bergeser sedikit agar tamu asing juga bisa berfoto di sana."
+              },
+              "skor": {
+                "A": 3,
+                "B": 5,
+                "C": 1,
+                "D": 4,
+                "E": 2
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Pendaki lokal datang lebih dulu. Mengusirnya demi tamu asing berarti menganggap satu golongan **lebih tinggi**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: **meminta rekan tidak mengusir** pendaki lokal, lalu **mengatur giliran berfoto**. Pengusirannya dihentikan dan semua tetap bisa berfoto."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Adil, tetapi rekan yang mengusir tidak diluruskan."
+                    },
+                    {
+                      "label": "Opsi A (skor 3)",
+                      "text": "Meminta maaf meredakan suasana, tetapi belum ada solusi."
+                    },
+                    {
+                      "label": "Opsi E (skor 2)",
+                      "text": "Tetap meminggirkan pendaki lokal."
+                    },
+                    {
+                      "label": "Opsi C (skor 1)",
+                      "text": "Membenarkan pengusiran karena tamu asing membayar."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 6 di video referensi, dibahas mulai menit 50.25."
+                }
+              ]
+            },
+            {
+              "id": "tkp-sb-09",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TKP"
+              },
+              "pertanyaan": "Anda kepala bagian yang anggota timnya berasal dari berbagai generasi. Pegawai senior merasa pegawai muda kurang sopan karena sering berkomunikasi lewat pesan singkat yang santai, sedangkan pegawai muda menganggap senior terlalu kaku. Akibatnya, kedua kelompok enggan bekerja sama. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Meminta pegawai muda menyesuaikan cara berkomunikasi karena senior lebih lama bekerja di kantor.",
+                "B": "Memisahkan pembagian tugas berdasarkan kelompok usia agar pekerjaan tetap berjalan tanpa gesekan.",
+                "C": "Mempertemukan kedua kelompok untuk memahami dan menyepakati etika komunikasi tim bersama.",
+                "D": "Menerbitkan pedoman komunikasi kerja yang berlaku untuk seluruh pegawai tanpa membedakan usia.",
+                "E": "Menasihati tiap kelompok secara terpisah agar lebih menghargai cara berkomunikasi pihak lain."
+              },
+              "skor": {
+                "A": 2,
+                "B": 1,
+                "C": 5,
+                "D": 4,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Dua kelompok **beda cara berkomunikasi** sampai enggan bekerja sama, jadi pakai **musyawarah**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: **mempertemukan kedua kelompok** untuk saling memahami dan menyepakati etika komunikasi tim."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Pedomannya adil, tetapi dibuat tanpa melibatkan kedua kelompok."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Kedua kelompok dinasihati terpisah, tidak dipertemukan."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Memihak senior."
+                    },
+                    {
+                      "label": "Opsi B (skor 1)",
+                      "text": "Memisahkan tugas per usia, jadi tidak inklusif."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 9 di video referensi, dibahas mulai menit 01.01.32."
+                }
+              ]
+            },
+            {
+              "id": "tkp-sb-12",
+              "sumber": {
+                "jenis": "asli",
+                "tahun": 2025
+              },
+              "pertanyaan": "Anda ketua RT di perumahan yang warganya berasal dari berbagai suku. Sekelompok warga rutin berlatih musik tradisional hingga larut malam untuk persiapan acara adat, sementara warga lain terganggu karena anak-anak dan lansia perlu beristirahat. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Menunda pembahasan sampai esok hari sambil mengingatkan warga untuk saling menghormati.",
+                "B": "Membiarkan latihan berjalan karena perbedaan kebiasaan warga harus diterima semua pihak.",
+                "C": "Meminta kelompok tersebut mengecilkan suara & mempertemukan perwakilan warga mencari solusi.",
+                "D": "Mengumpulkan warga yang terganggu agar dapat menyampaikan keluhan secara terbuka kepada pengurus.",
+                "E": "Mengadakan pertemuan resmi untuk membahas jadwal latihan dan membuat kesepakatan bersama."
+              },
+              "skor": {
+                "A": 2,
+                "B": 1,
+                "C": 5,
+                "D": 3,
+                "E": 4
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Latihannya **rutin** dan warga lain terganggu. Ketua RT harus adil: latihan tetap jalan, warga lain tetap bisa beristirahat."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: **meminta suara dikecilkan** (solusi sekarang) dan **mempertemukan perwakilan warga** (solusi jangka panjang)."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi E (skor 4)",
+                      "text": "Pertemuan resmi juga solusi, tetapi gangguan malam ini belum teratasi."
+                    },
+                    {
+                      "label": "Opsi D (skor 3)",
+                      "text": "Hanya menampung keluhan satu pihak."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Menunda, jadi malam ini warga tetap terganggu."
+                    },
+                    {
+                      "label": "Opsi B (skor 1)",
+                      "text": "Membiarkan warga yang terganggu."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 12 di video referensi, dibahas mulai menit 01.20.00. Menurut pengajar, soal ini keluar di SKD 2024 dan 2025."
+                }
+              ]
+            },
+            {
+              "id": "tkp-sb-18",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TKP"
+              },
+              "pertanyaan": "Anda ditugaskan kepala desa untuk menjadi penghubung antara warga dan mahasiswa KKN yang sedang melakukan riset sosial di desa Anda. Beberapa warga merasa tidak nyaman karena sering ditanya hal-hal pribadi. Mahasiswa pun merasa tidak disambut. Apa yang Anda lakukan?",
+              "opsi": {
+                "A": "Menyarankan mahasiswa untuk mengalihkan riset ke topik yang tidak terlalu menyentuh ranah personal.",
+                "B": "Menenangkan warga dengan mengatakan bahwa pertanyaan tersebut hanya bersifat ilmiah.",
+                "C": "Menyampaikan kepada mahasiswa bahwa warga desa memang tertutup sehingga harus diterima saja.",
+                "D": "Mengajak kedua pihak berdialog dan menyepakati batasan interaksi yang saling menghargai.",
+                "E": "Meminta warga yang terbuka saja yang melayani wawancara, tanpa memaksa yang lain."
+              },
+              "skor": {
+                "A": 4,
+                "B": 2,
+                "C": 1,
+                "D": 5,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Warga risih ditanya hal pribadi, mahasiswa merasa tidak disambut. Anda penghubungnya, jadi pertemukan kedua pihak."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **D**: **mengajak kedua pihak berdialog** dan menyepakati batasan interaksi yang saling menghargai."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Warga lebih nyaman, tetapi diputuskan tanpa dialog."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Riset tetap jalan, tetapi masalahnya tidak dibicarakan."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Meremehkan rasa tidak nyaman warga."
+                    },
+                    {
+                      "label": "Opsi C (skor 1)",
+                      "text": "Menyalahkan warga dan menyuruh mahasiswa menerima saja."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 18 di video referensi, dibahas mulai menit 01.40.18."
+                }
+              ]
+            },
+            {
+              "id": "tkp-sb-22",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TKP"
+              },
+              "pertanyaan": "Anda bekerja di kantor dengan berbagai latar belakang budaya. Salah satu rekan kerja memiliki kebiasaan membawa makanan khas daerahnya yang memiliki aroma cukup menyengat dan memakannya di ruang kerja bersama, sehingga beberapa rekan merasa terganggu. Apa yang sebaiknya Anda lakukan?",
+              "opsi": {
+                "A": "Meminta rekan kerja yang lain untuk menghargai kebiasaannya karena itu adalah bagian dari budayanya.",
+                "B": "Melaporkannya kepada atasan dan meminta agar ia makan di tempat lain.",
+                "C": "Berbicara dengan tegas kepadanya secara langsung bahwa kebiasaan tersebut mengganggu kenyamanan bersama.",
+                "D": "Memintanya dengan sopan untuk menikmati makanannya di ruang khusus agar tidak mengganggu rekan-rekan lain.",
+                "E": "Menyarankannya untuk membawa makanan dengan aroma yang lebih ringan agar aromanya tidak mengganggu rekan yang lain."
+              },
+              "skor": {
+                "A": 3,
+                "B": 1,
+                "C": 2,
+                "D": 5,
+                "E": 4
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Kebiasaan rekan dihargai, rekan yang terganggu juga. Ini bukan pelanggaran tugas, jadi tidak perlu melapor."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **D**: **memintanya dengan sopan makan di ruang khusus**. Ia tetap menikmati makanan khasnya, rekan lain tidak terganggu."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi E (skor 4)",
+                      "text": "Rekan lain tidak terganggu, tetapi ia harus mengganti makanannya."
+                    },
+                    {
+                      "label": "Opsi A (skor 3)",
+                      "text": "Hanya membela satu pihak."
+                    },
+                    {
+                      "label": "Opsi C (skor 2)",
+                      "text": "Teguran tegas berlebihan untuk urusan makanan."
+                    },
+                    {
+                      "label": "Opsi B (skor 1)",
+                      "text": "Melapor ke atasan untuk hal yang bukan pelanggaran."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 22 di video referensi, dibahas mulai menit 01.56.11."
+                }
+              ]
+            },
+            {
+              "id": "tkp-sb-26",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TKP"
+              },
+              "pertanyaan": "Anda ketua RT yang baru terpilih. Dua warga berselisih karena perbedaan budaya, dan Anda ingin menyelesaikannya secara bijak agar hubungan keduanya kembali harmonis. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Meminta kedua warga meredam emosi dan fokus pada kepentingan bersama sebagai tetangga.",
+                "B": "Mendorong kedua warga saling meminta maaf agar perselisihan tidak berlarut-larut.",
+                "C": "Mengadakan pertemuan warga untuk membahas pentingnya toleransi dan komunikasi yang baik.",
+                "D": "Mempertemukan kedua warga untuk membicarakan perbedaan mereka secara terbuka dan damai.",
+                "E": "Menyelesaikan perselisihan secara tertutup agar tidak memengaruhi reputasi Anda sebagai ketua RT."
+              },
+              "skor": {
+                "A": 4,
+                "B": 3,
+                "C": 2,
+                "D": 5,
+                "E": 1
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Berselisih karena perbedaan, jadi pakai **musyawarah**. Masalahnya antara **dua orang**, jadi solusinya juga untuk dua orang itu."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **D**: **mempertemukan kedua warga** untuk membicarakan perbedaannya secara terbuka dan damai."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Menenangkan, tetapi perbedaannya tidak dibicarakan."
+                    },
+                    {
+                      "label": "Opsi B (skor 3)",
+                      "text": "Berdamai tanpa membahas penyebabnya."
+                    },
+                    {
+                      "label": "Opsi C (skor 2)",
+                      "text": "Pertemuan seluruh warga terlalu luas untuk masalah dua orang."
+                    },
+                    {
+                      "label": "Opsi E (skor 1)",
+                      "text": "Mementingkan reputasi sendiri."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 26 di video referensi, dibahas mulai menit 02.07.47."
+                }
+              ]
+            },
+            {
+              "id": "tkp-sb-27",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TKP"
+              },
+              "pertanyaan": "Anda kepala desa. Warga asli terbiasa menggelar pesta pernikahan besar selama beberapa hari, sedangkan warga pendatang merasa terganggu. Warga asli merasa tradisinya tidak dihargai. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Meminta warga pendatang memahami tradisi warga asli sebagai bentuk penghormatan.",
+                "B": "Menyarankan warga asli mengundang warga pendatang agar hubungan lebih akrab.",
+                "C": "Membuat aturan desa yang membatasi durasi pesta berdasarkan pertimbangan pribadi.",
+                "D": "Membiarkannya karena perbedaan budaya akan membaik dengan sendirinya.",
+                "E": "Bermusyawarah dengan wakil kedua kelompok agar tradisi dan kenyamanan sama dihargai."
+              },
+              "skor": {
+                "A": 3,
+                "B": 4,
+                "C": 2,
+                "D": 1,
+                "E": 5
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Warga asli dan pendatang **beda kepentingan**. Kepala desa memutuskan lewat **musyawarah**, bukan pendapat pribadi."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **E**: **bermusyawarah dengan wakil kedua kelompok** agar tradisi dan kenyamanan sama-sama dihargai."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi B (skor 4)",
+                      "text": "Mendekatkan kedua kelompok, tetapi keberatan pendatang belum dibahas."
+                    },
+                    {
+                      "label": "Opsi A (skor 3)",
+                      "text": "Memihak warga asli."
+                    },
+                    {
+                      "label": "Opsi C (skor 2)",
+                      "text": "Aturan dibuat dari pertimbangan pribadi, tanpa musyawarah."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Membiarkan."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 27 di video referensi, dibahas mulai menit 02.09.22."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kegiatan-prioritas",
+          "judul": "Kegiatan Sosial & Prioritas",
+          "subjudul": "Acara bersama yang berbenturan dengan bencana, urusan pribadi, atau tugas",
+          "referensi": [
+            {
+              "judul": "Video kelas SKD TKP: Sosial Budaya (Al Faiz)",
+              "url": "https://drive.google.com/file/d/1qwp3O9RFF_wYWIkBY6CpuIC3serkIrp7/view?usp=sharing",
+              "video": true
+            }
+          ],
+          "konten": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Bencana",
+                  "text": "korban didahulukan, putuskan lewat musyawarah (soal 1)."
+                },
+                {
+                  "label": "Anggota absen karena kesehatan atau ibadah",
+                  "text": "tumbuhkan empati, bagi peran (soal 2)."
+                },
+                {
+                  "label": "Acara di kantor",
+                  "text": "koordinasi dengan bagian terkait (soal 3)."
+                },
+                {
+                  "label": "Tugas dan acara warga",
+                  "text": "tenggat terdekat dulu (soal 4)."
+                }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tkp-sb-11",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TKP"
+              },
+              "pertanyaan": "Anda ketua panitia pesta rakyat di kecamatan. Satu hari sebelum acara, longsor menimpa salah satu kampung di kecamatan tersebut. Sebagian warga meminta pesta dibatalkan, sedangkan sebagian lain ingin tetap berjalan karena persiapan hampir selesai. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Meninjau kondisi warga terdampak, lalu menggelar pesta rakyat dalam bentuk yang lebih sederhana.",
+                "B": "Melanjutkan pesta rakyat sesuai rencana, lalu mengajak pengunjung berdonasi setelah acara selesai.",
+                "C": "Meniadakan acara hiburan dan mengalihkan sebagian panitia untuk membantu warga yang terdampak.",
+                "D": "Meminta warga memaklumi pesta rakyat tetap digelar karena persiapan sudah menghabiskan biaya.",
+                "E": "Bermusyawarah dengan tokoh & warga untuk memutuskan langkah yang mengutamakan korban longsor."
+              },
+              "skor": {
+                "A": 4,
+                "B": 2,
+                "C": 3,
+                "D": 1,
+                "E": 5
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "**Bencana lebih mendesak** daripada pesta, dan warga **terbelah dua pendapat**. Sebagai ketua, putuskan lewat **musyawarah** yang mengutamakan korban."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **E**: **bermusyawarah dengan tokoh dan warga** untuk memutuskan langkah yang mengutamakan korban longsor."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Korban diperhatikan, tetapi pesta tetap digelar tanpa musyawarah."
+                    },
+                    {
+                      "label": "Opsi C (skor 3)",
+                      "text": "Sebagian panitia membantu, tetapi belum menyeluruh dan diputuskan sendiri."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Pesta jalan sesuai rencana, korban baru dipikirkan sesudahnya."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Tidak berempati dan mementingkan biaya."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 11 di video referensi, dibahas mulai menit 01.17.20."
+                }
+              ]
+            },
+            {
+              "id": "tkp-sb-17",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TKP"
+              },
+              "pertanyaan": "Anda koordinator pemuda yang mengadakan pembagian sembako untuk warga kurang mampu. Seorang anggota baru tidak hadir karena menunggu anaknya yang sedang dioperasi di rumah sakit. Beberapa anggota lain mulai mempertanyakan komitmennya. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Menyampaikan bahwa kegiatan sosial bersifat sukarela sehingga ketidakhadirannya tidak perlu dipersoalkan.",
+                "B": "Menanyakan kepada anggota tersebut apakah masih bersedia dilibatkan dalam kegiatan berikutnya.",
+                "C": "Mengajak semua anggota menumbuhkan empati dan berbagi peran agar tidak saling menyalahkan.",
+                "D": "Menyusun daftar hadir untuk memastikan siapa saja yang berkomitmen dalam kegiatan berikutnya.",
+                "E": "Mengadakan evaluasi agar kegiatan lebih fleksibel bagi anggota yang sedang ada urusan keluarga."
+              },
+              "skor": {
+                "A": 3,
+                "B": 2,
+                "C": 5,
+                "D": 1,
+                "E": 4
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Kegiatan bersama biasanya didahulukan, kecuali **kesehatan yang mendesak** dan **ibadah wajib**. Anaknya dioperasi, jadi ketidakhadirannya wajar."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: **mengajak semua anggota berempati** dan **berbagi peran** agar tidak saling menyalahkan."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi E (skor 4)",
+                      "text": "Lebih fleksibel ke depan, tetapi anggota yang menyalahkan belum diberi pemahaman."
+                    },
+                    {
+                      "label": "Opsi A (skor 3)",
+                      "text": "Membelanya, tetapi tanpa menjelaskan mengapa ia perlu dimaklumi."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Malah meragukan kesediaannya."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Menyaring komitmen lewat daftar hadir, tanpa empati."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 17 di video referensi, dibahas mulai menit 01.37.11."
+                }
+              ]
+            },
+            {
+              "id": "tkp-sb-23",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TKP"
+              },
+              "pertanyaan": "Anda diminta oleh atasan untuk mengadakan acara bakti sosial di kantor, namun Anda khawatir acara tersebut akan mengganggu produktivitas karyawan lain. Apa langkah terbaik yang dapat Anda ambil untuk memastikan acara berjalan lancar tanpa mengganggu kinerja?",
+              "opsi": {
+                "A": "Menjadwalkan bakti sosial di luar jam kerja agar tidak mengganggu aktivitas kantor.",
+                "B": "Melibatkan pegawai secara bergilir agar pekerjaan utama tetap dapat diselesaikan.",
+                "C": "Berkoordinasi dengan bagian terkait agar acara berjalan efisien tanpa mengganggu kinerja.",
+                "D": "Meminta izin atasan mengadakan acara pada pagi hari agar jadwal kerja tidak terganggu.",
+                "E": "Mengadakan acara pada jam kantor agar semua pegawai ikut karena ini agenda resmi."
+              },
+              "skor": {
+                "A": 4,
+                "B": 3,
+                "C": 5,
+                "D": 2,
+                "E": 1
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Acara harus jalan tanpa mengganggu kinerja. Cara yang pasti adalah **koordinasi**, bukan menebak."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: **berkoordinasi dengan bagian terkait** agar acara efisien tanpa mengganggu kinerja."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Kinerja aman, tetapi belum tentu pegawai mau datang di luar jam kerja."
+                    },
+                    {
+                      "label": "Opsi B (skor 3)",
+                      "text": "Bergilir tanpa koordinasi, padahal belum diketahui siapa yang sedang sibuk."
+                    },
+                    {
+                      "label": "Opsi D (skor 2)",
+                      "text": "Menebak waktu sendiri, padahal pagi hari belum tentu longgar."
+                    },
+                    {
+                      "label": "Opsi E (skor 1)",
+                      "text": "Mengabaikan kinerja."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 23 di video referensi, dibahas mulai menit 02.00.28."
+                }
+              ]
+            },
+            {
+              "id": "tkp-sb-28",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TKP"
+              },
+              "pertanyaan": "Anda ditugaskan pimpinan menyusun laporan evaluasi bulanan dengan tenggat tiga hari lagi. Warga meminta Anda menjadi juri lomba tumpeng antar-RT besok pagi untuk memeriahkan HUT RI karena Anda dikenal netral. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Menerima menjadi juri besok, lalu mulai menyusun laporan pada malam harinya.",
+                "B": "Menolak permintaan warga agar fokus penuh pada laporan meski tenggat masih ada.",
+                "C": "Hadir sebentar di lomba, lalu segera pulang untuk melanjutkan penyusunan laporan.",
+                "D": "Menyarankan warga menunjuk juri lain dan menyampaikan dukungan lewat pesan.",
+                "E": "Meminta warga lebih realistis, lalu fokus mengerjakan laporan sesuai jadwal Anda."
+              },
+              "skor": {
+                "A": 5,
+                "B": 2,
+                "C": 4,
+                "D": 3,
+                "E": 1
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Lomba besok pagi, laporan tiga hari lagi. Kerjakan yang tenggatnya **paling dekat** dulu, keduanya tetap selesai."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **A**: **menerima menjadi juri**, lalu mulai menyusun laporan malam harinya."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi C (skor 4)",
+                      "text": "Hadir, tetapi hanya sebentar, jadi perannya sebagai juri tidak maksimal."
+                    },
+                    {
+                      "label": "Opsi D (skor 3)",
+                      "text": "Menolak halus, padahal warga memilih Anda karena netral."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Menolak, padahal waktunya cukup."
+                    },
+                    {
+                      "label": "Opsi E (skor 1)",
+                      "text": "Menolak sambil menyalahkan warga."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 28 di video referensi, dibahas mulai menit 02.10.48."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "amazing-tkp",
+          "judul": "Amazing TKP",
+          "subjudul": "13 soal campuran dari lembar tugas kelas untuk menguji diri",
+          "referensi": [
+            {
+              "judul": "Video kelas SKD TKP: Sosial Budaya (Al Faiz)",
+              "url": "https://drive.google.com/file/d/1qwp3O9RFF_wYWIkBY6CpuIC3serkIrp7/view?usp=sharing",
+              "video": true
+            }
+          ],
+          "konten": [
+            {
+              "type": "paragraph",
+              "text": "Semua pola tercampur di sini. Tentukan dulu **peran Anda** dan **sumber masalahnya**, baru pilih opsi yang paling inklusif dan tuntas."
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Bantuan",
+                  "text": "sesuai kebutuhan, tanpa melihat asal (soal 1)."
+                },
+                {
+                  "label": "Anda minoritas",
+                  "text": "hormati dan bantu hal umum, keyakinan tetap terjaga (soal 2)."
+                },
+                {
+                  "label": "Budaya daerah tampil",
+                  "text": "ajak menjelaskan maknanya agar saling memahami (soal 5 dan 10)."
+                },
+                {
+                  "label": "Masyarakat tertutup",
+                  "text": "masuk lewat tokoh setempat (soal 9)."
+                },
+                {
+                  "label": "Kegiatan warga dan keluarga",
+                  "text": "ikut kegiatan dulu, keluarga sesudahnya (soal 13)."
+                }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tkp-sb-amazing-01",
+              "pertanyaan": "Anda koordinator posko banjir di desa. Sebagian warga asli meminta bantuan didahulukan untuk mereka karena warga pendatang yang mengontrak dianggap bukan warga desa. Warga pendatang yang juga terdampak mulai merasa tersisih. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Mendahulukan warga asli agar tidak terjadi keributan, lalu membantu pendatang jika ada sisa.",
+                "B": "Meminta warga pendatang mencari bantuan di posko lain agar tidak terjadi perselisihan di sini.",
+                "C": "Mendata semua korban terdampak, lalu membagikan bantuan sesuai kebutuhan tanpa membedakan asal.",
+                "D": "Membagikan bantuan secara terpisah agar warga asli dan pendatang tidak saling bertemu di posko.",
+                "E": "Mengingatkan warga asli bahwa semua korban berhak dibantu tanpa membedakan asal daerahnya."
+              },
+              "skor": {
+                "A": 1,
+                "B": 2,
+                "C": 5,
+                "D": 3,
+                "E": 4
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Semua korban **berhak dibantu**, apa pun asalnya."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: **mendata semua korban**, lalu membagikan bantuan **sesuai kebutuhan** tanpa membedakan asal."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi E (skor 4)",
+                      "text": "Imbauannya benar, tetapi pembagian yang adil belum dipastikan."
+                    },
+                    {
+                      "label": "Opsi D (skor 3)",
+                      "text": "Semua dibantu, tetapi warga dipisahkan."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Pendatang dioper ke posko lain."
+                    },
+                    {
+                      "label": "Opsi A (skor 1)",
+                      "text": "Mendahulukan warga asli adalah diskriminasi."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 1 di lembar tugas Amazing TKP Sosial Budaya."
+                }
+              ]
+            },
+            {
+              "id": "tkp-sb-amazing-02",
+              "pertanyaan": "Anda tinggal di desa dan menjadi bagian dari agama minoritas. Saat warga mayoritas mengadakan kegiatan keagamaan besar yang melibatkan banyak masyarakat, sikap Anda adalah…",
+              "opsi": {
+                "A": "Saya akan menghormati dan membantu hal umum jika diperlukan, serta tetap menjaga keyakinan serta batas pribadi.",
+                "B": "Saya akan menghormati kegiatan tersebut dan tetap menjalankan aktivitas pribadi seperti biasa tanpa banyak terlibat.",
+                "C": "Saya akan ikut hadir dalam kegiatan tersebut sebagai bentuk penyesuaian diri dengan kebiasaan warga setempat.",
+                "D": "Saya akan memilih tidak keluar rumah saat kegiatan berlangsung agar tidak terjadi perbedaan sikap dengan warga mayoritas.",
+                "E": "Saya akan berkomunikasi dengan tokoh warga agar kegiatan tetap berjalan baik tanpa mengurangi kenyamanan semua pihak."
+              },
+              "skor": {
+                "A": 5,
+                "B": 3,
+                "C": 2,
+                "D": 1,
+                "E": 4
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Sebagai minoritas: **hormati** kegiatan agama mayoritas, bantu hal umum, dan tetap jaga keyakinan sendiri."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **A**: **menghormati dan membantu hal umum**, sambil menjaga keyakinan dan batas pribadi."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi E (skor 4)",
+                      "text": "Peduli pada kelancaran acara, tetapi tidak ikut membantu."
+                    },
+                    {
+                      "label": "Opsi B (skor 3)",
+                      "text": "Menghormati, tetapi pasif."
+                    },
+                    {
+                      "label": "Opsi C (skor 2)",
+                      "text": "Ikut hadir tanpa menimbang batas keyakinan."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Mengurung diri dan menjauh dari warga."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 2 di lembar tugas Amazing TKP Sosial Budaya."
+                }
+              ]
+            },
+            {
+              "id": "tkp-sb-amazing-03",
+              "pertanyaan": "Anda mengerjakan tugas kelompok bersama teman yang merasa pendapatnya paling benar dan ingin semua anggota mengikuti caranya. Anggota lain mulai tidak nyaman karena pendapat mereka kurang didengar. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Mengikuti arahnya dulu agar tugas tetap berjalan dan tidak terjadi perdebatan panjang.",
+                "B": "Mengusulkan diskusi bersama agar semua pendapat didengar dan keputusan diambil bersama.",
+                "C": "Menyampaikan secara pribadi kepadanya bahwa kerja kelompok perlu melibatkan semua anggota.",
+                "D": "Tetap mengerjakan bagian sendiri meskipun cara kerja kelompok belum nyaman bagi semua.",
+                "E": "Meminta ketua kelompok memutuskan agar pembahasan tidak terus dikuasai satu orang."
+              },
+              "skor": {
+                "A": 2,
+                "B": 5,
+                "C": 4,
+                "D": 1,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Satu orang mendominasi dan anggota lain tidak didengar, jadi pakai **diskusi bersama**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: **mengusulkan diskusi** agar semua pendapat didengar dan keputusan diambil bersama."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi C (skor 4)",
+                      "text": "Menegur dengan sopan, tetapi anggota lain belum diberi ruang bicara."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Diputuskan ketua, bukan bersama."
+                    },
+                    {
+                      "label": "Opsi A (skor 2)",
+                      "text": "Mengalah pada satu orang."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Acuh pada masalah kelompok."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 3 di lembar tugas Amazing TKP Sosial Budaya."
+                }
+              ]
+            },
+            {
+              "id": "tkp-sb-amazing-04",
+              "pertanyaan": "Anda adalah relawan dalam program penyaluran makanan sahur gratis di bulan Ramadan. Seorang warga nonmuslim merasa risih karena keluarganya dibangunkan setiap subuh. Beberapa relawan menganggap protes itu berlebihan. Apa tindakan Anda?",
+              "opsi": {
+                "A": "Menemui warga tersebut dan menjelaskan niat baik program serta minta maaf atas ketidaknyamanan.",
+                "B": "Menyampaikan kepada tim agar menjalankan program dengan sopan sambil menghargai keragaman yang ada.",
+                "C": "Menyarankan tim untuk menurunkan volume pengeras suara saat distribusi sahur.",
+                "D": "Membiarkan relawan menjalankan program sesuai kebiasaan karena ini momen khusus keagamaan.",
+                "E": "Menunda distribusi di sekitar rumah warga tersebut agar tidak menimbulkan ketegangan."
+              },
+              "skor": {
+                "A": 3,
+                "B": 5,
+                "C": 4,
+                "D": 1,
+                "E": 2
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Akar masalahnya **cara menjalankan program** yang mengganggu warga nonmuslim."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: **meminta tim menjalankan program dengan sopan** sambil menghargai keragaman. Cara pelaksanaannya yang dibenahi."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi C (skor 4)",
+                      "text": "Mengecilkan suara hanya menyelesaikan sebagian."
+                    },
+                    {
+                      "label": "Opsi A (skor 3)",
+                      "text": "Meminta maaf, tetapi caranya tidak berubah."
+                    },
+                    {
+                      "label": "Opsi E (skor 2)",
+                      "text": "Menghindari rumah warga itu."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Mengabaikan keberatan warga."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 4 di lembar tugas Amazing TKP Sosial Budaya."
+                }
+              ]
+            },
+            {
+              "id": "tkp-sb-amazing-05",
+              "pertanyaan": "Anda koordinator festival budaya kampus yang diikuti mahasiswa dari berbagai daerah. Beberapa panitia khawatir karena ada kelompok yang ingin menampilkan tarian dengan gerakan dan musik yang dianggap tidak biasa, sehingga bisa memicu komentar kurang nyaman dari peserta lain. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Membatasi pertunjukan yang dianggap terlalu berbeda agar suasana acara tetap terkendali.",
+                "B": "Mengajak tiap perwakilan daerah menjelaskan makna tariannya agar peserta saling memahami.",
+                "C": "Meminta peserta menyesuaikan penampilannya agar lebih seragam dengan kelompok daerah lain.",
+                "D": "Mengatur jadwal tampil secara terpisah agar perbedaan budaya tidak terlihat bersamaan.",
+                "E": "Memberi ruang peserta menampilkan budaya sesuai ciri khasnya sebagai bentuk penghargaan."
+              },
+              "skor": {
+                "A": 1,
+                "B": 5,
+                "C": 2,
+                "D": 3,
+                "E": 4
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Komentar negatif muncul karena peserta **belum saling memahami**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: **mengajak tiap daerah menjelaskan makna tariannya** agar peserta saling memahami."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi E (skor 4)",
+                      "text": "Memberi ruang tampil, tetapi kekhawatiran soal komentar belum terjawab."
+                    },
+                    {
+                      "label": "Opsi D (skor 3)",
+                      "text": "Jadwal dipisah seolah perbedaan perlu disembunyikan."
+                    },
+                    {
+                      "label": "Opsi C (skor 2)",
+                      "text": "Menyeragamkan penampilan."
+                    },
+                    {
+                      "label": "Opsi A (skor 1)",
+                      "text": "Membatasi budaya yang berbeda."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 5 di lembar tugas Amazing TKP Sosial Budaya."
+                }
+              ]
+            },
+            {
+              "id": "tkp-sb-amazing-06",
+              "pertanyaan": "Anda ASN yang baru dipindahtugaskan ke kantor cabang di daerah terpencil dan kesulitan beradaptasi dengan budaya setempat yang sangat berbeda. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Berbincang dengan penduduk lokal dan rekan kerja untuk memahami pandangan mereka tentang budaya setempat.",
+                "B": "Menghormati perbedaan budaya di tempat kerja sambil tetap menjaga identitas budaya sendiri.",
+                "C": "Mempelajari budaya setempat dengan mengikuti tradisi yang ada agar mudah beradaptasi dan diterima masyarakat.",
+                "D": "Bertanya kepada rekan senior tentang cara berinteraksi dengan masyarakat setempat tanpa menyinggung mereka.",
+                "E": "Menerapkan pola kerja seperti di tempat sebelumnya, tetapi tetap terbuka terhadap perubahan yang diperlukan."
+              },
+              "skor": {
+                "A": 4,
+                "B": 3,
+                "C": 5,
+                "D": 2,
+                "E": 1
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Pindah ke daerah dengan budaya berbeda: **pelajari dan ikuti** tradisinya."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: **mempelajari budaya setempat sambil mengikuti tradisinya**, cara tercepat untuk diterima."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Memahami lewat obrolan, tetapi belum ikut terlibat."
+                    },
+                    {
+                      "label": "Opsi B (skor 3)",
+                      "text": "Menghormati, tetapi tidak berusaha beradaptasi."
+                    },
+                    {
+                      "label": "Opsi D (skor 2)",
+                      "text": "Hanya bertanya ke senior."
+                    },
+                    {
+                      "label": "Opsi E (skor 1)",
+                      "text": "Bertahan dengan pola lama."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 6 di lembar tugas Amazing TKP Sosial Budaya."
+                }
+              ]
+            },
+            {
+              "id": "tkp-sb-amazing-07",
+              "pertanyaan": "Di lingkungan Anda, seorang warga baru dari daerah kepulauan jarang dilibatkan dalam obrolan karena cara bicaranya cepat dan beberapa istilah daerahnya belum dipahami. Sebagian warga sebenarnya ingin mengenalnya, tetapi masih canggung. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Mengajak warga baru tersebut ikut kegiatan bersama agar lebih akrab dengan warga lain.",
+                "B": "Mengingatkan warga agar tidak cepat menilai orang hanya dari perbedaan cara bicaranya.",
+                "C": "Membiarkannya dulu karena warga biasanya akan saling mengenal seiring berjalannya waktu.",
+                "D": "Menyarankan warga tersebut memakai bahasa yang lebih umum agar mudah diterima lingkungan.",
+                "E": "Mendampingi warga tersebut dan membantu menjelaskan maksud ucapannya kepada warga lain."
+              },
+              "skor": {
+                "A": 5,
+                "B": 3,
+                "C": 2,
+                "D": 1,
+                "E": 4
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Warga sebenarnya ingin kenal, hanya canggung. Beri mereka **kesempatan berinteraksi**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **A**: **mengajaknya ikut kegiatan bersama** agar akrab dengan warga lain."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi E (skor 4)",
+                      "text": "Membantu, tetapi interaksinya bergantung pada Anda."
+                    },
+                    {
+                      "label": "Opsi B (skor 3)",
+                      "text": "Mengingatkan warga, tetapi belum mempertemukan mereka."
+                    },
+                    {
+                      "label": "Opsi C (skor 2)",
+                      "text": "Membiarkan keadaan berjalan sendiri."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Memintanya mengubah cara bicara, jadi tidak menghargai identitasnya."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 7 di lembar tugas Amazing TKP Sosial Budaya."
+                }
+              ]
+            },
+            {
+              "id": "tkp-sb-amazing-08",
+              "pertanyaan": "Anda pengurus organisasi kampus. Seorang anggota dari desa terpencil sangat menguasai materi, tetapi selalu menolak menjadi pembicara karena malu dengan logat daerahnya. Pengurus lain menilai ia mampu jika diberi dukungan. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Mengusulkan ia tampil di forum kecil terlebih dahulu agar keberaniannya tumbuh bertahap.",
+                "B": "Mengajak pengurus lain memberi dukungan agar ia merasa diterima dan dihargai di organisasi.",
+                "C": "Membiarkannya memilih peran di balik layar agar ia tetap dapat berkontribusi di organisasi.",
+                "D": "Meyakinkannya bahwa logat daerah bukan kekurangan dan organisasi percaya pada kemampuannya.",
+                "E": "Menunjuk anggota lain yang lebih percaya diri agar kegiatan organisasi berjalan lebih lancar."
+              },
+              "skor": {
+                "A": 4,
+                "B": 3,
+                "C": 2,
+                "D": 5,
+                "E": 1
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Ia menolak tampil karena **malu dengan logat daerahnya**. Itulah akar masalahnya."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **D**: **meyakinkannya bahwa logat bukan kekurangan** dan organisasi percaya pada kemampuannya."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Bertahap, tetapi rasa malunya soal logat belum disentuh."
+                    },
+                    {
+                      "label": "Opsi B (skor 3)",
+                      "text": "Dukungannya masih umum."
+                    },
+                    {
+                      "label": "Opsi C (skor 2)",
+                      "text": "Potensinya dibiarkan di balik layar."
+                    },
+                    {
+                      "label": "Opsi E (skor 1)",
+                      "text": "Menggantinya dengan orang lain."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 8 di lembar tugas Amazing TKP Sosial Budaya."
+                }
+              ]
+            },
+            {
+              "id": "tkp-sb-amazing-09",
+              "pertanyaan": "Anda ditugaskan melakukan survei lapangan di wilayah pedalaman yang masyarakatnya tertutup terhadap pendatang. Saat Anda datang, warga menjaga jarak dan enggan memberikan informasi. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Meminta pendampingan tokoh setempat untuk membangun kepercayaan sebelum mengumpulkan data.",
+                "B": "Menjelaskan tujuan survei dengan sopan, lalu langsung meminta data agar tugas cepat selesai.",
+                "C": "Meminta atasan meninjau ulang penugasan karena tugas tidak dapat dijalankan secara maksimal.",
+                "D": "Mengajak beberapa warga berbincang santai agar lebih nyaman sebelum menjawab pertanyaan.",
+                "E": "Menunggu warga mendekat sendiri karena masyarakat tertutup butuh waktu menerima pendatang."
+              },
+              "skor": {
+                "A": 5,
+                "B": 3,
+                "C": 1,
+                "D": 4,
+                "E": 2
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Masyarakat **tertutup** lebih percaya pada orang yang mereka kenal."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **A**: **meminta pendampingan tokoh setempat** untuk membangun kepercayaan dulu."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Berbincang santai membantu, tetapi sulit tanpa perantara yang dikenal warga."
+                    },
+                    {
+                      "label": "Opsi B (skor 3)",
+                      "text": "Sopan, tetapi langsung meminta data."
+                    },
+                    {
+                      "label": "Opsi E (skor 2)",
+                      "text": "Menunggu, jadi tugasnya tidak jalan."
+                    },
+                    {
+                      "label": "Opsi C (skor 1)",
+                      "text": "Menyerah dan meminta penugasan ditinjau."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 9 di lembar tugas Amazing TKP Sosial Budaya."
+                }
+              ]
+            },
+            {
+              "id": "tkp-sb-amazing-10",
+              "pertanyaan": "Anda menjadi panitia lomba memasak antarwarga di kampung. Salah satu kelompok warga pendatang ingin membawa makanan khas daerahnya yang aromanya cukup kuat sehingga beberapa warga merasa kurang nyaman. Padahal kelompok tersebut ingin ikut memeriahkan acara dan mengenalkan budayanya. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Menyarankan kelompok tersebut membawa makanan khasnya pada acara lain yang lebih khusus membahas budaya daerah.",
+                "B": "Meminta kelompok tersebut mengganti menu dengan makanan yang lebih umum agar acara terasa lebih mudah diterima warga.",
+                "C": "Meminta warga untuk menghargai seluruh peserta lalu memberi kesempatan kelompok tersebut menjelaskan makna hidangannya.",
+                "D": "Menjelaskan kepada warga lain bahwa setiap daerah memiliki makanan khas yang perlu dihargai dalam acara bersama.",
+                "E": "Mengajak warga pendatang tetap ikut lomba sambil menyesuaikan penyajian agar lebih nyaman bagi semua peserta."
+              },
+              "skor": {
+                "A": 1,
+                "B": 2,
+                "C": 5,
+                "D": 4,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Kelompok pendatang ingin **mengenalkan budayanya**, dan warga lain perlu memahaminya."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **C**: **meminta warga menghargai semua peserta** dan memberi kesempatan kelompok itu menjelaskan makna hidangannya."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi D (skor 4)",
+                      "text": "Memberi pengertian, tetapi kelompok pendatang tidak dilibatkan."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Tetap ikut, tetapi ciri khas makanannya dikurangi."
+                    },
+                    {
+                      "label": "Opsi B (skor 2)",
+                      "text": "Menu diganti, jadi tujuan mengenalkan budaya hilang."
+                    },
+                    {
+                      "label": "Opsi A (skor 1)",
+                      "text": "Menyingkirkan makanan khas dari acara bersama."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 10 di lembar tugas Amazing TKP Sosial Budaya."
+                }
+              ]
+            },
+            {
+              "id": "tkp-sb-amazing-11",
+              "pertanyaan": "Di lingkungan Anda, beberapa warga baru dari luar daerah jarang ikut kerja bakti karena belum paham kebiasaan setempat dan canggung bergabung. Sebagian warga lama mulai menganggap mereka tidak peduli lingkungan. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Mengingatkan warga lama agar tidak cepat menilai sebelum memahami alasan warga baru.",
+                "B": "Mengajak warga baru secara langsung dan mengenalkan mereka kepada warga lain.",
+                "C": "Membuat pengumuman kerja bakti yang lebih jelas tentang jadwal dan pembagian tugas.",
+                "D": "Membiarkan warga baru menyesuaikan diri dulu karena akrab memang butuh waktu.",
+                "E": "Meminta ketua lingkungan menyampaikan ulang aturan kerja bakti kepada warga baru."
+              },
+              "skor": {
+                "A": 4,
+                "B": 5,
+                "C": 2,
+                "D": 1,
+                "E": 3
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Warga baru **canggung**, bukan tidak peduli. Masalahnya selesai kalau mereka dirangkul."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: **mengajak warga baru secara langsung** dan mengenalkan mereka kepada warga lain."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Meluruskan warga lama, tetapi warga baru belum dibantu bergabung."
+                    },
+                    {
+                      "label": "Opsi E (skor 3)",
+                      "text": "Formal dan belum mengatasi rasa canggung."
+                    },
+                    {
+                      "label": "Opsi C (skor 2)",
+                      "text": "Pengumuman umum tidak menyentuh masalahnya."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Membiarkan anggapan negatif berkembang."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 11 di lembar tugas Amazing TKP Sosial Budaya."
+                }
+              ]
+            },
+            {
+              "id": "tkp-sb-amazing-12",
+              "pertanyaan": "Anda mahasiswa dan melihat seorang rekan dikucilkan mahasiswa lain karena latar belakang budayanya berbeda dari mayoritas. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Mengajak rekan tersebut bergabung dengan kelompok lain agar terbangun hubungan yang lebih baik.",
+                "B": "Mendorong mahasiswa lain menghargai perbedaan budaya dan menghentikan perlakuan diskriminatif.",
+                "C": "Membantu rekan tersebut beradaptasi di kampus sambil tetap menghormati latar belakang budayanya.",
+                "D": "Meminta rekan tersebut menyesuaikan diri dengan budaya mayoritas agar tidak didiskriminasi.",
+                "E": "Mendukung rekan tersebut secara pribadi tanpa terlalu terlibat agar tidak menimbulkan konflik."
+              },
+              "skor": {
+                "A": 3,
+                "B": 5,
+                "C": 4,
+                "D": 1,
+                "E": 2
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Sumber masalahnya **mahasiswa yang mengucilkan**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **B**: **mendorong mahasiswa lain menghargai perbedaan** dan menghentikan perlakuan diskriminatif."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi C (skor 4)",
+                      "text": "Membantu korban, tetapi pengucilannya belum dihentikan."
+                    },
+                    {
+                      "label": "Opsi A (skor 3)",
+                      "text": "Korban dialihkan ke kelompok lain."
+                    },
+                    {
+                      "label": "Opsi E (skor 2)",
+                      "text": "Mendukung diam-diam dan menghindari keterlibatan."
+                    },
+                    {
+                      "label": "Opsi D (skor 1)",
+                      "text": "Meminta korban mengikuti budaya mayoritas."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 12 di lembar tugas Amazing TKP Sosial Budaya."
+                }
+              ]
+            },
+            {
+              "id": "tkp-sb-amazing-13",
+              "pertanyaan": "Anda baru pindah ke desa yang rutin bergotong royong setiap akhir pekan, padahal Anda biasa mengunjungi orang tua di kota asal pada waktu tersebut. Sikap Anda adalah…",
+              "opsi": {
+                "A": "Menjelaskan situasi Anda kepada warga dan menawarkan diri membantu gotong royong di hari lain.",
+                "B": "Mengunjungi orang tua sebulan sekali saja agar dapat rutin mengikuti gotong royong.",
+                "C": "Mengurangi kunjungan ke kota dan rutin mengikuti gotong royong agar cepat beradaptasi.",
+                "D": "Mengikuti gotong royong dulu, lalu mengunjungi orang tua setelahnya.",
+                "E": "Meminta izin ketua RT untuk tidak ikut gotong royong karena keluarga menjadi prioritas utama."
+              },
+              "skor": {
+                "A": 4,
+                "B": 3,
+                "C": 2,
+                "D": 5,
+                "E": 1
+              },
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Berbaur dengan warga **dan** tetap menjaga hubungan keluarga."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Skor 5 ada di **D**: **ikut gotong royong dulu**, lalu mengunjungi orang tua sesudahnya."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Opsi A (skor 4)",
+                      "text": "Terbuka dan tetap menawarkan bantuan, tetapi tidak berbaur saat kegiatan bersama."
+                    },
+                    {
+                      "label": "Opsi B (skor 3)",
+                      "text": "Ikut gotong royong, tetapi kunjungan ke orang tua dikurangi."
+                    },
+                    {
+                      "label": "Opsi C (skor 2)",
+                      "text": "Mengorbankan keluarga demi adaptasi."
+                    },
+                    {
+                      "label": "Opsi E (skor 1)",
+                      "text": "Tidak ikut gotong royong."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal nomor 13 di lembar tugas Amazing TKP Sosial Budaya."
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
