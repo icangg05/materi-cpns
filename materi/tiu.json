@@ -3,6 +3,1380 @@
   "judul": "Rangkuman Materi TIU",
   "bab": [
     {
+      "id": "persentase-pecahan-desimal",
+      "judul": "Persentase, Pecahan & Desimal",
+      "deskripsi": "Hitung cepat persen, pecahan, dan desimal: trik coret, urutan operasi, tanda negatif, pecahan campuran, dan taksiran nilai yang mendekati (model SKD 2026), dengan 44 latihan soal dari video kelas dan lembar Amazing TIU yang ditandai soal asli SKD atau model soal.",
+      "topik": "berhitung",
+      "subbab": [
+        {
+          "id": "konsep-trik",
+          "judul": "Konsep & Trik Menjawab",
+          "subjudul": "Persen, operasi pecahan, urutan hitung, tanda negatif, pecahan campuran, dan desimal",
+          "referensi": [
+            { "judul": "Video kelas TIU: Persentase, Pecahan & Desimal (Al Faiz)", "url": "https://drive.google.com/file/d/1cJvKRUVRdaKeFFj3AXf6XJ-PQNWyfDba/view?usp=sharing", "video": true },
+            { "judul": "Video bonus TIU: Dasar-Dasar Pecahan (Al Faiz)", "url": "https://drive.google.com/file/d/13vbB-6SzcmIyEg790ErgqXySgiSg-3-1/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Soal bab ini hitungan langsung. Yang membuat cepat bukan rumus rumit, tetapi **urutan kerja yang benar** dan **angka yang dibuat sekecil mungkin** sebelum dikali. Sebelum menghitung, lihat bentuk opsinya (pecahan, desimal, persen, atau negatif), lalu kerjakan dalam bentuk yang sama." },
+            { "type": "heading", "level": 2, "text": "Persen = Per Seratus" },
+            { "type": "paragraph", "text": "Tanda % artinya dikali {{1|100}}. Kata **dari** artinya dikali." },
+            { "type": "rumus", "text": "a% dari b = {{a|100}} × b" },
+            { "type": "paragraph", "text": "Coret dulu, baru kali: 20% dari 35 = {{20|100}} × 35 = {{1|5}} × 35 = 7. Bentuk yang sering muncul dan perlu dihafal:" },
+            {
+              "type": "list",
+              "items": ["{{1|2}} = 0,5 = 50%, {{1|4}} = 0,25 = 25%, {{3|4}} = 0,75 = 75%", "{{1|5}} = 0,2 = 20%, {{3|5}} = 0,6 = 60%, {{1|10}} = 0,1 = 10%", "{{1|3}} ≈ 0,33, {{2|3}} ≈ 0,66, {{1|6}} ≈ 0,166"]
+            },
+            { "type": "heading", "level": 2, "text": "Trik Coret" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Satu ruas", "text": "atas dicoret dengan bawah (pembilang dengan penyebut): {{25|100}} jadi {{1|4}}." },
+                { "label": "Beda ruas", "text": "di kiri dan kanan tanda =, atas dengan atas atau bawah dengan bawah." },
+                { "label": "Perkalian pecahan", "text": "pembilang mana pun boleh dicoret dengan penyebut mana pun: {{8|15}} × {{5|12}} jadi {{2|3}} × {{1|3}} = {{2|9}}." }
+              ]
+            },
+            { "type": "paragraph", "text": "Pengajar menyebutnya *serepet seruput*. Kebiasaan ini paling terpakai di soal taksiran SKD 2026, juga di perbandingan dan kecukupan data." },
+            { "type": "heading", "level": 2, "text": "Tambah & Kurang Pecahan" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Penyebut sama", "text": "operasikan pembilangnya saja: {{3|8}} + {{2|8}} − {{1|8}} = {{4|8}}." },
+                { "label": "Penyebut berkelipatan", "text": "pakai **penyebut terbesar**. Bagi penyebut terbesar dengan penyebut lain, kalikan hasilnya ke pembilang: {{1|2}} + {{2|3}} − {{1|6}} = {{3 + 4 − 1|6}} = 1." },
+                { "label": "Dua penyebut tidak berkelipatan", "text": "**kali silang**." },
+                { "label": "Tiga penyebut atau lebih", "text": "cari KPK-nya: 4 dan 6 → 12." }
+              ]
+            },
+            { "type": "rumus", "text": "{{a|b}} ± {{c|d}} = {{ad ± bc|bd}}" },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Trik Al Faiz: bilangan bulat ± pecahan",
+              "content": [
+                { "type": "paragraph", "text": "Kalikan bilangan bulat dengan penyebut, lalu tambah atau kurangkan ke pembilang. Penyebutnya tetap: {{3|5}} + 2 = {{3 + 10|5}} = {{13|5}} dan {{8|3}} − 2 = {{8 − 6|3}} = {{2|3}}." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Kali & Bagi Pecahan" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Kali", "text": "atas × atas, bawah × bawah, **tanpa** menyamakan penyebut: {{2|3}} × {{4|3}} = {{8|9}}, bukan {{8|3}}." },
+                { "label": "Bagi", "text": "balik pecahan pembagi, lalu kalikan: 2 : {{1|3}} = 2 × 3 = 6." },
+                { "label": "Pembagi desimal", "text": "ubah ke pecahan dulu: dibagi 0,5 = dikali 2, dibagi 0,3 = dikali {{10|3}}, dibagi 0,6 = dikali {{5|3}}." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Urutan Operasi" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                { "label": "Kurung", "text": "dikerjakan paling awal." },
+                { "label": "Kali dan bagi", "text": "setingkat, jadi dari kiri ke kanan: 8 : 2 × 4 = 4 × 4 = 16, bukan 8 : 8 = 1." },
+                { "label": "Tambah dan kurang", "text": "paling akhir. Urutannya bebas asal tiap angka membawa tanda di depannya." }
+              ]
+            },
+            { "type": "paragraph", "text": "Setelah kali-bagi selesai, kumpulkan dulu angka yang mudah digabung, misalnya pecahan berpenyebut sama atau dua {{1|2}} yang saling hapus." },
+            { "type": "heading", "level": 2, "text": "Tanda Negatif" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Tanda sama", "text": "jumlahkan, tandanya ikut: −4 − 3 = −7." },
+                { "label": "Tanda beda", "text": "yang besar dikurangi yang kecil, tandanya ikut angka yang lebih besar: −7 + 4 = −3 dan −2 + 5 = 3." }
+              ]
+            },
+            { "type": "paragraph", "text": "Pengajar mengibaratkan utang: sudah utang 7, utang lagi 5, utangnya jadi 12." },
+            { "type": "heading", "level": 2, "text": "Pecahan Campuran" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Artinya", "text": "2{{1|4}} = 2 + {{1|4}}, bukan 2 × {{1|4}}." },
+                { "label": "Tambah dan kurang", "text": "**pisahkan** bilangan bulat dan pecahannya, jangan diubah semua ke pecahan biasa: 3 + 1{{1|2}} − {{1|4}} = 4 + {{1|4}} = 4{{1|4}}." },
+                { "label": "Kali dan bagi", "text": "ubah ke pecahan biasa: 2{{1|4}} = {{2 × 4 + 1|4}} = {{9|4}}." },
+                { "label": "Kembali ke campuran", "text": "bagi pembilang dengan penyebut; hasil baginya menjadi bilangan bulat dan sisanya menjadi pembilang: {{7|2}} = 3 sisa 1 = 3{{1|2}}." },
+                { "label": "Pecahan tersisa negatif", "text": "pinjam 1 dari bilangan bulat: 3 − {{7|16}} = 2 + {{16 − 7|16}} = 2{{9|16}}." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Desimal" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Ikuti bentuk opsi", "text": "opsi desimal → ubah ke desimal hanya angka yang mudah ({{3|2}} = 1,5); yang sulit ({{1|3}}, {{2|9}}) selesaikan sebagai pecahan, ubah di akhir. Opsi pecahan → ubah desimal di soal ke pecahan." },
+                { "label": "Dibagi 5", "text": "kali 2, lalu geser koma satu angka ke kiri: {{16|5}} = {{32|10}} = 3,2." },
+                { "label": "Dibagi desimal", "text": "geser koma keduanya sama banyak: {{7,5|2,5}} = {{75|25}} = 3." }
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Cek opsi sebelum menghitung",
+              "content": [
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Tanda", "text": "tentukan dulu hasilnya positif atau negatif; separuh opsi sering langsung gugur." },
+                    { "label": "Besar kasar", "text": "3 − {{7|16}} pasti antara 2 dan 3, jadi opsi 3… dan 4… gugur." },
+                    { "label": "Penyebut opsi", "text": "semua opsi per 70 berarti KPK-nya 70. Opsi seperti 1{{33|20}} adalah jebakan karena {{33|20}} belum diubah." }
+                  ]
+                }
+              ]
+            }
+          ],
+          "soal": []
+        },
+        {
+          "id": "soal-dasar",
+          "judul": "Persentase & Operasi Dasar",
+          "subjudul": "Persen, penyebut berbeda, serta kali dan bagi pecahan",
+          "referensi": [
+            { "judul": "Video kelas TIU: Persentase, Pecahan & Desimal (Al Faiz)", "url": "https://drive.google.com/file/d/1cJvKRUVRdaKeFFj3AXf6XJ-PQNWyfDba/view?usp=sharing", "video": true },
+            { "judul": "Video bonus TIU: Dasar-Dasar Pecahan (Al Faiz)", "url": "https://drive.google.com/file/d/13vbB-6SzcmIyEg790ErgqXySgiSg-3-1/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            {
+              "type": "list",
+              "items": [
+                { "label": "Persen (soal 1–2)", "text": "ubah ke per seratus, lalu coret." },
+                { "label": "Penyebut berbeda (soal 3–4)", "text": "kali silang untuk dua pecahan; penyebut terbesar atau KPK untuk tiga pecahan." },
+                { "label": "Kali dan bagi (soal 5–6)", "text": "coret silang dulu; pembagian dibalik menjadi perkalian." }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tiu-ppd-u-01",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "25% dari 24 adalah …" }
+              ],
+              "opsi": {
+                "A": "3",
+                "B": "4",
+                "C": "6",
+                "D": "8",
+                "E": "12"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** 25% = {{1|4}}, jadi cukup bagi 4. Tidak perlu mengali dengan 25 dulu." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Ubah", "text": "{{25|100}} × 24" },
+                    { "label": "Coret", "text": "25 dan 100 dibagi 25 → {{1|4}} × 24 = **6**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 1 di video kelas, dibahas mulai menit 12.47." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-u-03",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Nilai 32% dari 75 adalah …" }
+              ],
+              "opsi": {
+                "A": "10",
+                "B": "20",
+                "C": "24",
+                "D": "30",
+                "E": "36"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** jangan hitung 32 × 75. Pilih pasangan coret yang paling mudah: 75 dan 100 sama-sama habis dibagi 25." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Ubah", "text": "{{32|100}} × 75" },
+                    { "label": "Coret 75 dengan 100", "text": "{{32 × 3|4}}" },
+                    { "label": "Coret 32 dengan 4", "text": "8 × 3 = **24**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 3 di video kelas, dibahas mulai menit 15.38." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-u-06",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Hasil dari {{2|5}} + {{5|3}} = …" }
+              ],
+              "opsi": {
+                "A": "{{21|15}}",
+                "B": "{{31|15}}",
+                "C": "{{34|25}}",
+                "D": "{{38|35}}",
+                "E": "{{39|35}}"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** dua penyebut yang tidak berkelipatan → **kali silang**. Penyebut hasilnya 5 × 3 = 15, jadi C, D, dan E langsung gugur." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Kali silang", "text": "{{2 × 3 + 5 × 5|15}} = {{6 + 25|15}} = **{{31|15}}**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 6 di video kelas, dibahas mulai menit 36.53." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-b-02",
+              "sumber": { "jenis": "model", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Hasil dari {{1|2}} + {{1|4}} − {{1|8}} adalah …" }
+              ],
+              "opsi": {
+                "A": "{{1|8}}",
+                "B": "{{3|8}}",
+                "C": "{{1|2}}",
+                "D": "{{5|8}}",
+                "E": "{{7|8}}"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** 2 dan 4 sama-sama membagi 8, jadi pakai **penyebut terbesar**. Bagi 8 dengan tiap penyebut, lalu kalikan hasilnya ke pembilang." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Pengali", "text": "{{8|2}} = 4, {{8|4}} = 2, {{8|8}} = 1" },
+                    { "label": "Hitung", "text": "{{4 + 2 − 1|8}} = **{{5|8}}**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 2 di video bonus, dibahas mulai menit 30.00." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-b-10",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Hasil dari {{8|15}} × {{5|12}} adalah …" }
+              ],
+              "opsi": {
+                "A": "{{1|9}}",
+                "B": "{{2|9}}",
+                "C": "{{1|3}}",
+                "D": "{{4|9}}",
+                "E": "{{2|3}}"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** pada perkalian, pembilang mana pun boleh dicoret dengan penyebut mana pun. Coret dulu, baru kali." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "8 dengan 12", "text": "dibagi 4 → 2 dan 3" },
+                    { "label": "5 dengan 15", "text": "dibagi 5 → 1 dan 3" },
+                    { "label": "Hasil", "text": "{{2 × 1|3 × 3}} = **{{2|9}}**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 10 di video bonus, dibahas mulai menit 01.14.39." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-b-05",
+              "sumber": { "jenis": "model", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Hasil dari {{3|4}} ÷ {{1|2}} − {{1|2}} adalah …" }
+              ],
+              "opsi": {
+                "A": "{{1|4}}",
+                "B": "{{1|2}}",
+                "C": "1",
+                "D": "1{{1|2}}",
+                "E": "2"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** bagi dulu, baru kurang. Dibagi {{1|2}} sama dengan dikali 2." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Bagi", "text": "{{3|4}} × 2 = {{3|2}}" },
+                    { "label": "Kurang", "text": "{{3|2}} − {{1|2}} = {{2|2}} = **1**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 5 di video bonus, dibahas mulai menit 54.53." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "operasi-campuran",
+          "judul": "Operasi Campuran",
+          "subjudul": "Urutan hitung, tanda negatif, pembagi desimal, dan kurung (soal asli SKD 2023–2024)",
+          "referensi": [
+            { "judul": "Video kelas TIU: Persentase, Pecahan & Desimal (Al Faiz)", "url": "https://drive.google.com/file/d/1cJvKRUVRdaKeFFj3AXf6XJ-PQNWyfDba/view?usp=sharing", "video": true },
+            { "judul": "Video bonus TIU: Dasar-Dasar Pecahan (Al Faiz)", "url": "https://drive.google.com/file/d/13vbB-6SzcmIyEg790ErgqXySgiSg-3-1/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            {
+              "type": "list",
+              "items": [
+                { "label": "Kali-bagi dulu (soal 1–2)", "text": "ubah tiap kali-bagi menjadi pecahan sederhana, baru samakan penyebut sekali di akhir." },
+                { "label": "Tanda negatif (soal 3)", "text": "gabungkan pecahan yang tandanya sama." },
+                { "label": "Dibagi desimal (soal 4–5)", "text": "ubah desimal ke pecahan, lalu balik." },
+                { "label": "Kurung (soal 6)", "text": "tentukan tanda hasil dulu untuk mencoret opsi." }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tiu-ppd-u-08",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "{{1|2}} + 6 ÷ 9 − {{1|6}} = …" }
+              ],
+              "opsi": {
+                "A": "0,33",
+                "B": "0,66",
+                "C": "1,00",
+                "D": "1,33",
+                "E": "1,66"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kerjakan pembagian dulu dengan menulisnya sebagai pecahan: {{6|9}} = {{2|3}}. Penyebut 2, 3, dan 6 semuanya membagi **6**." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Bagi dulu", "text": "{{1|2}} + {{2|3}} − {{1|6}}" },
+                    { "label": "Penyebut 6", "text": "{{3 + 4 − 1|6}} = {{6|6}} = **1**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 8 di video kelas, dibahas mulai menit 47.21. Soal yang sama dibahas lagi sebagai nomor 6 di video bonus." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-u-11",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "5 − {{7|8}} × {{16|28}} + 6 ÷ 4 = …" }
+              ],
+              "opsi": {
+                "A": "5",
+                "B": "5{{1|2}}",
+                "C": "5{{3|4}}",
+                "D": "6",
+                "E": "6{{1|2}}"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kerjakan kali dan bagi dulu sambil **coret silang**: 16 dengan 8, lalu 7 dengan 28." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Kali", "text": "16 dan 8 dibagi 8, 7 dan 28 dibagi 7 → {{1 × 2|1 × 4}} = {{1|2}}" },
+                    { "label": "Bagi", "text": "{{6|4}} = {{3|2}}" },
+                    { "label": "Tambah-kurang", "text": "5 − {{1|2}} + {{3|2}} = 5 + 1 = **6**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 11 di video kelas, dibahas mulai menit 59.54." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-u-10",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "−{{7|2}} + 3 × 4 ÷ 12 − {{5|2}} = …" }
+              ],
+              "opsi": {
+                "A": "{{3|2}}",
+                "B": "2",
+                "C": "5",
+                "D": "−2",
+                "E": "−5"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kali-bagi dulu, lalu kumpulkan pecahan yang tandanya sama." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Kali-bagi", "text": "{{3 × 4|12}} = 1" },
+                    { "label": "Tanda sama", "text": "−{{7|2}} − {{5|2}} = −{{12|2}} = −6 (utang 7, utang lagi 5)" },
+                    { "label": "Tanda beda", "text": "−6 + 1 = **−5**: 6 dikurangi 1, tandanya ikut 6" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 10 di video kelas, dibahas mulai menit 53.11." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-u-12",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "{{2|5}} + 3 × {{2|3}} − {{3|2}} ÷ 0,6 = …" }
+              ],
+              "opsi": {
+                "A": "2,1",
+                "B": "0,1",
+                "C": "−0,1",
+                "D": "−2,1",
+                "E": "−2,0"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** ubah 0,6 menjadi {{3|5}}; dibagi {{3|5}} sama dengan dikali {{5|3}}. Opsinya desimal, jadi selesaikan dalam desimal." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Kali", "text": "3 × {{2|3}} = 2" },
+                    { "label": "Bagi", "text": "{{3|2}} × {{5|3}} = {{5|2}} = 2,5" },
+                    { "label": "Hasil", "text": "0,4 + 2 − 2,5 = **−0,1**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 12 di video kelas, dibahas mulai menit 01.02.01." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-u-13",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "{{2|4}} × 5 − {{4|6}} ÷ 0,3 = …" }
+              ],
+              "opsi": {
+                "A": "{{2|4}}",
+                "B": "{{4|9}}",
+                "C": "{{5|18}}",
+                "D": "{{9|16}}",
+                "E": "{{10|19}}"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** sederhanakan dulu: {{2|4}} = {{1|2}} dan {{4|6}} = {{2|3}}. Lalu 0,3 = {{3|10}}, jadi dibagi 0,3 sama dengan dikali {{10|3}}." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Kali", "text": "{{1|2}} × 5 = {{5|2}}" },
+                    { "label": "Bagi", "text": "{{2|3}} × {{10|3}} = {{20|9}}" },
+                    { "label": "Kali silang", "text": "{{5|2}} − {{20|9}} = {{45 − 40|18}} = **{{5|18}}**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 13 di video kelas, dibahas mulai menit 01.04.14." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-u-16",
+              "sumber": { "jenis": "asli", "tahun": 2023 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Hasil dari (1 + {{7|8}}) ÷ (2 − {{1|4}}) × ({{3|5}} − 2) = …" }
+              ],
+              "opsi": {
+                "A": "{{3|2}}",
+                "B": "−{{3|2}}",
+                "C": "{{2|3}}",
+                "D": "−{{2|3}}",
+                "E": "2"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kurung dulu, lalu tentukan tandanya: kurung terakhir negatif, jadi hasilnya negatif. Tinggal B atau D." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Kurung (trik Al Faiz)", "text": "{{15|8}}, {{7|4}}, dan −{{7|5}}" },
+                    { "label": "Bagi jadi kali", "text": "{{15|8}} × {{4|7}} × (−{{7|5}})" },
+                    { "label": "Coret", "text": "7 dengan 7, 4 dengan 8, 15 dengan 5 → −{{3|2}}, jawabannya **B**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 16 di video kelas, dibahas mulai menit 01.13.39." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pecahan-campuran",
+          "judul": "Pecahan Campuran & Desimal",
+          "subjudul": "Pisahkan bilangan bulatnya, ubah ke pecahan biasa saat dikali",
+          "referensi": [
+            { "judul": "Video kelas TIU: Persentase, Pecahan & Desimal (Al Faiz)", "url": "https://drive.google.com/file/d/1cJvKRUVRdaKeFFj3AXf6XJ-PQNWyfDba/view?usp=sharing", "video": true },
+            { "judul": "Video bonus TIU: Dasar-Dasar Pecahan (Al Faiz)", "url": "https://drive.google.com/file/d/13vbB-6SzcmIyEg790ErgqXySgiSg-3-1/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            {
+              "type": "list",
+              "items": [
+                { "label": "Bulat + pecahan (soal 1)", "text": "trik Al Faiz." },
+                { "label": "Tambah-kurang campuran (soal 2–4)", "text": "bulat dengan bulat, pecahan dengan pecahan; pinjam 1 bila pecahannya negatif." },
+                { "label": "Campuran dikali atau dibagi (soal 5–6)", "text": "ubah ke pecahan biasa atau desimal." }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tiu-ppd-u-14",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Hasil dari {{3|5}} + 2 = …" }
+              ],
+              "opsi": {
+                "A": "{{13|5}}",
+                "B": "{{11|5}}",
+                "C": "{{9|5}}",
+                "D": "{{6|5}}",
+                "E": "1"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kalikan bilangan bulat dengan penyebut, lalu tambahkan ke pembilang; penyebut tetap (trik Al Faiz)." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Hitung", "text": "{{3 + 2 × 5|5}} = **{{13|5}}**" },
+                    { "label": "Cek", "text": "hasilnya pasti lebih dari 2 = {{10|5}}, hanya A yang memenuhi" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 14 di video kelas, dibahas mulai menit 01.11.19. Trik Al Faiz untuk bulat ± pecahan dijelaskan mulai menit 01.07.30." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-u-21",
+              "sumber": { "jenis": "asli", "tahun": 2025 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "3 + 1{{1|2}} − {{1|4}} = …" }
+              ],
+              "opsi": {
+                "A": "2,5",
+                "B": "3",
+                "C": "4,25",
+                "D": "5",
+                "E": "6,25"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** pecahan campuran = bulat + pecahan. **Pisahkan** keduanya, jangan diubah ke pecahan biasa." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Bulat", "text": "3 + 1 = 4" },
+                    { "label": "Pecahan", "text": "{{1|2}} − {{1|4}} = {{1|4}} = 0,25" },
+                    { "label": "Hasil", "text": "**4,25**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 21 di video kelas, dibahas mulai menit 01.35.24. Soal yang sama menjadi nomor 1 di video bonus." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-u-22",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "5 + {{3|2}} − {{3|4}} = …" }
+              ],
+              "opsi": {
+                "A": "6,25",
+                "B": "6,50",
+                "C": "6,75",
+                "D": "5,50",
+                "E": "5,75"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** opsinya desimal, jadi ubah pecahannya ke desimal: {{3|2}} = 1,5 dan {{3|4}} = 0,75." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Hitung", "text": "5 + 1,5 − 0,75 = 6,5 − 0,75 = **5,75**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 22 di video kelas, dibahas mulai menit 01.36.56." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-u-17",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "3 + {{3|8}} ÷ 6 − {{2|4}} = …" }
+              ],
+              "opsi": {
+                "A": "2{{9|16}}",
+                "B": "2{{11|16}}",
+                "C": "3{{9|16}}",
+                "D": "3{{13|16}}",
+                "E": "4{{9|16}}"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** bagi dulu. Kalau sisa pecahannya negatif, **pinjam 1** dari bilangan bulat. Hasilnya pasti di bawah 3, jadi tinggal A atau B." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Bagi", "text": "{{3|8}} × {{1|6}} = {{1|16}}" },
+                    { "label": "Pecahan", "text": "{{1|16}} − {{2|4}} = {{1 − 8|16}} = −{{7|16}}" },
+                    { "label": "Pinjam 1", "text": "3 − {{7|16}} = 2 + {{16 − 7|16}} = **2{{9|16}}**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 17 di video kelas, dibahas mulai menit 01.19.40." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-u-20",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "16 : {{1|2}} × 1{{2|5}} = …" }
+              ],
+              "opsi": {
+                "A": "44,1",
+                "B": "44,2",
+                "C": "44,4",
+                "D": "44,6",
+                "E": "44,8"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** pecahan campuran yang dikali diubah ke pecahan biasa. Dibagi {{1|2}} sama dengan dikali 2. Untuk membagi 5, kali 2 lalu geser koma." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Bagi", "text": "16 × 2 = 32" },
+                    { "label": "Kali", "text": "32 × {{7|5}} = {{224|5}}" },
+                    { "label": "Bagi 5", "text": "{{224|5}} = {{448|10}} = **44,8**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 20 di video kelas, dibahas mulai menit 01.31.07. Trik membagi 5 dijelaskan mulai menit 01.29.33." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-u-23",
+              "sumber": { "jenis": "asli", "tahun": 2025 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "{{3|4}} + 12{{3|5}} × 7 + 2 = …" }
+              ],
+              "opsi": {
+                "A": "88,50",
+                "B": "89,95",
+                "C": "90,55",
+                "D": "90,95",
+                "E": "91,15"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kali dulu. Membagi 5 cukup dengan kali 2 lalu geser koma, trik yang ternyata keluar di soal SKD 2025 ini." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Kali", "text": "12{{3|5}} × 7 = {{63 × 7|5}} = {{441|5}}" },
+                    { "label": "Bagi 5", "text": "441 × 2 = 882 → 88,2" },
+                    { "label": "Tambah", "text": "0,75 + 88,2 + 2 = **90,95**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 23 di video kelas, dibahas mulai menit 01.38.06. Di video bonus soal ini menjadi PR nomor 8." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nilai-mendekati",
+          "judul": "Nilai yang Mendekati",
+          "subjudul": "Coret, bulatkan, dan taksir: model soal SKD 2026",
+          "referensi": [
+            { "judul": "Video kelas TIU: Persentase, Pecahan & Desimal (Al Faiz)", "url": "https://drive.google.com/file/d/1cJvKRUVRdaKeFFj3AXf6XJ-PQNWyfDba/view?usp=sharing", "video": true },
+            { "judul": "Video bonus TIU: Dasar-Dasar Pecahan (Al Faiz)", "url": "https://drive.google.com/file/d/13vbB-6SzcmIyEg790ErgqXySgiSg-3-1/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Soal SKD 2026 banyak berbentuk taksiran: *nilai yang paling mendekati hasil dari …*. Tanda = berarti tepat, tanda ≈ berarti mendekati. Hitung hanya sampai bisa memilih opsi." },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                { "label": "Coret dulu", "text": "cari faktor bersama atas dan bawah, termasuk yang tersembunyi: {{60 × 14|21}} → 14 dan 21 dibagi 7 → {{60 × 2|3}} = 40." },
+                { "label": "Coret bertahap", "text": "selama penyebut masih tersisa, coret lagi: {{42 × 10|15}} → {{14 × 10|5}} → 14 × 2 = 28." },
+                { "label": "Bulatkan ke angka yang habis dibagi", "text": "pilih angka terdekat yang habis dibagi penyebut: {{121 × 15|12}} ≈ {{120 × 15|12}} = 150." },
+                { "label": "Geser sesedikit mungkin", "text": "kalau penyebut juga tidak cocok, bulatkan angka yang paling dekat: {{249 × 26|29}} ≈ {{250 × 26|30}} (geser 1). Jangan mengubah 26 menjadi 29 supaya bisa dicoret: geser 3 pada angka pengali membuat hasilnya meleset jauh." },
+                { "label": "Periksa jarak antaropsi", "text": "opsi berjauhan (100, 200, 300) cukup ditaksir kasar; opsi berdekatan perlu dihitung lebih teliti." }
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Beri tanda lebih atau kurang",
+              "content": [
+                { "type": "paragraph", "text": "Setiap membulatkan, catat arahnya. Pembilang **dikecilkan** atau penyebut **dibesarkan** → nilai asli **di atas** taksiran: 191 jadi 190, maka nilai aslinya di atas 510. Pembilang dibesarkan atau penyebut dikecilkan → nilai asli di bawah taksiran. Pakai ini saat taksiran jatuh di antara dua opsi." }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tiu-ppd-b-09",
+              "sumber": { "jenis": "model", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Hasil dari {{60 × 14|21}} adalah …" }
+              ],
+              "opsi": {
+                "A": "20",
+                "B": "30",
+                "C": "40",
+                "D": "50",
+                "E": "60"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** jangan kalikan 60 × 14 dulu. 14 dan 21 sama-sama habis dibagi 7." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Coret 14 dengan 21", "text": "{{60 × 2|3}}" },
+                    { "label": "Coret 60 dengan 3", "text": "20 × 2 = **40**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 9 di video bonus, dibahas mulai menit 01.13.41." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-b-12",
+              "sumber": { "jenis": "model", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Hasil dari {{84 × 10|35}} adalah …" }
+              ],
+              "opsi": {
+                "A": "12",
+                "B": "18",
+                "C": "20",
+                "D": "24",
+                "E": "28"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** **coret bertahap** sampai penyebutnya habis: 84 dan 35 dibagi 7, lalu 10 dan 5 dibagi 5." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Tahap 1", "text": "{{12 × 10|5}}" },
+                    { "label": "Tahap 2", "text": "12 × 2 = **24**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 12 di video bonus, dibahas mulai menit 01.16.00." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-u-27",
+              "sumber": { "jenis": "asli", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Nilai yang paling mendekati dari {{191 × 51|19}} adalah …" }
+              ],
+              "opsi": {
+                "A": "450",
+                "B": "510",
+                "C": "560",
+                "D": "610",
+                "E": "660"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** 191 tidak habis dibagi 19, tetapi **190** habis. Bulatkan ke angka terdekat yang habis dibagi penyebut." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Bulatkan", "text": "{{190 × 51|19}} = 10 × 51 = 510" },
+                    { "label": "Arah", "text": "191 dikecilkan, jadi nilai asli sedikit di atas 510 (tepatnya 512,7) → **510**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 27 di video kelas, dibahas mulai menit 01.45.36. Soal yang sama menjadi nomor 14 di video bonus." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-u-29",
+              "sumber": { "jenis": "asli", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Nilai yang paling mendekati hasil dari {{309 × 24|9}} adalah …" }
+              ],
+              "opsi": {
+                "A": "100",
+                "B": "300",
+                "C": "500",
+                "D": "600",
+                "E": "800"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** coret dulu sebelum membulatkan: 24 dan 9 dibagi 3, lalu 309 dan 3 dibagi 3." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Coret", "text": "{{309 × 8|3}} = 103 × 8 = 824 → **800**" },
+                    { "label": "Taksiran kasar", "text": "{{310 × 24|10}} = 744. Penyebutnya dinaikkan dari 9 ke 10, jadi nilai aslinya di atas 744; opsi terdekat tetap 800" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 29 di video kelas, dibahas mulai menit 01.54.21. Soal yang sama menjadi nomor 15 di video bonus." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-u-28",
+              "sumber": { "jenis": "asli", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Nilai yang paling mendekati hasil dari {{249 × 26|29}} adalah …" }
+              ],
+              "opsi": {
+                "A": "100",
+                "B": "200",
+                "C": "300",
+                "D": "400",
+                "E": "500"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** bulatkan angka yang pergeserannya paling kecil: 249 ≈ 250 dan 29 ≈ 30 (masing-masing geser 1). Jangan mengubah 26 menjadi 29: geser 3 membuat hasilnya meleset jauh." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Bulatkan", "text": "{{250 × 26|30}}: {{250|30}} ≈ 8,3, pakai 8 → 8 × 26 = 208" },
+                    { "label": "Pilih", "text": "opsi berjarak 100, jadi paling dekat **200** (hasil tepatnya 223,2)" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 28 di video kelas, dibahas mulai menit 01.49.08." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-u-30",
+              "sumber": { "jenis": "asli", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Nilai yang paling mendekati hasil dari {{717|38}} × 32 adalah …" }
+              ],
+              "opsi": {
+                "A": "400",
+                "B": "500",
+                "C": "600",
+                "D": "700",
+                "E": "800"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** coret 32 dengan 38 (dibagi 2) supaya penyebutnya 19, lalu cari kelipatan 19 yang dekat dengan 717." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Coret", "text": "{{717 × 16|19}}" },
+                    { "label": "Bulatkan", "text": "19 × 38 = 722 ≈ 717, jadi {{717|19}} ≈ 38" },
+                    { "label": "Kali", "text": "38 × 16 = 608 → **600**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 30 di video kelas, dibahas mulai menit 01.56.22." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "amazing-tiu",
+          "judul": "Amazing TIU",
+          "subjudul": "Lembar tugas: campuran semua model, termasuk soal asli SKD 2024 dan 2026",
+          "referensi": [
+            { "judul": "Video kelas TIU: Persentase, Pecahan & Desimal (Al Faiz)", "url": "https://drive.google.com/file/d/1cJvKRUVRdaKeFFj3AXf6XJ-PQNWyfDba/view?usp=sharing", "video": true },
+            { "judul": "Video bonus TIU: Dasar-Dasar Pecahan (Al Faiz)", "url": "https://drive.google.com/file/d/13vbB-6SzcmIyEg790ErgqXySgiSg-3-1/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Campuran semua model. Targetkan di bawah 1 menit per soal: **tentukan urutan operasi, coret, lalu cocokkan dengan bentuk opsi**." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-ppd-amazing-01",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "2,20 × 0,75 + {{3|5}} : {{1|8}} = …" }
+              ],
+              "opsi": {
+                "A": "1,89",
+                "B": "10,5",
+                "C": "6,45",
+                "D": "9,8",
+                "E": "5,9"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** opsinya desimal. Dibagi {{1|8}} = dikali 8, dan pembagian dengan 5 dikerjakan dengan kali 2 lalu geser koma." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Kali", "text": "2,2 × 0,75 = 2,2 × {{3|4}} = {{6,6|4}} = 1,65" },
+                    { "label": "Bagi", "text": "{{3|5}} × 8 = {{24|5}} = 4,8" },
+                    { "label": "Jumlah", "text": "1,65 + 4,8 = **6,45**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 1 di lembar tugas *Amazing Persentase, Pecahan dan Desimal* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-amazing-02",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "7,5 : 2,5 − ({{2|4}} × {{3|4}}) = …" }
+              ],
+              "opsi": {
+                "A": "5,050",
+                "B": "4,252",
+                "C": "3,605",
+                "D": "2,625",
+                "E": "1,850"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** geser koma pembagian bersama-sama: {{7,5|2,5}} = {{75|25}} = 3." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Kurung", "text": "{{1|2}} × {{3|4}} = {{3|8}} = 0,375" },
+                    { "label": "Hasil", "text": "3 − 0,375 = **2,625**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 2 di lembar tugas *Amazing Persentase, Pecahan dan Desimal* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-amazing-03",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Hasil dari 2,7 : {{3|4}} + 3{{3|5}} × {{2|3}} adalah …" }
+              ],
+              "opsi": {
+                "A": "4{{1|5}}",
+                "B": "5{{1|15}}",
+                "C": "8",
+                "D": "6{{11|5}}",
+                "E": "6"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** ubah semua ke pecahan (2,7 = {{27|10}}, 3{{3|5}} = {{18|5}}), lalu coret sebelum mengali." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Bagi", "text": "{{27|10}} × {{4|3}}: 27 dengan 3 → 9, 4 dengan 10 → 2 dan 5 → {{18|5}}" },
+                    { "label": "Kali", "text": "{{18|5}} × {{2|3}} = {{12|5}}" },
+                    { "label": "Jumlah", "text": "{{18 + 12|5}} = {{30|5}} = **6**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 3 di lembar tugas *Amazing Persentase, Pecahan dan Desimal* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-amazing-04",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Hasil dari 2 − {{3|5}} = …" }
+              ],
+              "opsi": {
+                "A": "1{{5|2}}",
+                "B": "1{{1|5}}",
+                "C": "1{{2|5}}",
+                "D": "1{{3|5}}",
+                "E": "2{{3|5}}"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** **trik Al Faiz**: {{2 × 5 − 3|5}}." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Hitung", "text": "{{10 − 3|5}} = {{7|5}} = **1{{2|5}}**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 4 di lembar tugas *Amazing Persentase, Pecahan dan Desimal* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-amazing-05",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Hasil dari 5 − {{5|8}} = …" }
+              ],
+              "opsi": {
+                "A": "4{{1|8}}",
+                "B": "4{{3|8}}",
+                "C": "4{{3|5}}",
+                "D": "5{{3|8}}",
+                "E": "5{{5|8}}"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** pinjam 1 dari 5: 1 − {{5|8}} = {{3|8}}. Hasilnya pasti di bawah 5 dan berpenyebut 8, jadi C, D, dan E gugur." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Hitung", "text": "4 + {{3|8}} = **4{{3|8}}**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 5 di lembar tugas *Amazing Persentase, Pecahan dan Desimal* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-amazing-06",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "{{1|3}} + 0,75 − {{5|4}} = …" }
+              ],
+              "opsi": {
+                "A": "0,833",
+                "B": "0,166",
+                "C": "−0,166",
+                "D": "−{{1|3}}",
+                "E": "{{1|3}}"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** 0,75 = {{3|4}}. Gabungkan dulu yang penyebutnya sama: {{3|4}} − {{5|4}} = −{{1|2}}." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Sisa", "text": "{{1|3}} − {{1|2}} = {{2 − 3|6}} = −{{1|6}}" },
+                    { "label": "Desimal", "text": "−{{1|6}} = **−0,166**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 6 di lembar tugas *Amazing Persentase, Pecahan dan Desimal* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-amazing-07",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "{{2|5}} ÷ {{1|10}} − 2{{1|5}} = …" }
+              ],
+              "opsi": {
+                "A": "1{{1|2}}",
+                "B": "1{{2|5}}",
+                "C": "1{{4|5}}",
+                "D": "2",
+                "E": "2{{1|5}}"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** dibagi {{1|10}} sama dengan dikali 10." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Bagi", "text": "{{2|5}} × 10 = 4" },
+                    { "label": "Kurang", "text": "4 − 2{{1|5}}: 4 − 2 = 2, lalu 2 − {{1|5}} = **1{{4|5}}**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 7 di lembar tugas *Amazing Persentase, Pecahan dan Desimal* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-amazing-08",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Hasil dari 185% + 2{{1|4}} − 1,25 = …" }
+              ],
+              "opsi": {
+                "A": "2",
+                "B": "2,25",
+                "C": "2,85",
+                "D": "1,85",
+                "E": "1"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** samakan ke desimal: 185% = 1,85 dan 2{{1|4}} = 2,25. Bagian 0,25 dari 2,25 dan 1,25 saling hapus." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Hitung", "text": "2,25 − 1,25 = 1, lalu 1,85 + 1 = **2,85**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 8 di lembar tugas *Amazing Persentase, Pecahan dan Desimal* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-amazing-09",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "12{{1|2}} + 48 × 1{{1|2}} − 3{{1|2}} = …" }
+              ],
+              "opsi": {
+                "A": "81",
+                "B": "84{{1|2}}",
+                "C": "87{{1|4}}",
+                "D": "88",
+                "E": "94{{1|4}}"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kali dulu. {{1|2}} pada 12{{1|2}} dan 3{{1|2}} saling hapus." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Kali", "text": "48 × {{3|2}} = 72" },
+                    { "label": "Pisahkan bulat", "text": "12 + 72 − 3 = **81**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 9 di lembar tugas *Amazing Persentase, Pecahan dan Desimal* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-amazing-10",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Hasil dari 2 + {{8|10}} − {{3|5}} × 25 = …" }
+              ],
+              "opsi": {
+                "A": "−11,2",
+                "B": "−11,02",
+                "C": "−12,2",
+                "D": "−12,02",
+                "E": "−13,02"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kali dulu: {{3|5}} × 25 = 15. Tanda beda: yang besar dikurangi yang kecil, tandanya ikut 15." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Hitung", "text": "2,8 − 15 = −(15 − 2,8) = **−12,2**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 10 di lembar tugas *Amazing Persentase, Pecahan dan Desimal* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-amazing-11",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Hasil dari 28 − {{2|5}} ÷ {{1|30}} − ({{3|10}} × 20) = …" }
+              ],
+              "opsi": {
+                "A": "10",
+                "B": "11",
+                "C": "12",
+                "D": "13",
+                "E": "14"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** dibagi {{1|30}} sama dengan dikali 30." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Bagi", "text": "{{2|5}} × 30 = 12" },
+                    { "label": "Kurung", "text": "{{3|10}} × 20 = 6" },
+                    { "label": "Hasil", "text": "28 − 12 − 6 = **10**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 11 di lembar tugas *Amazing Persentase, Pecahan dan Desimal* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-amazing-12",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "{{3|2}} dari ({{14|6}} × {{18|2}}) adalah …" }
+              ],
+              "opsi": {
+                "A": "21,5",
+                "B": "31,5",
+                "C": "43,5",
+                "D": "53,5",
+                "E": "63,5"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** \"dari\" berarti kali. Coret di dalam kurung dulu." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Kurung", "text": "{{7|3}} × 9 = 21" },
+                    { "label": "Kali", "text": "{{3|2}} × 21 = {{63|2}} = **31,5**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 12 di lembar tugas *Amazing Persentase, Pecahan dan Desimal* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-amazing-13",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Hasil dari 6 + 0,75 − 2{{1|2}} adalah …" }
+              ],
+              "opsi": {
+                "A": "{{13|4}}",
+                "B": "{{14|4}}",
+                "C": "{{15|4}}",
+                "D": "{{16|4}}",
+                "E": "{{17|4}}"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** pisahkan bulat dan pecahannya. Semua opsi per 4, jadi ubah hasil akhirnya ke perempat." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Bulat", "text": "6 − 2 = 4" },
+                    { "label": "Pecahan", "text": "0,75 − 0,5 = 0,25" },
+                    { "label": "Perempat", "text": "4{{1|4}} = {{17|4}}, jawabannya **E**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 13 di lembar tugas *Amazing Persentase, Pecahan dan Desimal* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-amazing-14",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Hasil dari 0,75 + {{1|4}} − 25% = …" }
+              ],
+              "opsi": {
+                "A": "0,35",
+                "B": "0,50",
+                "C": "75%",
+                "D": "25%",
+                "E": "0"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** 0,75 + {{1|4}} = 1 = 100%. Opsinya ada yang berbentuk persen, jadi kerjakan dalam persen." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Hitung", "text": "100% − 25% = **75%**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 14 di lembar tugas *Amazing Persentase, Pecahan dan Desimal* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-amazing-15",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "{{1|4}} − {{1|4}} : 0,35 + {{3|5}} − {{3|4}} = …" }
+              ],
+              "opsi": {
+                "A": "−{{43|70}}",
+                "B": "−{{34|70}}",
+                "C": "{{34|70}}",
+                "D": "{{43|70}}",
+                "E": "{{34|35}}"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** bagi dulu: 0,35 = {{7|20}}, jadi {{1|4}} × {{20|7}} = {{5|7}}. Penyebut opsi 70 adalah KPK dari 2, 7, dan 5." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Gabungkan per-empat", "text": "{{1|4}} − {{3|4}} = −{{1|2}}" },
+                    { "label": "Sisa", "text": "−{{1|2}} − {{5|7}} + {{3|5}} = {{−35 − 50 + 42|70}} = **−{{43|70}}**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 15 di lembar tugas *Amazing Persentase, Pecahan dan Desimal* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-amazing-16",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "1 − {{1|5}} : {{3|2}} + {{1|4}} = …" }
+              ],
+              "opsi": {
+                "A": "{{7|60}}",
+                "B": "{{5|60}}",
+                "C": "{{1|60}}",
+                "D": "1{{1|60}}",
+                "E": "1{{7|60}}"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** bagi dulu. {{1|4}} lebih besar dari {{2|15}}, jadi hasilnya pasti lebih dari 1: tinggal D atau E." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Bagi", "text": "{{1|5}} × {{2|3}} = {{2|15}}" },
+                    { "label": "KPK 60", "text": "{{60 − 8 + 15|60}} = {{67|60}} = **1{{7|60}}**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 16 di lembar tugas *Amazing Persentase, Pecahan dan Desimal* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-amazing-17",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Hasil dari 0,6 + 3 : 7{{1|2}} − {{4|9}} = …" }
+              ],
+              "opsi": {
+                "A": "{{6|9}}",
+                "B": "{{5|9}}",
+                "C": "{{4|9}}",
+                "D": "{{3|9}}",
+                "E": "{{2|9}}"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** 7{{1|2}} = {{15|2}}, jadi 3 : {{15|2}} = 3 × {{2|15}} = {{2|5}} = 0,4. Ternyata 0,6 + 0,4 = 1." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Hasil", "text": "1 − {{4|9}} = **{{5|9}}**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 17 di lembar tugas *Amazing Persentase, Pecahan dan Desimal* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-amazing-18",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Hasil dari {{3|4}} × 8 − {{2|5}} + 0,4 ÷ {{4|5}} = …" }
+              ],
+              "opsi": {
+                "A": "4{{1|5}}",
+                "B": "5{{1|10}}",
+                "C": "6{{1|10}}",
+                "D": "3{{1|15}}",
+                "E": "5{{1|15}}"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kali dan bagi dulu, lalu selesaikan dalam desimal." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Kali", "text": "{{3|4}} × 8 = 6" },
+                    { "label": "Bagi", "text": "{{4|10}} × {{5|4}} = {{1|2}} = 0,5" },
+                    { "label": "Hasil", "text": "6 − 0,4 + 0,5 = 6,1 = **6{{1|10}}**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 18 di lembar tugas *Amazing Persentase, Pecahan dan Desimal* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-amazing-19",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "{{2|5}} + 3 × {{2|3}} − {{3|4}} = …" }
+              ],
+              "opsi": {
+                "A": "2{{13|20}}",
+                "B": "1{{3|20}}",
+                "C": "1{{13|20}}",
+                "D": "1{{33|20}}",
+                "E": "{{13|20}}"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kali dulu: 3 × {{2|3}} = 2. Opsi D (1{{33|20}}) jebakan untuk yang lupa mengubah {{33|20}}." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Desimal", "text": "0,4 + 2 − 0,75 = 1,65" },
+                    { "label": "Campuran", "text": "1,65 = 1{{65|100}} = **1{{13|20}}**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 19 di lembar tugas *Amazing Persentase, Pecahan dan Desimal* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-ppd-amazing-20",
+              "sumber": { "jenis": "asli", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Nilai yang paling mendekati dari 482 × {{63|29}} adalah …" }
+              ],
+              "opsi": {
+                "A": "500",
+                "B": "650",
+                "C": "800",
+                "D": "960",
+                "E": "1.200"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** bulatkan pecahannya ke angka yang mudah: {{63|29}} ≈ {{60|30}} = 2." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Taksir", "text": "482 × 2 = 964" },
+                    { "label": "Pilih", "text": "hasil tepatnya 1.047, tetap paling dekat dengan **960**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 20 di lembar tugas *Amazing Persentase, Pecahan dan Desimal* (Al Faiz)." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "kecukupan-data",
       "judul": "Kecukupan Data",
       "deskripsi": "Menilai apakah informasi cukup untuk menjawab: arti opsi A–E, cara nakal tanpa menghitung, trik tiap model soal, dan 29 latihan soal (19 dari video kelas, termasuk soal perbandingan, dan 10 dari lembar Amazing TIU).",
