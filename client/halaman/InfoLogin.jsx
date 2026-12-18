@@ -261,12 +261,6 @@ export default function InfoLogin() {
           <div className={`mt-8 grid gap-5 sm:mt-10 ${akun.length > 1 ? 'lg:grid-cols-2 lg:items-start' : 'max-w-xl'}`}>
             {akun.map((a, i) => <PanelAkun key={i} a={a} no={i + 1} />)}
           </div>
-          <p className="mt-8 max-w-2xl text-sm text-korpri-200">
-            <strong className="font-semibold text-korpri-100">Masih login</strong>: perangkat belum keluar.{' '}
-            <strong className="font-semibold text-korpri-100">Sedang membuka aplikasi</strong>: aplikasi terbuka di layar dalam 3 menit terakhir (halaman ini tidak dihitung).{' '}
-            {pemantau && <><strong className="font-semibold text-korpri-100">Mode pantau</strong>: akun dilihat dari akun lain tanpa membuatnya keluar, hanya untuk melihat (soal tidak bisa dikerjakan). Catatannya hanya tampil untukmu. </>}
-            Data diperbarui tiap menit; lokasi hanya perkiraan, waktu mengikuti jam perangkatmu.
-          </p>
         </div>
       </main>
     </div>
