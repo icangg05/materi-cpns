@@ -2565,6 +2565,1641 @@
       ]
     },
     {
+      "id": "perbandingan-kuantitatif",
+      "judul": "Perbandingan Kuantitatif",
+      "deskripsi": "Membandingkan dua kuantitas tanpa menghitung nilai persisnya: sederhanakan ke bentuk A : B, coret, lalu uji opsi. Mencakup persen dan pecahan, operasi hitung campuran, aljabar dan bentuk kuadrat, serta kesetaraan perkalian dan pembagian (operasi setara SKD 2026), dengan latihan dari video kelas dan lembar Amazing TIU yang ditandai soal asli SKD atau model soal.",
+      "topik": "perbandingan-kuantitatif",
+      "subbab": [
+        {
+          "id": "konsep-trik",
+          "judul": "Konsep & Trik Menjawab",
+          "subjudul": "Sederhanakan ke A : B, coret, lalu uji opsi",
+          "referensi": [
+            { "judul": "Video kelas TIU: Perbandingan Kuantitatif (Al Faiz)", "url": "https://drive.google.com/file/d/1oxIdwCFVkbt-Genj212jcv1ojMqpu5WU/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Soal memberi dua kuantitas (A dan B, x dan y, P dan Q) dan menanyakan hubungan yang benar. Nilai persisnya jarang perlu; yang dicari **perbandingannya**." },
+            { "type": "heading", "level": 2, "text": "Tiga Langkah" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                { "label": "Sederhanakan", "text": "hitung atau sederhanakan kedua kuantitas sampai berbentuk kiri : kanan, misalnya A : B = 2 : 3." },
+                { "label": "Coret", "text": "kiri dan kanan boleh sama-sama dibagi atau dikali bilangan positif yang sama; perbandingannya tidak berubah." },
+                { "label": "Uji opsi", "text": "ganti huruf di opsi dengan angka perbandingan. A : B = 2 : 3, opsi 2A < 3B menjadi 4 < 9: benar." }
+              ]
+            },
+            { "type": "rumus", "text": "x : y = 2 × 16 : 4 × 2 = 16 : 4 = 4 : 1" },
+            { "type": "paragraph", "text": "Contoh pengajar: kiri dan kanan sama-sama dibagi 2, lalu dibagi 4. Nilainya berubah, perbandingannya tetap: x > y." },
+            { "type": "heading", "level": 2, "text": "Al Faiz Hubungan Cinta (Aturan Coret)" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Komutatif", "text": "A × B = B × A; urutan perkalian boleh ditukar." },
+                { "label": "Satu ruas", "text": "coret **atas dengan bawah** (pembilang dengan penyebut)." },
+                { "label": "Beda ruas", "text": "coret **atas dengan atas** atau **bawah dengan bawah**. Ruas dipisahkan tanda =, >, <, atau :." }
+              ]
+            },
+            { "type": "rumus", "text": "x = {{6 × 8|12}} = {{8|2}} = 4" },
+            { "type": "paragraph", "text": "6 dan 12 satu ruas (atas dan bawah), sama-sama dibagi 6. Pakai coretan ini setiap kali angkanya besar." },
+            { "type": "heading", "level": 2, "text": "Menentukan Tanda" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Perbandingan 1 : 1", "text": "artinya x = y. Opsi seperti x − y = 0 juga benar." },
+                { "label": "Tanda >", "text": "pada perbandingan 1 : 1, cari opsi yang koefisien kirinya **lebih besar**: 3x > 2y benar, 2x > 3y salah." },
+                { "label": "Tanda <", "text": "cari koefisien kiri yang **lebih kecil**: 2x < 3y benar." },
+                { "label": "Uji dulu yang searah", "text": "hasilnya A < B → uji opsi bertanda < lebih dulu; A > B → uji opsi bertanda >." }
+              ]
+            },
+            { "type": "paragraph", "text": "Trik tanda ini **menyaring**, tidak menjamin: opsi yang lolos tetap diuji dengan angka. Kalau tidak ada yang cocok, uji opsi yang tadi dilewati." },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Hati-hati",
+              "content": [
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Bilangan negatif", "text": "tanda negatif ikut dibawa: −4 : −4 menjadi −1 : −1, bukan 1 : 1. Makin besar angkanya, makin kecil nilainya: −3 < −1. Trik koefisien berlaku untuk perbandingan positif; untuk negatif, masukkan angkanya langsung." },
+                    { "label": "Tidak dapat ditentukan", "text": "hanya bila salah satu kuantitas punya lebih dari satu nilai, misalnya x² = 9 (x = 3 atau −3). Kalau semua nilai diketahui, hubungannya pasti dapat ditentukan." },
+                    { "label": "Sama besar", "text": "opsi bertanda > atau < salah bila kedua sisi sama: 3 > 3 salah." }
+                  ]
+                }
+              ]
+            }
+          ],
+          "soal": []
+        },
+        {
+          "id": "persen-pecahan",
+          "judul": "Persen & Pecahan",
+          "subjudul": "Persen yang ditukar, angka yang mirip, dan pecahan yang bisa dicoret",
+          "referensi": [
+            { "judul": "Video kelas TIU: Perbandingan Kuantitatif (Al Faiz)", "url": "https://drive.google.com/file/d/1oxIdwCFVkbt-Genj212jcv1ojMqpu5WU/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            {
+              "type": "list",
+              "items": [
+                { "label": "Persen ditukar", "text": "a% dari b = b% dari a. Contoh di kelas: 19,95% dari 77 = 77% dari 19,95." },
+                { "label": "Angka mirip", "text": "baca digitnya: 5,17 dan 5,71 berbeda. Coret yang sama, bandingkan sisanya." },
+                { "label": "Persen ke pecahan", "text": "12,5% = {{1|8}}, 20% = {{1|5}}, 25% = {{1|4}}. Samakan bentuknya, lalu bandingkan." },
+                { "label": "Pecahan berulang", "text": "{{444|555}} = {{4|5}} dan {{888|999}} = {{8|9}}: bagi atas dan bawah dengan 111." },
+                { "label": "Kali silang", "text": "untuk membandingkan dua pecahan, kalikan pembilang dengan penyebut lawannya. Contoh {{2|5}} dan {{1|7}}: 2 × 7 = 14 lebih besar dari 1 × 5 = 5, jadi {{2|5}} lebih besar." }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tiu-pk-02",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Jika x = 5% dari 132 dan y = 10% dari 66, maka …" }
+              ],
+              "opsi": {
+                "A": "4x < 3y",
+                "B": "x > 2y",
+                "C": "3x > 2y",
+                "D": "2x = 5y",
+                "E": "3x = 2y"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** persennya dua kali lipat, bilangannya setengah: hasilnya sama, jadi x : y = 1 : 1." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Ubah", "text": "y = 10% dari 66 = 5% dari 132 = x" },
+                    { "label": "Uji", "text": "x : y = 1 : 1. Opsi C: 3(1) > 2(1), yaitu 3 > 2, benar. Opsi E: 3 = 2, salah" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 2 di video kelas, dibahas mulai menit 18.40." }
+              ]
+            },
+            {
+              "id": "tiu-pk-03",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Jika x adalah 27,8% dari 45 dan y adalah 45% dari 27,8, maka …" }
+              ],
+              "opsi": {
+                "A": "4x > 5y",
+                "B": "2x < y",
+                "C": "Hubungan x dan y tidak dapat ditentukan",
+                "D": "x − y = 0",
+                "E": "x + y = 0"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** **a% dari b = b% dari a**, keduanya {{a × b|100}}. Jadi x = y; cari opsi yang setara." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Bandingkan", "text": "x : y = {{27,8 × 45|100}} : {{45 × 27,8|100}} = 1 : 1" },
+                    { "label": "Uji", "text": "x − y = 1 − 1 = 0: opsi **D**. Opsi E: 1 + 1 = 2, bukan 0" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 3 di video kelas, dibahas mulai menit 23.53." }
+              ]
+            },
+            {
+              "id": "tiu-pk-04",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Diketahui:" },
+                {
+                  "type": "table",
+                  "columns": ["Kuantitas", "Nilai"],
+                  "rows": [
+                    ["a", "{{29|35}} × {{18|29}} × {{13|39}}"],
+                    ["b", "{{13|35}} × {{81|29}} × {{29|39}}"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Manakah hubungan yang benar antara kuantitas a dan b berdasarkan informasi yang diberikan?" }
+              ],
+              "opsi": {
+                "A": "13a = 81b",
+                "B": "a < b",
+                "C": "Hubungan a dan b tidak dapat ditentukan",
+                "D": "13a > 18b",
+                "E": "a > b"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** jangan dikalikan. Coret faktor yang sama di kedua sisi (beda ruas: bawah dengan bawah, atas dengan atas)." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Coret penyebut", "text": "penyebut a dan b sama-sama 35, 29, 39: coret semua" },
+                    { "label": "Coret pembilang", "text": "a = 29 × 18 × 13, b = 13 × 81 × 29; coret 29 dan 13" },
+                    { "label": "Hasil", "text": "a : b = 18 : 81 = 2 : 9, jadi **a < b**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 4 di video kelas, dibahas mulai menit 25.46." }
+              ]
+            },
+            {
+              "id": "tiu-pk-05",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Diketahui:" },
+                {
+                  "type": "table",
+                  "columns": ["Kuantitas", "Nilai"],
+                  "rows": [
+                    ["P", "0,573% dari 6,54"],
+                    ["Q", "6,54% dari 0,573"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Manakah hubungan yang benar antara kuantitas P dan Q berdasarkan informasi yang diberikan?" }
+              ],
+              "opsi": {
+                "A": "P > 2Q",
+                "B": "2P < Q",
+                "C": "Hubungan P dan Q tidak dapat ditentukan",
+                "D": "3P < 2Q",
+                "E": "3P > 2Q"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** angkanya ditukar, jadi P = Q. Untuk tanda >, cari koefisien kiri yang lebih besar." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Bandingkan", "text": "P : Q = 1 : 1" },
+                    { "label": "Uji", "text": "opsi E: 3(1) > 2(1), yaitu 3 > 2, benar. Opsi D: 3 < 2, salah" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 5 di video kelas, dibahas mulai menit 30.10." }
+              ]
+            },
+            {
+              "id": "tiu-pk-06",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Jika R bilangan yang menyatakan 0,671% dari 5,17 dan S bilangan yang menyatakan 5,71% dari 0,671, maka …" }
+              ],
+              "opsi": {
+                "A": "R = S",
+                "B": "R > S",
+                "C": "R < S",
+                "D": "3R = 2S",
+                "E": "2R = S + 0,5"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** cek digitnya: 5,17 dan 5,71 mirip tetapi tidak sama. Coret yang sama, bandingkan sisanya." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Tulis", "text": "R = {{0,671 × 5,17|100}}, S = {{5,71 × 0,671|100}}" },
+                    { "label": "Coret", "text": "0,671 dan 100 ada di kedua sisi: R : S = 5,17 : 5,71" },
+                    { "label": "Hasil", "text": "5,17 < 5,71, jadi **R < S**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 6 di video kelas, dibahas mulai menit 31.48." }
+              ]
+            },
+            {
+              "id": "tiu-pk-07",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Diketahui:" },
+                {
+                  "type": "table",
+                  "columns": ["Kuantitas", "Nilai"],
+                  "rows": [
+                    ["P", "{{444|555}}"],
+                    ["Q", "{{888|999}}"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Manakah hubungan yang benar antara kuantitas P dan Q berdasarkan informasi yang diberikan?" }
+              ],
+              "opsi": {
+                "A": "P > Q",
+                "B": "Q > P",
+                "C": "Hubungan P dan Q tidak dapat ditentukan",
+                "D": "P = 3Q",
+                "E": "P = Q"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** sederhanakan dulu (atas dan bawah dibagi 111), lalu bandingkan dengan kali silang." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Sederhanakan", "text": "P = {{4|5}}, Q = {{8|9}}" },
+                    { "label": "Kali silang", "text": "sisi P: 4 × 9 = 36; sisi Q: 8 × 5 = 40" },
+                    { "label": "Hasil", "text": "36 < 40, jadi P < Q, yaitu **Q > P**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 7 di video kelas, dibahas mulai menit 33.50." }
+              ]
+            },
+            {
+              "id": "tiu-pk-08",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Jika P bilangan yang menyatakan {{1|8}} dari 125 dan Q bilangan yang menyatakan 12% dari 125, maka …" }
+              ],
+              "opsi": {
+                "A": "P > Q",
+                "B": "P = Q",
+                "C": "P < Q",
+                "D": "P = 8Q",
+                "E": "P < {{1|8}}Q"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** 125 ada di kedua sisi: coret, lalu bandingkan {{1|8}} dengan {{12|100}} memakai kali silang." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Coret", "text": "P : Q = {{1|8}} : {{12|100}} = {{1|8}} : {{3|25}}" },
+                    { "label": "Kali silang", "text": "sisi P: 1 × 25 = 25; sisi Q: 8 × 3 = 24" },
+                    { "label": "Hasil", "text": "25 > 24, jadi **P > Q**. Cara lain: {{1|8}} = 12,5%, lebih dari 12%" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 8 di video kelas, dibahas mulai menit 38.32." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "operasi-campuran",
+          "judul": "Operasi Hitung Campuran",
+          "subjudul": "Urutan pengerjaan dan bilangan negatif, soal asli SKD 2024–2025",
+          "referensi": [
+            { "judul": "Video kelas TIU: Perbandingan Kuantitatif (Al Faiz)", "url": "https://drive.google.com/file/d/1oxIdwCFVkbt-Genj212jcv1ojMqpu5WU/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            {
+              "type": "list",
+              "ordered": true,
+              "items": ["Tanda kurung", "Pangkat", "Perkalian dan pembagian, dari kiri", "Penjumlahan dan pengurangan, dari kiri"]
+            },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Substitusi negatif", "text": "pasang nilainya di dalam kurung: 7 × 2 − P dengan P = −4 menjadi 14 − (−4) = 18." },
+                { "label": "Hasil negatif", "text": "bawa tandanya ke perbandingan, lalu uji opsi dengan garis bilangan: −22 < −21." }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tiu-pk-09",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Jika P = −4," },
+                {
+                  "type": "table",
+                  "columns": ["Kuantitas", "Nilai"],
+                  "rows": [
+                    ["X", "P + 3 × 2 + 7"],
+                    ["Y", "7 × 2 − P + 9"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Manakah hubungan yang benar antara kuantitas X dan Y berdasarkan informasi yang diberikan?" }
+              ],
+              "opsi": {
+                "A": "3X > 2Y",
+                "B": "2X < 3Y",
+                "C": "2X = 3Y",
+                "D": "3X < Y",
+                "E": "3X > 4Y"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** pasang nilai negatif di dalam kurung, kerjakan perkalian dulu." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "X", "text": "−4 + 6 + 7 = 9" },
+                    { "label": "Y", "text": "14 − (−4) + 9 = 14 + 4 + 9 = 27" },
+                    { "label": "Uji", "text": "X : Y = 1 : 3. Opsi B: 2 < 9, benar. Opsi D: 3 < 3, salah karena sama" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 9 di video kelas, dibahas mulai menit 42.18." }
+              ]
+            },
+            {
+              "id": "tiu-pk-10",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Diketahui nilai P = 9," },
+                {
+                  "type": "table",
+                  "columns": ["Kuantitas", "Nilai"],
+                  "rows": [
+                    ["A", "10 + P − 3 × 4"],
+                    ["B", "5 × 3 − 2 − P"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Manakah hubungan yang benar antara kuantitas A dan B berdasarkan informasi yang diberikan?" }
+              ],
+              "opsi": {
+                "A": "A = B",
+                "B": "A = 2B",
+                "C": "Hubungan A dan B tidak dapat ditentukan",
+                "D": "2A > B",
+                "E": "2A < B"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kali dulu, baru tambah dan kurang dari kiri ke kanan." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "10 + 9 − 12 = 7" },
+                    { "label": "B", "text": "15 − 2 − 9 = 4" },
+                    { "label": "Uji", "text": "opsi D: 2(7) > 4, yaitu 14 > 4, benar. Opsi B: 7 = 8, salah" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 10 di video kelas, dibahas mulai menit 45.05." }
+              ]
+            },
+            {
+              "id": "tiu-pk-11",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Diketahui:" },
+                {
+                  "type": "table",
+                  "columns": ["Kuantitas", "Nilai"],
+                  "rows": [
+                    ["A", "5 + 27 − 21"],
+                    ["B", "−6 − 7 + 38"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Manakah hubungan yang benar antara kuantitas A dan B berdasarkan informasi yang diberikan?" }
+              ],
+              "opsi": {
+                "A": "2A > 3B",
+                "B": "4A < 5B",
+                "C": "3A > 3B",
+                "D": "4A > 2B",
+                "E": "3A > 4B"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** A lebih kecil dari B. Opsi > dengan koefisien kiri tidak lebih besar (A, C, E) langsung gugur; sisanya dihitung." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "5 + 27 − 21 = 11" },
+                    { "label": "B", "text": "−13 + 38 = 25" },
+                    { "label": "Uji", "text": "opsi B: 4(11) < 5(25), yaitu 44 < 125, benar. Opsi D: 44 > 50, salah" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 11 di video kelas, dibahas mulai menit 46.44." }
+              ]
+            },
+            {
+              "id": "tiu-pk-12",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Diketahui:" },
+                {
+                  "type": "table",
+                  "columns": ["Kuantitas", "Nilai"],
+                  "rows": [
+                    ["A", "4 − 7 + 9"],
+                    ["B", "−3 − 6 + 18"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Manakah hubungan yang benar antara kuantitas A dan B berdasarkan informasi yang diberikan?" }
+              ],
+              "opsi": {
+                "A": "3A > 2B",
+                "B": "2A < 3B",
+                "C": "2A > 3B",
+                "D": "A > 2B",
+                "E": "A > 4B"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** hitung, sederhanakan perbandingan, lalu uji." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A dan B", "text": "A = 6, B = 9, jadi A : B = 2 : 3" },
+                    { "label": "Uji", "text": "opsi B: 2(2) < 3(3), yaitu 4 < 9, benar. Opsi A: 6 > 6, salah karena sama" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 12 di video kelas, dibahas mulai menit 53.37." }
+              ]
+            },
+            {
+              "id": "tiu-pk-13",
+              "sumber": { "jenis": "asli", "tahun": 2025 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Diketahui:" },
+                {
+                  "type": "table",
+                  "columns": ["Kuantitas", "Nilai"],
+                  "rows": [
+                    ["A", "20 − 24"],
+                    ["B", "24 − 28"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Tentukanlah hubungan antara A dan B yang benar." }
+              ],
+              "opsi": {
+                "A": "A < 3B",
+                "B": "A < 2B",
+                "C": "3A < B",
+                "D": "3A > B",
+                "E": "2A > B"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** hasilnya negatif: perbandingannya −1 : −1, **bukan** 1 : 1." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A dan B", "text": "A = −4, B = −4, jadi A : B = −1 : −1" },
+                    { "label": "Uji", "text": "opsi C: 3(−1) < −1, yaitu −3 < −1, benar. Opsi D: −3 > −1, salah" },
+                    { "label": "Jebakan", "text": "dengan 1 : 1, opsi D yang tampak benar" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 13 di video kelas, dibahas mulai menit 54.18." }
+              ]
+            },
+            {
+              "id": "tiu-pk-14",
+              "sumber": { "jenis": "asli", "tahun": 2025 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Diketahui:" },
+                {
+                  "type": "table",
+                  "columns": ["Kuantitas", "Nilai"],
+                  "rows": [
+                    ["A", "−2 + 7 − 1 × 12"],
+                    ["B", "−5 × 6 + 9 − 1"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Tentukanlah hubungan antara A dan B yang benar." }
+              ],
+              "opsi": {
+                "A": "2A < 5B",
+                "B": "A < 4B",
+                "C": "B < 3A",
+                "D": "A + B > 0",
+                "E": "2A = B"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kali dulu; kedua hasil negatif, jadi tandanya ikut dibawa saat menguji." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "−2 + 7 − 12 = −7" },
+                    { "label": "B", "text": "−30 + 9 − 1 = −22" },
+                    { "label": "Uji", "text": "opsi C: −22 < 3(−7), yaitu −22 < −21, benar. Opsi B: −7 < −88, salah" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 14 di video kelas, dibahas mulai menit 57.20." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "aljabar",
+          "judul": "Aljabar & Kuadrat",
+          "subjudul": "Substitusi nilai x dan y, dan jebakan bentuk kuadrat",
+          "referensi": [
+            { "judul": "Video kelas TIU: Perbandingan Kuantitatif (Al Faiz)", "url": "https://drive.google.com/file/d/1oxIdwCFVkbt-Genj212jcv1ojMqpu5WU/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            {
+              "type": "list",
+              "items": [
+                { "label": "Substitusi", "text": "ganti x dan y dengan nilainya, lalu hitung sesuai urutan operasi." },
+                { "label": "Pecahan", "text": "kalikan dulu: {{1|2}}y dengan y = 6 menjadi 3." },
+                { "label": "Pembagian", "text": "tulis sebagai pecahan dan coret sebelum memasukkan angka." },
+                { "label": "Positif lawan negatif", "text": "bila A positif dan B negatif, A pasti lebih besar; opsi seperti A > 2B langsung benar." },
+                { "label": "Kuadrat", "text": "x² = 9 berarti x = 3 **atau** −3. Dua nilai yang memberi hubungan berbeda = tidak dapat ditentukan." }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tiu-pk-15",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Diketahui nilai x = 5 dan y = 6," },
+                {
+                  "type": "table",
+                  "columns": ["Kuantitas", "Nilai"],
+                  "rows": [
+                    ["A", "2x − {{1|2}}y"],
+                    ["B", "3x − {{1|3}}y"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Manakah hubungan yang benar antara kuantitas A dan B berdasarkan informasi yang diberikan?" }
+              ],
+              "opsi": {
+                "A": "A = B",
+                "B": "A = 2B",
+                "C": "Hubungan A dan B tidak dapat ditentukan",
+                "D": "3A > B",
+                "E": "2A < B"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** substitusi, lalu uji opsi dengan nilai A dan B." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "10 − 3 = 7" },
+                    { "label": "B", "text": "15 − 2 = 13" },
+                    { "label": "Uji", "text": "opsi D: 3(7) > 13, yaitu 21 > 13, benar. Opsi E: 14 < 13, salah" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 15 di video kelas, dibahas mulai menit 1.03.41." }
+              ]
+            },
+            {
+              "id": "tiu-pk-18",
+              "sumber": { "jenis": "asli", "tahun": 2025 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Jika x = 3 dan y = 2," },
+                {
+                  "type": "table",
+                  "columns": ["Kuantitas", "Nilai"],
+                  "rows": [
+                    ["A", "24x ÷ (−6y)"],
+                    ["B", "2x × 2y"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Tentukanlah hubungan antara A dan B yang benar." }
+              ],
+              "opsi": {
+                "A": "2A > 3B",
+                "B": "A = 2B",
+                "C": "A = B",
+                "D": "A > 2B",
+                "E": "5A < 3B"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** A negatif dan B positif, jadi A selalu lebih kecil, berapa pun koefisien positifnya. Cari opsi bertanda < dengan A di kiri." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "{{24x|−6y}} = {{−4x|y}} = {{−12|2}} = −6" },
+                    { "label": "B", "text": "6 × 4 = 24" },
+                    { "label": "Perbandingan", "text": "A : B = −6 : 24 = −1 : 4" },
+                    { "label": "Uji", "text": "opsi E: 5(−1) < 3(4), yaitu −5 < 12, benar. Opsi D: −1 > 8, salah" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 18 di video kelas, dibahas mulai menit 1.13.18." }
+              ]
+            },
+            {
+              "id": "tiu-pk-19",
+              "sumber": { "jenis": "model", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Diketahui:" },
+                {
+                  "type": "table",
+                  "columns": ["Kuantitas", "Nilai"],
+                  "rows": [
+                    ["x", "x² = 9"],
+                    ["y", "3"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Manakah hubungan yang benar antara kuantitas x dan y berdasarkan informasi yang diberikan?" }
+              ],
+              "opsi": {
+                "A": "2x > 3y",
+                "B": "x > y",
+                "C": "Hubungan x dan y tidak dapat ditentukan",
+                "D": "x < y",
+                "E": "2x < y"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** bentuk kuadrat punya dua nilai. Kalau hubungannya berubah tergantung nilai yang dipakai, jawabannya tidak dapat ditentukan." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "x", "text": "x² = 9, jadi x = 3 atau x = −3" },
+                    { "label": "Bandingkan", "text": "x = 3 memberi x = y; x = −3 memberi x < y" },
+                    { "label": "Hasil", "text": "hubungan berubah: **tidak dapat ditentukan**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 19 di video kelas, dibahas mulai menit 1.16.26. Pengajar menyusun soal ini dari ingatan peserta SKD 2024, jadi ditandai model soal." }
+              ]
+            },
+            {
+              "id": "tiu-pk-20",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Diketahui:" },
+                {
+                  "type": "table",
+                  "columns": ["Kuantitas", "Nilai"],
+                  "rows": [
+                    ["x", "x² − 4 = 0"],
+                    ["y", "2"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Manakah hubungan yang benar antara kuantitas x dan y berdasarkan informasi yang diberikan?" }
+              ],
+              "opsi": {
+                "A": "2x > 3y",
+                "B": "x > y",
+                "C": "Hubungan x dan y tidak dapat ditentukan",
+                "D": "x < y",
+                "E": "2x < y"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** pindahkan dulu ke bentuk x² = …, lalu ingat ada dua nilai." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "x", "text": "x² = 4, jadi x = 2 atau x = −2" },
+                    { "label": "Hasil", "text": "x = y atau x < y: **tidak dapat ditentukan**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 20 di video kelas, dibahas mulai menit 1.19.13." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kesetaraan-perkalian",
+          "judul": "Kesetaraan Perkalian",
+          "subjudul": "Operasi setara: cari perkalian yang hasilnya sama, model SKD 2026",
+          "referensi": [
+            { "judul": "Video kelas TIU: Perbandingan Kuantitatif (Al Faiz)", "url": "https://drive.google.com/file/d/1oxIdwCFVkbt-Genj212jcv1ojMqpu5WU/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            {
+              "type": "list",
+              "items": [
+                { "label": "Eliminasi", "text": "opsi yang memuat faktor yang sama dengan soal tetapi pasangannya berbeda pasti salah: 8 × 15 tidak sama dengan 15 × 10." },
+                { "label": "Sederhanakan", "text": "bagi soal dan semua opsi dengan bilangan yang sama, lalu hitung angka kecilnya." },
+                { "label": "Pecah", "text": "ubah faktor soal supaya muncul angka yang ada di opsi: 32 × 125 = 80 × 50." },
+                { "label": "Satuan", "text": "angka satuan hasil kiri dan kanan berbeda → pasti tidak sama. Pakai untuk membuang opsi." },
+                { "label": "Coret silang", "text": "pada pasangan a × b dan c × d, bagi satu faktor kiri dan satu faktor kanan dengan bilangan yang sama: 16 × 45 dan 24 × 30 menjadi 2 × 45 dan 3 × 30." }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tiu-pk-22",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Operasi perkalian yang hasilnya sama dengan 8 × 15 adalah …" }
+              ],
+              "opsi": {
+                "A": "4 × 25",
+                "B": "5 × 22",
+                "C": "6 × 25",
+                "D": "12 × 10",
+                "E": "15 × 10"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** eliminasi dulu, lalu sederhanakan soal dan semua opsi dengan pembagi yang sama." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Eliminasi", "text": "opsi E memuat 15 seperti soal, tetapi pasangannya 10, bukan 8: pasti tidak sama" },
+                    { "label": "Bagi 5", "text": "soal: 8 × 3 = 24. Opsi A: 4 × 5 = 20; B: 1 × 22 = 22; C: 6 × 5 = 30; D: 12 × 2 = **24**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 22 di video kelas, dibahas mulai menit 1.21.43." }
+              ]
+            },
+            {
+              "id": "tiu-pk-23",
+              "sumber": { "jenis": "asli", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Tentukan operasi perkalian yang memiliki hasil sama dengan 32 × 125 adalah …" }
+              ],
+              "opsi": {
+                "A": "20 × 190",
+                "B": "35 × 150",
+                "C": "50 × 220",
+                "D": "65 × 50",
+                "E": "80 × 50"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** pecah faktornya supaya muncul angka yang ada di opsi (di sini 50), lalu eliminasi." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Pecah", "text": "32 × 125 = (16 × 2) × (25 × 5) = (16 × 5) × (2 × 25) = 80 × 50" },
+                    { "label": "Eliminasi", "text": "opsi C dan D juga memuat 50, tetapi pasangannya 220 dan 65, bukan 80" },
+                    { "label": "Hasil", "text": "opsi E: **80 × 50**, sama persis" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 23 di video kelas, dibahas mulai menit 1.24.23." }
+              ]
+            },
+            {
+              "id": "tiu-pk-24",
+              "sumber": { "jenis": "asli", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebuah gudang logistik sedang mempertimbangkan beberapa cara pengemasan botol minuman. Setiap cara pengemasan ditentukan oleh jumlah kardus dan jumlah botol dalam setiap kardus. Pasangan pengemasan yang menghasilkan jumlah botol yang sama adalah …" }
+              ],
+              "opsi": {
+                "A": "14 × 36 sama dengan 18 × 30",
+                "B": "16 × 45 sama dengan 24 × 30",
+                "C": "21 × 32 sama dengan 16 × 40",
+                "D": "25 × 28 sama dengan 20 × 36",
+                "E": "18 × 35 sama dengan 15 × 44"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** cek angka satuan dulu: satuan berbeda pasti tidak sama. Lalu bagi satu faktor kiri dan satu faktor kanan dengan bilangan yang sama." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Buang cepat", "text": "A berakhir 4 dan 0, C berakhir 2 dan 0: tidak sama" },
+                    { "label": "Opsi B", "text": "16 dan 24 dibagi 8: 2 × 45 = 90 dan 3 × 30 = 90, **sama**" },
+                    { "label": "Cek sisa", "text": "D: 700 dan 720; E: 630 dan 660" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 24 di video kelas, dibahas mulai menit 1.32.01." }
+              ]
+            },
+            {
+              "id": "tiu-pk-25",
+              "sumber": { "jenis": "asli", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebuah tempat pembibitan tanaman sedang mempertimbangkan beberapa pola penanaman bibit. Setiap pola ditentukan oleh jumlah petak tanam dan jumlah bibit dalam setiap petak. Pasangan pola penanaman yang menghasilkan jumlah bibit yang sama adalah …" }
+              ],
+              "opsi": {
+                "A": "24 × 36 sama dengan 18 × 46",
+                "B": "25 × 38 sama dengan 20 × 46",
+                "C": "32 × 28 sama dengan 28 × 33",
+                "D": "27 × 34 sama dengan 30 × 32",
+                "E": "26 × 36 sama dengan 24 × 39"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** satuan berbeda langsung gugur; sisanya dicoret dengan faktor persekutuan sampai angkanya kecil." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Buang cepat", "text": "A (4 dan 8), C (6 dan 4), D (8 dan 0) satuannya berbeda" },
+                    { "label": "Opsi B", "text": "bagi 5 lalu bagi 2: 5 × 19 dan 4 × 23; satuannya 5 dan 2, tidak sama" },
+                    { "label": "Opsi E", "text": "26 dan 39 dibagi 13, 36 dan 24 dibagi 12: 2 × 3 dan 2 × 3, **sama**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 25 di video kelas, dibahas mulai menit 1.34.40." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kesetaraan-pembagian",
+          "judul": "Kesetaraan Pembagian",
+          "subjudul": "Operasi setara: cari pembagian yang hasilnya sama, model SKD 2026",
+          "referensi": [
+            { "judul": "Video kelas TIU: Perbandingan Kuantitatif (Al Faiz)", "url": "https://drive.google.com/file/d/1oxIdwCFVkbt-Genj212jcv1ojMqpu5WU/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            {
+              "type": "list",
+              "items": [
+                { "label": "Cek dengan kali", "text": "{{24|6}} = 4, maka opsi benar bila hasil × pembagi = yang dibagi: 4 × 7 = 28." },
+                { "label": "Coret nol", "text": "{{1.260|30}} = {{126|3}} = 42. Nol di belakang yang dibagi dan pembagi boleh dicoret bersama." },
+                { "label": "Pasangan", "text": "hitung satu sisi, kalikan hasilnya dengan pembagi sisi lain. Tidak cocok → buang." },
+                { "label": "Lihat satuan", "text": "saat mengalikan, cek angka satuannya dulu: 42 × 4 berakhir 8, sama dengan 168. Satuan beda → pasti salah." }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tiu-pk-26",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Operasi pembagian yang hasilnya sama dengan 24 ÷ 6 adalah …" }
+              ],
+              "opsi": {
+                "A": "18 ÷ 3",
+                "B": "20 ÷ 4",
+                "C": "28 ÷ 7",
+                "D": "30 ÷ 5",
+                "E": "32 ÷ 4"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** cek dengan perkalian: hasil × pembagi harus sama dengan bilangan yang dibagi." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Patokan", "text": "{{24|6}} = 4" },
+                    { "label": "Cek", "text": "4 × 3 = 12 (bukan 18), 4 × 4 = 16 (bukan 20), 4 × 7 = **28**: jawabannya C" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 26 di video kelas, dibahas mulai menit 1.40.02." }
+              ]
+            },
+            {
+              "id": "tiu-pk-27",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Operasi pembagian yang hasilnya sama dengan 120 ÷ 8 adalah …" }
+              ],
+              "opsi": {
+                "A": "100 ÷ 10",
+                "B": "120 ÷ 10",
+                "C": "140 ÷ 10",
+                "D": "160 ÷ 8",
+                "E": "180 ÷ 12"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** sederhanakan soal dan opsi dulu, lalu cek: hasil × pembagi harus sama dengan yang dibagi." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Patokan", "text": "{{120|8}} = {{30|2}} = 15" },
+                    { "label": "Coret nol", "text": "A = {{10|1}}, B = {{12|1}}, C = {{14|1}}: bukan 15; D = 20" },
+                    { "label": "Cek E", "text": "{{180|12}} = {{30|2}}; 15 × 2 = 30, **sama**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 27 di video kelas, dibahas mulai menit 1.42.30." }
+              ]
+            },
+            {
+              "id": "tiu-pk-28",
+              "sumber": { "jenis": "asli", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebuah perpustakaan menyusun buku ke dalam beberapa rak. Pasangan pembagian yang menghasilkan jumlah buku per rak yang sama adalah …" }
+              ],
+              "opsi": {
+                "A": "1.260 ÷ 30 sama dengan 1.680 ÷ 40",
+                "B": "1.125 ÷ 25 sama dengan 1.440 ÷ 30",
+                "C": "1.320 ÷ 33 sama dengan 1.500 ÷ 30",
+                "D": "1.400 ÷ 35 sama dengan 1.680 ÷ 40",
+                "E": "1.560 ÷ 39 sama dengan 1.800 ÷ 36"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** buang nol dulu, hitung sisi kiri, lalu kalikan dengan pembagi kanan. Cukup cek angka satuannya dulu." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Opsi A", "text": "{{1.260|30}} = {{126|3}} = 42. Kanan: {{1.680|40}} = {{168|4}}; 42 × 4 berakhir 8 seperti 168, dan 42 × 4 = 168, **sama**" },
+                    { "label": "Cek sisa", "text": "B: 45 dan 48; C: 40 dan 50; D: 40 dan 42; E: 40 dan 50" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 28 di video kelas, dibahas mulai menit 1.44.54." }
+              ]
+            },
+            {
+              "id": "tiu-pk-29",
+              "sumber": { "jenis": "asli", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebuah gudang mengemas barang ke dalam sejumlah kotak secara merata. Pasangan pembagian yang menghasilkan jumlah barang per kotak yang sama adalah …" }
+              ],
+              "opsi": {
+                "A": "840 ÷ 21 sama dengan 960 ÷ 25",
+                "B": "1.080 ÷ 27 sama dengan 1.260 ÷ 30",
+                "C": "1.120 ÷ 28 sama dengan 1.350 ÷ 30",
+                "D": "1.170 ÷ 30 sama dengan 1.365 ÷ 35",
+                "E": "1.280 ÷ 32 sama dengan 1.440 ÷ 40"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** hitung sisi kiri, lalu kalikan hasilnya dengan pembagi sisi kanan. Kalau hasilnya bukan bilangan yang dibagi di kanan, buang." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Opsi A", "text": "{{840|21}} = 40; 40 × 25 = 1.000, bukan 960" },
+                    { "label": "Opsi B dan C", "text": "kiri 40; 40 × 30 = 1.200, bukan 1.260 atau 1.350" },
+                    { "label": "Opsi D", "text": "{{117|3}} = 39; 39 × 35 = 1.365, **sama**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 29 di video kelas, dibahas mulai menit 1.48.56." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "amazing-tiu",
+          "judul": "Amazing TIU",
+          "subjudul": "Lembar tugas: 20 soal campuran, sebagian soal asli SKD 2023–2026",
+          "referensi": [
+            { "judul": "Video kelas TIU: Perbandingan Kuantitatif (Al Faiz)", "url": "https://drive.google.com/file/d/1oxIdwCFVkbt-Genj212jcv1ojMqpu5WU/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Untuk tiap soal: **sederhanakan ke A : B, coret, lalu uji opsi**. Satuan yang berbeda disamakan dulu (1 ton = 1.000 kg, 1 kwintal = 100 kg)." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-pk-amazing-01",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Jika R bilangan yang menyatakan 0,21% dari 2,25 dan S bilangan yang menyatakan 2,52% dari 0,21, maka …" }
+              ],
+              "opsi": {
+                "A": "R = S",
+                "B": "R > S",
+                "C": "R < S",
+                "D": "2R = 3S",
+                "E": "R = 2S"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** 0,21 ada di kedua sisi: coret, lalu bandingkan sisanya. Awas angka mirip 2,25 dan 2,52." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Coret", "text": "R : S = {{0,21 × 2,25|100}} : {{2,52 × 0,21|100}} = 2,25 : 2,52" },
+                    { "label": "Hasil", "text": "**R < S**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 1 di lembar tugas *Amazing Perbandingan Kuantitatif* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-pk-amazing-02",
+              "sumber": { "jenis": "asli", "tahun": 2023 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Diketahui nilai x = {{3|4}} dan y = 5," },
+                {
+                  "type": "table",
+                  "columns": ["Kuantitas", "Nilai"],
+                  "rows": [
+                    ["A", "4x − {{1|5}}y"],
+                    ["B", "{{1|3}}x + y"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Manakah hubungan yang benar antara kuantitas A dan B berdasarkan informasi yang diberikan?" }
+              ],
+              "opsi": {
+                "A": "2A < 5B",
+                "B": "2A > 5B",
+                "C": "Hubungan A dan B tidak dapat ditentukan",
+                "D": "A > {{1|2}}B",
+                "E": "3A > 2B"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** hitung, lalu kalikan kedua sisi dengan penyebut supaya perbandingannya bulat." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "3 − 1 = 2" },
+                    { "label": "B", "text": "{{1|4}} + 5 = {{21|4}}" },
+                    { "label": "Kali 4", "text": "A : B = 8 : 21" },
+                    { "label": "Uji", "text": "opsi A: 2(8) < 5(21), yaitu 16 < 105, benar. Opsi D: 8 > 10,5, salah" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 2 di lembar tugas *Amazing Perbandingan Kuantitatif* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-pk-amazing-03",
+              "sumber": { "jenis": "asli", "tahun": 2025 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Diketahui:" },
+                {
+                  "type": "table",
+                  "columns": ["Kuantitas", "Nilai"],
+                  "rows": [
+                    ["A", "Jarak yang ditempuh Rina berkendara selama 90 menit dengan kecepatan 70 km/jam."],
+                    ["B", "Jarak yang ditempuh jika Rani berkendara dengan kecepatan 140 km/jam selama waktu yang sama dengan Rina."]
+                  ]
+                },
+                { "type": "paragraph", "text": "Tentukanlah hubungan antara A dan B yang benar." }
+              ],
+              "opsi": {
+                "A": "A > B",
+                "B": "3A > 2B",
+                "C": "B = 2A",
+                "D": "A = 2B",
+                "E": "4A < B"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** waktunya sama, jadi jarak sebanding dengan kecepatan. Tidak perlu menghitung jaraknya." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Bandingkan", "text": "A : B = 70 : 140 = 1 : 2" },
+                    { "label": "Hasil", "text": "**B = 2A** (105 km dan 210 km)" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 3 di lembar tugas *Amazing Perbandingan Kuantitatif* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-pk-amazing-04",
+              "sumber": { "jenis": "asli", "tahun": 2025 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Biaya menginap di sebuah hotel adalah Rp700.000 per malam." },
+                {
+                  "type": "table",
+                  "columns": ["Kuantitas", "Nilai"],
+                  "rows": [
+                    ["A", "Biaya yang dikeluarkan Rifki jika ia menginap selama 3 malam di hotel tersebut."],
+                    ["B", "Rp2.000.000"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Tentukanlah hubungan antara A dan B yang benar." }
+              ],
+              "opsi": {
+                "A": "A = B",
+                "B": "A > B",
+                "C": "A < B",
+                "D": "2A = B",
+                "E": "B = 2A"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** cukup kalikan dan bandingkan langsung." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "3 × Rp700.000 = Rp2.100.000" },
+                    { "label": "Hasil", "text": "Rp2.100.000 > Rp2.000.000: **A > B**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 4 di lembar tugas *Amazing Perbandingan Kuantitatif* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-pk-amazing-05",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Diketahui nilai A sama dengan B." },
+                {
+                  "type": "table",
+                  "columns": ["Kuantitas", "Nilai"],
+                  "rows": [
+                    ["A", "4x − {{1|5}}y"],
+                    ["B", "{{1|3}}x + y"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Manakah hubungan yang benar antara kuantitas x dan y berdasarkan informasi yang diberikan?" }
+              ],
+              "opsi": {
+                "A": "55x > 18y",
+                "B": "55x > 36y",
+                "C": "Hubungan x dan y tidak dapat ditentukan",
+                "D": "55x = 18y",
+                "E": "55x = 36y"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** jadikan persamaan A = B, kumpulkan x di kiri dan y di kanan, lalu hilangkan pecahan." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Kumpulkan", "text": "4x − {{1|3}}x = y + {{1|5}}y, jadi {{11|3}}x = {{6|5}}y" },
+                    { "label": "Kali 15", "text": "**55x = 18y**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 5 di lembar tugas *Amazing Perbandingan Kuantitatif* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-pk-amazing-06",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Diketahui:" },
+                {
+                  "type": "table",
+                  "columns": ["Kuantitas", "Nilai"],
+                  "rows": [
+                    ["x", "−{{3|2}} + {{11|2}} + 8 × 4"],
+                    ["y", "−{{9|2}} + {{3|2}} + 3 × 8"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Manakah hubungan yang benar antara kuantitas x dan y berdasarkan informasi yang diberikan?" }
+              ],
+              "opsi": {
+                "A": "2x = y",
+                "B": "3x = 2y",
+                "C": "Hubungan x dan y tidak dapat ditentukan",
+                "D": "3x < 2y",
+                "E": "3x > 2y"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** gabungkan pecahan berpenyebut sama dulu, lalu kerjakan perkalian." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "x", "text": "{{8|2}} + 32 = 36" },
+                    { "label": "y", "text": "−{{6|2}} + 24 = 21" },
+                    { "label": "Sederhanakan", "text": "x : y = 12 : 7" },
+                    { "label": "Uji", "text": "opsi E: 36 > 14, benar. Opsi B: 36 = 14, salah" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 6 di lembar tugas *Amazing Perbandingan Kuantitatif* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-pk-amazing-07",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Diketahui:" },
+                {
+                  "type": "table",
+                  "columns": ["Kuantitas", "Nilai"],
+                  "rows": [
+                    ["A", "−2 − 5 + 3"],
+                    ["B", "−2 − 2 × 3"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Manakah hubungan yang benar antara kuantitas A dan B berdasarkan informasi yang diberikan?" }
+              ],
+              "opsi": {
+                "A": "2A > B",
+                "B": "2A < 3B",
+                "C": "2A > 3B",
+                "D": "A < B",
+                "E": "A < 2B"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** hasil negatif: tandanya ikut dibawa ke perbandingan." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "−4" },
+                    { "label": "B", "text": "−2 − 6 = −8" },
+                    { "label": "Perbandingan", "text": "A : B = −1 : −2" },
+                    { "label": "Uji", "text": "opsi C: 2(−1) > 3(−2), yaitu −2 > −6, benar. Opsi A: −2 > −2, salah karena sama" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 7 di lembar tugas *Amazing Perbandingan Kuantitatif* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-pk-amazing-08",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Jika x = {{5|7}} dan y = 5," },
+                {
+                  "type": "table",
+                  "columns": ["Kuantitas", "Nilai"],
+                  "rows": [
+                    ["K", "7x + 4y"],
+                    ["L", "49x − 3y"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Manakah hubungan yang benar antara kuantitas K dan L berdasarkan informasi yang diberikan?" }
+              ],
+              "opsi": {
+                "A": "4K > 5L",
+                "B": "4K < 5L",
+                "C": "5K < 4L",
+                "D": "5K > 6L",
+                "E": "6K > 8L"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** 7x dan 49x langsung bulat karena x = {{5|7}}." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "K", "text": "5 + 20 = 25" },
+                    { "label": "L", "text": "35 − 15 = 20" },
+                    { "label": "Perbandingan", "text": "K : L = 5 : 4" },
+                    { "label": "Uji", "text": "opsi D: 5(5) > 6(4), yaitu 25 > 24, benar. Opsi A: 20 > 20, salah" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 8 di lembar tugas *Amazing Perbandingan Kuantitatif* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-pk-amazing-09",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Diketahui nilai x = 10 dan y = 8," },
+                {
+                  "type": "table",
+                  "columns": ["Kuantitas", "Nilai"],
+                  "rows": [
+                    ["A", "{{2|5}}x − y"],
+                    ["B", "x + {{3|4}}y"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Manakah hubungan yang benar antara kuantitas A dan B berdasarkan informasi yang diberikan?" }
+              ],
+              "opsi": {
+                "A": "4A = B",
+                "B": "A = 4B",
+                "C": "Hubungan A dan B tidak dapat ditentukan",
+                "D": "A > B",
+                "E": "A < B"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** negatif selalu lebih kecil dari positif." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "4 − 8 = −4" },
+                    { "label": "B", "text": "10 + 6 = 16" },
+                    { "label": "Hasil", "text": "A negatif, B positif: **A < B**. Opsi A: −16 = 16, salah" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 9 di lembar tugas *Amazing Perbandingan Kuantitatif* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-pk-amazing-10",
+              "sumber": { "jenis": "asli", "tahun": 2023 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Diketahui nilai x = 4 dan y = {{4|5}}," },
+                {
+                  "type": "table",
+                  "columns": ["Kuantitas", "Nilai"],
+                  "rows": [
+                    ["A", "{{3|4}}x − 10y"],
+                    ["B", "{{6|3}}x − 5y"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Manakah hubungan yang benar antara kuantitas A dan B berdasarkan informasi yang diberikan?" }
+              ],
+              "opsi": {
+                "A": "3A = B",
+                "B": "A = 2B",
+                "C": "Hubungan A dan B tidak dapat ditentukan",
+                "D": "5A > 3B",
+                "E": "5A < 3B"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** substitusi, lalu uji; A negatif dan B positif." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "3 − 8 = −5" },
+                    { "label": "B", "text": "8 − 4 = 4" },
+                    { "label": "Uji", "text": "opsi E: 5(−5) < 3(4), yaitu −25 < 12, benar. Opsi D salah" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 10 di lembar tugas *Amazing Perbandingan Kuantitatif* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-pk-amazing-11",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Diketahui:" },
+                {
+                  "type": "table",
+                  "columns": ["Kuantitas", "Nilai"],
+                  "rows": [
+                    ["A", "Faiz memiliki beras 2,5 ton dan disumbangkan 5 kwintal. Jumlah beras yang dimiliki Faiz sekarang adalah …"],
+                    ["B", "1.000 kg"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Manakah hubungan yang benar antara kuantitas A dan B berdasarkan informasi yang diberikan?" }
+              ],
+              "opsi": {
+                "A": "3A < 2B",
+                "B": "3A > 2B",
+                "C": "2A = 3B",
+                "D": "3A = 2B",
+                "E": "3A < B"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** samakan satuan dulu: 1 ton = 1.000 kg, 1 kwintal = 100 kg." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "2.500 kg − 500 kg = 2.000 kg" },
+                    { "label": "Perbandingan", "text": "A : B = 2.000 : 1.000 = 2 : 1" },
+                    { "label": "Uji", "text": "opsi B: 3(2) > 2(1), yaitu 6 > 2, benar" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 11 di lembar tugas *Amazing Perbandingan Kuantitatif* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-pk-amazing-12",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Diketahui:" },
+                {
+                  "type": "table",
+                  "columns": ["Kuantitas", "Nilai"],
+                  "rows": [
+                    ["A", "Faiz memiliki beras 1,5 ton dan kemudian ia membeli beras sebanyak 5 kwintal. Jumlah beras yang dimiliki Faiz sekarang adalah …"],
+                    ["B", "20 kwintal"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Manakah hubungan yang benar antara kuantitas A dan B berdasarkan informasi yang diberikan?" }
+              ],
+              "opsi": {
+                "A": "2A < B",
+                "B": "2A > B",
+                "C": "2A = 3B",
+                "D": "A = 2B",
+                "E": "4A < 3B"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** samakan satuan; hasilnya 1 : 1, jadi cari koefisien kiri yang lebih besar untuk tanda >." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "1.500 kg + 500 kg = 2.000 kg" },
+                    { "label": "B", "text": "20 kwintal = 2.000 kg" },
+                    { "label": "Perbandingan", "text": "A : B = 1 : 1" },
+                    { "label": "Uji", "text": "opsi B: 2 > 1, benar. Opsi E: 4 < 3, salah" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 12 di lembar tugas *Amazing Perbandingan Kuantitatif* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-pk-amazing-13",
+              "sumber": { "jenis": "asli", "tahun": 2025 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Diketahui:" },
+                {
+                  "type": "table",
+                  "columns": ["Kuantitas", "Nilai"],
+                  "rows": [
+                    ["A", "Pak Anton mempunyai beras 3{{1|2}} kwintal, kemudian didonasikan 200 kg untuk panti asuhan."],
+                    ["B", "50 kg"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Manakah hubungan yang benar antara A dan B?" }
+              ],
+              "opsi": {
+                "A": "{{1|2}}A > 2B",
+                "B": "3A < 4B",
+                "C": "Hubungan A dan B tidak dapat ditentukan",
+                "D": "3A = 2B",
+                "E": "4A > 3B"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** ubah kwintal ke kg, kurangi, lalu sederhanakan." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "350 kg − 200 kg = 150 kg" },
+                    { "label": "Perbandingan", "text": "A : B = 150 : 50 = 3 : 1" },
+                    { "label": "Uji", "text": "opsi E: 4(3) > 3(1), yaitu 12 > 3, benar. Opsi A: 1,5 > 2, salah" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 13 di lembar tugas *Amazing Perbandingan Kuantitatif* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-pk-amazing-14",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Jika x = {{1|4}} dan y = 5," },
+                {
+                  "type": "table",
+                  "columns": ["Kuantitas", "Nilai"],
+                  "rows": [
+                    ["X", "2y + 4x"],
+                    ["Y", "3y − 2x"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Manakah hubungan yang benar antara kuantitas X dan Y berdasarkan informasi yang diberikan?" }
+              ],
+              "opsi": {
+                "A": "2X > 3Y",
+                "B": "5X < 3Y",
+                "C": "2X = 3Y",
+                "D": "5X < 2Y",
+                "E": "3X > 2Y"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kalikan 2 supaya pecahan hilang, lalu uji." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "X", "text": "10 + 1 = 11" },
+                    { "label": "Y", "text": "15 − {{1|2}} = {{29|2}}" },
+                    { "label": "Kali 2", "text": "X : Y = 22 : 29" },
+                    { "label": "Uji", "text": "opsi E: 3(22) > 2(29), yaitu 66 > 58, benar. Opsi A: 44 > 87, salah" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 14 di lembar tugas *Amazing Perbandingan Kuantitatif* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-pk-amazing-15",
+              "sumber": { "jenis": "asli", "tahun": 2025 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Diketahui x = 2 dan y = {{3|7}}," },
+                {
+                  "type": "table",
+                  "columns": ["Kuantitas", "Nilai"],
+                  "rows": [
+                    ["P", "2x + 4y"],
+                    ["Q", "3x − 4y"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Tentukanlah hubungan antara P dan Q yang benar." }
+              ],
+              "opsi": {
+                "A": "3P < 2Q",
+                "B": "2P < 4Q",
+                "C": "Q > 3P",
+                "D": "P > 2Q",
+                "E": "3P > 4Q"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** penyebut 7 sama di kedua sisi: coret." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "P", "text": "4 + {{12|7}} = {{40|7}}" },
+                    { "label": "Q", "text": "6 − {{12|7}} = {{30|7}}" },
+                    { "label": "Coret", "text": "P : Q = 40 : 30 = 4 : 3" },
+                    { "label": "Uji", "text": "opsi B: 2(4) < 4(3), yaitu 8 < 12, benar. Opsi E: 12 > 12, salah karena sama" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 15 di lembar tugas *Amazing Perbandingan Kuantitatif* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-pk-amazing-16",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebuah toko mengemas pensil ke dalam beberapa kotak. Setiap kotak dalam satu cara pengemasan memiliki jumlah isi yang sama. Pasangan pengemasan yang menghasilkan jumlah pensil keseluruhan yang sama adalah …" }
+              ],
+              "opsi": {
+                "A": "12 kotak berisi masing-masing 15 pensil dan 18 kotak berisi masing-masing 10 pensil",
+                "B": "14 kotak berisi masing-masing 10 pensil dan 10 kotak berisi masing-masing 15 pensil",
+                "C": "16 kotak berisi masing-masing 10 pensil dan 12 kotak berisi masing-masing 15 pensil",
+                "D": "15 kotak berisi masing-masing 12 pensil dan 20 kotak berisi masing-masing 10 pensil",
+                "E": "18 kotak berisi masing-masing 10 pensil dan 15 kotak berisi masing-masing 14 pensil"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** jumlah pensil = kotak × isi. Hitung kedua sisi tiap opsi." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Opsi A", "text": "12 × 15 = 180 dan 18 × 10 = 180, **sama**" },
+                    { "label": "Cek sisa", "text": "B: 140 dan 150; C: 160 dan 180; D: 180 dan 200; E: 180 dan 210" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 16 di lembar tugas *Amazing Perbandingan Kuantitatif* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-pk-amazing-17",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebuah perpustakaan membagikan buku secara merata ke beberapa rak. Pasangan pembagian yang menghasilkan jumlah buku per rak yang sama adalah …" }
+              ],
+              "opsi": {
+                "A": "120 buku ke 6 rak dan 180 buku ke 12 rak",
+                "B": "150 buku ke 10 rak dan 180 buku ke 12 rak",
+                "C": "160 buku ke 8 rak dan 180 buku ke 10 rak",
+                "D": "180 buku ke 9 rak dan 240 buku ke 10 rak",
+                "E": "200 buku ke 10 rak dan 180 buku ke 6 rak"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** buku per rak = buku dibagi rak; coret nol bila bisa." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Opsi A", "text": "20 dan 15" },
+                    { "label": "Opsi B", "text": "{{15|1}} = 15 dan {{180|12}} = 15, **sama**" },
+                    { "label": "Cek sisa", "text": "C: 20 dan 18; D: 20 dan 24; E: 20 dan 30" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 17 di lembar tugas *Amazing Perbandingan Kuantitatif* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-pk-amazing-18",
+              "sumber": { "jenis": "asli", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebuah percetakan mengemas buku ke dalam beberapa kardus dengan jumlah buku yang sama setiap kardus. Pasangan pembagian yang menghasilkan jumlah buku per kardus yang sama adalah …" }
+              ],
+              "opsi": {
+                "A": "1.152 ÷ 24 sama dengan 1.620 ÷ 36",
+                "B": "1.365 ÷ 21 sama dengan 1.680 ÷ 28",
+                "C": "1.485 ÷ 27 sama dengan 1.920 ÷ 32",
+                "D": "1.728 ÷ 36 sama dengan 2.016 ÷ 42",
+                "E": "1.925 ÷ 35 sama dengan 2.160 ÷ 40"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** hitung sisi kiri, kalikan hasilnya dengan pembagi sisi kanan, lalu cocokkan." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Opsi A", "text": "{{1.152|24}} = 48; 48 × 36 = 1.728, bukan 1.620" },
+                    { "label": "Opsi B", "text": "{{1.365|21}} = 65; 65 × 28 = 1.820, bukan 1.680" },
+                    { "label": "Opsi C", "text": "{{1.485|27}} = 55; 55 × 32 = 1.760, bukan 1.920" },
+                    { "label": "Opsi D", "text": "{{1.728|36}} = 48; 48 × 42 = 2.016, **sama**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 18 di lembar tugas *Amazing Perbandingan Kuantitatif* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-pk-amazing-19",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebuah pabrik air mineral mendistribusikan botol secara merata ke beberapa toko sehingga setiap toko menerima jumlah botol yang sama. Pasangan pembagian yang menghasilkan jumlah botol per toko yang sama adalah …" }
+              ],
+              "opsi": {
+                "A": "1.274 ÷ 26 sama dengan 1.650 ÷ 33",
+                "B": "1.512 ÷ 24 sama dengan 1.984 ÷ 32",
+                "C": "1.316 ÷ 28 sama dengan 1.786 ÷ 38",
+                "D": "1.596 ÷ 42 sama dengan 1.989 ÷ 51",
+                "E": "2.067 ÷ 39 sama dengan 2.376 ÷ 44"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** hitung sisi kiri, kalikan dengan pembagi sisi kanan." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Opsi A", "text": "{{1.274|26}} = 49; 49 × 33 = 1.617, bukan 1.650" },
+                    { "label": "Opsi B", "text": "{{1.512|24}} = 63; 63 × 32 = 2.016, bukan 1.984" },
+                    { "label": "Opsi C", "text": "{{1.316|28}} = 47; 47 × 38 = 1.786, **sama**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 19 di lembar tugas *Amazing Perbandingan Kuantitatif* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-pk-amazing-20",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Seorang petani membagi hasil panen beras ke dalam beberapa karung dengan berat yang sama setiap karung. Pasangan pembagian yang menghasilkan berat beras per karung yang sama adalah …" }
+              ],
+              "opsi": {
+                "A": "1.656 ÷ 36 sama dengan 2.115 ÷ 45",
+                "B": "1.462 ÷ 34 sama dengan 1.848 ÷ 42",
+                "C": "1.938 ÷ 38 sama dengan 2.392 ÷ 46",
+                "D": "1.512 ÷ 27 sama dengan 2.088 ÷ 36",
+                "E": "1.785 ÷ 35 sama dengan 2.244 ÷ 44"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** hitung sisi kiri, kalikan dengan pembagi sisi kanan. Hasilnya sering hanya selisih 1, jadi hitung teliti." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Opsi A sampai D", "text": "kiri 46, 43, 51, 56; dikali pembagi kanan menjadi 2.070, 1.806, 2.346, 2.016: tidak ada yang cocok" },
+                    { "label": "Opsi E", "text": "{{1.785|35}} = 51; 51 × 44 = 2.244, **sama**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 20 di lembar tugas *Amazing Perbandingan Kuantitatif* (Al Faiz)." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "kecukupan-data",
       "judul": "Kecukupan Data",
       "deskripsi": "Menilai apakah informasi cukup untuk menjawab: arti opsi A–E, cara nakal tanpa menghitung, trik tiap model soal, dan 29 latihan soal (19 dari video kelas, termasuk soal perbandingan, dan 10 dari lembar Amazing TIU).",
