@@ -10,6 +10,7 @@ import { IsiSoal } from './Ujian.jsx';
 import { html } from '../lib/teks.js';
 import { kurangiGerak } from '../lib/penyimpanan.js';
 import { usePantau } from '../lib/pantau.js';
+import { teksSumber } from '../../shared/latihan.js';
 
 // Tombol di bawah opsi. Sebelum memilih tampil sekunder agar tidak mengundang mengintip; setelah
 // memilih menjadi tombol utama "Cek jawaban"; setelah dibuka "Sembunyikan". Kunci yang pernah
@@ -26,6 +27,14 @@ const TOMBOL_GESER = 'inline-flex min-h-[44px] items-center gap-1.5 rounded-full
 const KOSONG = { pilihan: '', terbuka: false, dilihat: false };
 
 const maksSkor = (skor) => Math.max(...Object.values(skor).map(Number));
+
+/** Penanda asal soal (teksSumber); soal asli berwarna emas agar mudah dibedakan dari model soal. */
+function LabelSumber({ s }) {
+  const teks = teksSumber(s);
+  if (!teks) return null;
+  const warna = s.jenis === 'asli' ? 'bg-emas-100 text-emas-800 ring-emas-200' : 'bg-slate-100 text-slate-700 ring-slate-200';
+  return <span className={`inline-flex items-center rounded-full px-2.5 py-1 font-display text-xs font-bold ring-1 ring-inset ${warna}`}>{teks}</span>;
+}
 
 /** Keadaan satu soal, dipakai untuk warna tombol nomor di navigasi. */
 function statusSoal(q, j) {
@@ -71,7 +80,10 @@ function KartuSoal({ q, nomor, j, tersembunyi, judul, terkunci, onPilih, onBuka 
 
   return (
     <article className="soal teks-penuh scroll-mt-28 rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6" id={`soal-${id}`} hidden={tersembunyi}>
-      <h3 className="soal-judul mb-3 inline-flex items-center rounded-full bg-korpri-700 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white focus:outline-hidden" tabIndex={-1}>Soal {nomor}</h3>
+      <div className="mb-3 flex flex-wrap items-center gap-2">
+        <h3 className="soal-judul inline-flex items-center rounded-full bg-korpri-700 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white focus:outline-hidden" tabIndex={-1}>Soal {nomor}</h3>
+        <LabelSumber s={q.sumber} />
+      </div>
       <IsiSoal q={q} judul={judul} />
       <div className="mt-5 space-y-2.5" role="radiogroup" aria-label={`Pilihan jawaban soal ${nomor}`}>
         {Object.keys(q.opsi || {}).map((k) => {

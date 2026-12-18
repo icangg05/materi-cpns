@@ -3,6 +3,7 @@
 // dengan halaman: materi, referensi, lalu latihan soal beserta kunci dan pembahasannya.
 // Teks materi sudah memakai **tebal** dan *miring* gaya Markdown, jadi dipakai apa adanya. Gambar
 // tidak bisa ikut (hanya bisa dibuka setelah masuk), jadi ditulis sebagai keterangan [Gambar: …].
+import { teksSumber } from '../../shared/latihan.js';
 
 const teks = (s) => String(s ?? '').trim();
 
@@ -72,7 +73,8 @@ function bloks(daftar, geser = 0) {
 }
 
 function soal(q, nomor) {
-  const bagian = [`### Soal ${nomor}`];
+  const sumber = teksSumber(q.sumber);
+  const bagian = [`### Soal ${nomor}${sumber ? ` (${sumber})` : ''}`];
   bagian.push(Array.isArray(q.pertanyaan) ? bloks(q.pertanyaan, 2) : teks(q.pertanyaan));
   const opsi = Object.entries(q.opsi || {});
   if (opsi.length) bagian.push(opsi.map(([k, v]) => butirDaftar(teks(v), `- ${k}. `)).join('\n'));

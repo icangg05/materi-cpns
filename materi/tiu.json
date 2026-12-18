@@ -5,7 +5,7 @@
     {
       "id": "kecukupan-data",
       "judul": "Kecukupan Data",
-      "deskripsi": "Menilai apakah informasi cukup untuk menjawab: arti opsi A–E, cara nakal tanpa menghitung, trik tiap model soal, dan 25 latihan soal (15 dari video kelas, 10 dari lembar Amazing TIU).",
+      "deskripsi": "Menilai apakah informasi cukup untuk menjawab: arti opsi A–E, cara nakal tanpa menghitung, trik tiap model soal, dan 29 latihan soal (19 dari video kelas, termasuk soal perbandingan, dan 10 dari lembar Amazing TIU).",
       "topik": "perbandingan-kuantitatif",
       "subbab": [
         {
@@ -341,6 +341,7 @@
             },
             {
               "id": "tiu-kd-12",
+              "sumber": { "jenis": "model", "tahun": 2026 },
               "pertanyaan": [
                 { "type": "paragraph", "text": "Variabel x dan y merupakan bilangan real yang memenuhi persamaan 5x − y = 13. Berapakah nilai x + y?" },
                 { "type": "paragraph", "text": "Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut." },
@@ -364,11 +365,12 @@
                   ]
                 },
                 { "type": "paragraph", "text": "Dua-duanya menghasilkan x = 3 dan y = 2, tetapi di ujian tidak perlu dihitung." },
-                { "type": "paragraph", "text": "Soal nomor 12 di video referensi (model soal TIU SKD 2026), dibahas mulai menit 01.05.34." }
+                { "type": "paragraph", "text": "Soal nomor 12 di video referensi, dibahas mulai menit 01.05.34." }
               ]
             },
             {
               "id": "tiu-kd-13",
+              "sumber": { "jenis": "model", "tahun": 2026 },
               "pertanyaan": [
                 { "type": "paragraph", "text": "Berapakah nilai dari 3x − 2y?" },
                 { "type": "paragraph", "text": "Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut." },
@@ -391,11 +393,12 @@
                     { "label": "(2) saja", "text": "dikali atau dibagi berapa pun tidak jadi 3x − 2y → **tidak cukup**." }
                   ]
                 },
-                { "type": "paragraph", "text": "Soal nomor 13 di video referensi (model soal TIU SKD 2026), dibahas mulai menit 01.24.26." }
+                { "type": "paragraph", "text": "Soal nomor 13 di video referensi, dibahas mulai menit 01.24.26." }
               ]
             },
             {
               "id": "tiu-kd-14",
+              "sumber": { "jenis": "model", "tahun": 2026 },
               "pertanyaan": [
                 { "type": "paragraph", "text": "Diketahui tiga bilangan x, y, dan z. Berapakah nilai 2x − y + z?" },
                 { "type": "paragraph", "text": "Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut." },
@@ -419,7 +422,7 @@
                     { "label": "Digabung", "text": "(x − y) + (x + z) jadi 2x − y + z = 10 → **cukup**." }
                   ]
                 },
-                { "type": "paragraph", "text": "Soal nomor 14 di video referensi (model soal TIU SKD 2026), dibahas mulai menit 01.29.02." }
+                { "type": "paragraph", "text": "Soal nomor 14 di video referensi, dibahas mulai menit 01.29.02." }
               ]
             }
           ]
@@ -493,6 +496,7 @@
             },
             {
               "id": "tiu-kd-19",
+              "sumber": { "jenis": "model", "tahun": 2026 },
               "pertanyaan": [
                 { "type": "paragraph", "text": "Diketahui dua bilangan positif A dan B. Selisih kedua bilangan tersebut adalah 180. Apakah A > B?" },
                 { "type": "paragraph", "text": "Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut." },
@@ -515,7 +519,7 @@
                     { "label": "(2) saja", "text": "B < A sama artinya dengan A > B → **cukup**." }
                   ]
                 },
-                { "type": "paragraph", "text": "Soal nomor 19 di video referensi (model soal TIU SKD 2026), dibahas mulai menit 01.51.52." }
+                { "type": "paragraph", "text": "Soal nomor 19 di video referensi, dibahas mulai menit 01.51.52." }
               ]
             }
           ]
@@ -569,6 +573,7 @@
             },
             {
               "id": "tiu-kd-24",
+              "sumber": { "jenis": "model", "tahun": 2026 },
               "pertanyaan": [
                 { "type": "paragraph", "text": "Sebuah toko hanya menjual dua jenis paket alat tulis, yaitu Paket X dan Paket Y, dengan rincian sebagai berikut." },
                 {
@@ -601,11 +606,12 @@
                     { "label": "Digabung", "text": "295 dibagi menurut 3 : 2, jadi a dan b pasti ketemu → **cukup**." }
                   ]
                 },
-                { "type": "paragraph", "text": "Soal nomor 24 di video referensi (model soal TIU SKD 2026), dibahas mulai menit 02.12.27." }
+                { "type": "paragraph", "text": "Soal nomor 24 di video referensi, dibahas mulai menit 02.12.27." }
               ]
             },
             {
               "id": "tiu-kd-25",
+              "sumber": { "jenis": "model", "tahun": 2026 },
               "pertanyaan": [
                 { "type": "paragraph", "text": "Pada hari keberangkatan, sebuah layanan transportasi daerah menjual tiket kelas Eksekutif dan Bisnis. Rincian harga dan jumlah tiket terjual ditunjukkan pada tabel berikut." },
                 {
@@ -638,7 +644,178 @@
                     { "label": "Digabung", "text": "200 dibagi menurut 3 : 2, jadi a dan b pasti ketemu → **cukup**." }
                   ]
                 },
-                { "type": "paragraph", "text": "Soal nomor 25 di video referensi (model soal TIU SKD 2026), dibahas mulai menit 02.13.31." }
+                { "type": "paragraph", "text": "Soal nomor 25 di video referensi, dibahas mulai menit 02.13.31." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "soal-perbandingan",
+          "judul": "Soal Perbandingan",
+          "subjudul": "Harga berkelipatan dan dua tim kerja, dari kelas Perbandingan Senilai",
+          "referensi": [
+            { "judul": "Video kelas TIU: Perbandingan Part 2 (Al Faiz)", "url": "https://drive.google.com/file/d/1SjVpzgEGGxRZXkSvcr2po1uzlS826ut9/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Kecukupan data juga dibuat dari soal perbandingan (lihat bab Perbandingan Senilai & Tak Senilai). Langkahnya tetap sama; yang baru hanya rumusnya." },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Harga berkelipatan (soal 1–2)", "text": "hubungan yang **sudah ada di soal** (B = 2A) ikut dipakai saat menguji (1) saja. Kalau hubungan itu baru muncul di pernyataan, satu pernyataan biasanya belum cukup." },
+                { "label": "Dua tim kerja (soal 3–4)", "text": "pakai **H = T × W**. Waktu Tim II baru bisa dihitung kalau **jumlah pekerjanya** dan **hasilnya dibanding Tim I** sama-sama diketahui. Biasanya masing-masing ada di satu pernyataan, jadi jawabannya C." }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tiu-kd-p2-21",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebuah toko menyediakan dua jenis paket buku. Harga Paket B dua kali harga Paket A." },
+                {
+                  "type": "table",
+                  "columns": ["Jenis Paket", "Harga"],
+                  "rows": [
+                    ["Paket A", "Rp X"],
+                    ["Paket B", "Rp Y"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Berapakah jumlah harga satu Paket A dan satu Paket B?" },
+                { "type": "paragraph", "text": "Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut." },
+                { "type": "paragraph", "text": "**(1)** Harga Paket A adalah Rp20.000,00.\n**(2)** Harga Paket B lebih mahal daripada harga Paket A." }
+              ],
+              "opsi": {
+                "A": "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.",
+                "B": "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.",
+                "C": "Dua pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
+                "D": "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.",
+                "E": "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** hubungan di soal (Y = 2X) **selalu ikut dipakai** saat menguji tiap pernyataan." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "(1) saja", "text": "X = 20.000, maka Y = 40.000 dan jumlahnya ketemu → **cukup**." },
+                    { "label": "(2) saja", "text": "hanya “lebih mahal”, tanpa angka → **tidak cukup**." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 21 di video referensi, dibahas mulai menit 02.00.44." }
+              ]
+            },
+            {
+              "id": "tiu-kd-p2-22",
+              "sumber": { "jenis": "asli", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebuah perusahaan membagi anggaran kegiatan ke dalam dua kebutuhan utama, yaitu Pengembangan Karyawan dan Promosi Produk. Rincian anggarannya ditunjukkan pada tabel berikut." },
+                {
+                  "type": "table",
+                  "columns": ["Kegiatan", "Anggaran"],
+                  "rows": [
+                    ["Pengembangan Karyawan", "Rp X"],
+                    ["Promosi Produk", "Rp Y"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Berapakah total anggaran Pengembangan Karyawan dan Promosi Produk?" },
+                { "type": "paragraph", "text": "Pilihlah informasi yang dapat digunakan untuk menjawab pertanyaan tersebut!" },
+                { "type": "paragraph", "text": "**(1)** Anggaran Pengembangan Karyawan adalah Rp6.000.000,00.\n**(2)** Anggaran Promosi Produk 40% lebih besar daripada anggaran Pengembangan Karyawan." }
+              ],
+              "opsi": {
+                "A": "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.",
+                "B": "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.",
+                "C": "Dua pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
+                "D": "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.",
+                "E": "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** yang dicari X + Y. Berbeda dengan soal 1, soal ini tidak memberi hubungan X dan Y, jadi butuh dua keterangan." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "(1) saja", "text": "X ketemu, Y belum → **tidak cukup**." },
+                    { "label": "(2) saja", "text": "Y = 1,4X, tetapi X belum diketahui → **tidak cukup**." },
+                    { "label": "Digabung", "text": "Y = 1,4 × 6.000.000 = 8.400.000, totalnya ketemu → **cukup**." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 22 di video referensi, dibahas mulai menit 02.04.44." }
+              ]
+            },
+            {
+              "id": "tiu-kd-p2-23",
+              "sumber": { "jenis": "asli", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Dua tim ditugaskan menyelesaikan pekerjaan. Setiap tim memiliki target volume pekerjaan masing-masing. Waktu penyelesaian ditentukan oleh volume pekerjaan, jumlah operator, dan kecepatan kerja setiap operator. Kedua tim bekerja dengan jumlah jam kerja per hari yang sama." },
+                {
+                  "type": "table",
+                  "columns": ["Tim", "Jumlah Operator", "Waktu"],
+                  "rows": [
+                    ["Tim I", "7 orang", "15 hari"],
+                    ["Tim II", "x orang", "y hari"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Apakah Tim II dapat menyelesaikan pekerjaannya dalam waktu paling lama 12 hari?" },
+                { "type": "paragraph", "text": "Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut." },
+                { "type": "paragraph", "text": "**(1)** Kecepatan setiap operator pada kedua tim sama dan Tim II terdiri atas 11 orang.\n**(2)** Volume pekerjaan yang harus diselesaikan Tim II sama dengan volume pekerjaan Tim I." }
+              ],
+              "opsi": {
+                "A": "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.",
+                "B": "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.",
+                "C": "Dua pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
+                "D": "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.",
+                "E": "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** pakai H = T × W. Waktu Tim II butuh **jumlah operator** dan **volume kerjanya dibanding Tim I**." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "(1) saja", "text": "11 operator dengan kecepatan sama, tetapi volumenya belum diketahui → **tidak cukup**." },
+                    { "label": "(2) saja", "text": "volumenya sama, tetapi jumlah operatornya belum diketahui → **tidak cukup**." },
+                    { "label": "Digabung", "text": "7 × 15 = 105 operator-hari, dibagi 11 operator ≈ 9,5 hari, pasti ≤ 12 → **cukup**." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 23 di video referensi, dibahas mulai menit 02.10.59." }
+              ]
+            },
+            {
+              "id": "tiu-kd-p2-25",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Dua tim ditugaskan mengemas produk. Setiap pekerja pada kedua tim memiliki kecepatan kerja yang sama dengan jumlah jam kerja per hari yang sama." },
+                {
+                  "type": "table",
+                  "columns": ["Tim", "Jumlah Pekerja", "Waktu Penyelesaian"],
+                  "rows": [
+                    ["Tim I", "8 orang", "15 hari"],
+                    ["Tim II", "x orang", "y hari"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Apakah Tim II dapat menyelesaikan pengemasan seluruh produknya dalam waktu paling lama 12 hari?" },
+                { "type": "paragraph", "text": "Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut." },
+                { "type": "paragraph", "text": "**(1)** Tim II terdiri atas 12 orang pekerja.\n**(2)** Jumlah produk yang harus dikemas Tim II adalah 20% lebih banyak daripada jumlah produk yang dikemas Tim I." }
+              ],
+              "opsi": {
+                "A": "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.",
+                "B": "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.",
+                "C": "Dua pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
+                "D": "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.",
+                "E": "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** sama seperti soal 3: butuh jumlah pekerja **dan** banyak produk Tim II." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "(1) saja", "text": "banyak produk Tim II belum diketahui → **tidak cukup**." },
+                    { "label": "(2) saja", "text": "jumlah pekerja Tim II belum diketahui → **tidak cukup**." },
+                    { "label": "Digabung", "text": "8 × 15 = 120 orang-hari, Tim II 120% → 144 orang-hari, dibagi 12 orang = 12 hari. Paling lama 12 hari, jadi pasti “ya” → **cukup**." }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 25 di video referensi, dibahas mulai menit 02.20.33." }
               ]
             }
           ]
@@ -944,6 +1121,784 @@
                   ]
                 },
                 { "type": "paragraph", "text": "Soal nomor 10 di lembar tugas *Amazing Kecukupan Data Part 1* (Al Faiz)." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "perbandingan-senilai",
+      "judul": "Perbandingan Senilai & Tak Senilai",
+      "deskripsi": "Membedakan senilai dan tak senilai, rumus cepat atas × atas ÷ bawah, trik coret-coret, pekerja tambahan, Al Faiz PLiS, dan perbandingan gabungan, dengan 24 latihan soal dari video kelas yang ditandai soal asli SKD atau model soal.",
+      "topik": "soal-cerita",
+      "subbab": [
+        {
+          "id": "konsep-trik",
+          "judul": "Konsep & Trik Hitung",
+          "subjudul": "Membedakan senilai dan tak senilai, rumus cepat, coret-coret, dan desimal",
+          "referensi": [
+            { "judul": "Video kelas TIU: Perbandingan Part 1 (Al Faiz)", "url": "https://drive.google.com/file/d/1BkBPFiAWttnz0ViBxAXs_TlfFoyPR_6i/view?usp=sharing", "video": true },
+            { "judul": "Video kelas TIU: Perbandingan Part 2 (Al Faiz)", "url": "https://drive.google.com/file/d/1SjVpzgEGGxRZXkSvcr2po1uzlS826ut9/view?usp=sharing", "video": true },
+            { "judul": "Video bonus TIU: Soal Perbandingan (Al Faiz)", "url": "https://drive.google.com/file/d/1ZfuimIZRNTBo8cRG6y4uwaYHZmqnMh0p/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Soal perbandingan selalu memuat **dua keadaan** dari hal yang sama. Tulis keduanya bersusun, lalu lihat arah perubahannya." },
+            { "type": "image", "src": "materi/gambar/perbandingan/senilai-tak-senilai.svg", "width": 576, "height": 392, "alt": "Dua kotak. Senilai: 8 liter untuk 72 km, 45 liter untuk x km; panah kiri dan kanan sama-sama bertanda tambah, disusun 8 per 45 sama dengan 72 per x. Tak senilai: 8 orang 4 hari, x orang 2 hari; panah kiri tambah, panah kanan kurang, x sama dengan 8 kali 4 dibagi 2, yaitu 16 orang.", "caption": "Panah searah = senilai. Panah berlawanan = tak senilai." },
+            { "type": "heading", "level": 2, "text": "Senilai atau Tak Senilai?" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Senilai", "text": "kiri naik → kanan ikut naik. Contoh: jumlah barang dan harga, bensin dan jarak, luas dan cat." },
+                { "label": "Tak senilai (berbalik nilai)", "text": "kiri naik → kanan turun. Contoh: jumlah pekerja dan lama kerja, jumlah ternak dan lama pakan habis, kecepatan dan waktu tempuh." }
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Cara cepat mengenali",
+              "content": [
+                { "type": "paragraph", "text": "Tak senilai hampir selalu soal **tenaga–waktu** (orang, hewan, mesin vs hari) atau **kecepatan–waktu**. Selain dua itu, anggap senilai, lalu cek dengan akal: makin banyak, makin…?" }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Satu Rumus untuk Semua: H = T × W" },
+            { "type": "paragraph", "text": "**Hasil = Tenaga × Waktu.** Untuk perjalanan: jarak = kecepatan × waktu." },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Waktu tetap", "text": "hasil dan tenaga **senilai** (orang ditambah, barang jadi ikut bertambah)" },
+                { "label": "Hasil tetap", "text": "tenaga dan waktu **tak senilai** (orang ditambah, pekerjaan lebih cepat selesai)" }
+              ]
+            },
+            { "type": "paragraph", "text": "Hasil kerja bisa dihitung dalam **orang-hari**: 6 orang selama 8 hari = 6 × 8 = 48 orang-hari. Angka ini dipakai lagi di soal pekerja tambahan dan perbandingan gabungan." },
+            { "type": "heading", "level": 2, "text": "Rumus Cepat" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Senilai", "text": "susun **sejajar**, misalnya 8/45 = 72/x, coret dulu, baru kali silang." },
+                { "label": "Tak senilai", "text": "**? = atas × atas ÷ bawah** (rumus “a·a/b” pengajar). Dua angka di baris yang lengkap dikali, lalu dibagi angka yang sebaris dengan tanda tanya: x = 8 × 4 ÷ 2 = 16." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Trik Coret-Coret" },
+            { "type": "paragraph", "text": "Pengajar menyebutnya metode *serepet seruput*: **jangan kali silang selama angkanya masih bisa dicoret.** Angka kecil lebih cepat dan jarang salah." },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Dalam satu ruas", "text": "coret **atas dengan bawah**: 2/6 jadi 1/3." },
+                { "label": "Beda ruas", "text": "coret **atas dengan atas** atau **bawah dengan bawah**: 2/6 = 8.000/x jadi 1/6 = 4.000/x, maka x = 24.000." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Desimal Tanpa Pusing" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Perkalian", "text": "hitung tanpa koma, lalu **jumlahkan** banyak angka di belakang koma. 0,2 × 0,3: 2 × 3 = 6, koma 1 + 1 = 2 → **0,06**." },
+                { "label": "Pembagian", "text": "hitung tanpa koma, lalu **kurangkan** (yang dibagi dikurangi pembagi). 0,12 : 0,004: 12 : 4 = 3, koma 2 − 3 = −1 → tambah satu nol → **30**." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Jebakan yang Sering Keluar" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Minimal", "text": "jumlah ternak, kotak keramik, atau pekerja yang desimal **dibulatkan ke atas**: 3,1 itik → 4 itik." },
+                { "label": "Satuan", "text": "1 lusin = 12; menit ↔ jam; luas = panjang × lebar." },
+                { "label": "Tambahan vs total", "text": "kalau yang ditanya **tambahan** (hari, pekerja, kecepatan), kurangkan hasilnya dengan keadaan awal." },
+                { "label": "Data pengecoh", "text": "pakai pasangan yang sejenis, misalnya data truk dengan truk, bukan motor." }
+              ]
+            }
+          ],
+          "soal": []
+        },
+        {
+          "id": "soal-senilai",
+          "judul": "Soal Senilai",
+          "subjudul": "Harga, data pengecoh, desimal, luas, dan jumlah minimal",
+          "referensi": [
+            { "judul": "Video kelas TIU: Perbandingan Part 1 (Al Faiz)", "url": "https://drive.google.com/file/d/1BkBPFiAWttnz0ViBxAXs_TlfFoyPR_6i/view?usp=sharing", "video": true },
+            { "judul": "Video kelas TIU: Perbandingan Part 2 (Al Faiz)", "url": "https://drive.google.com/file/d/1SjVpzgEGGxRZXkSvcr2po1uzlS826ut9/view?usp=sharing", "video": true },
+            { "judul": "Video bonus TIU: Soal Perbandingan (Al Faiz)", "url": "https://drive.google.com/file/d/1ZfuimIZRNTBo8cRG6y4uwaYHZmqnMh0p/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            {
+              "type": "list",
+              "items": [
+                { "label": "Harga & jumlah (soal 1–2)", "text": "susun sejajar, coret, kali silang; ubah lusin ke buah dulu." },
+                { "label": "Data pengecoh (soal 3)", "text": "pilih pasangan data yang sejenis." },
+                { "label": "Desimal & luas (soal 4–5)", "text": "cari kelipatannya dulu; luas ditulis sebagai perkalian lalu dicoret." },
+                { "label": "Minimal (soal 6–7)", "text": "hasil desimal dibulatkan **ke atas**." },
+                { "label": "“Berbanding lurus” (soal 8)", "text": "soal sudah memberi tahu jenisnya; data yang sama di kedua keadaan tidak dipakai." }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tiu-pb-p1-08",
+              "sumber": { "jenis": "asli", "tahun": 2025 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Biaya sewa kosan selama 6 bulan adalah Rp4.500.000. Jika biaya sewa dihitung secara proporsional, berapakah biaya sewa untuk 4 bulan?" }
+              ],
+              "opsi": {
+                "A": "Rp2.500.000",
+                "B": "Rp3.000.000",
+                "C": "Rp3.200.000",
+                "D": "Rp3.500.000",
+                "E": "Rp3.800.000"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** bulan dan biaya **senilai**. Susun sejajar, coret dulu, baru kali silang." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Susun", "text": "6/4 = 4.500.000/x" },
+                    { "label": "Coret satu ruas", "text": "6 dan 4 dibagi 2 → 3/2 = 4.500.000/x" },
+                    { "label": "Coret beda ruas", "text": "3 dan 4.500.000 dibagi 3 → 1/2 = 1.500.000/x" },
+                    { "label": "Kali silang", "text": "x = 2 × 1.500.000 = **Rp3.000.000**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 8 di video Part 1, dibahas mulai menit 30.14." }
+              ]
+            },
+            {
+              "id": "tiu-pb-p1-11",
+              "sumber": { "jenis": "asli", "tahun": 2025 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Harga satu lusin buku adalah Rp18.000,00. Jika harga berlaku secara proporsional dan tanpa diskon, berapakah harga untuk membeli 7 buku?" }
+              ],
+              "opsi": {
+                "A": "Rp9.500,00",
+                "B": "Rp10.000,00",
+                "C": "Rp10.500,00",
+                "D": "Rp11.000,00",
+                "E": "Rp11.500,00"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** samakan satuan dulu: **1 lusin = 12 buku**." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Susun", "text": "12/7 = 18.000/x" },
+                    { "label": "Coret beda ruas", "text": "12 dan 18.000 dibagi 6 → 2/7 = 3.000/x" },
+                    { "label": "Kali silang", "text": "2x = 21.000, jadi x = **Rp10.500**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 11 di video Part 1, dibahas mulai menit 43.31." }
+              ]
+            },
+            {
+              "id": "tiu-pb-p1-04",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Pada sebuah SPBU, pengisian BBM sebanyak 12 liter memerlukan waktu 5 menit pada sepeda motor dan 9 menit pada truk. Berapa lama waktu yang dibutuhkan untuk mengisikan bahan bakar sebanyak 72 liter pada truk?" }
+              ],
+              "opsi": {
+                "A": "46",
+                "B": "50",
+                "C": "54",
+                "D": "62",
+                "E": "64"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** yang ditanya truk, jadi pakai data **truk** saja. Angka 5 menit milik motor hanya pengecoh." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Truk", "text": "12 liter → 9 menit, 72 liter → x menit (senilai)" },
+                    { "label": "Kelipatan", "text": "72 : 12 = 6 kali lipat, jadi x = 6 × 9 = **54 menit**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 4 di video Part 1, dibahas mulai menit 19.14." }
+              ]
+            },
+            {
+              "id": "tiu-pb-p1-09",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Jika sebuah toko menjual 0,86 kg jeruk dalam 7 hari dengan penjualan stabil setiap harinya, berapa kilogram jeruk yang akan terjual dalam 21 hari?" }
+              ],
+              "opsi": {
+                "A": "1,2 kg",
+                "B": "2,58 kg",
+                "C": "3,2 kg",
+                "D": "3,46 kg",
+                "E": "4,42 kg"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** jangan membagi 0,86 dengan 7. Lihat kelipatan harinya: 21 = 3 × 7." },
+                { "type": "paragraph", "text": "Jeruk yang terjual juga 3 kali lipat: 3 × 0,86 = **2,58 kg**." },
+                { "type": "paragraph", "text": "Soal nomor 9 di video Part 1, dibahas mulai menit 35.12." }
+              ]
+            },
+            {
+              "id": "tiu-pb-p1-12",
+              "sumber": { "jenis": "asli", "tahun": 2025 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebuah bidang berukuran 3 m × 6 m membutuhkan 1,5 liter cat. Jika bidang sejenis berukuran 4 m × 6 m, berapa liter cat yang dibutuhkan?" }
+              ],
+              "opsi": {
+                "A": "1,65 liter",
+                "B": "1,92 liter",
+                "C": "2 liter",
+                "D": "2,5 liter",
+                "E": "3,25 liter"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** yang senilai dengan cat adalah **luas**. Tulis luasnya sebagai perkalian, lalu coret angka yang sama." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Susun", "text": "(3 × 6)/(4 × 6) = 1,5/x" },
+                    { "label": "Coret", "text": "6 dengan 6, lalu 3 dengan 1,5 (dibagi 3) → 1/4 = 0,5/x" },
+                    { "label": "Hasil", "text": "x = 4 × 0,5 = **2 liter**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 12 di video Part 1, dibahas mulai menit 55.20." }
+              ]
+            },
+            {
+              "id": "tiu-pb-p1-14",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Jika seekor itik rata-rata bertelur sebanyak 15 butir per bulan, berapakah jumlah minimal itik yang harus dipelihara untuk mendapatkan 47 butir telur setiap bulannya?" }
+              ],
+              "opsi": {
+                "A": "2,5",
+                "B": "3",
+                "C": "3,1",
+                "D": "3,5",
+                "E": "4"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kata **minimal** berarti hasil desimal **dibulatkan ke atas**. Tidak ada 3,1 ekor itik." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Hitung", "text": "47 : 15 = 3,1…" },
+                    { "label": "Cek", "text": "3 itik baru 45 butir (kurang), 4 itik 60 butir (cukup) → **4 itik**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "**Jebakan:** di kelas, kebanyakan peserta memilih C (3,1), yaitu hasil hitungnya." },
+                { "type": "paragraph", "text": "Soal nomor 14 di video Part 1, dibahas mulai menit 01.00.10." }
+              ]
+            },
+            {
+              "id": "tiu-pb-p1-30",
+              "sumber": { "jenis": "asli", "tahun": 2025 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebuah bangunan berbentuk persegi dengan luas 144 m² menghabiskan 10 kotak keramik. Jika terdapat bangunan lain dengan panjang 40 m dan lebar 30 m, berapakah jumlah minimum kotak keramik yang harus dibeli untuk menutup lantai bangunan tersebut jika keramik hanya dijual dalam kotak utuh?" }
+              ],
+              "opsi": {
+                "A": "80 kotak",
+                "B": "82 kotak",
+                "C": "83 kotak",
+                "D": "84 kotak",
+                "E": "85 kotak"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** luas dan kotak keramik **senilai**; kata **minimum** dan **kotak utuh** berarti bulatkan ke atas." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Susun", "text": "144/(40 × 30) = 10/x, jadi x = 10 × 1.200 ÷ 144" },
+                    { "label": "Coret", "text": "1.200 dan 144 dibagi 48 → x = 10 × 25 ÷ 3 = 83,3…" },
+                    { "label": "Bulatkan ke atas", "text": "83 kotak belum menutup lantai, jadi **84 kotak**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 30 di video Part 1, dibahas mulai menit 02.01.40." }
+              ]
+            },
+            {
+              "id": "tiu-pb-p1-29",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebuah mobil menghabiskan 12 liter bensin untuk menempuh jarak 200 km pada kecepatan 60 km/jam. Kecepatan mobil kemudian dinaikkan 20 km/jam. Untuk jarak yang sama, konsumsi bahan bakar berbanding lurus dengan kecepatan. Berapa liter bensin yang dibutuhkan mobil untuk menempuh jarak 200 km pada kecepatan 80 km/jam?" }
+              ],
+              "opsi": {
+                "A": "12",
+                "B": "14",
+                "C": "16",
+                "D": "18",
+                "E": "20"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** soal sudah menyebut **berbanding lurus** (senilai). Jaraknya sama, jadi 200 km tidak ikut dihitung." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Susun", "text": "60 km/jam → 12 liter, 80 km/jam → x liter" },
+                    { "label": "Hitung", "text": "x = 12 × 80 ÷ 60 = 12 × 4/3 = **16 liter**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 29 di video Part 1, dibahas mulai menit 01.59.50." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "soal-tak-senilai",
+          "judul": "Soal Tak Senilai",
+          "subjudul": "Pekerja, pakan ternak, dan kecepatan",
+          "referensi": [
+            { "judul": "Video kelas TIU: Perbandingan Part 1 (Al Faiz)", "url": "https://drive.google.com/file/d/1BkBPFiAWttnz0ViBxAXs_TlfFoyPR_6i/view?usp=sharing", "video": true },
+            { "judul": "Video kelas TIU: Perbandingan Part 2 (Al Faiz)", "url": "https://drive.google.com/file/d/1SjVpzgEGGxRZXkSvcr2po1uzlS826ut9/view?usp=sharing", "video": true },
+            { "judul": "Video bonus TIU: Soal Perbandingan (Al Faiz)", "url": "https://drive.google.com/file/d/1ZfuimIZRNTBo8cRG6y4uwaYHZmqnMh0p/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            {
+              "type": "list",
+              "items": [
+                { "label": "Pekerja (soal 1–2)", "text": "**atas × atas ÷ bawah**; “ditambah 10” berarti jumlah barunya, bukan 10." },
+                { "label": "Pakan ternak (soal 3–4)", "text": "pakan tetap, jadi hewan bertambah → lebih cepat habis. Kalau yang ditanya **tambahan hari**, kurangkan." },
+                { "label": "Kecepatan (soal 5–6)", "text": "jarak tetap. Tambahan kecepatan = kecepatan baru − lama, atau langsung V × (Wa − Wb) ÷ Wb; istirahat mengurangi waktu berkendara." }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tiu-pb-bonus-04",
+              "sumber": { "jenis": "model", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Suatu pekerjaan dapat diselesaikan oleh 4 pekerja dalam 6 hari. Jika dikerjakan oleh 8 pekerja dengan kemampuan yang sama, waktu yang diperlukan adalah ... hari." }
+              ],
+              "opsi": {
+                "A": "3",
+                "B": "4",
+                "C": "6",
+                "D": "8",
+                "E": "12"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** pekerja–waktu selalu **tak senilai**, jadi ? = atas × atas ÷ bawah." },
+                { "type": "paragraph", "text": "x = 4 × 6 ÷ 8 = **3 hari**. Cek akal: pekerja jadi dua kali lipat, waktunya jadi setengah." },
+                { "type": "paragraph", "text": "Soal nomor 4 di video Bonus, dibahas mulai menit 22.20." }
+              ]
+            },
+            {
+              "id": "tiu-pb-p1-17",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Suatu proyek diselesaikan oleh 50 orang pekerja dalam waktu 120 hari. Jika pekerja ditambah 10 orang, maka berapa lama waktu yang dibutuhkan?" }
+              ],
+              "opsi": {
+                "A": "90",
+                "B": "95",
+                "C": "100",
+                "D": "105",
+                "E": "110"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** “ditambah 10 orang” berarti pekerjanya sekarang **60**, bukan 10." },
+                { "type": "paragraph", "text": "x = 50 × 120 ÷ 60 = **100 hari**." },
+                { "type": "paragraph", "text": "Soal nomor 17 di video Part 1, dibahas mulai menit 01.18.07." }
+              ]
+            },
+            {
+              "id": "tiu-pb-bonus-06",
+              "sumber": { "jenis": "asli", "tahun": 2025 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "30 ekor kambing dapat menghabiskan persediaan pakan dalam waktu 18 hari. Jika jumlah kambing ditambah 6 ekor, berapa hari persediaan pakan tersebut akan habis?" }
+              ],
+              "opsi": {
+                "A": "13 hari",
+                "B": "14 hari",
+                "C": "15 hari",
+                "D": "16 hari",
+                "E": "17 hari"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** pakannya tetap, jadi jumlah hewan dan lama habis **tak senilai**. Kambing sekarang 30 + 6 = 36 ekor." },
+                { "type": "paragraph", "text": "x = 30 × 18 ÷ 36. Coret 30 dan 36 (dibagi 6): x = 5 × 18 ÷ 6 = **15 hari**." },
+                { "type": "paragraph", "text": "Soal nomor 6 di video Bonus, dibahas mulai menit 30.00." }
+              ]
+            },
+            {
+              "id": "tiu-pb-p1-20",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Jika 30 kambing mampu menghabiskan persediaan pakan dalam waktu 25 hari, kemudian 5 kambing terjual, maka berapa tambahan hari persediaan pakan bertahan?" }
+              ],
+              "opsi": {
+                "A": "30",
+                "B": "20",
+                "C": "15",
+                "D": "10",
+                "E": "5"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** baca yang ditanya: **tambahan hari**, bukan lama pakan habis." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Lama habis", "text": "kambing tinggal 25, jadi x = 30 × 25 ÷ 25 = 30 hari" },
+                    { "label": "Tambahan", "text": "30 − 25 = **5 hari**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "**Jebakan:** di kelas, lebih banyak peserta memilih A (30), yaitu lama habisnya." },
+                { "type": "paragraph", "text": "Soal nomor 20 di video Part 1, dibahas mulai menit 01.25.22." }
+              ]
+            },
+            {
+              "id": "tiu-pb-p1-26",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Jika seseorang mengendarai mobil selama 5 jam dengan kecepatan rata-rata 45 km/jam. Berapa kecepatan yang harus ditambah jika ia ingin lebih cepat 2 jam?" }
+              ],
+              "opsi": {
+                "A": "112,5 km/jam",
+                "B": "67,5 km/jam",
+                "C": "75 km/jam",
+                "D": "30 km/jam",
+                "E": "20 km/jam"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kecepatan–waktu **tak senilai**, dan yang ditanya **tambahannya**." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Waktu baru", "text": "5 − 2 = 3 jam" },
+                    { "label": "Kecepatan baru", "text": "45 × 5 ÷ 3 = 75 km/jam" },
+                    { "label": "Tambahan", "text": "75 − 45 = **30 km/jam**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Cara langsung: 45 × (5 − 3) ÷ 3 = 30. **Jebakan:** 75 km/jam (C) adalah kecepatan barunya." },
+                { "type": "paragraph", "text": "Soal nomor 26 di video Part 1, dibahas mulai menit 01.44.50." }
+              ]
+            },
+            {
+              "id": "tiu-pb-p1-28",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebuah kendaraan melaju dengan kecepatan 70 km/jam selama 4 jam tanpa istirahat dan sampai di tujuan pukul 16.00. Jika dengan waktu keberangkatan yang sama terdapat istirahat 30 menit selama perjalanan, berapa kecepatan yang harus ditambah agar tetap sampai pukul 16.00?" }
+              ],
+              "opsi": {
+                "A": "8,5 km/jam",
+                "B": "10 km/jam",
+                "C": "12,5 km/jam",
+                "D": "15 km/jam",
+                "E": "20,5 km/jam"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** istirahat memotong waktu berkendara: 4 jam − 30 menit = **3,5 jam**. Jam tiba tidak perlu dihitung." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Kecepatan baru", "text": "70 × 4 ÷ 3,5 = 80 km/jam" },
+                    { "label": "Tambahan", "text": "80 − 70 = **10 km/jam**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 28 di video Part 1, dibahas mulai menit 01.52.20." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pekerja-tambahan-berhenti",
+          "judul": "Pekerja Tambahan & Pekerjaan Berhenti",
+          "subjudul": "Rumus tambahan langsung, Al Faiz PLiS, dan pekerja yang berkurang",
+          "referensi": [
+            { "judul": "Video kelas TIU: Perbandingan Part 1 (Al Faiz)", "url": "https://drive.google.com/file/d/1BkBPFiAWttnz0ViBxAXs_TlfFoyPR_6i/view?usp=sharing", "video": true },
+            { "judul": "Video kelas TIU: Perbandingan Part 2 (Al Faiz)", "url": "https://drive.google.com/file/d/1SjVpzgEGGxRZXkSvcr2po1uzlS826ut9/view?usp=sharing", "video": true },
+            { "judul": "Video bonus TIU: Soal Perbandingan (Al Faiz)", "url": "https://drive.google.com/file/d/1ZfuimIZRNTBo8cRG6y4uwaYHZmqnMh0p/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Ingin Selesai Lebih Cepat" },
+            { "type": "paragraph", "text": "**Tambahan = P × (Wa − Wb) ÷ Wb**, dengan P pekerja awal, Wa waktu awal, dan Wb waktu baru." },
+            { "type": "paragraph", "text": "Contoh: 6 pekerja selesai dalam 8 hari, target 4 hari. Tambahan = 6 × (8 − 4) ÷ 4 = 6 orang, jadi seluruhnya 12 orang." },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Tambahan atau seluruhnya?",
+              "content": [
+                { "type": "paragraph", "text": "Rumus ini langsung memberi **tambahan**. Kalau yang ditanya **pekerja seluruhnya**, tambahkan P. Hasil atas × atas ÷ bawah justru memberi seluruhnya." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Pekerjaan Berhenti Sementara: Al Faiz PLiS" },
+            { "type": "paragraph", "text": "**Tambahan = P × Li ÷ S**, dengan P pekerja awal, Li lama berhenti (libur), dan S sisa hari setelah libur." },
+            { "type": "image", "src": "materi/gambar/perbandingan/garis-hari-berhenti.svg", "width": 576, "height": 268, "alt": "Garis 12 hari. Hari 1 sampai 4 dikerjakan, hari 5 dan 6 libur dicoret, hari 7 sampai 12 sisa. S sama dengan 12 dikurangi 4 dikurangi 2, yaitu 6 hari.", "caption": "S = rencana − sudah dikerjakan − libur. Gambar garis hari agar tidak salah hitung." },
+            { "type": "paragraph", "text": "Alasannya: P × Li adalah pekerjaan yang tertunda (dalam orang-hari). Beban itu dibagi ke pekerja tambahan selama S hari." },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Berhenti dua kali", "text": "Tambahan = P × (Li₁ + Li₂) ÷ S, dengan S dihitung setelah libur kedua (soal 5)." },
+                { "label": "Pekerja berkurang, ditanya tambahan hari", "text": "hitung sisa pekerjaan dalam orang-hari, bagi dengan pekerja yang tersisa, lalu kurangi sisa waktu rencana (soal 6)." }
+              ]
+            },
+            { "type": "paragraph", "text": "Contoh pekerja berkurang: 20 pekerja, rencana 40 hari; setelah 10 hari, 5 pekerja sakit. Sisa pekerjaan 20 × 30 = 600 orang-hari, dikerjakan 15 orang = 40 hari. Rencananya tinggal 30 hari, jadi waktunya bertambah **10 hari**." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-pb-p2-03",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Suatu pembangunan gedung dapat diselesaikan oleh 60 pekerja dalam waktu 10 bulan. Jika harus selesai dalam waktu 8 bulan, berapa tambahan pekerja yang dibutuhkan?" }
+              ],
+              "opsi": {
+                "A": "10 pekerja",
+                "B": "12 pekerja",
+                "C": "15 pekerja",
+                "D": "18 pekerja",
+                "E": "20 pekerja"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** rumus langsung tambahan = P × (Wa − Wb) ÷ Wb." },
+                { "type": "paragraph", "text": "60 × (10 − 8) ÷ 8 = 120 ÷ 8 = **15 pekerja**." },
+                { "type": "paragraph", "text": "Cara biasa: seluruhnya 60 × 10 ÷ 8 = 75, tambahannya 75 − 60 = 15. Jangan berhenti di 75." },
+                { "type": "paragraph", "text": "Soal nomor 3 di video Part 2, dibahas mulai menit 20.31." }
+              ]
+            },
+            {
+              "id": "tiu-pb-p2-14",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Wati dan 4 temannya mengerjakan 100 baju selama 10 hari, namun ingin dipercepat jadi 5 hari. Berapa orang lagi yang dibutuhkan agar baju yang dikerjakan selesai?" }
+              ],
+              "opsi": {
+                "A": "3 orang",
+                "B": "5 orang",
+                "C": "8 orang",
+                "D": "10 orang",
+                "E": "12 orang"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** hitung orangnya teliti: Wati **dan** 4 temannya = **5 orang**. Jumlah baju tidak dipakai karena sama." },
+                { "type": "paragraph", "text": "Tambahan = 5 × (10 − 5) ÷ 5 = **5 orang**." },
+                { "type": "paragraph", "text": "**Jebakan:** 10 orang (D) adalah jumlah seluruhnya; 8 orang (C) muncul kalau Wati lupa dihitung." },
+                { "type": "paragraph", "text": "Soal nomor 14 di video Part 2, dibahas mulai menit 01.11.00." }
+              ]
+            },
+            {
+              "id": "tiu-pb-p2-10",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Suatu proyek dapat diselesaikan dalam waktu 90 hari dengan 60 pekerja. Setelah 30 hari, proyek dihentikan 15 hari. Berapa tambahan pekerja untuk menyelesaikan proyek tepat waktu?" }
+              ],
+              "opsi": {
+                "A": "10",
+                "B": "15",
+                "C": "20",
+                "D": "25",
+                "E": "30"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** Al Faiz PLiS, tambahan = P × Li ÷ S." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "S", "text": "90 − 30 − 15 = 45 hari" },
+                    { "label": "Tambahan", "text": "60 × 15 ÷ 45 = **20 pekerja**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 10 di video Part 2, dibahas mulai menit 49.13." }
+              ]
+            },
+            {
+              "id": "tiu-pb-p2-05",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebuah pekerjaan dapat diselesaikan oleh 5 orang pekerja dalam waktu 8 hari. Setelah dikerjakan selama 2 hari, pekerjaan dihentikan selama 1 hari. Jika kemampuan setiap pekerja sama, banyak pekerja seluruhnya yang diperlukan agar pekerjaan selesai sesuai jadwal semula adalah ... orang." }
+              ],
+              "opsi": {
+                "A": "1",
+                "B": "5",
+                "C": "6",
+                "D": "8",
+                "E": "10"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** PLiS memberi **tambahan**, sedangkan yang ditanya **seluruhnya**. Tambahkan pekerja awal di akhir." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "S", "text": "8 − 2 − 1 = 5 hari" },
+                    { "label": "Tambahan", "text": "5 × 1 ÷ 5 = 1 orang" },
+                    { "label": "Seluruhnya", "text": "5 + 1 = **6 orang**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "**Jebakan:** 1 (A) baru tambahannya." },
+                { "type": "paragraph", "text": "Soal nomor 5 di video Part 2, dibahas mulai menit 31.03." }
+              ]
+            },
+            {
+              "id": "tiu-pb-p2-11",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Suatu proyek selesai dalam waktu 20 hari dengan 18 pekerja. Setelah 6 hari pelaksanaan, proyek tersebut dihentikan selama 4 hari karena suatu hal. Jika di hari ke-12 dihentikan kembali selama 3 hari, maka berapa jumlah pekerja tambahan yang diperlukan jika pekerja tambahan mulai bekerja setelah penghentian kedua agar proyek selesai pada hari ke-20?" }
+              ],
+              "opsi": {
+                "A": "18",
+                "B": "19",
+                "C": "20",
+                "D": "21",
+                "E": "22"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** berhenti dua kali, jadi tambahan = P × (Li₁ + Li₂) ÷ S. Gambar garis hari supaya S tidak salah." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Garis hari", "text": "hari 1–6 kerja, 7–10 berhenti, 11 kerja, 12–14 berhenti, 15–20 sisa" },
+                    { "label": "S", "text": "20 − 6 − 4 − 1 − 3 = 6 hari" },
+                    { "label": "Tambahan", "text": "18 × (4 + 3) ÷ 6 = 126 ÷ 6 = **21 pekerja**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 11 di video Part 2, dibahas mulai menit 51.16." }
+              ]
+            },
+            {
+              "id": "tiu-pb-p2-13",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Bangunan direncanakan selesai dalam 120 hari oleh 50 pekerja. Setelah 30 hari, 14 pekerja sakit. Dengan pekerja yang tersisa, berapa hari yang harus ditambah agar bangunan tersebut dapat selesai?" }
+              ],
+              "opsi": {
+                "A": "25 hari",
+                "B": "30 hari",
+                "C": "35 hari",
+                "D": "40 hari",
+                "E": "45 hari"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** pekerja berkurang, jadi hitung sisa pekerjaan dalam **orang-hari** lalu bagi dengan pekerja yang tersisa." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Sisa pekerjaan", "text": "50 × (120 − 30) = 4.500 orang-hari" },
+                    { "label": "Pekerja tersisa", "text": "50 − 14 = 36 orang" },
+                    { "label": "Waktu yang dibutuhkan", "text": "4.500 ÷ 36 = 125 hari" },
+                    { "label": "Tambahan", "text": "rencananya tinggal 90 hari, jadi 125 − 90 = **35 hari**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 13 di video Part 2 diberikan sebagai latihan mandiri (menit 01.10.30). Caranya sama dengan contoh nomor 12, dibahas mulai menit 01.07.00." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "perbandingan-gabungan",
+          "judul": "Perbandingan Gabungan",
+          "subjudul": "Tiga besaran sekaligus dengan H = T × W",
+          "referensi": [
+            { "judul": "Video kelas TIU: Perbandingan Part 1 (Al Faiz)", "url": "https://drive.google.com/file/d/1BkBPFiAWttnz0ViBxAXs_TlfFoyPR_6i/view?usp=sharing", "video": true },
+            { "judul": "Video kelas TIU: Perbandingan Part 2 (Al Faiz)", "url": "https://drive.google.com/file/d/1SjVpzgEGGxRZXkSvcr2po1uzlS826ut9/view?usp=sharing", "video": true },
+            { "judul": "Video bonus TIU: Soal Perbandingan (Al Faiz)", "url": "https://drive.google.com/file/d/1ZfuimIZRNTBo8cRG6y4uwaYHZmqnMh0p/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Soal gabungan memuat tiga besaran: **hasil** (kolam, rumah, karung, persen kebun), **tenaga** (orang, hewan), dan **waktu**. Tulis H = T × W untuk kedua keadaan lalu bandingkan:" },
+            { "type": "paragraph", "text": "**H₁/H₂ = (T₁ × W₁)/(T₂ × W₂)**, kemudian coret-coret seperti biasa." },
+            { "type": "paragraph", "text": "Contoh: 1 ekor ayam menghabiskan 1 karung beras dalam 6 hari; 2 ekor ayam menghabiskan 8 karung dalam waktu…? 1/8 = (1 × 6)/(2 × W), jadi 2W = 48 dan **W = 24 hari**." },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Persen", "text": "hasil boleh berupa persen kebun (soal 3–4)." },
+                { "label": "Waktu sama", "text": "hasil dan tenaga cukup dibandingkan langsung (senilai); hasil pekerja yang desimal dibulatkan ke atas." }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tiu-pb-p2-17",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Jika 2 orang mampu menguras 1 kolam dalam waktu 5 jam, maka waktu yang dibutuhkan oleh 10 orang untuk menguras 4 kolam adalah ... jam." }
+              ],
+              "opsi": {
+                "A": "2",
+                "B": "4",
+                "C": "5",
+                "D": "10",
+                "E": "12"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** H₁/H₂ = (T₁ × W₁)/(T₂ × W₂)." },
+                { "type": "paragraph", "text": "1/4 = (2 × 5)/(10 × W), jadi 10W = 40 dan **W = 4 jam**." },
+                { "type": "paragraph", "text": "Cek: 1 kolam butuh 2 × 5 = 10 orang-jam, 4 kolam 40 orang-jam, dikerjakan 10 orang = 4 jam." },
+                { "type": "paragraph", "text": "Soal nomor 17 di video Part 2, dibahas mulai menit 01.46.42." }
+              ]
+            },
+            {
+              "id": "tiu-pb-p2-18",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebuah tim terdiri dari 10 pekerja mampu menyelesaikan pembangunan 1 rumah dalam waktu 120 hari. Jika terdapat 4 rumah yang harus diselesaikan dalam waktu 240 hari, berapa banyak pekerja yang diperlukan agar pekerjaan tersebut selesai tepat waktu?" }
+              ],
+              "opsi": {
+                "A": "10",
+                "B": "15",
+                "C": "20",
+                "D": "25",
+                "E": "30"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** H₁/H₂ = (T₁ × W₁)/(T₂ × W₂), lalu coret 120 dengan 240." },
+                { "type": "paragraph", "text": "1/4 = (10 × 120)/(P × 240) = 10/(2P), jadi 2P = 40 dan **P = 20 pekerja**." },
+                { "type": "paragraph", "text": "Soal nomor 18 di video Part 2, dibahas mulai menit 01.50.17." }
+              ]
+            },
+            {
+              "id": "tiu-pb-p2-19",
+              "sumber": { "jenis": "asli", "tahun": 2025 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Lima orang bekerja selama 4 jam dapat membersihkan 40% kebun. Berapa minimal tambahan pekerja agar sekurang-kurangnya 60% kebun dapat dibersihkan dalam waktu yang sama?" }
+              ],
+              "opsi": {
+                "A": "1 orang",
+                "B": "2 orang",
+                "C": "3 orang",
+                "D": "4 orang",
+                "E": "5 orang"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** waktunya sama (4 jam), jadi hasil dan pekerja **senilai**. Kata **minimal** berarti bulatkan ke atas." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Pekerja", "text": "40/60 = 5/P, jadi P = 7,5 → minimal **8 orang**" },
+                    { "label": "Tambahan", "text": "8 − 5 = **3 orang**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 19 di video Part 2, dibahas mulai menit 01.51.50." }
+              ]
+            },
+            {
+              "id": "tiu-pb-p2-20",
+              "sumber": { "jenis": "asli", "tahun": 2025 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Lima orang petugas membersihkan kebun selama 4 jam dan berhasil membersihkan 40% dari total kebun. Jika sejak awal mereka menargetkan selesai membersihkan seluruh kebun dalam waktu 6 jam, berapa jumlah orang yang diperlukan untuk menyelesaikan sisa pekerjaannya?" }
+              ],
+              "opsi": {
+                "A": "6 orang",
+                "B": "7 orang",
+                "C": "10 orang",
+                "D": "15 orang",
+                "E": "20 orang"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** sisa pekerjaan 100% − 40% = 60%, sisa waktu 6 − 4 = 2 jam." },
+                { "type": "paragraph", "text": "40/60 = (5 × 4)/(P × 2) → 2/3 = 10/P, jadi **P = 15 orang**." },
+                { "type": "paragraph", "text": "Soal nomor 20 di video Part 2, dibahas mulai menit 01.54.05." }
               ]
             }
           ]

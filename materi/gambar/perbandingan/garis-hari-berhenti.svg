@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 268" width="576" height="268" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">
+  <rect width="576" height="268" fill="#fff"/>
+  <text x="288" y="36" font-size="24" fill="#0f172a">Rencana 12 hari</text>
+  <g stroke-width="2.5">
+    <g fill="#dcfce7" stroke="#15803d">
+      <rect x="24" y="60" width="42" height="48" rx="6"/><rect x="68" y="60" width="42" height="48" rx="6"/>
+      <rect x="112" y="60" width="42" height="48" rx="6"/><rect x="156" y="60" width="42" height="48" rx="6"/>
+    </g>
+    <g fill="#fee2e2" stroke="#b91c1c">
+      <rect x="200" y="60" width="42" height="48" rx="6"/><rect x="244" y="60" width="42" height="48" rx="6"/>
+    </g>
+    <g fill="#dbeafe" stroke="#1d4ed8">
+      <rect x="288" y="60" width="42" height="48" rx="6"/><rect x="332" y="60" width="42" height="48" rx="6"/>
+      <rect x="376" y="60" width="42" height="48" rx="6"/><rect x="420" y="60" width="42" height="48" rx="6"/>
+      <rect x="464" y="60" width="42" height="48" rx="6"/><rect x="508" y="60" width="42" height="48" rx="6"/>
+    </g>
+  </g>
+  <g font-size="22" fill="#0f172a">
+    <text x="45" y="92">1</text><text x="89" y="92">2</text><text x="133" y="92">3</text><text x="177" y="92">4</text>
+    <text x="309" y="92">7</text><text x="353" y="92">8</text><text x="397" y="92">9</text><text x="441" y="92">10</text>
+    <text x="485" y="92">11</text><text x="529" y="92">12</text>
+  </g>
+  <g stroke="#b91c1c" stroke-width="3.5" stroke-linecap="round">
+    <path d="M210 70L232 98M232 70L210 98"/><path d="M254 70L276 98M276 70L254 98"/>
+  </g>
+  <g fill="none" stroke-width="3" stroke-linecap="round">
+    <path d="M26 122V132H196V122" stroke="#15803d"/>
+    <path d="M202 122V132H284V122" stroke="#b91c1c"/>
+    <path d="M290 122V132H548V122" stroke="#1d4ed8"/>
+  </g>
+  <g font-size="20">
+    <text x="111" y="160" fill="#15803d">dikerjakan 4</text>
+    <text x="243" y="160" fill="#b91c1c">Li = 2</text>
+    <text x="419" y="160" fill="#1d4ed8">S = 6</text>
+  </g>
+  <rect x="64" y="186" width="448" height="62" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="288" y="226" font-size="24" fill="#92400e">S = 12 − 4 − 2 = 6 hari</text>
+</svg>

@@ -177,7 +177,7 @@ materi/
 ├── info-video.json      Durasi, kanal, dan tanggal terbit video referensi
 ├── twk.json, tiu.json, tkp.json   Materi per subtes: bab → subbab → konten + soal
 ├── latihan/             Latihan berwaktu: satu file per latihan, <subtes>-<nomor>.json
-├── gambar/              Gambar yang dipakai di materi (figural/: ilustrasi SVG dari scripts/gambar-figural.js, soal-*.svg jiplakan video/PDF dari scripts/jiplak-figural.py, jawab-*.svg gambar jawaban dari scripts/jawaban-figural.js; kecukupan-data/: bagan SVG yang ditulis langsung)
+├── gambar/              Gambar yang dipakai di materi (figural/: ilustrasi SVG dari scripts/gambar-figural.js, soal-*.svg jiplakan video/PDF dari scripts/jiplak-figural.py, jawab-*.svg gambar jawaban dari scripts/jawaban-figural.js; kecukupan-data/ dan perbandingan/: bagan SVG yang ditulis langsung)
 ├── video/               File video referensi (opsional, klip pendek; lihat Pemutar video)
 └── sumber/              File sumber asli (PDF), tidak ikut di-deploy
 ```
@@ -225,7 +225,7 @@ Tambahkan subbab di `materi/<subtes>.json`. Gambar taruh di `materi/gambar/` (pa
 }
 ```
 
-Tipe blok lain: `quote`, `image` (`src`, `alt`, `caption`, `width`, `height`), `media` (gambar + `content` di sampingnya). Untuk soal TKP, ganti `jawaban` dengan `"skor": { "A": 5, "B": 4, … }`.
+Tipe blok lain: `quote`, `image` (`src`, `alt`, `caption`, `width`, `height`), `media` (gambar + `content` di sampingnya). Untuk soal TKP, ganti `jawaban` dengan `"skor": { "A": 5, "B": 4, … }`. Soal boleh diberi penanda asal `"sumber": { "jenis": "asli", "tahun": 2025 }` (lencana emas "Soal asli SKD 2025") atau `{ "jenis": "model", "tahun": 2024 }` (lencana abu-abu "Model soal TIU SKD 2024"; `tahun` boleh dihilangkan, `subtes` untuk model soal selain TIU). Teksnya dari `teksSumber` di `shared/latihan.js` dan ikut di salinan Markdown. Pakai hanya bila pengajar atau sumbernya memberi label itu.
 
 **Gambar materi pakai WebP** di `materi/gambar/<bab>/`. Isi `width` dan `height` dengan ukuran asli gambar (piksel), supaya ruangnya sudah disiapkan sebelum gambar termuat dan teks di bawahnya tidak melompat. Konversi dari PNG/JPG, misalnya: `python3 -c "from PIL import Image; Image.open('a.png').convert('RGB').save('a.webp', quality=90, method=6)"`.
 

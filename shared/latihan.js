@@ -3,6 +3,18 @@
 // materi/latihan/<subtes>-<nomor>.json (lihat README).
 import { totalSoal } from './materi.js';
 
+/**
+ * Penanda asal satu soal subbab, dari `sumber` di materi/*.json. Mengikuti label pengajar di video
+ * kelas, bukan rilis resmi BKN: {jenis: 'asli', tahun: 2025} → "Soal asli SKD 2025";
+ * {jenis: 'model', tahun: 2024} → "Model soal TIU SKD 2024"; {jenis: 'model'} → "Model soal TIU".
+ * `subtes` (bawaan "TIU") hanya untuk model soal subtes lain.
+ */
+export function teksSumber(s) {
+  if (!s?.jenis) return '';
+  if (s.jenis === 'asli') return `Soal asli SKD ${s.tahun}`;
+  return `Model soal ${s.subtes || 'TIU'}${s.tahun ? ` SKD ${s.tahun}` : ''}`;
+}
+
 /** TWK & TIU: jawaban benar 5, salah atau kosong 0. TKP memakai `skor` per opsi (1–5), kosong 0. */
 export const NILAI_BENAR = 5;
 
