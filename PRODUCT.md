@@ -120,7 +120,7 @@ Status per 2026-12-07:
 - Jumlah soal per subtes (TWK 30, TIU 35, TKP 45) pasti; jumlah per topik kisi-kisi hanya perkiraan dan ditampilkan dengan tanda ±.
 - Sumber isi: selain dari PDF kiriman, Claude boleh menulis materi dan soal sendiri sesuai kisi-kisi (dikonfirmasi 2026-12-02).
 - Tidak ada soal resmi BKN atau hasil tryout di repo. Soal buatan sendiri tidak boleh disebut soal asli atau bocoran.
-- Ambang batas (diminta pengguna 2026-12-07; sebelumnya hasil latihan sengaja tidak menampilkan lulus/tidak lulus): ambang SKD 2026 belum terbit, jadi dipakai ambang SKD 2024 dari Kepmenpan-RB 321/2024 (TWK 65, TIU 80, TKP 166; `ambang` dan `acuanAmbang` di `materi/kisi-kisi.json`) dan halaman hasil menyebut "SKD 2024". Jangan menyebutnya ambang SKD 2026, dan perbarui angkanya begitu ambang 2026 terbit. Warna hanya menandai skor terhadap ambang; kata "lulus" tidak dipakai karena satu latihan hanya satu subtes, sedangkan kelulusan SKD mensyaratkan ketiga ambang.
+- Ambang batas (diminta pengguna 2026-12-07; sebelumnya hasil latihan sengaja tidak menampilkan lulus/tidak lulus): ambang SKD 2026 belum terbit, jadi dipakai ambang SKD 2024 dari Kepmenpan-RB 321/2024 (TWK 65, TIU 80, TKP 166; `ambang` di `materi/kisi-kisi.json`). Halaman hasil tidak lagi menyebut asal angkanya (keterangan "SKD 2024" dihapus atas permintaan pengguna 2026-12-18). Jangan menyebutnya ambang SKD 2026, dan perbarui angkanya begitu ambang 2026 terbit. Warna hanya menandai skor terhadap ambang; kata "lulus" tidak dipakai karena satu latihan hanya satu subtes, sedangkan kelulusan SKD mensyaratkan ketiga ambang.
 
 ## Product Principles
 

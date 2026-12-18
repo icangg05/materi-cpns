@@ -102,8 +102,6 @@ export async function awal(req, res) {
       catatan: kisi.catatan,
       // Alokasi waktu SKD (total & cek ulang); waktu tiap subtes ikut di `subtes[].waktu`
       waktu: kisi.waktu || null,
-      // Asal nilai ambang batas (`subtes[].ambang`), mis. "SKD 2024"
-      acuanAmbang: kisi.acuanAmbang || '',
       // Path file materi tidak perlu diketahui browser
       subtes: kisi.subtes.map(({ materi: _file, ...s }) => s),
     },

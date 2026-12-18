@@ -633,13 +633,10 @@ function Sesi({ subtes, latihan }) {
             <p className="text-sm text-slate-600">{tkp ? 'Tiap opsi bernilai 1–5, kosong 0.' : `Benar ${NILAI_BENAR} poin, salah atau kosong 0.`}</p>
           </div>
           {status && (
-            <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-              <p className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-display text-sm font-bold ring-1 ring-inset ${warna.pil}`}>
-                <Ikon n={warna.ikon} className="h-4 w-4 shrink-0" />
-                {teksAmbang(status, ambang).replace(/^./, (h) => h.toUpperCase())}
-              </p>
-              {kisi.acuanAmbang && <p className="text-sm text-slate-600">Ambang {subtes.kode} mengikuti {kisi.acuanAmbang}.</p>}
-            </div>
+            <p className={`mt-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-display text-sm font-bold ring-1 ring-inset ${warna.pil}`}>
+              <Ikon n={warna.ikon} className="h-4 w-4 shrink-0" />
+              {teksAmbang(status, ambang).replace(/^./, (h) => h.toUpperCase())}
+            </p>
           )}
           <div className="mt-5">
             <RekapJawaban rekap={rekap} />

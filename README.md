@@ -374,7 +374,7 @@ Tiap pengerjaan yang selesai disimpan di akun (tabel `riwayat_latihan`, `server/
 
 ### Ambang batas
 
-Tiap subtes di `materi/kisi-kisi.json` punya `ambang`: TWK 65, TIU 80, TKP 166. Angka ini nilai ambang batas SKD 2024 (Kepmenpan-RB 321/2024), dipakai karena ambang SKD 2026 belum terbit; `acuanAmbang` ("SKD 2024") adalah keterangan yang ditampilkan di samping angkanya. Bila ambang 2026 terbit, cukup ubah kedua nilai itu.
+Tiap subtes di `materi/kisi-kisi.json` punya `ambang`: TWK 65, TIU 80, TKP 166. Angka ini nilai ambang batas SKD 2024 (Kepmenpan-RB 321/2024), dipakai karena ambang SKD 2026 belum terbit. Halaman hasil tidak menyebut asal angkanya (keterangan "Ambang TWK mengikuti SKD 2024" dihapus atas permintaan pengguna 2026-12-18). Bila ambang 2026 terbit, cukup ubah nilai `ambang`.
 
 Ambang berlaku untuk subtes penuh (TWK 30 soal = 150). Untuk latihan yang jumlah soalnya berbeda, `ambangLatihan` di `shared/latihan.js` menskalakannya sebanding dengan skor maksimum latihan itu dan membulatkannya ke atas. Statusnya (`statusAmbang`) menentukan warna: hijau bila skor mencapai ambang, merah bila di bawahnya, dan warna biasa bila subtes tidak punya `ambang`. Warna selalu disertai ikon dan teks ("Mencapai ambang batas 65", "Di bawah ambang batas 65"), jadi tidak bergantung pada warna saja. Tempat tampilnya: angka skor di halaman hasil, pil skor tiap baris riwayat di halaman persiapan, dan pil "Skor terakhir" di kedua daftar. Keterangan "Ambang … mengikuti SKD 2024" hanya ada di halaman hasil.
 
