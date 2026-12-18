@@ -3,6 +3,1194 @@
   "judul": "Rangkuman Materi TIU",
   "bab": [
     {
+      "id": "silogisme",
+      "judul": "Silogisme",
+      "deskripsi": "Logika untuk soal silogisme SKD: disjungsi, konjungsi, implikasi, ingkaran, ekuivalen dan kontraposisi, modus ponens, modus tollens, silogisme, kesimpulan yang tidak dapat ditarik, dan soal kuantor model SKD 2024, dengan latihan dari video kelas Silogisme Part 1 dan lembar Amazing TIU yang ditandai soal asli SKD atau model soal.",
+      "topik": "silogisme",
+      "subbab": [
+        {
+          "id": "konsep-trik",
+          "judul": "Konsep & Trik Menjawab",
+          "subjudul": "Ubah kalimat ke simbol, cocokkan pola, buang opsi yang menambah informasi",
+          "referensi": [
+            { "judul": "Video kelas TIU: Silogisme Part 1 (Al Faiz)", "url": "https://drive.google.com/file/d/1w4k-mw_lO1Rdx_RNQvQ0XLAPKmCpMHQM/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Soal silogisme menanyakan apa yang **pasti** benar menurut premis, bukan apa yang masuk akal di dunia nyata. Jangan memakai pengetahuan sendiri; pakai hanya kalimat di soal." },
+            { "type": "heading", "level": 2, "text": "Empat Langkah" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                { "label": "Tandai", "text": "tulis p, q, r di atas bagian kalimat. Bagian yang sama mendapat huruf yang sama." },
+                { "label": "Ubah ke simbol", "text": "tiap premis menjadi bentuk pendek: p → q, ~q, p ∨ q." },
+                { "label": "Cocokkan pola", "text": "pakai daftar kata kunci dan pola kesimpulan di bawah." },
+                { "label": "Kembalikan ke kalimat", "text": "pilih opsi yang bunyinya sama dengan hasil simbol. Bentuknya boleh dibalik (kontraposisi), isinya tidak boleh ditambah." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Kata Kunci → Simbol" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "atau", "text": "p ∨ q (disjungsi): pilihan." },
+                { "label": "dan, tetapi", "text": "p ∧ q (konjungsi): gabungan, semua bagian terjadi." },
+                { "label": "jika p maka q", "text": "p → q (implikasi): sebab–akibat. Sama artinya dengan *q jika p*, *apabila p maka q*, dan *q apabila p*. Bentuk yang ditukar ini keluar di SKD 2024. Kata *jika* atau *apabila* selalu menempel pada p, si sebab." },
+                { "label": "setiap, selalu, pasti diikuti", "text": "juga implikasi: \"Setiap A diikuti B\" = jika A maka B." },
+                { "label": "Semua A adalah B", "text": "jika A maka B. *Tidak ada A yang B* = jika A maka tidak B." },
+                { "label": "~", "text": "ingkaran (negasi): ~p dibaca \"tidak p\"." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Pola Kesimpulan" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Disjungsi", "text": "p ∨ q dan ~p, jadi q." },
+                { "label": "Modus ponens", "text": "p → q dan p, jadi q." },
+                { "label": "Modus tollens", "text": "p → q dan ~q, jadi ~p." },
+                { "label": "Silogisme", "text": "p → q dan q → r, jadi p → r." },
+                { "label": "Tidak dapat disimpulkan", "text": "p → q dan ~p (atau q saja)." }
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Cek opsi sebelum memilih",
+              "content": [
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Info tambahan", "text": "opsi yang menambah *hanya, setelah, karena, wajib,* atau tokoh dan tempat yang tidak ada di premis hampir selalu salah." },
+                    { "label": "Jangan ganti kata", "text": "lawan *hujan* adalah *tidak hujan*, bukan *cerah*; lawan *terlambat* adalah *tidak terlambat*, bukan *tepat waktu*." },
+                    { "label": "Pasti atau mungkin", "text": "kalau premis tidak menutup kemungkinan, jawabannya *mungkin* atau *tidak dapat disimpulkan*." }
+                  ]
+                }
+              ]
+            }
+          ],
+          "soal": []
+        },
+        {
+          "id": "disjungsi-konjungsi",
+          "judul": "Disjungsi & Konjungsi",
+          "subjudul": "\"Atau\" berarti pilihan, \"dan\" berarti gabungan",
+          "referensi": [
+            { "judul": "Video kelas TIU: Silogisme Part 1 (Al Faiz)", "url": "https://drive.google.com/file/d/1w4k-mw_lO1Rdx_RNQvQ0XLAPKmCpMHQM/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            {
+              "type": "list",
+              "items": [
+                { "label": "Disjungsi (atau)", "text": "satu pilihan gugur → pilihan yang lain pasti terjadi." },
+                { "label": "Tepat satu", "text": "kalimat *tepat satu, yaitu A atau B* melarang memilih keduanya: memilih A berarti tidak B." },
+                { "label": "Konjungsi (dan, tetapi)", "text": "semua bagian harus terjadi. Satu bagian gagal → keseluruhannya gagal. Contoh pengajar: masuk UI butuh lulus SMA **dan** lulus UTBK; lulus SMA saja belum cukup." }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tiu-silo1-04",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebuah toko menjamin bahwa setiap pembeli pada tengah malam mendapat potongan harga atau bonus kupon belanja." },
+                { "type": "paragraph", "text": "Pada tengah malam, kupon habis." },
+                { "type": "paragraph", "text": "Manfaat apa yang pasti diterima pembeli?" }
+              ],
+              "opsi": {
+                "A": "Pada tengah malam tidak diselenggarakan program khusus bagi pembeli di toko tersebut.",
+                "B": "Pada tengah malam, pembeli tidak dapat mengikuti program khusus di toko tersebut.",
+                "C": "Pembeli mendapat kupon untuk transaksi berikutnya.",
+                "D": "Pada tengah malam, toko tersebut membatalkan program khusus bagi pembeli.",
+                "E": "Pada tengah malam diselenggarakan program khusus bagi pembeli, yaitu potongan harga."
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kata **atau** = pilihan. Satu pilihan gugur, yang tersisa pasti diterima." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Simbol", "text": "potongan (p) ∨ kupon (q); kupon habis = ~q" },
+                    { "label": "Kesimpulan", "text": "p: pembeli mendapat **potongan harga**. Opsi C memakai kupon yang sudah habis" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 4 di video kelas, dibahas mulai menit 13.40." }
+              ]
+            },
+            {
+              "id": "tiu-silo1-03",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Setiap siswa mengikuti tepat satu kegiatan ekstrakurikuler sepulang sekolah, yaitu musik atau karate." },
+                { "type": "paragraph", "text": "Alivia mengikuti karate. Apa yang dapat disimpulkan tentang kegiatan Alivia?" }
+              ],
+              "opsi": {
+                "A": "Alivia mengikuti karate sambil mengikuti kegiatan musik.",
+                "B": "Alivia tidak mengikuti kegiatan ekstrakurikuler.",
+                "C": "Alivia mengikuti kegiatan musik.",
+                "D": "Alivia tidak mengikuti kegiatan musik.",
+                "E": "Alivia mengikuti kegiatan karate setelah kegiatan musik."
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kata **tepat satu** berarti hanya boleh memilih satu. Memilih yang satu = pasti tidak memilih yang lain." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Fakta", "text": "Alivia memilih karate" },
+                    { "label": "Kesimpulan", "text": "Alivia **tidak** mengikuti musik. Opsi A dan E mengambil keduanya" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 3 di video kelas, dibahas mulai menit 11.20." }
+              ]
+            },
+            {
+              "id": "tiu-silo1-01",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Jika target penjualan tercapai, perusahaan membeli mobil dan motor untuk keperluan operasional." },
+                { "type": "paragraph", "text": "Bulan ini, target penjualan tercapai. Simpulan manakah yang tepat?" }
+              ],
+              "opsi": {
+                "A": "Perusahaan hanya membeli mobil.",
+                "B": "Perusahaan hanya membeli motor.",
+                "C": "Perusahaan membeli mobil dan motor.",
+                "D": "Perusahaan membeli mobil setelah menjual motor.",
+                "E": "Perusahaan membeli motor setelah menjual mobil."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kata **dan** = gabungan: kalau syaratnya terpenuhi, kedua hal terjadi bersama, tidak boleh hanya salah satu." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Simbol", "text": "p → (q ∧ r), dan p terjadi" },
+                    { "label": "Kesimpulan", "text": "q ∧ r: membeli **mobil dan motor**. Kata *hanya* dan *setelah menjual* tidak ada di premis" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 1 di video kelas, dibahas mulai menit 05.39." }
+              ]
+            },
+            {
+              "id": "tiu-silo1-06",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Semua pantai berpasir dan panas." },
+                { "type": "paragraph", "text": "Hanaa berada di tempat yang berpasir tetapi tidak panas." },
+                { "type": "paragraph", "text": "Manakah simpulan yang tepat?" }
+              ],
+              "opsi": {
+                "A": "Hanaa berada di pantai berpasir.",
+                "B": "Hanaa berada di pantai panas.",
+                "C": "Hanaa berada di tempat yang bukan pantai.",
+                "D": "Hanaa berada di pantai bukan berpasir.",
+                "E": "Hanaa berada di pantai bukan berpasir dan bukan panas."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** pantai harus memenuhi **kedua** ciri (dan). Satu ciri tidak terpenuhi → tempat itu bukan pantai." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Simbol", "text": "pantai → (berpasir ∧ panas); tempat Hanaa tidak panas" },
+                    { "label": "Tollens", "text": "ciri tidak lengkap, jadi **bukan pantai**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 6 di video kelas, dibahas mulai menit 20.27." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingkaran",
+          "judul": "Ingkaran (Negasi)",
+          "subjudul": "Lawan pernyataan: balik kuantor dan tandanya, keterangan tetap",
+          "referensi": [
+            { "judul": "Video kelas TIU: Silogisme Part 1 (Al Faiz)", "url": "https://drive.google.com/file/d/1w4k-mw_lO1Rdx_RNQvQ0XLAPKmCpMHQM/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Ingkaran = lawan atau kebalikan, lambangnya ~. Yang diingkar hanya predikatnya; keterangan waktu, tempat, dan objek tidak berubah." },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Pernyataan tunggal", "text": "cukup diberi *tidak* atau *belum*: lawan *sudah* adalah *belum*, lawan *hujan* adalah *tidak hujan*." },
+                { "label": "Semua (positif)", "text": "ingkarannya *ada, sebagian,* atau *beberapa … **tidak*** (negatif)." },
+                { "label": "Ada, sebagian, beberapa (positif)", "text": "ingkarannya *semua … **tidak*** (negatif)." },
+                { "label": "Sebagian … tidak (negatif)", "text": "ingkarannya *semua …* (positif)." },
+                { "label": "Tidak ada …", "text": "ubah dulu menjadi *semua … tidak*, lalu ingkarkan menjadi *ada …* (positif)." }
+              ]
+            },
+            { "type": "paragraph", "text": "Polanya: **semua jadi sebagian, sebagian jadi semua; positif jadi negatif, negatif jadi positif.**" },
+            { "type": "paragraph", "text": "Untuk membantah *semua*, cukup **satu** yang tidak. \"Semua peserta membawa kartu\" sudah terbantah oleh satu peserta yang lupa membawa kartu." },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Jebakan keterangan",
+              "content": [
+                { "type": "paragraph", "text": "\"Semua siswa berdoa **sebelum** ujian\" diingkar menjadi \"Sebagian siswa tidak berdoa **sebelum** ujian\". Mengganti *sebelum* dengan *setelah* sama dengan mengganti peristiwanya, ibarat Idulfitri diganti Iduladha." }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tiu-silo1-07",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Berkas Rani sudah diperiksa. Manakah ingkaran dari pernyataan tersebut?" }
+              ],
+              "opsi": {
+                "A": "Semua berkas sudah diperiksa.",
+                "B": "Berkas Rani telah dikirim.",
+                "C": "Berkas Rani belum diperiksa.",
+                "D": "Berkas Rani tidak lengkap.",
+                "E": "Berkas Rani sudah diperbaiki."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** ingkaran pernyataan tunggal = lawannya. Lawan *sudah* adalah *belum*; kata lain tetap." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Ingkarkan", "text": "sudah diperiksa → **belum diperiksa**. Opsi lain mengganti peristiwanya (dikirim, diperbaiki)" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 7 di video kelas, dibahas mulai menit 33.06." }
+              ]
+            },
+            {
+              "id": "tiu-silo1-11",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Ingkaran dari pernyataan \"Semua siswa Al Faiz berdoa sebelum melaksanakan ujian\" adalah …" }
+              ],
+              "opsi": {
+                "A": "Semua siswa Al Faiz tidak berdoa setelah melaksanakan ujian.",
+                "B": "Sebagian siswa Al Faiz berdoa sebelum melaksanakan ujian.",
+                "C": "Sebagian siswa Al Faiz tidak berdoa sebelum melaksanakan ujian.",
+                "D": "Sebagian siswa Al Faiz berdoa setelah melaksanakan ujian.",
+                "E": "Sebagian siswa Al Faiz tidak berdoa setelah melaksanakan ujian."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** *Semua* (positif) → *Sebagian … tidak*. Keterangan waktu **sebelum** tidak ikut diingkar." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Kuantor", "text": "semua → sebagian" },
+                    { "label": "Predikat", "text": "berdoa → tidak berdoa" },
+                    { "label": "Keterangan", "text": "tetap *sebelum*: jawabannya **C**. Opsi D dan E mengganti peristiwanya" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 11 di video kelas, dibahas mulai menit 41.11." }
+              ]
+            },
+            {
+              "id": "tiu-silo1-09",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebagian buku di rak itu tidak berlabel. Manakah ingkaran dari pernyataan tersebut?" }
+              ],
+              "opsi": {
+                "A": "Sebagian buku di rak itu berlabel.",
+                "B": "Semua buku di rak itu berlabel.",
+                "C": "Semua buku di rak itu tidak berlabel.",
+                "D": "Sebagian besar buku di rak itu berlabel.",
+                "E": "Separuh buku di rak itu tidak berlabel."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** *Sebagian … tidak* (negatif) → *Semua …* (positif). Kuantor dan tandanya sama-sama dibalik." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Ingkarkan", "text": "sebagian → semua, tidak berlabel → berlabel: **Semua buku di rak itu berlabel**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 9 di video kelas, dibahas mulai menit 37.05." }
+              ]
+            },
+            {
+              "id": "tiu-silo1-10",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Tidak ada siswa kelas XII yang terlambat. Manakah ingkaran dari pernyataan tersebut?" }
+              ],
+              "opsi": {
+                "A": "Semua siswa kelas XII terlambat.",
+                "B": "Siswa kelas XII wajib datang tepat waktu.",
+                "C": "Sebagian siswa kelas XII datang tepat waktu.",
+                "D": "Ada siswa kelas XII yang terlambat.",
+                "E": "Semua siswa kelas XII datang tepat waktu."
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** ubah dulu *tidak ada* menjadi *semua … tidak*, baru diingkar. Bentuk kalimat ini dipakai di soal SKD 2024." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Ubah", "text": "tidak ada siswa yang terlambat = semua siswa tidak terlambat" },
+                    { "label": "Ingkarkan", "text": "semua (negatif) → ada (positif): **ada siswa kelas XII yang terlambat**" },
+                    { "label": "Jebakan", "text": "*tepat waktu* bukan lawan *terlambat*: datang lebih awal juga tidak terlambat" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 10 di video kelas, dibahas mulai menit 39.43." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ekuivalen",
+          "judul": "Ekuivalen & Kontraposisi",
+          "subjudul": "Kalimat lain yang maknanya sama, dan dua jebakan yang tidak setara",
+          "referensi": [
+            { "judul": "Video kelas TIU: Silogisme Part 1 (Al Faiz)", "url": "https://drive.google.com/file/d/1w4k-mw_lO1Rdx_RNQvQ0XLAPKmCpMHQM/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Ekuivalen (≡) = setara, maknanya sama walau kalimatnya lain." },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Dan, atau", "text": "boleh dibalik: p ∧ q ≡ q ∧ p, p ∨ q ≡ q ∨ p. \"Beli jeruk dan apel\" sama dengan \"beli apel dan jeruk\"." },
+                { "label": "Kontraposisi", "text": "tukar posisi, lalu ingkarkan keduanya." }
+              ]
+            },
+            { "type": "rumus", "text": "p → q ≡ ~q → ~p" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Konvers, tidak setara", "text": "p → q ≢ q → p. \"Semua orang Jakarta cantik\" tidak berarti \"yang cantik pasti orang Jakarta\"." },
+                { "label": "Invers, tidak setara", "text": "p → q ≢ ~p → ~q. \"Jika belajar maka naik kelas\" tidak berarti \"jika tidak belajar maka tidak naik kelas\"." }
+              ]
+            },
+            { "type": "paragraph", "text": "Kalau pernyataannya memuat kuantor, kuantornya ikut diingkar saat kontraposisi: *beberapa … tidak* berubah menjadi *semua …*." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-silo1-14",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Pernyataan \"Jika hari hujan, maka sungai meluap\" ekuivalen dengan …" }
+              ],
+              "opsi": {
+                "A": "Hari hujan dan sungai meluap.",
+                "B": "Jika sungai tidak meluap maka hari tidak hujan.",
+                "C": "Hari tidak hujan dan sungai tidak meluap.",
+                "D": "Jika hari tidak hujan maka sungai tidak meluap.",
+                "E": "Jika sungai meluap maka hari hujan."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** ekuivalen implikasi = **kontraposisi**: tukar posisi dan ingkarkan keduanya." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Simbol", "text": "hujan (p) → meluap (q) ≡ ~q → ~p" },
+                    { "label": "Kalimat", "text": "jika sungai **tidak meluap** maka hari **tidak hujan**" },
+                    { "label": "Jebakan", "text": "D adalah invers (~p → ~q) dan E adalah konvers (q → p); keduanya tidak setara" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 14 di video kelas, dibahas mulai menit 58.00." }
+              ]
+            },
+            {
+              "id": "tiu-silo1-15",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Pernyataan yang ekuivalen dengan \"Jika beberapa siswa tidak masuk sekolah, maka pelajaran tidak berjalan dengan baik\" adalah …" }
+              ],
+              "opsi": {
+                "A": "Jika pelajaran berjalan dengan baik, maka beberapa siswa tidak masuk sekolah.",
+                "B": "Jika pelajaran berjalan dengan baik, maka beberapa siswa masuk sekolah.",
+                "C": "Jika pelajaran berjalan dengan baik, maka semua siswa masuk sekolah.",
+                "D": "Jika semua siswa masuk sekolah, maka pelajaran bisa berjalan dengan baik.",
+                "E": "Jika semua siswa tidak masuk sekolah, maka pelajaran bisa berjalan dengan baik."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kontraposisi, dan **kuantornya ikut diingkar**: ~(beberapa tidak masuk) = semua masuk." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Bagian depan baru", "text": "~q: pelajaran berjalan dengan baik" },
+                    { "label": "Bagian belakang baru", "text": "~p: ingkaran *beberapa siswa tidak masuk* adalah *semua siswa masuk*" },
+                    { "label": "Hasil", "text": "**C**. Opsi D adalah invers, jadi tidak setara" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 15 di video kelas, dibahas mulai menit 59.00." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kesimpulan",
+          "judul": "Modus Ponens, Tollens & Silogisme",
+          "subjudul": "Tiga pola penarikan kesimpulan dari implikasi",
+          "referensi": [
+            { "judul": "Video kelas TIU: Silogisme Part 1 (Al Faiz)", "url": "https://drive.google.com/file/d/1w4k-mw_lO1Rdx_RNQvQ0XLAPKmCpMHQM/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            {
+              "type": "list",
+              "items": [
+                { "label": "Modus ponens", "text": "p → q dan p terjadi, jadi q pasti terjadi." },
+                { "label": "Modus tollens", "text": "p → q dan q tidak terjadi, jadi p juga tidak. Ini kontraposisi yang dipakai." },
+                { "label": "Silogisme", "text": "p → q dan q → r, jadi p → r. Coret huruf tengah yang sama, sambung kedua ujungnya." },
+                { "label": "Rantai panjang", "text": "p → q → r → s, jadi p → s." }
+              ]
+            },
+            { "type": "rumus", "text": "p → r ≡ ~r → ~p" },
+            { "type": "paragraph", "text": "Kalau p → r tidak ada di opsi, cari kontraposisinya. *Selalu … dengan*, *setiap … diikuti*, *meningkatkan*, dan *menyebabkan* juga implikasi." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-silo1-21",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Jika Desire mengikuti pelatihan intensif maka dia akan mendapatkan sertifikasi profesional." },
+                { "type": "paragraph", "text": "Diketahui bahwa Desire telah mengikuti pelatihan intensif dengan penuh dedikasi." },
+                { "type": "paragraph", "text": "Berdasarkan informasi tersebut kesimpulan yang paling tepat adalah …" }
+              ],
+              "opsi": {
+                "A": "Desire tidak akan mendapatkan sertifikasi karena pelatihannya tidak relevan.",
+                "B": "Desire mungkin mendapatkan sertifikasi jika dia memenuhi syarat lain.",
+                "C": "Desire mendapatkan sertifikasi profesional.",
+                "D": "Desire mengikuti pelatihan setelah mendapat sertifikasi.",
+                "E": "Pelatihan yang diikuti oleh Desire tidak terkait dengan sertifikasi yang diberikan."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** **modus ponens**: p terjadi, maka q pasti terjadi. Tambahan *dengan penuh dedikasi* tidak mengubah apa pun." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Simbol", "text": "p → q dan p, jadi q" },
+                    { "label": "Kesimpulan", "text": "**Desire mendapatkan sertifikasi profesional**. Opsi B ragu-ragu padahal premisnya pasti" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 21 di video kelas, dibahas mulai menit 01.14.50." }
+              ]
+            },
+            {
+              "id": "tiu-silo1-22",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Jika Rahmi rajin belajar maka ia naik kelas." },
+                { "type": "paragraph", "text": "Rahmi tidak naik kelas. Kesimpulannya adalah …" }
+              ],
+              "opsi": {
+                "A": "Rahmi naik kelas.",
+                "B": "Rahmi rajin belajar.",
+                "C": "Rahmi adalah anak yang pintar.",
+                "D": "Rahmi tidak rajin belajar.",
+                "E": "Tidak dapat disimpulkan."
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** **modus tollens**: bagian belakang (q) tidak terjadi, maka bagian depan (p) juga tidak." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Simbol", "text": "p → q dan ~q, jadi ~p" },
+                    { "label": "Kesimpulan", "text": "**Rahmi tidak rajin belajar**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 22 di video kelas, dibahas mulai menit 01.20.40. Dibandingkan langsung dengan nomor 23 yang polanya tidak dapat disimpulkan." }
+              ]
+            },
+            {
+              "id": "tiu-silo1-17",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Setiap kenaikan harga bahan bakar minyak (BBM) pasti diikuti oleh kenaikan tarif angkutan umum." },
+                { "type": "paragraph", "text": "Setiap kenaikan tarif angkutan umum selalu diikuti kenaikan harga kebutuhan pokok." },
+                { "type": "paragraph", "text": "Manakah simpulan yang tepat?" }
+              ],
+              "opsi": {
+                "A": "Setiap terjadi kenaikan harga BBM pasti diikuti kenaikan harga kebutuhan pokok.",
+                "B": "Setiap kenaikan kebutuhan pokok selalu diikuti kenaikan tarif angkutan umum.",
+                "C": "Setiap terjadi kenaikan harga BBM belum tentu diikuti kenaikan harga kebutuhan pokok.",
+                "D": "Kenaikan tarif angkutan umum selalu disebabkan kenaikan harga BBM.",
+                "E": "Harga kebutuhan pokok hanya naik jika ada kenaikan tarif angkutan umum."
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** *setiap … diikuti* = implikasi. Huruf yang sama di tengah (q) dicoret, ujung disambung." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Simbol", "text": "BBM (p) → tarif (q), tarif (q) → kebutuhan pokok (r)" },
+                    { "label": "Silogisme", "text": "p → r: **kenaikan BBM pasti diikuti kenaikan harga kebutuhan pokok**" },
+                    { "label": "Jebakan", "text": "B dan D konvers (dibalik arahnya), E menambah kata *hanya*" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 17 di video kelas, dibahas mulai menit 01.07.48." }
+              ]
+            },
+            {
+              "id": "tiu-silo1-18",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Ayah selalu bepergian dengan ibu. Ibu selalu bepergian dengan adik." },
+                { "type": "paragraph", "text": "Manakah simpulan yang tepat?" }
+              ],
+              "opsi": {
+                "A": "Jika ayah tidak bepergian, maka adik bepergian.",
+                "B": "Jika ibu bepergian, maka ayah tidak bepergian.",
+                "C": "Jika adik tidak bepergian, maka ayah tidak bepergian.",
+                "D": "Jika adik bepergian, maka ayah tidak bepergian.",
+                "E": "Jika adik tidak bepergian, maka ayah bepergian."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kalau bentuk p → r tidak ada di opsi, cari **kontraposisinya**: ~r → ~p." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Simbol", "text": "\"Ayah selalu bepergian dengan ibu\" = ayah pergi (p) → ibu pergi (q); q → adik pergi (r)" },
+                    { "label": "Silogisme", "text": "p → r: jika ayah pergi maka adik pergi" },
+                    { "label": "Kontraposisi", "text": "~r → ~p: **jika adik tidak bepergian, maka ayah tidak bepergian**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 18 di video kelas, dibahas mulai menit 01.09.30." }
+              ]
+            },
+            {
+              "id": "tiu-silo1-26",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Jika Govita rajin membaca dan sering latihan soal maka ia akan hafal dan paham materi." },
+                { "type": "paragraph", "text": "Jika ia hafal dan paham materi maka nilainya akan sempurna." },
+                { "type": "paragraph", "text": "Jika nilainya sempurna maka ia akan lulus SKD." },
+                { "type": "paragraph", "text": "Ternyata Govita rajin membaca dan sering latihan soal." },
+                { "type": "paragraph", "text": "Simpulan yang tepat dari semua premis di atas adalah …" }
+              ],
+              "opsi": {
+                "A": "Govita tidak hafal dan paham materi.",
+                "B": "Govita lulus SKD.",
+                "C": "Govita memiliki nilai yang tidak sempurna.",
+                "D": "Govita jarang membaca.",
+                "E": "Govita tidak paham materi dan nilainya menurun."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** sambung rantainya sampai ujung, lalu pakai **modus ponens** dengan fakta terakhir." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Rantai", "text": "p → q → r → s, jadi p → s" },
+                    { "label": "Fakta", "text": "p terjadi (rajin membaca dan sering latihan)" },
+                    { "label": "Kesimpulan", "text": "s: **Govita lulus SKD**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 26 di video kelas, dibahas mulai menit 01.30.53." }
+              ]
+            },
+            {
+              "id": "tiu-silo1-34",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Jumlah calon pekerja yang lebih tinggi daripada kesempatan kerja meningkatkan jumlah pengangguran." },
+                { "type": "paragraph", "text": "Banyaknya jumlah pengangguran meningkatkan angka kemiskinan. Jika angka kemiskinan meningkat maka angka kriminalitas akan meningkat." },
+                { "type": "paragraph", "text": "Berdasarkan informasi tersebut, manakah kesimpulan yang benar?" }
+              ],
+              "opsi": {
+                "A": "Angka kemiskinan selalu meningkat karena kemiskinan bukan merupakan masalah yang baru.",
+                "B": "Peningkatan angka kriminalitas yang tidak bisa dihindari menyebabkan jumlah calon pekerja lebih tinggi daripada kesempatan kerja.",
+                "C": "Kemiskinan bukanlah masalah baru karena calon pekerja lebih tinggi daripada kesempatan kerja.",
+                "D": "Jumlah calon pekerja yang melebihi kesempatan kerja meningkatkan angka kriminalitas.",
+                "E": "Angka kemiskinan yang meningkat menyebabkan jumlah calon pekerja tidak seimbang dengan kesempatan kerja."
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** *meningkatkan* dan *menyebabkan* = sebab → akibat. Arah panahnya tidak boleh dibalik." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Rantai", "text": "calon pekerja berlebih (p) → pengangguran (q) → kemiskinan (r) → kriminalitas (s)" },
+                    { "label": "Silogisme", "text": "p → s: **jumlah calon pekerja yang melebihi kesempatan kerja meningkatkan kriminalitas**" },
+                    { "label": "Jebakan", "text": "B dan E membalik arah sebab–akibat; A dan C menambah info *bukan masalah baru*" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 34 di video kelas, dibahas mulai menit 01.53.07." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tidak-setara",
+          "judul": "Tidak Dapat Disimpulkan",
+          "subjudul": "Saat yang diketahui adalah bagian depan yang diingkar",
+          "referensi": [
+            { "judul": "Video kelas TIU: Silogisme Part 1 (Al Faiz)", "url": "https://drive.google.com/file/d/1w4k-mw_lO1Rdx_RNQvQ0XLAPKmCpMHQM/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Implikasi hanya menjamin satu arah: dari p ke q. \"Jika Faiz belajar maka ia naik kelas\", lalu Faiz tidak belajar: apakah ia naik kelas? Belum tentu, bisa saja ia naik karena hal lain." },
+            {
+              "type": "list",
+              "items": [
+                { "label": "p → q dan ~p", "text": "**tidak dapat disimpulkan** (TDDS), karena ~p → ~q (invers) tidak setara." },
+                { "label": "p → q dan q", "text": "juga tidak dapat disimpulkan, karena q → p (konvers) tidak setara." },
+                { "label": "p → q dan ~q", "text": "ini bisa: tollens, ~p." }
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Cara cepat",
+              "content": [
+                { "type": "paragraph", "text": "Lihat premis terakhir. Kalau ia mengingkari bagian **depan** implikasi, langsung cari opsi *tidak dapat disimpulkan*. Kalau ia mengingkari bagian **belakang**, pakai tollens." }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tiu-silo1-24",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Jika Kopdes memperoleh keuntungan, maka negara menjadi kaya. Kopdes tidak memperoleh keuntungan." },
+                { "type": "paragraph", "text": "Simpulan yang tepat adalah …" }
+              ],
+              "opsi": {
+                "A": "Negara menjadi kaya.",
+                "B": "Negara tidak menjadi kaya.",
+                "C": "Pendapatan negara menurun.",
+                "D": "Kopdes mengalami kerugian.",
+                "E": "Tidak dapat disimpulkan apakah negara menjadi kaya."
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** premis kedua mengingkari bagian **depan** (~p). Pola ini tidak menghasilkan kesimpulan pasti." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Simbol", "text": "p → q dan ~p" },
+                    { "label": "Jebakan", "text": "B memakai invers (~p → ~q) yang tidak setara; negara bisa kaya dari sumber lain" },
+                    { "label": "Jawaban", "text": "**tidak dapat disimpulkan**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 24 di video kelas, dibahas mulai menit 01.23.47." }
+              ]
+            },
+            {
+              "id": "tiu-silo1-25",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Jika tubuh sehat, maka jiwa akan sehat pula. Jika jiwa sehat, maka proses hidup akan dijalani dengan sehat." },
+                { "type": "paragraph", "text": "Goku memiliki tubuh yang tidak sehat." },
+                { "type": "paragraph", "text": "Manakah simpulan yang tepat?" }
+              ],
+              "opsi": {
+                "A": "Proses hidup Goku dijalani dengan tidak sehat.",
+                "B": "Proses hidup Goku dijalani dengan sehat.",
+                "C": "Goku memiliki jiwa yang tidak sehat.",
+                "D": "Goku memiliki jiwa yang sehat.",
+                "E": "Tidak dapat disimpulkan."
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** sambungkan dulu rantainya (p → r), lalu lihat fakta: yang diketahui ~p, bagian depan yang diingkar." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Rantai", "text": "tubuh sehat (p) → jiwa sehat (q) → hidup sehat (r), jadi p → r" },
+                    { "label": "Fakta", "text": "tubuh tidak sehat = ~p" },
+                    { "label": "Jawaban", "text": "**tidak dapat disimpulkan**; A dan C memakai invers" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 25 di video kelas, dibahas mulai menit 01.27.48." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "soal-kuantor",
+          "judul": "Soal Kuantor: Semua & Tidak Ada",
+          "subjudul": "Model soal asli SKD 2024: kesimpulan pasti, mungkin, dan paling lengkap",
+          "referensi": [
+            { "judul": "Video kelas TIU: Silogisme Part 1 (Al Faiz)", "url": "https://drive.google.com/file/d/1w4k-mw_lO1Rdx_RNQvQ0XLAPKmCpMHQM/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Soal SKD 2024 banyak berbentuk kuantor. Ubah ke implikasi, lalu pakai silogisme atau tollens." },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Semua A adalah B", "text": "A → B." },
+                { "label": "Tidak ada A yang B", "text": "A → ~B (semua A tidak B)." },
+                { "label": "X tidak punya sifat B", "text": "X bukan A (tollens)." },
+                { "label": "X punya sifat lain", "text": "X **mungkin** A, karena premis tidak melarangnya. Pengajar menyebutnya *logika mungkin*." }
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "\"Paling lengkap menggambarkan seluruh …\"",
+              "content": [
+                { "type": "paragraph", "text": "Pilih opsi yang berlaku untuk **semua** anggota: *semua …* atau *tidak ada …*. Opsi *beberapa* atau *tidak semua* bisa benar, tetapi tidak lengkap." }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "tiu-silo1-27",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Semua hewan yang berada di Kebun Binatang A merupakan hewan herbivora." },
+                { "type": "paragraph", "text": "Menurut para peneliti dari Universitas Halu Oleo, hewan herbivora adalah hewan dengan rasa takut yang tinggi." },
+                { "type": "paragraph", "text": "Pernyataan manakah yang menggambarkan seluruh hewan di Kebun Binatang A berdasarkan kedua premis?" }
+              ],
+              "opsi": {
+                "A": "Hewan yang berada di Kebun Binatang A memiliki rasa takut yang tinggi.",
+                "B": "Beberapa hewan herbivora memiliki rasa takut yang tinggi.",
+                "C": "Semua hewan herbivora berada di Kebun Binatang A.",
+                "D": "Semua hewan dengan rasa takut yang tinggi berada di Kebun Binatang A.",
+                "E": "Hewan yang berada di Kebun Binatang A merupakan hewan karnivora."
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** *Semua A adalah B* dan *B adalah C* = silogisme. Pertanyaannya tentang **seluruh hewan di Kebun Binatang A**, jadi kesimpulan harus diawali hewan Kebun Binatang A." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Rantai", "text": "Kebun Binatang A (p) → herbivora (q) → rasa takut tinggi (r)" },
+                    { "label": "Kesimpulan", "text": "p → r: **hewan Kebun Binatang A memiliki rasa takut yang tinggi**" },
+                    { "label": "Jebakan", "text": "C dan D konvers; B benar tetapi tidak menggambarkan hewan Kebun Binatang A" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 27 di video kelas, dibahas mulai menit 01.32.10." }
+              ]
+            },
+            {
+              "id": "tiu-silo1-28",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Tidak ada pemain voli yang memiliki rambut gondrong." },
+                { "type": "paragraph", "text": "Semua pemain Desa Mawar adalah pemain voli." },
+                { "type": "paragraph", "text": "Pernyataan manakah yang secara lengkap menggambarkan rambut seluruh pemain Desa Mawar?" }
+              ],
+              "opsi": {
+                "A": "Semua pemain Desa Mawar memiliki rambut gondrong.",
+                "B": "Sebagian pemain Desa Mawar memiliki rambut gondrong.",
+                "C": "Tidak ada pemain Desa Mawar yang memiliki rambut gondrong.",
+                "D": "Semua pemain voli memiliki rambut gondrong.",
+                "E": "Tidak semua pemain Desa Mawar memiliki rambut gondrong."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** ubah *tidak ada* menjadi implikasi, lalu sambung: Desa Mawar → voli → tidak gondrong." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Simbol", "text": "voli (q) → tidak gondrong (~r); Desa Mawar (p) → voli (q)" },
+                    { "label": "Silogisme", "text": "p → ~r: semua pemain Desa Mawar tidak gondrong = **tidak ada pemain Desa Mawar yang gondrong**" },
+                    { "label": "Jebakan", "text": "E benar tetapi tidak *lengkap*: soal meminta gambaran seluruh pemain" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 28 di video kelas, dibahas mulai menit 01.36.36." }
+              ]
+            },
+            {
+              "id": "tiu-silo1-29",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Semua hewan ternak Pak Toni memiliki kuku dan kulit yang sehat." },
+                { "type": "paragraph", "text": "Hal ini terjadi karena Pak Toni merawat hewan tersebut dengan baik." },
+                { "type": "paragraph", "text": "Semua hewan ternak yang ada di dinas peternakan merupakan hewan ternak yang memiliki kuku dan kulit yang sakit." },
+                { "type": "paragraph", "text": "Kesimpulan dari kedua premis di atas adalah …" }
+              ],
+              "opsi": {
+                "A": "Semua hewan ternak yang ada di dinas peternakan merupakan hewan ternak Pak Toni.",
+                "B": "Sebagian hewan ternak di dinas peternakan merupakan hewan ternak Pak Toni.",
+                "C": "Semua hewan ternak yang ada di dinas peternakan bukan hewan ternak Pak Toni.",
+                "D": "Hewan ternak yang ada di dinas peternakan dirawat dengan baik.",
+                "E": "Sebagian hewan ternak di dinas peternakan dirawat oleh Pak Toni."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** **tollens**: hewan Pak Toni pasti sehat; hewan dinas sakit, jadi hewan dinas bukan milik Pak Toni." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Simbol", "text": "ternak Pak Toni (p) → sehat (q); hewan dinas → ~q" },
+                    { "label": "Tollens", "text": "~q → ~p: **semua hewan ternak di dinas peternakan bukan hewan ternak Pak Toni**" },
+                    { "label": "Jebakan", "text": "D: kalimat *dirawat dengan baik* hanya alasan, bukan premis yang bisa dibalik" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 29 di video kelas, dibahas mulai menit 01.39.31." }
+              ]
+            },
+            {
+              "id": "tiu-silo1-31",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Semua mangga di ladang Bapak X tidak manis karena turun hujan." },
+                { "type": "paragraph", "text": "Ibu membawa pulang mangga manis." },
+                { "type": "paragraph", "text": "Manakah pernyataan yang tepat …" }
+              ],
+              "opsi": {
+                "A": "Ibu membawa pulang mangga yang berasal dari ladang Bapak X.",
+                "B": "Mangga di ladang Bapak X dibeli oleh Ibu.",
+                "C": "Bapak X menjual mangganya kepada Ibu.",
+                "D": "Ibu membawa pulang mangga yang tidak berasal dari ladang Bapak X.",
+                "E": "Ibu membeli mangga di ladang Bapak Y."
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** **tollens** lagi: mangga Bapak X pasti tidak manis. Mangga yang manis pasti bukan dari ladang Bapak X." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Simbol", "text": "ladang Bapak X (p) → tidak manis (~q); mangga Ibu manis (q)" },
+                    { "label": "Tollens", "text": "q → ~p: **mangga Ibu tidak berasal dari ladang Bapak X**" },
+                    { "label": "Jebakan", "text": "E menambah tokoh baru (Bapak Y) yang tidak ada di premis" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 31 di video kelas, dibahas mulai menit 01.46.05." }
+              ]
+            },
+            {
+              "id": "tiu-silo1-32",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Tidak ada yang memiliki mobil berwarna merah di Kota A." },
+                { "type": "paragraph", "text": "Mobil berwarna biru terparkir di depan kantor kelurahan." },
+                { "type": "paragraph", "text": "Kesimpulan dari kedua premis tersebut adalah …" }
+              ],
+              "opsi": {
+                "A": "Mobil berwarna biru yang terparkir di depan kantor kelurahan berasal dari Kota A.",
+                "B": "Semua mobil yang terparkir di depan kantor kelurahan berasal dari Kota A.",
+                "C": "Tidak ada mobil dari Kota A yang terparkir di depan kantor kelurahan.",
+                "D": "Mobil berwarna merah terparkir di depan kantor kelurahan.",
+                "E": "Mobil berwarna biru yang terparkir di depan kantor kelurahan mungkin berasal dari Kota A."
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** premis hanya melarang mobil **merah** di Kota A. Mobil biru tidak dilarang, jadi asalnya hanya **mungkin** Kota A." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Simbol", "text": "Kota A → tidak merah; mobil biru = tidak merah" },
+                    { "label": "Logika mungkin", "text": "tidak merah tidak membuktikan dari Kota A (konvers), juga tidak membuktikan bukan dari Kota A" },
+                    { "label": "Jawaban", "text": "**mungkin berasal dari Kota A**; A terlalu pasti, C terlalu menolak" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 32 di video kelas, dibahas mulai menit 01.46.58." }
+              ]
+            },
+            {
+              "id": "tiu-silo1-33",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Perusahaan X rutin mengundang polisi untuk melakukan penyuluhan tentang kepatuhan berlalu lintas kepada semua karyawan sehingga tidak ada karyawan di Perusahaan X yang terkena razia." },
+                { "type": "paragraph", "text": "Perusahaan X terletak di Kota C dan saat ini sedang dilakukan razia di Kota C sehingga banyak warga yang terkena razia." },
+                { "type": "paragraph", "text": "Pernyataan manakah yang paling lengkap menggambarkan status seluruh karyawan Perusahaan X dalam razia tersebut?" }
+              ],
+              "opsi": {
+                "A": "Karyawan di Perusahaan X pasti terkena razia.",
+                "B": "Tidak ada karyawan Perusahaan X yang terkena razia.",
+                "C": "Beberapa karyawan di Perusahaan X tidak terkena razia.",
+                "D": "Beberapa karyawan di Perusahaan X tidak mengikuti penyuluhan berlalu lintas.",
+                "E": "Semua karyawan di Perusahaan X terkena razia."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** premis pertama sudah menyebut status karyawan: **tidak ada** yang terkena razia. Banyaknya warga yang terkena razia tidak mengubahnya." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Kunci", "text": "*paling lengkap … seluruh karyawan* → pilih kuantor yang mencakup semua karyawan" },
+                    { "label": "Jawaban", "text": "**tidak ada karyawan Perusahaan X yang terkena razia**" },
+                    { "label": "Jebakan", "text": "C benar tetapi hanya *beberapa*, jadi tidak lengkap" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 33 di video kelas, dibahas mulai menit 01.50.37." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "amazing-tiu",
+          "judul": "Amazing TIU",
+          "subjudul": "Lembar tugas: campuran semua pola, model soal SKD 2024–2026",
+          "referensi": [
+            { "judul": "Video kelas TIU: Silogisme Part 1 (Al Faiz)", "url": "https://drive.google.com/file/d/1w4k-mw_lO1Rdx_RNQvQ0XLAPKmCpMHQM/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Campuran semua pola. Untuk tiap soal: **tandai p, q, r, ubah ke simbol, cocokkan pola**, lalu coret opsi yang menambah informasi." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-silo1-amazing-01",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sari menyerahkan formulir melalui loket atau melalui pos. Formulir Sari tidak dikirim melalui pos." },
+                { "type": "paragraph", "text": "Simpulan manakah yang tepat?" }
+              ],
+              "opsi": {
+                "A": "Sari belum menyerahkan formulirnya.",
+                "B": "Sari mengirim salinan formulir melalui pos.",
+                "C": "Sari menyerahkan formulir melalui loket.",
+                "D": "Formulir Sari ditolak di loket.",
+                "E": "Sari menyerahkan formulir melalui kedua cara."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** disjungsi: satu pilihan gugur (pos), sisanya pasti (loket)." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Simbol", "text": "loket ∨ pos dan ~pos, jadi **loket**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 1 di lembar tugas *Amazing Silogisme Part 1* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-silo1-amazing-02",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Semua peserta menyimpan kartu ujian. Manakah ingkaran dari pernyataan tersebut?" }
+              ],
+              "opsi": {
+                "A": "Ada peserta yang tidak menyimpan kartu ujian.",
+                "B": "Setiap peserta wajib menyimpan kartu ujian.",
+                "C": "Semua peserta memiliki kartu ujian.",
+                "D": "Ada peserta yang menyimpan kartu ujian.",
+                "E": "Hanya peserta yang menyimpan kartu ujian."
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** ~(semua) = ada/sebagian … tidak." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Ingkarkan", "text": "**ada peserta yang tidak menyimpan kartu ujian**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 2 di lembar tugas *Amazing Silogisme Part 1* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-silo1-amazing-03",
+              "sumber": { "jenis": "model", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Setiap naskah yang lolos seleksi masuk ke tahap penyuntingan. Setiap naskah yang masuk ke tahap penyuntingan mendapat nomor produksi." },
+                { "type": "paragraph", "text": "Simpulan manakah yang tepat?" }
+              ],
+              "opsi": {
+                "A": "Setiap naskah bernomor produksi telah lolos seleksi.",
+                "B": "Setiap naskah yang disunting telah lolos seleksi.",
+                "C": "Naskah yang gagal seleksi pasti tidak bernomor produksi.",
+                "D": "Setiap naskah yang lolos seleksi mendapat nomor produksi.",
+                "E": "Naskah yang gagal seleksi tidak dapat disunting."
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** silogisme: coret *penyuntingan* yang muncul dua kali, sambung ujungnya." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Rantai", "text": "lolos (p) → disunting (q) → bernomor (r)" },
+                    { "label": "Kesimpulan", "text": "p → r: **naskah lolos seleksi mendapat nomor produksi**" },
+                    { "label": "Jebakan", "text": "A dan B konvers; C dan E invers" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 3 di lembar tugas *Amazing Silogisme Part 1* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-silo1-amazing-04",
+              "sumber": { "jenis": "model", "tahun": 2025 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Tidak ada warga Desa Arum yang memiliki sepeda berwarna kuning. Sebuah sepeda merah terparkir di depan balai desa." },
+                { "type": "paragraph", "text": "Apa yang dapat disimpulkan tentang pemilik sepeda merah itu?" }
+              ],
+              "opsi": {
+                "A": "Pemiliknya pasti warga Desa Arum.",
+                "B": "Pemiliknya mungkin warga Desa Arum.",
+                "C": "Pemiliknya pasti warga desa lain.",
+                "D": "Pemiliknya juga memiliki sepeda kuning.",
+                "E": "Pemiliknya hanya memiliki sepeda merah."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** **logika mungkin**: yang dilarang hanya sepeda kuning. Sepeda merah tidak dilarang dan tidak dijamin." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Jawaban", "text": "pemiliknya **mungkin** warga Desa Arum; A dan C terlalu pasti" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 4 di lembar tugas *Amazing Silogisme Part 1* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-silo1-amazing-05",
+              "sumber": { "jenis": "model", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Setiap peti yang dikirim dari Gudang Timur memiliki segel biru. Peti yang baru diterima Raka memiliki segel merah dan tidak memiliki segel biru." },
+                { "type": "paragraph", "text": "Simpulan manakah yang tepat?" }
+              ],
+              "opsi": {
+                "A": "Peti Raka dikirim dari Gudang Barat.",
+                "B": "Segel peti Raka diganti dalam perjalanan.",
+                "C": "Semua peti dari luar Gudang Timur bersegel merah.",
+                "D": "Gudang Timur mengirim peti tanpa segel kepada Raka.",
+                "E": "Peti Raka tidak dikirim dari Gudang Timur."
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** **tollens**: tidak bersegel biru → bukan dari Gudang Timur. Segel merah hanya pengecoh." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Simbol", "text": "Timur (p) → biru (q) dan ~q, jadi **~p**" },
+                    { "label": "Jebakan", "text": "A menambah tempat baru (Gudang Barat)" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 5 di lembar tugas *Amazing Silogisme Part 1* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-silo1-amazing-06",
+              "sumber": { "jenis": "model", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Setiap koperasi yang memperoleh dana pembinaan mendapat pendampingan. Koperasi Harapan tidak memperoleh dana pembinaan." },
+                { "type": "paragraph", "text": "Apa yang dapat disimpulkan tentang pendampingan bagi Koperasi Harapan?" }
+              ],
+              "opsi": {
+                "A": "Koperasi Harapan pasti mendapat pendampingan.",
+                "B": "Koperasi Harapan harus menunggu pencairan dana.",
+                "C": "Koperasi Harapan pasti tidak mendapat pendampingan.",
+                "D": "Belum dapat dipastikan apakah koperasi itu mendapat pendampingan.",
+                "E": "Koperasi Harapan telah menyelesaikan pendampingan."
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** yang diingkar bagian **depan** (~p) → tidak dapat disimpulkan." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Simbol", "text": "p → q dan ~p" },
+                    { "label": "Jawaban", "text": "**belum dapat dipastikan**; C memakai invers" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 6 di lembar tugas *Amazing Silogisme Part 1* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-silo1-amazing-07",
+              "sumber": { "jenis": "model", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Seluruh karyawan Perusahaan X mengikuti penyuluhan tertib berlalu lintas. Ketika polisi mengadakan razia di Kota C, banyak warga terkena razia, tetapi tidak satu pun karyawan Perusahaan X terkena razia." },
+                { "type": "paragraph", "text": "Pernyataan manakah yang sesuai dengan bacaan?" }
+              ],
+              "opsi": {
+                "A": "Setiap warga yang terkena razia saat itu berasal dari luar kelompok karyawan Perusahaan X.",
+                "B": "Setiap warga yang tidak terkena razia saat itu bekerja di Perusahaan X.",
+                "C": "Semua warga Kota C yang mengikuti penyuluhan bekerja di Perusahaan X.",
+                "D": "Semua warga di luar Perusahaan X terkena razia pada saat itu.",
+                "E": "Tidak seorang pun warga yang terkena razia pernah mengikuti penyuluhan."
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** karyawan X → tidak kena razia. Kontraposisinya: kena razia → bukan karyawan X." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Kontraposisi", "text": "**setiap warga yang terkena razia bukan karyawan Perusahaan X**" },
+                    { "label": "Jebakan", "text": "B konvers; E terlalu jauh, warga lain bisa saja pernah ikut penyuluhan" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 7 di lembar tugas *Amazing Silogisme Part 1* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-silo1-amazing-08",
+              "sumber": { "jenis": "model", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Tidak semua kios di pasar buka pada hari Minggu. Setiap kios yang menjual sarapan buka pada hari Minggu." },
+                { "type": "paragraph", "text": "Simpulan manakah yang pasti benar?" }
+              ],
+              "opsi": {
+                "A": "Semua kios yang buka pada hari Minggu menjual sarapan.",
+                "B": "Ada kios di pasar yang tidak menjual sarapan.",
+                "C": "Tidak ada kios di pasar yang menjual sarapan.",
+                "D": "Ada kios penjual sarapan yang tutup pada hari Minggu.",
+                "E": "Semua kios di pasar yang tidak menjual sarapan tutup pada hari Minggu."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** *tidak semua* = **sebagian … tidak**: ada kios yang tutup hari Minggu. Lalu tollens." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Fakta", "text": "ada kios yang tidak buka hari Minggu" },
+                    { "label": "Tollens", "text": "sarapan → buka, jadi tidak buka → tidak menjual sarapan" },
+                    { "label": "Jawaban", "text": "**ada kios yang tidak menjual sarapan**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 8 di lembar tugas *Amazing Silogisme Part 1* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-silo1-amazing-09",
+              "sumber": { "jenis": "model", "tahun": 2025 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Tidak ada kain produksi Pabrik R yang bermotif garis. Beberapa seragam panitia dibuat dari kain bermotif garis." },
+                { "type": "paragraph", "text": "Simpulan manakah yang tepat?" }
+              ],
+              "opsi": {
+                "A": "Semua seragam panitia dibuat dari kain produksi Pabrik R.",
+                "B": "Tidak satu pun seragam panitia memakai kain produksi Pabrik R.",
+                "C": "Semua kain bermotif garis digunakan untuk seragam panitia.",
+                "D": "Sebagian kain produksi Pabrik R digunakan untuk seragam panitia.",
+                "E": "Sebagian seragam panitia memakai kain yang tidak diproduksi Pabrik R."
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kain bergaris pasti bukan dari Pabrik R (tollens). Kuantor *beberapa* tetap dibawa." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Tollens", "text": "Pabrik R → tidak bergaris, jadi bergaris → bukan Pabrik R" },
+                    { "label": "Jawaban", "text": "**sebagian seragam panitia memakai kain bukan produksi Pabrik R**; B terlalu luas karena seragam lain bisa dari Pabrik R" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 9 di lembar tugas *Amazing Silogisme Part 1* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-silo1-amazing-10",
+              "sumber": { "jenis": "model", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Setiap foto yang lolos kurasi diberi kode pameran. Semua foto yang diberi kode pameran tercatat dalam katalog." },
+                { "type": "paragraph", "text": "Perhatikan ketiga simpulan berikut." },
+                { "type": "paragraph", "text": "(1) Semua foto yang lolos kurasi tercatat dalam katalog.\n(2) Semua foto yang tercatat dalam katalog telah lolos kurasi.\n(3) Foto yang tidak tercatat dalam katalog tidak lolos kurasi." },
+                { "type": "paragraph", "text": "Simpulan manakah yang pasti benar?" }
+              ],
+              "opsi": {
+                "A": "Hanya (1).",
+                "B": "Hanya (2).",
+                "C": "Hanya (1) dan (3).",
+                "D": "Hanya (2) dan (3).",
+                "E": "(1), (2), dan (3)."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** silogisme p → r dan kontraposisinya ~r → ~p sama-sama benar; konvers r → p tidak." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "(1)", "text": "p → r, benar" },
+                    { "label": "(2)", "text": "r → p, konvers, salah" },
+                    { "label": "(3)", "text": "~r → ~p, kontraposisi, benar" },
+                    { "label": "Jawaban", "text": "**hanya (1) dan (3)**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 10 di lembar tugas *Amazing Silogisme Part 1* (Al Faiz)." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "persentase-pecahan-desimal",
       "judul": "Persentase, Pecahan & Desimal",
       "deskripsi": "Hitung cepat persen, pecahan, dan desimal: trik coret, urutan operasi, tanda negatif, pecahan campuran, dan taksiran nilai yang mendekati (model SKD 2026), dengan 44 latihan soal dari video kelas dan lembar Amazing TIU yang ditandai soal asli SKD atau model soal.",
