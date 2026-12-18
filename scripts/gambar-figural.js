@@ -1,4 +1,4 @@
-// Membuat SVG ilustrasi materi figural TIU (serial gambar & analogi gambar) di
+// Membuat SVG ilustrasi materi figural TIU (serial gambar, analogi gambar, penalaran matriks) di
 // materi/gambar/figural/. Jalankan: node scripts/gambar-figural.js
 //
 // Ilustrasi digambar dari data di bawah supaya garisnya tajam saat diperbesar di HP dan mudah
@@ -647,6 +647,183 @@ gambar['serial-putar-cermin'] = deret(
   ['asli', 'putar 90°', 'cermin ↔'],
   { lebarKotak: 130, sela: 50, kanvas: LEBAR5 },
 );
+
+// ── Penalaran matriks ───────────────────────────────────────────────────────
+
+const JINGGA_MUDA = '#ffedd5';
+const BIRU_MUDA = '#dbeafe';
+const ABU_MUDA = '#f3f4f6';
+const cincin = (x, y, r = 14, warna = ORANYE) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${warna}" stroke-width="3.5"/>`;
+
+/**
+ * Kisi 3×3 yang kotaknya menempel, pojok kiri atas di (x, y), sisi kotak `u`. `latar`/`tepi`: warna
+ * per indeks 0–8; `jawab`: indeks kotak jawaban (bingkai hijau).
+ */
+function kisi9(x, y, u, isi9, { latar = {}, tepi = {}, jawab = -1 } = {}) {
+  let s = '';
+  let depan = '';
+  isi9.forEach((k, i) => {
+    const di = [x + (i % 3) * u, y + Math.floor(i / 3) * u];
+    const isiK = k === '?' ? tanya : k;
+    if (i === jawab) depan += kotak(...di, isiK, { ukuran: u, ...BINGKAI_JAWABAN });
+    else if (tepi[i]) depan += kotak(...di, isiK, { ukuran: u, tepi: tepi[i], tebal: 5, latar: latar[i] || '#fff' });
+    else s += kotak(...di, isiK, { ukuran: u, latar: latar[i] || '#fff' });
+  });
+  return s + depan;
+}
+
+/**
+ * Tiga kotak sebaris dengan tanda di antaranya (`+`, `=`, `→`) dan keterangan oranye di bawah tiap
+ * kotak. `atas`: keterangan di atas celah.
+ */
+function baris3(isi3, { tanda = ['→', '→'], ket = [], atas = [], jawab = -1 } = {}) {
+  const u = 130;
+  const sela = 56;
+  const x0 = (LEBAR5 - 3 * u - 2 * sela) / 2;
+  const y = TEPI + (atas.length ? 28 : 0);
+  let s = '';
+  isi3.forEach((k, i) => {
+    const x = x0 + i * (u + sela);
+    s += kotak(x, y, k === '?' ? tanya : k, i === jawab ? { ukuran: u, ...BINGKAI_JAWABAN } : { ukuran: u });
+    if (i < isi3.length - 1) {
+      if (tanda[i]) s += pemisah(x + u + sela / 2, y + u / 2 + 12, tanda[i]);
+      if (atas[i]) s += tulisan(x + u + sela / 2, TEPI + 16, atas[i], { ukuran: 20 });
+    }
+    if (ket[i]) s += tulisan(x + u / 2, y + u + 25, ket[i], { ukuran: 19, warna: i === jawab ? HIJAU : ORANYE });
+  });
+  const tinggi = y + u + (ket.length ? 38 : TEPI);
+  return { lebar: LEBAR5, tinggi, svg: bungkus(LEBAR5, tinggi, s) };
+}
+
+// Arah baca: baris, kolom, diagonal
+{
+  const u = 54;
+  const w = 3 * u;
+  const sela = (LEBAR5 - 2 * TEPI - 3 * w) / 2;
+  const x = (i) => TEPI + i * (w + sela);
+  const garisPanah = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${ORANYE}" stroke-width="4" marker-end="url(#mK)"/>`;
+  const kosong = Array(8).fill('').concat('?');
+  let s = kisi9(x(0), TEPI, u, kosong) + kisi9(x(1), TEPI, u, kosong);
+  for (let i = 0; i < 3; i++) {
+    const tengah = TEPI + i * u + u / 2;
+    const ujungnya = i === 2 ? 2 * u - 6 : w - 10;
+    s += garisPanah(x(0) + 10, tengah, x(0) + ujungnya, tengah);
+    const xk = x(1) + i * u + u / 2;
+    s += garisPanah(xk, TEPI + 10, xk, TEPI + ujungnya);
+  }
+  const [a, b, c] = [segitiga(50, 56, 30, true), lingkaran(50, 50, 25), persegi(50, 50, 33)];
+  const warna = [JINGGA_MUDA, BIRU_MUDA, ABU_MUDA];
+  s += kisi9(x(2), TEPI, u, [a, b, c, c, a, b, b, c, '?'], { latar: Object.fromEntries([0, 1, 2, 2, 0, 1, 1, 2, 0].map((g, i) => [i, warna[g]])) });
+  ['baris', 'kolom', 'diagonal'].forEach((t, i) => { s += tulisan(x(i) + w / 2, TEPI + w + 27, t, { ukuran: 20, warna: TINTA }); });
+  gambar['matriks-arah-baca'] = { lebar: LEBAR5, tinggi: TEPI + w + 42, svg: bungkus(LEBAR5, TEPI + w + 42, s) };
+}
+
+// Contoh mengerjakan: panah berputar 90° per kolom dan per baris, titik bertambah 1 per kolom
+{
+  const isiK = (sudut, n, hitam = true) => {
+    let s = `<g transform="translate(0 9)">${panah(sudut, 54, 5)}</g>`;
+    for (let i = 0; i < n; i++) s += hitam ? titik(14 + i * 15, 13, 5.5) : lingkaran(14 + i * 15, 13, 4.6, false, 2.2);
+    return s;
+  };
+  const soal = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => isiK((i % 3 + Math.floor(i / 3)) * 90, (i % 3) + 1));
+  const u = 92;
+  const x0 = (LEBAR5 - 3 * u) / 2;
+  const y2 = TEPI + 3 * u + 22;
+  const opsi = [isiK(270, 3), isiK(0, 2), isiK(0, 3), isiK(180, 3), isiK(0, 3, false)];
+  gambar['matriks-contoh'] = { lebar: LEBAR5, tinggi: y2 + 134, svg: bungkus(LEBAR5, y2 + 134, kisi9(x0, TEPI, u, [...soal, '?']) + baris5(y2, opsi, OPSI)) };
+  let s = kisi9(x0, TEPI, u, [...soal, isiK(0, 3)], { jawab: 8 });
+  s += tulisan(x0 + 2.5 * u, TEPI + 3 * u + 26, 'Jawaban C', { ukuran: 20, warna: HIJAU });
+  gambar['matriks-contoh-jawaban'] = { lebar: LEBAR5, tinggi: TEPI + 3 * u + 40, svg: bungkus(LEBAR5, TEPI + 3 * u + 40, s) };
+}
+
+// Contek posisi: kotak biru sama, jadi kotak sesudahnya juga sama
+{
+  const u = 100;
+  const sela = 56;
+  const x0 = (LEBAR5 - 3 * u - 2 * sela) / 2 + 34;
+  const bar = [[45, 180, 315], [270, 45, 180]];
+  let s = '';
+  bar.forEach((sudut, r) => {
+    const y = TEPI + r * (u + 22);
+    s += tulisan(x0 - 50, y + u / 2 + 6, r ? 'baris 3' : 'baris 1', { ukuran: 18, warna: TINTA });
+    sudut.forEach((a, i) => {
+      const x = x0 + i * (u + sela);
+      const sama = a === 45 ? { tepi: BIRU, tebal: 6 } : {};
+      s += kotak(x, y, panah(a, 62, 5), r && i === 2 ? BINGKAI_JAWABAN : sama);
+      if (i < 2) s += pemisah(x + u + sela / 2, y + u / 2 + 12, '→');
+    });
+  });
+  const tinggi = TEPI * 2 + 2 * u + 22;
+  gambar['matriks-contek'] = { lebar: LEBAR5, tinggi, svg: bungkus(LEBAR5, tinggi, s) };
+}
+
+// Putar atau cermin: titik tetap di sisi kanan panah, atau pindah ke kiri
+{
+  const asli = panah(0, 66, 5) + titik(76, 56, 8);
+  gambar['matriks-putar-cermin'] = baris3([asli, putarG(90, asli), cerminKK(asli)], { tanda: [], ket: ['asli', 'diputar', 'dicermin'] });
+}
+
+// Menggabung dan menghitung
+{
+  const A = ruas(50, 16, 50, 84, 4) + titik(22, 24, 8);
+  const C = ruas(16, 50, 84, 50, 4) + titik(78, 76, 8);
+  gambar['matriks-gabung'] = baris3([A, C, A + C], { tanda: ['+', '='], ket: ['kotak 1', 'kotak 2', 'kotak 3'] });
+  const tgk = [[50, 16], [84, 80], [16, 80]];
+  const alas = [[34, 46], [66, 46]].map(([x, y]) => [x, y + 2]);
+  const puncak = poligon([tgk[0], alas[1], alas[0]], true);
+  const kaki = poligon([alas[0], alas[1], tgk[1], tgk[2]], true);
+  const garisLuar = poligon(tgk);
+  gambar['matriks-belah'] = baris3([garisLuar + puncak, garisLuar + kaki, poligon(tgk, true)], { tanda: ['+', '='] });
+  const balok = (y) => `<rect x="18" y="${y}" width="64" height="26" fill="#fff" ${garis(3)}/>`;
+  const tudung = (y, tutup) => `<path d="M18 ${y}V${y + 12}Q50 ${y + 40} 82 ${y + 12}V${y}${tutup ? 'Z' : ''}" fill="#fff" ${garis(3)}/>`;
+  const rapat = `<path d="M18 50V24H82V50" fill="#fff" ${garis(3)}/><path d="M18 50V62Q50 90 82 62V50" fill="#fff" ${garis(3)}/>`;
+  gambar['matriks-rapat'] = alur([balok(14) + tudung(54, true), rapat], { teks: ['saling\nmendekat'] });
+  const petak = (isiP) => isiP.map(([b, k]) => `<rect x="${17 + k * 22}" y="${17 + b * 22}" width="22" height="22" fill="#9ca3af"/>`).join('') + [0, 1, 2, 3].map((i) => ruas(17 + i * 22, 17, 17 + i * 22, 83, 2.5) + ruas(17, 17 + i * 22, 83, 17 + i * 22, 2.5)).join('');
+  gambar['matriks-hitung-petak'] = baris3([petak([[0, 0], [1, 1], [1, 2], [2, 0]]), petak([[0, 1], [0, 2], [2, 1], [2, 2]]), petak([[0, 0], [1, 0], [2, 0], [2, 2]])], { tanda: [], ket: ['4 petak', '4 petak', '4 petak'] });
+  const [m, n] = [20, 80];
+  const bingkaiP = `<rect x="${m}" y="${m}" width="60" height="60" fill="#fff" ${garis(2.5)}/>`;
+  const silang2 = ruas(50, 20, 50, 80, 2.5) + ruas(20, 50, 80, 50, 2.5);
+  gambar['matriks-hitung-garis'] = baris3([
+    bingkaiP + ruas(m, n, n, m),
+    bingkaiP + ruas(m, n, n, m) + ruas(m, m, n, n),
+    bingkaiP + silang2 + ruas(20, 50, 50, 20) + ruas(20, 20, 50, 50) + ruas(50, 50, 80, 20) + ruas(20, 50, 50, 80),
+  ], { tanda: [], ket: ['1 garis', 'silang = 2', '2 + 1 + 1 = 4'] });
+}
+
+// Putar dan geser
+gambar['matriks-putar'] = baris3([0, 90, 180].map((a) => panah(a, 62, 5)), { atas: ['90°', '90°'] });
+gambar['matriks-geser'] = baris3([0, 2, 6].map((i) => persegi(50, 50, 26) + titik(...POS[i], 8)), { atas: ['1 pojok', '2 pojok'] });
+{
+  const bulan = (a) => putarG(a, `<path d="M30 40H70A20 22 0 0 1 30 40Z" fill="${TINTA}" ${garis(3)}/><line x1="50" y1="66" x2="50" y2="88" stroke="${ORANYE}" stroke-width="4.5" marker-end="url(#mK)"/>`);
+  gambar['matriks-bulan'] = baris3([90, 0, 270].map(bulan), { ket: ['cembung kiri', 'cembung bawah', 'cembung kanan'] });
+}
+{
+  const tetap = segi(5, 50, 52, 24);
+  gambar['matriks-tetap'] = baris3([1, 3, 5].map((i) => tetap + titik(...POS[i], 7) + cincin(...POS[i], 14)), {});
+}
+
+// Beberapa aturan sekaligus
+gambar['matriks-dua-aturan'] = baris3([[0, 0], [90, 6], [180, 4]].map(([a, i]) => `<g transform="translate(14 14) scale(0.72)">${panah(a, 66, 6)}</g>` + titik(...POS[i], 7) + cincin(...POS[i], 13, BIRU)), {});
+gambar['matriks-warna'] = baris3([true, false, true].map((h) => segitiga(50, 56, 32, h)), { ket: ['hitam', 'putih', 'hitam'] });
+{
+  const pipih = `<rect x="46" y="14" width="22" height="72" fill="#fff" ${garis(3)}/>`;
+  const bulat = `<circle cx="42" cy="50" r="25" fill="#d1d5db" ${garis(3)}/>`;
+  gambar['matriks-tumpuk'] = baris3([bulat + pipih, pipih + bulat, bulat + pipih], { ket: ['di depan', 'di belakang', 'di depan'] });
+}
+
+// Pola 1-2-3 dan diagonal
+{
+  const u = 88;
+  const x0 = (LEBAR5 - 3 * u) / 2;
+  const tinggi = TEPI * 2 + 3 * u;
+  const b = { 1: segitiga(50, 56, 32, true), 2: lingkaran(50, 50, 26), 3: persegi(50, 50, 34, true) };
+  const angka = (n) => `<text x="14" y="26" text-anchor="middle" font-family="${FONT}" font-size="22" font-weight="700" fill="${ORANYE}">${n}</text>`;
+  gambar['matriks-123'] = { lebar: LEBAR5, tinggi, svg: bungkus(LEBAR5, tinggi, kisi9(x0, TEPI, u, [1, 2, 3, 3, 1, 2, 2, 3, 1].map((n) => b[n] + angka(n)), { jawab: 8 })) };
+  const bentukL = poligon([[34, 20], [50, 20], [50, 62], [74, 62], [74, 78], [34, 78]], true, 2);
+  const lain = [segitiga(44, 54, 28) + titik(78, 26, 7), bintang(50, 52, 32, true)];
+  const isi9 = [bentukL, lain[0], lain[1], putarG(90, lain[1]), putarG(90, bentukL), putarG(90, lain[0]), putarG(180, lain[0]), putarG(180, lain[1]), putarG(180, bentukL)];
+  gambar['matriks-diagonal'] = { lebar: LEBAR5, tinggi, svg: bungkus(LEBAR5, tinggi, kisi9(x0, TEPI, u, isi9, { latar: { 0: JINGGA_MUDA, 4: JINGGA_MUDA }, tepi: { 0: ORANYE, 4: ORANYE }, jawab: 8 })) };
+}
 
 // ── Tulis ───────────────────────────────────────────────────────────────────
 

@@ -31,17 +31,16 @@ const r1 = (n) => Math.round(n * 10) / 10;
 // ── Isi kotak dari gambar soal ──────────────────────────────────────────────
 
 const soalTerbaca = new Map();
-/** Kontur hitam satu gambar soal beserta kotak pembatasnya, dan elemen lain (kisi abu-abu). */
+/** Kontur hitam (dan isian abu-abu) satu gambar soal beserta kotak pembatasnya, dan elemen lain (kisi). */
 function bacaSoal(nama) {
   if (soalTerbaca.has(nama)) return soalTerbaca.get(nama);
   const svg = readFileSync(join(DIR, `${nama}.svg`), 'utf8');
-  const d = svg.match(/<path fill="#111"[^>]* d="([^"]+)"/)[1];
-  const kontur = d.split('Z').filter(Boolean).map((s) => {
+  const kontur = [...svg.matchAll(/<path fill="(#[0-9a-f]+)"[^>]* d="([^"]+)"/g)].flatMap(([, warna, d]) => d.split('Z').filter(Boolean).map((s) => {
     const n = s.match(/-?\d+(?:\.\d+)?/g).map(Number);
     const xs = n.filter((_, i) => i % 2 === 0);
     const ys = n.filter((_, i) => i % 2 === 1);
-    return { d: `${s}Z`, x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
-  });
+    return { warna, d: `${s}Z`, x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
+  }));
   const lain = [...svg.matchAll(/<path fill="none"[^>]*\/>/g)].map((m) => m[0]).join('');
   const hasil = { kontur, lain };
   soalTerbaca.set(nama, hasil);
@@ -55,9 +54,11 @@ function bacaSoal(nama) {
 function sel(nama, id, atas = '', { ubah = '', sisip = 1.5 } = {}) {
   const [x, y, w, h] = SEL[nama][id];
   const { kontur, lain } = bacaSoal(nama);
-  const d = kontur.filter((k) => k.x1 > x && k.x0 < x + w && k.y1 > y && k.y0 < y + h).map((k) => k.d).join('');
+  const masuk = kontur.filter((k) => k.x1 > x && k.x0 < x + w && k.y1 > y && k.y0 < y + h);
+  // Urutan warna mengikuti gambar soal: isian abu-abu dulu, garis hitam di atasnya
+  const jalur = [...new Set(masuk.map((k) => k.warna))].map((warna) => `<path fill="${warna}" fill-rule="evenodd" d="${masuk.filter((k) => k.warna === warna).map((k) => k.d).join('')}"/>`).join('');
   const t = (100 * h) / w;
-  const isi = `<g transform="scale(${r1((100 / w) * 1e4) / 1e4}) translate(${-x} ${-y})">${lain}<path fill="#111" fill-rule="evenodd" d="${d}"/></g>`;
+  const isi = `<g transform="scale(${r1((100 / w) * 1e4) / 1e4}) translate(${-x} ${-y})">${lain}${jalur}</g>`;
   return { tinggi: t, sisip, svg: (ubah ? `<g transform="${ubah}">${isi}</g>` : isi) + (atas && `<g transform="scale(1 ${r1(t) / 100})">${atas}</g>`) };
 }
 /** Kotak yang digambar sendiri. */
@@ -78,10 +79,10 @@ const ujung = (id, warna, u) => `<marker id="${id}" viewBox="0 0 10 10" refX="8"
 const DEFS = `<defs>${ujung('p', ORANYE, 5)}${ujung('j', ORANYE, 4)}</defs>`;
 
 /** Satu kotak selebar `b` setinggi `t`; isinya dibentangkan (beda perbandingan antarkotak soal kecil). */
-function kotak(x, y, b, t, isi, jawaban = false) {
+function kotak(x, y, b, t, isi, jawaban = false, tepi = '') {
   const s = isi.sisip;
   return `<svg x="${r1(x)}" y="${r1(y)}" width="${b}" height="${r1(t)}" viewBox="${s} ${r1((s * isi.tinggi) / 100)} ${100 - 2 * s} ${r1(isi.tinggi * (1 - s / 50))}" preserveAspectRatio="none" overflow="hidden">${isi.svg}</svg>`
-    + `<rect x="${r1(x)}" y="${r1(y)}" width="${b}" height="${r1(t)}" fill="none" stroke="${jawaban ? HIJAU : TINTA}" stroke-width="${jawaban ? 6 : 2.5}"/>`;
+    + `<rect x="${r1(x)}" y="${r1(y)}" width="${b}" height="${r1(t)}" fill="none" stroke="${jawaban ? HIJAU : tepi || TINTA}" stroke-width="${jawaban || tepi ? 6 : 2.5}"/>`;
 }
 
 const bungkus = (tinggi, s) => ({
@@ -175,6 +176,80 @@ function urut(nama, kunci, banyak, tanya, { ket = [], p = [], kolom = 3, panah =
     });
   }
   return deret(butir, { kolom, panah });
+}
+
+/** Baris-baris aturan berwarna di atas gambar: [[warna, teks], …]. */
+function aturan(daftar, y) {
+  let s = '';
+  daftar.forEach(([warna, t], i) => { s += teksDi(LEBAR / 2, y + 18 + i * 26, t, { ukuran: 19, warna }); });
+  return [s, y + daftar.length * 26 + 8];
+}
+
+/**
+ * Matriks 3×3 yang sudah lengkap. `kunci`: opsi yang mengisi tanda tanya di kotak `tanya`
+ * ("baris-kolom", misalnya '33'), atau {'22': 'D1', '32': 'D2'} bila ada dua tanda tanya.
+ * `atas`: aturan di atas kisi; `tanda`: simbol di sela kolom; `p`: penanda per kotak; `ket`:
+ * keterangan di bawah kotak (warna `warnaKet`); `tepi`: warna bingkai per kotak.
+ */
+function matriks(nama, kunci, { tanya = '33', atas = [], tanda = ['→', '→'], p = {}, ket = {}, warnaKet = ORANYE, tepi = {} } = {}) {
+  const isiTanya = typeof kunci === 'string' ? { [tanya]: kunci } : kunci;
+  const b = 148;
+  const sela = 44;
+  const x0 = (LEBAR - 3 * b - 2 * sela) / 2;
+  let [s, y] = aturan(atas, TEPI - 4);
+  const t = (b * sel(nama, '11').tinggi) / 100;
+  for (let r = 1; r <= 3; r++) {
+    let adaKet = false;
+    for (let k = 1; k <= 3; k++) {
+      const id = `${r}${k}`;
+      const jwb = isiTanya[id];
+      const x = x0 + (k - 1) * (b + sela);
+      s += kotak(x, y, b, t, sel(nama, jwb || id, p[id] || ''), !!jwb, tepi[id]);
+      if (jwb || ket[id]) adaKet = true;
+      // Nilai kotak jawaban ikut ditulis: "Jawaban A: 5" atau "Jawaban B (depan)"
+      const nilai = ket[id] && (/^[\d-]+$/.test(ket[id]) ? `: ${ket[id]}` : ` (${ket[id]})`);
+      if (jwb) s += teksDi(x + b / 2, y + t + 23, `Jawaban ${jwb[0]}${nilai || ''}`, { ukuran: String(nilai || '').length > 6 ? 17 : 19, warna: HIJAU });
+      else if (ket[id]) s += teksDi(x + b / 2, y + t + 23, ket[id], { ukuran: 18, warna: warnaKet });
+      if (k < 3 && tanda[k - 1]) s += teksDi(x + b + sela / 2, y + t / 2 + 10, tanda[k - 1], { ukuran: 30, warna: ORANYE });
+    }
+    y += t + (adaKet ? 36 : 14);
+  }
+  return bungkus(y, s);
+}
+
+/**
+ * Pola diagonal: matriks kecil dengan kotak sekelompok berbingkai oranye, lalu ketiga kotak itu
+ * dideretkan besar-besar dengan `teks` di atas panahnya. `grup`: tiga id kotak, yang terakhir kunci.
+ */
+function diagonal(nama, kunci, grup, { atas = [], teks = '', p = [] } = {}) {
+  const kecil = 92;
+  let [s, y] = aturan(atas, TEPI - 4);
+  const x0 = (LEBAR - 3 * kecil) / 2;
+  const tepi = [];
+  for (let r = 1; r <= 3; r++) {
+    for (let k = 1; k <= 3; k++) {
+      const id = `${r}${k}`;
+      const [x, yk] = [x0 + (k - 1) * kecil, y + (r - 1) * kecil];
+      const g = kotak(x, yk, kecil, kecil, sel(nama, id === grup[2] ? kunci : id), id === grup[2], grup.includes(id) ? ORANYE : '');
+      if (grup.includes(id)) tepi.push(g); else s += g;
+    }
+  }
+  s += tepi.join('');
+  y += 3 * kecil + 24;
+  const b = 136;
+  const sela = 66;
+  const x1 = (LEBAR - 3 * b - 2 * sela) / 2;
+  grup.forEach((id, i) => {
+    const x = x1 + i * (b + sela);
+    const jwb = i === 2;
+    s += kotak(x, y, b, b, sel(nama, jwb ? kunci : id, p[i] || ''), jwb, ORANYE);
+    s += jwb ? labelKotak(x + b / 2, y + b + 26, `Jawaban ${kunci}`) : teksDi(x + b / 2, y + b + 25, `baris ${id[0]}`, { ukuran: 18 });
+    if (!jwb) {
+      s += `<line x1="${r1(x + b + 10)}" y1="${r1(y + b / 2)}" x2="${r1(x + b + sela - 12)}" y2="${r1(y + b / 2)}" stroke="${ORANYE}" stroke-width="3" marker-end="url(#p)"/>`;
+      s += teksDi(x + b + sela / 2, y + b / 2 - 13, teks, { ukuran: 19, warna: ORANYE });
+    }
+  });
+  return bungkus(y + b + 40, s);
 }
 
 const O = (...a) => lingkar(ORANYE, ...a);
@@ -343,6 +418,116 @@ const kapsul = (a, b) => {
 gambar['jawab-tugas-05'] = urut('soal-tugas-05', 'C', 6, 6, { ket: ['', 'balik 1–2', 'balik 3–5', 'balik 6 & 1', 'balik 2–4', 'balik 5–6'],
   p: ['', kapsul(1, 2), kapsul(3, 5), kapsul(6, 6) + kapsul(1, 1), kapsul(2, 4), kapsul(5, 6)],
 });
+
+// ── Penalaran matriks ───────────────────────────────────────────────────────
+
+const NOMOR = ['11', '12', '13', '21', '22', '23', '31', '32', '33'];
+/** Sembilan nilai (urut baris) menjadi {'11': …, '12': …, …}. */
+const per9 = (daftar, f = (v) => v) => Object.fromEntries(NOMOR.map((id, i) => [id, f(daftar[i], i)]));
+const sama9 = (v) => per9(Array(9).fill(v));
+
+{
+  const [kr, tg, kn, at, bw] = [22, 50, 79, 26, 79];
+  const tandai = (warna, titik) => titik.map(([x, y]) => lingkar(warna, x, y, 12)).join('');
+  const satu = [[[kr, at], [kn, bw]], [[kn, at], [tg, bw]], [[kn, at], [kn, bw]]];
+  const dua = [[[kn, at], [kr, bw]], [[tg, tg]], [[kr, at], [tg, at], [kr, bw]]];
+  gambar['jawab-matriks-20'] = matriks('soal-matriks-20', 'A', {
+    atas: [[ORANYE, 'kotak 1 + kotak 2 = kotak 3']],
+    tanda: ['+', '='],
+    p: per9(NOMOR, (_, i) => {
+      const r = Math.floor(i / 3);
+      return [tandai(ORANYE, satu[r]), tandai(BIRU, dua[r]), tandai(ORANYE, satu[r]) + tandai(BIRU, dua[r])][i % 3];
+    }),
+  });
+}
+gambar['jawab-matriks-21'] = matriks('soal-matriks-21', 'A', { atas: [[ORANYE, 'jumlah petak abu-abu selalu 5']], tanda: [], ket: sama9('5') });
+gambar['jawab-matriks-22'] = matriks('soal-matriks-22', 'C', { atas: [[ORANYE, 'jumlah garis miring selalu 8 (silang = 2 garis)']], tanda: [], ket: sama9('8') });
+{
+  // Sektor ke-1…8, searah jarum jam dari atas
+  const sektor = (n) => { const a = ((n * 45 - 22.5) * Math.PI) / 180; return [r1(50 + 33 * Math.sin(a)), r1(50 - 33 * Math.cos(a)), 11]; };
+  const silang = [4, 3, 2, 3, 2, 1, 1, 8, 7];
+  gambar['jawab-matriks-23'] = matriks('soal-matriks-23', 'C', {
+    atas: [[ORANYE, 'bintang: maju 2 sektor searah jarum jam'], [BIRU, 'silang: mundur 1 sektor']],
+    p: per9([5, 7, 1, 2, 4, 6, 4, 6, 8], (n, i) => O(...sektor(n)) + B(...sektor(silang[i]))),
+  });
+}
+gambar['jawab-matriks-24'] = matriks('soal-matriks-24', 'B', {
+  atas: [[ORANYE, 'setengah lingkaran: putar 90° berlawanan jarum jam'], [ORANYE, 'dan hitam ↔ putih bergantian'], [BIRU, 'persegi panjang: di depan ↔ di belakang bergantian']],
+  p: per9([[22, 49], [32, 18], [78, 29], [78, 36], [70, 80], [22, 78], [70, 23], [22, 31], [32, 81]], ([x, y]) => O(x, y, 19)),
+  ket: per9(Array.from({ length: 9 }, (_, i) => (i % 3 === 1 ? 'belakang' : 'depan'))),
+  warnaKet: BIRU,
+});
+gambar['jawab-matriks-25'] = matriks('soal-matriks-25', 'A', {
+  atas: [[ORANYE, 'panah tengah: putar 90° berlawanan jarum jam'], [BIRU, 'panah tepi: tetap, lalu pindah ke sisi seberang']],
+  ket: per9(['ke atas', 'ke kiri', 'ke bawah', 'ke bawah', 'ke kanan', 'ke atas', 'ke kanan', 'ke atas', 'ke kiri']),
+});
+gambar['jawab-matriks-26'] = matriks('soal-matriks-26', 'D', {
+  atas: [[ORANYE, 'bintang putar 135° berlawanan jarum jam'], [BIRU, 'dua kotak biru sama, jadi kotak sesudahnya juga sama']],
+  p: per9([[22, 50], [72, 68], [50, 24], [50, 76], [72, 33], [22, 50], [26, 33], [50, 77], [78, 26]], ([x, y]) => O(x, y, 12)),
+  tepi: { 21: BIRU, 32: BIRU },
+});
+gambar['jawab-matriks-27'] = matriks('soal-matriks-27', 'B', {
+  tanya: '32',
+  atas: [[ORANYE, 'susunan turun satu tingkat, yang terbawah naik ke atas'], [BIRU, 'hitam ↔ putih ditukar tiap langkah']],
+  ket: per9(Array.from({ length: 9 }, (_, i) => ['1-2-3', '3-1-2', '2-3-1'][i % 3])),
+});
+{
+  const kecil = [[24, 77], [24, 65], [26, 69], [20, 75], [33, 78], [25, 77], [28, 77], [27, 72], [32, 78]];
+  gambar['jawab-matriks-28'] = matriks('soal-matriks-28', 'A', {
+    tanya: '22',
+    atas: [[ORANYE, 'lingkaran besar: ke sudut berikutnya, berlawanan jarum jam'], [BIRU, 'gambar kecil: putar 90° berlawanan jarum jam']],
+    p: per9([[71, 56], [75, 25], [61, 18], [34, 30], [33, 54], [57, 63], [73, 55], [73, 25], [51, 18]], ([x, y], i) => O(x, y, 14) + B(...kecil[i], 20)),
+  });
+}
+gambar['jawab-matriks-29'] = matriks('soal-matriks-29', 'D', {
+  tanya: '22',
+  atas: [[ORANYE, 'segitiga kiri bawah naik ke kiri atas'], [BIRU, 'dua segitiga atas digabung jadi segitiga kanan atas'], [TOSKA, 'garis ombak +1']],
+  p: per9(Array.from({ length: 9 }, (_, i) => [O(50, 65, 15) + B(66, 31, 33, 17), O(50, 33, 15) + B(83, 33, 15), ''][i % 3])),
+});
+{
+  const K = { atas: [50, 20], kanan: [79, 50], bawah: [50, 79], kiri: [21, 50] };
+  const P = { ka: [11, 11], kn: [89, 10], nb: [88, 89], kb: [11, 89] };
+  const titik = ['kb', 'nb', 'kn', 'kn', 'ka', 'kb', 'ka', 'kb', 'nb'];
+  gambar['jawab-matriks-30'] = matriks('soal-matriks-30', 'D', {
+    atas: [[ORANYE, 'lingkaran arsir: putar 90° searah jarum jam'], [BIRU, 'titik pojok: 1 pojok berlawanan jarum jam'], [TOSKA, 'garis miring: 1 pojok searah jarum jam']],
+    p: per9(['kiri', 'atas', 'kanan', 'bawah', 'kiri', 'atas', 'atas', 'kanan', 'bawah'], (k, i) => O(...K[k], 14) + B(...P[titik[i]], 11)),
+  });
+}
+gambar['jawab-matriks-31'] = diagonal('soal-matriks-31', 'A', ['13', '21', '32'], { atas: [[ORANYE, 'gambar sekelompok: berbingkai oranye'], [BIRU, 'putar 90° searah jarum jam']], teks: '90°' });
+gambar['jawab-matriks-32'] = diagonal('soal-matriks-32', 'A', ['11', '22', '33'], { atas: [[ORANYE, 'gambar sekelompok: berbingkai oranye'], [BIRU, 'putar 90° berlawanan jarum jam']], teks: '90°' });
+gambar['jawab-matriks-tugas-07'] = matriks('soal-matriks-tugas-07', 'E', {
+  atas: [[ORANYE, 'panah putar 45° searah jarum jam'], [BIRU, 'garis melintang +1'], [TOSKA, 'ekor: kanan → bawah → kiri → atas']],
+  ket: per9([1, 2, 3, 3, 4, 5, 1, 2, 3], (n) => `${n} garis`),
+  warnaKet: BIRU,
+});
+{
+  const L = { ka: [30, 29], at: [50, 22], kn: [69, 31], ki: [21, 50], na: [77, 50], kb: [30, 69], bw: [50, 78], nb: [69, 69] };
+  const P = { ka: [28, 12], kn: [73, 12], kb: [28, 88], nb: [74, 88] };
+  const panah = ['kb', 'ka', 'kn', 'nb', 'kb', 'ka', 'ka', 'kn', 'nb'];
+  gambar['jawab-matriks-tugas-08'] = matriks('soal-matriks-tugas-08', 'C', {
+    atas: [[ORANYE, 'lingkaran putih: geser 45° searah jarum jam'], [BIRU, 'panah putih: pindah 1 pojok searah jarum jam']],
+    p: per9(['ka', 'at', 'kn', 'na', 'nb', 'bw', 'kb', 'ki', 'ka'], (k, i) => O(...L[k], 12) + B(...P[panah[i]], 17, 8)),
+  });
+}
+gambar['jawab-matriks-tugas-09'] = matriks('soal-matriks-tugas-09', { 22: 'D1', 32: 'D2' }, {
+  atas: [[ORANYE, 'gambar putar 45° searah jarum jam'], [BIRU, 'jumlah lingkaran di sisi kiri panah +1']],
+  ket: per9([1, 2, 3, 2, 3, 4, 3, 4, 5]),
+  warnaKet: BIRU,
+});
+gambar['jawab-matriks-tugas-10'] = matriks('soal-matriks-tugas-10', { 22: 'B1', 32: 'B2' }, {
+  atas: [[ORANYE, 'gambar atas turun, gambar bawah naik'], [BIRU, 'garis yang berimpit hilang']],
+});
+gambar['jawab-matriks-tugas-11'] = matriks('soal-matriks-tugas-11', 'A', {
+  atas: [[ORANYE, 'gambar kecil: 1 pojok, lalu 2 pojok searah jarum jam'], [BIRU, 'garis: putar 45°, lalu 90° searah jarum jam']],
+  p: per9([[17, 17], [83, 17], [25, 84], [83, 15], [83, 80], [16, 17], [81, 85], [16, 85], [88, 17]], ([x, y]) => O(x, y, 17)),
+});
+{
+  const U = { kiri: [16, 43], atas: [50, 18], kanan: [84, 43], kanbaw: [72, 83], kirbaw: [28, 83] };
+  gambar['jawab-matriks-tugas-12'] = matriks('soal-matriks-tugas-12', 'E', {
+    atas: [[ORANYE, 'garis dari ujung bintang: pindah 1 ujung'], [ORANYE, 'berlawanan jarum jam'], [BIRU, 'dua garis lain: tetap dalam satu baris']],
+    p: per9(['kiri', 'kirbaw', 'kanbaw', 'kanan', 'atas', 'kiri', 'kirbaw', 'kanbaw', 'kanan'], (k) => O(...U[k], 9)),
+  });
+}
 
 // ── Tulis ───────────────────────────────────────────────────────────────────
 

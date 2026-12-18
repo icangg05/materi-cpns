@@ -4215,6 +4215,958 @@
           ]
         }
       ]
+    },
+    {
+      "id": "penalaran-matriks",
+      "judul": "Penalaran Matriks",
+      "deskripsi": "Membaca pola soal 9 kotak: arah baca, menggabung dan menghitung, memutar dan menggeser, serta pola 1-2-3 dan diagonal, dengan trik mencoret opsi dan latihan soalnya.",
+      "topik": "penalaran-matriks",
+      "subbab": [
+        {
+          "id": "konsep-trik",
+          "judul": "Konsep & Trik Menjawab",
+          "subjudul": "Arah baca, lima langkah cepat, dan dua trik saat buntu",
+          "referensi": [
+            {
+              "judul": "Video kelas TIU: Figural Part 2 (Al Faiz)",
+              "url": "https://drive.google.com/file/d/1g1-BNEZwvTB3yZBfXIWWHSsu8K8pMb30/view?usp=sharing",
+              "video": true
+            }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Apa Itu Penalaran Matriks" },
+            {
+              "type": "paragraph",
+              "text": "Penalaran matriks adalah soal **9 kotak** (3 × 3): delapan kotak berisi gambar, satu berisi tanda tanya. Dulu disebut *figural sembilan kotak*. Tugasmu menemukan aturan yang sama di setiap baris. Kadang tanda tanyanya dua, dan opsinya berisi sepasang gambar."
+            },
+            {
+              "type": "quote",
+              "text": "Penalaran matriks bertujuan mengukur kemampuan individu dalam memahami pola melalui berbagai macam perspektif dan menentukan perspektif mana yang dapat menyelesaikan permasalahan yang dihadapi."
+            },
+            { "type": "heading", "level": 2, "text": "Tentukan Arah Baca" },
+            {
+              "type": "paragraph",
+              "text": "Lihat letak tanda tanya. Kalau di **kanan bawah**, baca tiap baris dari **kiri ke kanan**. Kalau polanya belum terlihat, coba kolom dari atas ke bawah, lalu diagonal."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/matriks-arah-baca.svg",
+              "width": 576,
+              "height": 218,
+              "alt": "Tiga matriks kecil dengan tanda tanya di kanan bawah. Baris: panah mendatar dari kiri ke kanan. Kolom: panah tegak dari atas ke bawah. Diagonal: segitiga, lingkaran, dan persegi tersusun menyerong.",
+              "caption": "Tiga arah baca. Mulai dari baris, karena paling sering dipakai."
+            },
+            { "type": "heading", "level": 2, "text": "Lima Langkah Cepat" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                { "label": "Lirik opsi", "text": "Cari bagian yang **berbeda** di antara opsi A–E. Bagian yang sama di semua opsi tidak perlu dicek." },
+                { "label": "Fokus satu elemen", "text": "Pilih yang paling mudah diikuti, misalnya bentuk hitam, panah, atau titik. Abaikan yang lain." },
+                { "label": "Cari aturan di baris yang lengkap", "text": "Temukan di baris 1, lalu cocokkan di baris 2. Dua baris cocok sudah cukup." },
+                { "label": "Terapkan dan coret", "text": "Pakai aturannya di baris bertanda tanya, lalu coret opsi yang tidak cocok." },
+                { "label": "Ganti elemen", "text": "Dari opsi yang tersisa, cek hanya bagian yang masih berbeda sampai tinggal satu." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Kenali Pola dari Cirinya" },
+            {
+              "type": "table",
+              "columns": ["Yang terlihat", "Coba aturan ini"],
+              "rows": [
+                ["Kotak 3 lebih ramai daripada kotak 1 dan 2", "Kotak 1 + kotak 2 = kotak 3"],
+                ["Isinya tampak acak, tetapi sama ramainya", "Hitung jumlahnya"],
+                ["Jumlah bentuk berkurang ke kanan", "Ada yang digabung"],
+                ["Bentuknya sama, arah atau letaknya berubah", "Putar atau geser"],
+                ["Tiap baris memuat bentuk yang sama, urutannya beda", "Pola 1-2-3"],
+                ["Gambar kembar letaknya menyerong", "Pola diagonal"]
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Contoh Mengerjakan" },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/matriks-contoh.svg",
+              "width": 576,
+              "height": 446,
+              "alt": "Matriks 3×3 berisi panah dan titik. Baris 1: panah atas 1 titik, kanan 2 titik, bawah 3 titik. Baris 2: kanan 1 titik, bawah 2 titik, kiri 3 titik. Baris 3: bawah 1 titik, kiri 2 titik, tanda tanya. Opsi: A panah kiri 3 titik hitam; B panah atas 2 titik hitam; C panah atas 3 titik hitam; D panah bawah 3 titik hitam; E panah atas 3 titik putih."
+            },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                { "label": "Lirik opsi", "text": "Yang berbeda: arah panah, jumlah titik, dan warna titik." },
+                { "label": "Panah", "text": "Berputar 90° searah jarum jam. Baris 3: bawah → kiri → **atas**. A dan D gugur." },
+                { "label": "Titik", "text": "Jumlahnya 1, 2, **3**. B gugur." },
+                { "label": "Sisa C dan E", "text": "Hanya beda warna titik. Di semua kotak titiknya **hitam**, jadi jawabannya **C**." }
+              ]
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/matriks-contoh-jawaban.svg",
+              "width": 576,
+              "height": 330,
+              "alt": "Matriks contoh yang sudah lengkap: kotak terakhir berisi panah ke atas dengan 3 titik hitam, yaitu jawaban C."
+            },
+            { "type": "heading", "level": 2, "text": "Dua Trik Saat Buntu" },
+            {
+              "type": "paragraph",
+              "text": "**Contek kotak yang sama.** Sulit membayangkan putarannya? Cari kotak lain yang gambarnya sama dengan kotak sebelum tanda tanya. Gambar **sesudahnya** pasti sama juga."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/matriks-contek.svg",
+              "width": 576,
+              "height": 250,
+              "alt": "Dua baris berisi panah. Baris 1: kanan atas, bawah, kiri atas. Baris 3: kiri, kanan atas, lalu jawaban: bawah. Kotak panah kanan atas di kedua baris berbingkai biru.",
+              "caption": "Dua kotak biru sama, jadi kotak sesudahnya juga sama."
+            },
+            {
+              "type": "paragraph",
+              "text": "**Bedakan putar dan cermin.** Bayangkan kamu berdiri di gambar, menghadap ke ujung panah. Kalau **diputar**, titiknya tetap di sebelah kanan. Kalau **dicermin**, titiknya pindah ke kiri. Opsi pengecoh sering berupa cerminan."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/matriks-putar-cermin.svg",
+              "width": 576,
+              "height": 182,
+              "alt": "Tiga kotak berisi panah dengan satu titik. Asli: panah ke atas, titik di kanan. Diputar: panah ke kanan, titik di bawah, yaitu tetap di sisi kanan panah. Dicermin: panah ke atas, titik di kiri."
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Lima elemen tidak berarti lima kali kerja",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "text": "Soal yang ramai biasanya selesai dengan dua atau tiga elemen, karena opsinya cepat gugur. Mulai dari elemen yang **paling banyak berbeda** di opsi."
+                }
+              ]
+            },
+            { "type": "paragraph", "text": "Pembahasan di video referensi: menit 01.11.43–01.19.35." }
+          ]
+        },
+        {
+          "id": "gabung-hitung",
+          "judul": "Menggabung & Menghitung",
+          "subjudul": "Kotak 1 + kotak 2, bentuk yang menyatu, dan jumlah yang selalu sama",
+          "referensi": [
+            {
+              "judul": "Video kelas TIU: Figural Part 2 (Al Faiz)",
+              "url": "https://drive.google.com/file/d/1g1-BNEZwvTB3yZBfXIWWHSsu8K8pMb30/view?usp=sharing",
+              "video": true
+            }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Menggabung" },
+            { "type": "paragraph", "text": "**Tempelkan kotak 1 dan 2.** Kotak 3 berisi semua isi kotak 1 ditambah semua isi kotak 2." },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/matriks-gabung.svg",
+              "width": 576,
+              "height": 182,
+              "alt": "Kotak 1: garis tegak dan titik kiri atas. Kotak 2: garis mendatar dan titik kanan bawah. Kotak 3: kedua garis dan kedua titik."
+            },
+            {
+              "type": "paragraph",
+              "text": "**Bentuk berkurang berarti digabung.** Kalau jumlah bentuk turun dari kotak ke kotak, ada yang disatukan. Hitam di puncak + hitam di bawah = hitam penuh."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/matriks-belah.svg",
+              "width": 576,
+              "height": 158,
+              "alt": "Segitiga dengan puncak hitam ditambah segitiga dengan bagian bawah hitam sama dengan segitiga hitam penuh."
+            },
+            { "type": "paragraph", "text": "**Garis berimpit hilang.** Saat dua bangun menempel, hanya garis batasnya yang hilang. Garis lain tetap utuh." },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/matriks-rapat.svg",
+              "width": 576,
+              "height": 158,
+              "alt": "Kotak pertama berisi persegi panjang dan mangkuk yang terpisah. Setelah saling mendekat, keduanya menjadi satu bangun tanpa garis batas di tengah."
+            },
+            { "type": "heading", "level": 2, "text": "Menghitung" },
+            {
+              "type": "paragraph",
+              "text": "**Isinya tampak acak? Hitung.** Kalau letaknya tidak berpola, biasanya **jumlahnya** yang berpola: sama di semua kotak atau bertambah tetap."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/matriks-hitung-petak.svg",
+              "width": 576,
+              "height": 182,
+              "alt": "Tiga kotak berisi kisi 3×3 dengan petak abu-abu di letak yang berbeda, masing-masing 4 petak."
+            },
+            { "type": "paragraph", "text": "**Silang dihitung dua.** Untuk garis miring, / dan \\ masing-masing bernilai 1, silang bernilai 2." },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/matriks-hitung-garis.svg",
+              "width": 576,
+              "height": 182,
+              "alt": "Tiga kotak: satu garis miring dihitung 1 garis; silang dihitung 2; kisi 2×2 berisi satu silang dan dua garis miring dihitung 2 + 1 + 1 = 4."
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Hemat waktu",
+              "content": [
+                { "type": "paragraph", "text": "Hitung **tiga kotak** dulu. Kalau jumlahnya sama, langsung hitung opsi A–E dan pilih yang jumlahnya cocok." }
+              ]
+            },
+            { "type": "paragraph", "text": "Pembahasan di video referensi: menit 01.12.23–01.18.04 dan 01.42.53–01.45.45." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-matriks-20",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Gambar manakah yang tepat untuk mengisi tanda tanya pada matriks berikut?" },
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/soal-matriks-20.svg",
+                  "width": 597,
+                  "height": 691,
+                  "alt": "Matriks 3×3. Tiap kotak berisi kisi 3×3 dengan titik hitam. Baris 1: (1) kiri atas dan kanan bawah; (2) kanan atas dan kiri bawah; (3) keempat pojok. Baris 2: (1) kanan atas dan bawah tengah; (2) tengah; (3) kanan atas, tengah, dan bawah tengah. Baris 3: (1) kanan atas dan kanan bawah; (2) kiri atas, atas tengah, dan kiri bawah; (3) tanda tanya. Opsi: A kiri atas, atas tengah, kanan atas, kiri bawah, dan kanan bawah; B keempat pojok; C kolom kiri dan kolom kanan penuh; D keempat pojok dan tengah; E kiri atas, atas tengah, tengah, bawah tengah, dan kanan bawah."
+                }
+              ],
+              "opsi": { "A": "Gambar A", "B": "Gambar B", "C": "Gambar C", "D": "Gambar D", "E": "Gambar E" },
+              "jawaban": "A",
+              "pembahasan": [
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-matriks-20.svg",
+                  "width": 576,
+                  "height": 583,
+                  "alt": "Matriks yang sudah lengkap dengan jawabannya, yaitu opsi A: titik kotak 1 ditambah titik kotak 2 menjadi kotak 3."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Trik:** tempelkan kotak 1 dan kotak 2, semua titiknya muncul di kotak 3. Baris 3: dua titik di kanan digabung dengan kiri atas, atas tengah, dan kiri bawah = **A**."
+                },
+                { "type": "paragraph", "text": "Soal nomor 20 di video referensi, dibahas mulai menit 01.12.23." }
+              ]
+            },
+            {
+              "id": "tiu-matriks-21",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Gambar manakah yang tepat untuk mengisi tanda tanya pada matriks berikut?" },
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/soal-matriks-21.svg",
+                  "width": 618,
+                  "height": 669,
+                  "alt": "Matriks 3×3. Tiap kotak berisi kisi 4×4 dengan beberapa petak abu-abu. Letaknya ditulis per baris petak dari atas, berupa nomor kolom yang abu-abu (– berarti kosong). Baris 1: (1) –, 3, 134, 2; (2) 23, –, 24, 4; (3) 3, 1, –, 123. Baris 2: (1) 4, 23, 14, –; (2) –, 12, 34, 2; (3) 12, –, 4, 34. Baris 3: (1) 2, 23, 2, 2; (2) 23, 1, 3, 2; (3) tanda tanya. Opsi: A –, 4, 34, 34; B –, 23, 24, 13; C 124, 3, 12, –; D 13, 12, 14, –; E 1, 24, 3, 24."
+                }
+              ],
+              "opsi": { "A": "Gambar A", "B": "Gambar B", "C": "Gambar C", "D": "Gambar D", "E": "Gambar E" },
+              "jawaban": "A",
+              "pembahasan": [
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-matriks-21.svg",
+                  "width": 576,
+                  "height": 595,
+                  "alt": "Matriks yang sudah lengkap dengan jawabannya, yaitu opsi A: tiap kotak berisi 5 petak abu-abu."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Trik:** letak petaknya tampak acak, jadi **hitung banyaknya**. Semua kotak berisi 5 petak abu-abu, dan hanya **A** yang juga 5. Opsi lain berisi 6."
+                },
+                { "type": "paragraph", "text": "Soal nomor 21 di video referensi, dibahas mulai menit 01.14.29." }
+              ]
+            },
+            {
+              "id": "tiu-matriks-22",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Gambar manakah yang tepat untuk mengisi tanda tanya pada matriks berikut?" },
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/soal-matriks-22.svg",
+                  "width": 629,
+                  "height": 682,
+                  "alt": "Matriks 3×3. Tiap kotak berisi kisi 4×4 dengan garis miring di sebagian petak. Isinya ditulis per baris petak dari atas: titik berarti kosong, / dan \\ garis miring, X silang. Baris 1: (1) X..., .X\\., .\\X., ....; (2) ...., \\/X., ...X, ..\\/; (3) ...., X..., /\\.., \\X\\.. Baris 2: (1) .\\/., \\/\\/, .\\/., ....; (2) ..\\\\, ..//, .//., .\\\\.; (3) \\\\.., \\X\\., .\\\\., ..... Baris 3: (1) /\\.., \\.X., .\\X., ....; (2) ...., .XX/, .//., /...; (3) tanda tanya. Opsi: A ..X., ./XX, .//., /...; B ./\\., X..X, .XX., ....; C ...., ./\\., XX.., \\/..; D ...., .X/\\, \\/X., ../.; E ./\\/, /..\\, \\../, /\\/.."
+                }
+              ],
+              "opsi": { "A": "Gambar A", "B": "Gambar B", "C": "Gambar C", "D": "Gambar D", "E": "Gambar E" },
+              "jawaban": "C",
+              "pembahasan": [
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-matriks-22.svg",
+                  "width": 576,
+                  "height": 591,
+                  "alt": "Matriks yang sudah lengkap dengan jawabannya, yaitu opsi C: tiap kotak berisi 8 garis miring, dengan silang dihitung 2."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Trik:** hitung garis miringnya, **silang dihitung 2**. Semua kotak berisi 8 garis, dan hanya **C** yang juga 8. Opsi A, B, dan E berisi 10, D berisi 9."
+                },
+                { "type": "paragraph", "text": "Soal nomor 22 di video referensi, dibahas mulai menit 01.15.52." }
+              ]
+            },
+            {
+              "id": "tiu-matriks-29",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Gambar manakah yang tepat untuk mengisi tanda tanya pada matriks berikut?" },
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/soal-matriks-29.svg",
+                  "width": 635,
+                  "height": 687,
+                  "alt": "Matriks 3×3. Tiap kotak berisi garis ombak dan beberapa segitiga (putih, hitam penuh, hitam di puncak, atau hitam di bawah). Baris 1: (1) 1 ombak, atas: hitam di puncak dan hitam di bawah, bawah: putih dan putih; (2) 2 ombak, atas: putih dan hitam penuh, kanan bawah: putih; (3) 3 ombak, kanan atas: hitam di bawah, kanan bawah: hitam di puncak. Baris 2: (1) 2 ombak, atas: putih dan hitam di bawah, bawah: hitam di bawah dan hitam di puncak; (2) tanda tanya; (3) 4 ombak, kanan atas: hitam di bawah, kanan bawah: hitam di puncak. Baris 3: (1) 3 ombak, atas: hitam di bawah dan hitam di puncak, bawah: hitam di bawah dan putih; (2) 4 ombak, atas: hitam di bawah dan hitam penuh, kanan bawah: putih; (3) 5 ombak, kanan atas: hitam penuh, kanan bawah: hitam di bawah. Opsi (atas; kanan bawah): A 3 ombak, hitam di bawah dan putih; hitam di puncak. B seperti A dengan 4 ombak. C seperti A ditambah segitiga putih di kiri bawah. D 3 ombak, hitam di bawah dan hitam di bawah; hitam di puncak. E 3 ombak, hitam di puncak dan hitam di bawah; hitam di puncak."
+                }
+              ],
+              "opsi": { "A": "Gambar A", "B": "Gambar B", "C": "Gambar C", "D": "Gambar D", "E": "Gambar E" },
+              "jawaban": "D",
+              "pembahasan": [
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-matriks-29.svg",
+                  "width": 576,
+                  "height": 601,
+                  "alt": "Matriks yang sudah lengkap dengan jawabannya, yaitu opsi D: segitiga kiri bawah naik ke kiri atas, dua segitiga atas digabung menjadi segitiga kanan atas, dan garis ombak bertambah 1."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Trik:** jumlah segitiga turun 4 → 3 → 2, tandanya ada yang **digabung**. Dua segitiga atas menyatu: putih + hitam di bawah = hitam di bawah, jadi A, B, dan C gugur. Segitiga kiri bawah naik ke kiri atas dan tetap hitam di bawah = **D**."
+                },
+                { "type": "paragraph", "text": "Soal nomor 29 di video referensi, dibahas mulai menit 01.42.53." }
+              ]
+            },
+            {
+              "id": "tiu-matriks-tugas-10",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                {
+                  "type": "paragraph",
+                  "text": "Pasangan gambar manakah yang tepat untuk mengisi kedua tanda tanya pada matriks berikut? Gambar atas untuk baris 2, gambar bawah untuk baris 3."
+                },
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/soal-matriks-tugas-10.svg",
+                  "width": 603,
+                  "height": 760,
+                  "alt": "Matriks 3×3. Tiap kotak di kolom 1 berisi dua bangun yang terpisah, atas dan bawah. Di kolom 2 keduanya menempel dan garis batasnya hilang, di kolom 3 keduanya bertumpuk penuh. Baris 1: persegi panjang bergaris tengah dan kapsul bergaris tengah, masing-masing dengan segitiga kecil. Baris 2: (1) persegi panjang bergaris tengah dengan atap segitiga, dan kapsul bergaris tengah dengan kapsul kecil di dalamnya; (2) tanda tanya; (3) keduanya bertumpuk. Baris 3: (1) bangun bersudut miring dengan garis tengah dan dua garis pojok, dan bangun bergaris tengah dengan huruf V; (2) tanda tanya; (3) keduanya bertumpuk. Opsi memuat pasangan gambar untuk baris 2 dan baris 3. A: garis tengah atap hanya di dalam segitiga; bangun V dengan satu garis tambahan. B: semua garis tengah utuh; bangun V dengan dua garis mendatar utuh. C: garis tengah kapsul terputus di kapsul kecil; bangun V sama dengan B. D: garis tengah atap hanya di luar segitiga; bangun V dengan satu garis tambahan. E: gambar baris 2 sama dengan B; garis bawah bangun V terputus di dalam V."
+                }
+              ],
+              "opsi": { "A": "Gambar A", "B": "Gambar B", "C": "Gambar C", "D": "Gambar D", "E": "Gambar E" },
+              "jawaban": "B",
+              "pembahasan": [
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-matriks-tugas-10.svg",
+                  "width": 576,
+                  "height": 597,
+                  "alt": "Matriks yang sudah lengkap dengan jawabannya, yaitu opsi B: gambar atas turun dan gambar bawah naik sampai menempel, garis yang berimpit hilang."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Trik:** bayangkan gambar atas turun dan gambar bawah naik sampai menempel. Yang hilang **hanya garis batas** yang berimpit, garis di dalamnya tetap utuh. Di A, C, D, dan E ada garis dalam yang terputus atau bertambah, jadi jawabannya **B**."
+                },
+                { "type": "paragraph", "text": "Soal nomor 10 di lembar tugas kelas *Amazing TIU Figural Part 2* (Al Faiz)." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "putar-geser",
+          "judul": "Memutar & Menggeser",
+          "subjudul": "Arah hadap, perpindahan pojok, dan cara menandai satu ujung",
+          "referensi": [
+            {
+              "judul": "Video kelas TIU: Figural Part 2 (Al Faiz)",
+              "url": "https://drive.google.com/file/d/1g1-BNEZwvTB3yZBfXIWWHSsu8K8pMb30/view?usp=sharing",
+              "video": true
+            }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Memutar" },
+            { "type": "paragraph", "text": "**Sudutnya tetap.** Gambarnya sama, arah hadapnya berubah 45°, 90°, atau 135° tiap langkah." },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/matriks-putar.svg",
+              "width": 576,
+              "height": 186,
+              "alt": "Tiga kotak berisi panah: ke atas, ke kanan, ke bawah. Di atas tiap celah tertulis 90°."
+            },
+            { "type": "paragraph", "text": "**Tandai satu ujung.** Untuk bentuk yang membingungkan, tandai sisi cembung atau satu ujungnya, lalu ikuti tanda itu saja." },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/matriks-bulan.svg",
+              "width": 576,
+              "height": 182,
+              "alt": "Tiga kotak berisi setengah lingkaran hitam dengan panah oranye di sisi cembungnya: cembung kiri, cembung bawah, cembung kanan.",
+              "caption": "Setengah lingkaran berputar 90° berlawanan jarum jam."
+            },
+            { "type": "heading", "level": 2, "text": "Menggeser" },
+            {
+              "type": "paragraph",
+              "text": "**Hitung langkahnya.** Elemen berpindah pojok, sisi, atau sektor. Langkahnya boleh berbeda (1 pojok, lalu 2 pojok), asal sama di setiap baris."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/matriks-geser.svg",
+              "width": 576,
+              "height": 186,
+              "alt": "Tiga kotak berisi persegi di tengah dan titik di pojok: kiri atas, kanan atas, kiri bawah. Di atas celah tertulis 1 pojok dan 2 pojok."
+            },
+            {
+              "type": "paragraph",
+              "text": "**Cari dulu yang tetap.** Bagian yang diam di satu baris harus ada juga di jawaban. Coret opsi yang tidak memuatnya, baru ikuti yang bergerak."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/matriks-tetap.svg",
+              "width": 576,
+              "height": 158,
+              "alt": "Tiga kotak berisi segi lima yang tetap di tengah dan titik yang berpindah ke atas, kanan, lalu bawah. Titik dilingkari oranye."
+            },
+            {
+              "type": "callout",
+              "title": "Searah atau berlawanan jarum jam?",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "text": "Searah: atas → kanan → bawah → kiri. Berlawanan: atas → kiri → bawah → kanan. Kalau ragu, cek dua langkah dalam satu baris lengkap: arah yang benar memberi sudut yang sama di keduanya."
+                }
+              ]
+            },
+            { "type": "paragraph", "text": "Pembahasan di video referensi: menit 01.21.43–01.25.18 dan 01.27.47–01.32.52." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-matriks-26",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Gambar manakah yang tepat untuk mengisi tanda tanya pada matriks berikut?" },
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/soal-matriks-26.svg",
+                  "width": 603,
+                  "height": 636,
+                  "alt": "Matriks 3×3. Tiap kotak berisi bintang yang sama dengan arah berbeda. Arahnya dilihat dari ujung tunggal yang berseberangan dengan garis silang. Baris 1: (1) kiri; (2) kanan bawah; (3) atas. Baris 2: (1) bawah; (2) kanan atas; (3) kiri. Baris 3: (1) kiri atas; (2) bawah; (3) tanda tanya. Opsi: A kanan bawah; B kiri bawah; C kanan; D kanan atas; E kiri atas."
+                }
+              ],
+              "opsi": { "A": "Gambar A", "B": "Gambar B", "C": "Gambar C", "D": "Gambar D", "E": "Gambar E" },
+              "jawaban": "D",
+              "pembahasan": [
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-matriks-26.svg",
+                  "width": 576,
+                  "height": 574,
+                  "alt": "Matriks yang sudah lengkap dengan jawabannya, yaitu opsi D: bintang berputar 135° berlawanan jarum jam."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Trik:** **contek kotak yang sama.** Kotak 2 di baris 3 sama dengan kotak 1 di baris 2, jadi kotak sesudahnya juga sama = **D**. Aturannya: tiap langkah bintang berputar 135° berlawanan jarum jam."
+                },
+                { "type": "paragraph", "text": "Soal nomor 26 di video referensi, dibahas mulai menit 01.31.09." }
+              ]
+            },
+            {
+              "id": "tiu-matriks-23",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Gambar manakah yang tepat untuk mengisi tanda tanya pada matriks berikut?" },
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/soal-matriks-23.svg",
+                  "width": 557,
+                  "height": 588,
+                  "alt": "Matriks 3×3. Tiap kotak berisi empat garis yang membagi bidang menjadi delapan sektor, dengan bintang, lingkaran, dan silang. Sektor dinomori 1–8 searah jarum jam dari atas. Baris 1: (1) bintang 5, lingkaran 1, silang 4; (2) bintang 7, lingkaran 2, silang 3; (3) bintang 1, lingkaran 3, silang 2. Baris 2: (1) bintang 2, lingkaran 6, silang 3; (2) bintang 4, lingkaran 7, silang 2; (3) bintang 6, lingkaran 8, silang 1. Baris 3: (1) bintang 4, lingkaran 8, silang 1; (2) bintang 6, lingkaran 1, silang 8; (3) tanda tanya. Opsi: A bintang 8, lingkaran 2, silang 1; B bintang 1, lingkaran 2, silang 7; C bintang 8, lingkaran 2, silang 7; D bintang 5, lingkaran 3, silang 6; E bintang 8, lingkaran 2, silang 6."
+                }
+              ],
+              "opsi": { "A": "Gambar A", "B": "Gambar B", "C": "Gambar C", "D": "Gambar D", "E": "Gambar E" },
+              "jawaban": "C",
+              "pembahasan": [
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-matriks-23.svg",
+                  "width": 576,
+                  "height": 575,
+                  "alt": "Matriks yang sudah lengkap dengan jawabannya, yaitu opsi C: bintang maju 2 sektor searah jarum jam, lingkaran maju 1 sektor, silang mundur 1 sektor."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Trik:** lingkaran hampir sama di semua opsi, jadi ikuti **bintang**: maju 2 sektor searah jarum jam. B dan D gugur. A, C, dan E tinggal beda letak silang, yang selalu mundur 1 sektor = **C**."
+                },
+                { "type": "paragraph", "text": "Soal nomor 23 di video referensi, dibahas mulai menit 01.22.03." }
+              ]
+            },
+            {
+              "id": "tiu-matriks-25",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Gambar manakah yang tepat untuk mengisi tanda tanya pada matriks berikut?" },
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/soal-matriks-25.svg",
+                  "width": 565,
+                  "height": 597,
+                  "alt": "Matriks 3×3. Tiap kotak berisi persegi dengan satu panah tengah, dua panah di sisinya, dan garis pendek di bawahnya. Baris 1: (1) panah tengah ke atas, sisi atas ke kiri dan sisi kanan ke atas, 1 garis; (2) panah tengah ke kiri, panah sisi sama, 2 garis; (3) panah tengah ke bawah, sisi kiri ke bawah dan sisi bawah ke kanan, 3 garis. Baris 2: (1) panah tengah ke bawah, sisi kiri ke bawah dan sisi bawah ke kanan, 3 garis; (2) panah tengah ke kanan, panah sisi sama, 1 garis; (3) panah tengah ke atas, sisi atas ke kiri dan sisi kanan ke atas, 2 garis. Baris 3: (1) panah tengah ke kanan, sisi bawah ke kanan dan sisi kanan ke atas, 2 garis; (2) panah tengah ke atas, panah sisi sama, 3 garis; (3) tanda tanya. Semua opsi punya 1 garis. A panah tengah ke kiri, sisi atas ke kiri, sisi kiri ke bawah; B panah tengah ke kiri, sisi atas ke kanan, sisi kiri ke bawah; C panah tengah ke kanan, sisi atas ke kiri, sisi kiri ke bawah; D panah tengah ke kiri, sisi atas ke kiri, sisi kanan ke bawah; E panah tengah ke kiri, sisi atas ke kiri, sisi kanan ke atas."
+                }
+              ],
+              "opsi": { "A": "Gambar A", "B": "Gambar B", "C": "Gambar C", "D": "Gambar D", "E": "Gambar E" },
+              "jawaban": "A",
+              "pembahasan": [
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-matriks-25.svg",
+                  "width": 576,
+                  "height": 619,
+                  "alt": "Matriks yang sudah lengkap dengan jawabannya, yaitu opsi A: panah tengah berputar 90° berlawanan jarum jam, panah sisi tetap lalu pindah ke sisi seberang."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Trik:** ikuti panah tengah dulu: kanan → atas → **kiri**, jadi C gugur. Panah sisi di kotak 3 selalu pindah ke sisi seberang dan berbalik arah: sisi atas ke kiri, sisi kiri ke bawah = **A**. Garis di bawah tidak perlu dihitung karena semua opsi sama."
+                },
+                { "type": "paragraph", "text": "Soal nomor 25 di video referensi, dibahas mulai menit 01.27.47." }
+              ]
+            },
+            {
+              "id": "tiu-matriks-tugas-11",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Gambar manakah yang tepat untuk mengisi tanda tanya pada matriks berikut?" },
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/soal-matriks-tugas-11.svg",
+                  "width": 505,
+                  "height": 531,
+                  "alt": "Matriks 3×3. Tiap kotak berisi bangun besar yang dilewati garis dan satu gambar kecil di pojok. Baris 1 (lingkaran, satu garis, persegi kecil): (1) garis miring ke kanan, persegi kecil kiri atas; (2) garis mendatar, kanan atas; (3) garis tegak, kiri bawah. Baris 2 (persegi, dua garis, tanda tambah): (1) garis tegak, kanan atas; (2) garis miring ke kanan, kanan bawah; (3) garis miring ke kiri, kiri atas. Baris 3 (segitiga, tiga garis, lingkaran kecil): (1) garis miring ke kiri, kanan bawah; (2) garis tegak, kiri bawah; (3) tanda tanya. Opsi: A garis mendatar, kanan atas; B garis miring ke kanan, kiri atas; C garis miring ke kanan, kanan atas; D garis mendatar, kiri bawah; E garis mendatar, kiri atas."
+                }
+              ],
+              "opsi": { "A": "Gambar A", "B": "Gambar B", "C": "Gambar C", "D": "Gambar D", "E": "Gambar E" },
+              "jawaban": "A",
+              "pembahasan": [
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-matriks-tugas-11.svg",
+                  "width": 576,
+                  "height": 575,
+                  "alt": "Matriks yang sudah lengkap dengan jawabannya, yaitu opsi A: gambar kecil pindah 1 pojok lalu 2 pojok searah jarum jam, garis berputar 45° lalu 90° searah jarum jam."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Trik:** lingkaran kecil pindah 1 pojok, lalu **2 pojok**: kanan bawah → kiri bawah → kanan atas. Tinggal A dan C. Garisnya berputar 45°, lalu **90°**: dari tegak menjadi mendatar = **A**."
+                },
+                { "type": "paragraph", "text": "Soal nomor 11 di lembar tugas kelas *Amazing TIU Figural Part 2* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-matriks-tugas-12",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Gambar manakah yang tepat untuk mengisi tanda tanya pada matriks berikut?" },
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/soal-matriks-tugas-12.svg",
+                  "width": 1065,
+                  "height": 1151,
+                  "alt": "Matriks 3×3. Tiap kotak berisi bintang dengan tiga garis di dalamnya: dua garis penghubung lekukan dan satu garis dari ujung bintang ke lekukan di seberangnya. Garis dari ujung bintang: baris 1 (1) ujung kiri, (2) kiri bawah, (3) kanan bawah; baris 2 (1) ujung kanan, (2) atas, (3) kiri; baris 3 (1) kiri bawah, (2) kanan bawah, (3) tanda tanya. Dua garis penghubung lekukan sama di semua kotak dalam satu baris; di baris 3 berupa garis mendatar dan garis dari lekukan kanan atas ke lekukan bawah. Opsi: A garis dari ujung kanan, garis penghubung seperti baris 1; B garis dari ujung kanan bawah, tanpa garis mendatar; C garis dari ujung atas, garis penghubung seperti baris 3; D garis dari ujung kanan, garis penghubung seperti baris 2; E garis dari ujung kanan, garis penghubung seperti baris 3."
+                }
+              ],
+              "opsi": { "A": "Gambar A", "B": "Gambar B", "C": "Gambar C", "D": "Gambar D", "E": "Gambar E" },
+              "jawaban": "E",
+              "pembahasan": [
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-matriks-tugas-12.svg",
+                  "width": 576,
+                  "height": 603,
+                  "alt": "Matriks yang sudah lengkap dengan jawabannya, yaitu opsi E: garis dari ujung bintang pindah 1 ujung berlawanan jarum jam, dua garis lain tetap dalam satu baris."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Trik:** **cari dulu yang tetap.** Di baris 3, garis mendatar dan garis dari kanan atas ke bawah ada di kedua kotak, jadi harus ada juga di jawaban: tinggal C dan E. Garis yang bergerak pindah 1 ujung berlawanan jarum jam: kiri bawah → kanan bawah → **kanan** = **E**."
+                },
+                { "type": "paragraph", "text": "Soal nomor 12 di lembar tugas kelas *Amazing TIU Figural Part 2* (Al Faiz)." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "beberapa-aturan",
+          "judul": "Beberapa Aturan Sekaligus",
+          "subjudul": "Tiap elemen punya aturannya sendiri: arah, warna, dan tumpukan",
+          "referensi": [
+            {
+              "judul": "Video kelas TIU: Figural Part 2 (Al Faiz)",
+              "url": "https://drive.google.com/file/d/1g1-BNEZwvTB3yZBfXIWWHSsu8K8pMb30/view?usp=sharing",
+              "video": true
+            }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Satu Elemen, Satu Aturan" },
+            {
+              "type": "paragraph",
+              "text": "**Kerjakan satu per satu.** Dalam satu kotak, elemen yang berbeda boleh bergerak ke arah yang berbeda. Selesaikan satu elemen, coret opsi, baru pindah ke elemen berikutnya."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/matriks-dua-aturan.svg",
+              "width": 576,
+              "height": 158,
+              "alt": "Tiga kotak berisi panah dan titik pojok yang dilingkari biru: panah atas dengan titik kiri atas, panah kanan dengan titik kiri bawah, panah bawah dengan titik kanan bawah.",
+              "caption": "Panah berputar 90° searah jarum jam, titik pindah 1 pojok berlawanan jarum jam."
+            },
+            { "type": "paragraph", "text": "**Warna bergantian.** Hitam dan putih sering selang-seling. Cek warna **belakangan**, setelah bentuk dan letaknya cocok." },
+            { "type": "image", "src": "materi/gambar/figural/matriks-warna.svg", "width": 576, "height": 182, "alt": "Tiga kotak berisi segitiga: hitam, putih, hitam." },
+            { "type": "paragraph", "text": "**Di depan atau di belakang.** Pada dua bentuk yang bertumpuk, yang garisnya utuh ada di depan." },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/matriks-tumpuk.svg",
+              "width": 576,
+              "height": 182,
+              "alt": "Tiga kotak berisi lingkaran abu-abu dan persegi panjang: persegi panjang di depan, di belakang, lalu di depan."
+            },
+            {
+              "type": "callout",
+              "title": "Dua tanda tanya",
+              "content": [
+                { "type": "paragraph", "text": "Kerjakan tanda tanya yang barisnya paling mudah, coret opsinya, lalu pakai tanda tanya kedua hanya untuk opsi yang tersisa." }
+              ]
+            },
+            { "type": "paragraph", "text": "Pembahasan di video referensi: menit 01.25.19–01.27.22, 01.37.29–01.40.06, dan 01.46.03–01.48.10." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-matriks-24",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Gambar manakah yang tepat untuk mengisi tanda tanya pada matriks berikut?" },
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/soal-matriks-24.svg",
+                  "width": 665,
+                  "height": 718,
+                  "alt": "Matriks 3×3. Tiap kotak berisi bentuk berlekuk yang berputar, setengah lingkaran, dan persegi panjang. Baris 1: (1) setengah lingkaran hitam cembung ke kiri, persegi panjang di depan; (2) putih cembung ke bawah, persegi panjang di belakang; (3) hitam cembung ke kanan, persegi panjang di depan. Baris 2: (1) putih cembung ke kanan, di depan; (2) hitam cembung ke atas, di belakang; (3) putih cembung ke kiri, di depan. Baris 3: (1) hitam cembung ke bawah, di depan; (2) putih cembung ke kanan, di belakang; (3) tanda tanya. Semua opsi memakai setengah lingkaran hitam: A dan E cembung ke kiri; C cembung ke bawah; B cembung ke atas dengan persegi panjang di depan; D cembung ke atas dengan persegi panjang di belakang."
+                }
+              ],
+              "opsi": { "A": "Gambar A", "B": "Gambar B", "C": "Gambar C", "D": "Gambar D", "E": "Gambar E" },
+              "jawaban": "B",
+              "pembahasan": [
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-matriks-24.svg",
+                  "width": 576,
+                  "height": 647,
+                  "alt": "Matriks yang sudah lengkap dengan jawabannya, yaitu opsi B: setengah lingkaran berputar 90° berlawanan jarum jam dan berganti warna, persegi panjang bergantian di depan dan di belakang."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Trik:** tandai sisi cembung setengah lingkaran: bawah → kanan → **atas**, jadi A, C, dan E gugur. B dan D hanya beda tumpukan. Urutannya depan, belakang, **depan** = **B**."
+                },
+                { "type": "paragraph", "text": "Soal nomor 24 di video referensi, dibahas mulai menit 01.25.19." }
+              ]
+            },
+            {
+              "id": "tiu-matriks-28",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Gambar manakah yang tepat untuk mengisi tanda tanya pada matriks berikut?" },
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/soal-matriks-28.svg",
+                  "width": 643,
+                  "height": 697,
+                  "alt": "Matriks 3×3. Tiap kotak berisi segitiga besar dengan lingkaran di salah satu sudutnya, dan gambar kecil berupa persegi berujung runcing dengan lingkaran kecil. Baris 1: (1) segitiga tegak, lingkaran di kanan bawah, gambar kecil menghadap kanan; (2) segitiga terbalik, lingkaran di kanan atas, menghadap atas; (3) segitiga tegak, lingkaran di puncak, menghadap kiri. Baris 2: (1) segitiga terbalik, lingkaran di kiri atas, menghadap bawah; (2) tanda tanya; (3) segitiga terbalik, lingkaran di sudut bawah, menghadap atas. Baris 3: (1) segitiga tegak, lingkaran di kanan bawah, menghadap kiri; (2) segitiga terbalik, lingkaran di kanan atas, menghadap bawah; (3) segitiga tegak, lingkaran di puncak, menghadap kanan. Di semua opsi gambar kecil menghadap kanan: A segitiga tegak, lingkaran di kiri bawah, lingkaran kecil di bawah; B segitiga tegak, lingkaran di puncak, lingkaran kecil di atas; C segitiga terbalik, lingkaran di kiri atas, lingkaran kecil di kiri atas; D segitiga tegak, lingkaran di kiri bawah, lingkaran kecil di kiri atas; E segitiga tegak, lingkaran di kiri bawah, lingkaran kecil di atas."
+                }
+              ],
+              "opsi": { "A": "Gambar A", "B": "Gambar B", "C": "Gambar C", "D": "Gambar D", "E": "Gambar E" },
+              "jawaban": "A",
+              "pembahasan": [
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-matriks-28.svg",
+                  "width": 576,
+                  "height": 579,
+                  "alt": "Matriks yang sudah lengkap dengan jawabannya, yaitu opsi A: lingkaran besar pindah ke sudut berikutnya berlawanan jarum jam, gambar kecil berputar 90° berlawanan jarum jam."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Trik:** segitiga selang-seling tegak dan terbalik, jadi C gugur. Lingkaran besar pindah ke **kiri bawah**, jadi B gugur. Pada gambar kecil, lingkaran selalu di **sisi kanan** arah hadapnya. Saat menghadap kanan, lingkarannya di bawah = **A**."
+                },
+                { "type": "paragraph", "text": "Soal nomor 28 di video referensi, dibahas mulai menit 01.37.53." }
+              ]
+            },
+            {
+              "id": "tiu-matriks-30",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Gambar manakah yang tepat untuk mengisi tanda tanya pada matriks berikut?" },
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/soal-matriks-30.svg",
+                  "width": 624,
+                  "height": 658,
+                  "alt": "Matriks 3×3. Tiap kotak berisi pusat persegi dengan empat lingkaran (putih, hitam, cincin, arsir), satu garis miring ke pojok, dan satu titik hitam di pojok. Urutan lingkaran: atas, kanan, bawah, kiri. Baris 1: (1) putih, hitam, cincin, arsir, garis ke kanan atas, titik kiri bawah, pusat hitam; (2) arsir, putih, hitam, cincin, garis ke kanan bawah, titik kanan bawah, pusat putih; (3) cincin, arsir, putih, hitam, garis ke kiri bawah, titik kanan atas, pusat hitam. Baris 2: (1) hitam, cincin, arsir, putih, garis ke kiri atas, titik kanan atas, pusat putih; (2) putih, hitam, cincin, arsir, garis ke kanan atas, titik kiri atas, pusat hitam; (3) arsir, putih, hitam, cincin, garis ke kanan bawah, titik kiri bawah, pusat putih. Baris 3: (1) arsir, putih, hitam, cincin, garis ke kanan bawah, titik kiri atas, pusat hitam; (2) cincin, arsir, putih, hitam, garis ke kiri bawah, titik kiri bawah, pusat putih; (3) tanda tanya. Opsi: A hitam, cincin, arsir, putih, garis ke kanan atas, titik kanan bawah, pusat hitam; B putih, hitam, cincin, arsir, garis ke kiri atas, titik kanan bawah, pusat hitam; C hitam, cincin, arsir, putih, garis ke kiri atas, titik kanan atas, pusat hitam; D seperti C dengan titik kanan bawah; E seperti D dengan pusat putih."
+                }
+              ],
+              "opsi": { "A": "Gambar A", "B": "Gambar B", "C": "Gambar C", "D": "Gambar D", "E": "Gambar E" },
+              "jawaban": "D",
+              "pembahasan": [
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-matriks-30.svg",
+                  "width": 576,
+                  "height": 601,
+                  "alt": "Matriks yang sudah lengkap dengan jawabannya, yaitu opsi D: empat lingkaran berputar 90° searah jarum jam, titik pojok pindah 1 pojok berlawanan jarum jam, garis miring pindah 1 pojok searah jarum jam."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Trik:** satu elemen, satu coretan. Arsir ke **bawah**: B gugur. Titik ke **kanan bawah**: C gugur. Pusat kembali hitam: E gugur. Garis ke **kiri atas**: A gugur. Sisanya **D**."
+                },
+                { "type": "paragraph", "text": "Soal nomor 30 di video referensi, dibahas mulai menit 01.46.03." }
+              ]
+            },
+            {
+              "id": "tiu-matriks-tugas-07",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Gambar manakah yang tepat untuk mengisi tanda tanya pada matriks berikut?" },
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/soal-matriks-tugas-07.svg",
+                  "width": 687,
+                  "height": 711,
+                  "alt": "Matriks 3×3. Tiap kotak berisi panah segitiga dengan garis melintang di batangnya, serta lingkaran kecil berekor di pangkalnya. Baris 1: (1) panah ke atas, 1 garis, ekor ke kanan; (2) kanan atas, 2 garis, ekor ke bawah; (3) kanan, 3 garis, ekor ke kiri. Baris 2: (1) kiri, 3 garis, ekor ke kanan; (2) kiri atas, 4 garis, ekor ke bawah; (3) atas, 5 garis, ekor ke kiri. Baris 3: (1) kanan bawah, 1 garis, ekor ke bawah; (2) bawah, 2 garis, ekor ke kiri; (3) tanda tanya. Di semua opsi panah menghadap kiri bawah: A 3 garis, ekor ke kanan; B 4 garis, ekor ke atas; C 4 garis, ekor miring; D 3 garis, ekor miring; E 3 garis, ekor ke atas."
+                }
+              ],
+              "opsi": { "A": "Gambar A", "B": "Gambar B", "C": "Gambar C", "D": "Gambar D", "E": "Gambar E" },
+              "jawaban": "E",
+              "pembahasan": [
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-matriks-tugas-07.svg",
+                  "width": 576,
+                  "height": 647,
+                  "alt": "Matriks yang sudah lengkap dengan jawabannya, yaitu opsi E: panah berputar 45° searah jarum jam, garis melintang bertambah 1, ekor berputar 90° searah jarum jam."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Trik:** arah panah sama di semua opsi, jadi abaikan. Ikuti ekornya: bawah → kiri → **atas**, tinggal B dan E. Garis melintang bertambah 1 menjadi **3** = **E**."
+                },
+                { "type": "paragraph", "text": "Soal nomor 7 di lembar tugas kelas *Amazing TIU Figural Part 2* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-matriks-tugas-08",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Gambar manakah yang tepat untuk mengisi tanda tanya pada matriks berikut?" },
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/soal-matriks-tugas-08.svg",
+                  "width": 505,
+                  "height": 531,
+                  "alt": "Matriks 3×3. Tiap kotak berisi tanda tambah atau silang dengan empat lingkaran (satu putih) dan empat panah di pojok (satu putih). Baris 1: (1) tambah, lingkaran putih kiri atas, panah putih kiri bawah; (2) silang, lingkaran putih atas, panah putih kiri atas; (3) tambah, lingkaran putih kanan atas, panah putih kanan atas. Baris 2: (1) silang, kanan, panah kanan bawah; (2) tambah, kanan bawah, panah kiri bawah; (3) silang, bawah, panah kiri atas. Baris 3: (1) tambah, kiri bawah, panah kiri atas; (2) silang, kiri, panah kanan atas; (3) tanda tanya. Semua opsi bertanda tambah: A lingkaran putih kiri atas, panah putih kanan atas; B kanan bawah, panah kanan bawah; C kiri atas, panah kanan bawah; D kanan atas, panah kanan bawah; E kiri atas, panah kiri bawah."
+                }
+              ],
+              "opsi": { "A": "Gambar A", "B": "Gambar B", "C": "Gambar C", "D": "Gambar D", "E": "Gambar E" },
+              "jawaban": "C",
+              "pembahasan": [
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-matriks-tugas-08.svg",
+                  "width": 576,
+                  "height": 575,
+                  "alt": "Matriks yang sudah lengkap dengan jawabannya, yaitu opsi C: lingkaran putih bergeser 45° searah jarum jam, panah putih pindah 1 pojok searah jarum jam."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Trik:** cari yang **beda warna**. Lingkaran putih: kiri bawah → kiri → **kiri atas**, jadi B dan D gugur. Panah putih: kiri atas → kanan atas → **kanan bawah** = **C**."
+                },
+                { "type": "paragraph", "text": "Soal nomor 8 di lembar tugas kelas *Amazing TIU Figural Part 2* (Al Faiz)." }
+              ]
+            },
+            {
+              "id": "tiu-matriks-tugas-09",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                {
+                  "type": "paragraph",
+                  "text": "Pasangan gambar manakah yang tepat untuk mengisi kedua tanda tanya pada matriks berikut? Gambar atas untuk baris 2, gambar bawah untuk baris 3."
+                },
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/soal-matriks-tugas-09.svg",
+                  "width": 603,
+                  "height": 757,
+                  "alt": "Matriks 3×3. Tiap kotak berisi segi enam dengan panah, ekor hitam di seberangnya, dan lingkaran putih di sisi kiri serta kanan panah. Baris 1: (1) panah ke atas, ekor lingkaran, kiri 1 kanan 1; (2) kanan atas, ekor segi enam, kiri 2 kanan 1; (3) kanan, ekor persegi, kiri 3 kanan 1. Baris 2: (1) kanan bawah, ekor segi enam, kiri 2 kanan 1; (2) tanda tanya; (3) kiri bawah, ekor lingkaran, kiri 4 kanan 1. Baris 3: (1) kiri, ekor persegi, kiri 3 kanan 1; (2) tanda tanya; (3) atas, ekor segi enam, kiri 5 kanan 1. Opsi memuat pasangan gambar untuk baris 2 dan baris 3. Baris 2: A dan E panah ke kanan bawah; B, C, dan D panah ke bawah dengan ekor persegi, kiri 2 pada B dan kiri 3 pada C dan D. Baris 3, semua panah ke kiri atas dengan kiri 4: A ekor lingkaran, kanan 2; B ekor lingkaran, kanan 3; C ekor segi enam, kanan 2; D ekor lingkaran, kanan 1; E ekor segi enam, kanan 1."
+                }
+              ],
+              "opsi": { "A": "Gambar A", "B": "Gambar B", "C": "Gambar C", "D": "Gambar D", "E": "Gambar E" },
+              "jawaban": "D",
+              "pembahasan": [
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-matriks-tugas-09.svg",
+                  "width": 576,
+                  "height": 619,
+                  "alt": "Matriks yang sudah lengkap dengan jawabannya, yaitu opsi D: gambar berputar 45° searah jarum jam dan jumlah lingkaran di sisi kiri panah bertambah 1."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Trik:** kerjakan baris 2 dulu. Panah harus **ke bawah**: A dan E gugur. Lingkaran di sisi kiri panah 2 → **3** → 4: B gugur. Di baris 3, sisi kanan panah selalu 1 lingkaran: C gugur. Jawabannya **D**."
+                },
+                { "type": "paragraph", "text": "Soal nomor 9 di lembar tugas kelas *Amazing TIU Figural Part 2* (Al Faiz)." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pola-berulang",
+          "judul": "Pola Berulang & Diagonal",
+          "subjudul": "Bentuk yang sama muncul di tiap baris dengan urutan atau letak berbeda",
+          "referensi": [
+            {
+              "judul": "Video kelas TIU: Figural Part 2 (Al Faiz)",
+              "url": "https://drive.google.com/file/d/1g1-BNEZwvTB3yZBfXIWWHSsu8K8pMb30/view?usp=sharing",
+              "video": true
+            }
+          ],
+          "konten": [
+            { "type": "heading", "level": 2, "text": "Pola 1-2-3" },
+            {
+              "type": "paragraph",
+              "text": "**Beri nomor.** Tiap baris memuat bentuk yang sama, hanya urutannya berpindah, seperti sudoku. Nomori bentuk di baris pertama, lalu cari nomor yang belum ada di baris bertanda tanya."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/matriks-123.svg",
+              "width": 576,
+              "height": 292,
+              "alt": "Matriks 3×3 bernomor. Baris 1: segitiga (1), lingkaran (2), persegi (3). Baris 2: persegi (3), segitiga (1), lingkaran (2). Baris 3: lingkaran (2), persegi (3), dan jawaban segitiga (1).",
+              "caption": "Baris 3 sudah memuat nomor 2 dan 3, jadi yang kurang nomor 1."
+            },
+            { "type": "heading", "level": 2, "text": "Pola Diagonal" },
+            {
+              "type": "paragraph",
+              "text": "**Cari kelompoknya.** Kalau gambar dalam satu baris tidak saling berhubungan, cari kembarannya di baris lain. Letaknya menyerong, dan bisa melompat ke sisi seberang: kanan atas → kiri tengah → tengah bawah."
+            },
+            {
+              "type": "paragraph",
+              "text": "**Abaikan kelompok lain.** Cukup perhatikan kelompok yang memuat tanda tanya. Biasanya gambarnya hanya **berputar** dari baris ke baris."
+            },
+            {
+              "type": "image",
+              "src": "materi/gambar/figural/matriks-diagonal.svg",
+              "width": 576,
+              "height": 292,
+              "alt": "Matriks 3×3 berisi huruf L, segitiga dengan titik, dan bintang. Huruf L ada di diagonal utama dan berputar 90° searah jarum jam tiap baris; kotak terakhir adalah jawabannya.",
+              "caption": "Huruf L di diagonal berputar 90° searah jarum jam."
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Letaknya sama semua, arahnya yang beda",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "text": "Di soal diagonal, opsi sering menaruh semua bentuk di tempat yang sama dan hanya mengubah **arah** satu atau dua bentuk. Bandingkan opsi per bentuk, mulai dari yang ujungnya paling khas."
+                }
+              ]
+            },
+            { "type": "paragraph", "text": "Pembahasan di video referensi: menit 01.33.36–01.36.58 dan 01.48.22–01.53.00." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-matriks-27",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Gambar manakah yang tepat untuk mengisi tanda tanya pada matriks berikut?" },
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/soal-matriks-27.svg",
+                  "width": 627,
+                  "height": 676,
+                  "alt": "Matriks 3×3. Tiap kotak berisi tiga garis mendatar: satu garis memuat persegi besar dan kecil, satu memuat lingkaran, satu memuat segitiga tegak dan terbalik. Urutan dari atas. Baris 1: (1) persegi besar hitam dan kecil putih; lingkaran putih; segitiga tegak putih dan terbalik hitam; (2) segitiga tegak hitam dan terbalik putih; persegi besar putih dan kecil hitam; lingkaran hitam; (3) lingkaran putih; segitiga tegak putih dan terbalik hitam; persegi besar hitam dan kecil putih. Baris 2: (1) persegi kecil putih dan besar hitam; segitiga tegak hitam dan terbalik putih; lingkaran hitam; (2) lingkaran putih; persegi kecil hitam dan besar putih; segitiga tegak putih dan terbalik hitam; (3) segitiga tegak hitam dan terbalik putih; lingkaran hitam; persegi kecil putih dan besar hitam. Baris 3: (1) lingkaran putih; segitiga tegak putih dan terbalik hitam; persegi besar hitam dan kecil putih; (2) tanda tanya; (3) segitiga tegak putih dan terbalik hitam; persegi besar hitam dan kecil putih; lingkaran putih. Lingkaran di semua opsi hitam dan di tengah. Opsi: A atas segitiga tegak hitam dan terbalik putih, bawah persegi besar putih dan kecil hitam; B atas persegi besar putih dan kecil hitam, bawah segitiga tegak hitam dan terbalik putih; C atas persegi kecil hitam dan besar putih, bawah segitiga tegak putih dan terbalik hitam; D atas persegi kecil hitam dan besar putih, bawah segitiga terbalik hitam dan tegak putih; E atas persegi besar putih dan kecil hitam, bawah segitiga tegak putih dan terbalik hitam."
+                }
+              ],
+              "opsi": { "A": "Gambar A", "B": "Gambar B", "C": "Gambar C", "D": "Gambar D", "E": "Gambar E" },
+              "jawaban": "B",
+              "pembahasan": [
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-matriks-27.svg",
+                  "width": 576,
+                  "height": 619,
+                  "alt": "Matriks yang sudah lengkap dengan jawabannya, yaitu opsi B: susunan turun satu tingkat dan yang terbawah naik ke atas, hitam dan putih ditukar tiap langkah."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Trik:** beri nomor pada kotak 1 tiap baris: **1-2-3 → 3-1-2 → 2-3-1**. Baris 3 berarti persegi, lingkaran, segitiga: A gugur. Di baris ini persegi besar selalu di kiri: C dan D gugur. Warnanya ditukar, jadi segitiga tegak **hitam** = **B**."
+                },
+                { "type": "paragraph", "text": "Soal nomor 27 di video referensi, dibahas mulai menit 01.33.36." }
+              ]
+            },
+            {
+              "id": "tiu-matriks-31",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Gambar manakah yang tepat untuk mengisi tanda tanya pada matriks berikut?" },
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/soal-matriks-31.svg",
+                  "width": 614,
+                  "height": 664,
+                  "alt": "Matriks 3×3. Tiap kotak berisi empat bentuk tak beraturan. Ada tiga kelompok gambar. Kelompok pertama (bentuk putih bersudut, bentuk abu-abu bersudut, dua bentuk hitam) ada di baris 1 kotak 1, baris 2 kotak 2, dan baris 3 kotak 3. Kelompok kedua (bunga hitam, dua bentuk abu-abu, satu bentuk putih) ada di baris 1 kotak 2, baris 2 kotak 3, dan baris 3 kotak 1. Kelompok ketiga (dua awan putih, satu bentuk hitam kecil, satu bentuk abu-abu besar) ada di baris 1 kotak 3, baris 2 kotak 1, dan tanda tanya di baris 3 kotak 2. Di semua opsi bentuk abu-abu di kiri atas, awan di kanan atas dan kanan bawah, bentuk hitam di kiri bawah; bedanya hanya arah putar awan dan bentuk hitamnya."
+                }
+              ],
+              "opsi": { "A": "Gambar A", "B": "Gambar B", "C": "Gambar C", "D": "Gambar D", "E": "Gambar E" },
+              "jawaban": "A",
+              "pembahasan": [
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-matriks-31.svg",
+                  "width": 576,
+                  "height": 544,
+                  "alt": "Matriks yang sudah lengkap dengan jawabannya, yaitu opsi A: kelompok gambar yang sama tersusun diagonal dan berputar 90° searah jarum jam."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Trik:** cari **kelompok yang sama** dengan tanda tanya: baris 1 kotak 3 dan baris 2 kotak 1. Tiap langkah semuanya berputar 90° searah jarum jam. Letak keempat bentuk sama di semua opsi, jadi ikuti arah tiap bentuk: bentuk hitam menyisakan A, C, dan E, lalu awan kanan atas menyisakan **A**."
+                },
+                { "type": "paragraph", "text": "Soal nomor 31 di video referensi, dibahas mulai menit 01.48.22." }
+              ]
+            },
+            {
+              "id": "tiu-matriks-32",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Gambar manakah yang tepat untuk mengisi tanda tanya pada matriks berikut?" },
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/soal-matriks-32.svg",
+                  "width": 609,
+                  "height": 660,
+                  "alt": "Matriks 3×3. Tiap kotak berisi empat bentuk, dua hitam dan dua putih. Ada tiga kelompok gambar. Kelompok pertama (bintang hitam bersudut empat, baling-baling hitam, bentuk putih bergerigi, bentuk putih berlekuk) ada di baris 1 kotak 1, baris 2 kotak 2, dan tanda tanya di baris 3 kotak 3. Kelompok kedua ada di baris 1 kotak 2, baris 2 kotak 3, dan baris 3 kotak 1. Kelompok ketiga ada di baris 1 kotak 3, baris 2 kotak 1, dan baris 3 kotak 2. Opsi A, C, D, dan E menaruh baling-baling di kiri atas, bentuk berlekuk di kanan atas, bintang di kanan bawah, dan bentuk bergerigi di kiri bawah, dengan arah baling-baling dan bentuk bergerigi yang berbeda-beda; B menaruh bintang di kiri atas dan baling-baling di kanan bawah."
+                }
+              ],
+              "opsi": { "A": "Gambar A", "B": "Gambar B", "C": "Gambar C", "D": "Gambar D", "E": "Gambar E" },
+              "jawaban": "A",
+              "pembahasan": [
+                {
+                  "type": "image",
+                  "src": "materi/gambar/figural/jawab-matriks-32.svg",
+                  "width": 576,
+                  "height": 544,
+                  "alt": "Matriks yang sudah lengkap dengan jawabannya, yaitu opsi A: kelompok gambar yang sama tersusun diagonal dan berputar 90° berlawanan jarum jam."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Trik:** kelompok tanda tanya ada di **diagonal utama**, dan tiap langkah berputar 90° berlawanan jarum jam. Bintang ke kanan bawah: B gugur. Arah baling-baling: D dan E gugur. Arah bentuk bergerigi menyisakan **A**."
+                },
+                { "type": "paragraph", "text": "Soal nomor 32 di video referensi, dibahas mulai menit 01.51.06." }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

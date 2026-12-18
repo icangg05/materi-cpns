@@ -1,35 +1,57 @@
 {
-  "video": "https://www.youtube.com/live/sQrTBbjNNTI",
-  "soal": [
-    {"nama": "soal-serial-01", "t": 872, "crop": [180, 185, 755, 390]},
-    {"nama": "soal-serial-02", "t": 962, "crop": [176, 275, 694, 340]},
-    {"nama": "soal-serial-03", "t": 1047, "crop": [180, 165, 590, 352]},
-    {"nama": "soal-serial-04", "t": 1463, "crop": [180, 405, 580, 285]},
-    {"nama": "soal-serial-05", "t": 1631, "crop": [200, 25, 640, 330]},
-    {"nama": "soal-serial-06", "t": 1912, "crop": [165, 135, 610, 300]},
-    {"nama": "soal-serial-07", "t": 2303, "crop": [265, 465, 470, 252]},
-    {"nama": "soal-serial-08", "t": 2386, "crop": [190, 280, 550, 290]},
-    {"nama": "soal-serial-09", "t": 2388, "crop": [178, 382, 575, 290]},
-    {"nama": "soal-serial-10", "t": 2814, "crop": [195, 95, 770, 410]},
-    {"nama": "soal-serial-11", "t": 2959, "crop": [180, 90, 675, 355]},
-    {"nama": "soal-serial-12", "t": 2998, "crop": [185, 248, 710, 378]},
-    {"nama": "soal-analogi-25", "t": 4342, "crop": [205, 155, 600, 300]},
-    {"nama": "soal-analogi-26", "t": 4480, "crop": [168, 205, 690, 372]},
-    {"nama": "soal-analogi-27", "t": 5741, "crop": [165, 198, 712, 380]},
-    {"nama": "soal-analogi-28", "t": 5856, "crop": [188, 212, 700, 382]},
-    {"nama": "soal-analogi-29", "t": 5988, "crop": [190, 150, 710, 390]},
-    {"nama": "soal-analogi-30", "t": 6355, "crop": [188, 236, 620, 345]},
-    {"nama": "soal-analogi-31", "t": 3204, "crop": [188, 300, 630, 365]},
-    {"nama": "soal-analogi-32", "t": 6630, "crop": [196, 110, 680, 370]},
-    {"nama": "soal-analogi-33", "t": 6720, "crop": [190, 335, 655, 345]},
-    {"nama": "soal-analogi-34", "t": 7032, "crop": [188, 250, 575, 315], "hapus": [[728, 394, 24, 24]]},
-    {"nama": "soal-analogi-35", "t": 7053, "crop": [188, 395, 590, 320]},
-    {"nama": "soal-analogi-36", "t": 7964, "crop": [180, 8, 585, 315]},
-    {"nama": "soal-analogi-37", "t": 8064, "crop": [168, 300, 735, 345]},
-    {"nama": "soal-analogi-38", "t": 8233, "crop": [182, 132, 692, 322], "kisi": true},
-    {"nama": "soal-analogi-39", "t": 8947, "crop": [175, 185, 700, 320]},
-    {"nama": "soal-analogi-40", "t": 9027, "crop": [178, 150, 715, 335]}
-  ],
+  "video": {
+    "figural-1": {
+      "url": "https://www.youtube.com/live/sQrTBbjNNTI",
+      "soal": [
+        {"nama": "soal-serial-01", "t": 872, "crop": [180, 185, 755, 390]},
+        {"nama": "soal-serial-02", "t": 962, "crop": [176, 275, 694, 340]},
+        {"nama": "soal-serial-03", "t": 1047, "crop": [180, 165, 590, 352]},
+        {"nama": "soal-serial-04", "t": 1463, "crop": [180, 405, 580, 285]},
+        {"nama": "soal-serial-05", "t": 1631, "crop": [200, 25, 640, 330]},
+        {"nama": "soal-serial-06", "t": 1912, "crop": [165, 135, 610, 300]},
+        {"nama": "soal-serial-07", "t": 2303, "crop": [265, 465, 470, 252]},
+        {"nama": "soal-serial-08", "t": 2386, "crop": [190, 280, 550, 290]},
+        {"nama": "soal-serial-09", "t": 2388, "crop": [178, 382, 575, 290]},
+        {"nama": "soal-serial-10", "t": 2814, "crop": [195, 95, 770, 410]},
+        {"nama": "soal-serial-11", "t": 2959, "crop": [180, 90, 675, 355]},
+        {"nama": "soal-serial-12", "t": 2998, "crop": [185, 248, 710, 378]},
+        {"nama": "soal-analogi-25", "t": 4342, "crop": [205, 155, 600, 300]},
+        {"nama": "soal-analogi-26", "t": 4480, "crop": [168, 205, 690, 372]},
+        {"nama": "soal-analogi-27", "t": 5741, "crop": [165, 198, 712, 380]},
+        {"nama": "soal-analogi-28", "t": 5856, "crop": [188, 212, 700, 382]},
+        {"nama": "soal-analogi-29", "t": 5988, "crop": [190, 150, 710, 390]},
+        {"nama": "soal-analogi-30", "t": 6355, "crop": [188, 236, 620, 345]},
+        {"nama": "soal-analogi-31", "t": 3204, "crop": [188, 300, 630, 365]},
+        {"nama": "soal-analogi-32", "t": 6630, "crop": [196, 110, 680, 370]},
+        {"nama": "soal-analogi-33", "t": 6720, "crop": [190, 335, 655, 345]},
+        {"nama": "soal-analogi-34", "t": 7032, "crop": [188, 250, 575, 315], "hapus": [[728, 394, 24, 24]]},
+        {"nama": "soal-analogi-35", "t": 7053, "crop": [188, 395, 590, 320]},
+        {"nama": "soal-analogi-36", "t": 7964, "crop": [180, 8, 585, 315]},
+        {"nama": "soal-analogi-37", "t": 8064, "crop": [168, 300, 735, 345]},
+        {"nama": "soal-analogi-38", "t": 8233, "crop": [182, 132, 692, 322], "kisi": true},
+        {"nama": "soal-analogi-39", "t": 8947, "crop": [175, 185, 700, 320]},
+        {"nama": "soal-analogi-40", "t": 9027, "crop": [178, 150, 715, 335]}
+      ]
+    },
+    "figural-2": {
+      "url": "https://drive.google.com/file/d/1g1-BNEZwvTB3yZBfXIWWHSsu8K8pMb30/view",
+      "soal": [
+        {"nama": "soal-matriks-20", "t": 4320, "crop": [78, 52, 620, 560], "matriks": 432},
+        {"nama": "soal-matriks-21", "t": 4495, "crop": [86, 90, 620, 570], "matriks": 465, "abu": [80, 200], "tempel": [[84, 498, 30, 26, 207, 498]]},
+        {"nama": "soal-matriks-22", "t": 4567, "crop": [85, 70, 628, 578], "matriks": 450},
+        {"nama": "soal-matriks-23", "t": [4908, 4909, 4910, 4911, 4912], "crop": [76, 22, 556, 556], "matriks": 422},
+        {"nama": "soal-matriks-24", "t": [5126, 5129, 5132, 5135, 5138, 5141, 5144], "crop": [74, 68, 664, 610], "matriks": 470, "hapus": [[302, 634, 18, 22]]},
+        {"nama": "soal-matriks-25", "t": 5289, "crop": [92, 78, 570, 562], "matriks": 485},
+        {"nama": "soal-matriks-26", "t": 5484, "crop": [92, 28, 602, 597], "matriks": 463, "tempel": [[290, 420, 28, 26, 330, 420]]},
+        {"nama": "soal-matriks-27", "t": [5610, 5612, 5614, 5616, 5618, 5620, 5622, 5624], "crop": [76, 2, 628, 590], "matriks": 403},
+        {"nama": "soal-matriks-28", "t": [5860, 5864, 5868, 5872, 5876, 5880], "crop": [76, 90, 642, 590], "matriks": 479},
+        {"nama": "soal-matriks-29", "t": [6180, 6183, 6186, 6189, 6192, 6195, 6198, 6201], "crop": [80, 90, 634, 580], "matriks": 472},
+        {"nama": "soal-matriks-30", "t": [6365, 6367, 6369, 6371, 6373, 6375, 6377], "crop": [82, 66, 622, 620], "matriks": 515, "ambang": 190, "hapus": [[533, 653, 28, 33]]},
+        {"nama": "soal-matriks-31", "t": 6508, "crop": [94, 60, 620, 580], "matriks": 431, "abu": [100, 200]},
+        {"nama": "soal-matriks-32", "t": [6670, 6672, 6674, 6676, 6678, 6680, 6682], "crop": [86, 40, 608, 566], "matriks": 415, "ambang": 168}
+      ]
+    }
+  },
   "pdf": [
     {
       "keterangan": "AMAZING FIGURAL 2027 PART 1 (TUGAS), Al Faiz; dari pengguna 2026-12-10",
@@ -46,6 +68,19 @@
         {"nama": "soal-tugas-08", "gambar": 13},
         {"nama": "soal-tugas-09", "gambar": 14},
         {"nama": "soal-tugas-10", "gambar": 17}
+      ]
+    },
+    {
+      "keterangan": "AMAZING TIU FIGURAL PART 2 (TUGAS), Al Faiz; dari pengguna 2026-12-18. Nomor 7-12 = penalaran matriks",
+      "berkas": "materi/sumber/figural-2-tugas.pdf",
+      "bersandi": true,
+      "soal": [
+        {"nama": "soal-matriks-tugas-07", "gambar": 13, "matriks": 455, "skala": 3},
+        {"nama": "soal-matriks-tugas-08", "gambar": 14, "matriks": 369},
+        {"nama": "soal-matriks-tugas-09", "gambar": 17, "matriks": 371},
+        {"nama": "soal-matriks-tugas-10", "gambar": 18, "matriks": 371, "ambang": 225},
+        {"nama": "soal-matriks-tugas-11", "gambar": 21, "matriks": 369},
+        {"nama": "soal-matriks-tugas-12", "gambar": 22, "matriks": 662, "skala": 2}
       ]
     }
   ]
