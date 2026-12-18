@@ -11,6 +11,7 @@ import { KartuReferensi, KISI_VIDEO, KISI_BERKAS } from '../komponen/KartuRefere
 import { useSubtes } from './Subtes.jsx';
 import { useJudul, SITUS } from '../lib/halaman.js';
 import { infoTautan } from '../lib/tautan.js';
+import { bisaDiunduh, IKON_UNDUH_VIDEO, useUnduhVideo } from '../lib/unduhVideo.js';
 import { url } from '../../shared/materi.js';
 
 const TAB = [
@@ -27,6 +28,24 @@ function pemakaian(r, struktur) {
 }
 
 const BARIS = 'flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 text-slate-800 transition-colors hover:bg-slate-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400';
+
+/** Baris unduh video di rincian (diminta pengguna 2026-12-18, lib/unduhVideo.js), dengan kabarnya di bawah. */
+function BarisUnduhVideo({ r }) {
+  const { tahap, kabar, unduh } = useUnduhVideo(r);
+  return (
+    <>
+      <button type="button" onClick={unduh} className={`${BARIS} w-full text-left`}>
+        <Ikon n={IKON_UNDUH_VIDEO[tahap]} className={`h-5 w-5 shrink-0 text-korpri-700 ${tahap === 'muat' ? 'animate-spin' : ''}`} />
+        <span className="min-w-0 flex-1">
+          <span className="block">{tahap === 'drive' ? 'Unduh langsung dari Google Drive' : tahap === 'gagal' ? 'Unduh lagi' : 'Unduh video'}</span>
+          {kabar && <span className={`block text-sm leading-snug ${tahap === 'gagal' ? 'text-red-800' : 'text-slate-600'}`} aria-hidden="true">{kabar}</span>}
+        </span>
+        {tahap === 'drive' && <><Ikon n="luar" className="h-4 w-4 shrink-0 text-slate-500" /><span className="sr-only"> (membuka tab baru)</span></>}
+      </button>
+      <span role="status" className="sr-only">{kabar}</span>
+    </>
+  );
+}
 
 /** Rincian satu tautan (tombol ⋮): lembar dari bawah di HP, jendela di tengah mulai sm. */
 function RincianReferensi({ r, subtes, struktur, dialog }) {
@@ -57,6 +76,7 @@ function RincianReferensi({ r, subtes, struktur, dialog }) {
                 <Ikon n="luar" className="h-4 w-4 shrink-0 text-slate-500" /><span className="sr-only"> (membuka tab baru)</span>
               </a>
             )}
+            {bisaDiunduh(isi.info) && <BarisUnduhVideo key={isi.url} r={isi} />}
             <p className="px-3 pb-1 pt-3 text-sm font-semibold text-slate-600">Dipakai di</p>
             <ul role="list">
               {pemakaian(isi, struktur).flatMap(({ bab, subs, semua }) =>

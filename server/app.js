@@ -7,7 +7,7 @@ import { ROOT, HTTPS, PROD, VERCEL, SITUS, VERSI_ASET } from './config.js';
 import * as auth from './auth.js';
 import { kenali, MINTA_HINT } from './perangkat.js';
 import * as api from './api.js';
-import { isiFile } from './drive.js';
+import { isiFile, unduhFile } from './drive.js';
 import { render } from './views.js';
 import { url } from '../shared/materi.js';
 import { DOKUMEN } from '../shared/dokumen.js';
@@ -325,6 +325,7 @@ app.get('/materi/video/*jalur', (req, res, next) => {
 
 // Video dan PDF referensi di Google Drive, diambilkan lewat server ini
 app.get('/materi/drive/:id', isiFile);
+app.get('/materi/drive/:id/unduh', unduhFile);
 
 // Dokumen PDF (shared/dokumen.js), diambil penampil PDF di dalam web: ikut dilindungi sesi. Bila alamatnya dibuka
 // langsung, browser menampilkannya ("inline"); CSP halaman dilepas karena penampil PDF bawaan browser bisa

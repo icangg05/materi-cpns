@@ -1,7 +1,9 @@
 // Kartu satu tautan referensi, dipakai di bagian Referensi Materi halaman subbab dan di halaman
 // Referensi subtes (gayanya diminta pengguna 2026-12-11).
 // - Video seperti daftar video YouTube: gambar mini 16:9 lebar, durasi di sudutnya, lalu ikon video,
-//   judul, dan keterangan. Diputar di dalam web (komponen/Pemutar.jsx).
+//   judul, dan keterangan. Diputar di dalam web (komponen/Pemutar.jsx). Video Drive dan file proyek punya tombol
+//   unduh di kanan judul (diminta pengguna 2026-12-18, lib/unduhVideo.js); di halaman Referensi unduhannya di menu
+//   ⋮, supaya judulnya tidak makin terpotong di HP.
 // - PDF, dokumen, dan tautan lain seperti kisi file Google Drive: ikon jenis berkas + nama di atas,
 //   pratinjau di bawahnya. PDF dibaca di dalam web (komponen/PenampilPdf.jsx), dengan halaman terakhirnya di
 //   sudut pratinjau dan tombol unduh di kanan bawah (diminta pengguna 2026-12-17); yang lain dibuka di tab baru.
@@ -11,6 +13,7 @@ import { IkonSumber, usePutarVideo } from './Pemutar.jsx';
 import { useBukaPdf } from './PenampilPdf.jsx';
 import { bacaHalaman, IKON_UNDUH, KABAR_UNDUH, namaPdf, useUnduhPdf } from '../lib/pdf.js';
 import { bacaPosisi, titikLanjut, useVideo } from '../lib/pemutar.js';
+import { bisaDiunduh, IKON_UNDUH_VIDEO, useUnduhVideo } from '../lib/unduhVideo.js';
 import { umurTerbit } from '../lib/waktu.js';
 import { formatWaktu, waktuTerbaca } from '../../shared/latihan.js';
 
@@ -25,6 +28,15 @@ function TombolRincian({ r, onRincian, className = '' }) {
   return (
     <button type="button" onClick={() => onRincian(r)} aria-haspopup="dialog" aria-label={`Rincian: ${r.judul || r.info.ket}`} title="Rincian" className={`${TOMBOL} ${className}`}>
       <Ikon n="titikTiga" className="h-5 w-5" />
+    </button>
+  );
+}
+
+/** Tombol unduh video di kanan judul kartu; kabarnya ditampilkan kartu di bawah judul. */
+function TombolUnduhVideo({ r, unduhan: { tahap, label, unduh }, className = '' }) {
+  return (
+    <button type="button" onClick={unduh} aria-label={`${label}: ${r.judul || r.info.ket}`} title={label} className={`${TOMBOL} ${className}`}>
+      <Ikon n={IKON_UNDUH_VIDEO[tahap]} className={`h-5 w-5 ${tahap === 'muat' ? 'animate-spin' : ''}`} />
     </button>
   );
 }
@@ -56,6 +68,8 @@ function KartuVideo({ r, bab, onRincian }) {
   const lanjut = titikLanjut(kunci);
   const tamat = Boolean(posisi) && posisi.t >= posisi.d - 20;
   const durasi = r.durasi || posisi?.d;
+  const unduhan = useUnduhVideo(r);
+  const bisaUnduh = bisaDiunduh(r.info);
   // Sumber (Google Drive) tidak disebut, diminta pengguna 2026-12-11
   const ket = [r.kanal || (jenis === 'youtube' ? sumber : !bab && 'Video'), bab, r.terbit && umurTerbit(r.terbit), tamat ? 'Selesai ditonton' : lanjut > 0 && `Sampai ${formatWaktu(lanjut)}`].filter(Boolean);
   return (
@@ -78,10 +92,13 @@ function KartuVideo({ r, bab, onRincian }) {
             <span className="sr-only">Putar video: </span>
             <span className="line-clamp-2 wrap-break-word font-display font-bold leading-snug text-slate-900">{r.judul || r.info.ket}</span>
           </button>
-          <p className="mt-0.5 line-clamp-2 text-sm leading-snug tabular-nums text-slate-600">{ket.join(' · ')}</p>
+          <p className={`mt-0.5 line-clamp-2 text-sm leading-snug tabular-nums ${unduhan.tahap === 'gagal' ? 'text-red-800' : 'text-slate-600'}`}>{unduhan.kabar || ket.join(' · ')}</p>
+          <span role="status" className="sr-only">{unduhan.kabar}</span>
         </div>
         {onRincian ? (
           <TombolRincian r={r} onRincian={onRincian} className="-mr-2.5 -mt-1.5" />
+        ) : bisaUnduh ? (
+          <TombolUnduhVideo r={r} unduhan={unduhan} className="-mr-2.5 -mt-1.5" />
         ) : jenis === 'youtube' ? (
           <a href={r.url} target="_blank" rel="noopener noreferrer" aria-label={`Buka di YouTube: ${r.judul} (membuka tab baru)`} title="Buka di YouTube" className={`${TOMBOL} -mr-2.5 -mt-1.5`}><Ikon n="luar" className="h-4.5 w-4.5" /></a>
         ) : null}

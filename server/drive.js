@@ -18,10 +18,15 @@ const BATAS_BULAN = 8 * 1024 ** 3;
 const TUNGGU = 6000; // ms menunggu Google mulai menjawab
 const JEDA_DITOLAK = 10 * 60 * 1000; // ms
 
-/** Hanya file yang ditautkan di materi. */
-function terdaftar(id) {
-  return data.kisiKisi().subtes.some((s) => kumpulkanReferensi(data.materiSubtes(s.id)).some((r) => String(r.url).includes(`/d/${id}/`)));
+/** Tautan referensi file ini; hanya file yang ditautkan di materi. */
+function referensiFile(id) {
+  for (const s of data.kisiKisi().subtes) {
+    const r = kumpulkanReferensi(data.materiSubtes(s.id)).find((x) => String(x.url).includes(`/d/${id}/`));
+    if (r) return r;
+  }
+  return null;
 }
+const terdaftar = (id) => Boolean(referensiFile(id));
 
 /** Tambah pemakaian bulan ini. @returns {Promise<boolean>} masih di bawah batas */
 async function catatPemakaian(byte) {
@@ -59,8 +64,8 @@ function minta(alamat, headers) {
   });
 }
 
-/** Jawaban Google untuk sepotong isi file, dari alamat pertama yang berhasil. */
-async function ambil(id, awal, akhir) {
+/** Jawaban Google untuk sepotong isi file, dari alamat pertama yang berhasil. `akhir` kosong = sampai akhir file. */
+async function ambil(id, awal, akhir = '') {
   let kode = 0;
   const baruDitolak = (a) => Date.now() - a.ditolak < JEDA_DITOLAK;
   for (const a of [...ALAMAT].sort((x, y) => baruDitolak(x) - baruDitolak(y))) {
@@ -105,5 +110,51 @@ export async function isiFile(req, res) {
   // Boleh disimpan browser, jadi mengulang bagian yang sama tidak memakai jatah lagi
   res.set('Cache-Control', 'private, max-age=86400');
   // Browser memutus sambungan (mis. garis waktu digeser): unduhan dari Google ikut dihentikan
+  pipeline(jawab, res, () => {});
+}
+
+const EKSTENSI = { 'video/mp4': 'mp4', 'application/pdf': 'pdf', 'video/webm': 'webm', 'video/x-matroska': 'mkv', 'video/quicktime': 'mov' };
+
+/**
+ * Unduh seluruh video Drive ke perangkat: GET /materi/drive/<id file>/unduh (diminta pengguna 2026-12-18). Isinya
+ * dialirkan langsung ke pengelola unduhan browser, tidak ditampung di memori seperti PDF (videonya ratusan MB). Unduhan
+ * yang terputus bisa dilanjutkan browser (Range). HEAD hanya memeriksa apakah Google mau melayani server ini, dipakai
+ * tombol unduh sebelum mulai (client/lib/unduhVideo.js); bila tidak, tombolnya menawarkan unduhan langsung dari Drive.
+ * Di Vercel tidak tersedia: jawaban fungsinya maksimal sekitar 4,5 MB, dan lalu lintasnya dijatah.
+ */
+export async function unduhFile(req, res) {
+  const { id } = req.params;
+  const r = /^[\w-]{20,}$/.test(id) ? referensiFile(id) : null;
+  if (!r) return res.status(404).json({ pesan: 'File tidak ditemukan.' });
+  res.set('Cache-Control', 'no-store');
+  if (VERCEL) return res.status(501).json({ pesan: 'Unduhan lewat server tidak tersedia di sini.' });
+  const [, dari, sampai] = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || '') || [];
+  const awal = Number(dari) || 0;
+  const cek = req.method === 'HEAD';
+  let jawab;
+  try {
+    jawab = await ambil(id, cek ? 0 : awal, cek ? 0 : sampai);
+  } catch (e) {
+    return res.status(502).json({ pesan: `Google Drive sedang menolak permintaan${e.kode ? ` (kode ${e.kode})` : ''}.` });
+  }
+  if (jawab.statusCode === 416) {
+    jawab.destroy();
+    return res.status(416).end();
+  }
+  const [, potong, total] = /^bytes (\d+-\d+)\/(\d+)$/.exec(jawab.headers['content-range'] || '') || [];
+  const tipe = String(jawab.headers['content-type'] || '').split(';')[0];
+  const nama = String(r.judul || 'Video').replace(/[\\/:*?"<>|]+/g, ' - ').replace(/\s+/g, ' ').trim();
+  res.attachment(`${nama}.${EKSTENSI[tipe] || 'mp4'}`);
+  if (tipe) res.type(tipe);
+  res.set('Accept-Ranges', 'bytes');
+  if (cek) {
+    jawab.destroy();
+    if (total) res.set('Content-Length', total);
+    return res.status(200).end();
+  }
+  if (dari && potong) {
+    res.status(206).set('Content-Range', `bytes ${potong}/${total}`);
+  } else res.status(200);
+  if (jawab.headers['content-length']) res.set('Content-Length', jawab.headers['content-length']);
   pipeline(jawab, res, () => {});
 }

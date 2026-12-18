@@ -10,6 +10,8 @@
 // disediakan), jadi ukuran video tidak pernah berubah; di HP mendatar baris judulnya ikut melayang. Bilahnya
 // hilang setelah beberapa detik diam (useDiam) dan muncul lagi saat kursor digerakkan atau layar diketuk;
 // pintasan papan ketik dan ketuk dua kali tidak memunculkannya (diminta pengguna 2026-12-11).
+// Baris judul layar besar punya tombol unduh untuk video Drive dan file proyek (diminta pengguna 2026-12-18,
+// lib/unduhVideo.js).
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Ikon, IkonYouTube } from './Ikon.jsx';
 import { useDialog } from './Dialog.jsx';
@@ -17,6 +19,7 @@ import { useAwal } from '../data.js';
 import { usePantau } from '../lib/pantau.js';
 import { pasangVideo, sudahBesar, tutupVideo, useVideo, titikLanjut, tulisPosisi, bacaSubtitle, tulisSubtitle } from '../lib/pemutar.js';
 import { pesanGagal, sumberDrive } from '../lib/drive.js';
+import { bisaDiunduh, IKON_UNDUH_VIDEO, useUnduhVideo } from '../lib/unduhVideo.js';
 import { mesinBerkas, mesinYouTube, BISA_PENUH } from '../lib/mesinVideo.js';
 import { formatWaktu, waktuTerbaca } from '../../shared/latihan.js';
 
@@ -374,7 +377,7 @@ function Jendela({ video, besar, onBesar, onKecil, onTutup }) {
       >
         {besar && (
           <div className="pemutar-atas flex items-center gap-1 py-1 pl-4 pr-1.5">
-            <p className="mr-auto line-clamp-2 min-w-0 font-display text-sm font-bold leading-snug text-white sm:line-clamp-1">{judul}</p>
+            <JudulBesar key={info.kunci} video={video} />
             <button type="button" onClick={onKecil} className={TOMBOL} aria-label="Kecilkan video" title="Kecilkan"><Ikon n="kecilkan" /></button>
             <button type="button" onClick={onTutup} className={TOMBOL} aria-label="Tutup video" title="Tutup"><Ikon n="tutup" /></button>
           </div>
@@ -514,6 +517,22 @@ function KendaliBesar({ st, gantiPutar, ke, mesin, gantiSubtitle, penuh, gantiPe
         {gantiPenuh && <button type="button" onClick={gantiPenuh} className={TOMBOL} aria-label={penuh ? 'Keluar dari layar penuh' : 'Layar penuh'} title={penuh ? 'Keluar dari layar penuh (F)' : 'Layar penuh (F)'}><Ikon n={penuh ? 'layarBiasa' : 'layarPenuh'} /></button>}
       </div>
     </div>
+  );
+}
+
+/** Judul di baris atas layar besar, dengan tombol unduh (Drive dan file proyek); kabar unduhan menggantikan judulnya sebentar. */
+function JudulBesar({ video }) {
+  const { tahap, kabar, label, unduh } = useUnduhVideo(video);
+  return (
+    <>
+      <p className="mr-auto line-clamp-2 min-w-0 font-display text-sm font-bold leading-snug text-white sm:line-clamp-1">{kabar || video.judul}</p>
+      {bisaDiunduh(video.info) && (
+        <button type="button" onClick={unduh} className={TOMBOL} aria-label={label} title={label}>
+          <Ikon n={IKON_UNDUH_VIDEO[tahap]} className={`h-5 w-5 ${tahap === 'muat' ? 'animate-spin' : ''}`} />
+        </button>
+      )}
+      <span role="status" className="sr-only">{kabar}</span>
+    </>
   );
 }
 
