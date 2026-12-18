@@ -2565,6 +2565,340 @@
       ]
     },
     {
+      "id": "kesetaraan-perkalian",
+      "judul": "Kesetaraan Perkalian",
+      "deskripsi": "Operasi setara bentuk perkalian: hasil kali yang sama, pecahan–desimal–persen, menukar angka persen, dan trik soal SKD 2026 (eliminasi, lihat satuan, coret, pecah), dengan latihan dari video bonus yang ditandai model soal.",
+      "topik": "berhitung",
+      "subbab": [
+        {
+          "id": "konsep-trik",
+          "judul": "Konsep & Trik Menjawab",
+          "subjudul": "Hasil kali yang sama, bentuk pecahan–desimal–persen, dan trik soal SKD 2026",
+          "referensi": [
+            { "judul": "Video bonus TIU: Kesetaraan Perkalian (Al Faiz)", "url": "https://drive.google.com/file/d/1DALeZsJE9ytVjXv_C4fQaWRJDH1EgM3n/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Kesetaraan perkalian berarti dua perkalian punya **hasil yang sama** walau angka penyusunnya berbeda: 2 × 12 = 3 × 8 = 4 × 6 = 24. Model ini keluar di SKD 2026 dengan angka puluhan, jadi kuncinya bukan menghitung, tetapi menyederhanakan." },
+            { "type": "heading", "level": 2, "text": "Pecahan, Desimal, Persen" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "{{1|2}} = 0,5 = 50%", "text": "bagi 2" },
+                { "label": "{{1|4}} = 0,25 = 25%", "text": "bagi 4" },
+                { "label": "{{3|4}} = 0,75 = 75%", "text": "bagi 4 lalu kali 3" },
+                { "label": "{{1|5}} = 0,2 = 20%", "text": "bagi 5" }
+              ]
+            },
+            { "type": "rumus", "text": "0,75 × 28 = {{3|4}} × 28 = 21" },
+            { "type": "heading", "level": 2, "text": "Menukar Angka Persen" },
+            { "type": "rumus", "text": "a% dari b = b% dari a = {{a × b|100}}" },
+            { "type": "paragraph", "text": "Contoh: 16% dari 25 = 25% dari 16 = {{16|4}} = 4. Tukar kalau angka yang ditukar lebih mudah dihitung." },
+            { "type": "heading", "level": 2, "text": "Mencoret Faktor" },
+            { "type": "paragraph", "text": "Untuk mengecek 12 × 35 = 20 × 21, bagi satu faktor kiri dan satu faktor kanan dengan bilangan yang sama. Coret berarti angkanya **diganti hasil bagi**, bukan dihapus." },
+            { "type": "rumus", "text": "12 × 35 dan 20 × 21 → 3 × 5 dan 5 × 3" },
+            { "type": "paragraph", "text": "12 dan 20 dibagi 4, 35 dan 21 dibagi 7. Hasilnya sama, jadi kedua perkalian setara." },
+            { "type": "heading", "level": 2, "text": "Langkah Soal SKD 2026" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                { "label": "Eliminasi", "text": "opsi yang memuat faktor yang sama dengan soal tetapi pasangannya berbeda pasti salah: 16 × 25 tidak sama dengan 20 × 25." },
+                { "label": "Lihat satuan", "text": "pada soal pasangan, kalikan angka satuannya saja. Satuan hasil kiri dan kanan berbeda → buang." },
+                { "label": "Coret (serepet-seruput)", "text": "opsi yang tersisa dicoret sampai angkanya kecil, lalu dikalikan." },
+                { "label": "Pecah", "text": "ubah faktor soal supaya muncul angka di opsi: 16 × 25 = 8 × 2 × 25 = 8 × 50." }
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Geser koma",
+              "content": [
+                { "type": "paragraph", "text": "Satu faktor dikali 10, faktor lain dibagi 10: hasilnya tetap. 0,4 × 15 = 4 × 1,5. Kalau keduanya dikali (atau dibagi), hasilnya berubah." }
+              ]
+            }
+          ],
+          "soal": []
+        },
+        {
+          "id": "pecahan-desimal-persen",
+          "judul": "Pecahan, Desimal & Persen",
+          "subjudul": "Ubah ke bentuk yang paling mudah, lalu hitung",
+          "referensi": [
+            { "judul": "Video bonus TIU: Kesetaraan Perkalian (Al Faiz)", "url": "https://drive.google.com/file/d/1DALeZsJE9ytVjXv_C4fQaWRJDH1EgM3n/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Ubah desimal atau persen ke pecahan sederhana ({{1|2}}, {{1|4}}, {{3|4}}, {{1|5}}), tukar angka persen bila perlu, dan awasi letak koma." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-kp-05",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Operasi perkalian yang hasilnya sama dengan 0,25 × 32 adalah …" }
+              ],
+              "opsi": {
+                "A": "2 × 3",
+                "B": "3 × 4",
+                "C": "4 × 4",
+                "D": "2 × 5",
+                "E": "2 × 4"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** 0,25 = {{1|4}}, artinya cukup bagi 4." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Hitung", "text": "{{1|4}} × 32 = 8" },
+                    { "label": "Opsi", "text": "2 × 4 = 8" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 5 di video bonus, dibahas mulai menit 19.44." }
+              ]
+            },
+            {
+              "id": "tiu-kp-06",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Operasi perkalian yang hasilnya sama dengan 25% × 48 adalah …" }
+              ],
+              "opsi": {
+                "A": "2 × 5",
+                "B": "3 × 5",
+                "C": "3 × 4",
+                "D": "4 × 4",
+                "E": "2 × 8"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** 25% = {{1|4}}: bagi 4." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Hitung", "text": "{{48|4}} = 12" },
+                    { "label": "Opsi", "text": "3 × 4 = 12" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 6 di video bonus, dibahas mulai menit 20.17." }
+              ]
+            },
+            {
+              "id": "tiu-kp-07",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Operasi yang hasilnya sama dengan 12% dari 50 adalah …" }
+              ],
+              "opsi": {
+                "A": "25% dari 12",
+                "B": "50% dari 12",
+                "C": "12% dari 25",
+                "D": "10% dari 50",
+                "E": "20% dari 50"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** tukar angka persennya: a% dari b = b% dari a." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Tukar", "text": "12% dari 50 = **50% dari 12** = 6" },
+                    { "label": "Opsi lain", "text": "A dan C = 3, D = 5, E = 10" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 7 di video bonus, dibahas mulai menit 21.43." }
+              ]
+            },
+            {
+              "id": "tiu-kp-08",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Operasi perkalian yang hasilnya sama dengan 0,4 × 15 adalah …" }
+              ],
+              "opsi": {
+                "A": "4 × 15",
+                "B": "0,4 × 1,5",
+                "C": "40 × 1,5",
+                "D": "4 × 1,5",
+                "E": "0,04 × 15"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** geser koma: satu faktor dikali 10, faktor lain dibagi 10." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Geser", "text": "0,4 × 15 = 4 × 1,5 = 6" },
+                    { "label": "Jebakan", "text": "A dan C hasilnya 60, B dan E hasilnya 0,6: komanya bergeser ke satu arah saja" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 8 di video bonus, dibahas mulai menit 22.00." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hasil-kali-sama",
+          "judul": "Hasil Kali yang Sama",
+          "subjudul": "Cari satu perkalian yang setara, model SKD 2026",
+          "referensi": [
+            { "judul": "Video bonus TIU: Kesetaraan Perkalian (Al Faiz)", "url": "https://drive.google.com/file/d/1DALeZsJE9ytVjXv_C4fQaWRJDH1EgM3n/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Eliminasi opsi yang memuat faktor soal dengan pasangan berbeda, lalu pecah atau coret sisanya. Menghitung hasil lengkap hanya jalan terakhir." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-kp-02",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Agar hasil perkalian 8 × 5 sama dengan 4 × □, bilangan yang tepat untuk mengisi kotak adalah …" }
+              ],
+              "opsi": {
+                "A": "6",
+                "B": "10",
+                "C": "12",
+                "D": "14",
+                "E": "16"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** coret beda ruas: 8 dan 4 sama-sama dibagi 4." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Coret", "text": "8 × 5 = 4 × □ menjadi 2 × 5 = 1 × □" },
+                    { "label": "Hasil", "text": "□ = **10**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 2 di video bonus, dibahas mulai menit 15.26." }
+              ]
+            },
+            {
+              "id": "tiu-kp-09",
+              "sumber": { "jenis": "model", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Tentukan operasi perkalian yang memiliki hasil sama dengan 16 × 25." }
+              ],
+              "opsi": {
+                "A": "8 × 50",
+                "B": "8 × 25",
+                "C": "16 × 50",
+                "D": "4 × 50",
+                "E": "20 × 25"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** eliminasi opsi yang memuat 25, lalu pecah 16 supaya muncul 50." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Eliminasi", "text": "B dan E memuat 25 tetapi pasangannya bukan 16" },
+                    { "label": "Pecah", "text": "16 × 25 = 8 × 2 × 25 = **8 × 50**" },
+                    { "label": "Cek", "text": "C dua kali lipatnya, D setengahnya" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 9 di video bonus, dibahas mulai menit 23.03." }
+              ]
+            },
+            {
+              "id": "tiu-kp-10",
+              "sumber": { "jenis": "model", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Tentukan operasi perkalian yang memiliki hasil sama dengan 24 × 35." }
+              ],
+              "opsi": {
+                "A": "12 × 35",
+                "B": "24 × 70",
+                "C": "28 × 35",
+                "D": "20 × 40",
+                "E": "28 × 30"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** eliminasi dulu, lalu coret opsi yang tersisa." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Eliminasi", "text": "A dan C memuat 35, B memuat 24; pasangannya berbeda" },
+                    { "label": "Opsi D", "text": "20 dan 24 dibagi 4, 40 dan 35 dibagi 5: 5 × 8 = 40 dan 6 × 7 = 42, tidak sama" },
+                    { "label": "Opsi E", "text": "28 dan 35 dibagi 7, 30 dan 24 dibagi 6: 4 × 5 dan 5 × 4, **sama**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 10 di video bonus, dibahas mulai menit 25.27." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pasangan-sama",
+          "judul": "Pasangan yang Sama",
+          "subjudul": "Soal cerita pasangan perkalian, model SKD 2026",
+          "referensi": [
+            { "judul": "Video bonus TIU: Kesetaraan Perkalian (Al Faiz)", "url": "https://drive.google.com/file/d/1DALeZsJE9ytVjXv_C4fQaWRJDH1EgM3n/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Setiap opsi berisi dua perkalian. Cek angka satuan semua opsi dulu; biasanya tinggal satu atau dua yang perlu dicoret." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-kp-12",
+              "sumber": { "jenis": "model", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Panitia seminar mempertimbangkan beberapa susunan kursi. Setiap susunan ditentukan oleh jumlah baris dan jumlah kursi pada setiap baris. Pasangan susunan yang menghasilkan jumlah kursi sama adalah …" }
+              ],
+              "opsi": {
+                "A": "12 × 25 sama dengan 15 × 18",
+                "B": "18 × 24 sama dengan 12 × 36",
+                "C": "16 × 18 sama dengan 12 × 20",
+                "D": "20 × 21 sama dengan 14 × 25",
+                "E": "15 × 28 sama dengan 21 × 18"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** lihat angka satuan dulu, baru coret opsi yang lolos." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Satuan", "text": "C (8 dan 0) dan E (0 dan 8) berbeda: buang" },
+                    { "label": "Opsi A", "text": "12 dan 18 dibagi 6, 25 dan 15 dibagi 5: 2 × 5 = 10 dan 3 × 3 = 9, tidak sama" },
+                    { "label": "Opsi B", "text": "24 dan 12 dibagi 12: 18 × 2 = 36 dan 1 × 36 = 36, **sama**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 12 di video bonus, dibahas mulai menit 45.22." }
+              ]
+            },
+            {
+              "id": "tiu-kp-14",
+              "sumber": { "jenis": "model", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebuah koperasi menyiapkan beberapa pilihan pengemasan telur. Setiap pilihan ditentukan oleh jumlah wadah dan jumlah telur dalam setiap wadah. Pasangan pengemasan yang menghasilkan jumlah telur sama adalah …" }
+              ],
+              "opsi": {
+                "A": "16 × 42 sama dengan 24 × 26",
+                "B": "20 × 36 sama dengan 24 × 28",
+                "C": "25 × 32 sama dengan 20 × 38",
+                "D": "28 × 27 sama dengan 21 × 34",
+                "E": "18 × 42 sama dengan 27 × 28"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** satuan membuang tiga opsi sekaligus; sisanya dicoret." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Satuan", "text": "A (2 dan 4), B (0 dan 2), D (6 dan 4) berbeda: buang" },
+                    { "label": "Opsi C", "text": "bagi 5 dan 2: 5 × 16 = 80 dan 4 × 19 = 76, tidak sama" },
+                    { "label": "Opsi E", "text": "18 dan 27 dibagi 9, 42 dan 28 dibagi 14: 2 × 3 dan 3 × 2, **sama**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 14 di video bonus, dibahas mulai menit 55.47." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "perbandingan-kuantitatif",
       "judul": "Perbandingan Kuantitatif",
       "deskripsi": "Membandingkan dua kuantitas tanpa menghitung nilai persisnya: sederhanakan ke bentuk A : B, coret, lalu uji opsi. Mencakup persen dan pecahan, operasi hitung campuran, aljabar dan bentuk kuadrat, serta kesetaraan perkalian dan pembagian (operasi setara SKD 2026), dengan latihan dari video kelas dan lembar Amazing TIU yang ditandai soal asli SKD atau model soal.",
