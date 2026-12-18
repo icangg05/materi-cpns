@@ -1,4 +1,6 @@
 // Format teks materi dan id judul bagian.
+import { POLA_PECAHAN } from '../../shared/pecahan.js';
+
 const ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
 /** Escape HTML. null/undefined → string kosong. */
@@ -6,9 +8,26 @@ export function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, (c) => ESC_MAP[c]);
 }
 
-/** Escape HTML lalu terapkan format inline: **tebal**, *miring*, baris baru. */
+// Rumus yang disambung spasi tak-putus (NBSP) dan memuat pecahan dijaga tetap satu baris: Chrome tetap
+// memutus baris di sebelah pecahan (inline-flex) walau diapit NBSP. Penanda **/* di tepi rumus dibiarkan
+// di luar pembungkus agar tag <strong>/<em> tetap bersarang rapi; rumus yang memuat * di tengah dilewati.
+const RUNTUN = /(?:\{\{[^{}]*\}\}|[^ \n\t])+/g;
+function jagaRumus(s) {
+  return s.replace(RUNTUN, (run) => {
+    if (!run.includes('{{')) return run;
+    const [, awal = '', inti, akhir = ''] = run.match(/^(\*+)?(.*?)(\*+[^*]*)?$/s);
+    if (inti.includes('*')) return run;
+    return `${awal}<span class="whitespace-nowrap">${inti}</span>${akhir}`;
+  });
+}
+
+/**
+ * Escape HTML lalu terapkan format inline: {{atas|bawah}} (pecahan bersusun, shared/pecahan.js),
+ * **tebal**, *miring*, baris baru. Pembaca layar mendengar "atas dibagi bawah".
+ */
 export function fmt(s) {
-  return esc(s)
+  return jagaRumus(esc(s))
+    .replace(POLA_PECAHAN, '<span class="pecahan"><span class="pecahan-atas">$1</span><span class="sr-only"> dibagi </span><span class="pecahan-bawah">$2</span></span>')
     .replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-slate-900">$1</strong>')
     .replace(/\*([^*\s][^*]*?)\*/g, '<em>$1</em>')
     .replace(/\n/g, '<br>');

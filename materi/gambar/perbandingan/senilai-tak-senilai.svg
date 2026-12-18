@@ -40,7 +40,11 @@
   </g>
   <path d="M82 300H122M166 300H206" stroke="#0f172a" stroke-width="2.5"/>
   <text x="144" y="366" font-size="18" fill="#15803d">coret dulu, baru kali silang</text>
-  <text x="432" y="290" font-size="24" fill="#0f172a">x = 8 × 4 ÷ 2</text>
-  <text x="432" y="326" font-size="24" fill="#b91c1c">= 16 orang</text>
-  <text x="432" y="366" font-size="18" fill="#b91c1c">atas × atas ÷ bawah</text>
+  <g font-size="24" fill="#0f172a">
+    <text x="378" y="310" text-anchor="end">x =</text>
+    <text x="425" y="290">8 × 4</text><text x="425" y="326">2</text>
+    <text x="472" y="310" text-anchor="start" fill="#b91c1c">= 16</text>
+  </g>
+  <path d="M390 300H460" stroke="#0f172a" stroke-width="2.5"/>
+  <text x="432" y="366" font-size="18" fill="#b91c1c">atas × atas, dibagi bawah</text>
 </svg>

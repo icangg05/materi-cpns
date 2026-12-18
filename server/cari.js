@@ -9,10 +9,11 @@ import * as data from './data.js';
 import { PROD } from './config.js';
 import { siapkanJudul } from '../shared/judul.js';
 import { strukturKisi } from '../shared/materi.js';
+import { pecahanDatar } from '../shared/pecahan.js';
 
-/** Teks materi tanpa penanda **tebal** / *miring* dan tanpa baris baru. */
+/** Teks materi tanpa penanda **tebal** / *miring* / pecahan {{a|b}} dan tanpa baris baru. */
 const polos = (s) =>
-  String(s ?? '')
+  pecahanDatar(s)
     .replace(/\*\*(.+?)\*\*/g, '$1')
     .replace(/\*([^*\s][^*]*?)\*/g, '$1')
     .replace(/\s+/g, ' ')
@@ -36,6 +37,7 @@ function bagianSubbab(s) {
           bagian.push({ id: peta.get(b) || '', h: polos(b.text), t: [] });
           break;
         case 'paragraph':
+        case 'rumus':
         case 'quote':
           tulis(polos(b.text));
           break;

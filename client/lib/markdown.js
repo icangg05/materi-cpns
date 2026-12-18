@@ -4,8 +4,10 @@
 // Teks materi sudah memakai **tebal** dan *miring* gaya Markdown, jadi dipakai apa adanya. Gambar
 // tidak bisa ikut (hanya bisa dibuka setelah masuk), jadi ditulis sebagai keterangan [Gambar: …].
 import { teksSumber } from '../../shared/latihan.js';
+import { pecahanDatar } from '../../shared/pecahan.js';
 
-const teks = (s) => String(s ?? '').trim();
+// Pecahan bersusun {{atas|bawah}} ditulis datar: (atas)/(bawah)
+const teks = (s) => pecahanDatar(s).trim();
 
 /** Baris kedua dan seterusnya diberi jarak sepanjang `awal`, supaya tetap di dalam butir daftar. */
 function butirDaftar(isi, awal) {
@@ -48,6 +50,7 @@ function blok(b, geser) {
     case 'heading':
       return `${'#'.repeat(Math.min(6, (Number(b.level) || 2) + geser))} ${teks(b.text)}`;
     case 'paragraph':
+    case 'rumus':
       return teks(b.text);
     case 'quote':
       return kutip(`“${teks(b.text)}”`);

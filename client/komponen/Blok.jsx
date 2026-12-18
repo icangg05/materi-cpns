@@ -1,5 +1,6 @@
-// Blok konten materi: heading, paragraph, quote, list, table, image, media, callout.
-// Format blok: lihat README (bagian Menambah materi). Teks blok boleh memakai **tebal** dan *miring*.
+// Blok konten materi: heading, paragraph, rumus, quote, list, table, image, media, callout.
+// Format blok: lihat README (bagian Menambah materi). Teks blok boleh memakai **tebal**, *miring*, dan
+// pecahan bersusun {{atas|bawah}}.
 import { Ikon } from './Ikon.jsx';
 import { html, srcGambar } from '../lib/teks.js';
 
@@ -118,6 +119,9 @@ export function Blok({ b, judul }) {
     }
     case 'paragraph':
       return <p className="my-3 max-w-baca leading-relaxed text-slate-700" dangerouslySetInnerHTML={html(b.text)} />;
+    case 'rumus':
+      // Rumus utama ditampilkan sendiri di tengah, lebih besar (pecahan {{atas|bawah}} bersusun)
+      return <p className="rumus my-5 max-w-baca overflow-x-auto rounded-xl bg-korpri-50 px-4 py-5 text-center text-xl font-semibold text-korpri-900 sm:text-2xl" dangerouslySetInnerHTML={html(b.text)} />;
     case 'quote':
       return <blockquote className="my-5 rounded-xl border border-emas-300 bg-emas-100 px-5 py-3 text-lg font-semibold italic text-korpri-900" dangerouslySetInnerHTML={{ __html: `“${html(b.text).__html}”` }} />;
     case 'list':

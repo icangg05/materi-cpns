@@ -774,7 +774,7 @@
                   "items": [
                     { "label": "(1) saja", "text": "11 operator dengan kecepatan sama, tetapi volumenya belum diketahui → **tidak cukup**." },
                     { "label": "(2) saja", "text": "volumenya sama, tetapi jumlah operatornya belum diketahui → **tidak cukup**." },
-                    { "label": "Digabung", "text": "7 × 15 = 105 operator-hari, dibagi 11 operator ≈ 9,5 hari, pasti ≤ 12 → **cukup**." }
+                    { "label": "Digabung", "text": "7 × 15 = 105 operator-hari, jadi waktu Tim II {{105|11}} ≈ 9,5 hari, pasti ≤ 12 → **cukup**." }
                   ]
                 },
                 { "type": "paragraph", "text": "Soal nomor 23 di video referensi, dibahas mulai menit 02.10.59." }
@@ -812,7 +812,7 @@
                   "items": [
                     { "label": "(1) saja", "text": "banyak produk Tim II belum diketahui → **tidak cukup**." },
                     { "label": "(2) saja", "text": "jumlah pekerja Tim II belum diketahui → **tidak cukup**." },
-                    { "label": "Digabung", "text": "8 × 15 = 120 orang-hari, Tim II 120% → 144 orang-hari, dibagi 12 orang = 12 hari. Paling lama 12 hari, jadi pasti “ya” → **cukup**." }
+                    { "label": "Digabung", "text": "8 × 15 = 120 orang-hari, Tim II 120% → 144 orang-hari, jadi {{144|12}} = 12 hari. Paling lama 12 hari, jadi pasti “ya” → **cukup**." }
                   ]
                 },
                 { "type": "paragraph", "text": "Soal nomor 25 di video referensi, dibahas mulai menit 02.20.33." }
@@ -1175,8 +1175,8 @@
             {
               "type": "list",
               "items": [
-                { "label": "Senilai", "text": "susun **sejajar**, misalnya 8/45 = 72/x, coret dulu, baru kali silang." },
-                { "label": "Tak senilai", "text": "**? = atas × atas ÷ bawah** (rumus “a·a/b” pengajar). Dua angka di baris yang lengkap dikali, lalu dibagi angka yang sebaris dengan tanda tanya: x = 8 × 4 ÷ 2 = 16." }
+                { "label": "Senilai", "text": "susun **sejajar**, misalnya {{8|45}} = {{72|x}}, coret dulu, baru kali silang." },
+                { "label": "Tak senilai", "text": "**? = {{atas × atas|bawah}}** (pengajar menyebutnya rumus AAB). Dua angka di baris yang lengkap dikali, lalu dibagi angka yang sebaris dengan tanda tanya: x = {{8 × 4|2}} = 16." }
               ]
             },
             { "type": "heading", "level": 2, "text": "Trik Coret-Coret" },
@@ -1184,8 +1184,8 @@
             {
               "type": "list",
               "items": [
-                { "label": "Dalam satu ruas", "text": "coret **atas dengan bawah**: 2/6 jadi 1/3." },
-                { "label": "Beda ruas", "text": "coret **atas dengan atas** atau **bawah dengan bawah**: 2/6 = 8.000/x jadi 1/6 = 4.000/x, maka x = 24.000." }
+                { "label": "Dalam satu ruas", "text": "coret **atas dengan bawah**: {{2|6}} jadi {{1|3}}." },
+                { "label": "Beda ruas", "text": "coret **atas dengan atas** atau **bawah dengan bawah**: {{2|6}} = {{8.000|x}} jadi {{1|6}} = {{4.000|x}}, maka x = 24.000." }
               ]
             },
             { "type": "heading", "level": 2, "text": "Desimal Tanpa Pusing" },
@@ -1193,7 +1193,7 @@
               "type": "list",
               "items": [
                 { "label": "Perkalian", "text": "hitung tanpa koma, lalu **jumlahkan** banyak angka di belakang koma. 0,2 × 0,3: 2 × 3 = 6, koma 1 + 1 = 2 → **0,06**." },
-                { "label": "Pembagian", "text": "hitung tanpa koma, lalu **kurangkan** (yang dibagi dikurangi pembagi). 0,12 : 0,004: 12 : 4 = 3, koma 2 − 3 = −1 → tambah satu nol → **30**." }
+                { "label": "Pembagian", "text": "hitung tanpa koma, lalu **kurangkan** (yang dibagi dikurangi pembagi). {{0,12|0,004}}: {{12|4}} = 3, koma 2 − 3 = −1 → tambah satu nol → **30**." }
               ]
             },
             { "type": "heading", "level": 2, "text": "Jebakan yang Sering Keluar" },
@@ -1250,9 +1250,9 @@
                 {
                   "type": "list",
                   "items": [
-                    { "label": "Susun", "text": "6/4 = 4.500.000/x" },
-                    { "label": "Coret satu ruas", "text": "6 dan 4 dibagi 2 → 3/2 = 4.500.000/x" },
-                    { "label": "Coret beda ruas", "text": "3 dan 4.500.000 dibagi 3 → 1/2 = 1.500.000/x" },
+                    { "label": "Susun", "text": "{{6|4}} = {{4.500.000|x}}" },
+                    { "label": "Coret satu ruas", "text": "6 dan 4 dibagi 2 → {{3|2}} = {{4.500.000|x}}" },
+                    { "label": "Coret beda ruas", "text": "3 dan 4.500.000 dibagi 3 → {{1|2}} = {{1.500.000|x}}" },
                     { "label": "Kali silang", "text": "x = 2 × 1.500.000 = **Rp3.000.000**" }
                   ]
                 },
@@ -1278,8 +1278,8 @@
                 {
                   "type": "list",
                   "items": [
-                    { "label": "Susun", "text": "12/7 = 18.000/x" },
-                    { "label": "Coret beda ruas", "text": "12 dan 18.000 dibagi 6 → 2/7 = 3.000/x" },
+                    { "label": "Susun", "text": "{{12|7}} = {{18.000|x}}" },
+                    { "label": "Coret beda ruas", "text": "12 dan 18.000 dibagi 6 → {{2|7}} = {{3.000|x}}" },
                     { "label": "Kali silang", "text": "2x = 21.000, jadi x = **Rp10.500**" }
                   ]
                 },
@@ -1306,7 +1306,7 @@
                   "type": "list",
                   "items": [
                     { "label": "Truk", "text": "12 liter → 9 menit, 72 liter → x menit (senilai)" },
-                    { "label": "Kelipatan", "text": "72 : 12 = 6 kali lipat, jadi x = 6 × 9 = **54 menit**" }
+                    { "label": "Kelipatan", "text": "{{72|12}} = 6 kali lipat, jadi x = 6 × 9 = **54 menit**" }
                   ]
                 },
                 { "type": "paragraph", "text": "Soal nomor 4 di video Part 1, dibahas mulai menit 19.14." }
@@ -1351,8 +1351,8 @@
                 {
                   "type": "list",
                   "items": [
-                    { "label": "Susun", "text": "(3 × 6)/(4 × 6) = 1,5/x" },
-                    { "label": "Coret", "text": "6 dengan 6, lalu 3 dengan 1,5 (dibagi 3) → 1/4 = 0,5/x" },
+                    { "label": "Susun", "text": "{{3 × 6|4 × 6}} = {{1,5|x}}" },
+                    { "label": "Coret", "text": "6 dengan 6, lalu 3 dengan 1,5 (dibagi 3) → {{1|4}} = {{0,5|x}}" },
                     { "label": "Hasil", "text": "x = 4 × 0,5 = **2 liter**" }
                   ]
                 },
@@ -1378,7 +1378,7 @@
                 {
                   "type": "list",
                   "items": [
-                    { "label": "Hitung", "text": "47 : 15 = 3,1…" },
+                    { "label": "Hitung", "text": "{{47|15}} = 3,1…" },
                     { "label": "Cek", "text": "3 itik baru 45 butir (kurang), 4 itik 60 butir (cukup) → **4 itik**" }
                   ]
                 },
@@ -1405,8 +1405,8 @@
                 {
                   "type": "list",
                   "items": [
-                    { "label": "Susun", "text": "144/(40 × 30) = 10/x, jadi x = 10 × 1.200 ÷ 144" },
-                    { "label": "Coret", "text": "1.200 dan 144 dibagi 48 → x = 10 × 25 ÷ 3 = 83,3…" },
+                    { "label": "Susun", "text": "{{144|40 × 30}} = {{10|x}}, jadi x = {{10 × 1.200|144}}" },
+                    { "label": "Coret", "text": "1.200 dan 144 dibagi 48 → x = {{10 × 25|3}} = 83,3…" },
                     { "label": "Bulatkan ke atas", "text": "83 kotak belum menutup lantai, jadi **84 kotak**" }
                   ]
                 },
@@ -1433,7 +1433,7 @@
                   "type": "list",
                   "items": [
                     { "label": "Susun", "text": "60 km/jam → 12 liter, 80 km/jam → x liter" },
-                    { "label": "Hitung", "text": "x = 12 × 80 ÷ 60 = 12 × 4/3 = **16 liter**" }
+                    { "label": "Hitung", "text": "x = {{12 × 80|60}} = 12 × {{4|3}} = **16 liter**" }
                   ]
                 },
                 { "type": "paragraph", "text": "Soal nomor 29 di video Part 1, dibahas mulai menit 01.59.50." }
@@ -1454,9 +1454,9 @@
             {
               "type": "list",
               "items": [
-                { "label": "Pekerja (soal 1–2)", "text": "**atas × atas ÷ bawah**; “ditambah 10” berarti jumlah barunya, bukan 10." },
+                { "label": "Pekerja (soal 1–2)", "text": "**? = {{atas × atas|bawah}}**; “ditambah 10” berarti jumlah barunya, bukan 10." },
                 { "label": "Pakan ternak (soal 3–4)", "text": "pakan tetap, jadi hewan bertambah → lebih cepat habis. Kalau yang ditanya **tambahan hari**, kurangkan." },
-                { "label": "Kecepatan (soal 5–6)", "text": "jarak tetap. Tambahan kecepatan = kecepatan baru − lama, atau langsung V × (Wa − Wb) ÷ Wb; istirahat mengurangi waktu berkendara." }
+                { "label": "Kecepatan (soal 5–6)", "text": "jarak tetap. Tambahan kecepatan = kecepatan baru − lama, atau langsung {{V × (Wa − Wb)|Wb}}; istirahat mengurangi waktu berkendara." }
               ]
             }
           ],
@@ -1476,8 +1476,8 @@
               },
               "jawaban": "A",
               "pembahasan": [
-                { "type": "paragraph", "text": "**Trik:** pekerja–waktu selalu **tak senilai**, jadi ? = atas × atas ÷ bawah." },
-                { "type": "paragraph", "text": "x = 4 × 6 ÷ 8 = **3 hari**. Cek akal: pekerja jadi dua kali lipat, waktunya jadi setengah." },
+                { "type": "paragraph", "text": "**Trik:** pekerja–waktu selalu **tak senilai**, jadi ? = {{atas × atas|bawah}}." },
+                { "type": "paragraph", "text": "x = {{4 × 6|8}} = **3 hari**. Cek akal: pekerja jadi dua kali lipat, waktunya jadi setengah." },
                 { "type": "paragraph", "text": "Soal nomor 4 di video Bonus, dibahas mulai menit 22.20." }
               ]
             },
@@ -1497,7 +1497,7 @@
               "jawaban": "C",
               "pembahasan": [
                 { "type": "paragraph", "text": "**Trik:** “ditambah 10 orang” berarti pekerjanya sekarang **60**, bukan 10." },
-                { "type": "paragraph", "text": "x = 50 × 120 ÷ 60 = **100 hari**." },
+                { "type": "paragraph", "text": "x = {{50 × 120|60}} = **100 hari**." },
                 { "type": "paragraph", "text": "Soal nomor 17 di video Part 1, dibahas mulai menit 01.18.07." }
               ]
             },
@@ -1517,7 +1517,7 @@
               "jawaban": "C",
               "pembahasan": [
                 { "type": "paragraph", "text": "**Trik:** pakannya tetap, jadi jumlah hewan dan lama habis **tak senilai**. Kambing sekarang 30 + 6 = 36 ekor." },
-                { "type": "paragraph", "text": "x = 30 × 18 ÷ 36. Coret 30 dan 36 (dibagi 6): x = 5 × 18 ÷ 6 = **15 hari**." },
+                { "type": "paragraph", "text": "x = {{30 × 18|36}}. Coret 30 dan 36 (dibagi 6): x = {{5 × 18|6}} = **15 hari**." },
                 { "type": "paragraph", "text": "Soal nomor 6 di video Bonus, dibahas mulai menit 30.00." }
               ]
             },
@@ -1540,7 +1540,7 @@
                 {
                   "type": "list",
                   "items": [
-                    { "label": "Lama habis", "text": "kambing tinggal 25, jadi x = 30 × 25 ÷ 25 = 30 hari" },
+                    { "label": "Lama habis", "text": "kambing tinggal 25, jadi x = {{30 × 25|25}} = 30 hari" },
                     { "label": "Tambahan", "text": "30 − 25 = **5 hari**" }
                   ]
                 },
@@ -1568,11 +1568,11 @@
                   "type": "list",
                   "items": [
                     { "label": "Waktu baru", "text": "5 − 2 = 3 jam" },
-                    { "label": "Kecepatan baru", "text": "45 × 5 ÷ 3 = 75 km/jam" },
+                    { "label": "Kecepatan baru", "text": "{{45 × 5|3}} = 75 km/jam" },
                     { "label": "Tambahan", "text": "75 − 45 = **30 km/jam**" }
                   ]
                 },
-                { "type": "paragraph", "text": "Cara langsung: 45 × (5 − 3) ÷ 3 = 30. **Jebakan:** 75 km/jam (C) adalah kecepatan barunya." },
+                { "type": "paragraph", "text": "Cara langsung: {{45 × (5 − 3)|3}} = 30. **Jebakan:** 75 km/jam (C) adalah kecepatan barunya." },
                 { "type": "paragraph", "text": "Soal nomor 26 di video Part 1, dibahas mulai menit 01.44.50." }
               ]
             },
@@ -1595,7 +1595,7 @@
                 {
                   "type": "list",
                   "items": [
-                    { "label": "Kecepatan baru", "text": "70 × 4 ÷ 3,5 = 80 km/jam" },
+                    { "label": "Kecepatan baru", "text": "{{70 × 4|3,5}} = 80 km/jam" },
                     { "label": "Tambahan", "text": "80 − 70 = **10 km/jam**" }
                   ]
                 },
@@ -1615,28 +1615,30 @@
           ],
           "konten": [
             { "type": "heading", "level": 2, "text": "Ingin Selesai Lebih Cepat" },
-            { "type": "paragraph", "text": "**Tambahan = P × (Wa − Wb) ÷ Wb**, dengan P pekerja awal, Wa waktu awal, dan Wb waktu baru." },
-            { "type": "paragraph", "text": "Contoh: 6 pekerja selesai dalam 8 hari, target 4 hari. Tambahan = 6 × (8 − 4) ÷ 4 = 6 orang, jadi seluruhnya 12 orang." },
+            { "type": "rumus", "text": "Tambahan = {{P × (Wa − Wb)|Wb}}" },
+            { "type": "paragraph", "text": "Keterangan: P = pekerja awal, Wa = waktu awal, Wb = waktu baru." },
+            { "type": "paragraph", "text": "Contoh: 6 pekerja selesai dalam 8 hari, target 4 hari. Tambahan = {{6 × (8 − 4)|4}} = 6 orang, jadi seluruhnya 12 orang." },
             {
               "type": "callout",
               "variant": "penting",
               "title": "Tambahan atau seluruhnya?",
               "content": [
-                { "type": "paragraph", "text": "Rumus ini langsung memberi **tambahan**. Kalau yang ditanya **pekerja seluruhnya**, tambahkan P. Hasil atas × atas ÷ bawah justru memberi seluruhnya." }
+                { "type": "paragraph", "text": "Rumus ini langsung memberi **tambahan**. Kalau yang ditanya **pekerja seluruhnya**, tambahkan P. Rumus {{atas × atas|bawah}} justru langsung memberi seluruhnya." }
               ]
             },
             { "type": "heading", "level": 2, "text": "Pekerjaan Berhenti Sementara: Al Faiz PLiS" },
-            { "type": "paragraph", "text": "**Tambahan = P × Li ÷ S**, dengan P pekerja awal, Li lama berhenti (libur), dan S sisa hari setelah libur." },
+            { "type": "rumus", "text": "Tambahan = {{P × Li|S}}" },
+            { "type": "paragraph", "text": "Keterangan: P = pekerja awal, Li = lama berhenti (libur), S = sisa hari setelah libur." },
             { "type": "image", "src": "materi/gambar/perbandingan/garis-hari-berhenti.svg", "width": 576, "height": 268, "alt": "Garis 12 hari. Hari 1 sampai 4 dikerjakan, hari 5 dan 6 libur dicoret, hari 7 sampai 12 sisa. S sama dengan 12 dikurangi 4 dikurangi 2, yaitu 6 hari.", "caption": "S = rencana − sudah dikerjakan − libur. Gambar garis hari agar tidak salah hitung." },
             { "type": "paragraph", "text": "Alasannya: P × Li adalah pekerjaan yang tertunda (dalam orang-hari). Beban itu dibagi ke pekerja tambahan selama S hari." },
             {
               "type": "list",
               "items": [
-                { "label": "Berhenti dua kali", "text": "Tambahan = P × (Li₁ + Li₂) ÷ S, dengan S dihitung setelah libur kedua (soal 5)." },
+                { "label": "Berhenti dua kali", "text": "Tambahan = {{P × (Li₁ + Li₂)|S}}, dengan S dihitung setelah libur kedua (soal 5)." },
                 { "label": "Pekerja berkurang, ditanya tambahan hari", "text": "hitung sisa pekerjaan dalam orang-hari, bagi dengan pekerja yang tersisa, lalu kurangi sisa waktu rencana (soal 6)." }
               ]
             },
-            { "type": "paragraph", "text": "Contoh pekerja berkurang: 20 pekerja, rencana 40 hari; setelah 10 hari, 5 pekerja sakit. Sisa pekerjaan 20 × 30 = 600 orang-hari, dikerjakan 15 orang = 40 hari. Rencananya tinggal 30 hari, jadi waktunya bertambah **10 hari**." }
+            { "type": "paragraph", "text": "Contoh pekerja berkurang: 20 pekerja, rencana 40 hari; setelah 10 hari, 5 pekerja sakit. Sisa pekerjaan 20 × 30 = 600 orang-hari, dikerjakan 15 orang: {{600|15}} = 40 hari. Rencananya tinggal 30 hari, jadi waktunya bertambah **10 hari**." }
           ],
           "soal": [
             {
@@ -1654,9 +1656,9 @@
               },
               "jawaban": "C",
               "pembahasan": [
-                { "type": "paragraph", "text": "**Trik:** rumus langsung tambahan = P × (Wa − Wb) ÷ Wb." },
-                { "type": "paragraph", "text": "60 × (10 − 8) ÷ 8 = 120 ÷ 8 = **15 pekerja**." },
-                { "type": "paragraph", "text": "Cara biasa: seluruhnya 60 × 10 ÷ 8 = 75, tambahannya 75 − 60 = 15. Jangan berhenti di 75." },
+                { "type": "paragraph", "text": "**Trik:** rumus langsung tambahan = {{P × (Wa − Wb)|Wb}}." },
+                { "type": "paragraph", "text": "{{60 × (10 − 8)|8}} = {{120|8}} = **15 pekerja**." },
+                { "type": "paragraph", "text": "Cara biasa: seluruhnya {{60 × 10|8}} = 75, tambahannya 75 − 60 = 15. Jangan berhenti di 75." },
                 { "type": "paragraph", "text": "Soal nomor 3 di video Part 2, dibahas mulai menit 20.31." }
               ]
             },
@@ -1676,7 +1678,7 @@
               "jawaban": "B",
               "pembahasan": [
                 { "type": "paragraph", "text": "**Trik:** hitung orangnya teliti: Wati **dan** 4 temannya = **5 orang**. Jumlah baju tidak dipakai karena sama." },
-                { "type": "paragraph", "text": "Tambahan = 5 × (10 − 5) ÷ 5 = **5 orang**." },
+                { "type": "paragraph", "text": "Tambahan = {{5 × (10 − 5)|5}} = **5 orang**." },
                 { "type": "paragraph", "text": "**Jebakan:** 10 orang (D) adalah jumlah seluruhnya; 8 orang (C) muncul kalau Wati lupa dihitung." },
                 { "type": "paragraph", "text": "Soal nomor 14 di video Part 2, dibahas mulai menit 01.11.00." }
               ]
@@ -1696,12 +1698,12 @@
               },
               "jawaban": "C",
               "pembahasan": [
-                { "type": "paragraph", "text": "**Trik:** Al Faiz PLiS, tambahan = P × Li ÷ S." },
+                { "type": "paragraph", "text": "**Trik:** Al Faiz PLiS, tambahan = {{P × Li|S}}." },
                 {
                   "type": "list",
                   "items": [
                     { "label": "S", "text": "90 − 30 − 15 = 45 hari" },
-                    { "label": "Tambahan", "text": "60 × 15 ÷ 45 = **20 pekerja**" }
+                    { "label": "Tambahan", "text": "{{60 × 15|45}} = **20 pekerja**" }
                   ]
                 },
                 { "type": "paragraph", "text": "Soal nomor 10 di video Part 2, dibahas mulai menit 49.13." }
@@ -1727,7 +1729,7 @@
                   "type": "list",
                   "items": [
                     { "label": "S", "text": "8 − 2 − 1 = 5 hari" },
-                    { "label": "Tambahan", "text": "5 × 1 ÷ 5 = 1 orang" },
+                    { "label": "Tambahan", "text": "{{5 × 1|5}} = 1 orang" },
                     { "label": "Seluruhnya", "text": "5 + 1 = **6 orang**" }
                   ]
                 },
@@ -1750,13 +1752,13 @@
               },
               "jawaban": "D",
               "pembahasan": [
-                { "type": "paragraph", "text": "**Trik:** berhenti dua kali, jadi tambahan = P × (Li₁ + Li₂) ÷ S. Gambar garis hari supaya S tidak salah." },
+                { "type": "paragraph", "text": "**Trik:** berhenti dua kali, jadi tambahan = {{P × (Li₁ + Li₂)|S}}. Gambar garis hari supaya S tidak salah." },
                 {
                   "type": "list",
                   "items": [
                     { "label": "Garis hari", "text": "hari 1–6 kerja, 7–10 berhenti, 11 kerja, 12–14 berhenti, 15–20 sisa" },
                     { "label": "S", "text": "20 − 6 − 4 − 1 − 3 = 6 hari" },
-                    { "label": "Tambahan", "text": "18 × (4 + 3) ÷ 6 = 126 ÷ 6 = **21 pekerja**" }
+                    { "label": "Tambahan", "text": "{{18 × (4 + 3)|6}} = {{126|6}} = **21 pekerja**" }
                   ]
                 },
                 { "type": "paragraph", "text": "Soal nomor 11 di video Part 2, dibahas mulai menit 51.16." }
@@ -1783,7 +1785,7 @@
                   "items": [
                     { "label": "Sisa pekerjaan", "text": "50 × (120 − 30) = 4.500 orang-hari" },
                     { "label": "Pekerja tersisa", "text": "50 − 14 = 36 orang" },
-                    { "label": "Waktu yang dibutuhkan", "text": "4.500 ÷ 36 = 125 hari" },
+                    { "label": "Waktu yang dibutuhkan", "text": "{{4.500|36}} = 125 hari" },
                     { "label": "Tambahan", "text": "rencananya tinggal 90 hari, jadi 125 − 90 = **35 hari**" }
                   ]
                 },
@@ -1802,9 +1804,9 @@
             { "judul": "Video bonus TIU: Soal Perbandingan (Al Faiz)", "url": "https://drive.google.com/file/d/1ZfuimIZRNTBo8cRG6y4uwaYHZmqnMh0p/view?usp=sharing", "video": true }
           ],
           "konten": [
-            { "type": "paragraph", "text": "Soal gabungan memuat tiga besaran: **hasil** (kolam, rumah, karung, persen kebun), **tenaga** (orang, hewan), dan **waktu**. Tulis H = T × W untuk kedua keadaan lalu bandingkan:" },
-            { "type": "paragraph", "text": "**H₁/H₂ = (T₁ × W₁)/(T₂ × W₂)**, kemudian coret-coret seperti biasa." },
-            { "type": "paragraph", "text": "Contoh: 1 ekor ayam menghabiskan 1 karung beras dalam 6 hari; 2 ekor ayam menghabiskan 8 karung dalam waktu…? 1/8 = (1 × 6)/(2 × W), jadi 2W = 48 dan **W = 24 hari**." },
+            { "type": "paragraph", "text": "Soal gabungan memuat tiga besaran: **hasil** (kolam, rumah, karung, persen kebun), **tenaga** (orang, hewan), dan **waktu**. Tulis H = T × W untuk kedua keadaan, bandingkan, lalu coret-coret seperti biasa:" },
+            { "type": "rumus", "text": "{{H₁|H₂}} = {{T₁ × W₁|T₂ × W₂}}" },
+            { "type": "paragraph", "text": "Contoh: 1 ekor ayam menghabiskan 1 karung beras dalam 6 hari; 2 ekor ayam menghabiskan 8 karung dalam waktu…? {{1|8}} = {{1 × 6|2 × W}}, jadi 2W = 48 dan **W = 24 hari**." },
             {
               "type": "list",
               "items": [
@@ -1829,9 +1831,9 @@
               },
               "jawaban": "B",
               "pembahasan": [
-                { "type": "paragraph", "text": "**Trik:** H₁/H₂ = (T₁ × W₁)/(T₂ × W₂)." },
-                { "type": "paragraph", "text": "1/4 = (2 × 5)/(10 × W), jadi 10W = 40 dan **W = 4 jam**." },
-                { "type": "paragraph", "text": "Cek: 1 kolam butuh 2 × 5 = 10 orang-jam, 4 kolam 40 orang-jam, dikerjakan 10 orang = 4 jam." },
+                { "type": "paragraph", "text": "**Trik:** {{H₁|H₂}} = {{T₁ × W₁|T₂ × W₂}}." },
+                { "type": "paragraph", "text": "{{1|4}} = {{2 × 5|10 × W}}, jadi 10W = 40 dan **W = 4 jam**." },
+                { "type": "paragraph", "text": "Cek: 1 kolam butuh 2 × 5 = 10 orang-jam, 4 kolam 40 orang-jam, dikerjakan 10 orang: {{40|10}} = 4 jam." },
                 { "type": "paragraph", "text": "Soal nomor 17 di video Part 2, dibahas mulai menit 01.46.42." }
               ]
             },
@@ -1850,8 +1852,8 @@
               },
               "jawaban": "C",
               "pembahasan": [
-                { "type": "paragraph", "text": "**Trik:** H₁/H₂ = (T₁ × W₁)/(T₂ × W₂), lalu coret 120 dengan 240." },
-                { "type": "paragraph", "text": "1/4 = (10 × 120)/(P × 240) = 10/(2P), jadi 2P = 40 dan **P = 20 pekerja**." },
+                { "type": "paragraph", "text": "**Trik:** {{H₁|H₂}} = {{T₁ × W₁|T₂ × W₂}}, lalu coret 120 dengan 240." },
+                { "type": "paragraph", "text": "{{1|4}} = {{10 × 120|P × 240}} = {{10|2P}}, jadi 2P = 40 dan **P = 20 pekerja**." },
                 { "type": "paragraph", "text": "Soal nomor 18 di video Part 2, dibahas mulai menit 01.50.17." }
               ]
             },
@@ -1874,7 +1876,7 @@
                 {
                   "type": "list",
                   "items": [
-                    { "label": "Pekerja", "text": "40/60 = 5/P, jadi P = 7,5 → minimal **8 orang**" },
+                    { "label": "Pekerja", "text": "{{40|60}} = {{5|P}}, jadi P = 7,5 → minimal **8 orang**" },
                     { "label": "Tambahan", "text": "8 − 5 = **3 orang**" }
                   ]
                 },
@@ -1897,7 +1899,7 @@
               "jawaban": "D",
               "pembahasan": [
                 { "type": "paragraph", "text": "**Trik:** sisa pekerjaan 100% − 40% = 60%, sisa waktu 6 − 4 = 2 jam." },
-                { "type": "paragraph", "text": "40/60 = (5 × 4)/(P × 2) → 2/3 = 10/P, jadi **P = 15 orang**." },
+                { "type": "paragraph", "text": "{{40|60}} = {{5 × 4|P × 2}} → {{2|3}} = {{10|P}}, jadi **P = 15 orang**." },
                 { "type": "paragraph", "text": "Soal nomor 20 di video Part 2, dibahas mulai menit 01.54.05." }
               ]
             }
