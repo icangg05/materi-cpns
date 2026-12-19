@@ -1194,8 +1194,10 @@ dialog.isi-halaman::backdrop {
     block-size: auto;
   }
 
-  /* Tanpa animasi: saudara di atas menu yang diklik (.langsung), dan buka-tutup otomatis saat pindah
-     subbab (seluruh daftar diberi .toc-langsung sebentar) supaya posisi menu aktif bisa langsung diukur */
+  /* Tanpa animasi: poin ringkasan yang dibuka lewat #poin-/#bab- (.langsung), dan buka-tutup otomatis
+     saat pindah subbab (seluruh daftar diberi .toc-langsung sebentar) supaya posisi menu aktif bisa
+     langsung diukur. Di Daftar Materi, menu yang diklik baru membuka setelah saudaranya selesai menutup:
+     lamanya dibaca dari transisi ini (lamaTutup di halaman/Subtes.jsx). */
   :is(details.kisi-poin, details.ringkasan-poin, details.toc-poin, details.toc-bab).langsung::details-content,
   .toc-langsung :is(details.toc-poin, details.toc-bab)::details-content {
     transition: none;

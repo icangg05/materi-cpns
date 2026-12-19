@@ -3,7 +3,8 @@
 // Hierarki ditunjukkan lewat jorokan: subbab sejajar dengan nama poin/bab di atasnya. Bab di dalam poin
 // yang berisi beberapa bab (mis. 4 konsensus → Pancasila) tidak bernomor; garis tipis turun dari ubin
 // nomor poin menandai bab mana yang termasuk poin itu. Tiap bab dan poin semacam itu bisa dibuka-tutup
-// (keadaannya diatur halaman/Subtes.jsx: akordeon, satu menu terbuka per tingkat). Hanya subbab yang
+// (keadaannya diatur halaman/Subtes.jsx: akordeon, satu menu terbuka per tingkat; menu yang diklik baru
+// membuka setelah menu yang terbuka sebelumnya selesai menutup). Hanya subbab yang
 // sedang dibaca yang disorot (blok biru). Subbab yang sudah dibaca (lib/dibaca.js) diberi centang
 // hijau, dan baris bab menyebut berapa subbabnya yang sudah dibaca. Bab materi khusus (di luar
 // kisi-kisi) dikumpulkan paling bawah dengan ubin bintang. Baris dibuat rapat: 32–36px di sidebar desktop (mouse), 40px di drawer

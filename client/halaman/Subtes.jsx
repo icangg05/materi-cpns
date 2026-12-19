@@ -19,6 +19,17 @@ import { rentangDurasi } from '../../shared/latihan.js';
 
 const KUNCI_TOC = 'cpns2026.toc'; // { buka: {idBab | "poin:<id>": bool}, gulir: {sidebar|drawer: {atas}} }
 
+/**
+ * Lama animasi tutup sebuah menu daftar materi (transisi ::details-content di app.css), dalam ms.
+ * 0 bila browser tidak menganimasikannya (tanpa ::details-content/interpolate-size, atau pengguna
+ * memilih kurangi gerakan: transisinya hanya ada di prefers-reduced-motion: no-preference).
+ */
+function lamaTutup(el) {
+  if (!el || !CSS.supports('selector(::details-content)') || !CSS.supports('interpolate-size', 'allow-keywords')) return 0;
+  const durasi = getComputedStyle(el, '::details-content').transitionDuration.split(',');
+  return Math.max(0, ...durasi.map((d) => (parseFloat(d) || 0) * (d.trim().endsWith('ms') ? 1 : 1000)));
+}
+
 /** Kunci menu daftar materi: anggota tingkat atas, dan untuk bab di dalam poin: induk + saudaranya. */
 function keluargaToc(struktur) {
   const atas = [];
@@ -138,29 +149,56 @@ function TataLetakSubtes({ subtes }) {
     return () => removeEventListener('pagehide', simpanToc);
   }, []);
 
+  // Menu yang menunggu saudaranya selesai menutup; dibatalkan bila menu lain diklik atau pindah halaman
+  const tunda = useRef(null);
+  const batalTunda = () => {
+    if (!tunda.current) return;
+    clearTimeout(tunda.current.waktu);
+    cancelAnimationFrame(tunda.current.bingkai);
+    tunda.current = null;
+  };
+  useEffect(() => batalTunda, [aktifKey]);
+
   function ubahToc(k, summary) {
+    batalTunda();
     if (buka[k]) {
       setBuka({ ...buka, [k]: false });
       return;
     }
-    // Saudara di atas ditutup seketika dan daftar digulir balik, supaya menu yang diklik tidak
-    // melompat dari bawah kursor; saudara di bawahnya menutup dengan animasi biasa
-    const baru = { ...buka, [k]: true };
+    // Saudara yang terbuka ditutup dulu (beranimasi); menu yang diklik baru membuka setelah animasi
+    // tutup selesai (diminta pengguna 2026-12-20: "agar tidak berbarengan"). Selama saudara di atasnya
+    // mengecil, daftar digulir balik tiap bingkai supaya menu yang diklik tetap di bawah kursor.
+    const bukaK = () => setBuka((lalu) => {
+      const baru = { ...lalu, [k]: true };
+      for (const x of keluarga.saudara(k)) baru[x] = false;
+      return baru;
+    });
+    const tutup = keluarga.saudara(k).filter((x) => buka[x]);
+    if (!tutup.length) return bukaK();
     const w = summary.closest('[data-toc-gulir]');
     const atas = summary.getBoundingClientRect().top;
-    const instan = [];
-    for (const x of keluarga.saudara(k)) {
-      if (!buka[x]) continue;
-      baru[x] = false;
-      const el = w?.querySelector(`details[data-toc="${CSS.escape(x)}"]`);
-      if (el && el.compareDocumentPosition(summary) & Node.DOCUMENT_POSITION_FOLLOWING) {
-        el.classList.add('langsung');
-        instan.push(el);
-      }
-    }
-    flushSync(() => setBuka(baru));
-    if (w) w.scrollTop += summary.getBoundingClientRect().top - atas;
-    requestAnimationFrame(() => instan.forEach((el) => el.classList.remove('langsung')));
+    const tahan = () => { if (w) w.scrollTop += summary.getBoundingClientRect().top - atas; };
+    flushSync(() => setBuka((lalu) => {
+      const baru = { ...lalu };
+      for (const x of tutup) baru[x] = false;
+      return baru;
+    }));
+    tahan();
+    const lama = Math.max(...tutup.map((x) => lamaTutup(w?.querySelector(`details[data-toc="${CSS.escape(x)}"]`))));
+    if (!lama) return bukaK();
+    const t = {};
+    const jaga = () => {
+      tahan();
+      t.bingkai = requestAnimationFrame(jaga);
+    };
+    t.bingkai = requestAnimationFrame(jaga);
+    t.waktu = setTimeout(() => {
+      cancelAnimationFrame(t.bingkai);
+      tahan();
+      tunda.current = null;
+      bukaK();
+    }, lama);
+    tunda.current = t;
   }
 
   // ---- Posisi gulir daftar materi ----
