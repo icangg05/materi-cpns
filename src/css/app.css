@@ -1333,7 +1333,7 @@ body:has(.sedang-ujian) .saran-pasang {
   --mat-ukuran: 1.1em;
   /* Ruang di dalam kotak rumus (diminta pengguna 2026-12-20: "sedikit padding dan rounded") */
   --mat-ruang-y: 0.3em;
-  --mat-ruang-x: 0.5em;
+  --mat-ruang-x: 0.75em;
   --mat-sudut: 0.55em;
   --mat-ukuran-tampil: 1.45em;
 }
