@@ -1183,18 +1183,21 @@ dialog.isi-halaman::backdrop {
   :is(details.kisi-poin, details.ringkasan-poin, details.toc-poin, details.toc-bab) {
     interpolate-size: allow-keywords;
     --durasi-buka-tutup: 0.24s;
+    --kurva-buka-tutup: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  /* Daftar Materi lebih cepat: tutup lalu buka berurutan, jadi totalnya dua kali durasi ini
-     (dipercepat atas permintaan pengguna 2026-12-20) */
+  /* Daftar Materi lebih tenang (diminta pengguna 2026-12-20: "agar tidak terlalu cepat"): kurva
+     ease-in-out membagi gerakan merata, bukan habis di awal seperti kurva bawaan di atas. Tutup lalu
+     buka berurutan (lamaTutup di halaman/Subtes.jsx), jadi totalnya dua kali durasi ini. */
   :is(details.toc-poin, details.toc-bab) {
-    --durasi-buka-tutup: 0.15s;
+    --durasi-buka-tutup: 0.3s;
+    --kurva-buka-tutup: cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   :is(details.kisi-poin, details.ringkasan-poin, details.toc-poin, details.toc-bab)::details-content {
     block-size: 0;
     overflow-y: clip;
-    transition: block-size var(--durasi-buka-tutup) cubic-bezier(0.16, 1, 0.3, 1), content-visibility var(--durasi-buka-tutup) allow-discrete;
+    transition: block-size var(--durasi-buka-tutup) var(--kurva-buka-tutup), content-visibility var(--durasi-buka-tutup) allow-discrete;
   }
 
   :is(details.kisi-poin, details.ringkasan-poin, details.toc-poin, details.toc-bab)[open]::details-content {
