@@ -127,7 +127,16 @@ Hasilnya disimpan di memori selama tab terbuka, jadi membuka lagi subbab yang su
 
 ## Dokumen PDF di beranda
 
-PDF yang ditampilkan apa adanya (bukan diketik ulang jadi materi) disimpan di `materi/dokumen/` dan didaftarkan di `shared/dokumen.js` (nama file, judul, label tombol, gambar sampul, jumlah halaman). Beranda menampilkannya sebagai tombol pil emas kecil di bawah hitung mundur, yang membuka PDF di [penampil PDF](#penampil-pdf) seperti PDF referensi (diminta pengguna 2026-12-17). Ikon tombolnya miniatur halaman pertama PDF (`public/assets/img/sampul-strategi-skd.webp`, dirender dengan `pdftoppm`) yang berdiri tegak di dalam lengkung pil. Di sebelah judul ada lencana **PDF** merah seperti logo PDF. Latar tombolnya gradasi emas polos (kelas `.tombol-strategi` di `src/css/app.css`). Server menyajikannya di `/dokumen/<file>` (hanya file yang terdaftar, tetap butuh masuk) dengan `Content-Disposition: inline`, jadi alamatnya juga bisa dibuka langsung di browser. Filenya di server ini, bukan di Google Drive. Saat ini isinya satu file: **Strategi 60 Hari Menuju SKD CPNS 2026**.
+PDF yang ditampilkan apa adanya (bukan diketik ulang jadi materi) disimpan di `materi/dokumen/` dan didaftarkan di `shared/dokumen.js` (nama file, judul, label tombol, gambar sampul, jumlah halaman). Beranda menampilkannya sebagai tombol pil emas kecil di bawah hitung mundur, yang membuka PDF di [penampil PDF](#penampil-pdf) seperti PDF referensi (diminta pengguna 2026-12-17). Ikon tombolnya miniatur halaman pertama PDF (`public/assets/img/sampul-strategi-skd.webp`, dirender dengan `pdftoppm`) yang berdiri tegak di dalam lengkung pil. Di sebelah judul ada lencana **PDF** merah seperti logo PDF. Latar tombolnya gradasi emas polos (kelas `.tombol-strategi` di `src/css/app.css`). Server menyajikannya di `/dokumen/<file>` (hanya file yang terdaftar, tetap butuh masuk) dengan `Content-Disposition: inline`, jadi alamatnya juga bisa dibuka langsung di browser. Filenya di server ini, bukan di Google Drive. Saat ini isinya satu file: **Strategi SKD CPNS 2026** (format ujian, target skor, dan urutan pengerjaan TWK/TIU/TKP sesuai kemampuan; menggantikan "Strategi 60 Hari Menuju SKD" yang berisi jadwal, 2026-12-20).
+
+PDF strategi itu dibuat dari sumber HTML `materi/dokumen/strategi-skd.html` (font dan warna situs, ukuran A4). Setelah mengubah sumbernya, cetak ulang PDF dan sampulnya dengan Chrome headless:
+
+```bash
+node scripts/cetak-dokumen.mjs materi/dokumen/strategi-skd.html materi/dokumen/strategi-skd-cpns-2026.pdf \
+  --sampul public/assets/img/sampul-strategi-skd.webp
+```
+
+Skrip itu menulis kaki halaman (judul dan "Halaman N dari M"), mencetak jumlah halaman, dan membuat sampul 120×170 dari halaman pertama. Sesuaikan `halaman` di `shared/dokumen.js` bila jumlahnya berubah.
 
 ## Struktur
 

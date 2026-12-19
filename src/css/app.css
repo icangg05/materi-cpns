@@ -1075,7 +1075,7 @@ dialog.isi-halaman::backdrop {
   }
 }
 
-/* ---------- Tombol PDF "Strategi 60 Hari SKD" di beranda (client/halaman/Beranda.jsx) ----------
+/* ---------- Tombol PDF "Strategi SKD" di beranda (client/halaman/Beranda.jsx) ----------
    Gradasi emas polos (tanpa ilustrasi) agar sampul, label, dan lencana PDF merah tidak berebut.
    Teks korpri-950 di atas emas tetap di atas 9:1. */
 .tombol-strategi {

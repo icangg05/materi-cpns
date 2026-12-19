@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<!--
+  Sumber PDF "Strategi SKD CPNS 2026" (materi/dokumen/strategi-skd-cpns-2026.pdf), tombol emas di beranda.
+  Mengganti "Strategi 60 Hari Menuju SKD": jadwal belajar dihapus, ditambah urutan pengerjaan sesuai
+  kemampuan (diminta pengguna 2026-12-20). Setelah mengubah file ini, buat ulang PDF dan sampulnya:
+    node scripts/cetak-dokumen.mjs materi/dokumen/strategi-skd.html materi/dokumen/strategi-skd-cpns-2026.pdf \
+      --sampul public/assets/img/sampul-strategi-skd.webp
+  lalu sesuaikan jumlah `halaman` di shared/dokumen.js.
+-->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Strategi SKD CPNS 2026</title>
+<style>
+  @font-face { font-family: "Inter"; font-weight: 400 800; src: url("../../public/assets/fonts/inter-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Inter"; font-weight: 400 800; font-style: italic; src: url("../../public/assets/fonts/inter-italic-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400 800; src: url("../../public/assets/fonts/jakarta-latin.woff2") format("woff2"); }
+
+  @page { size: A4; margin: 16mm 16mm 18mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: Inter, "DejaVu Sans", sans-serif; font-size: 10pt; line-height: 1.5; color: #1e293b; }
+
+  h1, h2, h3 { font-family: "Plus Jakarta Sans", Inter, sans-serif; color: #183A67; break-after: avoid; }
+  h1 { font-size: 21pt; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; margin: 0; }
+  .sub { margin: 4pt 0 0; font-size: 10.5pt; color: #475569; }
+  .garis { height: 3pt; width: 46pt; background: #C99A2E; border-radius: 2pt; margin: 10pt 0 4pt; }
+  h2 { font-size: 13pt; font-weight: 800; margin: 16pt 0 6pt; }
+  h2 .no { color: #86611C; margin-right: 3pt; }
+  h3 { font-size: 10.5pt; font-weight: 800; margin: 10pt 0 4pt; color: #1A437D; }
+  p { margin: 0 0 6pt; }
+  b, strong { font-weight: 700; color: #0f172a; }
+
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 8pt; font-size: 9.4pt; line-height: 1.4; }
+  th, td { border: 0.6pt solid #cbd5e1; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+  thead th { background: #183A67; color: #fff; font-weight: 700; border-color: #183A67; }
+  tbody tr:nth-child(even) td { background: #F6F9FD; }
+  tr { break-inside: avoid; }
+  td.angka, th.angka { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.total td { font-weight: 700; background: #D8E6F6 !important; }
+  tr.grup td { background: #EEF4FB !important; color: #183A67; font-family: "Plus Jakarta Sans", Inter, sans-serif; font-weight: 800; font-size: 9.6pt; border-top: 1.2pt solid #82ACDD; }
+  .urutan { font-weight: 800; color: #183A67; white-space: nowrap; }
+  .kecil { display: block; font-size: 9pt; color: #475569; }
+  .waktu { font-weight: 700; color: #0f172a; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  .kotak { border-left: 3pt solid #2D67B3; background: #EEF4FB; padding: 6pt 9pt; margin: 6pt 0 8pt; border-radius: 0 4pt 4pt 0; break-inside: avoid; }
+  .kotak p:last-child { margin-bottom: 0; }
+  .kotak.penting { border-color: #C99A2E; background: #FBF6E9; }
+  .kotak.contoh { border-color: #64748b; background: #f1f5f9; }
+
+  ol.aturan { margin: 2pt 0 8pt; padding-left: 15pt; }
+  ol.aturan li { margin-bottom: 5pt; padding-left: 2pt; }
+  ol.aturan li::marker { font-weight: 800; color: #86611C; }
+  ul { margin: 2pt 0 8pt; padding-left: 13pt; }
+  ul li { margin-bottom: 3.5pt; }
+  ul li::marker { color: #86611C; }
+
+  .ringkas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6pt; margin: 4pt 0 8pt; break-inside: avoid; }
+  .ringkas div { border: 0.8pt solid #B3CDEC; border-radius: 5pt; padding: 6pt 8pt; background: #fff; }
+  .ringkas .jika { display: block; font-size: 9pt; color: #475569; }
+  .ringkas .mulai { display: block; margin-top: 2pt; font-family: "Plus Jakarta Sans", Inter, sans-serif; font-weight: 800; font-size: 10.5pt; color: #183A67; }
+
+  .bagian { break-inside: avoid; }
+  tbody.kelompok { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<h1>Strategi SKD CPNS 2026</h1>
+<p class="sub">Format ujian, target skor, dan urutan pengerjaan yang sesuai dengan kemampuan Anda</p>
+<div class="garis"></div>
+
+<h2><span class="no">1.</span>Format SKD dan target skor</h2>
+<p>SKD terdiri dari 110 soal yang dikerjakan dalam 100 menit (di layar CAT tampil sebagai hitung mundur dari <b>1 jam 40 menit</b>). Untuk TWK dan TIU, jawaban benar bernilai 5, sedangkan jawaban salah atau kosong bernilai 0. Untuk TKP, setiap jawaban bernilai 1–5, dan soal yang tidak dijawab bernilai 0.</p>
+<table>
+  <thead>
+    <tr><th>Subtes</th><th>Nomor soal</th><th class="angka">Jumlah soal</th><th class="angka">Nilai maksimal</th><th class="angka">Ambang batas (acuan 2024)</th><th>Target aman</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>TWK – Tes Wawasan Kebangsaan</td><td>1–30</td><td class="angka">30</td><td class="angka">150</td><td class="angka">65</td><td><b>110</b> (22 benar)</td></tr>
+    <tr><td>TIU – Tes Intelegensia Umum</td><td>31–65</td><td class="angka">35</td><td class="angka">175</td><td class="angka">80</td><td><b>145</b> (29 benar)</td></tr>
+    <tr><td>TKP – Tes Karakteristik Pribadi</td><td>66–110</td><td class="angka">45</td><td class="angka">225</td><td class="angka">166</td><td><b>195</b> (rata-rata 4,3)</td></tr>
+    <tr class="total"><td>Total</td><td></td><td class="angka">110</td><td class="angka">550</td><td class="angka">–</td><td>450</td></tr>
+  </tbody>
+</table>
+<div class="kotak penting">
+  <p><b>Penting:</b> ketiga ambang batas harus terlewati sekaligus. Total skor yang tinggi tetap gugur kalau salah satu subtes (misalnya TWK) di bawah ambang batas. Nilai ambang batas CPNS 2026 belum terbit. Angka di atas mengacu pada Kepmenpan-RB No. 321 Tahun 2024. Pada seleksi 2024, peserta S-1 yang lulus di formasi yang kompetitif umumnya punya SKD sekitar 420–440, jadi target 450 memberi ruang aman.</p>
+</div>
+
+<h2><span class="no">2.</span>Kenali profil Anda</h2>
+<p>Tidak ada urutan pengerjaan yang paling baik untuk semua orang. Urutan yang tepat bergantung pada subtes yang Anda kuasai dan subtes yang masih rawan. Kerjakan 2–3 tryout penuh dengan urutan nomor soal (TWK → TIU → TKP), lalu catat tiga hal berikut.</p>
+<table>
+  <thead><tr><th style="width:27%">Yang dicatat</th><th>Cara membacanya</th></tr></thead>
+  <tbody>
+    <tr><td><b>Selisih ke ambang batas</b></td><td>Skor tiap subtes dikurangi ambang batasnya (TWK 65, TIU 80, TKP 166). Subtes dengan selisih terkecil adalah subtes <b>paling rawan</b>.</td></tr>
+    <tr><td><b>Subtes terkuat</b></td><td>Skornya jauh di atas ambang batas dan selesai lebih cepat dari waktu dasarnya (TWK 20 menit, TIU 45 menit, TKP 30 menit).</td></tr>
+    <tr><td><b>Kehabisan waktu</b></td><td>Masih ada soal yang belum terjawab saat waktu habis. Catat subtes mana yang paling sering tidak selesai.</td></tr>
+  </tbody>
+</table>
+<p>Yang paling sering menggagalkan peserta adalah TWK (karena butuh hafalan) dan TKP (karena polanya menjebak). Ambang batas TKP juga paling berat: rata-rata tiap soal harus bernilai sekitar 3,7.</p>
+<div class="kotak contoh">
+  <p><b>Contoh:</b> skor tryout TWK 100 (selisih 35), TIU 90 (selisih 10), dan TKP 172 (selisih 6). Delapan soal TKP sering belum terjawab saat waktu habis. Artinya TKP paling rawan dan Anda sering kehabisan waktu. Urutan yang cocok: <span class="urutan">TKP → TWK → TIU</span> (bagian 4, kelompok “Mulai dari TKP”).</p>
+</div>
+
+<div class="bagian">
+<h2><span class="no">3.</span>Aturan memilih urutan</h2>
+<ol class="aturan">
+  <li><b>Subtes paling rawan jangan dikerjakan terakhir.</b> Di akhir ujian waktu sudah mepet dan pikiran lelah, padahal subtes yang mepet ambang batas perlu dibaca dengan teliti.</li>
+  <li><b>Sering kehabisan waktu: TKP jangan terakhir, TIU taruh terakhir.</b> Nilai maksimal TKP paling besar (225) dan setiap jawabannya minimal bernilai 1, jadi soal TKP yang kosong paling merugikan. TIU paling banyak menghabiskan waktu. Kalau dikerjakan terakhir, berapa pun sisa waktunya bisa dipakai penuh untuk TIU tanpa mengorbankan subtes lain.</li>
+  <li><b>Jago hitungan dan logika: TIU di awal.</b> TIU paling menguras pikiran, jadi kerjakan selagi masih segar. Syaratnya disiplin: pindah ke subtes berikutnya begitu patokan waktunya lewat.</li>
+  <li><b>Mudah gugup di awal ujian: mulai dari subtes yang paling Anda kuasai.</b> Subtes yang lancar menjadi pemanasan dan menabung waktu untuk subtes yang lebih berat. Bagi yang kuat hafalan, biasanya TWK.</li>
+</ol>
+<p>Kalau dua aturan bertabrakan, dahulukan aturan 1. Lolos ketiga ambang batas lebih penting daripada menambah total skor.</p>
+</div>
+
+<h2><span class="no">4.</span>Urutan sesuai profil</h2>
+<p>Ringkasnya, mulailah dari subtes yang paling Anda kuasai, kecuali TKP sedang rawan:</p>
+<div class="ringkas">
+  <div><span class="jika">Jago hitungan dan logika</span><span class="mulai">Mulai dari TIU</span></div>
+  <div><span class="jika">Jago hafalan dan wawasan kebangsaan</span><span class="mulai">Mulai dari TWK</span></div>
+  <div><span class="jika">TKP mepet ambang batas 166</span><span class="mulai">Mulai dari TKP</span></div>
+</div>
+<p>Untuk urutan lengkapnya, cari baris yang paling mirip dengan hasil tryout Anda.</p>
+<table>
+  <thead><tr><th style="width:38%">Kalau Anda…</th><th style="width:21%">Urutan</th><th>Alasannya</th></tr></thead>
+  <tbody class="kelompok">
+    <tr class="grup"><td colspan="3">Mulai dari TWK</td></tr>
+    <tr><td>Kemampuan seimbang: ketiga subtes jauh di atas ambang batas dan jarang kehabisan waktu</td><td class="urutan">TWK → TIU → TKP</td><td>Mengikuti nomor soal, jadi tidak perlu lompat nomor. TWK menjadi pemanasan.</td></tr>
+    <tr><td>Paling jago hafalan (TWK terkuat), tetapi TIU lambat</td><td class="urutan">TWK → TKP → TIU</td><td>TWK dan TKP selesai dalam ±50 menit. Sisa ±45 menit dipakai penuh untuk TIU.</td></tr>
+    <tr><td>TWK paling rawan dan Anda sering kehabisan waktu</td><td class="urutan">TWK → TKP → TIU</td><td>TWK dikerjakan selagi segar, TKP aman di tengah, dan TIU di akhir menyerap kekurangan waktu.</td></tr>
+  </tbody>
+  <tbody class="kelompok">
+    <tr class="grup"><td colspan="3">Mulai dari TIU</td></tr>
+    <tr><td>Paling jago hitungan dan logika (TIU terkuat)</td><td class="urutan">TIU → TKP → TWK</td><td>TIU dikerjakan selagi segar. TWK berbasis hafalan, jadi tetap bisa dijawab cepat di akhir.</td></tr>
+    <tr><td>TIU paling rawan, tetapi jarang kehabisan waktu</td><td class="urutan">TIU → TKP → TWK</td><td>TIU mendapat pikiran paling segar dan waktu penuh 45 menit.</td></tr>
+    <tr><td>Jago TIU, TWK paling rawan, dan Anda cepat mengerjakan TKP</td><td class="urutan">TIU → TWK → TKP</td><td>TWK tidak di akhir, jadi bisa dibaca dengan tenang. TKP di akhir aman karena Anda cepat mengerjakannya.</td></tr>
+  </tbody>
+  <tbody class="kelompok">
+    <tr class="grup"><td colspan="3">Mulai dari TKP</td></tr>
+    <tr><td>TKP paling rawan, dan TIU Anda lambat atau Anda sering kehabisan waktu</td><td class="urutan">TKP → TWK → TIU</td><td>Ambang batas tertinggi (166) diamankan lebih dulu. TWK cepat, lalu sisa waktu untuk TIU.</td></tr>
+    <tr><td>TKP paling rawan, dan TIU Anda cukup cepat</td><td class="urutan">TKP → TIU → TWK</td><td>TKP aman sejak awal, TIU masih dikerjakan selagi segar, dan TWK cepat di akhir.</td></tr>
+    <tr><td>TIU paling rawan dan Anda sering kehabisan waktu</td><td class="urutan">TKP → TIU → TWK</td><td>TIU tidak di akhir (aturan 1) dan TKP tidak di akhir (aturan 2). TWK paling cepat dijawab saat waktu mepet.</td></tr>
+  </tbody>
+</table>
+
+<div class="bagian">
+<h2><span class="no">5.</span>Patokan waktu tiap urutan</h2>
+<p>Waktu dasar: TWK ±20 menit, TIU ±45 menit, TKP ±30 menit, dan ±5 menit untuk cek ulang. Patokan di bawah ditulis dalam <b>sisa waktu di layar CAT</b>, jadi bisa langsung dicocokkan saat ujian. Pindah subtes dengan memilih nomor soalnya di daftar nomor layar CAT.</p>
+<table>
+  <thead><tr><th>Urutan</th><th>Mulai di nomor</th><th>Pindah ke subtes ke-2 saat sisa</th><th>Pindah ke subtes ke-3 saat sisa</th><th>Cek ulang saat sisa</th></tr></thead>
+  <tbody>
+    <tr><td class="urutan">TWK → TIU → TKP</td><td>1</td><td><span class="waktu">1 jam 20 menit</span><span class="kecil">ke TIU, nomor 31</span></td><td><span class="waktu">0 jam 35 menit</span><span class="kecil">ke TKP, nomor 66</span></td><td class="waktu">0 jam 5 menit</td></tr>
+    <tr><td class="urutan">TWK → TKP → TIU</td><td>1</td><td><span class="waktu">1 jam 20 menit</span><span class="kecil">ke TKP, nomor 66</span></td><td><span class="waktu">0 jam 50 menit</span><span class="kecil">ke TIU, nomor 31</span></td><td class="waktu">0 jam 5 menit</td></tr>
+    <tr><td class="urutan">TIU → TKP → TWK</td><td>31</td><td><span class="waktu">0 jam 55 menit</span><span class="kecil">ke TKP, nomor 66</span></td><td><span class="waktu">0 jam 25 menit</span><span class="kecil">ke TWK, nomor 1</span></td><td class="waktu">0 jam 5 menit</td></tr>
+    <tr><td class="urutan">TIU → TWK → TKP</td><td>31</td><td><span class="waktu">0 jam 55 menit</span><span class="kecil">ke TWK, nomor 1</span></td><td><span class="waktu">0 jam 35 menit</span><span class="kecil">ke TKP, nomor 66</span></td><td class="waktu">0 jam 5 menit</td></tr>
+    <tr><td class="urutan">TKP → TWK → TIU</td><td>66</td><td><span class="waktu">1 jam 10 menit</span><span class="kecil">ke TWK, nomor 1</span></td><td><span class="waktu">0 jam 50 menit</span><span class="kecil">ke TIU, nomor 31</span></td><td class="waktu">0 jam 5 menit</td></tr>
+    <tr><td class="urutan">TKP → TIU → TWK</td><td>66</td><td><span class="waktu">1 jam 10 menit</span><span class="kecil">ke TIU, nomor 31</span></td><td><span class="waktu">0 jam 25 menit</span><span class="kecil">ke TWK, nomor 1</span></td><td class="waktu">0 jam 5 menit</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="kotak">
+  <p><b>Geser waktu sesuai kekuatan.</b> Kalau di tryout TWK Anda selalu selesai dalam 15 menit, berikan 5 menit sisanya ke subtes paling rawan dan geser patokannya. Contoh untuk TWK → TKP → TIU dengan TIU paling rawan: pindah ke TKP saat sisa <span class="waktu">1 jam 25 menit</span>, lalu ke TIU saat sisa <span class="waktu">0 jam 55 menit</span>.</p>
+</div>
+<p><b>Aturan saat terlambat dari patokan:</b> kalau sisa waktu di layar sudah melewati patokan, tebak soal yang tersisa di subtes itu, tandai, lalu pindah ke subtes berikutnya. Kembali ke soal yang ditandai saat sisa waktu <span class="waktu">0 jam 5 menit</span>.</p>
+
+<div class="bagian">
+<h2><span class="no">6.</span>Uji urutan sebelum ujian</h2>
+<ul>
+  <li>Pilih 1–2 urutan dari tabel bagian 4. Pakai masing-masing di minimal 2 tryout penuh dengan waktu 1 jam 40 menit.</li>
+  <li>Tetapkan urutan yang skornya paling stabil dan paling jauh dari ambang batas, bukan yang sekali-dua kali paling tinggi.</li>
+  <li>Cek lagi profil Anda setiap 3–4 tryout. Subtes yang dulu rawan bisa menjadi kuat setelah dilatih, dan urutannya ikut berubah.</li>
+  <li>Setelah ditetapkan, jangan ganti urutan di hari ujian.</li>
+</ul>
+</div>
+
+<div class="bagian">
+<h2><span class="no">7.</span>Strategi saat ujian</h2>
+<ul>
+  <li><b>Jawab semua soal.</b> Jawaban salah atau kosong di TWK/TIU sama-sama bernilai 0, dan TKP tidak pernah bernilai negatif. Menebak tidak pernah merugikan.</li>
+  <li><b>Aturan darurat:</b> kalau sisa waktu tinggal sekitar 0 jam 5 menit dan masih ada soal kosong, isi semuanya. Untuk TKP, pilih jawaban yang paling proaktif dan melayani. Jawaban apa pun di TKP minimal bernilai 1, sedangkan soal kosong bernilai 0.</li>
+  <li><b>Lewati soal TIU yang butuh lebih dari 90 detik.</b> Tandai, lalu kembali di akhir.</li>
+  <li><b>Di TKP, pilih jawaban yang paling proaktif.</b> Utamakan yang melayani, bekerja sama dengan tim, berintegritas, dan tetap bertanggung jawab meskipun repot. Hindari jawaban yang menunda, melempar tanggung jawab, atau mengikuti emosi.</li>
+</ul>
+</div>
+
+</body>
+</html>
