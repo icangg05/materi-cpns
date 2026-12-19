@@ -1,5 +1,5 @@
 // Latihan soal subbab dalam bentuk kuis (diminta pengguna 2026-12-19):
-// 1. Awal: soal belum terlihat; kartu "Mulai kuis" menjelaskan aturannya.
+// 1. Awal: soal belum terlihat, hanya tombol "Mulai kuis" (tanpa keterangan, diminta pengguna).
 // 2. Kuis: stopwatch berjalan di bilah yang menempel saat digulir. Satu soal per layar dengan deret nomor
 //    gaya CAT; kunci dan pembahasan tersembunyi. Soal bisa ditandai untuk dicek lagi (nomornya kuning
 //    berbendera, seperti Ragu-ragu di Mini Tryout). "Selesai" baru diterima setelah semua soal dijawab.
@@ -159,32 +159,6 @@ function KartuSoal({ q, nomor, pilih, ditandai, fase, tersembunyi, judul, aspek,
   );
 }
 
-/** Kartu sebelum kuis dimulai: soal belum terlihat. */
-function KartuMulai({ n, onMulai }) {
-  const aturan = [
-    ['pewaktu', 'text-korpri-700', <>Stopwatch berjalan begitu kamu menekan <strong className="font-semibold text-slate-900">Mulai kuis</strong>.</>],
-    ['bendera', 'text-amber-700', <>Ragu dengan jawabanmu? Tekan <strong className="font-semibold text-slate-900">Tandai soal</strong> supaya nomornya mudah dicari untuk dicek lagi.</>],
-    ['mata', 'text-korpri-700', 'Kunci, pembahasan, dan skor baru tampil setelah semua soal dijawab.'],
-    ['penting', 'text-amber-700', <>Jangan muat ulang atau tinggalkan halaman ini selama kuis berjalan: <strong className="font-semibold text-slate-900">jawaban dan waktumu akan hilang</strong>.</>],
-  ];
-  return (
-    <div className="no-print rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6">
-      <p className="font-display text-lg font-extrabold text-korpri-900">{n} soal siap dikerjakan</p>
-      <ul role="list" className="mt-3 max-w-baca space-y-2.5 text-slate-700">
-        {aturan.map(([ikon, warna, teks]) => (
-          <li key={ikon} className="flex items-start gap-2.5">
-            <Ikon n={ikon} className={`mt-0.5 h-5 w-5 shrink-0 ${warna}`} />
-            <span>{teks}</span>
-          </li>
-        ))}
-      </ul>
-      <button type="button" onClick={onMulai} className={`${TOMBOL.besar} ${TOMBOL.emas} mt-5 w-full sm:w-auto`}>
-        <Ikon n="putar" className="h-5 w-5 shrink-0" /> Mulai kuis
-      </button>
-    </div>
-  );
-}
-
 /**
  * Bagian Latihan Soal di subbab.
  * @param {object} p
@@ -311,7 +285,11 @@ export function Latihan({ daftar, lanjut, judul, subtes }) {
           <span><strong className="font-bold">Mode pantau:</strong> soal hanya bisa dilihat, tidak bisa dikerjakan atau dibuka kuncinya.</span>
         </p>
       )}
-      {f === 'awal' && <KartuMulai n={n} onMulai={mulai} />}
+      {f === 'awal' && (
+        <button type="button" onClick={mulai} className={`no-print ${TOMBOL.besar} ${TOMBOL.emas} w-full sm:w-auto`}>
+          <Ikon n="putar" className="h-5 w-5 shrink-0" /> Mulai kuis
+        </button>
+      )}
 
       {r && (
         <section ref={rekap} tabIndex={-1} aria-labelledby="judul-hasil-kuis" className="no-print mb-6 scroll-mt-24 rounded-xl border border-korpri-200 bg-korpri-50 p-4 focus:outline-hidden sm:p-5">
