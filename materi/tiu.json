@@ -1201,8 +1201,8 @@
           "judul": "Konsep & Trik Menjawab",
           "subjudul": "Persen, operasi pecahan, urutan hitung, tanda negatif, pecahan campuran, dan desimal",
           "referensi": [
-            { "judul": "Video kelas TIU: Persentase, Pecahan & Desimal (Al Faiz)", "url": "https://drive.google.com/file/d/1cJvKRUVRdaKeFFj3AXf6XJ-PQNWyfDba/view?usp=sharing", "video": true },
-            { "judul": "Video bonus TIU: Dasar-Dasar Pecahan (Al Faiz)", "url": "https://drive.google.com/file/d/13vbB-6SzcmIyEg790ErgqXySgiSg-3-1/view?usp=sharing", "video": true }
+            { "judul": "Video kelas TIU: Persentase, Pecahan & Desimal (Al Faiz)", "singkat": "Video kelas", "url": "https://drive.google.com/file/d/1cJvKRUVRdaKeFFj3AXf6XJ-PQNWyfDba/view?usp=sharing", "video": true },
+            { "judul": "Video bonus TIU: Dasar-Dasar Pecahan (Al Faiz)", "singkat": "Bonus: Dasar Pecahan", "url": "https://drive.google.com/file/d/13vbB-6SzcmIyEg790ErgqXySgiSg-3-1/view?usp=sharing", "video": true }
           ],
           "konten": [
             { "type": "paragraph", "text": "Soal bab ini hitungan langsung. Yang membuat cepat bukan rumus rumit, tetapi **urutan kerja yang benar** dan **angka yang dibuat sekecil mungkin** sebelum dikali. Sebelum menghitung, lihat bentuk opsinya (pecahan, desimal, persen, atau negatif), lalu kerjakan dalam bentuk yang sama." },
@@ -1315,8 +1315,8 @@
           "judul": "Persentase & Operasi Dasar",
           "subjudul": "Persen, penyebut berbeda, serta kali dan bagi pecahan",
           "referensi": [
-            { "judul": "Video kelas TIU: Persentase, Pecahan & Desimal (Al Faiz)", "url": "https://drive.google.com/file/d/1cJvKRUVRdaKeFFj3AXf6XJ-PQNWyfDba/view?usp=sharing", "video": true },
-            { "judul": "Video bonus TIU: Dasar-Dasar Pecahan (Al Faiz)", "url": "https://drive.google.com/file/d/13vbB-6SzcmIyEg790ErgqXySgiSg-3-1/view?usp=sharing", "video": true }
+            { "judul": "Video kelas TIU: Persentase, Pecahan & Desimal (Al Faiz)", "singkat": "Video kelas", "url": "https://drive.google.com/file/d/1cJvKRUVRdaKeFFj3AXf6XJ-PQNWyfDba/view?usp=sharing", "video": true },
+            { "judul": "Video bonus TIU: Dasar-Dasar Pecahan (Al Faiz)", "singkat": "Bonus: Dasar Pecahan", "url": "https://drive.google.com/file/d/13vbB-6SzcmIyEg790ErgqXySgiSg-3-1/view?usp=sharing", "video": true }
           ],
           "konten": [
             {
@@ -1493,8 +1493,8 @@
           "judul": "Operasi Campuran",
           "subjudul": "Urutan hitung, tanda negatif, pembagi desimal, dan kurung (soal asli SKD 2023–2024)",
           "referensi": [
-            { "judul": "Video kelas TIU: Persentase, Pecahan & Desimal (Al Faiz)", "url": "https://drive.google.com/file/d/1cJvKRUVRdaKeFFj3AXf6XJ-PQNWyfDba/view?usp=sharing", "video": true },
-            { "judul": "Video bonus TIU: Dasar-Dasar Pecahan (Al Faiz)", "url": "https://drive.google.com/file/d/13vbB-6SzcmIyEg790ErgqXySgiSg-3-1/view?usp=sharing", "video": true }
+            { "judul": "Video kelas TIU: Persentase, Pecahan & Desimal (Al Faiz)", "singkat": "Video kelas", "url": "https://drive.google.com/file/d/1cJvKRUVRdaKeFFj3AXf6XJ-PQNWyfDba/view?usp=sharing", "video": true },
+            { "judul": "Video bonus TIU: Dasar-Dasar Pecahan (Al Faiz)", "singkat": "Bonus: Dasar Pecahan", "url": "https://drive.google.com/file/d/13vbB-6SzcmIyEg790ErgqXySgiSg-3-1/view?usp=sharing", "video": true }
           ],
           "konten": [
             {
@@ -1676,8 +1676,8 @@
           "judul": "Pecahan Campuran & Desimal",
           "subjudul": "Pisahkan bilangan bulatnya, ubah ke pecahan biasa saat dikali",
           "referensi": [
-            { "judul": "Video kelas TIU: Persentase, Pecahan & Desimal (Al Faiz)", "url": "https://drive.google.com/file/d/1cJvKRUVRdaKeFFj3AXf6XJ-PQNWyfDba/view?usp=sharing", "video": true },
-            { "judul": "Video bonus TIU: Dasar-Dasar Pecahan (Al Faiz)", "url": "https://drive.google.com/file/d/13vbB-6SzcmIyEg790ErgqXySgiSg-3-1/view?usp=sharing", "video": true }
+            { "judul": "Video kelas TIU: Persentase, Pecahan & Desimal (Al Faiz)", "singkat": "Video kelas", "url": "https://drive.google.com/file/d/1cJvKRUVRdaKeFFj3AXf6XJ-PQNWyfDba/view?usp=sharing", "video": true },
+            { "judul": "Video bonus TIU: Dasar-Dasar Pecahan (Al Faiz)", "singkat": "Bonus: Dasar Pecahan", "url": "https://drive.google.com/file/d/13vbB-6SzcmIyEg790ErgqXySgiSg-3-1/view?usp=sharing", "video": true }
           ],
           "konten": [
             {
@@ -1856,8 +1856,8 @@
           "judul": "Nilai yang Mendekati",
           "subjudul": "Coret, bulatkan, dan taksir: model soal SKD 2026",
           "referensi": [
-            { "judul": "Video kelas TIU: Persentase, Pecahan & Desimal (Al Faiz)", "url": "https://drive.google.com/file/d/1cJvKRUVRdaKeFFj3AXf6XJ-PQNWyfDba/view?usp=sharing", "video": true },
-            { "judul": "Video bonus TIU: Dasar-Dasar Pecahan (Al Faiz)", "url": "https://drive.google.com/file/d/13vbB-6SzcmIyEg790ErgqXySgiSg-3-1/view?usp=sharing", "video": true }
+            { "judul": "Video kelas TIU: Persentase, Pecahan & Desimal (Al Faiz)", "singkat": "Video kelas", "url": "https://drive.google.com/file/d/1cJvKRUVRdaKeFFj3AXf6XJ-PQNWyfDba/view?usp=sharing", "video": true },
+            { "judul": "Video bonus TIU: Dasar-Dasar Pecahan (Al Faiz)", "singkat": "Bonus: Dasar Pecahan", "url": "https://drive.google.com/file/d/13vbB-6SzcmIyEg790ErgqXySgiSg-3-1/view?usp=sharing", "video": true }
           ],
           "konten": [
             { "type": "paragraph", "text": "Soal SKD 2026 banyak berbentuk taksiran: *nilai yang paling mendekati hasil dari …*. Tanda = berarti tepat, tanda ≈ berarti mendekati. Hitung hanya sampai bisa memilih opsi." },
@@ -2046,8 +2046,8 @@
           "judul": "Amazing TIU",
           "subjudul": "Lembar tugas: campuran semua model, termasuk soal asli SKD 2024 dan 2026",
           "referensi": [
-            { "judul": "Video kelas TIU: Persentase, Pecahan & Desimal (Al Faiz)", "url": "https://drive.google.com/file/d/1cJvKRUVRdaKeFFj3AXf6XJ-PQNWyfDba/view?usp=sharing", "video": true },
-            { "judul": "Video bonus TIU: Dasar-Dasar Pecahan (Al Faiz)", "url": "https://drive.google.com/file/d/13vbB-6SzcmIyEg790ErgqXySgiSg-3-1/view?usp=sharing", "video": true }
+            { "judul": "Video kelas TIU: Persentase, Pecahan & Desimal (Al Faiz)", "singkat": "Video kelas", "url": "https://drive.google.com/file/d/1cJvKRUVRdaKeFFj3AXf6XJ-PQNWyfDba/view?usp=sharing", "video": true },
+            { "judul": "Video bonus TIU: Dasar-Dasar Pecahan (Al Faiz)", "singkat": "Bonus: Dasar Pecahan", "url": "https://drive.google.com/file/d/13vbB-6SzcmIyEg790ErgqXySgiSg-3-1/view?usp=sharing", "video": true }
           ],
           "konten": [
             { "type": "paragraph", "text": "Campuran semua model. Targetkan di bawah 1 menit per soal: **tentukan urutan operasi, coret, lalu cocokkan dengan bentuk opsi**." }
@@ -5185,7 +5185,7 @@
           "judul": "Soal Perbandingan",
           "subjudul": "Harga berkelipatan dan dua tim kerja, dari kelas Perbandingan Senilai",
           "referensi": [
-            { "judul": "Video kelas TIU: Perbandingan Part 2 (Al Faiz)", "url": "https://drive.google.com/file/d/1SjVpzgEGGxRZXkSvcr2po1uzlS826ut9/view?usp=sharing", "video": true }
+            { "judul": "Video kelas TIU: Perbandingan Part 2 (Al Faiz)", "singkat": "Kelas Part 2", "url": "https://drive.google.com/file/d/1SjVpzgEGGxRZXkSvcr2po1uzlS826ut9/view?usp=sharing", "video": true }
           ],
           "konten": [
             { "type": "paragraph", "text": "Kecukupan data juga dibuat dari soal perbandingan (lihat bab Perbandingan Senilai & Tak Senilai). Langkahnya tetap sama; yang baru hanya rumusnya." },
@@ -5669,9 +5669,9 @@
           "judul": "Konsep & Trik Hitung",
           "subjudul": "Membedakan senilai dan tak senilai, rumus cepat, coret-coret, dan desimal",
           "referensi": [
-            { "judul": "Video kelas TIU: Perbandingan Part 1 (Al Faiz)", "url": "https://drive.google.com/file/d/1BkBPFiAWttnz0ViBxAXs_TlfFoyPR_6i/view?usp=sharing", "video": true },
-            { "judul": "Video kelas TIU: Perbandingan Part 2 (Al Faiz)", "url": "https://drive.google.com/file/d/1SjVpzgEGGxRZXkSvcr2po1uzlS826ut9/view?usp=sharing", "video": true },
-            { "judul": "Video bonus TIU: Soal Perbandingan (Al Faiz)", "url": "https://drive.google.com/file/d/1ZfuimIZRNTBo8cRG6y4uwaYHZmqnMh0p/view?usp=sharing", "video": true }
+            { "judul": "Video kelas TIU: Perbandingan Part 1 (Al Faiz)", "singkat": "Kelas Part 1", "url": "https://drive.google.com/file/d/1BkBPFiAWttnz0ViBxAXs_TlfFoyPR_6i/view?usp=sharing", "video": true },
+            { "judul": "Video kelas TIU: Perbandingan Part 2 (Al Faiz)", "singkat": "Kelas Part 2", "url": "https://drive.google.com/file/d/1SjVpzgEGGxRZXkSvcr2po1uzlS826ut9/view?usp=sharing", "video": true },
+            { "judul": "Video bonus TIU: Soal Perbandingan (Al Faiz)", "singkat": "Bonus: Soal Perbandingan", "url": "https://drive.google.com/file/d/1ZfuimIZRNTBo8cRG6y4uwaYHZmqnMh0p/view?usp=sharing", "video": true }
           ],
           "konten": [
             { "type": "paragraph", "text": "Soal perbandingan selalu memuat **dua keadaan** dari hal yang sama. Tulis keduanya bersusun, lalu lihat arah perubahannya." },
@@ -5745,9 +5745,9 @@
           "judul": "Soal Senilai",
           "subjudul": "Harga, data pengecoh, desimal, luas, dan jumlah minimal",
           "referensi": [
-            { "judul": "Video kelas TIU: Perbandingan Part 1 (Al Faiz)", "url": "https://drive.google.com/file/d/1BkBPFiAWttnz0ViBxAXs_TlfFoyPR_6i/view?usp=sharing", "video": true },
-            { "judul": "Video kelas TIU: Perbandingan Part 2 (Al Faiz)", "url": "https://drive.google.com/file/d/1SjVpzgEGGxRZXkSvcr2po1uzlS826ut9/view?usp=sharing", "video": true },
-            { "judul": "Video bonus TIU: Soal Perbandingan (Al Faiz)", "url": "https://drive.google.com/file/d/1ZfuimIZRNTBo8cRG6y4uwaYHZmqnMh0p/view?usp=sharing", "video": true }
+            { "judul": "Video kelas TIU: Perbandingan Part 1 (Al Faiz)", "singkat": "Kelas Part 1", "url": "https://drive.google.com/file/d/1BkBPFiAWttnz0ViBxAXs_TlfFoyPR_6i/view?usp=sharing", "video": true },
+            { "judul": "Video kelas TIU: Perbandingan Part 2 (Al Faiz)", "singkat": "Kelas Part 2", "url": "https://drive.google.com/file/d/1SjVpzgEGGxRZXkSvcr2po1uzlS826ut9/view?usp=sharing", "video": true },
+            { "judul": "Video bonus TIU: Soal Perbandingan (Al Faiz)", "singkat": "Bonus: Soal Perbandingan", "url": "https://drive.google.com/file/d/1ZfuimIZRNTBo8cRG6y4uwaYHZmqnMh0p/view?usp=sharing", "video": true }
           ],
           "konten": [
             {
@@ -5977,9 +5977,9 @@
           "judul": "Soal Tak Senilai",
           "subjudul": "Pekerja, pakan ternak, dan kecepatan",
           "referensi": [
-            { "judul": "Video kelas TIU: Perbandingan Part 1 (Al Faiz)", "url": "https://drive.google.com/file/d/1BkBPFiAWttnz0ViBxAXs_TlfFoyPR_6i/view?usp=sharing", "video": true },
-            { "judul": "Video kelas TIU: Perbandingan Part 2 (Al Faiz)", "url": "https://drive.google.com/file/d/1SjVpzgEGGxRZXkSvcr2po1uzlS826ut9/view?usp=sharing", "video": true },
-            { "judul": "Video bonus TIU: Soal Perbandingan (Al Faiz)", "url": "https://drive.google.com/file/d/1ZfuimIZRNTBo8cRG6y4uwaYHZmqnMh0p/view?usp=sharing", "video": true }
+            { "judul": "Video kelas TIU: Perbandingan Part 1 (Al Faiz)", "singkat": "Kelas Part 1", "url": "https://drive.google.com/file/d/1BkBPFiAWttnz0ViBxAXs_TlfFoyPR_6i/view?usp=sharing", "video": true },
+            { "judul": "Video kelas TIU: Perbandingan Part 2 (Al Faiz)", "singkat": "Kelas Part 2", "url": "https://drive.google.com/file/d/1SjVpzgEGGxRZXkSvcr2po1uzlS826ut9/view?usp=sharing", "video": true },
+            { "judul": "Video bonus TIU: Soal Perbandingan (Al Faiz)", "singkat": "Bonus: Soal Perbandingan", "url": "https://drive.google.com/file/d/1ZfuimIZRNTBo8cRG6y4uwaYHZmqnMh0p/view?usp=sharing", "video": true }
           ],
           "konten": [
             {
@@ -6140,9 +6140,9 @@
           "judul": "Pekerja Tambahan & Pekerjaan Berhenti",
           "subjudul": "Rumus tambahan langsung, Al Faiz PLiS, dan pekerja yang berkurang",
           "referensi": [
-            { "judul": "Video kelas TIU: Perbandingan Part 1 (Al Faiz)", "url": "https://drive.google.com/file/d/1BkBPFiAWttnz0ViBxAXs_TlfFoyPR_6i/view?usp=sharing", "video": true },
-            { "judul": "Video kelas TIU: Perbandingan Part 2 (Al Faiz)", "url": "https://drive.google.com/file/d/1SjVpzgEGGxRZXkSvcr2po1uzlS826ut9/view?usp=sharing", "video": true },
-            { "judul": "Video bonus TIU: Soal Perbandingan (Al Faiz)", "url": "https://drive.google.com/file/d/1ZfuimIZRNTBo8cRG6y4uwaYHZmqnMh0p/view?usp=sharing", "video": true }
+            { "judul": "Video kelas TIU: Perbandingan Part 1 (Al Faiz)", "singkat": "Kelas Part 1", "url": "https://drive.google.com/file/d/1BkBPFiAWttnz0ViBxAXs_TlfFoyPR_6i/view?usp=sharing", "video": true },
+            { "judul": "Video kelas TIU: Perbandingan Part 2 (Al Faiz)", "singkat": "Kelas Part 2", "url": "https://drive.google.com/file/d/1SjVpzgEGGxRZXkSvcr2po1uzlS826ut9/view?usp=sharing", "video": true },
+            { "judul": "Video bonus TIU: Soal Perbandingan (Al Faiz)", "singkat": "Bonus: Soal Perbandingan", "url": "https://drive.google.com/file/d/1ZfuimIZRNTBo8cRG6y4uwaYHZmqnMh0p/view?usp=sharing", "video": true }
           ],
           "konten": [
             { "type": "heading", "level": 2, "text": "Ingin Selesai Lebih Cepat" },
@@ -6330,9 +6330,9 @@
           "judul": "Perbandingan Gabungan",
           "subjudul": "Tiga besaran sekaligus dengan H = T × W",
           "referensi": [
-            { "judul": "Video kelas TIU: Perbandingan Part 1 (Al Faiz)", "url": "https://drive.google.com/file/d/1BkBPFiAWttnz0ViBxAXs_TlfFoyPR_6i/view?usp=sharing", "video": true },
-            { "judul": "Video kelas TIU: Perbandingan Part 2 (Al Faiz)", "url": "https://drive.google.com/file/d/1SjVpzgEGGxRZXkSvcr2po1uzlS826ut9/view?usp=sharing", "video": true },
-            { "judul": "Video bonus TIU: Soal Perbandingan (Al Faiz)", "url": "https://drive.google.com/file/d/1ZfuimIZRNTBo8cRG6y4uwaYHZmqnMh0p/view?usp=sharing", "video": true }
+            { "judul": "Video kelas TIU: Perbandingan Part 1 (Al Faiz)", "singkat": "Kelas Part 1", "url": "https://drive.google.com/file/d/1BkBPFiAWttnz0ViBxAXs_TlfFoyPR_6i/view?usp=sharing", "video": true },
+            { "judul": "Video kelas TIU: Perbandingan Part 2 (Al Faiz)", "singkat": "Kelas Part 2", "url": "https://drive.google.com/file/d/1SjVpzgEGGxRZXkSvcr2po1uzlS826ut9/view?usp=sharing", "video": true },
+            { "judul": "Video bonus TIU: Soal Perbandingan (Al Faiz)", "singkat": "Bonus: Soal Perbandingan", "url": "https://drive.google.com/file/d/1ZfuimIZRNTBo8cRG6y4uwaYHZmqnMh0p/view?usp=sharing", "video": true }
           ],
           "konten": [
             { "type": "paragraph", "text": "Soal gabungan memuat tiga besaran: **hasil** (kolam, rumah, karung, persen kebun), **tenaga** (orang, hewan), dan **waktu**. Tulis H = T × W untuk kedua keadaan, bandingkan, lalu coret-coret seperti biasa:" },

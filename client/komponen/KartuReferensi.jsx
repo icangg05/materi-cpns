@@ -1,7 +1,8 @@
 // Kartu satu tautan referensi, dipakai di bagian Referensi Materi halaman subbab dan di halaman
 // Referensi subtes (gayanya diminta pengguna 2026-12-11).
 // - Video seperti daftar video YouTube: gambar mini 16:9 lebar, durasi di sudutnya, lalu ikon video,
-//   judul, dan keterangan. Diputar di dalam web (komponen/Pemutar.jsx). Video Drive dan file proyek punya tombol
+//   judul, dan keterangan. Subbab dengan beberapa video memakai susunan `ringkas` (diminta pengguna
+//   2026-12-20): satu baris per video, gambar mini kecil di kiri dan judul di kanannya. Diputar di dalam web (komponen/Pemutar.jsx). Video Drive dan file proyek punya tombol
 //   unduh di kanan judul (diminta pengguna 2026-12-18, lib/unduhVideo.js); di halaman Referensi unduhannya di menu
 //   ⋮, supaya judulnya tidak makin terpotong di HP.
 // - PDF, dokumen, dan tautan lain seperti kisi file Google Drive: ikon jenis berkas + nama di atas,
@@ -19,6 +20,8 @@ import { formatWaktu, waktuTerbaca } from '../../shared/latihan.js';
 
 /** Susunan kartu: pasang di <ul> yang memuatnya. */
 export const KISI_VIDEO = 'grid gap-x-4 gap-y-7 sm:grid-cols-2';
+// Kolom minmax(0,1fr): baris tidak melebar mengikuti kata terpanjang judulnya (HP 320px, teks diperbesar)
+export const KISI_VIDEO_RINGKAS = 'grid grid-cols-[minmax(0,1fr)] gap-3';
 export const KISI_BERKAS = 'grid grid-cols-2 gap-2.5 sm:gap-4';
 
 const TOMBOL = 'relative grid h-10 w-10 shrink-0 place-items-center rounded-full text-slate-700 transition-colors hover:bg-slate-900/10 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400';
@@ -59,8 +62,9 @@ function Gambar({ info, lebar, ganti, className = '' }) {
 /**
  * Seluruh kartu memutar video (tombol judulnya dibentangkan), kecuali tombol di kanan judul. Video
  * Drive tanpa tautan ke Drive: cukup diputar di sini (diminta pengguna 2026-12-11).
+ * `ringkas`: satu baris (gambar mini kecil di kiri), untuk subbab yang punya beberapa video.
  */
-function KartuVideo({ r, bab, onRincian }) {
+function KartuVideo({ r, bab, onRincian, ringkas = false }) {
   const { jenis, sumber, kunci } = r.info;
   const putar = usePutarVideo();
   useVideo(); // pemutar dibuka/ditutup: posisi terakhir dibaca ulang
@@ -72,36 +76,61 @@ function KartuVideo({ r, bab, onRincian }) {
   const bisaUnduh = bisaDiunduh(r.info);
   // Sumber (Google Drive) tidak disebut, diminta pengguna 2026-12-11
   const ket = [r.kanal || (jenis === 'youtube' ? sumber : !bab && 'Video'), bab, r.terbit && umurTerbit(r.terbit), tamat ? 'Selesai ditonton' : lanjut > 0 && `Sampai ${formatWaktu(lanjut)}`].filter(Boolean);
+
+  const mini = (
+    <span className={`relative block aspect-video overflow-hidden bg-slate-200 ${ringkas ? 'w-[38%] max-w-48 shrink-0 rounded-lg' : 'rounded-xl'}`}>
+      <Gambar
+        info={r.info}
+        lebar={ringkas ? 320 : 640}
+        className="transition duration-300 group-hover:brightness-90"
+        ganti={<span className={`grid place-items-center rounded-full bg-black/60 pl-0.5 text-white ${ringkas ? 'h-9 w-9' : 'h-12 w-12'}`}><Ikon n="putar" className={ringkas ? 'h-4 w-4' : 'h-5 w-5'} /></span>}
+      />
+      {durasi > 0 && (
+        <span className={`absolute rounded-md bg-black/80 text-xs font-semibold leading-tight tabular-nums text-white ${ringkas ? 'bottom-1 right-1 px-1 py-px' : 'bottom-2 right-2 px-1.5 py-0.5'}`}>
+          <span aria-hidden="true">{formatWaktu(durasi)}</span>
+          <span className="sr-only">Durasi {waktuTerbaca(durasi)}</span>
+        </span>
+      )}
+      {/* Garis kemajuan tonton (posisi terakhir di perangkat ini) */}
+      {(lanjut > 0 || tamat) && <span className="absolute inset-x-0 bottom-0 h-1 bg-white/40"><span className="block h-full bg-[#FF0000]" style={{ width: `${tamat ? 100 : (posisi.t / posisi.d) * 100}%` }} /></span>}
+    </span>
+  );
+  const teks = (
+    <div className={`min-w-0 flex-1 ${ringkas ? 'pt-0.5' : ''}`}>
+      <button type="button" data-putar="" onClick={() => putar(r)} aria-haspopup="dialog" className="w-full cursor-pointer text-left before:absolute before:inset-0 before:rounded-xl focus:outline-hidden">
+        <span className="sr-only">Putar video: </span>
+        <span className={`${ringkas ? 'line-clamp-3' : 'line-clamp-2'} wrap-break-word font-display font-bold leading-snug text-slate-900`}>{r.judul || r.info.ket}</span>
+      </button>
+      <p className={`mt-0.5 line-clamp-2 text-sm leading-snug tabular-nums ${unduhan.tahap === 'gagal' ? 'text-red-800' : 'text-slate-600'}`}>{unduhan.kabar || ket.join(' · ')}</p>
+      <span role="status" className="sr-only">{unduhan.kabar}</span>
+    </div>
+  );
+  const geser = ringkas ? '-mr-2.5 -mt-1' : '-mr-2.5 -mt-1.5';
+  const tombol = onRincian ? (
+    <TombolRincian r={r} onRincian={onRincian} className={geser} />
+  ) : bisaUnduh ? (
+    <TombolUnduhVideo r={r} unduhan={unduhan} className={geser} />
+  ) : jenis === 'youtube' ? (
+    <a href={r.url} target="_blank" rel="noopener noreferrer" aria-label={`Buka di YouTube: ${r.judul} (membuka tab baru)`} title="Buka di YouTube" className={`${TOMBOL} ${geser}`}><Ikon n="luar" className="h-4.5 w-4.5" /></a>
+  ) : null;
+
+  const bingkai = 'group relative rounded-xl has-[[data-putar]:focus-visible]:ring-4 has-[[data-putar]:focus-visible]:ring-korpri-200';
+  if (ringkas) {
+    return (
+      <div className={`${bingkai} flex items-start gap-3`}>
+        {mini}
+        {teks}
+        {tombol}
+      </div>
+    );
+  }
   return (
-    <div className="group relative rounded-xl has-[[data-putar]:focus-visible]:ring-4 has-[[data-putar]:focus-visible]:ring-korpri-200">
-      <span className="relative block aspect-video overflow-hidden rounded-xl bg-slate-200">
-        <Gambar info={r.info} lebar={640} className="transition duration-300 group-hover:brightness-90" ganti={<span className="grid h-12 w-12 place-items-center rounded-full bg-black/60 pl-0.5 text-white"><Ikon n="putar" className="h-5 w-5" /></span>} />
-        {durasi > 0 && (
-          <span className="absolute bottom-2 right-2 rounded-md bg-black/80 px-1.5 py-0.5 text-xs font-semibold leading-tight tabular-nums text-white">
-            <span aria-hidden="true">{formatWaktu(durasi)}</span>
-            <span className="sr-only">Durasi {waktuTerbaca(durasi)}</span>
-          </span>
-        )}
-        {/* Garis kemajuan tonton (posisi terakhir di perangkat ini) */}
-        {(lanjut > 0 || tamat) && <span className="absolute inset-x-0 bottom-0 h-1 bg-white/40"><span className="block h-full bg-[#FF0000]" style={{ width: `${tamat ? 100 : (posisi.t / posisi.d) * 100}%` }} /></span>}
-      </span>
+    <div className={bingkai}>
+      {mini}
       <div className="mt-3 flex items-start gap-3">
         <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-korpri-700 ring-1 ring-slate-200"><IkonSumber jenis={jenis} className={jenis === 'youtube' ? 'h-3.5 w-5' : 'h-4.5 w-4.5'} /></span>
-        <div className="min-w-0 flex-1">
-          <button type="button" data-putar="" onClick={() => putar(r)} aria-haspopup="dialog" className="w-full cursor-pointer text-left before:absolute before:inset-0 before:rounded-xl focus:outline-hidden">
-            <span className="sr-only">Putar video: </span>
-            <span className="line-clamp-2 wrap-break-word font-display font-bold leading-snug text-slate-900">{r.judul || r.info.ket}</span>
-          </button>
-          <p className={`mt-0.5 line-clamp-2 text-sm leading-snug tabular-nums ${unduhan.tahap === 'gagal' ? 'text-red-800' : 'text-slate-600'}`}>{unduhan.kabar || ket.join(' · ')}</p>
-          <span role="status" className="sr-only">{unduhan.kabar}</span>
-        </div>
-        {onRincian ? (
-          <TombolRincian r={r} onRincian={onRincian} className="-mr-2.5 -mt-1.5" />
-        ) : bisaUnduh ? (
-          <TombolUnduhVideo r={r} unduhan={unduhan} className="-mr-2.5 -mt-1.5" />
-        ) : jenis === 'youtube' ? (
-          <a href={r.url} target="_blank" rel="noopener noreferrer" aria-label={`Buka di YouTube: ${r.judul} (membuka tab baru)`} title="Buka di YouTube" className={`${TOMBOL} -mr-2.5 -mt-1.5`}><Ikon n="luar" className="h-4.5 w-4.5" /></a>
-        ) : null}
+        {teks}
+        {tombol}
       </div>
     </div>
   );
@@ -165,6 +194,7 @@ function KartuBerkas({ r, bab, onRincian }) {
  * @param {object} p.r tautan referensi + `info` (lib/tautan.js)
  * @param {string} [p.bab] judul bab, ditulis di keterangan kartu
  * @param {(r: object) => void} [p.onRincian] tombol ⋮ (halaman Referensi)
+ * @param {boolean} [p.ringkas] video satu baris (subbab dengan beberapa video)
  */
 export function KartuReferensi(p) {
   return p.r.info.kunci ? <KartuVideo {...p} /> : <KartuBerkas {...p} />;

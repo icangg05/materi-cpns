@@ -11,7 +11,7 @@ import { KemajuanBaca } from '../komponen/KemajuanBaca.jsx';
 import { PenandaBaca } from '../komponen/PenandaBaca.jsx';
 import { useBukaKisi } from '../komponen/KisiDialog.jsx';
 import { useSubtes, Ringkasan } from './Subtes.jsx';
-import { KartuReferensi, KISI_VIDEO, KISI_BERKAS } from '../komponen/KartuReferensi.jsx';
+import { KartuReferensi, KISI_VIDEO, KISI_VIDEO_RINGKAS, KISI_BERKAS } from '../komponen/KartuReferensi.jsx';
 import { usePutarVideo } from '../komponen/Pemutar.jsx';
 import { useBukaPdf } from '../komponen/PenampilPdf.jsx';
 import { SalinMateri } from '../komponen/SalinMateri.jsx';
@@ -31,22 +31,30 @@ const FOKUS = 'focus:outline-hidden focus-visible:ring-4';
  * Tombol referensi. Video diputar di dalam web (komponen/Pemutar.jsx): biru, cukup "Putar video" tanpa
  * menyebut Google Drive (diminta pengguna 2026-12-11), kecuali YouTube merah berlogo. PDF di Drive dibaca di dalam
  * web (komponen/PenampilPdf.jsx). Selain itu: tautan ke tab baru, file Google Drive putih berlogo.
+ * `teks`: label pengganti (nama pendek video bila subbab punya beberapa video); judul lengkapnya di `title`.
  */
-function TombolSumber({ r }) {
+function TombolSumber({ r, teks }) {
   const { jenis, aksi, kunci, idPdf } = r.info;
   const putar = usePutarVideo();
   const bukaPdf = useBukaPdf();
   const dasar = `inline-flex min-h-[44px] items-center gap-2 rounded-full px-3.5 py-1 font-display text-sm font-bold transition ${FOKUS}`;
   const PUTIH = 'border border-[#c4c7c5] bg-white text-[#1f1f1f] hover:bg-[#f1f4f9] focus-visible:ring-[#d3e3fd] gelap:border-slate-300 gelap:text-slate-900 gelap:hover:bg-slate-100';
+  const label = teks ? <><span className="sr-only">{aksi}: </span>{teks}</> : aksi;
   const tombol = (gaya, isi) => (kunci || idPdf
-    ? <button type="button" onClick={() => (idPdf ? bukaPdf(r) : putar(r))} aria-haspopup="dialog" className={`${dasar} ${gaya}`}>{isi}{aksi}</button>
-    : <a href={r.url} target="_blank" rel="noopener noreferrer" className={`${dasar} ${gaya}`}>{isi}{aksi}{BARU}</a>);
+    ? <button type="button" onClick={() => (idPdf ? bukaPdf(r) : putar(r))} aria-haspopup="dialog" title={teks ? r.judul : undefined} className={`${dasar} ${gaya}`}>{isi}{label}</button>
+    : <a href={r.url} target="_blank" rel="noopener noreferrer" className={`${dasar} ${gaya}`}>{isi}{label}{BARU}</a>);
   if (jenis === 'youtube') return tombol('bg-[#CC0000] text-white hover:bg-[#A80000] focus-visible:ring-red-200', <IkonYouTube className="h-4 w-[1.4rem] shrink-0" putih />);
   if (kunci) return tombol('bg-korpri-700 text-white hover:bg-korpri-800 focus-visible:ring-korpri-200', <Ikon n="putar" className="h-4 w-4 shrink-0" />);
   if (idPdf) return tombol(PUTIH, <IkonBerkas tipe="pdf" className="h-5 w-5 shrink-0" />);
   if (jenis === 'drive') return tombol(PUTIH, <IkonDrive className="h-4 w-[1.1rem] shrink-0" />);
   return tombol('bg-white text-korpri-800 ring-1 ring-korpri-300 hover:bg-korpri-50 focus-visible:ring-korpri-200', <Ikon n="luar" className="h-4 w-4 shrink-0" />);
 }
+
+/**
+ * Nama pendek video untuk tombolnya di bawah judul: `singkat` di JSON, atau judulnya tanpa awalan "Video"
+ * dan nama kanal dalam kurung, mis. "Video pembahasan Sila ke-1" → "Pembahasan Sila ke-1".
+ */
+const namaSingkat = (r) => r.singkat || (r.judul || '').replace(/^video\s+/i, '').replace(/\s*\([^)]*\)\s*$/, '').replace(/^\p{Ll}/u, (c) => c.toUpperCase()) || r.info.ket;
 
 /** Kartu Sebelumnya/Berikutnya. Pindah bab disebutkan, supaya tidak diam-diam menyeberang ke materi lain. */
 function NavKartu({ subtes, u, b, arah }) {
@@ -93,8 +101,11 @@ function IsiSubbab({ s }) {
   const judul = useMemo(() => siapkanJudul(s.konten, s.soal), [s]);
   // "video": true di JSON menandai video Google Drive (dari URL Drive, video dan PDF tidak bisa dibedakan)
   const referensi = useMemo(() => (s.referensi || []).filter((r) => r?.url).map((r) => ({ ...r, info: infoTautan(r.url, r) })), [s]);
-  // Tombol cepat di bawah judul: satu per jenis tombol (video, PDF, atau file Drive), labelnya tak kembar
-  const tombolCepat = [];
+  // Tombol cepat di bawah judul: satu per jenis tombol (video, PDF, atau file Drive), labelnya tak kembar.
+  // Subbab dengan beberapa video: tiap video punya tombolnya sendiri berlabel nama pendeknya, urut seperti
+  // di Referensi Materi (diminta pengguna 2026-12-20), dan di Referensi Materi tampil sebagai daftar ringkas.
+  const nVideo = referensi.filter((r) => r.info.kunci).length;
+  const tombolCepat = nVideo > 1 ? referensi.filter((r) => r.info.kunci) : [];
   for (const j of ['youtube', 'drive', 'lokal']) {
     for (const r of referensi) if (r.info.jenis === j && !tombolCepat.some((t) => t.info.aksi === r.info.aksi)) tombolCepat.push(r);
   }
@@ -136,7 +147,7 @@ function IsiSubbab({ s }) {
               <span>Kisi-kisi {subtes.kode}: {poin.tunggal ? b.judul : namaPoin(poin.topik)}</span>
             </button>
           )}
-          {tombolCepat.map((r) => <TombolSumber key={r.url} r={r} />)}
+          {tombolCepat.map((r) => <TombolSumber key={r.url} r={r} teks={nVideo > 1 && r.info.kunci ? namaSingkat(r) : ''} />)}
           {nSoal > 0 && (
             <Link to="#latihan" className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-emas-100 px-3 py-1 font-display text-sm font-bold text-emas-800 ring-1 ring-emas-200 hover:bg-emas-200">
               <Ikon n="soal" className="h-4 w-4" /> {nSoal} latihan soal
@@ -172,9 +183,9 @@ function IsiSubbab({ s }) {
             Referensi Materi
           </h2>
           <div className="max-w-baca space-y-6">
-            {[[referensi.filter((r) => r.info.kunci), KISI_VIDEO], [referensi.filter((r) => !r.info.kunci), KISI_BERKAS]].map(([isi, kisi]) => isi.length > 0 && (
+            {[[referensi.filter((r) => r.info.kunci), nVideo > 1 ? KISI_VIDEO_RINGKAS : KISI_VIDEO], [referensi.filter((r) => !r.info.kunci), KISI_BERKAS]].map(([isi, kisi]) => isi.length > 0 && (
               <ul key={kisi} role="list" className={kisi}>
-                {isi.map((r) => <li key={r.url}><KartuReferensi r={r} /></li>)}
+                {isi.map((r) => <li key={r.url}><KartuReferensi r={r} ringkas={nVideo > 1} /></li>)}
               </ul>
             ))}
           </div>
