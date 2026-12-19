@@ -183,7 +183,11 @@ function IsiSubbab({ s }) {
             Referensi Materi
           </h2>
           <div className="max-w-baca space-y-6">
-            {[[referensi.filter((r) => r.info.kunci), nVideo > 1 ? KISI_VIDEO_RINGKAS : KISI_VIDEO], [referensi.filter((r) => !r.info.kunci), KISI_BERKAS]].map(([isi, kisi]) => isi.length > 0 && (
+            {/* Beberapa video: video lalu berkas dalam satu daftar ringkas, berkas tidak lebih besar dari videonya */}
+            {(nVideo > 1
+              ? [[[...referensi.filter((r) => r.info.kunci), ...referensi.filter((r) => !r.info.kunci)], KISI_VIDEO_RINGKAS]]
+              : [[referensi.filter((r) => r.info.kunci), KISI_VIDEO], [referensi.filter((r) => !r.info.kunci), KISI_BERKAS]]
+            ).map(([isi, kisi]) => isi.length > 0 && (
               <ul key={kisi} role="list" className={kisi}>
                 {isi.map((r) => <li key={r.url}><KartuReferensi r={r} ringkas={nVideo > 1} /></li>)}
               </ul>

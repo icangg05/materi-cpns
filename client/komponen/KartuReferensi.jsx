@@ -8,6 +8,8 @@
 // - PDF, dokumen, dan tautan lain seperti kisi file Google Drive: ikon jenis berkas + nama di atas,
 //   pratinjau di bawahnya. PDF dibaca di dalam web (komponen/PenampilPdf.jsx), dengan halaman terakhirnya di
 //   sudut pratinjau dan tombol unduh di kanan bawah (diminta pengguna 2026-12-17); yang lain dibuka di tab baru.
+//   Di subbab yang videonya `ringkas`, berkas ikut satu baris seperti video (diminta pengguna 2026-12-20):
+//   kartunya tidak lebih besar dari daftar video di atasnya.
 import { useState } from 'react';
 import { Ikon, IkonBerkas } from './Ikon.jsx';
 import { IkonSumber, usePutarVideo } from './Pemutar.jsx';
@@ -136,7 +138,7 @@ function KartuVideo({ r, bab, onRincian, ringkas = false }) {
   );
 }
 
-function KartuBerkas({ r, bab, onRincian }) {
+function KartuBerkas({ r, bab, onRincian, ringkas = false }) {
   const { jenis, sumber, tipe, ket, idPdf } = r.info;
   const bukaPdf = useBukaPdf(); // juga dirender ulang saat penampilnya ditutup: halaman terakhir dibaca ulang
   const posisi = idPdf && bacaHalaman(idPdf);
@@ -147,6 +149,50 @@ function KartuBerkas({ r, bab, onRincian }) {
   const kaki = [bab, jenis === 'lain' && sumber].filter(Boolean).join(' · ') || ket;
   // Seluruh kartu membuka berkasnya: tautan atau tombol namanya dibentangkan
   const gaya = `min-w-0 flex-1 before:absolute before:inset-0 before:rounded-xl focus:outline-hidden ${onRincian ? '' : 'py-2 pr-1'}`;
+  const halaman = posisi?.h > 1 && (
+    <span className={`absolute rounded-md bg-black/80 text-xs font-semibold leading-tight tabular-nums text-white ${ringkas ? 'bottom-1 right-1 px-1 py-px' : 'bottom-1.5 right-1.5 px-1.5 py-0.5'}`}>
+      <span aria-hidden="true">{posisi.h} / {posisi.n}</span>
+      <span className="sr-only">Terakhir di halaman {posisi.h} dari {posisi.n}</span>
+    </span>
+  );
+
+  if (ringkas) {
+    // Satu baris seperti video ringkas: gambar mini kecil di kiri, nama, lalu tombol unduh
+    const gayaRingkas = 'w-full text-left before:absolute before:inset-0 before:rounded-xl focus:outline-hidden';
+    const namaRingkas = <span className="line-clamp-3 wrap-break-word font-display font-bold leading-snug text-slate-900">{nama}</span>;
+    return (
+      <div className="group relative flex items-start gap-3 rounded-xl has-[[data-buka]:focus-visible]:ring-4 has-[[data-buka]:focus-visible]:ring-korpri-200">
+        <span className="pointer-events-none relative block aspect-video w-[38%] max-w-48 shrink-0 overflow-hidden rounded-lg bg-white ring-1 ring-inset ring-slate-200">
+          <Gambar info={r.info} lebar={320} className="object-top transition duration-300 group-hover:brightness-90" ganti={ikon('h-9 w-9')} />
+          {halaman}
+        </span>
+        <div className="min-w-0 flex-1 pt-0.5">
+          {idPdf ? (
+            <button type="button" data-buka="" onClick={() => bukaPdf(r)} aria-haspopup="dialog" title={nama} className={`${gayaRingkas} cursor-pointer`}>
+              <span className="sr-only">Buka PDF: </span>
+              {namaRingkas}
+            </button>
+          ) : (
+            <a data-buka="" href={r.url} target="_blank" rel="noopener noreferrer" title={nama} className={`${gayaRingkas} block`}>
+              {namaRingkas}
+              <span className="sr-only"> (membuka tab baru)</span>
+            </a>
+          )}
+          <p className={`mt-0.5 flex items-center gap-1.5 text-sm leading-snug tabular-nums ${tahap === 'gagal' ? 'text-red-800' : 'text-slate-600'}`}>
+            {!kabar && ikon('h-4 w-4 shrink-0')}
+            <span className="line-clamp-2 min-w-0 wrap-break-word">{kabar || kaki}</span>
+          </p>
+        </div>
+        {idPdf && (
+          <button type="button" onClick={unduh} aria-label={`Unduh PDF: ${nama}`} title="Unduh PDF" className={`${TOMBOL} -mr-2.5 -mt-1`}>
+            <Ikon n={IKON_UNDUH[tahap]} className={`h-5 w-5 ${tahap === 'muat' ? 'animate-spin' : ''}`} />
+          </button>
+        )}
+        <span role="status" className="sr-only">{KABAR_UNDUH[tahap]}</span>
+      </div>
+    );
+  }
+
   const teks = <span className="line-clamp-3 wrap-break-word text-[0.8125rem] font-semibold leading-tight sm:text-sm text-slate-900">{nama}</span>;
   return (
     <div className="group relative flex h-full flex-col rounded-xl bg-korpri-50 p-2 transition-colors hover:bg-korpri-100 has-[[data-buka]:focus-visible]:ring-4 has-[[data-buka]:focus-visible]:ring-korpri-200">
@@ -169,12 +215,7 @@ function KartuBerkas({ r, bab, onRincian }) {
       {/* Klik menembus gambarnya, ke tombol nama yang dibentangkan di baliknya */}
       <span className="pointer-events-none relative mt-1 block aspect-video overflow-hidden rounded-lg bg-white">
         <Gambar info={r.info} lebar={480} className="object-top" ganti={ikon('h-12 w-12')} />
-        {posisi?.h > 1 && (
-          <span className="absolute bottom-1.5 right-1.5 rounded-md bg-black/80 px-1.5 py-0.5 text-xs font-semibold leading-tight tabular-nums text-white">
-            <span aria-hidden="true">{posisi.h} / {posisi.n}</span>
-            <span className="sr-only">Terakhir di halaman {posisi.h} dari {posisi.n}</span>
-          </span>
-        )}
+        {halaman}
       </span>
       <div className="mt-1.5 flex min-h-10 items-center gap-1 pl-1">
         <p className={`line-clamp-2 min-w-0 flex-1 wrap-break-word text-xs leading-tight tabular-nums ${tahap === 'gagal' ? 'text-red-800' : 'text-slate-600'}`}>{kabar || kaki}</p>
@@ -194,7 +235,7 @@ function KartuBerkas({ r, bab, onRincian }) {
  * @param {object} p.r tautan referensi + `info` (lib/tautan.js)
  * @param {string} [p.bab] judul bab, ditulis di keterangan kartu
  * @param {(r: object) => void} [p.onRincian] tombol ⋮ (halaman Referensi)
- * @param {boolean} [p.ringkas] video satu baris (subbab dengan beberapa video)
+ * @param {boolean} [p.ringkas] satu baris, video maupun berkas (subbab dengan beberapa video)
  */
 export function KartuReferensi(p) {
   return p.r.info.kunci ? <KartuVideo {...p} /> : <KartuBerkas {...p} />;
