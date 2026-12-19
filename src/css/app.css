@@ -1331,6 +1331,10 @@ body:has(.sedang-ujian) .saran-pasang {
   --mat-teks: var(--color-korpri-800);
   --mat-latar: color-mix(in srgb, var(--color-korpri-100) 75%, transparent);
   --mat-ukuran: 1.1em;
+  /* Ruang di dalam kotak rumus (diminta pengguna 2026-12-20: "sedikit padding dan rounded") */
+  --mat-ruang-y: 0.3em;
+  --mat-ruang-x: 0.5em;
+  --mat-sudut: 0.55em;
   --mat-ukuran-tampil: 1.45em;
 }
 
@@ -1340,8 +1344,10 @@ body:has(.sedang-ujian) .saran-pasang {
 .mat {
   display: inline-block;
   max-width: 100%;
-  padding: 0.12em 0.26em;
-  border-radius: 0.35em;
+  padding: var(--mat-ruang-y) var(--mat-ruang-x);
+  /* Jarak tipis atas-bawah: kotak di baris yang berbeda tidak saling menempel */
+  margin-block: 0.12em;
+  border-radius: var(--mat-sudut);
   background-color: var(--mat-latar);
   color: var(--mat-teks);
   line-height: 1.25;
