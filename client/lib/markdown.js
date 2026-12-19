@@ -1,13 +1,12 @@
 // Isi satu subbab sebagai teks Markdown, untuk tombol "Salin materi" (komponen/SalinMateri.jsx):
 // disalin atau diunduh sebagai file .md, lalu ditempel ke model AI untuk ditanyakan. Isinya sama
 // dengan halaman: materi, referensi, lalu latihan soal beserta kunci dan pembahasannya.
-// Teks materi sudah memakai **tebal** dan *miring* gaya Markdown, jadi dipakai apa adanya. Gambar
-// tidak bisa ikut (hanya bisa dibuka setelah masuk), jadi ditulis sebagai keterangan [Gambar: …].
+// Teks materi sudah memakai **tebal**, *miring*, dan rumus LaTeX $…$ gaya Markdown, jadi dipakai apa
+// adanya: model AI membaca LaTeX dengan baik. Blok rumus menjadi $$…$$. Gambar tidak bisa ikut (hanya
+// bisa dibuka setelah masuk), jadi ditulis sebagai keterangan [Gambar: …].
 import { teksSumber, aspekSoal } from '../../shared/latihan.js';
-import { pecahanDatar } from '../../shared/pecahan.js';
 
-// Pecahan bersusun {{atas|bawah}} ditulis datar: (atas)/(bawah)
-const teks = (s) => pecahanDatar(s).trim();
+const teks = (s) => String(s ?? '').trim();
 
 /** Baris kedua dan seterusnya diberi jarak sepanjang `awal`, supaya tetap di dalam butir daftar. */
 function butirDaftar(isi, awal) {
@@ -50,12 +49,14 @@ function blok(b, geser) {
     case 'heading':
       return `${'#'.repeat(Math.min(6, (Number(b.level) || 2) + geser))} ${teks(b.text)}`;
     case 'paragraph':
-    case 'rumus':
       return teks(b.text);
+    case 'rumus':
+      return `$$${teks(b.text)}$$`;
     case 'quote':
       return kutip(`“${teks(b.text)}”`);
     case 'list':
-      return (b.items || []).map((x, i) => butirDaftar(isiButir(x), b.ordered ? `${i + 1}. ` : '- ')).join('\n');
+    case 'langkah':
+      return (b.items || []).map((x, i) => butirDaftar(isiButir(x), b.ordered || b.type === 'langkah' ? `${i + 1}. ` : '- ')).join('\n');
     case 'table':
       return tabel(b);
     case 'image':

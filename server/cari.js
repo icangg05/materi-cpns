@@ -9,11 +9,11 @@ import * as data from './data.js';
 import { PROD } from './config.js';
 import { siapkanJudul } from '../shared/judul.js';
 import { strukturKisi } from '../shared/materi.js';
-import { pecahanDatar } from '../shared/pecahan.js';
+import { teksDatar, texDatar } from '../shared/matematika.js';
 
-/** Teks materi tanpa penanda **tebal** / *miring* / pecahan {{a|b}} dan tanpa baris baru. */
+/** Teks materi tanpa penanda **tebal** / *miring*, rumus $…$ ditulis datar, tanpa baris baru. */
 const polos = (s) =>
-  pecahanDatar(s)
+  teksDatar(s)
     .replace(/\*\*(.+?)\*\*/g, '$1')
     .replace(/\*([^*\s][^*]*?)\*/g, '$1')
     .replace(/\s+/g, ' ')
@@ -37,11 +37,15 @@ function bagianSubbab(s) {
           bagian.push({ id: peta.get(b) || '', h: polos(b.text), t: [] });
           break;
         case 'paragraph':
-        case 'rumus':
         case 'quote':
           tulis(polos(b.text));
           break;
+        case 'rumus':
+          // Isi blok rumus LaTeX utuh (tanpa $)
+          tulis(texDatar(b.text));
+          break;
         case 'list':
+        case 'langkah':
           for (const x of b.items || []) tulis(butir(x));
           break;
         case 'table':

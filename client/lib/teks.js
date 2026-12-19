@@ -1,5 +1,5 @@
 // Format teks materi dan id judul bagian.
-import { POLA_PECAHAN } from '../../shared/pecahan.js';
+import { POLA_RUMUS, texDatar } from '../../shared/matematika.js';
 
 const ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
@@ -8,29 +8,31 @@ export function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, (c) => ESC_MAP[c]);
 }
 
-// Rumus yang disambung spasi tak-putus (NBSP) dan memuat pecahan dijaga tetap satu baris: Chrome tetap
-// memutus baris di sebelah pecahan (inline-flex) walau diapit NBSP. Penanda **/* di tepi rumus dibiarkan
-// di luar pembungkus agar tag <strong>/<em> tetap bersarang rapi; rumus yang memuat * di tengah dilewati.
-const RUNTUN = /(?:\{\{[^{}]*\}\}|[^ \n\t])+/g;
-function jagaRumus(s) {
-  return s.replace(RUNTUN, (run) => {
-    if (!run.includes('{{')) return run;
-    const [, awal = '', inti, akhir = ''] = run.match(/^(\*+)?(.*?)(\*+[^*]*)?$/s);
-    if (inti.includes('*')) return run;
-    return `${awal}<span class="whitespace-nowrap">${inti}</span>${akhir}`;
-  });
+/**
+ * Penanda rumus yang digambar KaTeX (lib/matematika.js). Isinya teks datar ("(8 × 4)/2") yang tampil
+ * bila KaTeX belum atau gagal dimuat. `tampil`: rumus sendiri di tengah (blok rumus), bukan di kalimat.
+ */
+export function penandaRumus(tex, tampil = false) {
+  return `<span class="${tampil ? 'mat-tampil' : 'mat'}" data-tex="${esc(tex)}"${tampil ? ' data-tampil=""' : ''}>${esc(texDatar(tex))}</span>`;
 }
 
+// Rumus disisihkan dulu (diganti penanda NUL+nomor) supaya **tebal**/*miring* tidak menyentuh isinya.
+// Tanda baca sesudah rumus disambung "word joiner" (U+2060): tanpa itu browser boleh memindahkan titik
+// atau koma ke awal baris berikutnya, karena rumus KaTeX berupa kotak inline-block.
+const SISIP = /\u0000(\d+)\u0000([.,;:!?)\]”’"])?/g;
+
 /**
- * Escape HTML lalu terapkan format inline: {{atas|bawah}} (pecahan bersusun, shared/pecahan.js),
- * **tebal**, *miring*, baris baru. Pembaca layar mendengar "atas dibagi bawah".
+ * Escape HTML lalu terapkan format inline: rumus $…$ (LaTeX, shared/matematika.js), **tebal**,
+ * *miring*, baris baru.
  */
 export function fmt(s) {
-  return jagaRumus(esc(s))
-    .replace(POLA_PECAHAN, '<span class="pecahan"><span class="pecahan-atas">$1</span><span class="sr-only"> dibagi </span><span class="pecahan-bawah">$2</span></span>')
+  const rumus = [];
+  const tanpaRumus = String(s ?? '').replace(POLA_RUMUS, (_, tex) => `\u0000${rumus.push(tex) - 1}\u0000`);
+  return esc(tanpaRumus)
     .replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-slate-900">$1</strong>')
     .replace(/\*([^*\s][^*]*?)\*/g, '<em>$1</em>')
-    .replace(/\n/g, '<br>');
+    .replace(/\n/g, '<br>')
+    .replace(SISIP, (_, i, baca = '') => penandaRumus(rumus[i]) + (baca && `\u2060${baca}`));
 }
 
 /**

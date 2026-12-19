@@ -64,6 +64,16 @@ app.use(express.static(path.join(ROOT, 'public'), {
   },
 }));
 
+// Font KaTeX (penggambar rumus): CSS KaTeX ikut dibundel ke /assets/css/app.css dan merujuk fontnya
+// relatif, url(fonts/…), jadi disajikan dari paket katex di alamat itu. Namanya tetap per versi paket.
+app.use('/assets/css/fonts', express.static(path.join(ROOT, 'node_modules', 'katex', 'dist', 'fonts'), {
+  index: false,
+  redirect: false,
+  setHeaders(res) {
+    if (PROD) res.set('Cache-Control', 'public, max-age=31536000, immutable');
+  },
+}));
+
 // ---------- Alamat lama (situs statis) ----------
 app.get('/index.html', (req, res) => res.redirect(301, '/'));
 app.get('/subtes.html', (req, res) => {

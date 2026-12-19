@@ -5,6 +5,8 @@ import { keMasuk } from './lib/sesi.js';
 import { pasangRiwayat } from './lib/penyimpanan.js';
 import { pasangDibaca } from './lib/dibaca.js';
 import { siapkanIndeks } from './lib/cari.js';
+import { muatMatematika } from './lib/matematika.js';
+import { adaRumus } from '../shared/matematika.js';
 
 /** Galat pengambilan data: `offline` (jaringan putus), `status` (kode HTTP), `detail` (pesan teknis). */
 function galat(pesan, info = {}) {
@@ -74,9 +76,15 @@ export const useAwal = () => useRouteLoaderData('akar');
 
 const kunciSubbab = (id, bab, sub) => `subbab:${id}/${bab}/${sub}`;
 
+/**
+ * Isi yang memuat rumus $…$: KaTeX diunduh bersamaan, supaya rumusnya langsung tergambar saat halaman
+ * tampil. Gagal diunduh (offline) tidak menggagalkan halaman: rumus tampil sebagai teks datar.
+ */
+const denganRumus = (d) => (adaRumus(d) ? muatMatematika().then(() => d, () => d) : d);
+
 function ambilSubbab(id, bab, sub) {
   const enc = encodeURIComponent;
-  return simpanJanji(cache, kunciSubbab(id, bab, sub), () => ambil(`/data/subbab/${enc(id)}/${enc(bab)}/${enc(sub)}`));
+  return simpanJanji(cache, kunciSubbab(id, bab, sub), () => ambil(`/data/subbab/${enc(id)}/${enc(bab)}/${enc(sub)}`).then(denganRumus));
 }
 
 /**
@@ -129,7 +137,7 @@ export async function muatLatihan({ params, request }) {
   const no = /^[1-9]\d*$/.test(params.no) ? Number(params.no) : NaN;
   if (!(awal.latihan?.[id] || []).some((l) => l.no === no)) return { tidakDitemukan: true };
   const enc = encodeURIComponent;
-  return { latihan: await denganSesi(simpanJanji(cache, `latihan:${id}/${no}`, () => ambil(`/data/latihan/${enc(id)}/${no}`)), request) };
+  return { latihan: await denganSesi(simpanJanji(cache, `latihan:${id}/${no}`, () => ambil(`/data/latihan/${enc(id)}/${no}`).then(denganRumus)), request) };
 }
 
 /**

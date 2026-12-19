@@ -1,8 +1,8 @@
-// Blok konten materi: heading, paragraph, rumus, quote, list, table, image, media, callout.
+// Blok konten materi: heading, paragraph, rumus, langkah, quote, list, table, image, media, callout.
 // Format blok: lihat README (bagian Menambah materi). Teks blok boleh memakai **tebal**, *miring*, dan
-// pecahan bersusun {{atas|bawah}}.
+// rumus LaTeX $…$ (digambar KaTeX, lib/matematika.js).
 import { Ikon } from './Ikon.jsx';
-import { html, srcGambar } from '../lib/teks.js';
+import { html, penandaRumus, srcGambar } from '../lib/teks.js';
 
 function Gambar({ img, kecil = false }) {
   if (!img?.src) return null;
@@ -120,8 +120,23 @@ export function Blok({ b, judul }) {
     case 'paragraph':
       return <p className="my-3 max-w-baca leading-relaxed text-slate-700" dangerouslySetInnerHTML={html(b.text)} />;
     case 'rumus':
-      // Rumus utama ditampilkan sendiri di tengah, lebih besar (pecahan {{atas|bawah}} bersusun)
-      return <p className="rumus my-5 max-w-baca overflow-x-auto rounded-xl bg-korpri-50 px-4 py-5 text-center text-xl font-semibold text-korpri-900 sm:text-2xl" dangerouslySetInnerHTML={html(b.text)} />;
+      // Rumus utama (LaTeX tanpa $): sendiri di tengah, lebih besar; terlalu lebar → digulir di dalam kotaknya
+      return <div className="rumus my-5 max-w-baca" dangerouslySetInnerHTML={{ __html: penandaRumus(b.text, true) }} />;
+    case 'langkah':
+      // Langkah hitung pembahasan: nomor bulat bersambung garis, label tahap, lalu hitungannya
+      return (
+        <ol role="list" className="langkah my-4 max-w-baca">
+          {(b.items || []).map((x, i) => (
+            <li key={i} className="langkah-butir">
+              <span className="langkah-nomor" aria-hidden="true">{i + 1}</span>
+              <div className="min-w-0 flex-1">
+                {x.label && <p className="langkah-label" dangerouslySetInnerHTML={html(x.label)} />}
+                <div className="langkah-isi" dangerouslySetInnerHTML={html(typeof x === 'string' ? x : x.text)} />
+              </div>
+            </li>
+          ))}
+        </ol>
+      );
     case 'quote':
       return <blockquote className="my-5 rounded-xl border border-emas-300 bg-emas-100 px-5 py-3 text-lg font-semibold italic text-korpri-900" dangerouslySetInnerHTML={{ __html: `“${html(b.text).__html}”` }} />;
     case 'list':

@@ -1,5 +1,8 @@
 /* Sumber CSS situs. Di-build Tailwind v4 menjadi public/assets/css/app.css (npm run build / npm run dev). */
 @import "tailwindcss" source(none);
+/* KaTeX: penggambar rumus (client/lib/matematika.js). Fontnya dirujuk relatif, url(fonts/…), jadi dicari
+   di /assets/css/fonts/; server menyajikan alamat itu langsung dari node_modules/katex (server/app.js). */
+@import "katex/dist/katex.min.css";
 
 /* File yang memuat nama kelas Tailwind: aplikasi React, kode bersama, template server, skrip halaman masuk */
 @source "../../client";
@@ -1317,37 +1320,123 @@ body:has(.sedang-ujian) .saran-pasang {
   text-wrap: wrap;
 }
 
-/* ---------- Pecahan bersusun ({{atas|bawah}} di teks materi, client/lib/teks.js) ----------
-   Pembilang di atas garis, penyebut di bawah, sejajar dengan tanda = di sekitarnya. Isinya tidak
-   dipatahkan ke baris baru agar pecahan tetap utuh di HP. */
-.pecahan {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: stretch;
-  vertical-align: middle;
-  margin: 0.15em 0.15em;
-  font-size: 0.95em;
-  line-height: 1.2;
+/* ---------- Notasi matematika (rumus $…$ dan blok rumus, digambar KaTeX) ----------
+   Tiga bentuk, satu sumber token:
+   - .mat         rumus di dalam kalimat: huruf rumus KaTeX, warna biru korpri tua, latar biru sangat
+                  tipis, sedikit lebih besar dari teks. Pecahan setinggi dua baris (\displaystyle).
+   - .rumus       blok rumus utama: sendiri di tengah, lebih besar, di kotak biru muda.
+   - .langkah     langkah hitung pembahasan: nomor bulat bersambung garis (Blok.jsx).
+   Warna memakai palet korpri, jadi ikut berputar di tema gelap. */
+:root {
+  --mat-teks: var(--color-korpri-800);
+  --mat-latar: color-mix(in srgb, var(--color-korpri-100) 75%, transparent);
+  --mat-ukuran: 1.1em;
+  --mat-ukuran-tampil: 1.45em;
+}
+
+/* inline-block: latarnya menutupi seluruh tinggi pecahan (latar inline biasa hanya setinggi huruf).
+   max-width 100%: rumus yang lebih panjang dari baris tetap patah di tanda = dan operator, di dalam
+   kotaknya sendiri, jadi tidak pernah melebar keluar layar HP. */
+.mat {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.12em 0.26em;
+  border-radius: 0.35em;
+  background-color: var(--mat-latar);
+  color: var(--mat-teks);
+  line-height: 1.25;
+  vertical-align: baseline;
+  text-indent: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.mat .katex {
+  font-size: var(--mat-ukuran);
+}
+
+/* Di dalam teks tebal (mis. kunci jawaban) rumusnya tidak ikut ditebalkan KaTeX: cukup warnanya lebih tua */
+strong .mat {
+  --mat-teks: var(--color-korpri-900);
+}
+
+.rumus {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-xl);
+  background-color: var(--color-korpri-50);
+  color: var(--mat-teks);
   text-align: center;
-  white-space: nowrap;
 }
 
-.pecahan-atas {
-  padding: 0 0.25em 0.1em;
-  border-bottom: 1.5px solid currentColor;
+.mat-tampil {
+  display: block;
 }
 
-.pecahan-bawah {
-  padding: 0.1em 0.25em 0;
+.rumus .katex-display {
+  margin: 0;
 }
 
-/* Di blok rumus pecahannya seukuran teks rumus, garisnya sedikit lebih tebal */
-.rumus .pecahan {
-  font-size: 1em;
+.rumus .katex {
+  font-size: var(--mat-ukuran-tampil);
 }
 
-.rumus .pecahan-atas {
-  border-bottom-width: 2px;
+@media (max-width: 40rem) {
+  :root {
+    --mat-ukuran-tampil: 1.25em;
+  }
+}
+
+/* Langkah hitung: nomor di bulatan, garis tipis menyambung ke langkah berikutnya */
+.langkah-butir {
+  position: relative;
+  display: flex;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+}
+
+.langkah-butir:last-child {
+  padding-bottom: 0;
+}
+
+.langkah-butir:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 1.875rem;
+  bottom: 0.375rem;
+  left: calc(0.875rem - 1px);
+  width: 2px;
+  border-radius: 1px;
+  background-color: var(--color-korpri-100);
+}
+
+.langkah-nomor {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background-color: var(--color-korpri-100);
+  color: var(--color-korpri-800);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.langkah-label {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.75rem;
+  color: var(--color-korpri-800);
+}
+
+.langkah-isi {
+  line-height: 1.75;
+  color: var(--color-slate-800);
 }
 
 /* ---------- Pilihan jawaban ---------- */

@@ -6,6 +6,7 @@ import { createBrowserRouter } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
 import { muatAwal, muatSubbab, muatReferensi, muatLatihan, muatInfoLogin } from './data.js';
 import { mulaiPwa } from './lib/pwa.js';
+import { pantauRumus } from './lib/matematika.js';
 import { Kerangka, Akar, TidakDitemukan, KotakGalat, GalatAkar } from './halaman/Akar.jsx';
 import Beranda from './halaman/Beranda.jsx';
 import SubtesLayout, { Ringkasan, BabAlih } from './halaman/Subtes.jsx';
@@ -27,6 +28,8 @@ for (const k of ['cpns2026.sesi', 'cpns2026.gagal', 'cpns2026.kerangka']) {
 }
 
 mulaiPwa();
+// Rumus $…$ di teks materi digambar KaTeX begitu tampil (lib/matematika.js)
+pantauRumus();
 
 const router = createBrowserRouter([
   {
