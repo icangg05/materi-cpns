@@ -2899,6 +2899,474 @@
       ]
     },
     {
+      "id": "pola-bilangan-tabel",
+      "judul": "Pola Bilangan dalam Tabel",
+      "deskripsi": "Deret angka model baru SKD 2026: menentukan nilai suku ke-n dari tabel berpola aritmetika, geometri, bertingkat, dan selang-seling, dengan trik lompat dari suku terdekat dan soal yang ditandai asli atau model SKD 2026.",
+      "topik": "deret-angka",
+      "subbab": [
+        {
+          "id": "konsep-trik",
+          "judul": "Konsep & Trik Menjawab",
+          "subjudul": "Kenali polanya, lalu lompat dari suku tabel terdekat",
+          "referensi": [
+            { "judul": "Video TIU: Suku ke-n dari Tabel (Al Faiz)", "url": "https://drive.google.com/file/d/1OpPS-PKPFSyxmwLJeg8CoqGRyP4D-WML/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Soal tabel suku ke-n adalah model baru TIU SKD 2026. Tabel memuat urutan suku dan nilainya, lalu ditanya nilai suku lain yang tidak ada di tabel. Polanya paling sering **aritmetika**, jadi trik aritmetika paling penting dikuasai." },
+            { "type": "heading", "level": 2, "text": "Kenali Polanya" },
+            { "type": "paragraph", "text": "Cek dulu apakah urutan sukunya berurutan (1, 2, 3, …). Kalau ya, lihat selisih nilai yang berdekatan." },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Aritmetika", "text": "selisihnya tetap (beda b). 48, 56, 64, 72 → b = 8." },
+                { "label": "Geometri", "text": "hasil baginya tetap (rasio r). 15, 30, 60, 120 → r = 2." },
+                { "label": "Bertingkat", "text": "selisihnya berubah teratur. 12, 24, 38, 54 → selisih 12, 14, 16." },
+                { "label": "Selang-seling", "text": "nilainya naik-turun; suku urutan ganjil dan genap punya pola masing-masing." },
+                { "label": "Fibonacci", "text": "suku = jumlah dua suku sebelumnya. Jarang keluar." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Trik Aritmetika: Lompat dari Suku Terdekat" },
+            { "type": "paragraph", "text": "Tidak perlu mulai dari suku pertama. Ambil satu suku yang ada di tabel, lalu tambahkan beda sebanyak selisih urutannya." },
+            { "type": "rumus", "text": "Uₘ = Uₖ + (m − k) × b" },
+            { "type": "paragraph", "text": "Contoh: suku ke-1 sampai ke-4 bernilai 48, 56, 64, 72 (b = 8). U₁₅ = U₄ + 11b = 72 + 88 = 160. Suku sebelum tabel dihitung mundur: U₂ = U₅ − 3b." },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Sama dengan rumus sekolah",
+              "content": [
+                { "type": "paragraph", "text": "Rumus Uₙ = a + (n − 1)b memberi hasil yang sama, tetapi butuh suku pertama (a) yang sering tidak ada di tabel. Lompat dari suku terdekat juga membuat angkanya lebih kecil." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Urutan Meloncat" },
+            { "type": "paragraph", "text": "Kalau urutan di tabel meloncat (1, 7, 30, …), beda tidak langsung terlihat. Bagi selisih nilai dengan selisih urutan:" },
+            { "type": "rumus", "text": "b = {{selisih nilai|selisih urutan}}" },
+            { "type": "paragraph", "text": "Uji pada dua pasang suku. Hasilnya sama berarti pasti aritmetika: {{15 − 3|7 − 1}} = 2 dan {{61 − 15|30 − 7}} = 2." },
+            { "type": "heading", "level": 2, "text": "Geometri" },
+            { "type": "paragraph", "text": "Sama seperti aritmetika, tetapi dikali. Pangkat r sama dengan selisih urutan." },
+            { "type": "rumus", "text": "U₇ = U₄ × r³" },
+            { "type": "paragraph", "text": "Rasio pecahan berarti dibagi: 120 × ({{1|2}})³ = {{120|8}} = 15." },
+            { "type": "heading", "level": 2, "text": "Bertingkat dan Selang-seling" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Bertingkat", "text": "tulis selisihnya, lanjutkan pola selisih sampai suku yang ditanya, lalu jumlahkan ke suku terakhir. Pasangkan agar cepat: 18 + 22 = 40, 20 + 24 = 44." },
+                { "label": "Selang-seling", "text": "pisahkan suku urutan ganjil dan genap, lalu cari pola masing-masing." }
+              ]
+            }
+          ],
+          "soal": []
+        },
+        {
+          "id": "aritmetika-berurutan",
+          "judul": "Aritmetika: Urutan Berurutan",
+          "subjudul": "Beda tetap, lompat dari suku tabel terdekat",
+          "referensi": [
+            { "judul": "Video TIU: Suku ke-n dari Tabel (Al Faiz)", "url": "https://drive.google.com/file/d/1OpPS-PKPFSyxmwLJeg8CoqGRyP4D-WML/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Selisih nilai yang berdekatan sama, jadi beda langsung terbaca. Pilih suku tabel yang paling dekat dengan suku yang ditanya. Beda boleh negatif kalau nilainya turun." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-pt-01",
+              "sumber": { "jenis": "model", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Perhatikan tabel berikut." },
+                {
+                  "type": "table",
+                  "columns": ["Suku ke-", "Nilai"],
+                  "rows": [
+                    ["1", "48"],
+                    ["2", "56"],
+                    ["3", "64"],
+                    ["4", "72"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Jika pola tersebut berlanjut, nilai suku ke-15 adalah …" }
+              ],
+              "opsi": {
+                "A": "144",
+                "B": "152",
+                "C": "160",
+                "D": "168",
+                "E": "176"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** jangan mulai dari suku pertama. Lompat dari suku tabel terdekat, yaitu U₄." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Beda", "text": "56 − 48 = 64 − 56 = 8, jadi b = 8" },
+                    { "label": "Lompat", "text": "15 − 4 = 11, jadi U₁₅ = U₄ + 11b" },
+                    { "label": "Hitung", "text": "72 + 11 × 8 = 72 + 88 = **160**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Cara sekolah memberi hasil sama: U₁₅ = 48 + 14 × 8 = 48 + 112 = 160. Hitung 14 × 8 tanpa susun: 4 × 8 = 32 (tulis 2, simpan 3), 1 × 8 + 3 = 11, hasilnya 112." },
+                { "type": "paragraph", "text": "Soal nomor 1 di video, dibahas mulai menit 08.19." }
+              ]
+            },
+            {
+              "id": "tiu-pt-03",
+              "sumber": { "jenis": "asli", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Perhatikan tabel berikut." },
+                {
+                  "type": "table",
+                  "columns": ["Urutan ke-", "Nilai"],
+                  "rows": [
+                    ["9", "74"],
+                    ["10", "66"],
+                    ["11", "58"],
+                    ["12", "50"],
+                    ["…", "…"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Jika pola tersebut berlanjut, nilai suku ke-25 adalah …" }
+              ],
+              "opsi": {
+                "A": "−138",
+                "B": "−54",
+                "C": "54",
+                "D": "138",
+                "E": "330"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** nilainya turun, jadi bedanya negatif. Lompat dari U₁₂." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Beda", "text": "66 − 74 = −8, jadi b = −8" },
+                    { "label": "Lompat", "text": "25 − 12 = 13, jadi U₂₅ = U₁₂ + 13b" },
+                    { "label": "Hitung", "text": "50 + 13 × (−8) = 50 − 104 = **−54**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 3 di video, dibahas mulai menit 18.47." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "aritmetika-meloncat",
+          "judul": "Aritmetika: Urutan Meloncat",
+          "subjudul": "Beda = selisih nilai dibagi selisih urutan",
+          "referensi": [
+            { "judul": "Video TIU: Suku ke-n dari Tabel (Al Faiz)", "url": "https://drive.google.com/file/d/1OpPS-PKPFSyxmwLJeg8CoqGRyP4D-WML/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Urutan suku di tabel tidak berurutan, jadi beda tidak langsung terlihat. Bagi selisih nilai dengan selisih urutan, uji pada dua pasang suku, lalu lompat dari suku terdekat." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-pt-04",
+              "sumber": { "jenis": "asli", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Perhatikan tabel berikut." },
+                {
+                  "type": "table",
+                  "columns": ["Urutan ke-", "Nilai"],
+                  "rows": [
+                    ["1", "3"],
+                    ["7", "15"],
+                    ["30", "61"],
+                    ["15", "?"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Jika pola tersebut berlanjut, nilai suku ke-15 adalah …" }
+              ],
+              "opsi": {
+                "A": "23",
+                "B": "29",
+                "C": "30",
+                "D": "31",
+                "E": "46"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** beda = selisih nilai dibagi selisih urutan. Urutan di tabel tidak terurut, jadi pasangkan suku yang urutannya berdekatan." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Beda", "text": "{{15 − 3|7 − 1}} = {{12|6}} = 2" },
+                    { "label": "Uji", "text": "{{61 − 15|30 − 7}} = {{46|23}} = 2, sama, jadi pasti aritmetika" },
+                    { "label": "Lompat", "text": "U₁₅ = U₇ + 8b = 15 + 16 = **31**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Cara manual (U₇ = a + 6b, lalu uji U₃₀ = a + 29b) juga benar, tetapi jauh lebih lama." },
+                { "type": "paragraph", "text": "Soal nomor 4 di video, dibahas mulai menit 22.22." }
+              ]
+            },
+            {
+              "id": "tiu-pt-06",
+              "sumber": { "jenis": "asli", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Perhatikan tabel berikut." },
+                {
+                  "type": "table",
+                  "columns": ["Suku ke-", "Nilai"],
+                  "rows": [
+                    ["2", "10"],
+                    ["5", "19"],
+                    ["9", "31"],
+                    ["14", "46"],
+                    ["20", "64"],
+                    ["27", "85"],
+                    ["35", "109"],
+                    ["44", "?"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Jika pola tersebut berlanjut, nilai suku ke-44 adalah …" }
+              ],
+              "opsi": {
+                "A": "132",
+                "B": "134",
+                "C": "136",
+                "D": "138",
+                "E": "140"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** cukup uji dua pasang suku, lalu lompat dari suku terdekat, yaitu U₃₅." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Beda", "text": "{{19 − 10|5 − 2}} = {{9|3}} = 3" },
+                    { "label": "Uji", "text": "{{46 − 31|14 − 9}} = {{15|5}} = 3, sama" },
+                    { "label": "Lompat", "text": "U₄₄ = U₃₅ + 9b = 109 + 27 = **136**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 6 di video, dibahas mulai menit 34.44." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "geometri",
+          "judul": "Geometri: Dikali Tetap",
+          "subjudul": "Rasio dipangkatkan selisih urutan",
+          "referensi": [
+            { "judul": "Video TIU: Suku ke-n dari Tabel (Al Faiz)", "url": "https://drive.google.com/file/d/1OpPS-PKPFSyxmwLJeg8CoqGRyP4D-WML/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Nilai berikutnya didapat dengan mengali bilangan yang sama (rasio r). Lompat dari suku terdekat: pangkat r sama dengan selisih urutan. Rasio kurang dari 1, misalnya {{1|2}}, berarti nilainya dibagi." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-pt-07",
+              "sumber": { "jenis": "model", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Perhatikan tabel berikut." },
+                {
+                  "type": "table",
+                  "columns": ["Suku ke-", "Nilai"],
+                  "rows": [
+                    ["1", "15"],
+                    ["2", "30"],
+                    ["3", "60"],
+                    ["4", "120"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Jika pola tersebut berlanjut, nilai suku ke-7 adalah …" }
+              ],
+              "opsi": {
+                "A": "240",
+                "B": "360",
+                "C": "480",
+                "D": "720",
+                "E": "960"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** lompat dari U₄; pangkat rasio = 7 − 4 = 3." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Rasio", "text": "{{30|15}} = {{60|30}} = 2, jadi r = 2" },
+                    { "label": "Lompat", "text": "U₇ = U₄ × r³ = 120 × 2³ = 120 × 8 = **960**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Dari suku pertama, rumus sekolah butuh 2 pangkat 6: 15 × 64 = 960. Hasilnya sama, tetapi hitungannya lebih berat." },
+                { "type": "paragraph", "text": "Soal nomor 7 di video, dibahas mulai menit 38.32." }
+              ]
+            },
+            {
+              "id": "tiu-pt-08",
+              "sumber": { "jenis": "model", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Perhatikan tabel berikut." },
+                {
+                  "type": "table",
+                  "columns": ["Suku ke-", "Nilai"],
+                  "rows": [
+                    ["1", "960"],
+                    ["2", "480"],
+                    ["3", "240"],
+                    ["4", "120"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Jika pola tersebut berlanjut, nilai suku ke-7 adalah …" }
+              ],
+              "opsi": {
+                "A": "15",
+                "B": "20",
+                "C": "30",
+                "D": "45",
+                "E": "60"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** nilainya turun setengah, jadi r = {{1|2}}. Kali {{1|2}} sama dengan bagi 2." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Rasio", "text": "{{480|960}} = {{1|2}}" },
+                    { "label": "Lompat", "text": "U₇ = U₄ × ({{1|2}})³ = {{120|8}} = **15**" },
+                    { "label": "Cek", "text": "120 → 60 → 30 → 15" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 8 di video, dibahas mulai menit 45.20." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bertingkat-selang-seling",
+          "judul": "Bertingkat & Selang-seling",
+          "subjudul": "Selisih yang berpola, atau dua pola yang bergantian",
+          "referensi": [
+            { "judul": "Video TIU: Suku ke-n dari Tabel (Al Faiz)", "url": "https://drive.google.com/file/d/1OpPS-PKPFSyxmwLJeg8CoqGRyP4D-WML/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Kalau selisihnya tidak tetap, cek apakah selisih itu sendiri berpola (bertingkat). Kalau nilainya naik-turun, pisahkan suku urutan ganjil dan genap (selang-seling)." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-pt-10",
+              "sumber": { "jenis": "asli", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Diberikan suatu barisan bilangan dengan pola yang tetap dan berlanjut. Beberapa suku pada barisan tersebut diketahui sebagai berikut." },
+                {
+                  "type": "table",
+                  "columns": ["Suku ke-", "Nilai"],
+                  "rows": [
+                    ["4", "12"],
+                    ["5", "24"],
+                    ["6", "38"],
+                    ["7", "54"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Jika pola tersebut berlanjut, nilai suku ke-11 adalah …" }
+              ],
+              "opsi": {
+                "A": "118",
+                "B": "126",
+                "C": "138",
+                "D": "142",
+                "E": "152"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** selisihnya naik 2 terus (bertingkat). Lanjutkan selisihnya sampai suku ke-11, lalu jumlahkan sekaligus." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Selisih", "text": "12, 14, 16, lalu 18, 20, 22, 24 untuk suku ke-8 sampai ke-11" },
+                    { "label": "Jumlahkan", "text": "pasangkan: 18 + 22 = 40, 20 + 24 = 44, total 84" },
+                    { "label": "Hasil", "text": "U₁₁ = 54 + 84 = **138**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 10 di video, dibahas mulai menit 52.09." }
+              ]
+            },
+            {
+              "id": "tiu-pt-11",
+              "sumber": { "jenis": "model", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Perhatikan tabel berikut." },
+                {
+                  "type": "table",
+                  "columns": ["Suku ke-", "Nilai"],
+                  "rows": [
+                    ["1", "42"],
+                    ["2", "48"],
+                    ["3", "57"],
+                    ["4", "?"],
+                    ["5", "84"],
+                    ["6", "102"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Jika pola tersebut berlanjut, nilai suku ke-4 adalah …" }
+              ],
+              "opsi": {
+                "A": "63",
+                "B": "69",
+                "C": "72",
+                "D": "75",
+                "E": "78"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** selisihnya bertingkat. Suku setelah tanda tanya dipakai untuk mengecek." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Selisih", "text": "48 − 42 = 6, 57 − 48 = 9: naik 3, jadi berikutnya 12, 15, 18" },
+                    { "label": "Hitung", "text": "U₄ = 57 + 12 = **69**" },
+                    { "label": "Cek", "text": "69 + 15 = 84 dan 84 + 18 = 102, cocok" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 11 di video, diberikan sebagai PR (tidak dibahas) pada menit 57.52." }
+              ]
+            },
+            {
+              "id": "tiu-pt-12",
+              "sumber": { "jenis": "model", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Perhatikan tabel berikut." },
+                {
+                  "type": "table",
+                  "columns": ["Suku ke-", "Nilai"],
+                  "rows": [
+                    ["1", "105"],
+                    ["2", "48"],
+                    ["3", "100"],
+                    ["4", "52"],
+                    ["5", "95"],
+                    ["6", "60"],
+                    ["7", "90"],
+                    ["8", "72"],
+                    ["9", "85"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Jika pola tersebut berlanjut, nilai suku ke-10 adalah …" }
+              ],
+              "opsi": {
+                "A": "76",
+                "B": "80",
+                "C": "84",
+                "D": "86",
+                "E": "88"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** nilainya naik-turun, jadi pisahkan suku urutan ganjil dan genap. Suku ke-10 ikut kelompok genap." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Ganjil", "text": "105, 100, 95, 90, 85: turun 5 (tidak dipakai)" },
+                    { "label": "Genap", "text": "48, 52, 60, 72: selisih 4, 8, 12, berikutnya 16" },
+                    { "label": "Hasil", "text": "U₁₀ = 72 + 16 = **88**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 12 di video, diberikan sebagai PR (tidak dibahas) pada menit 58.34." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "perbandingan-kuantitatif",
       "judul": "Perbandingan Kuantitatif",
       "deskripsi": "Membandingkan dua kuantitas tanpa menghitung nilai persisnya: sederhanakan ke bentuk A : B, coret, lalu uji opsi. Mencakup persen dan pecahan, operasi hitung campuran, aljabar dan bentuk kuadrat, serta kesetaraan perkalian dan pembagian (operasi setara SKD 2026), dengan latihan dari video kelas dan lembar Amazing TIU yang ditandai soal asli SKD atau model soal.",
