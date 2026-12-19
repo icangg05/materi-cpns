@@ -302,6 +302,7 @@
      [hidden] { display: none !important } bawaan Tailwind v4 (layer yang sama, spesifisitas lebih tinggi). */
   @media print {
     .pembahasan[hidden],
+    .paket-soal[hidden],
     .paket-kartu > .soal[hidden] {
       display: block !important;
     }
@@ -1459,6 +1460,7 @@ body:has(.sedang-ujian) .saran-pasang {
 .nomor-soal[data-status="dicek"],
 .nomor-soal[data-status="lewat"],
 .nomor-contoh[data-status="intip"],
+.nomor-contoh[data-status="dicek"],
 .nomor-contoh[data-status="lewat"] {
   border-color: #cbd5e1;
   background-color: #f1f5f9; /* slate-100 */
