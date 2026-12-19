@@ -1182,12 +1182,19 @@ dialog.isi-halaman::backdrop {
 @media (prefers-reduced-motion: no-preference) {
   :is(details.kisi-poin, details.ringkasan-poin, details.toc-poin, details.toc-bab) {
     interpolate-size: allow-keywords;
+    --durasi-buka-tutup: 0.24s;
+  }
+
+  /* Daftar Materi lebih cepat: tutup lalu buka berurutan, jadi totalnya dua kali durasi ini
+     (dipercepat atas permintaan pengguna 2026-12-20) */
+  :is(details.toc-poin, details.toc-bab) {
+    --durasi-buka-tutup: 0.15s;
   }
 
   :is(details.kisi-poin, details.ringkasan-poin, details.toc-poin, details.toc-bab)::details-content {
     block-size: 0;
     overflow-y: clip;
-    transition: block-size 0.24s cubic-bezier(0.16, 1, 0.3, 1), content-visibility 0.24s allow-discrete;
+    transition: block-size var(--durasi-buka-tutup) cubic-bezier(0.16, 1, 0.3, 1), content-visibility var(--durasi-buka-tutup) allow-discrete;
   }
 
   :is(details.kisi-poin, details.ringkasan-poin, details.toc-poin, details.toc-bab)[open]::details-content {
