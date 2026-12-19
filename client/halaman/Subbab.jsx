@@ -181,7 +181,7 @@ function IsiSubbab({ s }) {
         </section>
       )}
 
-      {nSoal > 0 && <Latihan daftar={s.soal} lanjut={lanjut} judul={judul.peta} />}
+      {nSoal > 0 && <Latihan daftar={s.soal} lanjut={lanjut} judul={judul.peta} subtes={subtes} />}
       {/* Subbab tanpa rangkuman (hanya latihan soal): penandanya di akhir latihan */}
       {!s.konten?.length && nSoal > 0 && <PenandaBaca subtes={subtes.id} bab={b.id} sub={s.id} />}
 

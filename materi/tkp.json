@@ -408,6 +408,7 @@
           "soal": [
             {
               "id": "tkp-pp-05",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda petugas loket. Seorang kenalan meminta didahulukan karena ingin segera pulang, sementara warga lain masih mengantre. Sikap Anda adalah ….",
               "opsi": {
                 "A": "Menyarankannya datang kembali saat loket sedang sepi.",
@@ -461,6 +462,7 @@
             },
             {
               "id": "tkp-pp-07",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda petugas pelayanan kecamatan. Rekan menutup pengambilan nomor antrean lebih awal tanpa alasan yang jelas, padahal waktu pendaftaran masih berlangsung dan warga baru datang. Sikap Anda adalah ….",
               "opsi": {
                 "A": "Meminta warga datang lebih pagi pada hari berikutnya.",
@@ -514,6 +516,7 @@
             },
             {
               "id": "tkp-pp-10",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda petugas pendaftaran puskesmas. Seorang warga meminta Anda memberitahukan hasil pemeriksaan tetangganya dengan alasan ingin membantu mengurusnya. Sikap Anda adalah ….",
               "opsi": {
                 "A": "Memperlihatkan hasil pemeriksaan karena niat warga baik.",
@@ -567,6 +570,7 @@
             },
             {
               "id": "tkp-pp-13",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda petugas pelayanan perizinan. Setelah izinnya selesai, seorang warga kembali dan memberikan bingkisan sebagai ucapan terima kasih atas pelayanan Anda. Sikap Anda adalah ….",
               "opsi": {
                 "A": "Menerima bingkisan karena layanan sudah selesai diberikan.",
@@ -620,6 +624,7 @@
             },
             {
               "id": "tkp-pp-20",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda menemukan adanya ketidaksesuaian kecil dalam laporan pelayanan bulanan. Kesalahan tersebut tidak berdampak besar tetapi dapat memengaruhi akurasi data. Apa langkah Anda?",
               "opsi": {
                 "A": "Saya melaporkan kepada atasan untuk meminta arahan terkait perbaikan.",
@@ -673,6 +678,7 @@
             },
             {
               "id": "tkp-pp-22",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda petugas loket kantor pertanahan. Rekan senior Anda sering mendahulukan kenalannya tanpa mengikuti sistem antrean, dan kebiasaan itu tetap berlanjut meskipun sudah Anda ingatkan. Sikap Anda adalah ….",
               "opsi": {
                 "A": "Membiarkannya karena rekan tersebut lebih senior.",
@@ -763,6 +769,7 @@
           "soal": [
             {
               "id": "tkp-pp-01",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda petugas tata usaha sekolah. Orang tua murid menunjukkan dua pengumuman dengan jadwal pengambilan rapor berbeda. Sikap Anda adalah ….",
               "opsi": {
                 "A": "Mengikuti jadwal pada pengumuman yang paling baru.",
@@ -816,6 +823,7 @@
             },
             {
               "id": "tkp-pp-04",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda petugas gedung olahraga milik pemerintah. Pengguna mengeluhkan lampu lapangan yang redup, padahal waktu sewanya sudah berjalan. Tindakan Anda adalah ….",
               "opsi": {
                 "A": "Mencatat keluhan untuk disampaikan saat evaluasi fasilitas.",
@@ -869,6 +877,7 @@
             },
             {
               "id": "tkp-pp-08",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda petugas informasi terminal. Penumpang menanyakan biaya penitipan barang, tetapi daftar tarif di meja sudah tidak terbaca. Tindakan Anda adalah ….",
               "opsi": {
                 "A": "Menyampaikan perkiraan tarif berdasarkan ukuran barangnya.",
@@ -922,6 +931,7 @@
             },
             {
               "id": "tkp-pp-09",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda petugas administrasi sekolah. Orang tua meminta kepastian keringanan biaya, sedangkan keputusan tersebut menjadi kewenangan kepala sekolah. Sikap Anda adalah ….",
               "opsi": {
                 "A": "Menjelaskan cara mengajukan permohonan kepada kepala sekolah.",
@@ -975,6 +985,7 @@
             },
             {
               "id": "tkp-pp-12",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda petugas Samsat. Seorang warga menemukan namanya salah ketik pada STNK yang baru dicetak, dan kesalahan itu berasal dari input data yang Anda lakukan. Tindakan Anda adalah ….",
               "opsi": {
                 "A": "Menyarankan warga mengajukan perbaikan data di loket lain.",
@@ -1028,6 +1039,7 @@
             },
             {
               "id": "tkp-pp-14",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda admin media sosial dinas kependudukan. Seorang warga berkomentar bahwa pengajuan aktanya belum selesai padahal sudah melewati batas waktu yang dijanjikan. Tindakan Anda adalah ….",
               "opsi": {
                 "A": "Membalas bahwa setiap pengajuan diproses sesuai urutan.",
@@ -1081,6 +1093,7 @@
             },
             {
               "id": "tkp-pp-15",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda petugas dinas sosial. Seorang warga menanyakan bantuan sosialnya yang belum cair, dan data menunjukkan NIK-nya tidak sesuai dengan data kependudukan. Tindakan Anda adalah ….",
               "opsi": {
                 "A": "Menjelaskan penyebabnya serta cara memperbaiki data kependudukannya.",
@@ -1134,6 +1147,7 @@
             },
             {
               "id": "tkp-pp-21",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda perawat di poli umum rumah sakit daerah. Pada jam pelayanan yang sedang padat, seorang pasien memprotes Anda karena pelayanan dianggap lambat, padahal pemeriksaan sudah berjalan sesuai SOP. Sikap Anda adalah ….",
               "opsi": {
                 "A": "Menyampaikan bahwa pemeriksaan sudah berjalan sesuai SOP.",
@@ -1228,6 +1242,7 @@
           "soal": [
             {
               "id": "tkp-pp-02",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda petugas kelurahan. Seorang warga kesulitan membaca formulir dan berulang kali salah mengisinya. Tindakan Anda adalah ….",
               "opsi": {
                 "A": "Memberikan contoh formulir yang sudah terisi.",
@@ -1281,6 +1296,7 @@
             },
             {
               "id": "tkp-pp-03",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda petugas perpustakaan sekolah yang sedang merekap kunjungan untuk laporan akhir bulan. Seorang siswa meminta bantuan menemukan rak buku karena belum memahami petunjuknya. Sikap Anda adalah ….",
               "opsi": {
                 "A": "Berhenti sebentar untuk menunjukkan rak yang dimaksud.",
@@ -1334,6 +1350,7 @@
             },
             {
               "id": "tkp-pp-06",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda petugas layanan desa. Sebagian warga belum mampu memakai layanan daring meskipun sudah tersedia panduannya. Pandangan Anda adalah ….",
               "opsi": {
                 "A": "Memahami bahwa warga memerlukan waktu untuk terbiasa.",
@@ -1387,6 +1404,7 @@
             },
             {
               "id": "tkp-pp-11",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda petugas kecamatan. Seorang lansia hanya memahami bahasa daerah dan bingung dengan penjelasan syarat dari Anda. Sikap Anda adalah ….",
               "opsi": {
                 "A": "Menjelaskan ulang syaratnya dengan kalimat sederhana dan perlahan.",
@@ -1440,6 +1458,7 @@
             },
             {
               "id": "tkp-pp-18",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda petugas BNPB di posko kebakaran hutan yang dilengkapi tim kesehatan. Asap mulai masuk ke permukiman sekitar, dan beberapa lansia serta anak-anak mengalami sesak napas. Tindakan Anda adalah ….",
               "opsi": {
                 "A": "Mendata warga terdampak untuk laporan harian posko.",
@@ -1493,6 +1512,7 @@
             },
             {
               "id": "tkp-pp-30",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda adalah staf pelayanan di kantor dinas. Saat antrean cukup panjang, Anda melihat seorang penyandang disabilitas tampak kesulitan mengakses loket karena tata letak meja kurang ramah bagi pengguna kursi roda. Warga lain tetap menunggu sesuai nomor antrean. Apa sikap Anda?",
               "opsi": {
                 "A": "Saya membantu penyandang disabilitas tersebut secara langsung sambil memastikan antrean tetap berjalan tertib sesuai prosedur.",
@@ -1591,6 +1611,7 @@
           "soal": [
             {
               "id": "tkp-pp-16",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda gubernur yang baru dilantik. Angka putus sekolah di provinsi Anda tinggi, dan sebagian besar terjadi karena keluarga tidak mampu membiayai sekolah anaknya. Langkah Anda adalah ….",
               "opsi": {
                 "A": "Mengampanyekan pentingnya pendidikan kepada para orang tua.",
@@ -1644,6 +1665,7 @@
             },
             {
               "id": "tkp-pp-17",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda kepala bagian pelayanan. Hasil survei kepuasan menunjukkan banyak pegawai belum mampu memberikan pelayanan prima, terutama dalam berkomunikasi dengan warga. Langkah Anda adalah ….",
               "opsi": {
                 "A": "Mengadakan pelatihan pelayanan prima bagi para pegawai.",
@@ -1697,6 +1719,7 @@
             },
             {
               "id": "tkp-pp-19",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda bekerja sebagai teller di bank. Pada jam sibuk, antrean memanjang karena proses verifikasi manual cukup lama. Anda melihat ada sistem digital yang belum dimanfaatkan maksimal. Apa yang Anda lakukan?",
               "opsi": {
                 "A": "Saya akan tetap mengikuti prosedur manual seperti biasa agar tidak terjadi kesalahan administrasi yang fatal.",
@@ -1750,6 +1773,7 @@
             },
             {
               "id": "tkp-pp-23",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda kepala tim pengembangan sistem antrean online di kantor kecamatan. Sistem tersebut sering dikeluhkan masyarakat karena beberapa fiturnya kurang relevan. Agar sistem baru benar-benar bermanfaat bagi masyarakat, langkah Anda adalah ….",
               "opsi": {
                 "A": "Melakukan uji coba sambil mengumpulkan masukan langsung dari warga pengguna layanan.",
@@ -1803,6 +1827,7 @@
             },
             {
               "id": "tkp-pp-24",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda adalah kepala dinas perhubungan yang baru meluncurkan rute angkutan baru. Setelah berjalan dua bulan, Anda ingin memastikan rute tersebut benar-benar menjawab kebutuhan masyarakat. Apa langkah paling tepat?",
               "opsi": {
                 "A": "Mengamati tingkat keterisian kendaraan setiap hari sebagai indikator keberhasilan.",
@@ -1856,6 +1881,7 @@
             },
             {
               "id": "tkp-pp-25",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda koordinator pelayanan di kantor imigrasi. Data menunjukkan waktu rata-rata pelayanan sudah sesuai standar, tetapi kepuasan masyarakat masih rendah. Langkah awal Anda untuk memperbaikinya adalah ….",
               "opsi": {
                 "A": "Saya mengamati langsung proses pelayanan untuk melihat interaksi antara petugas dan masyarakat.",
@@ -1909,6 +1935,7 @@
             },
             {
               "id": "tkp-pp-26",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Sebagai kepala dinas, Anda ingin meningkatkan kepercayaan publik terhadap pengelolaan anggaran layanan. Apa langkah yang paling tepat?",
               "opsi": {
                 "A": "Menyampaikan ringkasan laporan anggaran saat rapat internal kantor.",
@@ -1962,6 +1989,7 @@
             },
             {
               "id": "tkp-pp-27",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda adalah kepala bagian pelayanan yang akan menerapkan kebijakan baru terkait jadwal layanan. Agar masyarakat memahami perubahan tersebut, langkah paling efektif adalah?",
               "opsi": {
                 "A": "Menyampaikan informasi kepada tokoh masyarakat untuk diteruskan kepada warga.",
@@ -2015,6 +2043,7 @@
             },
             {
               "id": "tkp-pp-28",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda petugas kantor layanan kependudukan. Beberapa warga merasa alur pelayanan terlalu panjang dan membingungkan, meskipun prosedur sudah sesuai aturan. Langkah Anda adalah ….",
               "opsi": {
                 "A": "Menjelaskan prosedur secara rinci dan terbuka kepada setiap warga yang bertanya.",
@@ -2068,6 +2097,7 @@
             },
             {
               "id": "tkp-pp-29",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda adalah kepala klinik pemerintah di wilayah padat penduduk. Fasilitas ruang tunggu dan alat pemeriksaan sudah tidak memadai, sementara anggaran operasional terbatas. Anda ingin tetap meningkatkan kualitas layanan tanpa mengabaikan aturan keuangan yang berlaku. Langkah apa yang paling tepat?",
               "opsi": {
                 "A": "Mengurangi pengeluaran di beberapa pos lain agar dapat dialihkan pada fasilitas utama pelayanan.",
@@ -2158,6 +2188,7 @@
           "soal": [
             {
               "id": "tkp-pp-amazing-01",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda petugas loket di kantor imigrasi. Rekan Anda kerap mendahulukan berkas temannya tanpa mengikuti antrean, dan beberapa pemohon mulai menyadarinya. Sikap Anda?",
               "opsi": {
                 "A": "Saya menegur rekan secara pribadi agar kembali menaati aturan antrean.",
@@ -2211,6 +2242,7 @@
             },
             {
               "id": "tkp-pp-amazing-02",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda petugas loket pembayaran di kantor PDAM. Saat jam sibuk, rekan di loket sebelah harus pergi cukup lama karena urusan mendesak sehingga antrean pelanggannya menumpuk dan mulai tidak tertib. Apa sikap Anda?",
               "opsi": {
                 "A": "Saya tetap fokus di loket sendiri sambil berharap rekan segera kembali.",
@@ -2264,6 +2296,7 @@
             },
             {
               "id": "tkp-pp-amazing-03",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda perawat di sebuah klinik. Seorang bapak lansia meminta didahulukan karena tidak nyaman menunggu, sementara Anda sedang menangani pasien kecelakaan yang kondisinya lebih darurat. Bagaimana sikap Anda?",
               "opsi": {
                 "A": "Saya menenangkannya dengan ramah sambil menjelaskan bahwa pasien darurat harus ditangani lebih dulu.",
@@ -2317,6 +2350,7 @@
             },
             {
               "id": "tkp-pp-amazing-04",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda petugas layanan pelanggan di sebuah hotel. Saat Anda menangani keluhan tamu melalui telepon, seorang calon mitra bisnis penting datang dan ingin segera bertemu. Apa sikap Anda?",
               "opsi": {
                 "A": "Saya meminta rekan menyambut calon mitra sementara saya menuntaskan telepon tamu.",
@@ -2370,6 +2404,7 @@
             },
             {
               "id": "tkp-pp-amazing-05",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda petugas layanan di kantor Disdukcapil. Banyak warga menanyakan hal yang sama karena brosur persyaratan sulit dipahami sehingga pelayanan menjadi lambat. Apa langkah Anda?",
               "opsi": {
                 "A": "Saya menjelaskan persyaratan satu per satu setiap kali warga bertanya.",
@@ -2423,6 +2458,7 @@
             },
             {
               "id": "tkp-pp-amazing-06",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda panitia pasar murah di lapangan kecamatan. Saat antrean padat, ambulans datang menjemput warga yang pingsan, tetapi jalurnya terhalang meja pembagian sembako. Tindakan Anda adalah ….",
               "opsi": {
                 "A": "Mengarahkan warga yang mengantre agar menepi dari jalur.",
@@ -2476,6 +2512,7 @@
             },
             {
               "id": "tkp-pp-amazing-07",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda kepala perpustakaan daerah. Sebuah komunitas mengusulkan agar ruang baca dipakai khusus untuk mereka setiap Sabtu, padahal hari itu ramai pengunjung umum. Apa sikap Anda?",
               "opsi": {
                 "A": "Saya mempertimbangkan usulan tersebut karena bermanfaat bagi komunitas itu.",
@@ -2529,6 +2566,7 @@
             },
             {
               "id": "tkp-pp-amazing-08",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda koordinator seleksi calon anggota Paskibraka tingkat kabupaten. Sekelompok orang tua peserta memprotes aturan teknis dan membuat keributan di ruang tunggu sehingga berpotensi mengganggu peserta lain. Apa tindakan Anda?",
               "opsi": {
                 "A": "Meminta petugas keamanan menertibkan situasi agar seleksi tetap berjalan tertib.",
@@ -2582,6 +2620,7 @@
             },
             {
               "id": "tkp-pp-amazing-09",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda ketua posko pengungsian korban tanah longsor. Pengungsi mulai mengeluh karena kiriman logistik dari provinsi belum tiba, sementara stok makanan dan obat kian menipis. Apa langkah Anda?",
               "opsi": {
                 "A": "Saya meminta pengungsi memakai logistik yang ada karena belum pasti kapan kiriman tiba.",
@@ -2635,6 +2674,7 @@
             },
             {
               "id": "tkp-pp-amazing-10",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda petugas loket pajak kendaraan di kantor Samsat. Paman Anda datang dan minta didahulukan karena terburu-buru, padahal antreannya masih panjang. Beberapa warga yang mengenal Anda mulai memperhatikan. Apa sikap Anda?",
               "opsi": {
                 "A": "Saya menawarkan bantuan mengecek kelengkapan berkasnya tanpa mengubah urutan antrean.",
@@ -2688,6 +2728,7 @@
             },
             {
               "id": "tkp-pp-amazing-11",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda adalah ketua tenaga kesehatan di puskesmas dengan jumlah pasien cukup banyak sementara petugas terbatas. Agar pelayanan tetap optimal, apa yang Anda lakukan?",
               "opsi": {
                 "A": "Saya melayani pasien satu per satu sesuai urutan tanpa perubahan sistem.",
@@ -2741,6 +2782,7 @@
             },
             {
               "id": "tkp-pp-amazing-12",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda baru ditunjuk sebagai kepala unit pelayanan terpadu. Anda menemukan banyak formulir yang isinya berulang sehingga memperlambat proses layanan. Langkah paling tepat adalah?",
               "opsi": {
                 "A": "Menghapus beberapa formulir yang dianggap tidak terlalu penting.",
@@ -2794,6 +2836,7 @@
             },
             {
               "id": "tkp-pp-amazing-13",
+              "topik": "pelayanan-publik",
               "pertanyaan": "Anda adalah kepala sekolah negeri yang ingin meningkatkan mutu layanan akademik. Untuk mengetahui kebutuhan siswa dan orang tua secara objektif, tindakan apa yang paling tepat?",
               "opsi": {
                 "A": "Mengkaji hasil ujian siswa sebagai dasar evaluasi.",
@@ -3295,6 +3338,7 @@
           "soal": [
             {
               "id": "tkp-pr-01",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda ASN di sebuah dinas yang memakai presensi dengan kartu pegawai. Pagi ini rekan satu ruangan mengabarkan akan terlambat karena urusan keluarga dan meminta Anda menempelkan kartu presensinya yang tertinggal di meja. Sikap Anda adalah…",
               "opsi": {
                 "A": "Menempelkan kartu presensinya karena ia hanya terlambat sebentar dan sering membantu Anda.",
@@ -3348,6 +3392,7 @@
             },
             {
               "id": "tkp-pr-14",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda ASN yang baru mengikuti sosialisasi larangan gratifikasi. Seminggu kemudian, seorang warga yang urusannya sudah selesai memberi Anda bingkisan sebagai ucapan terima kasih. Sikap Anda adalah…",
               "opsi": {
                 "A": "Menerima bingkisan itu lalu membagikannya kepada rekan satu ruangan.",
@@ -3401,6 +3446,7 @@
             },
             {
               "id": "tkp-pr-16",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda staf puskesmas yang menyusun laporan cakupan imunisasi. Hasilnya belum mencapai target, lalu atasan meminta angkanya dinaikkan agar terlihat baik. Sikap Anda adalah…",
               "opsi": {
                 "A": "Menaikkan angka sedikit sambil tetap menyimpan data aslinya.",
@@ -3454,6 +3500,7 @@
             },
             {
               "id": "tkp-pr-21",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda staf keuangan yang mengetahui rincian anggaran proyek yang belum diumumkan. Anda mendengar rekan kerja membagikan nominal anggaran itu kepada temannya di luar kantor lewat pesan pribadi. Sikap Anda adalah…",
               "opsi": {
                 "A": "Mengingatkan rekan dengan tegas bahwa data anggaran itu wajib dirahasiakan.",
@@ -3507,6 +3554,7 @@
             },
             {
               "id": "tkp-pr-10",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda guru baru di sebuah SD negeri. Anda mengetahui seorang guru senior memasukkan keponakannya sebagai siswa padahal tidak masuk kuota, dan orang tua anak itu memberinya sejumlah uang. Sikap Anda adalah…",
               "opsi": {
                 "A": "Melaporkan kejadian itu kepada kepala sekolah agar ditindaklanjuti.",
@@ -3560,6 +3608,7 @@
             },
             {
               "id": "tkp-pr-22",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda staf bagian perizinan. Anda melihat atasan menerima amplop dari pengusaha yang izinnya sedang diproses agar izin itu cepat keluar, dan pemberian itu tidak dilaporkan. Sikap Anda adalah…",
               "opsi": {
                 "A": "Mencatat apa yang Anda lihat lalu melaporkannya melalui saluran pengaduan resmi.",
@@ -3613,6 +3662,7 @@
             },
             {
               "id": "tkp-pr-28",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda kepala dinas pertanian. Laporan menyebut bantuan pupuk sudah tersalurkan seluruhnya, tetapi saat kunjungan lapangan banyak petani mengaku belum menerima. Bupati berencana menjadikan program itu contoh sukses. Sikap Anda adalah…",
               "opsi": {
                 "A": "Tetap memakai laporan itu karena sudah disusun bawahan sesuai prosedur.",
@@ -3707,6 +3757,7 @@
           "soal": [
             {
               "id": "tkp-pr-02",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda staf humas di dinas kesehatan. Pada awal bulan Anda diminta menyiapkan materi sosialisasi imunisasi untuk acara lusa dan memperbarui papan informasi kantor yang biasanya diganti setiap akhir bulan. Sebagian isi materi masih menunggu data cakupan imunisasi dari bidang lain. Sikap Anda adalah…",
               "opsi": {
                 "A": "Meminta data ke bidang terkait sambil menyusun bagian materi yang tidak membutuhkan data tersebut.",
@@ -3760,6 +3811,7 @@
             },
             {
               "id": "tkp-pr-15",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda staf kepegawaian yang harus mengirim data kenaikan pangkat siang ini. Tiba-tiba rekan dari bagian lain meminta diajari cara mengisi aplikasi cuti yang baru. Sikap Anda adalah…",
               "opsi": {
                 "A": "Menunda pekerjaan Anda lalu segera mengajari rekan tersebut.",
@@ -3813,6 +3865,7 @@
             },
             {
               "id": "tkp-pr-20",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda sedang menyiapkan materi rapat yang diminta atasan untuk sore ini. Lalu atasan yang sama meminta Anda membuat surat undangan yang juga harus dikirim hari ini. Sikap Anda adalah…",
               "opsi": {
                 "A": "Meminta atasan memberikan tugas surat undangan kepada pegawai lain.",
@@ -3866,6 +3919,7 @@
             },
             {
               "id": "tkp-pr-06",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda kepala bidang. Pada saat yang sama, Anda harus menghadiri rapat koordinasi dengan pimpinan daerah dan memantau verifikasi lapangan program bantuan. Keduanya sama pentingnya. Sikap Anda adalah…",
               "opsi": {
                 "A": "Menghadiri rapat lalu memantau verifikasi lapangan setelah rapat selesai.",
@@ -3919,6 +3973,7 @@
             },
             {
               "id": "tkp-pr-25",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda pustakawan di perpustakaan daerah. Anda ditugasi mendampingi dua pegawai baru, sementara katalog buku baru yang Anda kerjakan harus selesai minggu ini. Keduanya sama-sama butuh waktu dan perhatian. Sikap Anda adalah…",
               "opsi": {
                 "A": "Menyusun skala prioritas agar pendampingan pegawai baru dan penyelesaian katalog tetap berjalan efektif.",
@@ -3972,6 +4027,7 @@
             },
             {
               "id": "tkp-pr-17",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda adalah kepala instalasi gizi di sebuah rumah sakit daerah. Dalam dua minggu terakhir terjadi keterlambatan pasokan bahan makanan sekaligus keluhan penurunan kualitas sajian untuk pasien. Deadline audit internal tinggal dua minggu dan tim terlihat kebingungan menentukan prioritas. Langkah pertama yang paling tepat adalah…",
               "opsi": {
                 "A": "Meminta tim mutu memperbaiki standar pengolahan makanan terlebih dahulu lalu menyesuaikan jadwal pasokan bahan.",
@@ -4025,6 +4081,7 @@
             },
             {
               "id": "tkp-pr-18",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda harus menyerahkan bahan presentasi untuk rapat besok pagi. Malam ini anak Anda demam tinggi dan perlu dibawa ke rumah sakit. Sikap Anda adalah…",
               "opsi": {
                 "A": "Membawa anak ke rumah sakit sambil menyelesaikan bahan rapat besok pagi.",
@@ -4078,6 +4135,7 @@
             },
             {
               "id": "tkp-pr-19",
+              "topik": "profesionalisme",
               "pertanyaan": "Di kantor Anda sedang berlangsung proyek besar dengan tenggat ketat. Atasan meminta seluruh karyawan lembur 7 hari berturut-turut. Di sisi lain, Anda sudah memiliki janji penting dengan keluarga yang direncanakan jauh hari. Sikap paling profesional adalah…",
               "opsi": {
                 "A": "Tetap mengikuti seluruh jadwal lembur tanpa menyampaikan kondisi pribadi karena ingin menunjukkan loyalitas penuh kepada kantor.",
@@ -4131,6 +4189,7 @@
             },
             {
               "id": "tkp-pr-04",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda staf perencanaan yang harus menyusun rekap program semua bidang paling lambat Jumat. Hingga Rabu, dua bidang belum mengirim data meski sudah diminta sejak minggu lalu. Sikap Anda adalah…",
               "opsi": {
                 "A": "Menyusun rekap dari data yang ada dan mengosongkan bagian dua bidang itu tanpa keterangan.",
@@ -4184,6 +4243,7 @@
             },
             {
               "id": "tkp-pr-05",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda staf verifikasi berkas beasiswa daerah. Ada 300 berkas yang harus diperiksa dalam tiga hari dan masih bisa selesai jika dikerjakan teratur. Seorang rekan menyarankan cukup memeriksa sebagian berkas secara acak agar cepat. Sikap Anda adalah…",
               "opsi": {
                 "A": "Memeriksa sebagian berkas secara acak sesuai saran rekan agar cepat selesai.",
@@ -4278,6 +4338,7 @@
           "soal": [
             {
               "id": "tkp-pr-03",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda ASN yang menjalankan dinas luar kota selama tiga hari. Ternyata seluruh kegiatan sudah selesai pada hari kedua. Sikap Anda adalah…",
               "opsi": {
                 "A": "Tetap berada di lokasi hingga hari ketiga karena masa tugas masih berlaku.",
@@ -4331,6 +4392,7 @@
             },
             {
               "id": "tkp-pr-29",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda staf baru di dinas tata kota yang ditugasi mengukur lahan untuk taman kota. Di lokasi, alat ukur tiba-tiba rusak, lalu rekan menyarankan agar ukurannya diperkirakan saja supaya cepat selesai. Sikap Anda adalah…",
               "opsi": {
                 "A": "Memperkirakan ukuran lahan sesuai saran rekan agar tugas cepat selesai.",
@@ -4384,6 +4446,7 @@
             },
             {
               "id": "tkp-pr-08",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda petugas pemadam kebakaran yang sedang memadamkan kebakaran hutan dan lahan. Saat api mulai padam, seorang warga yang ikut membantu terkena luka bakar ringan di lengannya. Sikap Anda adalah…",
               "opsi": {
                 "A": "Mengobati sendiri luka warga itu dengan perlengkapan yang Anda bawa.",
@@ -4437,6 +4500,7 @@
             },
             {
               "id": "tkp-pr-09",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda wali kota. Anda menerima laporan bahwa kasus demam berdarah melonjak di beberapa kecamatan dalam sepekan dan rumah sakit daerah mulai penuh. Sikap Anda adalah…",
               "opsi": {
                 "A": "Meminta dinas kesehatan menangani kasus tersebut sesuai tugas rutinnya.",
@@ -4490,6 +4554,7 @@
             },
             {
               "id": "tkp-pr-11",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda kepala proyek. Seorang staf beberapa kali tidak hadir saat jadwal lembur, padahal surat perintah lembur sudah diberikan secara resmi. Sikap Anda adalah…",
               "opsi": {
                 "A": "Menegur staf tersebut di depan anggota tim saat rapat.",
@@ -4543,6 +4608,7 @@
             },
             {
               "id": "tkp-pr-23",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda kepala dinas pendidikan. Pihak sekolah melaporkan atap ruang kelas baru di sebuah SD sudah bocor, padahal baru satu bulan dipakai. Pembangunnya kontraktor langganan yang dikenal bagus. Sikap Anda adalah…",
               "opsi": {
                 "A": "Meminta laporan tertulis dari kontraktor lalu menyampaikan hasilnya kepada pihak sekolah.",
@@ -4596,6 +4662,7 @@
             },
             {
               "id": "tkp-pr-26",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda ketua panitia seminar pendidikan di instansi. Dananya terbatas, tetapi beberapa anggota menolak mencari dukungan dari pihak luar, padahal acara harus tetap berjalan sesuai jadwal. Sikap Anda adalah…",
               "opsi": {
                 "A": "Mengajak anggota tim membahas opsi kerja sama agar tercapai solusi yang dapat diterima bersama.",
@@ -4649,6 +4716,7 @@
             },
             {
               "id": "tkp-pr-27",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda memimpin proyek besar dengan waktu pengerjaan yang sangat ketat. Seorang rekan mengusulkan metode kerja baru yang menurutnya lebih efisien, padahal metode saat ini sudah cukup efektif. Sikap Anda adalah…",
               "opsi": {
                 "A": "Menerima usulan rekan dan mencoba menerapkannya agar kerja lebih efisien.",
@@ -4739,6 +4807,7 @@
           "soal": [
             {
               "id": "tkp-pr-07",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda pegawai administrasi yang baru dipindahkan ke bagian penganggaran. Anda belum pernah menangani penyusunan anggaran sebelumnya. Sikap Anda adalah…",
               "opsi": {
                 "A": "Meminta rekan senior mengerjakan bagian anggaran yang belum Anda pahami.",
@@ -4792,6 +4861,7 @@
             },
             {
               "id": "tkp-pr-24",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda adalah ASN yang baru dimutasi ke unit kerja yang berbeda dari bidang sebelumnya. Meskipun masa kerja Anda sudah cukup lama, bidang tugas di unit baru ini benar-benar belum pernah Anda tangani. Beberapa rekan menganggap Anda sudah senior dan pasti langsung mampu beradaptasi. Sikap paling profesional yang Anda lakukan adalah…",
               "opsi": {
                 "A": "Mempelajari tugas dan regulasi di unit baru serta meminta arahan agar dapat bekerja sesuai standar yang berlaku.",
@@ -4845,6 +4915,7 @@
             },
             {
               "id": "tkp-pr-12",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda staf administrasi. Dalam evaluasi bulanan, atasan menyampaikan bahwa laporan Anda sering terlambat dan banyak salah ketik. Sikap Anda adalah…",
               "opsi": {
                 "A": "Menyadari bahwa ketelitian dan ketepatan waktu penting bagi kualitas kerja.",
@@ -4898,6 +4969,7 @@
             },
             {
               "id": "tkp-pr-13",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda ASN yang baru diangkat menjadi kepala seksi. Kini Anda membawahi rekan-rekan yang sebelumnya setingkat dengan Anda, termasuk beberapa teman dekat. Sikap Anda adalah…",
               "opsi": {
                 "A": "Memahami bahwa hubungan baik dengan rekan lama perlu dijaga agar kerja tim tetap lancar.",
@@ -4951,6 +5023,7 @@
             },
             {
               "id": "tkp-pr-30",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda adalah ASN senior di sebuah instansi yang sudah lama menangani program strategis. Namun, ketika ada kesempatan mewakili instansi dalam forum nasional, pimpinan justru menunjuk pegawai yang lebih baru. Anda merasa pengalaman Anda lebih memadai. Sikap Anda adalah…",
               "opsi": {
                 "A": "Tetap mendukung rekan tersebut dan fokus meningkatkan kontribusi Anda.",
@@ -5045,6 +5118,7 @@
           "soal": [
             {
               "id": "tkp-pr-amazing-01",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda staf Bappeda yang dijadwalkan memaparkan usulan program di hadapan kepala daerah. Di perjalanan, kendaraan Anda mogok, padahal waktu paparan makin dekat dan kepala daerah dikenal tegas soal ketepatan waktu. Sikap Anda?",
               "opsi": {
                 "A": "Menghubungi protokol untuk menjelaskan kendala dan meminta penjadwalan ulang paparan.",
@@ -5098,6 +5172,7 @@
             },
             {
               "id": "tkp-pr-amazing-02",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda kepala subbagian keuangan di sebuah rumah sakit daerah. Tiga bulan berturut-turut tim Anda gagal mencapai target kinerja. Anggota tim mengeluhkan beban kerja yang meningkat dan koordinasi antarbagian yang kurang efektif. Sikap Anda?",
               "opsi": {
                 "A": "Mengevaluasi proses kerja dan menyusun perbaikan strategi berbasis data agar target berikutnya terukur.",
@@ -5151,6 +5226,7 @@
             },
             {
               "id": "tkp-pr-amazing-03",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda penyuluh pertanian yang ditugaskan di daerah terpencil dengan akses terbatas, sarana minim, dan administrasi yang sering terhambat sehingga target kerja sulit tercapai. Sebagian rekan mulai mengeluh dan motivasi tim menurun. Sikap Anda?",
               "opsi": {
                 "A": "Tetap bertugas sesuai kemampuan sambil menunggu tambahan fasilitas dari pusat.",
@@ -5204,6 +5280,7 @@
             },
             {
               "id": "tkp-pr-amazing-04",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda apoteker di rumah sakit yang memiliki akses ke riwayat pengobatan pasien. Seorang teman lama meminta melihat riwayat salah satu pasien karena mengaku masih kerabatnya dan berjanji tidak akan menyebarkannya. Sikap Anda?",
               "opsi": {
                 "A": "Meminta teman menunjukkan bukti foto bersama pasien sebelum mempertimbangkan permintaannya.",
@@ -5257,6 +5334,7 @@
             },
             {
               "id": "tkp-pr-amazing-05",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda staf humas dinas pariwisata yang juga menjadi panitia inti festival budaya daerah. Tenggat laporan kinerja bulanan bertepatan dengan persiapan festival tersebut. Sikap Anda?",
               "opsi": {
                 "A": "Memilih fokus menyelesaikan laporan agar target kerja tercapai.",
@@ -5310,6 +5388,7 @@
             },
             {
               "id": "tkp-pr-amazing-06",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda pejabat pembuat komitmen (PPK) yang diminta menandatangani berita acara serah terima pekerjaan. Pekerjaan sudah selesai, tetapi sebagian laporan belum diverifikasi. Atasan meminta dokumen segera ditandatangani demi percepatan administrasi. Sikap Anda?",
               "opsi": {
                 "A": "Segera menandatangani karena pekerjaan sudah terlaksana dan hanya administrasi yang tertunda.",
@@ -5363,6 +5442,7 @@
             },
             {
               "id": "tkp-pr-amazing-07",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda koordinator relawan PMI yang menyalurkan bantuan makanan bagi korban banjir. Saat distribusi, muncul informasi bahwa warga lebih membutuhkan obat-obatan karena banyak yang sakit, sementara logistik sudah dialokasikan berupa bahan pangan. Sikap Anda?",
               "opsi": {
                 "A": "Saya langsung mengalihkan bantuan menjadi pengadaan obat karena kebutuhannya lebih mendesak.",
@@ -5416,6 +5496,7 @@
             },
             {
               "id": "tkp-pr-amazing-08",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda pranata komputer di sebuah instansi yang terbiasa bekerja di balik layar. Pimpinan meminta Anda memaparkan hasil evaluasi sistem informasi di forum besar yang dihadiri banyak pimpinan dan pegawai. Sikap Anda?",
               "opsi": {
                 "A": "Mengusulkan waktu paparan yang lebih sesuai agar dapat bersiap lebih matang.",
@@ -5469,6 +5550,7 @@
             },
             {
               "id": "tkp-pr-amazing-09",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda guru berstatus ASN yang aktif di media sosial. Sedang viral isu kebijakan pemerintah yang menuai pro dan kontra, dan banyak teman menandai akun Anda serta meminta pendapat di kolom komentar. Sikap Anda?",
               "opsi": {
                 "A": "Menyampaikan pendapat pribadi secara terbuka karena Anda juga bagian dari masyarakat.",
@@ -5522,6 +5604,7 @@
             },
             {
               "id": "tkp-pr-amazing-10",
+              "topik": "profesionalisme",
               "pertanyaan": "Anda adalah staf pengelola administrasi proyek di sebuah instansi. Beban kerja sedang tinggi dan dokumen diproses sesuai antrean. Seorang mitra kerja mengeluh karena merasa prosesnya lambat dan mulai menyampaikan keluhan ke pihak lain. Sikap Anda?",
               "opsi": {
                 "A": "Menyerahkan penanganan keluhan kepada bagian lain yang dianggap lebih berwenang.",
@@ -5907,6 +5990,7 @@
           "soal": [
             {
               "id": "tkp-jk-01",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Anda adalah ketua tim pelayanan terpadu di perpustakaan daerah. Sebagian tim meminta penambahan koleksi buku didahulukan, sebagian lain meminta penambahan ruang baca. Apa yang Anda lakukan?",
               "opsi": {
                 "A": "Mendahulukan penambahan buku karena buku adalah layanan utama bagi pengunjung.",
@@ -5960,6 +6044,7 @@
             },
             {
               "id": "tkp-jk-07",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Unit Anda dan dua unit lain diminta membuat satu aplikasi pengaduan masyarakat bersama. Dalam rapat, setiap unit ingin fitur usulannya didahulukan. Sebagai perwakilan unit, apa yang Anda lakukan?",
               "opsi": {
                 "A": "Mengusulkan pembahasan bersama untuk menyepakati fitur sesuai kebutuhan masyarakat.",
@@ -6013,6 +6098,7 @@
             },
             {
               "id": "tkp-jk-10",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Anda menjadi ketua panitia kegiatan di desa. Saat susunan acara dibahas, beberapa perangkat desa kurang setuju dengan rencana panitia untuk mengadakan bazar hasil tani warga. Apa sikap Anda?",
               "opsi": {
                 "A": "Mendengarkan pandangan perangkat desa dengan terbuka lalu mempertimbangkan penyesuaian yang paling memungkinkan.",
@@ -6066,6 +6152,7 @@
             },
             {
               "id": "tkp-jk-12",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Anda ketua tim perencanaan rute jalan baru untuk mengurai kemacetan di ibu kota. Dalam rapat, anggota tim berbeda pendapat tentang jalur mana yang paling efektif dibangun. Apa yang Anda lakukan?",
               "opsi": {
                 "A": "Menetapkan jalur yang menurut Anda paling mudah dibangun agar pekerjaan cepat dimulai.",
@@ -6119,6 +6206,7 @@
             },
             {
               "id": "tkp-jk-14",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Anda ketua panitia HUT kantor dan panitia berencana menampilkan pentas musik pegawai. Namun, beberapa pejabat senior menginginkan acara syukuran sederhana tanpa hiburan. Apa yang Anda lakukan?",
               "opsi": {
                 "A": "Mendengarkan masukan pejabat senior lalu menimbang alternatif acara yang tetap menarik.",
@@ -6172,6 +6260,7 @@
             },
             {
               "id": "tkp-jk-15",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Anda ASN baru di sebuah kementerian dan sering berbeda pendapat dengan rekan satu tim saat rapat. Meskipun begitu, Anda ingin tetap menjaga hubungan kerja yang baik dengannya. Menurut Anda, perbedaan pendapat tersebut…",
               "opsi": {
                 "A": "Wajar terjadi selama disampaikan dengan sopan dan saling menghargai.",
@@ -6225,6 +6314,7 @@
             },
             {
               "id": "tkp-jk-23",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Anda dikelompokkan dengan salah satu rekan yang paling senior secara usia untuk menyiapkan pameran budaya. Anda khawatir perbedaan usia dan cara pandang akan membuat pengambilan keputusan menjadi sulit. Sikap Anda adalah…",
               "opsi": {
                 "A": "Mengajak rekan tersebut berdiskusi sejak awal agar ide dan pengalaman dapat dipadukan.",
@@ -6315,6 +6405,7 @@
           "soal": [
             {
               "id": "tkp-jk-02",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Anda anggota tim lintas divisi Dinas Pendidikan yang ditugaskan merancang inovasi pembelajaran digital. Latar belakang keahlian anggota tim berbeda-beda. Menurut Anda, perbedaan ini…",
               "opsi": {
                 "A": "Menjadi kesempatan bagi tiap anggota menambah wawasan dari rekan lainnya.",
@@ -6368,6 +6459,7 @@
             },
             {
               "id": "tkp-jk-03",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Anda ketua tim di sebuah instansi. Saat pembagian kelompok tugas lapangan, seluruh anggota menolak satu kelompok dengan rekan yang menggunakan kursi roda. Apa yang Anda lakukan?",
               "opsi": {
                 "A": "Menanyakan alasan penolakan anggota untuk memahami keberatan mereka.",
@@ -6421,6 +6513,7 @@
             },
             {
               "id": "tkp-jk-19",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Karang Taruna di suatu desa tengah menyusun kegiatan pemberdayaan ekonomi pemuda yang melibatkan berbagai pihak dengan latar belakang berbeda. Sebagai ketua Karang Taruna, sikap saya dalam membangun kerja sama antaranggota yang beragam adalah…",
               "opsi": {
                 "A": "Membentuk kelompok kerja berdasarkan latar belakang yang sama agar komunikasi efektif.",
@@ -6474,6 +6567,7 @@
             },
             {
               "id": "tkp-jk-26",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Anda ketua tim di instansi pemerintah. Staf baru di tim Anda memiliki logat yang berbeda sehingga terlihat kurang nyaman dan sulit membaur. Apa yang Anda lakukan?",
               "opsi": {
                 "A": "Mengajaknya aktif berbicara dalam diskusi tim tanpa menyoroti logatnya.",
@@ -6527,6 +6621,7 @@
             },
             {
               "id": "tkp-jk-27",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Anda mengikuti lomba karya ilmiah antaruniversitas bersama beberapa mahasiswa dari jurusan yang berbeda. Salah satu anggota tim jarang berbicara saat diskusi padahal Anda tahu ia memiliki kemampuan analisis yang baik. Apa yang Anda lakukan?",
               "opsi": {
                 "A": "Membiarkannya tetap diam selama pekerjaan tim masih berjalan dengan baik.",
@@ -6580,6 +6675,7 @@
             },
             {
               "id": "tkp-jk-28",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Anda mendapat tugas proyek penting yang melibatkan pegawai dari berbagai divisi. Sebagian anggota tim bahkan belum pernah saling bertemu atau bekerja bersama sebelumnya. Anda ditunjuk sebagai koordinator tim tersebut. Apa yang Anda lakukan?",
               "opsi": {
                 "A": "Mengadakan pertemuan untuk memahami kemampuan masing-masing anggota sebelum menentukan langkah kerja.",
@@ -6674,6 +6770,7 @@
           "soal": [
             {
               "id": "tkp-jk-05",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Rekan baru di tim proyek Anda usianya jauh lebih muda dan sering menggampangkan tugas administrasi. Apa yang Anda lakukan?",
               "opsi": {
                 "A": "Memberi contoh pengerjaan administrasi yang baik agar ia dapat menirunya.",
@@ -6727,6 +6824,7 @@
             },
             {
               "id": "tkp-jk-06",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Anda ketua panitia kegiatan kantor. Persiapan berjalan lambat karena beberapa anggota panitia belum menyelesaikan tugas tepat waktu. Apa yang Anda lakukan?",
               "opsi": {
                 "A": "Menegur anggota yang terlambat di depan panitia agar lebih disiplin.",
@@ -6780,6 +6878,7 @@
             },
             {
               "id": "tkp-jk-16",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Anda adalah atasan dari sebuah tim yang akan menjalani audit penting di kantor. Namun salah satu anggota tim Anda mendadak tidak masuk kerja saat audit sebentar lagi berlangsung. Apa yang sebaiknya Anda lakukan agar audit tetap berjalan lancar?",
               "opsi": {
                 "A": "Menunda proses audit sampai seluruh anggota tim dapat hadir kembali agar pekerjaan lancar.",
@@ -6833,6 +6932,7 @@
             },
             {
               "id": "tkp-jk-17",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Anda kepala divisi yang menjadwalkan lembur demi target akhir bulan. Seorang staf izin lembur karena menjalankan ibadah wajib menjelang hari raya, sehingga staf lain mengeluh bebannya bertambah. Apa yang Anda lakukan?",
               "opsi": {
                 "A": "Mengajak tim membagi ulang tugas lembur dengan menyesuaikan waktu ibadah rekan tersebut.",
@@ -6886,6 +6986,7 @@
             },
             {
               "id": "tkp-jk-18",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Anda seorang atasan yang meminta bawahan memeriksa dokumen penting perizinan usaha. Namun, bawahan tersebut tidak mengerjakannya dengan alasan yang kurang masuk akal. Apa yang Anda lakukan?",
               "opsi": {
                 "A": "Menjelaskan kembali pentingnya tugas tersebut dan menetapkan batas waktu yang jelas.",
@@ -6939,6 +7040,7 @@
             },
             {
               "id": "tkp-jk-20",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Anda ditugaskan bekerja dalam satu tim dengan seorang rekan yang sebelumnya pernah memiliki masalah pribadi dengan Anda. Kalian tetap harus bekerja sama menyelesaikan tugas tim dengan baik. Sikap Anda adalah…",
               "opsi": {
                 "A": "Bersikap profesional dan mengajak rekan tersebut berdiskusi agar pekerjaan berjalan baik.",
@@ -6992,6 +7094,7 @@
             },
             {
               "id": "tkp-jk-24",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Anda sedang mengerjakan proyek tim dan mengetahui salah satu rekan belum menyelesaikan bagiannya sesuai jadwal. Jika dibiarkan, target tim bisa terlambat. Sikap paling profesional adalah …",
               "opsi": {
                 "A": "Mengajak rekan tersebut berdiskusi secara langsung untuk mencari solusi agar target tercapai.",
@@ -7045,6 +7148,7 @@
             },
             {
               "id": "tkp-jk-29",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Anda mentor bagi mahasiswa magang di instansi Anda. Kemampuan mereka cukup baik, tetapi terkadang berpendapat terlalu tajam dan ketus. Apa sikap Anda?",
               "opsi": {
                 "A": "Meminta mereka lebih banyak mendengarkan senior daripada berbicara.",
@@ -7147,6 +7251,7 @@
           "soal": [
             {
               "id": "tkp-jk-04",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Anda ASN Dinas Pariwisata yang ditugaskan mencari vendor mitra untuk program wisata akhir tahun, tetapi bingung menentukan mitra yang sesuai. Apa yang Anda lakukan?",
               "opsi": {
                 "A": "Meminta rekomendasi dari dinas lain yang pernah memakai vendor serupa.",
@@ -7200,6 +7305,7 @@
             },
             {
               "id": "tkp-jk-08",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Kantor Anda rutin mengadakan olahraga bersama dengan instansi tetangga setiap Jumat. Namun, pegawai kantor Anda hanya berkumpul dengan rekan sendiri. Sebagai koordinator kegiatan, apa yang Anda lakukan?",
               "opsi": {
                 "A": "Mewajibkan pegawai hadir agar jumlah peserta dari kantor Anda bertambah.",
@@ -7253,6 +7359,7 @@
             },
             {
               "id": "tkp-jk-09",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Anda pegawai baru di sebuah kementerian dan perlu meningkatkan kompetensi pengelolaan proyek. Kementerian membuka program mentoring bersama pejabat senior. Apa yang Anda lakukan?",
               "opsi": {
                 "A": "Mendaftar program mentoring untuk belajar langsung dari pejabat senior.",
@@ -7306,6 +7413,7 @@
             },
             {
               "id": "tkp-jk-11",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Anda seorang wiraswasta pemula yang menghadiri forum temu usaha. Saat berbincang, Anda menyadari peserta lain jauh lebih berpengalaman dan sudah bermitra dengan banyak perusahaan besar. Bagaimana sikap Anda?",
               "opsi": {
                 "A": "Bertanya dan berdiskusi untuk belajar dari pengalaman mereka sambil memperluas relasi.",
@@ -7359,6 +7467,7 @@
             },
             {
               "id": "tkp-jk-13",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Anda kepala dinas kesehatan yang akan menjalankan program “Cek Sehat Keliling” di desa-desa. Program ini membutuhkan kerja sama puskesmas, rumah sakit, dan organisasi masyarakat. Apa yang Anda lakukan?",
               "opsi": {
                 "A": "Mendata kebutuhan program lalu mengirim surat permohonan kerja sama ke tiap pihak.",
@@ -7412,6 +7521,7 @@
             },
             {
               "id": "tkp-jk-21",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Anda staf Dinas Pertanian yang mengoordinasikan laporan dari penyuluh di beberapa kecamatan. Belakangan, laporan sering terlambat karena sinyal internet di lokasi mereka kurang stabil. Apa yang Anda lakukan?",
               "opsi": {
                 "A": "Meminta penyuluh tetap mengirim laporan tepat waktu apa pun kondisi jaringannya.",
@@ -7465,6 +7575,7 @@
             },
             {
               "id": "tkp-jk-22",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Anda ketua organisasi mahasiswa di kampus. Rapat rutin sering tidak lengkap karena sebagian pengurus sedang KKN di berbagai daerah, sehingga banyak informasi program yang terlewat. Apa yang Anda lakukan?",
               "opsi": {
                 "A": "Menjalankan program bersama pengurus yang ada tanpa melibatkan yang sedang KKN.",
@@ -7518,6 +7629,7 @@
             },
             {
               "id": "tkp-jk-25",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Di suatu instansi pemerintahan para pegawai jarang berdiskusi tentang kendala pekerjaan atau saling berbagi solusi efektif. Agar diskusi antarpegawai berjalan optimal dan mampu mengatasi kendala di tempat kerja, cara terbaik yang dilakukan adalah...",
               "opsi": {
                 "A": "Menyediakan ruang diskusi online untuk berbagi informasi di luar jam kerja.",
@@ -7571,6 +7683,7 @@
             },
             {
               "id": "tkp-jk-30",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Anda seorang ASN yang pemalu dan kurang percaya diri tetapi ditempatkan dalam tim proyek yang menuntut Anda sering berinteraksi dengan klien baru. Situasi ini membuat Anda merasa tidak nyaman tetapi tugas tetap harus dijalankan. Apa langkah yang paling tepat?",
               "opsi": {
                 "A": "Menjalankan tugas dengan baik tanpa banyak terlibat dengan klien agar tidak merasa canggung atau tertekan.",
@@ -7672,6 +7785,7 @@
           "soal": [
             {
               "id": "tkp-jk-amazing-01",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Anda baru pindah instansi sebagai ASN. Meski sudah bekerja di tempat baru, Anda ingin tetap menjaga hubungan baik dengan rekan kerja di instansi lama untuk membangun jejaring kerja yang sehat. Apa yang paling tepat Anda lakukan?",
               "opsi": {
                 "A": "Meminta bantuan atau dukungan dari rekan lama saat dibutuhkan tanpa banyak menjaga hubungan sebelumnya.",
@@ -7725,6 +7839,7 @@
             },
             {
               "id": "tkp-jk-amazing-02",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Anda staf pengelola data di kantor dinas. Petugas BPBD meminta data warga di wilayah rawan banjir untuk menyusun program penanganan bencana. Apa yang Anda lakukan?",
               "opsi": {
                 "A": "Mengirim seluruh data yang ada agar kebutuhan BPBD cepat terpenuhi.",
@@ -7778,6 +7893,7 @@
             },
             {
               "id": "tkp-jk-amazing-03",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Anda diminta bekerja sama dengan rekan dari divisi lain dalam sebuah proyek. Rekan tersebut adalah pegawai difabel sehingga memiliki ritme kerja yang sedikit berbeda. Apa sikap Anda?",
               "opsi": {
                 "A": "Membagi tugas sesuai kemampuan masing-masing sambil menyesuaikan pekerjaan agar tetap berjalan baik.",
@@ -7831,6 +7947,7 @@
             },
             {
               "id": "tkp-jk-amazing-04",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Anda mengikuti pelatihan kerja yang dihadiri peserta dari berbagai instansi. Kegiatan ini menjadi kesempatan untuk saling mengenal dan membangun hubungan kerja. Apa yang Anda lakukan untuk memanfaatkan kesempatan tersebut?",
               "opsi": {
                 "A": "Berkenalan dengan beberapa peserta saat istirahat sambil berbagi pengalaman kerja masing-masing.",
@@ -7884,6 +8001,7 @@
             },
             {
               "id": "tkp-jk-amazing-05",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Sebagai pegawai baru yang paling senior secara usia, Anda menyadari rekan-rekan baru lebih mahir memanfaatkan platform digital untuk pekerjaan. Sikap Anda adalah…",
               "opsi": {
                 "A": "Mengalihkan pembicaraan ke topik yang Anda kuasai agar tetap berkontribusi.",
@@ -7937,6 +8055,7 @@
             },
             {
               "id": "tkp-jk-amazing-06",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Anda menyiapkan kegiatan pelayanan masyarakat di kelurahan bersama beberapa unit kerja. Dalam rapat, tiap unit punya prioritas program berbeda sehingga diskusi berlarut. Apa sikap Anda?",
               "opsi": {
                 "A": "Mendengarkan semua pendapat lalu menggabungkan ide yang paling memungkinkan.",
@@ -7990,6 +8109,7 @@
             },
             {
               "id": "tkp-jk-amazing-07",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Anda adalah ketua karang taruna yang sedang mengadakan kegiatan gotong royong di lingkungan desa. Anda melihat beberapa warga baru yang ikut kegiatan tampak kurang aktif karena baru pertama kali terlibat dalam kegiatan bersama. Apa yang Anda lakukan?",
               "opsi": {
                 "A": "Meminta anggota karang taruna yang lain membantu membimbing warga baru selama kegiatan berlangsung.",
@@ -8043,6 +8163,7 @@
             },
             {
               "id": "tkp-jk-amazing-08",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Anda pegawai baru di puskesmas. Rekan senior sering menjelaskan prosedur pelayanan secara tidak lengkap sehingga Anda sulit memahami alur kerja. Saat Anda bertanya lagi, ia menyuruh Anda belajar sendiri seperti dirinya dulu. Apa sikap Anda?",
               "opsi": {
                 "A": "Mengamati cara kerjanya lalu mencari informasi tambahan sendiri.",
@@ -8096,6 +8217,7 @@
             },
             {
               "id": "tkp-jk-amazing-09",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Anda koordinator lapangan dinas perhubungan saat ada acara besar di kota. Tim pengatur lalu lintas dan tim pengawas lapangan sering salah paham sehingga pengaturan kendaraan jadi terlambat. Apa langkah terbaik Anda?",
               "opsi": {
                 "A": "Mengadakan rapat harian agar kedua tim satu pemahaman dan bersinergi.",
@@ -8149,6 +8271,7 @@
             },
             {
               "id": "tkp-jk-amazing-10",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Anda ketua tim riset kampus. Dua anggota tim sering berdebat soal metode penelitian sehingga proyek jadi terhambat. Apa yang Anda lakukan?",
               "opsi": {
                 "A": "Mengabaikan konflik dan fokus pada tugas Anda sendiri.",
@@ -8202,6 +8325,7 @@
             },
             {
               "id": "tkp-jk-amazing-11",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Anda baru menjabat sebagai kepala puskesmas dan ingin membangun komunikasi yang baik dengan tenaga medis dan staf administrasi. Apa yang sebaiknya Anda lakukan?",
               "opsi": {
                 "A": "Mengadakan pelatihan bersama untuk meningkatkan koordinasi pelayanan.",
@@ -8255,6 +8379,7 @@
             },
             {
               "id": "tkp-jk-amazing-12",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Target kerja tim Anda minggu ini sangat padat. Rekan satu tim mengajukan cuti dua hari untuk merayakan Idulfitri sehingga beban kerja Anda akan bertambah jika cutinya disetujui. Apa yang Anda lakukan?",
               "opsi": {
                 "A": "Menyampaikan keberatan kepada rekan karena merasa tidak adil.",
@@ -8308,6 +8433,7 @@
             },
             {
               "id": "tkp-jk-amazing-13",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Anda baru bekerja di organisasi yang anggotanya berasal dari berbagai daerah. Ada rekan yang sangat kompeten, tetapi cara kerjanya berbeda sehingga kerja tim kadang kurang selaras. Bagaimana sikap Anda?",
               "opsi": {
                 "A": "Mengusulkan agar semua anggota memakai cara kerja yang sama.",
@@ -8361,6 +8487,7 @@
             },
             {
               "id": "tkp-jk-amazing-14",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Sebagai mahasiswa baru, Anda sering mendapat tugas kelompok dan dosen membebaskan pembentukan kelompok. Anda melihat banyak mahasiswa memilih kelompok berdasarkan latar belakang yang sama, padahal hal itu membatasi kesempatan belajar dari sudut pandang berbeda. Apa sikap Anda?",
               "opsi": {
                 "A": "Mengusulkan kepada dosen agar pembagian kelompok dibuat lebih beragam.",
@@ -8414,6 +8541,7 @@
             },
             {
               "id": "tkp-jk-amazing-15",
+              "topik": "jejaring-kerja",
               "pertanyaan": "Sebagai kepala sekolah, Anda ingin bekerja sama dengan komunitas literasi untuk meningkatkan minat baca siswa. Apa langkah awal yang Anda lakukan?",
               "opsi": {
                 "A": "Meminta komunitas literasi segera mengadakan kegiatan untuk siswa.",
@@ -8872,6 +9000,7 @@
           "soal": [
             {
               "id": "tkp-sb-03",
+              "topik": "sosial-budaya",
               "sumber": {
                 "jenis": "model",
                 "subtes": "TKP"
@@ -8929,6 +9058,7 @@
             },
             {
               "id": "tkp-sb-04",
+              "topik": "sosial-budaya",
               "sumber": {
                 "jenis": "asli",
                 "tahun": 2026
@@ -8986,6 +9116,7 @@
             },
             {
               "id": "tkp-sb-07",
+              "topik": "sosial-budaya",
               "sumber": {
                 "jenis": "model",
                 "subtes": "TKP"
@@ -9043,6 +9174,7 @@
             },
             {
               "id": "tkp-sb-10",
+              "topik": "sosial-budaya",
               "sumber": {
                 "jenis": "model",
                 "subtes": "TKP"
@@ -9100,6 +9232,7 @@
             },
             {
               "id": "tkp-sb-13",
+              "topik": "sosial-budaya",
               "sumber": {
                 "jenis": "model",
                 "subtes": "TKP"
@@ -9157,6 +9290,7 @@
             },
             {
               "id": "tkp-sb-19",
+              "topik": "sosial-budaya",
               "sumber": {
                 "jenis": "model",
                 "subtes": "TKP"
@@ -9255,6 +9389,7 @@
           "soal": [
             {
               "id": "tkp-sb-05",
+              "topik": "sosial-budaya",
               "sumber": {
                 "jenis": "asli",
                 "tahun": 2025
@@ -9312,6 +9447,7 @@
             },
             {
               "id": "tkp-sb-20",
+              "topik": "sosial-budaya",
               "sumber": {
                 "jenis": "asli",
                 "tahun": 2025
@@ -9369,6 +9505,7 @@
             },
             {
               "id": "tkp-sb-21",
+              "topik": "sosial-budaya",
               "sumber": {
                 "jenis": "model",
                 "subtes": "TKP"
@@ -9426,6 +9563,7 @@
             },
             {
               "id": "tkp-sb-24",
+              "topik": "sosial-budaya",
               "sumber": {
                 "jenis": "asli",
                 "tahun": 2025
@@ -9483,6 +9621,7 @@
             },
             {
               "id": "tkp-sb-25",
+              "topik": "sosial-budaya",
               "sumber": {
                 "jenis": "model",
                 "subtes": "TKP"
@@ -9540,6 +9679,7 @@
             },
             {
               "id": "tkp-sb-29",
+              "topik": "sosial-budaya",
               "sumber": {
                 "jenis": "model",
                 "subtes": "TKP"
@@ -9634,6 +9774,7 @@
           "soal": [
             {
               "id": "tkp-sb-01",
+              "topik": "sosial-budaya",
               "sumber": {
                 "jenis": "model",
                 "subtes": "TKP"
@@ -9691,6 +9832,7 @@
             },
             {
               "id": "tkp-sb-08",
+              "topik": "sosial-budaya",
               "sumber": {
                 "jenis": "model",
                 "subtes": "TKP"
@@ -9748,6 +9890,7 @@
             },
             {
               "id": "tkp-sb-14",
+              "topik": "sosial-budaya",
               "sumber": {
                 "jenis": "asli",
                 "tahun": 2024
@@ -9805,6 +9948,7 @@
             },
             {
               "id": "tkp-sb-15",
+              "topik": "sosial-budaya",
               "sumber": {
                 "jenis": "asli",
                 "tahun": 2026
@@ -9862,6 +10006,7 @@
             },
             {
               "id": "tkp-sb-16",
+              "topik": "sosial-budaya",
               "sumber": {
                 "jenis": "model",
                 "subtes": "TKP"
@@ -9919,6 +10064,7 @@
             },
             {
               "id": "tkp-sb-30",
+              "topik": "sosial-budaya",
               "sumber": {
                 "jenis": "model",
                 "subtes": "TKP"
@@ -10017,6 +10163,7 @@
           "soal": [
             {
               "id": "tkp-sb-02",
+              "topik": "sosial-budaya",
               "sumber": {
                 "jenis": "model",
                 "subtes": "TKP"
@@ -10074,6 +10221,7 @@
             },
             {
               "id": "tkp-sb-06",
+              "topik": "sosial-budaya",
               "sumber": {
                 "jenis": "model",
                 "subtes": "TKP"
@@ -10131,6 +10279,7 @@
             },
             {
               "id": "tkp-sb-09",
+              "topik": "sosial-budaya",
               "sumber": {
                 "jenis": "model",
                 "subtes": "TKP"
@@ -10188,6 +10337,7 @@
             },
             {
               "id": "tkp-sb-12",
+              "topik": "sosial-budaya",
               "sumber": {
                 "jenis": "asli",
                 "tahun": 2025
@@ -10245,6 +10395,7 @@
             },
             {
               "id": "tkp-sb-18",
+              "topik": "sosial-budaya",
               "sumber": {
                 "jenis": "model",
                 "subtes": "TKP"
@@ -10302,6 +10453,7 @@
             },
             {
               "id": "tkp-sb-22",
+              "topik": "sosial-budaya",
               "sumber": {
                 "jenis": "model",
                 "subtes": "TKP"
@@ -10359,6 +10511,7 @@
             },
             {
               "id": "tkp-sb-26",
+              "topik": "sosial-budaya",
               "sumber": {
                 "jenis": "model",
                 "subtes": "TKP"
@@ -10416,6 +10569,7 @@
             },
             {
               "id": "tkp-sb-27",
+              "topik": "sosial-budaya",
               "sumber": {
                 "jenis": "model",
                 "subtes": "TKP"
@@ -10510,6 +10664,7 @@
           "soal": [
             {
               "id": "tkp-sb-11",
+              "topik": "sosial-budaya",
               "sumber": {
                 "jenis": "model",
                 "subtes": "TKP"
@@ -10567,6 +10722,7 @@
             },
             {
               "id": "tkp-sb-17",
+              "topik": "sosial-budaya",
               "sumber": {
                 "jenis": "model",
                 "subtes": "TKP"
@@ -10624,6 +10780,7 @@
             },
             {
               "id": "tkp-sb-23",
+              "topik": "sosial-budaya",
               "sumber": {
                 "jenis": "model",
                 "subtes": "TKP"
@@ -10681,6 +10838,7 @@
             },
             {
               "id": "tkp-sb-28",
+              "topik": "sosial-budaya",
               "sumber": {
                 "jenis": "model",
                 "subtes": "TKP"
@@ -10783,6 +10941,7 @@
           "soal": [
             {
               "id": "tkp-sb-amazing-01",
+              "topik": "sosial-budaya",
               "pertanyaan": "Anda koordinator posko banjir di desa. Sebagian warga asli meminta bantuan didahulukan untuk mereka karena warga pendatang yang mengontrak dianggap bukan warga desa. Warga pendatang yang juga terdampak mulai merasa tersisih. Sikap Anda adalah…",
               "opsi": {
                 "A": "Mendahulukan warga asli agar tidak terjadi keributan, lalu membantu pendatang jika ada sisa.",
@@ -10836,6 +10995,7 @@
             },
             {
               "id": "tkp-sb-amazing-02",
+              "topik": "sosial-budaya",
               "pertanyaan": "Anda tinggal di desa dan menjadi bagian dari agama minoritas. Saat warga mayoritas mengadakan kegiatan keagamaan besar yang melibatkan banyak masyarakat, sikap Anda adalah…",
               "opsi": {
                 "A": "Saya akan menghormati dan membantu hal umum jika diperlukan, serta tetap menjaga keyakinan serta batas pribadi.",
@@ -10889,6 +11049,7 @@
             },
             {
               "id": "tkp-sb-amazing-03",
+              "topik": "sosial-budaya",
               "pertanyaan": "Anda mengerjakan tugas kelompok bersama teman yang merasa pendapatnya paling benar dan ingin semua anggota mengikuti caranya. Anggota lain mulai tidak nyaman karena pendapat mereka kurang didengar. Sikap Anda adalah…",
               "opsi": {
                 "A": "Mengikuti arahnya dulu agar tugas tetap berjalan dan tidak terjadi perdebatan panjang.",
@@ -10942,6 +11103,7 @@
             },
             {
               "id": "tkp-sb-amazing-04",
+              "topik": "sosial-budaya",
               "pertanyaan": "Anda adalah relawan dalam program penyaluran makanan sahur gratis di bulan Ramadan. Seorang warga nonmuslim merasa risih karena keluarganya dibangunkan setiap subuh. Beberapa relawan menganggap protes itu berlebihan. Apa tindakan Anda?",
               "opsi": {
                 "A": "Menemui warga tersebut dan menjelaskan niat baik program serta minta maaf atas ketidaknyamanan.",
@@ -10995,6 +11157,7 @@
             },
             {
               "id": "tkp-sb-amazing-05",
+              "topik": "sosial-budaya",
               "pertanyaan": "Anda koordinator festival budaya kampus yang diikuti mahasiswa dari berbagai daerah. Beberapa panitia khawatir karena ada kelompok yang ingin menampilkan tarian dengan gerakan dan musik yang dianggap tidak biasa, sehingga bisa memicu komentar kurang nyaman dari peserta lain. Sikap Anda adalah…",
               "opsi": {
                 "A": "Membatasi pertunjukan yang dianggap terlalu berbeda agar suasana acara tetap terkendali.",
@@ -11048,6 +11211,7 @@
             },
             {
               "id": "tkp-sb-amazing-06",
+              "topik": "sosial-budaya",
               "pertanyaan": "Anda ASN yang baru dipindahtugaskan ke kantor cabang di daerah terpencil dan kesulitan beradaptasi dengan budaya setempat yang sangat berbeda. Sikap Anda adalah…",
               "opsi": {
                 "A": "Berbincang dengan penduduk lokal dan rekan kerja untuk memahami pandangan mereka tentang budaya setempat.",
@@ -11101,6 +11265,7 @@
             },
             {
               "id": "tkp-sb-amazing-07",
+              "topik": "sosial-budaya",
               "pertanyaan": "Di lingkungan Anda, seorang warga baru dari daerah kepulauan jarang dilibatkan dalam obrolan karena cara bicaranya cepat dan beberapa istilah daerahnya belum dipahami. Sebagian warga sebenarnya ingin mengenalnya, tetapi masih canggung. Sikap Anda adalah…",
               "opsi": {
                 "A": "Mengajak warga baru tersebut ikut kegiatan bersama agar lebih akrab dengan warga lain.",
@@ -11154,6 +11319,7 @@
             },
             {
               "id": "tkp-sb-amazing-08",
+              "topik": "sosial-budaya",
               "pertanyaan": "Anda pengurus organisasi kampus. Seorang anggota dari desa terpencil sangat menguasai materi, tetapi selalu menolak menjadi pembicara karena malu dengan logat daerahnya. Pengurus lain menilai ia mampu jika diberi dukungan. Sikap Anda adalah…",
               "opsi": {
                 "A": "Mengusulkan ia tampil di forum kecil terlebih dahulu agar keberaniannya tumbuh bertahap.",
@@ -11207,6 +11373,7 @@
             },
             {
               "id": "tkp-sb-amazing-09",
+              "topik": "sosial-budaya",
               "pertanyaan": "Anda ditugaskan melakukan survei lapangan di wilayah pedalaman yang masyarakatnya tertutup terhadap pendatang. Saat Anda datang, warga menjaga jarak dan enggan memberikan informasi. Sikap Anda adalah…",
               "opsi": {
                 "A": "Meminta pendampingan tokoh setempat untuk membangun kepercayaan sebelum mengumpulkan data.",
@@ -11260,6 +11427,7 @@
             },
             {
               "id": "tkp-sb-amazing-10",
+              "topik": "sosial-budaya",
               "pertanyaan": "Anda menjadi panitia lomba memasak antarwarga di kampung. Salah satu kelompok warga pendatang ingin membawa makanan khas daerahnya yang aromanya cukup kuat sehingga beberapa warga merasa kurang nyaman. Padahal kelompok tersebut ingin ikut memeriahkan acara dan mengenalkan budayanya. Sikap Anda adalah…",
               "opsi": {
                 "A": "Menyarankan kelompok tersebut membawa makanan khasnya pada acara lain yang lebih khusus membahas budaya daerah.",
@@ -11313,6 +11481,7 @@
             },
             {
               "id": "tkp-sb-amazing-11",
+              "topik": "sosial-budaya",
               "pertanyaan": "Di lingkungan Anda, beberapa warga baru dari luar daerah jarang ikut kerja bakti karena belum paham kebiasaan setempat dan canggung bergabung. Sebagian warga lama mulai menganggap mereka tidak peduli lingkungan. Sikap Anda adalah…",
               "opsi": {
                 "A": "Mengingatkan warga lama agar tidak cepat menilai sebelum memahami alasan warga baru.",
@@ -11366,6 +11535,7 @@
             },
             {
               "id": "tkp-sb-amazing-12",
+              "topik": "sosial-budaya",
               "pertanyaan": "Anda mahasiswa dan melihat seorang rekan dikucilkan mahasiswa lain karena latar belakang budayanya berbeda dari mayoritas. Sikap Anda adalah…",
               "opsi": {
                 "A": "Mengajak rekan tersebut bergabung dengan kelompok lain agar terbangun hubungan yang lebih baik.",
@@ -11419,6 +11589,7 @@
             },
             {
               "id": "tkp-sb-amazing-13",
+              "topik": "sosial-budaya",
               "pertanyaan": "Anda baru pindah ke desa yang rutin bergotong royong setiap akhir pekan, padahal Anda biasa mengunjungi orang tua di kota asal pada waktu tersebut. Sikap Anda adalah…",
               "opsi": {
                 "A": "Menjelaskan situasi Anda kepada warga dan menawarkan diri membantu gotong royong di hari lain.",

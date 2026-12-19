@@ -6,11 +6,11 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { Ikon } from './Ikon.jsx';
 import { Bloks } from './Blok.jsx';
-import { IsiSoal } from './Ujian.jsx';
+import { IsiSoal, LabelPoin } from './Ujian.jsx';
 import { html } from '../lib/teks.js';
 import { kurangiGerak } from '../lib/penyimpanan.js';
 import { usePantau } from '../lib/pantau.js';
-import { teksSumber } from '../../shared/latihan.js';
+import { teksSumber, aspekSoal } from '../../shared/latihan.js';
 
 // Tombol di bawah opsi. Sebelum memilih tampil sekunder agar tidak mengundang mengintip; setelah
 // memilih menjadi tombol utama "Cek jawaban"; setelah dibuka "Sembunyikan". Kunci yang pernah
@@ -44,7 +44,7 @@ function statusSoal(q, j) {
   return j.pilihan === q.jawaban ? 'benar' : 'salah';
 }
 
-function KartuSoal({ q, nomor, j, tersembunyi, judul, terkunci, onPilih, onBuka }) {
+function KartuSoal({ q, nomor, j, tersembunyi, judul, terkunci, aspek, onPilih, onBuka }) {
   const id = q.id || nomor;
   const pid = `pb-${id}`;
   const skor = q.skor || null;
@@ -82,6 +82,7 @@ function KartuSoal({ q, nomor, j, tersembunyi, judul, terkunci, onPilih, onBuka 
     <article className="soal teks-penuh scroll-mt-28 rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6" id={`soal-${id}`} hidden={tersembunyi}>
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <h3 className="soal-judul inline-flex items-center rounded-full bg-korpri-700 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white focus:outline-hidden" tabIndex={-1}>Soal {nomor}</h3>
+        <LabelPoin teks={aspek} />
         <LabelSumber s={q.sumber} />
       </div>
       <IsiSoal q={q} judul={judul} />
@@ -151,8 +152,9 @@ function KartuSoal({ q, nomor, j, tersembunyi, judul, terkunci, onPilih, onBuka 
  * @param {Array} p.daftar    soal subbab
  * @param {{href: string, label: string} | null} p.lanjut  materi berikutnya (subbab berisi sesudahnya)
  * @param {Map} p.judul       id heading di soal (siapkanJudul)
+ * @param {object} [p.subtes] subtes dari kisi-kisi, untuk label aspek soal TKP (aspekSoal)
  */
-export function Latihan({ daftar, lanjut, judul }) {
+export function Latihan({ daftar, lanjut, judul, subtes }) {
   const pantau = usePantau();
   const n = daftar.length;
   const [jawab, setJawab] = useState(() => daftar.map(() => KOSONG));
@@ -273,6 +275,7 @@ export function Latihan({ daftar, lanjut, judul }) {
               tersembunyi={i !== aktif}
               judul={judul}
               terkunci={Boolean(pantau)}
+              aspek={aspekSoal(q, subtes)}
               onPilih={(k) => !pantau && !jawab[i].dilihat && ubah(i, (j) => ({ ...j, pilihan: j.pilihan === k ? '' : k }))}
               onBuka={() => !pantau && ubah(i, (j) => ({ ...j, terbuka: !j.terbuka, dilihat: j.dilihat || !j.terbuka }))}
             />

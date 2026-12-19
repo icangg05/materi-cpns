@@ -3,7 +3,7 @@
 // dengan halaman: materi, referensi, lalu latihan soal beserta kunci dan pembahasannya.
 // Teks materi sudah memakai **tebal** dan *miring* gaya Markdown, jadi dipakai apa adanya. Gambar
 // tidak bisa ikut (hanya bisa dibuka setelah masuk), jadi ditulis sebagai keterangan [Gambar: …].
-import { teksSumber } from '../../shared/latihan.js';
+import { teksSumber, aspekSoal } from '../../shared/latihan.js';
 import { pecahanDatar } from '../../shared/pecahan.js';
 
 // Pecahan bersusun {{atas|bawah}} ditulis datar: (atas)/(bawah)
@@ -75,9 +75,9 @@ function bloks(daftar, geser = 0) {
   return (daftar || []).map((b) => blok(b, geser)).filter(Boolean).join('\n\n');
 }
 
-function soal(q, nomor) {
-  const sumber = teksSumber(q.sumber);
-  const bagian = [`### Soal ${nomor}${sumber ? ` (${sumber})` : ''}`];
+function soal(q, nomor, subtes) {
+  const label = [aspekSoal(q, subtes), teksSumber(q.sumber)].filter(Boolean).join(' · ');
+  const bagian = [`### Soal ${nomor}${label ? ` (${label})` : ''}`];
   bagian.push(Array.isArray(q.pertanyaan) ? bloks(q.pertanyaan, 2) : teks(q.pertanyaan));
   const opsi = Object.entries(q.opsi || {});
   if (opsi.length) bagian.push(opsi.map(([k, v]) => butirDaftar(teks(v), `- ${k}. `)).join('\n'));
@@ -90,7 +90,7 @@ function soal(q, nomor) {
 
 /**
  * Markdown satu subbab.
- * @param {{s: object, subtes: {kode: string, nama?: string}, bab: {judul: string}, situs?: string}} p
+ * @param {{s: object, subtes: {kode: string, nama?: string, topik?: Array}, bab: {judul: string}, situs?: string}} p
  */
 export function subbabMarkdown({ s, subtes, bab, situs = 'Ruang SKD CPNS 2026' }) {
   const bagian = [`# ${teks(s.judul)}${s.subjudul ? `: ${teks(s.subjudul)}` : ''}`];
@@ -108,7 +108,7 @@ export function subbabMarkdown({ s, subtes, bab, situs = 'Ruang SKD CPNS 2026' }
   }
 
   if (s.soal?.length) {
-    bagian.push('## Latihan Soal', ...s.soal.map((q, i) => soal(q, i + 1)));
+    bagian.push('## Latihan Soal', ...s.soal.map((q, i) => soal(q, i + 1, subtes)));
   }
   return `${bagian.join('\n\n')}\n`;
 }

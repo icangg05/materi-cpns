@@ -15,7 +15,7 @@ import { Link, Navigate, useLoaderData, useLocation, useNavigate, useParams, use
 import { Ikon } from '../komponen/Ikon.jsx';
 import { Bloks } from '../komponen/Blok.jsx';
 import { Rangkai } from '../komponen/Label.jsx';
-import { TOMBOL, IsiSoal, PilihanJawaban, PetaSoal, riwayatCocok } from '../komponen/Ujian.jsx';
+import { TOMBOL, IsiSoal, PilihanJawaban, PetaSoal, LabelPoin, riwayatCocok } from '../komponen/Ujian.jsx';
 import { BingkaiLatihan, LatihanTidakAda } from './LatihanBerwaktu.jsx';
 import { useAwal } from '../data.js';
 import { useJudul, SITUS } from '../lib/halaman.js';
@@ -196,7 +196,7 @@ function Tinjau({ subtes, latihan }) {
           <article ref={kartu} className="teks-penuh scroll-mt-24 rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6" aria-labelledby="judul-soal-tinjau">
             <div className="mb-3 flex flex-wrap items-center gap-2">
               <h2 id="judul-soal-tinjau" data-fokus-soal tabIndex={-1} className="inline-flex items-center rounded-full bg-korpri-700 px-3 py-1 font-display text-xs font-bold uppercase tracking-wide text-white focus:outline-hidden">Soal {i + 1}</h2>
-              {topik && <span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-1 font-display text-xs font-bold text-slate-700 ring-1 ring-inset ring-slate-200">{namaPoin(topik)}</span>}
+              <LabelPoin teks={topik && namaPoin(topik)} />
             </div>
             <IsiSoal q={q} />
             <div className="mt-5">

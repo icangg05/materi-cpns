@@ -27,7 +27,7 @@ import { Ikon } from '../komponen/Ikon.jsx';
 import { Header, Footer, Pita, LewatiKonten } from '../komponen/Bingkai.jsx';
 import { Dialog, useDialog } from '../komponen/Dialog.jsx';
 import { Rangkai } from '../komponen/Label.jsx';
-import { TOMBOL, IsiSoal, PilihanJawaban, PetaSoal, AlokasiWaktu, SorotanWaktu, ringkasAlokasi, RekapJawaban, RincianTopik, WARNA_AMBANG, teksAmbang, riwayatCocok } from '../komponen/Ujian.jsx';
+import { TOMBOL, IsiSoal, PilihanJawaban, PetaSoal, LabelPoin, AlokasiWaktu, SorotanWaktu, ringkasAlokasi, RekapJawaban, RincianTopik, WARNA_AMBANG, teksAmbang, riwayatCocok } from '../komponen/Ujian.jsx';
 import { useAwal } from '../data.js';
 import { usePantau } from '../lib/pantau.js';
 import { useJudul, SITUS } from '../lib/halaman.js';
@@ -35,7 +35,7 @@ import { tutupVideo } from '../lib/pemutar.js';
 import { tambahRiwayatLatihan, MAKS_RIWAYAT, kurangiGerak } from '../lib/penyimpanan.js';
 import { TEKS_WAKTU } from '../lib/waktu.js';
 import { url } from '../../shared/materi.js';
-import { NILAI_BENAR, pilihanDurasi, rekapHasil, ambangLatihan, statusAmbang, sidikSoal, acakOpsi, formatWaktu, waktuTerbaca } from '../../shared/latihan.js';
+import { NILAI_BENAR, aspekSoal, pilihanDurasi, rekapHasil, ambangLatihan, statusAmbang, sidikSoal, acakOpsi, formatWaktu, waktuTerbaca } from '../../shared/latihan.js';
 
 /** Tautan teks ke daftar latihan (atas dan bawah halaman persiapan, bawah halaman hasil). */
 const TAUTAN_DAFTAR = 'inline-flex min-h-[44px] items-center gap-1.5 rounded-full text-sm font-bold text-korpri-700 underline-offset-4 hover:text-korpri-900 hover:underline focus:outline-hidden focus-visible:ring-2 focus-visible:ring-korpri-400';
@@ -494,6 +494,8 @@ function Sesi({ subtes, latihan }) {
                     Soal {aktif + 1}{' '}
                     <span className="ml-1 font-semibold normal-case tracking-normal text-korpri-100">dari {n}</span>
                   </h2>
+                  {/* Soal TKP: aspeknya ikut tampil, seperti label di soal asli */}
+                  <LabelPoin teks={aspekSoal(q, subtes)} />
                   {ragu[aktif] && (
                     <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 font-display text-xs font-bold text-amber-900 ring-1 ring-inset ring-amber-300">
                       <Ikon n="bendera" className="h-3.5 w-3.5 shrink-0" /> Ragu-ragu

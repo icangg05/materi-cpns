@@ -139,6 +139,12 @@ function TabelSoal({ b }) {
   );
 }
 
+/** Label di samping nomor soal: poin kisi-kisi soal itu, mis. aspek TKP "Jejaring Kerja" (aspekSoal). */
+export function LabelPoin({ teks }) {
+  if (!teks) return null;
+  return <span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-1 font-display text-xs font-bold text-slate-700 ring-1 ring-inset ring-slate-200">{teks}</span>;
+}
+
 /** Pertanyaan: teks biasa atau deretan blok (bacaan, daftar pernyataan, tabel). */
 export function IsiSoal({ q, judul }) {
   return (

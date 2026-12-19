@@ -1,7 +1,7 @@
 // Mini Tryout (latihan berwaktu): penilaian, ambang batas, pilihan durasi, dan ringkasan, dipakai
 // bersama server (server/api.js) dan klien React. Satu latihan = satu file
 // materi/latihan/<subtes>-<nomor>.json (lihat README).
-import { totalSoal } from './materi.js';
+import { totalSoal, namaPoin } from './materi.js';
 
 /**
  * Penanda asal satu soal subbab, dari `sumber` di materi/*.json. Mengikuti label pengajar di video
@@ -13,6 +13,17 @@ export function teksSumber(s) {
   if (!s?.jenis) return '';
   if (s.jenis === 'asli') return `Soal asli SKD ${s.tahun}`;
   return `Model soal ${s.subtes || 'TIU'}${s.tahun ? ` SKD ${s.tahun}` : ''}`;
+}
+
+/**
+ * Aspek satu soal TKP, mis. "Jejaring Kerja": nama poin kisi-kisi dari `topik` soal itu, seperti label
+ * aspek di soal asli (diminta pengguna 2026-12-19). Soal tanpa `skor` (TWK, TIU) tidak berlabel.
+ * @param {object} subtes subtes dari kisi-kisi.json (berisi `topik`)
+ */
+export function aspekSoal(q, subtes) {
+  if (!q?.skor || !q.topik) return '';
+  const t = subtes?.topik?.find((x) => x.id === q.topik);
+  return t ? namaPoin(t) : '';
 }
 
 /** TWK & TIU: jawaban benar 5, salah atau kosong 0. TKP memakai `skor` per opsi (1–5), kosong 0. */
