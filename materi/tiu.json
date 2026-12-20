@@ -6907,6 +6907,1295 @@
       ]
     },
     {
+      "id": "analisis-tabel",
+      "judul": "Analisis Tabel",
+      "deskripsi": "Soal tabel TIU: data bersyarat, selisih dan kesimpulan, berhitung dari tabel, kombinasi kapasitas dengan biaya termurah, diskon dan keuntungan, serta produktivitas, dengan trik eliminasi, sumbang-menyumbang, dan Al Faiz Angka Cantik.",
+      "topik": "soal-cerita",
+      "subbab": [
+        {
+          "id": "konsep-trik",
+          "judul": "Konsep & Trik Menjawab",
+          "subjudul": "Baca pertanyaan, tandai syarat, eliminasi, baru hitung",
+          "referensi": [
+            { "judul": "Kelas SKD Part 1A TIU: Analisis Tabel (Al Faiz)", "url": "https://www.youtube.com/live/TbRhLt2xG_0" }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Analisis tabel keluar di SKD CPNS 2021, 2023, dan 2024, serta SKD kedinasan 2021, 2022, 2024, dan 2025. Datanya sudah ada di tabel; yang diuji adalah ketelitian membaca syarat dan kecepatan mengolah angka." },
+            { "type": "heading", "level": 2, "text": "Langkah Menjawab" },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                { "label": "Baca pertanyaan dulu", "text": "cari apa yang diminta dan syaratnya sebelum menatap tabel." },
+                { "label": "Tandai syarat", "text": "garis bawahi angka batas dan kata kuncinya: *minimal*, *di atas*, *maksimal*." },
+                { "label": "Eliminasi", "text": "coret baris yang gagal satu syarat, lalu coret opsi yang memuat baris itu." },
+                { "label": "Olah data bila perlu", "text": "jumlahkan, kalikan, atau hitung selisih hanya untuk baris yang tersisa." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Kata Batas" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Minimal", "text": "paling sedikit; angka batas **ikut** lolos (minimal 80 → nilai 80 lolos)." },
+                { "label": "Di atas, lebih dari", "text": "angka batas **tidak** lolos (di atas 88 → nilai 88 gagal)." },
+                { "label": "Maksimal", "text": "paling banyak; angka batas ikut lolos." }
+              ]
+            },
+            { "type": "paragraph", "text": "Kalau semua baris yang lolos tidak ada di satu opsi, pilih opsi yang **semua anggotanya lolos**, walau tidak lengkap." },
+            { "type": "heading", "level": 2, "text": "Berhitung Cepat" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Bandingkan jumlah", "text": "untuk mengurutkan rata-rata dengan banyak data yang sama, cukup bandingkan jumlahnya. Tidak perlu membagi." },
+                { "label": "Sumbang-menyumbang", "text": "nilai besar menyumbang ke nilai kecil sampai semuanya sama; angka itulah rata-ratanya: 70, 65, 75 → 70, 70, 70." },
+                { "label": "Buang nol", "text": "hitung dalam ribuan atau puluhan ribu, lalu kembalikan nolnya di akhir." },
+                { "label": "Olah dulu kalau aturannya beda", "text": "kolom yang dibagi dengan angka berbeda (A dibagi 2, B dibagi 3) punya bobot berbeda, jadi tetap diolah sebelum dijumlahkan." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Kombinasi Kapasitas dan Biaya" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Saring kapasitas", "text": "hitung total kapasitas tiap opsi. Kurang dari kebutuhan atau sisanya melebihi batas → gugur." },
+                { "label": "Batas per kendaraan", "text": "kalau batasnya untuk *setiap* bus, sisa kursi total boleh sampai batas dikali banyak bus." },
+                { "label": "Baru bandingkan biaya", "text": "hitung biaya hanya untuk opsi yang lolos saringan." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Al Faiz Angka Cantik" },
+            { "type": "paragraph", "text": "Rumus cepat untuk diskon, untung, dan rugi:" },
+            { "type": "rumus", "text": "\\text{HT} = \\text{HA} \\times \\text{AC}" },
+            { "type": "paragraph", "text": "HT = harga terakhir, HA = harga awal, AC = angka cantik dalam persen. Diskon dan rugi dikurangkan dari 100%, untung ditambahkan: diskon 20% → $\\text{AC} = 80\\%$, untung 20% → $\\text{AC} = 120\\%$." },
+            { "type": "paragraph", "text": "Contoh: setelah diskon 20% harganya Rp160.000, jadi $\\text{HA} = \\frac{160.000 \\times 100}{80} = 200.000$." },
+            { "type": "heading", "level": 2, "text": "Produktivitas dan Efektivitas" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Produktivitas", "text": "bagi dulu dengan jam kerja supaya angkanya bulat, lalu potong persen cacatnya." },
+                { "label": "Efektivitas total", "text": "peserta yang selesai (jumlah peserta dikali persen selesai), lalu dikali kenaikan nilai. Kenaikan rata-rata terbesar belum tentu totalnya terbesar." }
+              ]
+            }
+          ],
+          "soal": []
+        },
+        {
+          "id": "bersyarat",
+          "judul": "Model Bersyarat",
+          "subjudul": "Saring baris tabel dengan syarat, lalu cocokkan opsi",
+          "referensi": [
+            { "judul": "Kelas SKD Part 1A TIU: Analisis Tabel (Al Faiz)", "url": "https://www.youtube.com/live/TbRhLt2xG_0" }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Tandai angka batas dan kata kuncinya, coret baris yang gagal, lalu pilih opsi yang semua anggotanya lolos." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-at-01",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Perhatikan tabel berikut!" },
+                {
+                  "type": "table",
+                  "columns": ["Nama Toko", "Penjualan Bulanan (Unit)", "Pendapatan Bulanan (Rupiah)"],
+                  "rows": [
+                    ["Alpha", "1200", "50.000.000"],
+                    ["Beta", "800", "45.000.000"],
+                    ["Gamma", "1500", "55.000.000"],
+                    ["Delta", "900", "30.000.000"],
+                    ["Epsilon", "2000", "70.000.000"],
+                    ["Zeta", "1300", "60.000.000"],
+                    ["Eta", "700", "25.000.000"],
+                    ["Theta", "1000", "35.000.000"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Suatu toko dapat mendapatkan penghargaan jika memenuhi syarat penjualan bulanan minimal 1000 unit dan pendapatan bulanan minimal Rp50.000.000, maka toko yang bisa mendapatkan penghargaan adalah …" }
+              ],
+              "opsi": {
+                "A": "Alpha, Beta dan Gamma",
+                "B": "Alpha, Zeta dan Eta",
+                "C": "Alpha, Epsilon dan Zeta",
+                "D": "Epsilon, Zeta dan Theta",
+                "E": "Zeta, Eta dan Theta"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** coret baris yang gagal satu syarat, lalu pilih opsi yang semua anggotanya lolos." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Syarat 1", "text": "penjualan di bawah 1000: Beta, Delta, Eta dicoret" },
+                    { "label": "Syarat 2", "text": "pendapatan di bawah Rp50.000.000: Theta dicoret" },
+                    { "label": "Lolos", "text": "Alpha, Gamma, Epsilon, Zeta" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Gamma juga lolos tetapi tidak ada di opsi mana pun. Satu-satunya opsi yang semua anggotanya lolos adalah **Alpha, Epsilon dan Zeta**; opsi lain memuat Beta, Eta, atau Theta." },
+                { "type": "paragraph", "text": "Soal nomor 1 di video, dibahas mulai menit 08.58." }
+              ]
+            },
+            {
+              "id": "tiu-at-04",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Perhatikan tabel berikut!" },
+                {
+                  "type": "table",
+                  "columns": ["Nama Pegawai", "Jenis Kelamin", "Kehadiran Bulanan", "Nilai Kinerja"],
+                  "rows": [
+                    ["Andi", "Laki-Laki", "22", "88"],
+                    ["Budi", "Laki-Laki", "20", "92"],
+                    ["Citra", "Perempuan", "25", "85"],
+                    ["Dedi", "Laki-Laki", "18", "78"],
+                    ["Evi", "Perempuan", "23", "90"],
+                    ["Fina", "Perempuan", "21", "80"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Jika penghargaan karyawan teladan akan diberikan kepada pegawai dengan syarat kehadiran bulanan minimal 22 hari dan nilai kinerja diatas 88, maka pegawai yang akan menerima penghargaan adalah …" }
+              ],
+              "opsi": {
+                "A": "Andi",
+                "B": "Budi",
+                "C": "Citra",
+                "D": "Evi",
+                "E": "Fina"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** bedakan *minimal* dan *di atas*. Minimal 22 berarti 22 ikut lolos; di atas 88 berarti 88 tidak lolos." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Kehadiran", "text": "minimal 22 hari: Andi (22), Citra (25), Evi (23)" },
+                    { "label": "Kinerja", "text": "di atas 88: Andi tepat 88 gagal, Citra 85 gagal, Evi 90 lolos" },
+                    { "label": "Jawaban", "text": "**Evi**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Jebakan: Andi lolos syarat kehadiran dengan angka batas, tetapi gagal di kinerja karena syaratnya *di atas*, bukan *minimal*." },
+                { "type": "paragraph", "text": "Soal nomor 4 di video, dibahas mulai menit 15.21." }
+              ]
+            },
+            {
+              "id": "tiu-at-07",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Tabel berikut mencatat nilai mata pelajaran siswa yang direpresentasikan dalam bentuk kode seperti A001, A002, dan seterusnya. Siswa dapat mengikuti olimpiade jika nilai mata pelajaran X mereka minimal 8. Dari siswa yang memenuhi kriteria tersebut, hanya 3 siswa dengan kode teratas berdasarkan urutan kode yang akan dipilih untuk mengikuti olimpiade." },
+                {
+                  "type": "table",
+                  "columns": ["Kode Siswa", "Mapel X"],
+                  "rows": [
+                    ["A001", "7"],
+                    ["A002", "8"],
+                    ["A003", "9"],
+                    ["A004", "8"],
+                    ["A005", "6"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Siapa saja siswa yang akan dipilih untuk mengikuti olimpiade?" }
+              ],
+              "opsi": {
+                "A": "A002, A003, A005",
+                "B": "A002, A004, A005",
+                "C": "A003, A004, A005",
+                "D": "A001, A002, A003",
+                "E": "A002, A003, A004"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** dua syarat berurutan. Saring nilainya dulu, baru ambil 3 kode teratas dari yang lolos." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Saring", "text": "minimal 8: A001 (7) dan A005 (6) gugur" },
+                    { "label": "Kode teratas", "text": "sisanya A002, A003, A004, tepat 3 siswa" },
+                    { "label": "Jawaban", "text": "**A002, A003, A004**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Cara cepat: A, B, dan C memuat A005, D memuat A001, jadi hanya E yang tersisa." },
+                { "type": "paragraph", "text": "Soal nomor 7 di video, dibahas mulai menit 22.24." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "selisih-kesimpulan",
+          "judul": "Selisih & Kesimpulan",
+          "subjudul": "Bandingkan dua kolom atau kelompokkan baris",
+          "referensi": [
+            { "judul": "Kelas SKD Part 1A TIU: Analisis Tabel (Al Faiz)", "url": "https://www.youtube.com/live/TbRhLt2xG_0" }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Selisih selalu besar dikurangi kecil. Untuk kesimpulan, kelompokkan data persis seperti definisi di soal sebelum menilai opsi." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-at-06",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Perhatikan tabel berikut!" },
+                {
+                  "type": "table",
+                  "columns": ["Tahun", "Motor", "Mobil"],
+                  "rows": [
+                    ["2017", "42", "45"],
+                    ["2018", "41", "47"],
+                    ["2019", "55", "45"],
+                    ["2020", "67", "60"],
+                    ["2021", "40", "51"],
+                    ["2022", "51", "68"],
+                    ["2023", "48", "64"],
+                    ["2024", "40", "47"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Tabel di atas menunjukkan rata-rata jumlah kasus kecelakaan motor dan mobil di Kota X. Pada tahun berapakah terdapat selisih terbanyak angka kasus kecelakaan motor dan mobil?" }
+              ],
+              "opsi": {
+                "A": "Tahun 2018",
+                "B": "Tahun 2019",
+                "C": "Tahun 2021",
+                "D": "Tahun 2022",
+                "E": "Tahun 2023"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** selisih selalu yang besar dikurangi yang kecil, tidak peduli kolom mana yang lebih besar. Cukup hitung tahun yang ada di opsi." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "2018", "text": "$47 - 41 = 6$" },
+                    { "label": "2019", "text": "$55 - 45 = 10$" },
+                    { "label": "2021", "text": "$51 - 40 = 11$" },
+                    { "label": "2022", "text": "$68 - 51 = \\boldsymbol{17}$" },
+                    { "label": "2023", "text": "$64 - 48 = 16$" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Selisih terbanyak pada **tahun 2022**." },
+                { "type": "paragraph", "text": "Soal nomor 6 di video, dibahas mulai menit 20.38." }
+              ]
+            },
+            {
+              "id": "tiu-at-08",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Tabel berikut menunjukkan data jam pelajar membaca buku di perpustakaan sekolah pada hari Sabtu." },
+                {
+                  "type": "table",
+                  "columns": ["Jam Membaca", "Pelajar Kelas 11", "Pelajar Kelas 12"],
+                  "rows": [
+                    ["09.00", "15", "10"],
+                    ["10.00", "20", "25"],
+                    ["11.00", "30", "35"],
+                    ["12.00", "25", "20"],
+                    ["13.00", "10", "15"],
+                    ["14.00", "15", "20"],
+                    ["15.00", "35", "40"],
+                    ["16.00", "20", "30"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Jika membaca sebelum pukul 12.00 dianggap pelajar yang hobi membaca lebih awal dan membaca setelah pukul 14.00 dianggap pelajar yang hobi membaca diakhir waktu, berdasarkan data dalam tabel, pernyataan yang paling sesuai adalah …" }
+              ],
+              "opsi": {
+                "A": "Pelajar kelas 12 cenderung hobi membaca pada tengah hari.",
+                "B": "Pelajar kelas 11 cenderung hobi membaca pada tengah hari.",
+                "C": "Pelajar kelas 12 lebih hobi membaca sebelum pukul 15.00",
+                "D": "Pelajar kelas 11 dan kelas 12 cenderung hobi membaca di akhir waktu.",
+                "E": "Pelajar kelas 12 cenderung hobi membaca lebih awal dan akhir waktu."
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kelompokkan jam menurut definisi soal (awal 09.00–11.00, tengah 12.00–14.00, akhir 15.00–16.00), jumlahkan, lalu cek opsi satu per satu." },
+                {
+                  "type": "table",
+                  "columns": ["Kelompok Jam", "Kelas 11", "Kelas 12"],
+                  "rows": [
+                    ["Awal (09.00–11.00)", "$15 + 20 + 30 = 65$", "$10 + 25 + 35 = 70$"],
+                    ["Tengah (12.00–14.00)", "$25 + 10 + 15 = 50$", "$20 + 15 + 20 = 55$"],
+                    ["Akhir (15.00–16.00)", "$35 + 20 = 55$", "$40 + 30 = 70$"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Tengah hari paling sedikit di kedua kelas, jadi A dan B salah. Kelas 11 lebih banyak di awal daripada di akhir, jadi D salah. Kelas 12 paling banyak di awal dan akhir (sama-sama 70): **E**." },
+                { "type": "paragraph", "text": "C memakai batas pukul 15.00 yang tidak didefinisikan soal dan mencampur jam awal dengan tengah hari, jadi bukan pernyataan yang paling sesuai." },
+                { "type": "paragraph", "text": "Soal nomor 8 di video, dibahas mulai menit 25.43." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "berhitung",
+          "judul": "Model Berhitung",
+          "subjudul": "Jumlah, rata-rata, dan data yang diolah dulu",
+          "referensi": [
+            { "judul": "Kelas SKD Part 1A TIU: Analisis Tabel (Al Faiz)", "url": "https://www.youtube.com/live/TbRhLt2xG_0" }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Urutan rata-rata sama dengan urutan jumlah bila banyak datanya sama. Pakai sumbang-menyumbang untuk rata-rata, dan olah dulu bila tiap kolom punya aturan berbeda." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-at-09",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Di sebuah kelas, terdapat empat kelompok belajar, yaitu kelompok P, Q, R, dan S. Setiap kelompok mengikuti ujian dua mata pelajaran, yaitu Matematika dan Bahasa Inggris." },
+                {
+                  "type": "table",
+                  "columns": ["Kelompok", "Matematika", "Bahasa Inggris"],
+                  "rows": [
+                    ["P", "72", "81"],
+                    ["Q", "78", "75"],
+                    ["R", "80", "83"],
+                    ["S", "76", "84"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Kelompok dengan jumlah nilai rata-rata tertinggi dari kedua mata pelajaran akan menempati peringkat pertama, diikuti oleh kelompok dengan jumlah nilai rata-rata tertinggi kedua, dan seterusnya. Berdasarkan tabel di atas, kelompok yang menempati urutan pertama dan kedua di kelas adalah …" }
+              ],
+              "opsi": {
+                "A": "R dan S",
+                "B": "Q dan R",
+                "C": "S dan P",
+                "D": "R dan Q",
+                "E": "R dan P"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** setiap kelompok punya dua nilai, jadi urutan rata-rata sama dengan urutan jumlah. Tidak perlu dibagi 2." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "P", "text": "$72 + 81 = 153$" },
+                    { "label": "Q", "text": "$78 + 75 = 153$" },
+                    { "label": "R", "text": "$80 + 83 = 163$" },
+                    { "label": "S", "text": "$76 + 84 = 160$" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Pertama R (163), kedua S (160): **R dan S**." },
+                { "type": "paragraph", "text": "Soal nomor 9 di video, dibahas mulai menit 29.08." }
+              ]
+            },
+            {
+              "id": "tiu-at-11",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebuah pengujian dilakukan terhadap 5 peserta, dengan hasil nilai dari Pengujian A dan Pengujian B seperti yang tertera di tabel berikut:" },
+                {
+                  "type": "table",
+                  "columns": ["Peserta", "Nilai Pengujian A", "Nilai Pengujian B"],
+                  "rows": [
+                    ["P1", "80", "45"],
+                    ["P2", "72", "60"],
+                    ["P3", "48", "75"],
+                    ["P4", "60", "90"],
+                    ["P5", "56", "30"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Jika pengujian A hasilnya dibagi 2 sedangkan pengujian B dibagi 3. Urutkan peserta berdasarkan hasil total nilai yang sudah diolah dari terendah ke tertinggi." }
+              ],
+              "opsi": {
+                "A": "P4, P2, P1, P3, P5",
+                "B": "P4, P1, P2, P3, P5",
+                "C": "P4, P3, P1, P5, P2",
+                "D": "P5, P3, P1, P2, P4",
+                "E": "P5, P3, P2, P1, P4"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** olah dulu sesuai aturan, baru urutkan. Semua nilai A genap dan semua nilai B kelipatan 3, jadi pembagiannya ringan." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "P1", "text": "$40 + 15 = 55$" },
+                    { "label": "P2", "text": "$36 + 20 = 56$" },
+                    { "label": "P3", "text": "$24 + 25 = 49$" },
+                    { "label": "P4", "text": "$30 + 30 = 60$" },
+                    { "label": "P5", "text": "$28 + 10 = 38$" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Terendah ke tertinggi: **P5, P3, P1, P2, P4**." },
+                { "type": "paragraph", "text": "Jebakan: di video nilai mentahnya langsung dijumlahkan (125, 132, 123, 150, 86) dan kebetulan urutannya sama. Itu tidak selalu berlaku, karena dibagi 2 dan dibagi 3 membuat bobot kedua pengujian berbeda." },
+                { "type": "paragraph", "text": "Soal nomor 11 di video, dibahas mulai menit 33.50." }
+              ]
+            },
+            {
+              "id": "tiu-at-12",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Perhatikan tabel berikut!" },
+                {
+                  "type": "table",
+                  "columns": ["Peserta", "Percobaan 1", "Percobaan 2", "Percobaan 3"],
+                  "rows": [
+                    ["Arsy", "70", "65", "75"],
+                    ["Budi", "60", "70", "65"],
+                    ["Citra", "80", "85", "75"],
+                    ["Dedi", "55", "65", "60"],
+                    ["Elvi", "75", "70", "80"],
+                    ["Fina", "65", "70", "69"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Enam orang peserta mengikuti lomba memanah dengan tiga kali percobaan untuk masing-masing peserta. Nilai rata-rata dari tiga percobaan ini menentukan peringkat mereka. Berdasarkan hasil yang ada, tentukan urutan peringkat dari tiga peserta dengan nilai rata-rata terendah." }
+              ],
+              "opsi": {
+                "A": "Fina, Citra, Arsy",
+                "B": "Dedi, Budi, Elvi",
+                "C": "Arsy, Budi, Fina",
+                "D": "Dedi, Budi, Fina",
+                "E": "Dedi, Elvi, Fina"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** sumbang-menyumbang. Nilai besar menyumbang ke nilai kecil sampai ketiganya sama; angka itulah rata-ratanya." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Arsy", "text": "75 menyumbang 5 ke 65 → $70$" },
+                    { "label": "Budi", "text": "70 menyumbang 5 ke 60 → $65$" },
+                    { "label": "Citra", "text": "85 menyumbang 5 ke 75 → $80$" },
+                    { "label": "Dedi", "text": "65 menyumbang 5 ke 55 → $60$" },
+                    { "label": "Elvi", "text": "80 menyumbang 5 ke 70 → $75$" },
+                    { "label": "Fina", "text": "70 menyumbang 2 dan 69 menyumbang 1 ke 65 → $68$" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Tiga terendah dari yang paling rendah: Dedi (60), Budi (65), Fina (68): **D**." },
+                { "type": "paragraph", "text": "Soal nomor 12 di video, dibahas mulai menit 40.57." }
+              ]
+            },
+            {
+              "id": "tiu-at-14",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Tiga sekolah (P, Q, R) mengikuti lomba Matematika, IPA, dan IPS. Berikut adalah tabel hasil jawaban mereka:" },
+                {
+                  "type": "table",
+                  "columns": ["Sekolah", "Mata Pelajaran", "Benar", "Salah"],
+                  "rows": [
+                    ["P", "Matematika", "23", "1"],
+                    ["", "IPA", "16", "9"],
+                    ["", "IPS", "17", "3"],
+                    ["Q", "Matematika", "20", "4"],
+                    ["", "IPA", "18", "6"],
+                    ["", "IPS", "19", "1"],
+                    ["R", "Matematika", "21", "3"],
+                    ["", "IPA", "17", "7"],
+                    ["", "IPS", "18", "2"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Aturan Penilaian:\nBenar = 5 poin\nSalah = 1 poin\nSekolah dengan total poin tertinggi adalah:" }
+              ],
+              "opsi": {
+                "A": "Sekolah P",
+                "B": "Sekolah Q",
+                "C": "Sekolah R",
+                "D": "Sekolah P dan Q memiliki poin yang sama",
+                "E": "Sekolah Q dan R memiliki poin yang sama"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** jumlahkan benar dan salah per sekolah dulu, baru kalikan poinnya sekali saja." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "P", "text": "benar $23 + 16 + 17 = 56$ dan salah $1 + 9 + 3 = 13$ sehingga poinnya $56 \\times 5 + 13 = 293$" },
+                    { "label": "Q", "text": "benar $20 + 18 + 19 = 57$ dan salah $4 + 6 + 1 = 11$ sehingga poinnya $57 \\times 5 + 11 = 296$" },
+                    { "label": "R", "text": "benar $21 + 17 + 18 = 56$ dan salah $3 + 7 + 2 = 12$ sehingga poinnya $56 \\times 5 + 12 = 292$" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Tertinggi **Sekolah Q** (296). Kalau salah justru mengurangi 1 poin, Q tetap tertinggi (274, P 267, R 268)." },
+                { "type": "paragraph", "text": "Soal nomor 14 di video, dibahas mulai menit 50.06." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kapasitas-biaya",
+          "judul": "Kapasitas & Biaya Termurah",
+          "subjudul": "Saring kapasitas, baru bandingkan biaya",
+          "referensi": [
+            { "judul": "Kelas SKD Part 1A TIU: Analisis Tabel (Al Faiz)", "url": "https://www.youtube.com/live/TbRhLt2xG_0" }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Hitung kapasitas total tiap opsi dan bandingkan dengan kebutuhan serta batas kursi kosong. Biaya hanya dihitung untuk opsi yang lolos." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-at-15",
+              "sumber": { "jenis": "asli", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebanyak 600 wisatawan akan diangkut menggunakan beberapa bus. Tersedia tiga jenis bus dengan kapasitas sebagai berikut." },
+                {
+                  "type": "table",
+                  "columns": ["Jenis Bus", "Kapasitas"],
+                  "rows": [
+                    ["Bus A", "30 orang"],
+                    ["Bus B", "60 orang"],
+                    ["Bus C", "90 orang"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Dengan ketentuan sebagai berikut:\n(1) Seluruh wisatawan harus dapat terangkut.\n(2) Setiap bus yang digunakan tidak boleh memiliki lebih dari 20 kursi kosong.\nKombinasi bus yang dapat memenuhi seluruh ketentuan tersebut adalah …" }
+              ],
+              "opsi": {
+                "A": "2 Bus A, 2 Bus B, dan 4 Bus C",
+                "B": "1 Bus A, 4 Bus B, dan 4 Bus C",
+                "C": "3 Bus A, 2 Bus B, dan 4 Bus C",
+                "D": "1 Bus A, 1 Bus B, dan 8 Bus C",
+                "E": "2 Bus A, 1 Bus B, dan 8 Bus C"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** hitung kapasitas total tiap opsi. Kurang dari 600 langsung gugur; sisanya dibandingkan dengan batas kursi kosong." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "$60 + 120 + 360 = 540$ kursi, kurang" },
+                    { "label": "B", "text": "$30 + 240 + 360 = 630$ kursi, kosong 30 kursi di 9 bus" },
+                    { "label": "C", "text": "$90 + 120 + 360 = 570$ kursi, kurang" },
+                    { "label": "D", "text": "$30 + 60 + 720 = 810$ kursi, kosong 210 kursi di 10 bus" },
+                    { "label": "E", "text": "$60 + 60 + 720 = 840$ kursi, kosong 240 kursi di 11 bus" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Cara cepat: 8 Bus C saja sudah $8 \\times 90 = 720$ kursi, jauh di atas 600, jadi D dan E tidak perlu dihitung lengkap. Batasnya per bus: 10 bus paling banyak punya $10 \\times 20 = 200$ kursi kosong (D punya 210), 11 bus paling banyak 220 (E punya 240)." },
+                { "type": "paragraph", "text": "B hanya 30 kursi kosong. Disebar ke 9 bus, rata-rata sekitar 3 kursi kosong per bus, jauh di bawah 20: **B**." },
+                { "type": "paragraph", "text": "Soal nomor 15 di video, dibahas mulai menit 53.55." }
+              ]
+            },
+            {
+              "id": "tiu-at-17",
+              "sumber": { "jenis": "asli", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebuah sekolah akan menyewa kendaraan untuk kegiatan study tour. Tersedia lima jenis kendaraan dengan kapasitas dan harga sewa sebagai berikut." },
+                {
+                  "type": "table",
+                  "columns": ["Kendaraan", "Kapasitas", "Harga Sewa"],
+                  "rows": [
+                    ["A", "40 kursi", "Rp1.800.000"],
+                    ["B", "50 kursi", "Rp2.400.000"],
+                    ["C", "30 kursi", "Rp1.350.000"],
+                    ["D", "45 kursi", "Rp2.000.000"],
+                    ["E", "60 kursi", "Rp2.800.000"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Dengan ketentuan:" },
+                {
+                  "type": "list",
+                  "items": ["Jumlah siswa yang akan diangkut adalah 200 orang.", "Jumlah kursi kosong maksimal 10 kursi.", "Kendaraan yang disewa harus memenuhi kebutuhan seluruh siswa."]
+                },
+                { "type": "paragraph", "text": "Di antara pilihan berikut, manakah kombinasi kendaraan yang memenuhi ketentuan dengan biaya sewa paling rendah?" }
+              ],
+              "opsi": {
+                "A": "2 mobil A dan 3 mobil C",
+                "B": "1 mobil A, 1 mobil C, dan 3 mobil D",
+                "C": "2 mobil B dan 2 mobil D",
+                "D": "5 mobil A",
+                "E": "1 mobil B, 2 mobil C, dan 2 mobil D"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** saring kapasitas dulu (200 sampai 210 kursi), baru bandingkan biaya opsi yang lolos." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "$80 + 90 = 170$ kursi, kurang" },
+                    { "label": "B", "text": "$40 + 30 + 135 = 205$ kursi, biaya $1{,}8 + 1{,}35 + 6 = 9{,}15$ juta" },
+                    { "label": "C", "text": "$100 + 90 = 190$ kursi, kurang" },
+                    { "label": "D", "text": "$5 \\times 40 = 200$ kursi, biaya $5 \\times 1{,}8 = 9$ juta" },
+                    { "label": "E", "text": "$50 + 60 + 90 = 200$ kursi, biaya $2{,}4 + 2{,}7 + 4 = 9{,}1$ juta" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Biaya paling rendah **5 mobil A** (Rp9.000.000)." },
+                { "type": "paragraph", "text": "Soal nomor 17 di video, dibahas mulai menit 1.11.29." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "diskon-keuntungan",
+          "judul": "Diskon & Keuntungan",
+          "subjudul": "Al Faiz Angka Cantik untuk harga, untung, dan pendapatan",
+          "referensi": [
+            { "judul": "Kelas SKD Part 1A TIU: Analisis Tabel (Al Faiz)", "url": "https://www.youtube.com/live/TbRhLt2xG_0" }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "$\\text{HT} = \\text{HA} \\times \\text{AC}$. Diskon dan rugi dikurangkan dari 100%, untung ditambahkan. Setelah harga per barang diketahui, kalikan dengan jumlah dari tabel." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-at-22",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebuah handphone dijual dengan harga Rp4.000.000 sebelum diskon. Jika diberikan diskon 10%, berapakah harga setelah diskon?" }
+              ],
+              "opsi": {
+                "A": "Rp3.400.000",
+                "B": "Rp3.500.000",
+                "C": "Rp3.600.000",
+                "D": "Rp3.700.000",
+                "E": "Rp3.800.000"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** Al Faiz Angka Cantik. Diskon 10% → $\\text{AC} = 90\\%$." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Rumus", "text": "$\\text{HT} = \\text{HA} \\times \\text{AC}$" },
+                    { "label": "Hitung", "text": "$4.000.000 \\times 90\\% = \\boldsymbol{3.600.000}$" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 22 di video, dibahas mulai menit 1.30.32." }
+              ]
+            },
+            {
+              "id": "tiu-at-24",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Seorang pedagang membeli sebuah tas dengan harga Rp200.000. Dia kemudian menjualnya dengan harga Rp240.000 setelah memberikan diskon sebesar 20%. Berapakah harga jual sebelum diskon?" }
+              ],
+              "opsi": {
+                "A": "Rp250.000",
+                "B": "Rp280.000",
+                "C": "Rp290.000",
+                "D": "Rp300.000",
+                "E": "Rp360.000"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** harga beli Rp200.000 hanya pengecoh. Rp240.000 adalah harga setelah diskon (HT); yang dicari HA." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Angka cantik", "text": "diskon 20% → $\\text{AC} = 80\\%$" },
+                    { "label": "Rumus", "text": "$240.000 = \\text{HA} \\times 80\\%$" },
+                    { "label": "Hitung", "text": "$\\text{HA} = \\frac{240.000 \\times 100}{80} = \\boldsymbol{300.000}$" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 24 di video, dibahas mulai menit 1.35.19." }
+              ]
+            },
+            {
+              "id": "tiu-at-25",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Perhatikan tabel berikut!" },
+                {
+                  "type": "table",
+                  "columns": ["No", "Jenis Barang", "Harga Jual"],
+                  "rows": [
+                    ["1.", "Sepatu A", "Rp150.000"],
+                    ["2.", "Sepatu B", "Rp180.000"],
+                    ["3.", "Sepatu C", "Rp200.000"],
+                    ["4.", "Sandal D", "Rp330.000"],
+                    ["5.", "Sandal E", "Rp420.000"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Pada tabel terlihat bahwa Produk A menjual dua jenis barang, yaitu sepatu dan sandal. Sepatu memberikan keuntungan sebesar 20% dari harga jual, sedangkan sandal memberikan keuntungan sebesar 10% dari harga jual. Berdasarkan persentase keuntungan tersebut, produk manakah yang memberikan keuntungan lebih besar?" }
+              ],
+              "opsi": {
+                "A": "Sepatu A",
+                "B": "Sepatu B",
+                "C": "Sepatu C",
+                "D": "Sandal D",
+                "E": "Sandal E"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** persen keuntungan dalam satu jenis sama, jadi di tiap jenis cukup ambil yang harganya tertinggi. Lalu bandingkan dua calon itu saja." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Sepatu C", "text": "$20\\% \\times 200.000 = 40.000$" },
+                    { "label": "Sandal E", "text": "$10\\% \\times 420.000 = 42.000$" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Keuntungan terbesar **Sandal E** (Rp42.000)." },
+                { "type": "paragraph", "text": "Soal nomor 25 di video, dibahas mulai menit 1.35.34." }
+              ]
+            },
+            {
+              "id": "tiu-at-26",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Diberikan tabel berikut mengenai jumlah penjualan sepatu dan sandal di empat toko:" },
+                {
+                  "type": "table",
+                  "columns": ["Toko", "Sepatu", "Sandal"],
+                  "rows": [
+                    ["A", "120", "150"],
+                    ["B", "180", "200"],
+                    ["C", "100", "220"],
+                    ["D", "150", "180"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Diketahui harga sandal Rp50.000 dan harga sepatu Rp200.000. Jika sandal mendapatkan diskon sebesar 10% dan sepatu mendapatkan diskon 20%, toko manakah yang memperoleh pendapatan paling besar?" }
+              ],
+              "opsi": {
+                "A": "Toko A",
+                "B": "Toko B",
+                "C": "Toko C",
+                "D": "Toko D",
+                "E": "Toko E"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** pakai angka cantik untuk harga setelah diskon: sepatu $200.000 \\times 80\\% = 160.000$, sandal $50.000 \\times 90\\% = 45.000$. Hitung dalam ribuan." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "$120 \\times 160 + 150 \\times 45 = 25.950$" },
+                    { "label": "B", "text": "$180 \\times 160 + 200 \\times 45 = 37.800$" },
+                    { "label": "C", "text": "$100 \\times 160 + 220 \\times 45 = 25.900$" },
+                    { "label": "D", "text": "$150 \\times 160 + 180 \\times 45 = 32.100$" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Pendapatan terbesar **Toko B** (Rp37.800.000). Tanpa menghitung pun terlihat: B menjual sepatu dan sandal lebih banyak daripada A dan D, dan dibanding C, sepatunya lebih banyak 80 pasang sementara sandalnya hanya kalah 20." },
+                { "type": "paragraph", "text": "Soal nomor 26 di video, dibahas mulai menit 1.38.55." }
+              ]
+            },
+            {
+              "id": "tiu-at-28",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebuah perusahaan travel memiliki data perjalanan dalam sebulan yang mencakup jumlah perjalanan yang jadi berangkat dan jumlah perjalanan yang dibatalkan. Setiap perjalanan yang jadi memberikan keuntungan Rp50.000,00, sedangkan setiap perjalanan yang dibatalkan memberikan kerugian Rp20.000,00. Berikut adalah tabel data perjalanan dari lima cabang travel:" },
+                {
+                  "type": "table",
+                  "columns": ["Travel", "Perjalanan Berangkat (Jadi)", "Perjalanan Dibatalkan"],
+                  "rows": [
+                    ["Travel A", "120", "15"],
+                    ["Travel B", "100", "10"],
+                    ["Travel C", "125", "20"],
+                    ["Travel D", "115", "5"],
+                    ["Travel E", "115", "15"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Manakah travel yang mendapatkan keuntungan bersih paling banyak?" }
+              ],
+              "opsi": {
+                "A": "Travel A",
+                "B": "Travel B",
+                "C": "Travel C",
+                "D": "Travel D",
+                "E": "Travel E"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** buang empat nol: hitung dalam puluhan ribu, untung 5 per perjalanan jadi dan rugi 2 per perjalanan batal." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "$120 \\times 5 - 15 \\times 2 = 570$" },
+                    { "label": "B", "text": "$100 \\times 5 - 10 \\times 2 = 480$" },
+                    { "label": "C", "text": "$125 \\times 5 - 20 \\times 2 = 585$" },
+                    { "label": "D", "text": "$115 \\times 5 - 5 \\times 2 = 565$" },
+                    { "label": "E", "text": "$115 \\times 5 - 15 \\times 2 = 545$" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Terbesar **Travel C** (Rp5.850.000)." },
+                { "type": "paragraph", "text": "Soal nomor 28 di video, dibahas mulai menit 1.47.06." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "produktivitas-efektivitas",
+          "judul": "Produktivitas & Efektivitas",
+          "subjudul": "Olah persen dan jam sebelum membandingkan",
+          "referensi": [
+            { "judul": "Kelas SKD Part 1A TIU: Analisis Tabel (Al Faiz)", "url": "https://www.youtube.com/live/TbRhLt2xG_0" }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Produktivitas: bagi jam kerja, lalu potong persen cacat. Efektivitas total: peserta yang selesai dikali kenaikan nilai." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-at-29",
+              "sumber": { "jenis": "asli", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebuah perusahaan manufaktur melakukan evaluasi produktivitas terhadap lima tim produksi. Setiap tim memiliki waktu kerja, jumlah produk yang dihasilkan, dan persentase produk cacat yang berbeda. Data evaluasi selama satu hari disajikan dalam tabel berikut." },
+                {
+                  "type": "table",
+                  "columns": ["Tim", "Waktu Kerja", "Total Produksi", "Produksi Cacat"],
+                  "rows": [
+                    ["A", "8 jam", "800", "5%"],
+                    ["B", "7,5 jam", "750", "4%"],
+                    ["C", "6 jam", "630", "10%"],
+                    ["D", "8 jam", "850", "8%"],
+                    ["E", "6 jam", "600", "2%"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Produktivitas setiap tim dihitung berdasarkan rata-rata jumlah produk layak jual yang dihasilkan setiap jam. Produk layak jual merupakan produk yang tidak mengalami cacat. Berdasarkan data tersebut, tim yang memiliki produktivitas tertinggi adalah …" }
+              ],
+              "opsi": {
+                "A": "Tim A",
+                "B": "Tim B",
+                "C": "Tim C",
+                "D": "Tim D",
+                "E": "Tim E"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** bagi dulu dengan jam kerja (hasilnya angka bulat), baru potong persen cacatnya." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "$\\frac{800}{8} = 100$ lalu dipotong 5% → 95" },
+                    { "label": "B", "text": "$\\frac{750}{7{,}5} = 100$ lalu dipotong 4% → 96" },
+                    { "label": "C", "text": "$\\frac{630}{6} = 105$ lalu dipotong 10% → $94{,}5$" },
+                    { "label": "D", "text": "$\\frac{850}{8} = 106{,}25$ lalu dipotong 8% → $97{,}75$" },
+                    { "label": "E", "text": "$\\frac{600}{6} = 100$ lalu dipotong 2% → 98" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Tertinggi **Tim E** (98 produk layak per jam)." },
+                { "type": "paragraph", "text": "Soal nomor 29 di video, dibahas mulai menit 1.50.06." }
+              ]
+            },
+            {
+              "id": "tiu-at-30",
+              "sumber": { "jenis": "asli", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Data lima program pelatihan disajikan pada tabel berikut." },
+                {
+                  "type": "table",
+                  "columns": ["Program", "Peserta", "Selesai", "Nilai Sebelum", "Nilai Sesudah"],
+                  "rows": [
+                    ["P", "100", "90%", "70", "80"],
+                    ["Q", "120", "80%", "72", "84"],
+                    ["R", "90", "100%", "75", "85"],
+                    ["S", "100", "80%", "68", "81"],
+                    ["T", "125", "80%", "74", "85"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Efektivitas keseluruhan dihitung berdasarkan total peningkatan nilai seluruh peserta yang menyelesaikan pelatihan. Program dengan dampak peningkatan terbesar adalah …" }
+              ],
+              "opsi": {
+                "A": "Program P",
+                "B": "Program Q",
+                "C": "Program R",
+                "D": "Program S",
+                "E": "Program T"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** hitung dulu peserta yang selesai (persennya membuat angka bulat), lalu kalikan dengan kenaikan nilai." },
+                { "type": "rumus", "text": "\\text{total} = \\text{peserta selesai} \\times \\text{kenaikan nilai}" },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "P", "text": "$90 \\times 10 = 900$" },
+                    { "label": "Q", "text": "$96 \\times 12 = 1.152$" },
+                    { "label": "R", "text": "$90 \\times 10 = 900$" },
+                    { "label": "S", "text": "$80 \\times 13 = 1.040$" },
+                    { "label": "T", "text": "$100 \\times 11 = 1.100$" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Terbesar **Program Q**. Jebakan: kenaikan rata-rata terbesar ada di S (13), tetapi yang diminta total seluruh peserta." },
+                { "type": "paragraph", "text": "Soal nomor 30 di video, ditampilkan mulai menit 1.55.25." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "amazing-tiu",
+          "judul": "Amazing TIU",
+          "subjudul": "10 soal lembar Amazing Analisis Tabel",
+          "konten": [
+            { "type": "paragraph", "text": "Lembar tugas Amazing Analisis Tabel dari kelas yang sama. Kuncinya dihitung ulang karena lembar ini datang tanpa lembar jawaban." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-at-amazing-01",
+              "sumber": { "jenis": "model", "tahun": 2025 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Tabel berikut menunjukkan nilai akhir dan usia empat peserta pelatihan administrasi." },
+                {
+                  "type": "table",
+                  "columns": ["Nama", "Nilai Akhir", "Usia (tahun)"],
+                  "rows": [
+                    ["Alya", "86", "22"],
+                    ["Bima", "78", "21"],
+                    ["Citra", "86", "20"],
+                    ["Damar", "72", "23"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Tentukan urutan peserta berdasarkan nilai dari yang terendah ke tertinggi. Jika terdapat nilai yang sama, peserta yang berusia lebih muda ditempatkan lebih dahulu." }
+              ],
+              "opsi": {
+                "A": "Damar, Bima, Alya, Citra",
+                "B": "Bima, Damar, Citra, Alya",
+                "C": "Damar, Bima, Citra, Alya",
+                "D": "Citra, Alya, Bima, Damar",
+                "E": "Damar, Citra, Bima, Alya"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** urutkan nilai dulu; usia hanya dipakai untuk nilai yang kembar." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Nilai", "text": "72 (Damar), 78 (Bima), 86 (Alya dan Citra)" },
+                    { "label": "Nilai sama", "text": "Citra 20 tahun lebih muda dari Alya 22 tahun, jadi Citra dulu" },
+                    { "label": "Urutan", "text": "**Damar, Bima, Citra, Alya**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Opsi A menaruh Alya sebelum Citra: aturan usianya terbalik." }
+              ]
+            },
+            {
+              "id": "tiu-at-amazing-02",
+              "sumber": { "jenis": "model", "tahun": 2025 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Empat peserta lomba menulis memperoleh nilai seperti pada tabel berikut." },
+                {
+                  "type": "table",
+                  "columns": ["Nama", "Nilai", "Usia (tahun)"],
+                  "rows": [
+                    ["Hana", "68", "24"],
+                    ["Irfan", "76", "22"],
+                    ["Jihan", "76", "20"],
+                    ["Kevin", "64", "21"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Urutkan peserta berdasarkan nilai dari yang terendah ke tertinggi. Apabila nilainya sama, urutkan berdasarkan usia termuda lebih dahulu." }
+              ],
+              "opsi": {
+                "A": "Kevin, Hana, Jihan, Irfan",
+                "B": "Kevin, Hana, Irfan, Jihan",
+                "C": "Hana, Kevin, Jihan, Irfan",
+                "D": "Kevin, Jihan, Hana, Irfan",
+                "E": "Jihan, Irfan, Hana, Kevin"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** sama seperti soal sebelumnya: nilai dulu, usia hanya untuk yang kembar." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Nilai", "text": "64 (Kevin), 68 (Hana), 76 (Irfan dan Jihan)" },
+                    { "label": "Nilai sama", "text": "Jihan 20 tahun lebih muda dari Irfan 22 tahun" },
+                    { "label": "Urutan", "text": "**Kevin, Hana, Jihan, Irfan**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Opsi B (Irfan sebelum Jihan) adalah jebakan aturan usia." }
+              ]
+            },
+            {
+              "id": "tiu-at-amazing-03",
+              "sumber": { "jenis": "model", "tahun": 2025 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Perhatikan tabel berikut yang menunjukkan nilai tes teknis dan tes wawancara lima peserta seleksi tenaga administrasi." },
+                {
+                  "type": "table",
+                  "columns": ["Nama", "Tes Teknis", "Tes Wawancara"],
+                  "rows": [
+                    ["Laras", "440", "450"],
+                    ["Miko", "470", "400"],
+                    ["Nadia", "490", "420"],
+                    ["Oki", "460", "430"],
+                    ["Putri", "510", "380"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Peserta yang dapat dipilih harus memperoleh nilai tes teknis minimal 460 dan tes wawancara minimal 400. Dari peserta yang memenuhi syarat, tiga peserta dipilih berdasarkan jumlah nilai kedua tes tertinggi. Urutan peringkat pertama, kedua, dan ketiga adalah …" }
+              ],
+              "opsi": {
+                "A": "Nadia, Miko, Oki",
+                "B": "Nadia, Oki, Miko",
+                "C": "Putri, Nadia, Oki",
+                "D": "Oki, Nadia, Miko",
+                "E": "Laras, Oki, Miko"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** saring syarat dulu, baru jumlahkan yang lolos. Opsi yang memuat peserta gugur langsung dicoret." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Saring", "text": "Laras (teknis 440) dan Putri (wawancara 380) gugur, jadi C dan E dicoret" },
+                    { "label": "Jumlah", "text": "Nadia $490 + 420 = 910$ disusul Oki $460 + 430 = 890$ dan Miko $470 + 400 = 870$" },
+                    { "label": "Urutan", "text": "**Nadia, Oki, Miko**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Miko tepat 400 dan Oki tepat 460 tetap lolos, karena syaratnya *minimal*." }
+              ]
+            },
+            {
+              "id": "tiu-at-amazing-04",
+              "sumber": { "jenis": "model", "tahun": 2025 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Lima calon pemandu wisata mengikuti tes pengetahuan wilayah dan bahasa asing. Nilai mereka disajikan pada tabel berikut." },
+                {
+                  "type": "table",
+                  "columns": ["Nama", "Pengetahuan Wilayah", "Bahasa Asing"],
+                  "rows": [
+                    ["Arman", "82", "86"],
+                    ["Bella", "92", "78"],
+                    ["Celia", "80", "91"],
+                    ["Dimas", "77", "84"],
+                    ["Elin", "74", "93"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Syarat kelulusan adalah nilai pengetahuan wilayah minimal 75 dan nilai bahasa asing minimal 82. Berdasarkan data tersebut, urutan tiga peserta yang lulus dengan jumlah nilai tertinggi hingga terendah adalah …" }
+              ],
+              "opsi": {
+                "A": "Bella, Celia, Arman",
+                "B": "Arman, Celia, Dimas",
+                "C": "Celia, Elin, Arman",
+                "D": "Celia, Arman, Dimas",
+                "E": "Dimas, Arman, Celia"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** saring dulu, lalu jumlahkan. Opsi yang memuat Bella atau Elin gugur." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Saring", "text": "Bella (bahasa asing 78) dan Elin (wilayah 74) gugur, jadi A dan C dicoret" },
+                    { "label": "Jumlah", "text": "Celia $80 + 91 = 171$ disusul Arman $82 + 86 = 168$ dan Dimas $77 + 84 = 161$" },
+                    { "label": "Urutan", "text": "**Celia, Arman, Dimas**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "B dan E berisi tiga peserta yang benar, tetapi urutannya salah." }
+              ]
+            },
+            {
+              "id": "tiu-at-amazing-05",
+              "sumber": { "jenis": "model", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebanyak 480 pengunjung akan diangkut menuju sebuah pulau wisata. Tersedia tiga jenis kapal dengan kapasitas sebagai berikut." },
+                {
+                  "type": "table",
+                  "columns": ["Jenis Kapal", "Kapasitas"],
+                  "rows": [
+                    ["Kapal A", "24 orang"],
+                    ["Kapal B", "48 orang"],
+                    ["Kapal C", "72 orang"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Dengan ketentuan sebagai berikut:\n(1) Seluruh pengunjung harus dapat terangkut.\n(2) Setiap kapal yang digunakan tidak boleh memiliki lebih dari 16 kursi kosong.\nKombinasi kapal yang dapat memenuhi seluruh ketentuan tersebut adalah …" }
+              ],
+              "opsi": {
+                "A": "2 kapal A, 2 kapal B, dan 4 kapal C",
+                "B": "1 kapal A, 1 kapal B, dan 8 kapal C",
+                "C": "3 kapal A, 2 kapal B, dan 4 kapal C",
+                "D": "2 kapal A, 1 kapal B, dan 8 kapal C",
+                "E": "1 kapal A, 4 kapal B, dan 4 kapal C"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** sama seperti soal bus: kapasitas total dulu, lalu bandingkan kursi kosong dengan 16 dikali banyak kapal." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "$48 + 96 + 288 = 432$ kursi, kurang" },
+                    { "label": "B", "text": "$24 + 48 + 576 = 648$ kursi, kosong 168 di 10 kapal padahal paling banyak $10 \\times 16 = 160$" },
+                    { "label": "C", "text": "$72 + 96 + 288 = 456$ kursi, kurang" },
+                    { "label": "D", "text": "$48 + 48 + 576 = 672$ kursi, kosong 192 di 11 kapal padahal paling banyak $11 \\times 16 = 176$" },
+                    { "label": "E", "text": "$24 + 192 + 288 = 504$ kursi, kosong 24 di 9 kapal" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Hanya **E** yang memenuhi kedua ketentuan." }
+              ]
+            },
+            {
+              "id": "tiu-at-amazing-06",
+              "sumber": { "jenis": "model", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebuah yayasan akan menyalurkan 590 buku bacaan. Buku tersedia dalam tiga jenis paket dengan isi sebagai berikut." },
+                {
+                  "type": "table",
+                  "columns": ["Jenis Paket", "Isi"],
+                  "rows": [
+                    ["Paket A", "30 buku"],
+                    ["Paket B", "60 buku"],
+                    ["Paket C", "90 buku"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Dengan ketentuan sebagai berikut:\n(1) Jumlah buku yang tersedia harus mencukupi kebutuhan penyaluran.\n(2) Kelebihan jumlah buku tidak boleh lebih dari 20 buku.\nKombinasi paket buku yang memenuhi kedua ketentuan tersebut adalah …" }
+              ],
+              "opsi": {
+                "A": "2 paket A, 3 paket B, dan 3 paket C",
+                "B": "3 paket A, 2 paket B, dan 4 paket C",
+                "C": "3 paket A, 4 paket B, dan 3 paket C",
+                "D": "3 paket A, 3 paket B, dan 4 paket C",
+                "E": "2 paket A, 4 paket B, dan 4 paket C"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** batasnya untuk total, jadi jumlah buku harus 590 sampai 610. Semua isi paket kelipatan 30, jadi hitung dalam satuan 30 buku (A = 1, B = 2, C = 3)." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "$2 + 6 + 9 = 17$ satuan = 510 buku" },
+                    { "label": "B", "text": "$3 + 4 + 12 = 19$ satuan = 570 buku" },
+                    { "label": "C", "text": "$3 + 8 + 9 = 20$ satuan = 600 buku" },
+                    { "label": "D", "text": "$3 + 6 + 12 = 21$ satuan = 630 buku" },
+                    { "label": "E", "text": "$2 + 8 + 12 = 22$ satuan = 660 buku" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Hanya 600 buku yang ada di rentang 590–610: **C**." }
+              ]
+            },
+            {
+              "id": "tiu-at-amazing-07",
+              "sumber": { "jenis": "model", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Panitia sebuah acara akan menyewa tenda yang sudah dilengkapi kursi. Tersedia lima jenis tenda dengan kapasitas dan harga sewa sebagai berikut." },
+                {
+                  "type": "table",
+                  "columns": ["Jenis Tenda", "Kapasitas", "Harga Sewa"],
+                  "rows": [
+                    ["A", "32 kursi", "Rp1.400.000"],
+                    ["B", "40 kursi", "Rp1.850.000"],
+                    ["C", "24 kursi", "Rp1.050.000"],
+                    ["D", "36 kursi", "Rp1.550.000"],
+                    ["E", "48 kursi", "Rp2.200.000"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Dengan ketentuan sebagai berikut:\n(1) Jumlah peserta yang harus mendapat tempat duduk adalah 160 orang.\n(2) Jumlah kursi kosong dari seluruh tenda yang disewa maksimal 8 kursi.\nDi antara pilihan berikut, kombinasi tenda yang memenuhi seluruh ketentuan dengan biaya sewa paling rendah adalah …" }
+              ],
+              "opsi": {
+                "A": "5 tenda A",
+                "B": "1 tenda A, 1 tenda C, dan 3 tenda D",
+                "C": "2 tenda B dan 2 tenda D",
+                "D": "2 tenda A dan 3 tenda C",
+                "E": "1 tenda B, 2 tenda C, dan 2 tenda D"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** saring kapasitas (160 sampai 168 kursi), baru hitung biaya opsi yang lolos." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "$5 \\times 32 = 160$ kursi, biaya $5 \\times 1{,}4 = 7$ juta" },
+                    { "label": "B", "text": "$32 + 24 + 108 = 164$ kursi, biaya $1{,}4 + 1{,}05 + 4{,}65 = 7{,}1$ juta" },
+                    { "label": "C", "text": "$80 + 72 = 152$ kursi, kurang" },
+                    { "label": "D", "text": "$64 + 72 = 136$ kursi, kurang" },
+                    { "label": "E", "text": "$40 + 48 + 72 = 160$ kursi, biaya $1{,}85 + 2{,}1 + 3{,}1 = 7{,}05$ juta" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Termurah **5 tenda A** (Rp7.000.000)." }
+              ]
+            },
+            {
+              "id": "tiu-at-amazing-08",
+              "sumber": { "jenis": "model", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebuah gudang akan menyewa rak untuk menyimpan kotak arsip berukuran sama. Kapasitas dan biaya sewa rak untuk satu bulan disajikan pada tabel berikut." },
+                {
+                  "type": "table",
+                  "columns": ["Jenis Rak", "Kapasitas", "Biaya Sewa"],
+                  "rows": [
+                    ["A", "25 kotak", "Rp350.000"],
+                    ["B", "30 kotak", "Rp450.000"],
+                    ["C", "20 kotak", "Rp300.000"],
+                    ["D", "35 kotak", "Rp500.000"],
+                    ["E", "40 kotak", "Rp620.000"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Dengan ketentuan sebagai berikut:\n(1) Seluruh 150 kotak arsip harus dapat disimpan.\n(2) Total ruang kosong pada seluruh rak yang disewa maksimal setara dengan 10 kotak.\nDi antara pilihan berikut, kombinasi rak yang memenuhi seluruh ketentuan dengan biaya sewa paling rendah adalah …" }
+              ],
+              "opsi": {
+                "A": "2 rak A dan 4 rak C",
+                "B": "1 rak B, 2 rak C, dan 2 rak D",
+                "C": "2 rak A dan 3 rak D",
+                "D": "6 rak A",
+                "E": "2 rak B, 1 rak C, dan 2 rak D"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** saring kapasitas (150 sampai 160 kotak), lalu hitung biaya dalam ribuan." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "$50 + 80 = 130$ kotak, kurang" },
+                    { "label": "B", "text": "$30 + 40 + 70 = 140$ kotak, kurang" },
+                    { "label": "C", "text": "$50 + 105 = 155$ kotak, biaya $700 + 1.500 = 2.200$ ribu" },
+                    { "label": "D", "text": "$6 \\times 25 = 150$ kotak, biaya $6 \\times 350 = 2.100$ ribu" },
+                    { "label": "E", "text": "$60 + 20 + 70 = 150$ kotak, biaya $900 + 300 + 1.000 = 2.200$ ribu" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Termurah **6 rak A** (Rp2.100.000)." }
+              ]
+            },
+            {
+              "id": "tiu-at-amazing-09",
+              "sumber": { "jenis": "model", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebuah percetakan mengevaluasi hasil kerja lima tim selama satu hari. Data waktu kerja, jumlah buku yang dicetak, dan persentase buku cacat disajikan pada tabel berikut." },
+                {
+                  "type": "table",
+                  "columns": ["Tim", "Waktu Kerja", "Total Buku", "Buku Cacat"],
+                  "rows": [
+                    ["A", "8 jam", "960", "5%"],
+                    ["B", "7,5 jam", "900", "4%"],
+                    ["C", "6 jam", "780", "10%"],
+                    ["D", "8 jam", "1.000", "8%"],
+                    ["E", "6 jam", "750", "4%"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Produktivitas dihitung berdasarkan rata-rata jumlah buku layak jual yang dihasilkan setiap jam. Buku layak jual adalah buku yang tidak cacat. Tim dengan produktivitas tertinggi adalah …" }
+              ],
+              "opsi": {
+                "A": "Tim A",
+                "B": "Tim B",
+                "C": "Tim C",
+                "D": "Tim D",
+                "E": "Tim E"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** bagi jam kerja dulu, lalu potong persen cacatnya." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "$\\frac{960}{8} = 120$ lalu dipotong 5% → 114" },
+                    { "label": "B", "text": "$\\frac{900}{7{,}5} = 120$ lalu dipotong 4% → $115{,}2$" },
+                    { "label": "C", "text": "$\\frac{780}{6} = 130$ lalu dipotong 10% → 117" },
+                    { "label": "D", "text": "$\\frac{1.000}{8} = 125$ lalu dipotong 8% → 115" },
+                    { "label": "E", "text": "$\\frac{750}{6} = 125$ lalu dipotong 4% → 120" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Tertinggi **Tim E**. Jebakan: C paling banyak per jam sebelum dipotong (130), tetapi cacatnya 10%." }
+              ]
+            },
+            {
+              "id": "tiu-at-amazing-10",
+              "sumber": { "jenis": "model", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Data lima program pendampingan usaha disajikan pada tabel berikut. Nilai sebelum dan sesudah merupakan rata-rata nilai peserta yang menyelesaikan program." },
+                {
+                  "type": "table",
+                  "columns": ["Program", "Peserta", "Selesai", "Nilai Sebelum", "Nilai Sesudah"],
+                  "rows": [
+                    ["A", "80", "90%", "60", "72"],
+                    ["B", "120", "80%", "65", "76"],
+                    ["C", "100", "100%", "68", "78"],
+                    ["D", "90", "80%", "62", "76"],
+                    ["E", "125", "80%", "70", "80"]
+                  ]
+                },
+                { "type": "paragraph", "text": "Efektivitas keseluruhan dihitung berdasarkan total peningkatan nilai seluruh peserta yang menyelesaikan program. Program dengan dampak peningkatan terbesar adalah …" }
+              ],
+              "opsi": {
+                "A": "Program A",
+                "B": "Program B",
+                "C": "Program C",
+                "D": "Program D",
+                "E": "Program E"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** sama seperti soal program pelatihan: peserta yang selesai dikali kenaikan nilai." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "$72 \\times 12 = 864$" },
+                    { "label": "B", "text": "$96 \\times 11 = 1.056$" },
+                    { "label": "C", "text": "$100 \\times 10 = 1.000$" },
+                    { "label": "D", "text": "$72 \\times 14 = 1.008$" },
+                    { "label": "E", "text": "$100 \\times 10 = 1.000$" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Terbesar **Program B**. D punya kenaikan rata-rata terbesar (14), tetapi pesertanya lebih sedikit." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "analogi-gambar",
       "judul": "Analogi Gambar",
       "deskripsi": "Mencari hubungan dua gambar lalu menerapkannya ke pasangan lain: rotasi, pencerminan, perubahan warna, pertukaran posisi, dan perubahan bentuk, beserta latihan soalnya.",
