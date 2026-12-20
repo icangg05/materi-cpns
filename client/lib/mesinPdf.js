@@ -10,6 +10,7 @@ import alamatWorker from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url';
 
 pdfjs.GlobalWorkerOptions.workerSrc = alamatWorker;
 
+export const ZOOM_MIN = 0.5; // halaman diperkecil sampai separuh lebar pas layar (diminta pengguna 2026-12-20)
 export const ZOOM_MAKS = 4;
 const PIKSEL_MAKS = 5e6; // per halaman, batas aman memori HP
 const CELAH = 8; // px di atas halaman yang dituju, sama dengan padding .pdf-lembar
@@ -21,7 +22,8 @@ const jepit = (x, kecil, besar) => Math.min(Math.max(x, kecil), besar);
  * @param {HTMLElement} gulir
  * @param {ArrayBuffer} isi
  * @param {{mulai?: number, sinyal: AbortSignal}} o halaman pertama yang dilihat; sinyal = batal membuka
- * @param {(x: {halaman?: number, zoom?: number}) => void} lapor halaman yang sedang dilihat dan perbesaran (1 = pas layar)
+ * @param {(x: {halaman?: number, zoom?: number}) => void} lapor halaman yang sedang dilihat dan perbesaran (1 = pas layar,
+ *   ZOOM_MIN–ZOOM_MAKS)
  * @returns {Promise<{jumlah: number, ke: (no: number) => void, aturZoom: (z: number) => void, hancurkan: () => void}>}
  */
 export async function mesinPdf(gulir, isi, { mulai = 1, sinyal }, lapor) {
@@ -156,7 +158,7 @@ export async function mesinPdf(gulir, isi, { mulai = 1, sinyal }, lapor) {
   }
   /** Perbesar; titik PDF `titik` jadi berada di letak layar (x, y). */
   function perbesar(z, titik, x, y) {
-    zoom = jepit(z, 1, ZOOM_MAKS);
+    zoom = jepit(z, ZOOM_MIN, ZOOM_MAKS);
     lembar.style.setProperty('--zoom', zoom);
     const k = titik.h.el.getBoundingClientRect();
     gulir.scrollLeft += k.left + titik.px * k.width - x;
@@ -189,7 +191,7 @@ export async function mesinPdf(gulir, isi, { mulai = 1, sinyal }, lapor) {
     if (!cubit || e.touches.length !== 2) return;
     if (e.cancelable) e.preventDefault();
     const d = dua(e.touches);
-    const skala = jepit((cubit.zoom * d.jarak) / cubit.jarak, 1, ZOOM_MAKS) / cubit.zoom;
+    const skala = jepit((cubit.zoom * d.jarak) / cubit.jarak, ZOOM_MIN, ZOOM_MAKS) / cubit.zoom;
     Object.assign(cubit, { x: d.x, y: d.y, skala });
     lembar.style.transform = `translate(${d.x - cubit.kiri + gulir.scrollLeft - cubit.dx * skala}px, ${d.y - cubit.atas + gulir.scrollTop - cubit.dy * skala}px) scale(${skala})`;
     lapor({ zoom: cubit.zoom * skala });
@@ -202,12 +204,12 @@ export async function mesinPdf(gulir, isi, { mulai = 1, sinyal }, lapor) {
     cubit = null;
   }
   for (const nama of ['touchend', 'touchcancel']) dengar(nama, (e) => e.touches.length < 2 && selesaiCubit());
-  // Ketuk atau klik dua kali: perbesar di titik itu, atau kembali pas layar
+  // Ketuk atau klik dua kali: dari pas layar perbesar di titik itu; dari perbesaran lain kembali pas layar
   let ketukan = { waktu: -Infinity, x: 0, y: 0 };
   dengar('click', (e) => {
     const ganda = e.timeStamp - ketukan.waktu < KETUK_DUA && Math.hypot(e.clientX - ketukan.x, e.clientY - ketukan.y) < 30;
     ketukan = { waktu: ganda ? -Infinity : e.timeStamp, x: e.clientX, y: e.clientY };
-    if (ganda) aturZoom(zoom > 1.05 ? 1 : 2, e.clientX, e.clientY);
+    if (ganda) aturZoom(Math.abs(zoom - 1) > 0.05 ? 1 : 2, e.clientX, e.clientY);
   });
   // Ctrl + roda tetikus, atau cubit di touchpad
   dengar('wheel', (e) => {

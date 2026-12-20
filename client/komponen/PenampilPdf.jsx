@@ -12,7 +12,9 @@ import { usePantau } from '../lib/pantau.js';
 import { halamanLanjut, IKON_UNDUH, KABAR_UNDUH, namaPdf, tulisHalaman, useUnduhPdf } from '../lib/pdf.js';
 import { infoTautan } from '../lib/tautan.js';
 
-const TINGKAT = [1, 1.25, 1.5, 2, 2.5, 3, 4];
+// 1 = pas layar. Bisa diperkecil sampai 50% (diminta pengguna 2026-12-20); ujungnya sama dengan ZOOM_MIN/ZOOM_MAKS
+// di lib/mesinPdf.js, yang tidak diimpor di sini supaya PDF.js tetap terpisah dari bundel utama.
+const TINGKAT = [0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3, 4];
 const FOKUS = 'focus:outline-hidden focus-visible:ring-2 focus-visible:ring-emas-300';
 const TOMBOL = `grid h-11 w-11 shrink-0 place-items-center rounded-full text-white transition-colors hover:bg-white/15 active:bg-white/25 disabled:pointer-events-none disabled:opacity-40 ${FOKUS}`;
 
@@ -93,13 +95,13 @@ function Isi({ id, judul, onTutup }) {
   }, [id, pantau, tahap, st.halaman, st.jumlah]);
 
   const ke = (no) => mesin.current.ke(no);
-  const zoomLebih = (naik) => mesin.current.aturZoom(naik ? TINGKAT.find((x) => x > st.zoom + 0.01) ?? st.zoom : TINGKAT.findLast((x) => x < st.zoom - 0.01) ?? 1);
+  const zoomLebih = (naik) => mesin.current.aturZoom(naik ? TINGKAT.find((x) => x > st.zoom + 0.01) ?? st.zoom : TINGKAT.findLast((x) => x < st.zoom - 0.01) ?? st.zoom);
 
   function saatTombol(e) {
     if (tahap !== 'baca' || e.ctrlKey || e.metaKey || e.altKey || e.target.matches('input')) return;
     // Sedang diperbesar: panah kiri/kanan menggeser halaman seperti biasa
-    if (e.key === 'ArrowLeft' && st.zoom === 1) ke(st.halaman - 1);
-    else if (e.key === 'ArrowRight' && st.zoom === 1) ke(st.halaman + 1);
+    if (e.key === 'ArrowLeft' && st.zoom <= 1) ke(st.halaman - 1);
+    else if (e.key === 'ArrowRight' && st.zoom <= 1) ke(st.halaman + 1);
     else if (e.key === 'Home') ke(1);
     else if (e.key === 'End') ke(st.jumlah);
     else if (e.key === '+' || e.key === '=') zoomLebih(true);
@@ -192,7 +194,7 @@ function Bilah({ st, ke, zoomLebih, zoomPas, onSelesaiKetik }) {
         <button type="button" onClick={() => ke(halaman + 1)} disabled={halaman >= jumlah} className={TOMBOL} aria-label="Halaman berikutnya" title="Halaman berikutnya (→)"><Ikon n="chevron" /></button>
       </div>
       <div className="flex items-center">
-        <button type="button" onClick={() => zoomLebih(false)} disabled={zoom <= 1} className={TOMBOL} aria-label="Perkecil" title="Perkecil (−)"><Ikon n="kurang" /></button>
+        <button type="button" onClick={() => zoomLebih(false)} disabled={zoom <= TINGKAT[0]} className={TOMBOL} aria-label="Perkecil" title="Perkecil (−)"><Ikon n="kurang" /></button>
         <button type="button" onClick={zoomPas} disabled={zoom === 1} className={`h-9 w-14 rounded-full max-[23rem]:hidden text-center font-display text-sm font-bold tabular-nums text-white transition-colors hover:bg-white/15 disabled:pointer-events-none ${FOKUS}`} aria-label={`Perbesaran ${Math.round(zoom * 100)} persen, kembalikan ke pas layar`} title="Pas layar (0)">{Math.round(zoom * 100)}%</button>
         <button type="button" onClick={() => zoomLebih(true)} disabled={zoom >= TINGKAT.at(-1)} className={TOMBOL} aria-label="Perbesar" title="Perbesar (+)"><Ikon n="tambah" /></button>
       </div>

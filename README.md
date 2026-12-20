@@ -320,7 +320,7 @@ Membuat `DRIVE_API_KEY` (gratis, opsional):
 
 PDF referensi di Google Drive (diminta pengguna 2026-12-11) dan [dokumen di beranda](#dokumen-pdf-di-beranda) dibaca di dalam web lewat `client/komponen/PenampilPdf.jsx`, dialog yang dipasang sekali di `Akar`: selayar penuh di HP, jendela besar di layar lebar. Tombol Kembali, Esc, X, dan klik latar menutupnya.
 
-- **Kendali**: gulir, pindah atau ketik nomor halaman, perbesar 1–4×. HP: cubit dan ketuk dua kali. Papan ketik: ←/→, Home/End, +/−/0, Ctrl + roda tetikus.
+- **Kendali**: gulir, pindah atau ketik nomor halaman, perbesaran 50%–400% (100% = pas layar; di bawahnya halaman mengecil di tengah, jadi beberapa halaman terlihat sekaligus). HP: cubit dan ketuk dua kali (dari 100% memperbesar, dari perbesaran lain kembali ke 100%). Papan ketik: ←/→, Home/End, +/−/0, Ctrl + roda tetikus.
 - **Halaman terakhir** tiap PDF diingat per perangkat (localStorage `cpns2026.pdf`, maks. 50 PDF) dan dilanjutkan saat dibuka lagi. Tidak ditulis saat mode pantau.
 - **Isi PDF** diunduh lewat dua jalur yang sama dengan video (`client/lib/drive.js`), lalu digambar [PDF.js](https://mozilla.github.io/pdf.js/) (`client/lib/mesinPdf.js`). Hanya halaman di sekitar layar yang digambar. Bila keduanya gagal, dipakai penampil Drive (iframe). Dokumen di beranda diambil langsung dari `/dokumen/<file>`.
 - **Unduh**: tombol di sebelah X, dan di kartu referensi (`useUnduhPdf` di `client/lib/pdf.js`). Isinya lewat jalur yang sama, dan 3 PDF terakhir disimpan di memori, jadi PDF yang sedang dibuka langsung tersimpan tanpa diunduh ulang. Nama file mengikuti judul PDF.
