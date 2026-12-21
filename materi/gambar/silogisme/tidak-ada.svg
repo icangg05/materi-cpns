@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 300" width="576" height="300" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">
+  <rect width="576" height="300" fill="#fff"/>
+  <rect x="8" y="8" width="278" height="236" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="147.0" y="40" font-size="19" fill="#0f172a">Tidak ada p yang q</text>
+  <rect x="290" y="8" width="278" height="236" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="429.0" y="40" font-size="19" fill="#0f172a">Tidak ada p yang q</text>
+  <text x="147" y="62" font-size="16" fill="#475569" font-weight="400">+ semua r adalah p</text>
+  <text x="429" y="62" font-size="16" fill="#475569" font-weight="400">+ sebagian r adalah q</text>
+  <circle cx="88" cy="150" r="62" fill="#fff7ed" stroke="#c2410c" stroke-width="3.5"/>
+  <circle cx="84" cy="160" r="26" fill="#dcfce7" stroke="#15803d" stroke-width="3.5"/>
+  <circle cx="222" cy="150" r="44" fill="#eff6ff" stroke="#1d4ed8" stroke-width="3.5"/>
+  <text x="84" y="168" font-size="22" fill="#15803d" font-style="italic">r</text>
+  <text x="110" y="112" font-size="22" fill="#c2410c" font-style="italic">p</text>
+  <text x="222" y="158" font-size="22" fill="#1d4ed8" font-style="italic">q</text>
+  <text x="147" y="232" font-size="16" fill="#92400e" font-weight="400">Tidak ada r yang q</text>
+  <circle cx="352" cy="150" r="46" fill="#fff7ed" stroke="#c2410c" stroke-width="3.5"/>
+  <clipPath id="ta"><circle cx="500" cy="150" r="50"/></clipPath>
+  <circle cx="446" cy="172" r="42" fill="#fcd34d" clip-path="url(#ta)"/>
+  <circle cx="500" cy="150" r="50" fill="none" stroke="#1d4ed8" stroke-width="3.5"/>
+  <circle cx="446" cy="172" r="42" fill="none" stroke="#15803d" stroke-width="3.5"/>
+  <text x="352" y="158" font-size="22" fill="#c2410c" font-style="italic">p</text>
+  <text x="522" y="128" font-size="22" fill="#1d4ed8" font-style="italic">q</text>
+  <text x="426" y="196" font-size="22" fill="#15803d" font-style="italic">r</text>
+  <text x="429" y="232" font-size="16" fill="#92400e" font-weight="400">Sebagian r bukan p</text>
+  <text x="288" y="282" font-size="16" fill="#475569" font-weight="400">Kanan: arsiran ada di dalam q, jadi pasti di luar p.</text>
+</svg>

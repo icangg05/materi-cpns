@@ -1191,6 +1191,1090 @@
       ]
     },
     {
+      "id": "silogisme-kuantor",
+      "judul": "Silogisme Kuantor",
+      "deskripsi": "Silogisme dengan kuantor semua, sebagian, tidak semua, dan tidak ada: coret suku yang sama, tiga tipe premis semua dan sebagian, beda simpulan pasti dan mungkin, dibuktikan dengan gambar lingkaran.",
+      "topik": "silogisme",
+      "subbab": [
+        {
+          "id": "konsep-trik",
+          "judul": "Konsep & Trik Menjawab",
+          "subjudul": "Kuantor, coret suku yang sama, dan gambar lingkaran",
+          "referensi": [
+            { "judul": "Video kelas TIU: Silogisme Part 2 (Al Faiz)", "url": "https://drive.google.com/file/d/1POlJoDqWwDSlYHOygwf9IMcHCbWzPyuP/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Part 2 membahas silogisme yang premisnya memakai kuantor: *semua*, *sebagian*, *tidak semua*, dan *tidak ada*. Beri huruf pada tiap kelompok, ubah premis ke bentuk $p \\rightarrow q$ lalu cocokkan dengan pola di bawah. Kalau ragu, gambar lingkarannya." },
+            { "type": "heading", "level": 2, "text": "Empat Kuantor" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Semua", "text": "sama dengan *setiap* dan *seluruh*. *Semua A adalah B* berarti $A \\rightarrow B$ sehingga lingkaran A ada di dalam B." },
+                { "label": "Sebagian", "text": "sama dengan *beberapa*, *ada*, dan *sejumlah*. Minimal satu anggota, belum tentu semuanya: lingkaran A dan B beririsan." },
+                { "label": "Tidak semua", "text": "artinya *sebagian A bukan B*. Masih ada anggota A di luar B; bukan berarti tidak ada sama sekali." },
+                { "label": "Tidak ada", "text": "sama dengan *tidak satu pun*: semua A bukan B atau $A \\rightarrow {\\sim}B$ sehingga lingkarannya terpisah." }
+              ]
+            },
+            { "type": "image", "src": "materi/gambar/silogisme/kuantor-dasar.svg", "width": 576, "height": 452, "alt": "Empat gambar lingkaran. Semua A adalah B: lingkaran A di dalam B. Sebagian A adalah B: dua lingkaran beririsan, irisannya diarsir. Tidak ada A yang B: dua lingkaran terpisah. Tidak semua A adalah B: dua lingkaran beririsan, bagian A di luar B diarsir.", "caption": "Gambar lingkaran untuk tiap kuantor." },
+            { "type": "heading", "level": 2, "text": "Coret Suku yang Sama" },
+            { "type": "paragraph", "text": "Suku tengah adalah kata yang muncul di kedua premis. Coret suku tengah; sisanya menjadi simpulan." },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Coret dari kanan", "text": "premis $p \\rightarrow q$ dan $q \\rightarrow r$ sama-sama memuat $q$. Coret $q$ sehingga simpulannya $p \\rightarrow r$." },
+                { "label": "Coret dari kiri", "text": "premis $p \\rightarrow q$ dan $r \\rightarrow p$ hanya bertukar tempat. Coret $p$ lalu ambil dari ujung kiri premis 2 sehingga simpulannya $r \\rightarrow q$." },
+                { "label": "Kata *sebagian* ikut", "text": "kuantor simpulan mengikuti kata yang menjadi subjek simpulan. Kalau subjeknya diawali *sebagian*, simpulan pun *sebagian*." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Pola Semua dan Sebagian" },
+            {
+              "type": "table",
+              "columns": ["Premis 1", "Premis 2", "Simpulan"],
+              "rows": [
+                ["Semua $p \\rightarrow q$", "Semua $q \\rightarrow r$", "Semua $p \\rightarrow r$"],
+                ["Semua $p \\rightarrow q$", "Sebagian $q \\rightarrow r$", "Tidak dapat disimpulkan (tipe 1)"],
+                ["Semua $p \\rightarrow q$", "Sebagian $r \\rightarrow p$", "Sebagian $r \\rightarrow q$ (tipe 2)"],
+                ["Sebagian $p \\rightarrow q$", "Semua $q \\rightarrow r$", "Sebagian $p \\rightarrow r$ (tipe 2)"],
+                ["Semua $p \\rightarrow q$", "Sebagian $p \\rightarrow r$", "Sebagian $p$ adalah $q$ dan $r$ (tipe 3)"],
+                ["Semua $p \\rightarrow q$", "Sebagian $r \\rightarrow q$", "Tidak dapat disimpulkan"]
+              ]
+            },
+            { "type": "paragraph", "text": "Cara mengingat: *semua* menaruh lingkaran $p$ di dalam lingkaran $q$. Kalau premis *sebagian* menyentuh lingkaran $p$ (lingkaran dalam), ada simpulan pasti. Kalau hanya menyentuh lingkaran $q$ (lingkaran luar), tidak ada simpulan pasti." },
+            { "type": "heading", "level": 2, "text": "Pola Tidak Ada" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Tidak ada + semua", "text": "tidak ada $p$ yang $q$ dan semua $r$ adalah $p$ → tidak ada $r$ yang $q$." },
+                { "label": "Tidak ada + sebagian", "text": "tidak ada $p$ yang $q$ dan sebagian $r$ adalah $q$ → sebagian $r$ bukan $p$." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Pasti Benar atau Mungkin Benar" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Pasti benar", "text": "benar di **semua** gambar yang cocok dengan premis." },
+                { "label": "Mungkin benar", "text": "benar di **minimal satu** gambar dan tidak bertentangan dengan premis." },
+                { "label": "Salah", "text": "bertentangan dengan premis, misalnya *sebagian pesawat bukan kendaraan* padahal semua pesawat adalah kendaraan." }
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Soal lama tipe 1",
+              "content": [
+                { "type": "paragraph", "text": "Di soal UTBK dan tes lama (2018 ke bawah) belum ada opsi *tidak dapat disimpulkan*, jadi tipe 1 dijawab *sebagian $p$ adalah $r$*. Jawaban yang benar adalah **tidak dapat disimpulkan**. Kalau opsi itu tidak ada, baru pilih *sebagian $p$ adalah $r$*, karena itu satu-satunya yang mungkin benar." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Jebakan Opsi" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Dibalik", "text": "$p \\rightarrow q$ tidak sama dengan $q \\rightarrow p$ sehingga opsi *semua pemakai kartu identitas adalah petugas loket* salah." },
+                { "label": "Kata *hanya*", "text": "premis tidak pernah membatasi; opsi *hanya …* hampir selalu salah." },
+                { "label": "Terlalu luas", "text": "premis *sebagian* tidak bisa menghasilkan simpulan *semua*." },
+                { "label": "Info baru", "text": "tempat, tokoh, atau sifat yang tidak ada di premis membuat opsi tidak pasti." },
+                { "label": "Kata keterangan ikut", "text": "*harusnya*, *pernah*, dan sejenisnya dari premis tetap dibawa ke simpulan." }
+              ]
+            },
+            { "type": "paragraph", "text": "Targetkan sekitar 50 detik per soal silogisme, paling lama 1 menit, supaya waktu cukup untuk soal analitis." }
+          ],
+          "soal": []
+        },
+        {
+          "id": "semua-semua",
+          "judul": "Semua dan Semua",
+          "subjudul": "Coret suku yang sama, simpulannya semua",
+          "referensi": [
+            { "judul": "Video kelas TIU: Silogisme Part 2 (Al Faiz)", "url": "https://drive.google.com/file/d/1POlJoDqWwDSlYHOygwf9IMcHCbWzPyuP/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Dua premis *semua*: coret suku yang sama dari kanan atau dari kiri. Simpulannya juga *semua*, dan arah panahnya tidak boleh dibalik." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-silo2-09",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Setiap naskah yang lolos penyuntingan diberi kode cetak.\nSemua naskah seri Merapi lolos penyuntingan.\nSimpulan manakah yang pasti benar?" }
+              ],
+              "opsi": {
+                "A": "Semua naskah seri Merapi diberi kode cetak.",
+                "B": "Semua naskah berkode cetak berasal dari seri Merapi.",
+                "C": "Hanya naskah seri Merapi yang lolos penyuntingan.",
+                "D": "Sebagian naskah seri Merapi gagal dalam penyuntingan.",
+                "E": "Semua naskah berkode cetak telah diterbitkan."
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** semua dengan semua, coret suku yang sama. *Setiap* sama dengan *semua*." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Huruf", "text": "$p$ = naskah lolos penyuntingan, $q$ = diberi kode cetak, $r$ = naskah seri Merapi" },
+                    { "label": "Premis", "text": "Semua $p \\rightarrow q$ dan semua $r \\rightarrow p$" },
+                    { "label": "Coret dari kiri", "text": "coret $p$ sehingga simpulannya semua $r \\rightarrow q$ yaitu **semua naskah seri Merapi diberi kode cetak**" }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "B", "text": "dibalik: $q \\rightarrow r$" },
+                    { "label": "C", "text": "memakai *hanya*" },
+                    { "label": "D", "text": "bertentangan dengan premis 2" },
+                    { "label": "E", "text": "*diterbitkan* tidak ada di premis" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 9 di video, dibahas mulai menit 58.36." }
+              ]
+            },
+            {
+              "id": "tiu-silo2-18",
+              "sumber": { "jenis": "model", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Semua tanaman berlabel ungu mendapat jadwal penyiraman malam.\nSemua anggrek di blok D berlabel ungu.\nApa yang pasti berlaku bagi anggrek di blok D?" }
+              ],
+              "opsi": {
+                "A": "Hanya anggrek blok D yang disiram malam.",
+                "B": "Semua tanaman yang disiram malam berlabel ungu.",
+                "C": "Semuanya mendapat jadwal penyiraman malam.",
+                "D": "Sebagian tidak berlabel ungu.",
+                "E": "Tidak ada anggrek blok lain yang disiram malam."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** yang ditanya hanya anggrek blok D. Ikuti rantainya dari anggrek blok D." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Rantai", "text": "anggrek blok D → berlabel ungu → jadwal penyiraman malam" },
+                    { "label": "Simpulan", "text": "semua anggrek blok D **mendapat jadwal penyiraman malam**" }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A dan E", "text": "membatasi dengan *hanya* dan *tidak ada blok lain*; tanaman lain bisa saja juga disiram malam" },
+                    { "label": "B", "text": "dibalik: yang disiram malam belum tentu berlabel ungu" },
+                    { "label": "D", "text": "bertentangan dengan premis 2" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 18 di video, dibahas mulai menit 1.48.25." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tipe-1",
+          "judul": "Tipe 1: Tidak Dapat Disimpulkan",
+          "subjudul": "Semua p → q, sebagian q → r",
+          "referensi": [
+            { "judul": "Video kelas TIU: Silogisme Part 2 (Al Faiz)", "url": "https://drive.google.com/file/d/1POlJoDqWwDSlYHOygwf9IMcHCbWzPyuP/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Premis *sebagian* diawali suku tengah $q$ sehingga hanya menyentuh lingkaran luar. Tidak ada simpulan pasti; *sebagian $p$ adalah $r$* hanya mungkin benar." },
+            { "type": "image", "src": "materi/gambar/silogisme/tipe-1.svg", "width": 576, "height": 330, "alt": "Dua gambar. Lingkaran p di dalam q. Gambar kiri: lingkaran r beririsan dengan q dan menyentuh p, jadi ada p yang r. Gambar kanan: r beririsan dengan q tetapi tidak menyentuh p, jadi tidak ada p yang r. Hasilnya berbeda sehingga tidak dapat disimpulkan.", "caption": "Dua gambar yang sama-sama cocok dengan premis memberi hasil berbeda." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-silo2-02",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Semua hutan ditanami pohon.\nSebagian pohon adalah pohon durian.\nSimpulan yang tepat adalah …" }
+              ],
+              "opsi": {
+                "A": "Semua hutan ditanami pohon selain durian.",
+                "B": "Semua hutan ditanami pohon durian.",
+                "C": "Sebagian hutan ditanami pohon durian.",
+                "D": "Tidak ada hutan yang ditanami pohon durian.",
+                "E": "Tidak dapat disimpulkan."
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** semua lalu sebagian yang diawali suku tengah (tipe 1): tidak dapat disimpulkan." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Huruf", "text": "$p$ = hutan, $q$ = pohon, $r$ = pohon durian" },
+                    { "label": "Pola", "text": "semua $p \\rightarrow q$ dan sebagian $q \\rightarrow r$" },
+                    { "label": "Gambar", "text": "pohon durian bisa berada di bagian pohon yang tidak ada di hutan, bisa juga di hutan. Hasilnya berbeda, jadi **tidak dapat disimpulkan**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "C (*sebagian hutan ditanami pohon durian*) adalah jawaban soal versi lama yang belum punya opsi E. C hanya mungkin benar, bukan pasti." },
+                { "type": "paragraph", "text": "Soal nomor 2 di video, dibahas mulai menit 31.28." }
+              ]
+            },
+            {
+              "id": "tiu-silo2-04",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Semua pesawat adalah kendaraan.\nSebagian kendaraan tidak komersial.\nPernyataan manakah yang MUNGKIN BENAR adalah …" }
+              ],
+              "opsi": {
+                "A": "Sebagian pesawat bukan kendaraan.",
+                "B": "Semua kendaraan merupakan kendaraan komersial.",
+                "C": "Tidak ada kendaraan yang bersifat nonkomersial.",
+                "D": "Semua pesawat bukan kendaraan.",
+                "E": "Sebagian pesawat tidak komersial."
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** soal *mungkin benar* cukup dijawab dengan membuang opsi yang bertentangan dengan premis." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A dan D", "text": "bertentangan dengan premis 1: semua pesawat adalah kendaraan" },
+                    { "label": "B dan C", "text": "bertentangan dengan premis 2: ada kendaraan yang tidak komersial" },
+                    { "label": "E", "text": "tidak bertentangan. Pesawat bisa saja berada di bagian kendaraan yang tidak komersial" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Pola ini tipe 1, jadi E tidak pasti benar, tetapi mungkin benar: **E**." },
+                { "type": "paragraph", "text": "Soal nomor 4 di video, dibahas mulai menit 34.08." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tipe-2",
+          "judul": "Tipe 2: Sebagian Ikut ke Simpulan",
+          "subjudul": "Semua p → q, sebagian r → p",
+          "referensi": [
+            { "judul": "Video kelas TIU: Silogisme Part 2 (Al Faiz)", "url": "https://drive.google.com/file/d/1POlJoDqWwDSlYHOygwf9IMcHCbWzPyuP/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Tidak bisa dicoret dari kanan tetapi bisa dari kiri: itu silogisme yang premisnya bertukar tempat. Simpulannya *sebagian* $r \\rightarrow q$." },
+            { "type": "image", "src": "materi/gambar/silogisme/tipe-2.svg", "width": 576, "height": 300, "alt": "Lingkaran p di dalam q. Lingkaran r beririsan dengan p dan menjulur keluar q. Irisan r dan p diarsir; arsiran itu ada di dalam q dan r. Simpulan pasti: sebagian r adalah q.", "caption": "Bagian r yang menyentuh p pasti ikut berada di dalam q." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-silo2-05",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebagian intan bersifat kuat.\nSemua yang kuat tidak mudah patah." }
+              ],
+              "opsi": {
+                "A": "Kekuatan berasal dari intan",
+                "B": "Hanya intan yang tidak mudah patah",
+                "C": "Semua intan tidak mudah patah",
+                "D": "Intan harganya mahal",
+                "E": "Sebagian intan tidak mudah patah"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** subjek simpulan diawali *sebagian*, jadi simpulannya pasti dan ikut *sebagian*." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Huruf", "text": "$p$ = intan, $q$ = kuat, $r$ = tidak mudah patah" },
+                    { "label": "Pola", "text": "sebagian $p \\rightarrow q$ dan semua $q \\rightarrow r$" },
+                    { "label": "Coret", "text": "coret $q$ sehingga simpulannya **sebagian intan tidak mudah patah**" }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A dan D", "text": "info baru" },
+                    { "label": "B", "text": "memakai *hanya*" },
+                    { "label": "C", "text": "terlalu luas: premisnya *sebagian*" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 5 di video, dibahas mulai menit 38.03." }
+              ]
+            },
+            {
+              "id": "tiu-silo2-07",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Pengurus koperasi harusnya berjiwa sosial besar.\nSebagian ketua RW pernah menjadi pengurus koperasi." }
+              ],
+              "opsi": {
+                "A": "Ketua RW itu selalu berjiwa sosial.",
+                "B": "Semua orang yang pernah menjadi ketua RW itu pengurus koperasi.",
+                "C": "Sebagian pengurus koperasi ingin menjadi ketua RW.",
+                "D": "Sebagian ketua RW seharusnya berjiwa sosial.",
+                "E": "Jika akan menjadi pengurus koperasi harus menjadi ketua RW."
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** tidak bisa dicoret dari kanan, tetapi bisa dicoret dari kiri. Itu silogisme yang premisnya bertukar tempat; ambil dari ujung kiri premis 2." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Huruf", "text": "$p$ = pengurus koperasi, $q$ = berjiwa sosial, $r$ = ketua RW" },
+                    { "label": "Pola", "text": "$p \\rightarrow q$ dan sebagian $r \\rightarrow p$" },
+                    { "label": "Coret dari kiri", "text": "sebagian $r \\rightarrow q$ yaitu **sebagian ketua RW seharusnya berjiwa sosial**" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Kata *harusnya* dari premis tetap dibawa. A (*selalu*) dan B (*semua*) terlalu luas, C dan E menambah info baru." },
+                { "type": "paragraph", "text": "Soal nomor 7 di video, dibahas mulai menit 56.38." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tipe-3",
+          "judul": "Tipe 3: Subjek Sama",
+          "subjudul": "Semua p → q, sebagian p → r",
+          "referensi": [
+            { "judul": "Video kelas TIU: Silogisme Part 2 (Al Faiz)", "url": "https://drive.google.com/file/d/1POlJoDqWwDSlYHOygwf9IMcHCbWzPyuP/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Subjek kedua premis sama, jadi tidak ada yang bisa dicoret. Gabungkan: *sebagian $p$ adalah $q$ dan $r$*. Urutan $q$ dan $r$ boleh ditukar." },
+            { "type": "paragraph", "text": "Opsi kadang ditulis dalam bentuk lain yang sama artinya: *semua $p$ yang $r$ adalah $q$*. Contoh: semua siswa yang ikut olimpiade sains juga ikut Pramuka." },
+            { "type": "image", "src": "materi/gambar/silogisme/tipe-3.svg", "width": 576, "height": 300, "alt": "Lingkaran p di dalam q. Lingkaran r beririsan dengan p. Irisan p dan r diarsir; arsiran itu ada di dalam q dan r. Simpulan pasti: sebagian p adalah q dan r.", "caption": "Sebagian p punya dua sifat sekaligus." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-silo2-12",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Semua peserta didik berdasi.\nSebagian peserta didik berjas.\nSimpulan manakah yang pasti benar?" }
+              ],
+              "opsi": {
+                "A": "Sebagian peserta didik bersepatu tetapi tidak berjas.",
+                "B": "Sebagian peserta didik berjas dan bersepatu.",
+                "C": "Sebagian peserta didik berdasi dan berjas.",
+                "D": "Semua peserta didik berdasi dan berjas.",
+                "E": "Semua peserta didik berdasi dan tidak berjas."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** subjek kedua premis sama-sama $p$ sehingga bukan silogisme biasa dan tidak bisa dicoret. Gabungkan dengan *dan* menjadi sebagian $p$ adalah $q$ dan $r$." },
+                { "type": "paragraph", "text": "Ingat Peter Parker: ia Spider-Man dan juga fotografer. Satu orang punya dua sifat sekaligus." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Huruf", "text": "$p$ = peserta didik, $q$ = berdasi, $r$ = berjas" },
+                    { "label": "Simpulan", "text": "**sebagian peserta didik berdasi dan berjas**" }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A dan B", "text": "*bersepatu* tidak ada di premis" },
+                    { "label": "D", "text": "terlalu luas: yang berjas hanya sebagian" },
+                    { "label": "E", "text": "bertentangan dengan premis 2" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 12 di video, dibahas mulai menit 1.17.04." }
+              ]
+            },
+            {
+              "id": "tiu-silo2-13",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Semua siswa mengikuti kegiatan Pramuka.\nSebagian siswa mengikuti pembinaan olimpiade sains.\nSimpulan manakah yang pasti benar?" }
+              ],
+              "opsi": {
+                "A": "Sebagian siswa peserta pembinaan olimpiade sains tidak mengikuti Pramuka.",
+                "B": "Sebagian siswa yang mengikuti Pramuka juga mengikuti pembinaan olimpiade sains.",
+                "C": "Semua siswa peserta Pramuka juga mengikuti pembinaan olimpiade sains.",
+                "D": "Tidak ada siswa yang mengikuti kedua kegiatan tersebut.",
+                "E": "Semua siswa mengikuti Pramuka dan pembinaan olimpiade sains."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** tipe 3. Subjek sama, simpulannya *sebagian siswa ikut keduanya*. Urutan dua kegiatan boleh ditukar." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A dan D", "text": "bertentangan dengan premis 1: semua siswa ikut Pramuka" },
+                    { "label": "C dan E", "text": "terlalu luas: yang ikut olimpiade hanya sebagian" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Jawaban: **B**." },
+                { "type": "paragraph", "text": "Soal nomor 13 di video, dibahas mulai menit 1.21.25." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tidak-ada",
+          "judul": "Tidak Ada",
+          "subjudul": "Tidak ada = semua … tidak",
+          "referensi": [
+            { "judul": "Video kelas TIU: Silogisme Part 2 (Al Faiz)", "url": "https://drive.google.com/file/d/1POlJoDqWwDSlYHOygwf9IMcHCbWzPyuP/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Ubah *tidak ada $p$ yang $q$* menjadi $p \\rightarrow {\\sim}q$ lalu ikuti rantainya. Bersama premis *sebagian*, simpulannya *sebagian … bukan*." },
+            { "type": "image", "src": "materi/gambar/silogisme/tidak-ada.svg", "width": 576, "height": 300, "alt": "Dua gambar. Kiri: lingkaran r di dalam p, lingkaran q terpisah dari p, jadi tidak ada r yang q. Kanan: p dan q terpisah, lingkaran r beririsan dengan q dan irisannya diarsir, jadi sebagian r bukan p.", "caption": "Apa pun yang ada di dalam q pasti di luar p." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-silo2-14",
+              "sumber": { "jenis": "model", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Tidak ada kendaraan listrik yang menggunakan bensin.\nSemua bus di jalur Hijau adalah kendaraan listrik.\nManakah simpulan yang tepat?" }
+              ],
+              "opsi": {
+                "A": "Semua kendaraan listrik melayani jalur Hijau.",
+                "B": "Tidak ada bus di jalur Hijau yang menggunakan bensin.",
+                "C": "Semua bus di luar jalur Hijau menggunakan bensin.",
+                "D": "Sebagian bus di jalur Hijau menggunakan bensin.",
+                "E": "Hanya bus di jalur Hijau yang bebas bensin."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** *tidak ada* = semua … tidak. Bus jalur Hijau ada di dalam kendaraan listrik, jadi ikut tidak memakai bensin." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Ubah", "text": "kendaraan listrik $\\rightarrow {\\sim}$bensin; bus jalur Hijau $\\rightarrow$ kendaraan listrik" },
+                    { "label": "Simpulan", "text": "bus jalur Hijau → tidak memakai bensin: **tidak ada bus di jalur Hijau yang menggunakan bensin**" }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "dibalik" },
+                    { "label": "C", "text": "bus di luar jalur Hijau tidak dibahas premis" },
+                    { "label": "D", "text": "bertentangan" },
+                    { "label": "E", "text": "memakai *hanya*" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 14 di video, dibahas mulai menit 1.26.00." }
+              ]
+            },
+            {
+              "id": "tiu-silo2-15",
+              "sumber": { "jenis": "model", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Seluruh berkas kelompok R masuk ke rak arsip.\nTidak satu pun berkas di rak arsip boleh dipinjam.\nPernyataan manakah yang pasti benar?" }
+              ],
+              "opsi": {
+                "A": "Semua berkas yang tidak boleh dipinjam berasal dari kelompok R.",
+                "B": "Sebagian berkas kelompok R boleh dipinjam.",
+                "C": "Semua berkas di luar rak arsip boleh dipinjam.",
+                "D": "Semua berkas di rak arsip termasuk kelompok R.",
+                "E": "Tidak satu pun berkas kelompok R boleh dipinjam."
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** rantainya berkas R → rak arsip → tidak boleh dipinjam. Jawaban pasti mengikuti arah panah." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Ubah", "text": "berkas R $\\rightarrow$ rak arsip; rak arsip $\\rightarrow {\\sim}$dipinjam" },
+                    { "label": "Simpulan", "text": "**tidak satu pun berkas kelompok R boleh dipinjam**" }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A dan D", "text": "dibalik: $p \\rightarrow q$ tidak sama dengan $q \\rightarrow p$" },
+                    { "label": "B", "text": "bertentangan" },
+                    { "label": "C", "text": "berkas di luar rak tidak dibahas premis" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 15 di video, dibahas mulai menit 1.30.43." }
+              ]
+            },
+            {
+              "id": "tiu-silo2-20",
+              "sumber": { "jenis": "model", "tahun": 2025 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Tidak ada kain dari bengkel R yang bercorak garis.\nBeberapa tas dibuat dari kain bercorak garis.\nSimpulan yang tepat adalah …" }
+              ],
+              "opsi": {
+                "A": "Semua tas dibuat dari kain bengkel R.",
+                "B": "Sebagian kain bengkel R bercorak garis.",
+                "C": "Semua tas bergaris dibuat di bengkel R.",
+                "D": "Sebagian tas menggunakan kain yang berasal dari luar bengkel R.",
+                "E": "Tidak ada tas yang menggunakan kain bengkel R."
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** tidak ada + sebagian → sebagian … bukan. Kain bercorak garis pasti bukan dari bengkel R." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Ubah", "text": "kain bengkel R $\\rightarrow {\\sim}$garis, jadi kain bergaris bukan dari bengkel R" },
+                    { "label": "Simpulan", "text": "tas yang dibuat dari kain bergaris memakai kain dari luar bengkel R: **D**" }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A dan C", "text": "bertentangan" },
+                    { "label": "B", "text": "bertentangan dengan premis 1" },
+                    { "label": "E", "text": "terlalu luas: tas yang tidak bergaris bisa saja memakai kain bengkel R" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Soal nomor 20 di video, dibahas mulai menit 1.58.02." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "amazing-tiu",
+          "judul": "Amazing TIU",
+          "subjudul": "Soal silogisme dari lembar Amazing Silogisme Part 2",
+          "konten": [
+            { "type": "paragraph", "text": "Nomor 5 dan 6 lembar tugas Amazing Silogisme Part 2. Nomor lain di lembar itu ada di bab Penalaran Induktif." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-silo2-amazing-05",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Semua wisatawan yang akan ke pantai memakai topi.\nBeberapa wisatawan asing memakai topi.\nManakah kesimpulan yang paling tepat berdasarkan premis di atas …" }
+              ],
+              "opsi": {
+                "A": "Semua wisatawan asing pergi ke pantai.",
+                "B": "Semua wisatawan memakai topi",
+                "C": "Beberapa wisatawan tidak memakai topi",
+                "D": "Beberapa wisatawan asing mungkin pergi ke pantai.",
+                "E": "Sebagian wisatawan pergi ke pantai"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** *topi* (suku tengah) ada di belakang kedua premis. Premis *beberapa* hanya menyentuh lingkaran luar, jadi tidak ada simpulan pasti; cari opsi yang memakai *mungkin*." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Huruf", "text": "$p$ = wisatawan ke pantai, $q$ = memakai topi, $r$ = wisatawan asing" },
+                    { "label": "Pola", "text": "semua $p \\rightarrow q$ dan sebagian $r \\rightarrow q$" },
+                    { "label": "Gambar", "text": "wisatawan asing bertopi bisa ikut ke pantai, bisa juga tidak. Yang tepat: **beberapa wisatawan asing mungkin pergi ke pantai**" }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A dan B", "text": "terlalu luas" },
+                    { "label": "C", "text": "premis tidak membahas wisatawan tanpa topi" },
+                    { "label": "E", "text": "premis tidak memastikan ada wisatawan yang ke pantai" }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "tiu-silo2-amazing-06",
+              "sumber": { "jenis": "model", "tahun": 2025 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Tidak ada buah impor dari Eropa yang licin.\nBeberapa jus apel terbuat dari buah apel yang licin.\nKesimpulan dari kedua premis tersebut adalah …" }
+              ],
+              "opsi": {
+                "A": "Semua jus apel memakai buah impor dari Eropa.",
+                "B": "Sebagian jus apel menggunakan buah apel yang bukan impor dari Eropa.",
+                "C": "Semua jus apel diproduksi di Eropa.",
+                "D": "Tidak satu pun apel di Eropa memiliki permukaan licin.",
+                "E": "Sebagian jus apel menggunakan buah impor dari Australia."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** tidak ada + sebagian → sebagian … bukan. Buah yang licin pasti bukan impor dari Eropa." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Ubah", "text": "impor Eropa $\\rightarrow {\\sim}$licin, jadi buah licin bukan impor Eropa" },
+                    { "label": "Simpulan", "text": "jus apel dari apel licin memakai buah yang bukan impor Eropa: **B**" }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A dan C", "text": "bertentangan atau terlalu luas" },
+                    { "label": "D", "text": "premis membahas buah impor dari Eropa, bukan semua apel di Eropa" },
+                    { "label": "E", "text": "Australia tidak ada di premis" }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "penalaran-induktif",
+      "judul": "Penalaran Induktif",
+      "deskripsi": "Memilih pernyataan yang paling memperkuat, paling memperlemah, atau tidak memperkuat maupun memperlemah sebuah pendapat: temukan penekanan sebab-akibatnya, lalu uji tiap opsi.",
+      "topik": "penalaran-induktif",
+      "subbab": [
+        {
+          "id": "konsep-trik",
+          "judul": "Konsep & Trik Menjawab",
+          "subjudul": "Cari pendapat, temukan penekanannya, uji tiap opsi",
+          "referensi": [
+            { "judul": "Video kelas TIU: Penalaran Induktif (Al Faiz)", "url": "https://drive.google.com/file/d/1POlJoDqWwDSlYHOygwf9IMcHCbWzPyuP/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Penalaran induktif menarik kesimpulan dari data atau kejadian, jadi hasilnya berupa kemungkinan. Di SKD bentuknya satu pendapat lalu pertanyaan: pernyataan mana yang paling memperkuat, paling memperlemah, atau tidak memperkuat maupun memperlemah." },
+            { "type": "heading", "level": 2, "text": "Langkah Menjawab" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Cari pendapatnya", "text": "biasanya setelah kata *berpendapat*, *berkata*, atau *mengklaim*." },
+                { "label": "Temukan penekanannya", "text": "sebab apa yang menghasilkan akibat apa. Contoh: *informasi prakiraan cuaca* → *mengurangi kerugian akibat kerusakan saat pengeringan*." },
+                { "label": "Uji tiap opsi", "text": "apakah opsi itu menyentuh sebab **dan** akibat yang sama? Opsi yang hanya membahas topiknya belum tentu memperkuat atau memperlemah." }
+              ]
+            },
+            { "type": "paragraph", "text": "Contoh pengajar: pendapat *rajin olahraga membuat sehat*. *Olahraga membuat badan bugar* memperkuat. *Olahraga cuma bikin capek, sehat juga tidak* memperlemah. *Besok saya menonton film olahraga* tidak memperkuat maupun memperlemah." },
+            { "type": "heading", "level": 2, "text": "Ciri Opsi" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Memperkuat", "text": "bukti langsung bahwa sebab menghasilkan akibat: uji coba, survei masalah yang tepat, atau perbandingan adil (*pada kondisi serupa*, *dengan harga dan promosi yang sama*)." },
+                { "label": "Memperlemah", "text": "akibat ternyata datang dari penyebab lain; kelompok yang tidak diberi perlakuan juga mengalami hasil yang sama; atau sebab sudah ada tetapi akibatnya tidak terjadi." },
+                { "label": "Netral", "text": "info teknis atau deskripsi yang tidak menyentuh hubungan sebab-akibat, misalnya isi bukti pendaftaran atau jadwal pengangkutan." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Jebakan Opsi" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Topik sama, fokus beda", "text": "*seni tradisional makin sering dipentaskan* tidak menyentuh *alur cerita remaja*." },
+                { "label": "Manfaat lain", "text": "biaya lebih murah atau lebih nyaman bukan bukti untuk klaim *mengurangi keterlambatan*." },
+                { "label": "Sebagian besar …", "text": "data umum tentang pelaku belum tentu menyangkut sebab-akibat yang diklaim." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Model Argumen dan Fakta" },
+            { "type": "paragraph", "text": "Ada juga model dua argumen dan satu fakta. Cocokkan kata kunci fakta dengan argumen yang membahas hal yang sama, lalu tanyakan apakah fakta itu mendukung atau melemahkannya." }
+          ],
+          "soal": []
+        },
+        {
+          "id": "memperkuat",
+          "judul": "Paling Memperkuat",
+          "subjudul": "Bukti langsung bahwa sebab menghasilkan akibat",
+          "referensi": [
+            { "judul": "Video kelas TIU: Penalaran Induktif (Al Faiz)", "url": "https://drive.google.com/file/d/1POlJoDqWwDSlYHOygwf9IMcHCbWzPyuP/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Pilih opsi yang menyentuh sebab dan akibat dalam pendapat sekaligus: uji coba, survei masalah yang tepat, atau perbandingan pada kondisi serupa." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-pi-21",
+              "sumber": { "jenis": "model", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Seorang pengamat pertanian berpendapat bahwa penggunaan informasi prakiraan cuaca dapat mengurangi kerugian petani akibat kerusakan hasil panen selama proses pengeringan. Pernyataan manakah yang PALING MEMPERKUAT pendapat tersebut?" }
+              ],
+              "opsi": {
+                "A": "Sebagian besar petani mengeringkan hasil panen dengan memanfaatkan sinar matahari.",
+                "B": "Informasi prakiraan cuaca kini dapat diakses oleh petani melalui telepon genggam.",
+                "C": "Harga hasil pertanian cenderung mengalami perubahan selama musim hujan.",
+                "D": "Pada kondisi cuaca serupa, petani yang menyesuaikan jadwal dengan prakiraan mengalami lebih sedikit kerusakan.",
+                "E": "Pemerintah menyediakan fasilitas pengeringan hasil panen di sejumlah wilayah pertanian."
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** penekanannya *prakiraan cuaca* → *kerusakan saat pengeringan berkurang*. Cari opsi yang menyentuh keduanya." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "hanya cara mengeringkan, tidak menyebut prakiraan" },
+                    { "label": "B", "text": "membahas akses informasi, bukan manfaatnya" },
+                    { "label": "C", "text": "harga hasil panen, bukan kerusakan" },
+                    { "label": "D", "text": "membandingkan secara adil (*cuaca serupa*): yang memakai prakiraan mengalami kerusakan lebih sedikit" },
+                    { "label": "E", "text": "fasilitas pengeringan tidak terkait prakiraan cuaca" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Paling memperkuat: **D**." },
+                { "type": "paragraph", "text": "Soal nomor 21 di video, dibahas mulai menit 2.00.51." }
+              ]
+            },
+            {
+              "id": "tiu-pi-23",
+              "sumber": { "jenis": "model", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Kepala sekolah berpendapat bahwa penyediaan bus sekolah dapat mengurangi keterlambatan siswa karena selama ini banyak siswa terlambat akibat terlalu lama menunggu angkutan umum. Pernyataan manakah yang PALING MEMPERKUAT pendapat tersebut?" }
+              ],
+              "opsi": {
+                "A": "Sebagian besar siswa memilih menggunakan kendaraan pribadi untuk berangkat ke sekolah.",
+                "B": "Biaya operasional bus sekolah lebih rendah daripada biaya penyewaan kendaraan umum.",
+                "C": "Sebagian siswa menganggap perjalanan menggunakan bus sekolah lebih nyaman daripada angkutan umum.",
+                "D": "Rute bus sekolah melewati sejumlah kawasan permukiman yang berdekatan dengan sekolah.",
+                "E": "Selama uji coba, siswa yang sebelumnya menunggu angkutan umum lebih jarang terlambat."
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** penekanannya *bus sekolah* → *keterlambatan berkurang*. Hasil uji coba pada siswa yang tadinya menunggu angkutan umum adalah bukti langsung." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "kendaraan pribadi tidak terkait bus sekolah" },
+                    { "label": "B", "text": "manfaat biaya, bukan keterlambatan" },
+                    { "label": "C", "text": "manfaat kenyamanan, bukan keterlambatan" },
+                    { "label": "D", "text": "rute belum membuktikan siswa jadi tepat waktu" },
+                    { "label": "E", "text": "uji coba langsung menunjukkan keterlambatan berkurang" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Paling memperkuat: **E**." },
+                { "type": "paragraph", "text": "Soal nomor 23 di video, dibahas mulai menit 2.06.20." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "memperlemah",
+          "judul": "Paling Memperlemah",
+          "subjudul": "Penyebab lain, pembanding, atau akibat yang tidak terjadi",
+          "referensi": [
+            { "judul": "Video kelas TIU: Penalaran Induktif (Al Faiz)", "url": "https://drive.google.com/file/d/1POlJoDqWwDSlYHOygwf9IMcHCbWzPyuP/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Pelemah terkuat menunjukkan akibat datang dari penyebab lain, kelompok tanpa perlakuan juga mengalami hasil yang sama, atau pernyataan yang berlawanan arah." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-pi-24",
+              "sumber": { "jenis": "model", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Pemilik toko berkata, “Penjualan toko kami meningkat karena memasang iklan di media sosial. Buktinya, setelah iklan dipasang, jumlah pembeli bertambah.” Pernyataan manakah yang PALING MEMPERLEMAH argumen tersebut?" }
+              ],
+              "opsi": {
+                "A": "Sebagian besar pembeli baru mengetahui lokasi dan produk toko melalui iklan di media sosial.",
+                "B": "Iklan toko menampilkan foto produk, daftar harga, dan petunjuk lokasi yang mudah dipahami.",
+                "C": "Sebagian besar pembeli baru datang karena diskon dan belum pernah melihat iklan toko tersebut.",
+                "D": "Beberapa toko di sekitar juga memasang iklan pada media sosial selama periode yang sama.",
+                "E": "Pemilik toko mengganti gambar produk dalam iklan secara berkala untuk menarik perhatian pengguna."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** klaimnya *iklan* → *pembeli bertambah*. Pelemah terkuat menunjukkan pembeli bertambah karena **penyebab lain**." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "justru memperkuat" },
+                    { "label": "B", "text": "isi iklan, tidak menyentuh hasilnya" },
+                    { "label": "C", "text": "pembeli baru datang karena diskon dan belum pernah melihat iklan: penyebabnya bukan iklan" },
+                    { "label": "D", "text": "toko lain ikut beriklan tidak menjelaskan kenaikan pembeli toko ini" },
+                    { "label": "E", "text": "cara mengelola iklan, netral" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Paling memperlemah: **C**." },
+                { "type": "paragraph", "text": "Soal nomor 24 di video, dibahas mulai menit 2.07.47." }
+              ]
+            },
+            {
+              "id": "tiu-pi-25",
+              "sumber": { "jenis": "model", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebuah lembaga bimbingan belajar mengklaim aplikasi latihan soalnya meningkatkan kemampuan peserta. Buktinya, rata-rata nilai peserta pada tes kedua lebih tinggi daripada tes pertama setelah mereka menggunakan aplikasi tersebut selama sebulan. Pernyataan manakah yang PALING MEMPERLEMAH argumen tersebut?" }
+              ],
+              "opsi": {
+                "A": "Peserta yang tidak memakai aplikasi juga mengalami kenaikan nilai serupa pada tes kedua.",
+                "B": "Peserta yang paling sering membuka aplikasi memperoleh kenaikan nilai paling besar.",
+                "C": "Aplikasi tersebut menyediakan pembahasan untuk setiap soal yang dijawab salah oleh peserta.",
+                "D": "Sebagian peserta merasa latihan di aplikasi lebih menarik daripada latihan di buku.",
+                "E": "Aplikasi tersebut dapat digunakan peserta kapan saja melalui telepon genggam masing-masing."
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kalau kelompok **tanpa** perlakuan juga mendapat hasil yang sama, sebab yang diklaim jadi tidak terbukti." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "tanpa aplikasi pun nilai naik serupa, jadi kenaikan bukan karena aplikasi" },
+                    { "label": "B", "text": "memperkuat" },
+                    { "label": "C dan E", "text": "fitur aplikasi, tidak menyentuh hasil" },
+                    { "label": "D", "text": "soal minat, bukan kemampuan" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Paling memperlemah: **A**." },
+                { "type": "paragraph", "text": "Soal nomor 25 di video, dibahas mulai menit 2.15.26." }
+              ]
+            },
+            {
+              "id": "tiu-pi-27",
+              "sumber": { "jenis": "asli", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Perguruan tinggi tidak cukup lagi sekadar mendidik orang pintar yang bertumpu pada otak. Apabila hal itu masih dilakukan, kampus akan kalah bersaing dengan mesin yang semakin canggih. Manakah pernyataan berikut yang MEMPERLEMAH pernyataan di atas?" }
+              ],
+              "opsi": {
+                "A": "Lulusan perguruan tinggi banyak menjadi pengangguran",
+                "B": "Digitalisasi membuat proses belajar menjadi mudah dan dapat di mana saja",
+                "C": "Industri mengalami perubahan lebih cepat dibandingkan perkembangan kampus",
+                "D": "Peran kampus dalam mencetak ilmuwan tidak dapat tergantikan oleh apapun",
+                "E": "Kampus harus lebih adaptif dan fleksibel dengan kebutuhan industri"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** penekanannya *kampus akan kalah bersaing dengan mesin*. Pelemahnya pernyataan yang berlawanan arah: kampus tidak tergantikan." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A, C, dan E", "text": "searah dengan pernyataan, jadi memperkuat" },
+                    { "label": "B", "text": "manfaat digitalisasi, tidak menyentuh persaingan kampus dengan mesin" },
+                    { "label": "D", "text": "peran kampus tidak dapat tergantikan, berlawanan dengan *kalah bersaing*" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Memperlemah: **D**." },
+                { "type": "paragraph", "text": "Soal nomor 27 di video, dibahas mulai menit 2.18.47." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "netral",
+          "judul": "Tidak Memperkuat maupun Memperlemah",
+          "subjudul": "Sisihkan pendukung dan pelemah",
+          "referensi": [
+            { "judul": "Video kelas TIU: Penalaran Induktif (Al Faiz)", "url": "https://drive.google.com/file/d/1POlJoDqWwDSlYHOygwf9IMcHCbWzPyuP/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Kelompokkan opsi menjadi pendukung dan pelemah. Opsi yang tersisa, biasanya info teknis atau deskripsi, adalah jawabannya." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-pi-31",
+              "sumber": { "jenis": "model", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Kepala perpustakaan berpendapat bahwa pesan pengingat melalui aplikasi dapat mengurangi keterlambatan pengembalian buku. Pernyataan manakah yang TIDAK MEMPERKUAT MAUPUN MEMPERLEMAH pendapat tersebut?" }
+              ],
+              "opsi": {
+                "A": "Peminjam dengan riwayat serupa lebih sering mengembalikan buku tepat waktu ketika menerima pengingat.",
+                "B": "Aplikasi pengingat menampilkan nomor anggota yang sama dengan nomor pada kartu perpustakaan.",
+                "C": "Peminjam yang biasanya lupa tanggal pengembalian mulai mengembalikan buku tepat waktu setelah menerima pengingat.",
+                "D": "Sebagian besar peminjam menonaktifkan notifikasi sehingga tidak membaca pengingat sebelum batas pengembalian.",
+                "E": "Dalam uji coba berulang, kelompok penerima pengingat tidak menunjukkan penurunan keterlambatan dibandingkan kelompok pembanding."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kelompokkan dulu. Opsi yang menunjukkan keterlambatan turun memperkuat, yang menunjukkan tidak turun memperlemah. Yang tersisa adalah jawabannya." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A dan C", "text": "memperkuat" },
+                    { "label": "D dan E", "text": "memperlemah" },
+                    { "label": "B", "text": "nomor anggota di aplikasi hanya info teknis, tidak menyentuh keterlambatan" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Tidak memperkuat maupun memperlemah: **B**." },
+                { "type": "paragraph", "text": "Soal nomor 31 di video, dibahas mulai menit 2.28.27." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "amazing-tiu",
+          "judul": "Amazing TIU",
+          "subjudul": "Soal penalaran dari lembar Amazing Silogisme Part 2",
+          "konten": [
+            { "type": "paragraph", "text": "Nomor 1–4 dan 7–10 lembar tugas Amazing Silogisme Part 2. Nomor 5 dan 6 (silogisme) ada di bab Silogisme Kuantor." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-pi-amazing-01",
+              "sumber": { "jenis": "model", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Pemilik toko berpendapat, “Layanan pesan antar membantu meningkatkan penjualan karena pelanggan yang tinggal jauh tetap dapat berbelanja tanpa datang ke toko.” Pernyataan manakah yang PALING MEMPERKUAT pendapat tersebut?" }
+              ],
+              "opsi": {
+                "A": "Pelanggan dekat lebih sering memilih pesan antar daripada datang langsung ke toko.",
+                "B": "Pelanggan jauh dikenai ongkos kirim sesuai jarak rumah mereka dari toko.",
+                "C": "Toko pesaing menawarkan layanan serupa dengan pilihan jadwal pengiriman lebih banyak.",
+                "D": "Sebagian besar pesanan tambahan datang dari pelanggan jauh melalui layanan pesan antar.",
+                "E": "Pemilik toko menambah jumlah kurir dan memperpanjang waktu pengiriman setiap hari."
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** penekanannya *pesan antar* → *penjualan naik karena pelanggan jauh bisa belanja*. Cari bukti bahwa tambahan penjualan memang dari pelanggan jauh." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "pelanggan dekat, bukan alasan yang diklaim" },
+                    { "label": "B", "text": "ongkos kirim tidak menunjukkan penjualan naik" },
+                    { "label": "C", "text": "membahas toko pesaing" },
+                    { "label": "D", "text": "pesanan tambahan datang dari pelanggan jauh lewat pesan antar" },
+                    { "label": "E", "text": "upaya toko, belum hasilnya" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Paling memperkuat: **D**." }
+              ]
+            },
+            {
+              "id": "tiu-pi-amazing-02",
+              "sumber": { "jenis": "model", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Kepala sekolah berpendapat bahwa latihan membaca selama 15 menit setiap hari dapat meningkatkan kemampuan siswa memahami bacaan. Pernyataan manakah yang PALING MEMPERKUAT pendapat tersebut?" }
+              ],
+              "opsi": {
+                "A": "Sebagian besar siswa merasa lebih bersemangat mengikuti pelajaran setelah kegiatan membaca pagi.",
+                "B": "Pada siswa berkemampuan awal setara, kelompok yang rutin berlatih membaca memperoleh kenaikan skor pemahaman lebih besar.",
+                "C": "Guru menyediakan bacaan dengan tema berbeda agar siswa dapat memilih sesuai minat masing-masing.",
+                "D": "Jumlah peminjaman buku perpustakaan bertambah sejak kegiatan membaca menjadi bagian dari jadwal sekolah.",
+                "E": "Siswa menyelesaikan bacaan yang diberikan sebelum guru memulai pelajaran pertama setiap pagi."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** cari perbandingan adil. *Kemampuan awal setara* membuat kenaikan skor bisa dikaitkan dengan latihan membaca." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "semangat, bukan pemahaman bacaan" },
+                    { "label": "B", "text": "bukti langsung dengan pembanding yang setara" },
+                    { "label": "C", "text": "cara guru memilih bacaan" },
+                    { "label": "D", "text": "peminjaman buku belum tentu berarti pemahaman naik" },
+                    { "label": "E", "text": "pelaksanaan kegiatan, bukan hasilnya" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Paling memperkuat: **B**." }
+              ]
+            },
+            {
+              "id": "tiu-pi-amazing-03",
+              "sumber": { "jenis": "model", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Pengelola perpustakaan kampus berencana memperpanjang jam buka hingga pukul 21.00. Menurutnya, kebijakan tersebut akan menambah jumlah pengunjung karena banyak mahasiswa baru selesai kuliah pada sore hari. Pernyataan manakah yang PALING MEMPERKUAT pendapat tersebut?" }
+              ],
+              "opsi": {
+                "A": "Perpustakaan menambah koleksi buku referensi untuk mahasiswa yang sedang menyusun tugas akhir.",
+                "B": "Sebagian mahasiswa lebih suka belajar di kafe yang menyediakan ruang diskusi hingga malam.",
+                "C": "Petugas perpustakaan siap bekerja bergantian apabila jam buka diperpanjang hingga malam.",
+                "D": "Mahasiswa yang kuliah sampai sore umumnya sudah mengakses buku yang dibutuhkan secara daring.",
+                "E": "Survei menunjukkan banyak mahasiswa kelas sore batal ke perpustakaan karena sudah tutup."
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** alasannya *mahasiswa selesai kuliah sore*. Pendukung terkuat menunjukkan mahasiswa kelas sore memang ingin datang tetapi terhalang jam tutup." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "koleksi buku, bukan jam buka" },
+                    { "label": "B dan D", "text": "memperlemah: mahasiswa punya pilihan lain" },
+                    { "label": "C", "text": "kesiapan petugas, bukan jumlah pengunjung" },
+                    { "label": "E", "text": "ada permintaan yang tertahan karena perpustakaan sudah tutup" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Paling memperkuat: **E**." }
+              ]
+            },
+            {
+              "id": "tiu-pi-amazing-04",
+              "sumber": { "jenis": "model", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Argumen 1: upaya untuk membuat perusahaan maju dengan meningkatkan sistem keamanan.\nArgumen 2: upaya membuat perusahaan maju mengharuskan menaati peraturan perusahaan.\nFakta di lapangan masih banyak perusahaan yang tidak menerapkan program sistem keamanan.\nSimpulan mengenai fakta tersebut adalah …" }
+              ],
+              "opsi": {
+                "A": "Memperkuat argumen 1",
+                "B": "Memperkuat argumen 2",
+                "C": "Memperlemah argumen 1",
+                "D": "Memperlemah argumen 2",
+                "E": "Argumen tidak relevan dengan argumen 1 atau 2"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** cocokkan kata kunci fakta dengan argumen. Fakta membahas *sistem keamanan*, jadi hanya terkait argumen 1; B, D, dan E gugur." },
+                { "type": "paragraph", "text": "Fakta itu menunjukkan masalah yang ingin diatasi argumen 1 masih banyak terjadi: perusahaan belum menerapkan sistem keamanan. Fakta itu tidak membantah bahwa sistem keamanan membuat perusahaan maju, tetapi menunjukkan upaya dalam argumen 1 masih dibutuhkan. Jadi fakta itu **memperkuat argumen 1**." },
+                { "type": "paragraph", "text": "Lembar tugas tidak punya kunci dan model ini tidak dibahas di video; kunci ini hasil penalaran sendiri." }
+              ]
+            },
+            {
+              "id": "tiu-pi-amazing-07",
+              "sumber": { "jenis": "model", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Dinas kesehatan menyimpulkan bahwa kampanye cuci tangan di sekolah berhasil menurunkan jumlah siswa yang sakit diare. Buktinya, jumlah siswa yang sakit diare pada semester ini lebih sedikit daripada semester sebelumnya. Pernyataan manakah yang PALING MEMPERLEMAH kesimpulan tersebut?" }
+              ],
+              "opsi": {
+                "A": "Kampanye cuci tangan disampaikan melalui poster dan praktik langsung di setiap kelas.",
+                "B": "Siswa yang paling rajin mencuci tangan paling jarang mengalami diare.",
+                "C": "Sekolah lain yang tidak mengikuti kampanye juga mengalami penurunan kasus diare yang serupa.",
+                "D": "Sebagian orang tua mendukung kampanye dengan membekali anak sabun cuci tangan.",
+                "E": "Kasus diare lebih sering ditemukan pada anak usia sekolah dasar daripada orang dewasa."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kelompok tanpa kampanye juga mengalami penurunan yang sama, jadi penurunan belum tentu karena kampanye." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A dan D", "text": "pelaksanaan dan dukungan kampanye, netral" },
+                    { "label": "B", "text": "memperkuat" },
+                    { "label": "C", "text": "pembanding tanpa kampanye juga turun" },
+                    { "label": "E", "text": "data umum, tidak menyentuh kampanye" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Paling memperlemah: **C**." }
+              ]
+            },
+            {
+              "id": "tiu-pi-amazing-08",
+              "sumber": { "jenis": "model", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Pengelola taman kota berpendapat bahwa penambahan lampu penerangan dapat mengurangi tindak pencurian di taman karena pelaku enggan beraksi di tempat yang terang. Pernyataan manakah yang PALING MEMPERLEMAH pendapat tersebut?" }
+              ],
+              "opsi": {
+                "A": "Di sejumlah taman sejenis, jumlah pencurian tidak berkurang setelah penambahan lampu.",
+                "B": "Lampu yang dipasang menggunakan tenaga surya sehingga menghemat biaya listrik.",
+                "C": "Sebagian besar pengunjung taman datang pada sore hingga malam hari.",
+                "D": "Warga sekitar merasa lebih aman berjalan di taman yang terang.",
+                "E": "Petugas keamanan berpatroli di taman dua kali setiap malam."
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** sebabnya sudah ada (lampu ditambah) tetapi akibatnya tidak terjadi (pencurian tidak berkurang): itu pelemah terkuat." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "lampu ditambah, pencurian tetap" },
+                    { "label": "B", "text": "biaya listrik, netral" },
+                    { "label": "C", "text": "jam kunjungan, netral" },
+                    { "label": "D", "text": "rasa aman warga cenderung memperkuat" },
+                    { "label": "E", "text": "patroli, tidak menyentuh lampu" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Paling memperlemah: **A**." }
+              ]
+            },
+            {
+              "id": "tiu-pi-amazing-09",
+              "sumber": { "jenis": "model", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Pengelola puskesmas berpendapat bahwa sistem antrean daring dapat mempersingkat waktu tunggu pasien karena pasien dapat datang mendekati jadwal pemeriksaannya. Pernyataan manakah yang TIDAK MEMPERKUAT MAUPUN MEMPERLEMAH pendapat tersebut?" }
+              ],
+              "opsi": {
+                "A": "Dengan keluhan serupa, pasien yang mendaftar daring menunggu lebih singkat daripada pasien yang mendaftar langsung.",
+                "B": "Sebagian besar pasien tetap datang beberapa jam sebelum jadwal pemeriksaan meskipun telah mendaftar secara daring.",
+                "C": "Setelah antrean daring diterapkan, rata-rata waktu tunggu pasien tidak berubah dibandingkan sebelumnya.",
+                "D": "Bukti pendaftaran daring memuat nama pasien dan nomor rekam medis.",
+                "E": "Pasien yang biasanya menunggu lama kini datang tepat sebelum gilirannya diperiksa."
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kelompokkan opsi. Yang tersisa setelah pendukung dan pelemah disisihkan adalah jawabannya." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A dan E", "text": "memperkuat" },
+                    { "label": "B dan C", "text": "memperlemah" },
+                    { "label": "D", "text": "isi bukti pendaftaran, info teknis" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Tidak memperkuat maupun memperlemah: **D**." }
+              ]
+            },
+            {
+              "id": "tiu-pi-amazing-10",
+              "sumber": { "jenis": "model", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Seorang pengamat lingkungan berpendapat bahwa larangan penggunaan kantong plastik sekali pakai di pasar tradisional dapat mengurangi volume sampah plastik di tempat pembuangan akhir. Pernyataan manakah yang TIDAK MEMPERKUAT MAUPUN MEMPERLEMAH pendapat tersebut?" }
+              ],
+              "opsi": {
+                "A": "Setelah larangan berlaku, volume sampah plastik dari pasar tradisional berkurang hampir setengahnya.",
+                "B": "Sampah plastik dari pasar tradisional diangkut ke tempat pembuangan akhir setiap pagi.",
+                "C": "Volume sampah plastik di tempat pembuangan akhir tidak berkurang selama enam bulan sejak larangan diberlakukan.",
+                "D": "Pedagang tetap memberikan kantong plastik secara diam-diam kepada pembeli yang memintanya.",
+                "E": "Pembeli mulai terbiasa membawa tas belanja sendiri setelah larangan diberlakukan."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** sama seperti soal antrean daring: sisihkan pendukung dan pelemah." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A dan E", "text": "memperkuat" },
+                    { "label": "C dan D", "text": "memperlemah" },
+                    { "label": "B", "text": "jadwal pengangkutan sampah, tidak menyentuh pengaruh larangan" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Tidak memperkuat maupun memperlemah: **B**." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "persentase-pecahan-desimal",
       "judul": "Persentase, Pecahan & Desimal",
       "deskripsi": "Hitung cepat persen, pecahan, dan desimal: trik coret, urutan operasi, tanda negatif, pecahan campuran, dan taksiran nilai yang mendekati (model SKD 2026), dengan 44 latihan soal dari video kelas dan lembar Amazing TIU yang ditandai soal asli SKD atau model soal.",
