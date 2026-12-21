@@ -5,8 +5,13 @@
 //    memakai modal yang sama dan langsung memulai ujian dengan durasi pengerjaan itu.
 //    Tombol setuju di modal mulai dan modal selesai menampilkan tanda memuat sebentar (JEDA_TOMBOL)
 //    sebelum tahapnya berganti (diminta pengguna 2026-12-07).
-// 2. Ujian: mode fokus gaya CAT tanpa header/navigasi situs. Satu soal per layar, hitung mundur,
-//    tanda ragu-ragu, peta nomor soal. Urutan opsi tiap soal diacak setiap kali ujian dimulai
+// 2. Ujian: mode fokus tanpa header/navigasi situs, tata letaknya mengikuti struktur simulasi CAT BKN
+//    (diminta pengguna 2026-12-21: "ikuti strukturnya saja", tampilannya tetap gaya situs ini): bilah atas
+//    berisi nama latihan + peserta, kemajuan "x / n" berbatang, dan hitung mundur; panel Navigasi Soal
+//    di kiri (di HP di bawah soal); kartu soal di kanan ("Soal 1 dari 30", label subtes, kotak
+//    pertanyaan, opsi) dengan "Simpan dan Lanjutkan" dan "Lewatkan" di bawahnya. Seperti CAT, pilihan
+//    baru tersimpan lewat "Simpan dan Lanjutkan"; "Lewatkan" dan pindah nomor membuang pilihan yang
+//    belum disimpan. Tanda ragu-ragu tetap ada (tombol kecil di kartu soal). Urutan opsi tiap soal diacak setiap kali ujian dimulai
 //    (acakOpsi); jawaban tetap disimpan dengan huruf aslinya, dan susunannya ikut disimpan di riwayat
 //    supaya pembahasan tampil sama. Waktu habis → jawaban dikumpulkan otomatis. Selama tahap ini
 //    memuat ulang/menutup tab memunculkan peringatan browser, dan pindah halaman di dalam aplikasi
@@ -335,6 +340,8 @@ function Sesi({ subtes, latihan }) {
   // Susunan opsi tiap soal selama ujian ini (huruf asli dalam urutan acak), dibuat ulang tiap mulai
   const [urutan, setUrutan] = useState(() => soal.map((q) => Object.keys(q.opsi || {})));
   const [aktif, setAktif] = useState(0);
+  // Pilihan di soal aktif yang belum disimpan ("Simpan dan Lanjutkan"); null = sama dengan jawaban tersimpan
+  const [draf, setDraf] = useState(null);
   const waktu = useRef({ mulai: 0, batas: 0 });
   const kini = useRef({ jawab, ragu, urutan });
   kini.current = { jawab, ragu, urutan };
@@ -404,6 +411,7 @@ function Sesi({ subtes, latihan }) {
     setRagu(soal.map(() => false));
     setUrutan(soal.map((q) => acakOpsi(q)));
     setAktif(0);
+    setDraf(null);
     // Waktu baru berjalan di sini, setelah tanda memuat tombol selesai
     const kiniMs = Date.now();
     waktu.current = { mulai: kiniMs, batas: kiniMs + menit * 60 * 1000 };
@@ -458,81 +466,111 @@ function Sesi({ subtes, latihan }) {
   const tampilkan = (ke) => {
     const i = Math.max(0, Math.min(n - 1, ke));
     if (i === aktif) return;
+    // Pindah nomor = pilihan yang belum disimpan dibuang, seperti CAT
+    setDraf(null);
     pindahSoal.current = true;
     setAktif(i);
   };
+  /** Soal sesudah yang aktif; di soal terakhir: soal kosong pertama, atau modal selesai bila semua terisi. */
+  const lanjut = (j) => {
+    if (aktif < n - 1) return tampilkan(aktif + 1);
+    const kosong = j.findIndex((x, i) => !x && i !== aktif);
+    if (kosong >= 0) return tampilkan(kosong);
+    setDraf(null);
+    dlg.buka();
+  };
+  function simpanLanjut() {
+    const j = draf === null ? jawab : jawab.map((x, i) => (i === aktif ? draf : x));
+    if (draf !== null) setJawab(j);
+    lanjut(j);
+  }
 
   // =============== Tahap ujian ===============
   if (fase === 'ujian') {
     const q = soal[aktif];
     const dijawab = jawab.filter(Boolean).length;
     const nRagu = ragu.filter(Boolean).length;
+    const pilihKini = draf ?? jawab[aktif];
+    const belumDisimpan = draf !== null && draf !== jawab[aktif];
     const butir = soal.map((_, i) => ({ i, status: ragu[i] ? 'ragu' : jawab[i] ? 'dijawab' : 'kosong', dijawab: Boolean(jawab[i]) }));
-    const geser = `${TOMBOL.bentuk} h-11 px-3 text-sm`;
-    const geserIkon = `${TOMBOL.bentuk} h-11 w-11 shrink-0 text-sm`;
     return (
       // sedang-ujian: saran pasang disembunyikan selama ujian berjalan (src/css/app.css)
       <div className="sedang-ujian min-h-screen">
-        <header className="sticky top-0 z-30 border-b border-slate-200 bg-white pt-[env(safe-area-inset-top)]">
-          <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-3 sm:gap-3 sm:px-6">
-            <div className="min-w-0 flex-1">
-              <p className="truncate font-display text-sm font-extrabold leading-tight text-korpri-900">{nama}</p>
-              <p className="truncate text-xs tabular-nums text-slate-600">{dijawab} dari {n} dijawab</p>
+        {/* Bilah atas gaya CAT: nama latihan + peserta | kemajuan | hitung mundur + Selesai.
+            Di bawah lg kemajuan turun ke baris kedua selebar layar. */}
+        <header className="tema-asli sticky top-0 z-30 bg-korpri-900 pt-[env(safe-area-inset-top)] text-white shadow-md">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2 sm:px-6 lg:h-16 lg:flex-nowrap lg:gap-x-6 lg:py-0">
+            <div className="min-w-0 flex-1 lg:w-60 lg:flex-none">
+              <p className="truncate font-display text-sm font-extrabold leading-tight sm:text-base">{nama}</p>
+              <p className="truncate text-xs text-korpri-200">Peserta: {pengguna.nama}</p>
+            </div>
+            <div className="order-last w-full lg:order-none lg:w-auto lg:flex-1">
+              <div className="mb-1 flex justify-between text-xs text-korpri-200">
+                <span>Dijawab</span>
+                <span className="tabular-nums"><span className="font-bold text-white">{dijawab}</span> / {n}</span>
+              </div>
+              <div role="progressbar" aria-label="Soal yang sudah dijawab" aria-valuemin={0} aria-valuemax={n} aria-valuenow={dijawab} aria-valuetext={`${dijawab} dari ${n} soal dijawab`} className="h-2 overflow-hidden rounded-full bg-white/15">
+                <div className="h-full rounded-full bg-emas-400 transition-[width] duration-300 motion-reduce:transition-none" style={{ width: `${(dijawab / n) * 100}%` }} />
+              </div>
             </div>
             <Pewaktu batas={waktu.current.batas} onHabis={() => selesaikan(true)} />
-            <button type="button" onClick={() => dlg.buka()} aria-haspopup="dialog" className={`${TOMBOL.dasar} ${TOMBOL.utama} h-11 shrink-0`}>Selesai</button>
+            <button type="button" onClick={() => dlg.buka()} aria-haspopup="dialog" className={`${TOMBOL.dasar} ${TOMBOL.emas} h-11 shrink-0`}>Selesai</button>
           </div>
         </header>
 
-        <main className="mx-auto max-w-6xl px-3 pb-28 pt-4 sm:px-6 lg:pb-12 lg:pt-8">
+        <main className="mx-auto max-w-7xl px-3 pb-28 pt-4 sm:px-6 lg:pb-10 lg:pt-6">
           <h1 className="sr-only">{nama}: sedang dikerjakan</h1>
-          <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_17.5rem] lg:items-start lg:gap-8">
-            <div className="min-w-0">
-              <article className="teks-penuh rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6" aria-labelledby="judul-soal">
-                <div className="mb-3 flex flex-wrap items-center gap-2">
-                  <h2 id="judul-soal" data-fokus-soal data-fokus-tahap tabIndex={-1} className="inline-flex items-center rounded-full bg-korpri-700 px-3 py-1 font-display text-xs font-bold uppercase tracking-wide text-white focus:outline-hidden">
-                    Soal {aktif + 1}{' '}
-                    <span className="ml-1 font-semibold normal-case tracking-normal text-korpri-100">dari {n}</span>
+          <div className="lg:grid lg:grid-cols-[18rem_minmax(0,1fr)] lg:items-start lg:gap-6">
+            {/* Kartu soal dulu di urutan baca (HP: di atas), panel navigasi tampil di kiri mulai lg */}
+            <article className="teks-penuh min-w-0 rounded-xl border border-slate-200 bg-white shadow-xs lg:col-start-2" aria-labelledby="judul-soal">
+              <div className="border-b border-slate-200 p-4 sm:px-6 sm:py-5">
+                <div className="flex items-start justify-between gap-3">
+                  <h2 id="judul-soal" data-fokus-soal data-fokus-tahap tabIndex={-1} className="min-w-0 pt-1 font-display text-xl font-extrabold text-korpri-900 focus:outline-hidden sm:text-2xl">
+                    Soal {aktif + 1} <span className="font-semibold text-slate-500">dari {n}</span>
                   </h2>
-                  {/* Soal TKP: aspeknya ikut tampil, seperti label di soal asli */}
-                  <LabelPoin teks={aspekSoal(q, subtes)} />
-                  {ragu[aktif] && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 font-display text-xs font-bold text-amber-900 ring-1 ring-inset ring-amber-300">
-                      <Ikon n="bendera" className="h-3.5 w-3.5 shrink-0" /> Ragu-ragu
-                    </span>
-                  )}
-                </div>
-                <IsiSoal q={q} />
-                <div className="mt-5">
-                  <PilihanJawaban
-                    q={q}
-                    nomor={aktif + 1}
-                    pilih={jawab[aktif]}
-                    urutan={urutan[aktif]}
-                    onPilih={(k) => setJawab((lama) => lama.map((x, i) => (i === aktif ? (x === k ? '' : k) : x)))}
-                  />
-                </div>
-              </article>
-
-              {/* HP: bilah tindakan menempel di bawah layar (terjangkau jempol). lg ke atas: sebaris di bawah kartu.
-                  Label "Berikutnya" dan ikon bendera hanya tampil bila muat (dengan cadangan ±8px). Batasnya
-                  lebar bilah (container query) dalam em, supaya ikut ukuran teks pilihan pengguna; batas rem
-                  menjaga saat teks dikecilkan, karena tombol 44px dan jaraknya tidak ikut mengecil.
-                  Pada ukuran teks bawaan: label "Berikutnya" mulai layar 360px, bendera mulai 384px. */}
-              <div className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 lg:static lg:z-auto lg:mt-4 lg:border-0 lg:bg-transparent lg:p-0">
-                <div className="@container mx-auto flex max-w-6xl items-center gap-1.5 text-sm lg:gap-2">
-                  <button type="button" onClick={() => tampilkan(aktif - 1)} disabled={aktif === 0} className={`${geserIkon} ${TOMBOL.garis} lg:w-auto lg:px-4`}>
-                    <Ikon n="panahKiri" className="h-4 w-4 shrink-0" />
-                    <span className="sr-only lg:not-sr-only">Sebelumnya</span>
-                  </button>
                   <button
                     type="button"
                     aria-pressed={ragu[aktif]}
                     onClick={() => setRagu((lama) => lama.map((x, i) => (i === aktif ? !x : x)))}
-                    className={`${geser} min-w-0 flex-1 lg:flex-none ${ragu[aktif] ? 'border border-amber-400 bg-amber-100 text-amber-900 hover:bg-amber-200 focus-visible:ring-amber-200' : TOMBOL.garis}`}
+                    className={`${TOMBOL.bentuk} h-11 shrink-0 px-3 text-sm ${ragu[aktif] ? 'border border-amber-400 bg-amber-100 text-amber-900 hover:bg-amber-200 focus-visible:ring-amber-200' : TOMBOL.garis}`}
                   >
-                    <Ikon n="bendera" className="h-4 w-4 shrink-0 @max-[max(28.5em,22.5rem)]:hidden" />
-                    <span className="truncate">Ragu-ragu</span>
+                    <Ikon n="bendera" className="h-4 w-4 shrink-0" />
+                    Ragu-ragu
+                  </button>
+                </div>
+                {/* Label subtes seperti di CAT; sudut kotak (bukan pil) supaya tetap rapi bila terlipat */}
+                <div className="mt-2 flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center rounded-md bg-korpri-700 px-2.5 py-1 font-display text-xs font-bold leading-snug text-white">{subtes.nama} ({subtes.kode})</span>
+                  {/* Soal TKP: aspeknya ikut tampil, seperti label di soal asli */}
+                  <LabelPoin teks={aspekSoal(q, subtes)} />
+                </div>
+              </div>
+
+              <div className="p-4 sm:p-6">
+                <div className="rounded-lg border-l-4 border-korpri-600 bg-slate-50 p-4 sm:p-5">
+                  <IsiSoal q={q} />
+                </div>
+                <div className="mt-5">
+                  <PilihanJawaban q={q} nomor={aktif + 1} pilih={pilihKini} urutan={urutan[aktif]} onPilih={(k) => setDraf(k === pilihKini ? '' : k)} />
+                </div>
+                <p aria-live="polite" className="mt-3 min-h-5 text-sm text-amber-900">
+                  {belumDisimpan && (
+                    <span className="inline-flex items-start gap-1.5"><Ikon n="info" className="mt-0.5 h-4 w-4 shrink-0" />Pilihan belum disimpan. Tekan Simpan dan Lanjutkan.</span>
+                  )}
+                </p>
+              </div>
+
+              {/* Tombol CAT. HP: menempel di bawah layar (terjangkau jempol), dengan tombol ke panel navigasi.
+                  lg ke atas: kaki kartu, Simpan di kiri dan Lewatkan di kanan.
+                  Bilah sempit (container query): ikon kedua tombol disembunyikan bila labelnya tidak muat
+                  (HP 390px pada ukuran teks bawaan), lalu tombol navigasi (HP 320px; panelnya tetap ada di
+                  bawah kartu). Batasnya = bagian tetap (rem: padding, ikon, tombol 44px, jarak) + label (em),
+                  jadi ikut ukuran teks pilihan pengguna. */}
+              <div className="@container fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 text-sm lg:static lg:z-auto lg:rounded-b-xl lg:px-6 lg:py-4">
+                <div className="mx-auto flex max-w-7xl items-center gap-2">
+                  <button type="button" onClick={simpanLanjut} className={`${TOMBOL.bentuk} ${TOMBOL.utama} min-h-11 min-w-0 flex-1 px-4 text-center text-sm leading-tight lg:flex-none`}>
+                    <Ikon n="simpan" className="h-4 w-4 shrink-0 @max-[calc(11.25rem+15.5em)]:hidden" />
+                    <span>Simpan dan Lanjutkan</span>
                   </button>
                   <a
                     href="#peta-soal"
@@ -542,21 +580,23 @@ function Sesi({ subtes, latihan }) {
                       el?.scrollIntoView({ block: 'start', behavior: kurangiGerak.matches ? 'auto' : 'smooth' });
                       el?.focus({ preventScroll: true });
                     }}
-                    className={`${geserIkon} ${TOMBOL.garis} lg:hidden`}
+                    className={`${TOMBOL.bentuk} ${TOMBOL.garis} h-11 w-11 shrink-0 lg:hidden @max-[calc(8.25rem+15.5em)]:hidden`}
                   >
                     <Ikon n="daftar" className="h-4 w-4 shrink-0" />
-                    <span className="sr-only">Lihat semua nomor soal</span>
+                    <span className="sr-only">Navigasi soal</span>
                   </a>
-                  <button type="button" onClick={() => tampilkan(aktif + 1)} disabled={aktif >= n - 1} className={`${geser} ${TOMBOL.lembut} min-w-11 shrink-0 lg:ml-auto lg:px-4`}>
-                    <span className="@max-[max(26.6em,21rem)]:sr-only">Berikutnya</span>
-                    <Ikon n="panahKanan" className="h-4 w-4 shrink-0" />
+                  <button type="button" onClick={() => { setDraf(null); lanjut(jawab); }} className={`${TOMBOL.bentuk} ${TOMBOL.garis} h-11 shrink-0 px-4 text-sm lg:ml-auto`}>
+                    <Ikon n="lewati" className="h-4 w-4 shrink-0 @max-[calc(11.25rem+15.5em)]:hidden" />
+                    Lewatkan
                   </button>
                 </div>
               </div>
-            </div>
+            </article>
 
-            <section id="peta-soal" tabIndex={-1} aria-labelledby="judul-peta" className="mt-6 scroll-mt-20 rounded-xl border border-slate-200 bg-white p-4 shadow-xs focus:outline-hidden lg:sticky lg:top-20 lg:mt-0">
-              <h2 id="judul-peta" className="font-display text-base font-extrabold text-korpri-900">Nomor soal</h2>
+            <section id="peta-soal" tabIndex={-1} aria-labelledby="judul-peta" className="mt-6 scroll-mt-28 rounded-xl border border-slate-200 bg-white p-4 shadow-xs focus:outline-hidden lg:sticky lg:top-22 lg:col-start-1 lg:row-start-1 lg:mt-0 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto lg:overscroll-contain">
+              <h2 id="judul-peta" className="flex items-center gap-2 font-display text-base font-extrabold text-korpri-900">
+                <Ikon n="daftar" className="h-4 w-4 shrink-0" /> Navigasi Soal
+              </h2>
               <p className="mb-3 mt-0.5 text-sm tabular-nums text-slate-600">
                 <Rangkai bagian={[`${dijawab} dijawab`, `${n - dijawab} belum`, ...(nRagu ? [`${nRagu} ragu-ragu`] : [])]} />
               </p>
@@ -570,6 +610,12 @@ function Sesi({ subtes, latihan }) {
             <h2 id="selesai-judul" className="font-display text-xl font-extrabold text-korpri-900">Selesaikan latihan?</h2>
             <p className="mt-1 text-slate-700">Setelah diselesaikan, jawaban tidak bisa diubah lagi dan hasilnya langsung dinilai.</p>
             <RingkasanSelesai dijawab={dijawab} ditandai={['Ragu-ragu', nRagu]} kosong={jawab.flatMap((p, i) => (p ? [] : [i + 1]))} />
+            {belumDisimpan && (
+              <p className="mt-3 flex items-start gap-2 rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-700">
+                <Ikon n="simpan" className="mt-0.5 h-4 w-4 shrink-0" />
+                <span>Pilihan di soal {aktif + 1} belum disimpan, jadi tidak ikut dinilai.</span>
+              </p>
+            )}
             <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
               <button type="button" onClick={sibuk ? undefined : dlg.tutup} aria-disabled={sibuk === 'selesai' || undefined} className={`${TOMBOL.dasar} ${TOMBOL.garis} aria-disabled:opacity-50`}>Kembali ke soal</button>
               <TombolSetuju sibuk={sibuk === 'selesai'} teksSibuk="Menilai jawaban…" onClick={mintaSelesai}>Selesai dan lihat hasil</TombolSetuju>
