@@ -11,7 +11,8 @@
 //    di kiri (di HP di bawah soal); kartu soal di kanan ("Soal 1 dari 30", label subtes, kotak
 //    pertanyaan, opsi) dengan "Simpan dan Lanjutkan" dan "Lewatkan" di bawahnya. Seperti CAT, pilihan
 //    baru tersimpan lewat "Simpan dan Lanjutkan"; "Lewatkan" dan pindah nomor membuang pilihan yang
-//    belum disimpan. Tanda ragu-ragu tetap ada (tombol kecil di kartu soal). Urutan opsi tiap soal diacak setiap kali ujian dimulai
+//    belum disimpan, tanpa catatan di bawah opsi (dihapus atas permintaan pengguna 2026-12-21; hanya
+//    modal selesai yang menyebutnya). Tanda ragu-ragu tetap ada (tombol kecil di kartu soal). Urutan opsi tiap soal diacak setiap kali ujian dimulai
 //    (acakOpsi); jawaban tetap disimpan dengan huruf aslinya, dan susunannya ikut disimpan di riwayat
 //    supaya pembahasan tampil sama. Waktu habis → jawaban dikumpulkan otomatis. Selama tahap ini
 //    memuat ulang/menutup tab memunculkan peringatan browser, dan pindah halaman di dalam aplikasi
@@ -547,17 +548,14 @@ function Sesi({ subtes, latihan }) {
               </div>
 
               <div className="p-4 sm:p-6">
-                <div className="rounded-lg border-l-4 border-korpri-600 bg-slate-50 p-4 sm:p-5">
+                {/* Kotak pertanyaan: panel abu-abu muda bergaris tipis keliling, tanpa garis aksen di sisi kiri
+                    (diminta pengguna 2026-12-21) */}
+                <div className="rounded-lg bg-slate-50 p-4 ring-1 ring-inset ring-slate-200 sm:p-5">
                   <IsiSoal q={q} />
                 </div>
                 <div className="mt-5">
                   <PilihanJawaban q={q} nomor={aktif + 1} pilih={pilihKini} urutan={urutan[aktif]} onPilih={(k) => setDraf(k === pilihKini ? '' : k)} />
                 </div>
-                <p aria-live="polite" className="mt-3 min-h-5 text-sm text-amber-900">
-                  {belumDisimpan && (
-                    <span className="inline-flex items-start gap-1.5"><Ikon n="info" className="mt-0.5 h-4 w-4 shrink-0" />Pilihan belum disimpan. Tekan Simpan dan Lanjutkan.</span>
-                  )}
-                </p>
               </div>
 
               {/* Tombol CAT. HP: menempel di bawah layar (terjangkau jempol), dengan tombol ke panel navigasi.
