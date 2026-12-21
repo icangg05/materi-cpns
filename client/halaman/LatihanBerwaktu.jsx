@@ -27,7 +27,7 @@ import { Ikon } from '../komponen/Ikon.jsx';
 import { Header, Footer, Pita, LewatiKonten } from '../komponen/Bingkai.jsx';
 import { Dialog, useDialog } from '../komponen/Dialog.jsx';
 import { Rangkai } from '../komponen/Label.jsx';
-import { TOMBOL, IsiSoal, PilihanJawaban, PetaSoal, LabelPoin, AlokasiWaktu, SorotanWaktu, ringkasAlokasi, RekapJawaban, RincianTopik, WARNA_AMBANG, teksAmbang, riwayatCocok } from '../komponen/Ujian.jsx';
+import { TOMBOL, IsiSoal, PilihanJawaban, PetaSoal, LabelPoin, AlokasiWaktu, SorotanWaktu, ringkasAlokasi, RekapJawaban, RincianTopik, RingkasanSelesai, WARNA_AMBANG, teksAmbang, riwayatCocok } from '../komponen/Ujian.jsx';
 import { useAwal } from '../data.js';
 import { usePantau } from '../lib/pantau.js';
 import { useJudul, SITUS } from '../lib/halaman.js';
@@ -569,20 +569,7 @@ function Sesi({ subtes, latihan }) {
           <div className="p-5 sm:p-6">
             <h2 id="selesai-judul" className="font-display text-xl font-extrabold text-korpri-900">Selesaikan latihan?</h2>
             <p className="mt-1 text-slate-700">Setelah diselesaikan, jawaban tidak bisa diubah lagi dan hasilnya langsung dinilai.</p>
-            <dl className="mt-4 grid grid-cols-3 divide-x divide-slate-200 rounded-xl border border-slate-200 text-center">
-              {[['Dijawab', dijawab], ['Ragu-ragu', nRagu], ['Belum dijawab', n - dijawab]].map(([label, nilai]) => (
-                <div key={label} className="px-2 py-3">
-                  <dd className="font-display text-2xl font-extrabold leading-none text-slate-900">{nilai}</dd>
-                  <dt className="mt-1 text-xs leading-tight text-slate-600">{label}</dt>
-                </div>
-              ))}
-            </dl>
-            {n - dijawab > 0 && (
-              <p className="mt-3 flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900">
-                <Ikon n="info" className="mt-0.5 h-4 w-4 shrink-0" />
-                <span>{n - dijawab} soal belum dijawab. Soal kosong bernilai 0, sama dengan jawaban salah, jadi lebih baik tetap diisi.</span>
-              </p>
-            )}
+            <RingkasanSelesai dijawab={dijawab} ditandai={['Ragu-ragu', nRagu]} kosong={jawab.flatMap((p, i) => (p ? [] : [i + 1]))} />
             <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
               <button type="button" onClick={sibuk ? undefined : dlg.tutup} aria-disabled={sibuk === 'selesai' || undefined} className={`${TOMBOL.dasar} ${TOMBOL.garis} aria-disabled:opacity-50`}>Kembali ke soal</button>
               <TombolSetuju sibuk={sibuk === 'selesai'} teksSibuk="Menilai jawaban…" onClick={mintaSelesai}>Selesai dan lihat hasil</TombolSetuju>

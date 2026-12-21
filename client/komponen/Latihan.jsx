@@ -15,7 +15,7 @@ import { Link, useBlocker } from 'react-router';
 import { Ikon } from './Ikon.jsx';
 import { Dialog, useDialog } from './Dialog.jsx';
 import { Bloks } from './Blok.jsx';
-import { IsiSoal, LabelPoin, TOMBOL } from './Ujian.jsx';
+import { IsiSoal, LabelPoin, TOMBOL, RingkasanSelesai, daftarNomor } from './Ujian.jsx';
 import { html } from '../lib/teks.js';
 import { kurangiGerak } from '../lib/penyimpanan.js';
 import { usePantau } from '../lib/pantau.js';
@@ -58,8 +58,6 @@ function labelStatus(status, fase, tkp, pilih) {
   return { benar: tkp ? 'skor tertinggi' : 'benar', salah: 'kurang tepat', dicek: 'di bawah skor tertinggi', lewat: 'tidak dijawab' }[status] || '';
 }
 
-/** "3", "3 dan 7", "1, 3, dan 7". */
-const daftarNomor = (xs) => (xs.length < 3 ? xs.join(' dan ') : `${xs.slice(0, -1).join(', ')}, dan ${xs.at(-1)}`);
 
 /** Stopwatch kuis. Dihitung dari jam, bukan dari jumlah detak: tab yang sempat di latar belakang tetap tepat. */
 function Stopwatch({ mulai }) {
@@ -443,20 +441,7 @@ export function Latihan({ daftar, lanjut, judul, subtes }) {
         <div className="p-5 sm:p-6">
           <h2 id="selesai-kuis-judul" className="font-display text-xl font-extrabold text-korpri-900">Selesaikan kuis?</h2>
           <p className="mt-1 text-slate-700">Setelah diselesaikan, jawaban tidak bisa diubah lagi. Kunci dan pembahasan langsung tampil.</p>
-          <dl className="mt-4 grid grid-cols-3 divide-x divide-slate-200 rounded-xl border border-slate-200 text-center">
-            {[['Dijawab', dijawab], ['Ditandai', ditandai.length], ['Belum dijawab', kosong.length]].map(([label, nilai]) => (
-              <div key={label} className="flex flex-col-reverse px-2 py-3">
-                <dt className="mt-1 text-xs leading-tight text-slate-600">{label}</dt>
-                <dd className="font-display text-2xl font-extrabold leading-none tabular-nums text-slate-900">{nilai}</dd>
-              </div>
-            ))}
-          </dl>
-          {kosong.length > 0 && (
-            <p className="mt-3 flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900">
-              <Ikon n="info" className="mt-0.5 h-4 w-4 shrink-0" />
-              <span>{kosong.length <= 5 ? `Soal ${daftarNomor(kosong)} belum dijawab` : `${kosong.length} soal belum dijawab`} dan akan bernilai 0.</span>
-            </p>
-          )}
+          <RingkasanSelesai dijawab={dijawab} ditandai={['Ditandai', ditandai.length]} kosong={kosong} />
           <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
             <button type="button" onClick={dlgSelesai.tutup} className={`${TOMBOL.dasar} ${TOMBOL.garis}`}>Kembali ke soal</button>
             <button

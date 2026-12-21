@@ -140,6 +140,39 @@ function TabelSoal({ b }) {
 }
 
 /** Label di samping nomor soal: poin kisi-kisi soal itu, mis. aspek TKP "Jejaring Kerja" (aspekSoal). */
+/** "3", "3 dan 7", "1, 3, dan 7". */
+export const daftarNomor = (xs) => (xs.length < 3 ? xs.join(' dan ') : `${xs.slice(0, -1).join(', ')}, dan ${xs.at(-1)}`);
+
+/**
+ * Isi modal konfirmasi selesai, sama untuk Mini Tryout (LatihanBerwaktu.jsx) dan kuis subbab (Latihan.jsx):
+ * tiga angka (dijawab, ditandai/ragu-ragu, belum dijawab) dan, bila ada soal kosong, nomornya (sampai 5
+ * nomor, selebihnya jumlahnya saja) dengan keterangan nilainya 0.
+ * @param {object} p
+ * @param {number} p.dijawab
+ * @param {[string, number]} p.ditandai label dan jumlahnya, mis. ['Ragu-ragu', 2]
+ * @param {number[]} p.kosong nomor soal (mulai 1) yang belum dijawab
+ */
+export function RingkasanSelesai({ dijawab, ditandai, kosong }) {
+  return (
+    <>
+      <dl className="mt-4 grid grid-cols-3 divide-x divide-slate-200 rounded-xl border border-slate-200 text-center">
+        {[['Dijawab', dijawab], ditandai, ['Belum dijawab', kosong.length]].map(([label, nilai]) => (
+          <div key={label} className="flex flex-col-reverse px-2 py-3">
+            <dt className="mt-1 text-xs leading-tight text-slate-600">{label}</dt>
+            <dd className="font-display text-2xl font-extrabold leading-none tabular-nums text-slate-900">{nilai}</dd>
+          </div>
+        ))}
+      </dl>
+      {kosong.length > 0 && (
+        <p className="mt-3 flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+          <Ikon n="info" className="mt-0.5 h-4 w-4 shrink-0" />
+          <span>{kosong.length <= 5 ? `Soal ${daftarNomor(kosong)} belum dijawab` : `${kosong.length} soal belum dijawab`} dan akan bernilai 0.</span>
+        </p>
+      )}
+    </>
+  );
+}
+
 export function LabelPoin({ teks }) {
   if (!teks) return null;
   return <span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-1 font-display text-xs font-bold text-slate-700 ring-1 ring-inset ring-slate-200">{teks}</span>;
