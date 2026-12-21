@@ -45,8 +45,10 @@ export function useDialog(nama) {
  * @param {() => void} p.onTutup dari useDialog (tutup)
  * @param {(dlg: HTMLDialogElement) => void} [p.onBuka] dipanggil tepat setelah dialog tampil (mengatur gulir/fokus)
  * @param {boolean} [p.latar]   klik latar gelap menutup dialog (drawer, panel Isi halaman)
+ * @param {() => void} [p.onTertutup] dipanggil setelah dialog benar-benar tertutup (animasinya selesai dan
+ *   halaman di belakangnya tidak lagi inert), mis. untuk memindahkan fokus ke bagian yang baru tampil
  */
-export function Dialog({ terbuka, onTutup, onBuka, latar = false, className, labelledBy, children }) {
+export function Dialog({ terbuka, onTutup, onBuka, onTertutup, latar = false, className, labelledBy, children }) {
   const ref = useRef(null);
   const navigate = useNavigate();
   const st = useRef({ menutup: null, kita: false });
@@ -129,6 +131,7 @@ export function Dialog({ terbuka, onTutup, onBuka, latar = false, className, lab
         const dariKita = st.current.kita;
         st.current.kita = false;
         if (!dariKita && terbukaRef.current) onTutup();
+        onTertutup?.();
       }}
       onClick={latar ? (e) => e.target === e.currentTarget && onTutup() : undefined}
       onClickCapture={saatKlikTangkap}

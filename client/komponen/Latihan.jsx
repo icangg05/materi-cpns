@@ -2,7 +2,9 @@
 // 1. Awal: soal belum terlihat, hanya tombol "Mulai kuis" (tanpa keterangan, diminta pengguna).
 // 2. Kuis: stopwatch berjalan di bilah yang menempel saat digulir. Satu soal per layar dengan deret nomor
 //    gaya CAT; kunci dan pembahasan tersembunyi. Soal bisa ditandai untuk dicek lagi (nomornya kuning
-//    berbendera, seperti Ragu-ragu di Mini Tryout). "Selesai" baru diterima setelah semua soal dijawab.
+//    berbendera, seperti Ragu-ragu di Mini Tryout). "Selesai" saat masih ada soal kosong meminta konfirmasi
+//    dulu (modal seperti Mini Tryout, diminta pengguna 2026-12-21); soal kosong dinilai 0 dan ditandai
+//    "Tidak dijawab" di hasil.
 //    Muat ulang, tutup tab, dan pindah halaman diberi peringatan karena jawabannya akan hilang.
 // 3. Hasil: skor, jumlah benar, lama pengerjaan, dan rata-rata waktu per soal (dengan target SKD dari
 //    kisi-kisi), lalu kunci dan pembahasan tiap soal. Hasilnya hanya untuk sesi ini (tidak disimpan).
@@ -11,6 +13,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useBlocker } from 'react-router';
 import { Ikon } from './Ikon.jsx';
+import { Dialog, useDialog } from './Dialog.jsx';
 import { Bloks } from './Blok.jsx';
 import { IsiSoal, LabelPoin, TOMBOL } from './Ujian.jsx';
 import { html } from '../lib/teks.js';
@@ -88,12 +91,18 @@ function KartuSoal({ q, nomor, pilih, ditandai, fase, tersembunyi, judul, aspek,
 
   let hasil = null;
   if (tinjau) {
-    if (skor) {
+    if (!pilih) {
+      hasil = (
+        <p className="flex items-center gap-2 text-base font-bold text-slate-700">
+          <Ikon n="info" className="h-5 w-5 shrink-0" /> {skor ? `Tidak dijawab: skor 0 dari ${terbaik}.` : `Tidak dijawab. Kuncinya ${q.jawaban}.`}
+        </p>
+      );
+    } else if (skor) {
       hasil = <span className="rounded-full bg-white px-3 py-1 text-sm font-bold text-korpri-800 ring-1 ring-korpri-200">Skor pilihanmu: {skor[pilih] ?? 0} dari {terbaik}</span>;
     } else if (pilih === q.jawaban) {
       hasil = <p className="flex items-center gap-2 text-base font-bold text-green-800"><Ikon n="cek" className="h-5 w-5 shrink-0" /> Benar, kuncinya {q.jawaban}.</p>;
     } else {
-      hasil = <p className="flex items-center gap-2 text-base font-bold text-red-700"><Ikon n="silang" className="h-5 w-5 shrink-0" /> Kurang tepat. Kamu memilih {pilih || '-'}, kuncinya {q.jawaban}.</p>;
+      hasil = <p className="flex items-center gap-2 text-base font-bold text-red-700"><Ikon n="silang" className="h-5 w-5 shrink-0" /> Kurang tepat. Kamu memilih {pilih}, kuncinya {q.jawaban}.</p>;
     }
   }
 
@@ -175,7 +184,8 @@ export function Latihan({ daftar, lanjut, judul, subtes }) {
   const [tanda, setTanda] = useState(() => daftar.map(() => false));
   const [aktif, setAktif] = useState(0);
   const [waktu, setWaktu] = useState({ mulai: 0, selesai: 0 });
-  const [ingatkan, setIngatkan] = useState(false); // "Selesai" ditekan saat masih ada soal kosong
+  const dlgSelesai = useDialog('selesai-kuis'); // konfirmasi "Selesai" saat masih ada soal kosong
+  const selesaiNanti = useRef(0); // waktu "Selesai" disetujui di modal; dinilai setelah modalnya tertutup
   const [umum, setUmum] = useState('');
   const paket = useRef(null);
   const rekap = useRef(null);
@@ -236,7 +246,6 @@ export function Latihan({ daftar, lanjut, judul, subtes }) {
     setJawab(daftar.map(() => ''));
     setTanda(daftar.map(() => false));
     setAktif(0);
-    setIngatkan(false);
     setWaktu({ mulai: Date.now(), selesai: 0 });
     setFase('kuis');
     setUmum(`Kuis dimulai: ${n} soal. Stopwatch berjalan.`);
@@ -244,14 +253,14 @@ export function Latihan({ daftar, lanjut, judul, subtes }) {
   }
 
   function selesaikan() {
-    if (kosong.length) {
-      setIngatkan(true);
-      tampilkan(kosong[0] - 1);
-      fokusNanti.current = 'soal';
-      return;
-    }
+    if (kosong.length) dlgSelesai.buka();
+    else akhiri();
+  }
+
+  /** Nilai jawaban dan tampilkan hasil. `saat` = waktu kuis diakhiri (ms), bawaan sekarang. */
+  function akhiri(saat = Date.now()) {
     const h = rekapHasil(daftar, jawab);
-    setWaktu((w) => ({ ...w, selesai: Date.now() }));
+    setWaktu((w) => ({ ...w, selesai: saat }));
     setFase('hasil');
     setAktif(0);
     setUmum(`Kuis selesai. Skor ${h.skor} dari ${h.maks}.`);
@@ -268,7 +277,7 @@ export function Latihan({ daftar, lanjut, judul, subtes }) {
   const rata = n ? durasi / n : 0;
   const target = subtes?.waktu?.ideal && totalSoal(subtes) ? (subtes.waktu.ideal * 60) / totalSoal(subtes) : 0;
   const keterangan = f === 'hasil'
-    ? tkp ? [['benar', 'Skor tertinggi'], ['dicek', 'Di bawah skor tertinggi']] : [['benar', 'Benar'], ['salah', 'Kurang tepat']]
+    ? [...(tkp ? [['benar', 'Skor tertinggi'], ['dicek', 'Di bawah skor tertinggi']] : [['benar', 'Benar'], ['salah', 'Kurang tepat']]), ...(r.kosong ? [['lewat', 'Tidak dijawab']] : [])]
     : f === 'kuis' ? [['dijawab', 'Dijawab'], ['ragu', 'Ditandai'], ['kosong', 'Belum dijawab']] : [];
 
   return (
@@ -297,7 +306,7 @@ export function Latihan({ daftar, lanjut, judul, subtes }) {
           <p className="mt-1 font-display tabular-nums text-korpri-900">
             <span className="text-3xl font-extrabold">{r.skor}</span> <span className="text-base font-bold text-slate-600">dari {r.maks} poin</span>
           </p>
-          <p className="text-sm text-slate-700">{tkp ? `${r.benar} dari ${n} soal memilih opsi berskor tertinggi.` : `${r.benar} dari ${n} soal benar.`}</p>
+          <p className="text-sm text-slate-700">{tkp ? `${r.benar} dari ${n} soal memilih opsi berskor tertinggi.` : `${r.benar} dari ${n} soal benar.`}{r.kosong > 0 && ` ${r.kosong} soal tidak dijawab.`}</p>
           <dl className="mt-4 grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-2">
             <div className="rounded-lg bg-white p-3 ring-1 ring-inset ring-korpri-100">
               <dt className="text-xs font-semibold text-slate-600">Lama pengerjaan</dt>
@@ -340,16 +349,6 @@ export function Latihan({ daftar, lanjut, judul, subtes }) {
                   <Ikon n="cek" className="h-4 w-4 shrink-0 @max-[20em]:hidden" /> Selesai
                 </button>
               </div>
-            </div>
-            <div aria-live="polite">
-              {ingatkan && kosong.length > 0 && (
-                <p className="mt-2 flex items-start gap-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900 shadow-md ring-1 ring-amber-300">
-                  <Ikon n="penting" className="mt-0.5 h-4 w-4 shrink-0" />
-                  <span>
-                    {kosong.length <= 5 ? `Soal ${daftarNomor(kosong)} belum dijawab.` : `Masih ada ${kosong.length} soal yang belum dijawab.`} Pembahasan tampil setelah semua soal dijawab.
-                  </span>
-                </p>
-              )}
             </div>
           </div>
         )}
@@ -427,6 +426,52 @@ export function Latihan({ daftar, lanjut, judul, subtes }) {
         )}
       </div>
       <p className="sr-only" aria-live="polite">{umum}</p>
+
+      <Dialog
+        terbuka={dlgSelesai.terbuka}
+        onTutup={dlgSelesai.tutup}
+        onTertutup={() => {
+          // Dinilai setelah modal benar-benar tertutup: selama masih terbuka, halaman di belakangnya inert
+          // dan fokus tidak bisa dipindah ke hasil
+          const saat = selesaiNanti.current;
+          selesaiNanti.current = 0;
+          if (saat && fase === 'kuis') akhiri(saat);
+        }}
+        labelledBy="selesai-kuis-judul"
+        className="m-auto w-[min(calc(100vw-2rem),26rem)] rounded-2xl bg-white p-0 text-slate-800 shadow-2xl"
+      >
+        <div className="p-5 sm:p-6">
+          <h2 id="selesai-kuis-judul" className="font-display text-xl font-extrabold text-korpri-900">Selesaikan kuis?</h2>
+          <p className="mt-1 text-slate-700">Setelah diselesaikan, jawaban tidak bisa diubah lagi. Kunci dan pembahasan langsung tampil.</p>
+          <dl className="mt-4 grid grid-cols-3 divide-x divide-slate-200 rounded-xl border border-slate-200 text-center">
+            {[['Dijawab', dijawab], ['Ditandai', ditandai.length], ['Belum dijawab', kosong.length]].map(([label, nilai]) => (
+              <div key={label} className="flex flex-col-reverse px-2 py-3">
+                <dt className="mt-1 text-xs leading-tight text-slate-600">{label}</dt>
+                <dd className="font-display text-2xl font-extrabold leading-none tabular-nums text-slate-900">{nilai}</dd>
+              </div>
+            ))}
+          </dl>
+          {kosong.length > 0 && (
+            <p className="mt-3 flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+              <Ikon n="info" className="mt-0.5 h-4 w-4 shrink-0" />
+              <span>{kosong.length <= 5 ? `Soal ${daftarNomor(kosong)} belum dijawab` : `${kosong.length} soal belum dijawab`} dan akan bernilai 0.</span>
+            </p>
+          )}
+          <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+            <button type="button" onClick={dlgSelesai.tutup} className={`${TOMBOL.dasar} ${TOMBOL.garis}`}>Kembali ke soal</button>
+            <button
+              type="button"
+              onClick={() => {
+                selesaiNanti.current = Date.now();
+                dlgSelesai.tutup();
+              }}
+              className={`${TOMBOL.dasar} ${TOMBOL.utama}`}
+            >
+              Selesai &amp; lihat pembahasan
+            </button>
+          </div>
+        </div>
+      </Dialog>
     </section>
   );
 }
