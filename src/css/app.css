@@ -748,12 +748,12 @@ body:has(.pemutar[data-mode="kecil"]) .tombol-isi {
   }
 }
 
-/* Layar penuh (juga layar penuh semu di HP, [data-penuh]): video 16:9 di tengah layar, bilah tombol di tepi bawah layar */
-.pemutar .pemutar-isi:is(:fullscreen, [data-penuh]) {
+/* Layar penuh: video 16:9 di tengah layar, bilah tombol di tepi bawah layar */
+.pemutar .pemutar-isi:fullscreen {
   background: #000;
 }
 
-.pemutar .pemutar-isi:is(:fullscreen, [data-penuh]) .pemutar-bingkai {
+.pemutar .pemutar-isi:fullscreen .pemutar-bingkai {
   position: absolute;
   inset: 0;
   margin: auto;
@@ -762,7 +762,7 @@ body:has(.pemutar[data-mode="kecil"]) .tombol-isi {
   aspect-ratio: auto;
 }
 
-.pemutar .pemutar-isi:is(:fullscreen, [data-penuh]) .pemutar-kendali {
+.pemutar .pemutar-isi:fullscreen .pemutar-kendali {
   position: absolute;
   inset: auto 0 env(safe-area-inset-bottom);
   margin: 0;
@@ -789,7 +789,7 @@ body:has(.pemutar[data-mode="kecil"]) .tombol-isi {
   }
 }
 
-.pemutar-isi:is(:fullscreen, [data-penuh]) .pemutar-atas {
+.pemutar-isi:fullscreen .pemutar-atas {
   display: none;
 }
 
@@ -801,15 +801,6 @@ body:has(.pemutar[data-mode="kecil"]) .tombol-isi {
     border-radius: 1rem;
     box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.15);
   }
-}
-
-/* Layar penuh semu (tablet): pemutarnya memenuhi jendela browser, bukan jendela di tengah */
-dialog.pemutar[data-mode="besar"]:has(.pemutar-isi[data-penuh]) {
-  margin: 0;
-  width: 100%;
-  height: 100dvh;
-  border-radius: 0;
-  box-shadow: none;
 }
 
 /* ---------- Penampil PDF (client/komponen/PenampilPdf.jsx) ----------
