@@ -3913,6 +3913,2125 @@
       ]
     },
     {
+      "id": "implementasi-pancasila",
+      "judul": "Implementasi Pancasila",
+      "deskripsi": "Mengenali sila dari sebuah kasus: kata kunci butir pengamalan, beda adil sila 2 dan 5, cara menjawab, serta 45 latihan soal (35 dari video kelas, 10 dari lembar Amazing TWK).",
+      "topik": "4-konsensus",
+      "subbab": [
+        {
+          "id": "konsep-kata-kunci",
+          "judul": "Konsep & Kata Kunci",
+          "subjudul": "Arah hubungan tiap sila, butir yang mirip, beda adil sila 2 dan 5, dan lima langkah menjawab",
+          "referensi": [
+            {
+              "judul": "Video kelas TWK: Implementasi Pancasila Part 1 (Al Faiz)",
+              "url": "https://drive.google.com/file/d/1qwoAXOvu9EhI43L2t0MfOf2bCx_X-p6q/view?usp=sharing",
+              "video": true
+            }
+          ],
+          "konten": [
+            {
+              "type": "paragraph",
+              "text": "TWK sekarang menguji **penalaran**, bukan hafalan. Soal Pancasila meminta Anda mencocokkan sikap atau kasus dengan **butir pengamalan** (45 butir), yaitu **nilai praksis**: penerapan nyata dari nilai dasar (kelima sila) dan nilai instrumental (aturan tertulis seperti UUD 1945)."
+            },
+            {
+              "type": "paragraph",
+              "text": "Butir lengkapnya ada di subbab Sila ke-1 sampai ke-5 bab Pancasila. Di sini cukup **arah hubungan** dan kata kuncinya."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Arah Hubungan Tiap Sila"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Sila 1, bintang: manusia → Tuhan dan antarumat",
+                  "text": "percaya dan taqwa, agama urusan pribadi manusia dengan Tuhan. **Antarumat**: hormat-menghormati dan bekerja sama antarpemeluk agama, kerukunan, kebebasan beribadah, tidak memaksakan agama."
+                },
+                {
+                  "label": "Sila 2, rantai: manusia → manusia",
+                  "text": "harkat dan martabat, persamaan derajat tanpa membedakan suku, agama, jenis kelamin, atau kedudukan sosial; saling mencintai, tenggang rasa dan tepa selira, tidak semena-mena, gemar kegiatan kemanusiaan, berani membela kebenaran dan keadilan, hormat dan bekerja sama dengan bangsa lain."
+                },
+                {
+                  "label": "Sila 3, beringin: manusia → negara",
+                  "text": "persatuan dan kesatuan, kepentingan bangsa dan negara di atas pribadi dan golongan, rela berkorban, cinta dan bangga pada tanah air, persatuan atas dasar Bhinneka Tunggal Ika, ikut memelihara ketertiban dunia."
+                },
+                {
+                  "label": "Sila 4, kepala banteng: setara, lalu musyawarah → hasil",
+                  "text": "kedudukan, hak, dan kewajiban sama sebagai warga negara; **tidak memaksakan kehendak**; musyawarah untuk mufakat dengan semangat kekeluargaan, akal sehat, dan hati nurani; menghormati dan melaksanakan hasilnya; mempercayai wakil rakyat."
+                },
+                {
+                  "label": "Sila 5, padi dan kapas: → kesejahteraan umum",
+                  "text": "kekeluargaan dan gotong royong, adil terhadap sesama, **keseimbangan hak dan kewajiban**, **menghormati hak orang lain**, menolong agar dapat **berdiri sendiri**, hak milik tidak untuk memeras, boros, atau merugikan kepentingan umum; kerja keras, menghargai karya orang lain, kemajuan yang merata."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Kata Mirip, Sila Berbeda"
+            },
+            {
+              "type": "paragraph",
+              "text": "Opsi jebakan sering memakai butir sila lain. Hafalkan pasangan ini:"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Tidak memaksakan",
+                  "text": "*agama* → sila 1; *kehendak* → sila 4."
+                },
+                {
+                  "label": "Hak",
+                  "text": "*persamaan derajat, hak, dan kewajiban asasi* → sila 2; *kedudukan, hak, dan kewajiban yang sama sebagai warga negara* → sila 4; *menghormati hak orang lain* dan *keseimbangan hak dan kewajiban* → sila 5."
+                },
+                {
+                  "label": "Kepentingan bersama di atas pribadi",
+                  "text": "demi *bangsa dan negara* → sila 3; *di dalam musyawarah* → sila 4."
+                },
+                {
+                  "label": "Menolong",
+                  "text": "*gemar kegiatan kemanusiaan* → sila 2; *agar dapat berdiri sendiri* → sila 5."
+                },
+                {
+                  "label": "Bangsa lain",
+                  "text": "*hormat dan bekerja sama dengan bangsa lain* → sila 2; *memelihara ketertiban dunia* → sila 3."
+                },
+                {
+                  "label": "Kekeluargaan",
+                  "text": "bersama *musyawarah* → sila 4; bersama *gotong royong* → sila 5."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Adil di Sila 2 dan Sila 5"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Sila 2: keadilan individu",
+                  "text": "setiap **orang** dihormati martabatnya dan diperlakukan setara tanpa diskriminasi. Contoh: dokter melayani tahanan sama seperti pasien lain."
+                },
+                {
+                  "label": "Sila 5: keadilan sosial",
+                  "text": "kekayaan, kesempatan, dan sumber daya **dibagi merata** sehingga kesejahteraan dirasakan semua lapisan. Contoh: bantuan sesuai kebutuhan, pemberdayaan warga kurang mampu."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Tanyakan: yang dipersoalkan **martabat seseorang** (sila 2) atau **pemerataan bagi banyak orang** (sila 5)? Butir *adil terhadap sesama* termasuk sila 5."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Lima Langkah Menjawab"
+            },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "label": "Kuasai konsep",
+                  "text": "kata kunci tiap sila di atas."
+                },
+                {
+                  "label": "Cari inti soal",
+                  "text": "sila berapa yang ditanya, siapa pelakunya (warga, ketua, pemerintah), dan bentuk tanyanya: *paling tepat*, *tujuan utama*, atau *kecuali*."
+                },
+                {
+                  "label": "Analisis opsi",
+                  "text": "coret yang memaksa, diskriminatif, memihak mayoritas, menghindar, atau menyerahkan keputusan ke pihak lain."
+                },
+                {
+                  "label": "Semua opsi positif?",
+                  "text": "cari kata kunci tiap opsi, lalu tentukan opsi itu butir sila berapa."
+                },
+                {
+                  "label": "Cocokkan",
+                  "text": "pilih opsi yang kata kuncinya **paling langsung** menjawab inti soal, bukan yang sekadar baik."
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Opsi baik belum tentu benar",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "text": "Kantor yang karyawannya beragam agama: kegiatan sosial, forum diskusi, dan pelatihan kerukunan semuanya baik, tetapi yang langsung mencerminkan sila pertama adalah **kebebasan beribadah sesuai keyakinan masing-masing** (soal Sila 1 nomor 3)."
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "title": "Pengetahuan tambahan (sudah jarang keluar)",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "text": "Menurut pengajar, teori berikut tidak keluar lagi di soal terbaru. Cukup dibaca sekilas."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "Asal kata",
+                      "text": "bahasa Sanskerta: *panca* = lima, *sila* = dasar. Artinya dasar yang memiliki lima sendi."
+                    },
+                    {
+                      "label": "Nilai menurut Notonegoro",
+                      "text": "material (berguna bagi jasmani), vital (untuk berkegiatan), dan kerohanian (kebenaran, keindahan, kebaikan, religius)."
+                    },
+                    {
+                      "label": "Empat kausa",
+                      "text": "materialis = bahannya dari adat, budaya, dan agama bangsa sendiri; formalis = bentuk rumusannya, oleh BPUPKI; efisien = pengesahannya, oleh PPKI; finalis = tujuannya, menjadi dasar negara."
+                    },
+                    {
+                      "label": "Garuda Pancasila",
+                      "text": "dirancang Sultan Hamid II, disempurnakan Soekarno, diresmikan Sidang Kabinet RIS 11 Februari 1950, penggunaannya diatur PP No. 43 Tahun 1958. Bulu 17 (tiap sayap), 8 (ekor), 19 (pangkal ekor), 45 (leher) = 17-8-1945. Emas = keagungan dan kejayaan; paruh, sayap, ekor, dan cakar = kekuatan dan tenaga pembangunan."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "soal": []
+        },
+        {
+          "id": "soal-sila-1",
+          "judul": "Sila 1: Ketuhanan & Antarumat",
+          "subjudul": "Makna percaya dan taqwa, kebebasan beribadah, kerukunan, dan peran pemerintah",
+          "referensi": [
+            {
+              "judul": "Video kelas TWK: Implementasi Pancasila Part 1 (Al Faiz)",
+              "url": "https://drive.google.com/file/d/1qwoAXOvu9EhI43L2t0MfOf2bCx_X-p6q/view?usp=sharing",
+              "video": true
+            }
+          ],
+          "konten": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Percaya dan taqwa",
+                  "text": "mengakui Tuhan **dan** menjalankan ajaran agama (soal 1)."
+                },
+                {
+                  "label": "Urusan pribadi",
+                  "text": "hormati kebebasan beribadah sesuai keyakinan (soal 2 dan 3)."
+                },
+                {
+                  "label": "Kerukunan antarumat",
+                  "text": "dialog toleransi atau forum kerukunan yang dua arah (soal 4–6)."
+                },
+                {
+                  "label": "Pemerintah",
+                  "text": "fasilitator: dukung sesuai kebutuhan, tata ibadah diserahkan kepada umatnya (soal 5 dan 7)."
+                },
+                {
+                  "label": "Ibadah sosial",
+                  "text": "tetap dipertanggungjawabkan tanpa mempermalukan penerima (soal 8)."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Indonesia **bukan negara agama**: opsi yang mewajibkan agama tertentu atau menjadikan agama dasar setiap keputusan negara selalu salah."
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-ip-01",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TWK"
+              },
+              "pertanyaan": "Bangsa Indonesia menyatakan kepercayaannya dan ketaqwaannya terhadap Tuhan Yang Maha Esa. Hal ini memiliki arti…",
+              "opsi": {
+                "A": "Melibatkan aspek keagamaan dalam setiap keputusan negara tanpa terkecuali.",
+                "B": "Mewajibkan seluruh warga negara untuk memeluk agama tertentu.",
+                "C": "Mengakui keberadaan Tuhan serta menjalankan ajaran agama dengan penuh kepatuhan.",
+                "D": "Mengutamakan kegiatan keagamaan dalam kehidupan berbangsa dan bernegara.",
+                "E": "Menyusun undang-undang yang sepenuhnya berdasarkan ajaran agama tertentu."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "**Percaya** = mengakui Tuhan ada; **taqwa** = menjalankan ajaran-Nya. Keduanya ada di **C**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "A, D, dan E",
+                      "text": "menjadikan agama dasar urusan negara. Indonesia **bukan negara agama**."
+                    },
+                    {
+                      "label": "B",
+                      "text": "mewajibkan agama *tertentu* melanggar kemerdekaan memeluk agama (Pasal 29 ayat (2) UUD 1945)."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-02",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TWK"
+              },
+              "pertanyaan": "Agama dan kepercayaan terhadap Tuhan Yang Maha Esa adalah urusan pribadi antara manusia dan Tuhan. Contoh implementasi yang tepat dalam kehidupan berbangsa sesuai prinsip ini adalah…",
+              "opsi": {
+                "A": "Mewajibkan seluruh warga mengikuti upacara keagamaan bersama.",
+                "B": "Menghormati kebebasan individu dalam menjalankan ibadah sesuai keyakinannya.",
+                "C": "Mengadakan kegiatan lintas agama untuk mempererat hubungan antarumat.",
+                "D": "Menyediakan fasilitas ibadah yang sama di setiap institusi pemerintah.",
+                "E": "Mendorong warga untuk mempelajari agama lain demi memperluas wawasan."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Kata kunci **urusan pribadi** → hormati **kebebasan beribadah** sesuai keyakinan masing-masing (**B**)."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "A",
+                      "text": "mewajibkan, jadi memaksa."
+                    },
+                    {
+                      "label": "C dan E",
+                      "text": "positif, tetapi tentang hubungan antarumat, bukan kebebasan pribadi."
+                    },
+                    {
+                      "label": "D",
+                      "text": "fasilitas \"yang sama\" belum tentu sesuai kebutuhan tiap agama."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-03",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TWK"
+              },
+              "pertanyaan": "Peran sila pertama Pancasila dalam menjaga kerukunan di lingkungan kerja yang memiliki latar belakang agama berbeda adalah…",
+              "opsi": {
+                "A": "Mengadakan kegiatan sosial bersama seluruh karyawan.",
+                "B": "Membuat forum diskusi tentang pemahaman agama di tempat kerja.",
+                "C": "Memberikan kebebasan beribadah sesuai dengan keyakinan masing-masing.",
+                "D": "Mengadakan pelatihan tentang kerukunan beragama bagi rekan kerja.",
+                "E": "Mengadakan agenda keagamaan secara bergantian setiap hari."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Yang ditanya **peran sila pertama**. Kerukunan di kantor yang beragam paling langsung dijaga dengan **kebebasan beribadah sesuai keyakinan** (**C**)."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "A",
+                      "text": "kegiatan sosial lebih ke persatuan, bukan sila pertama."
+                    },
+                    {
+                      "label": "B",
+                      "text": "diskusi pemahaman agama di kantor rawan jadi perdebatan."
+                    },
+                    {
+                      "label": "D",
+                      "text": "baik, tetapi tidak langsung; pelatihan belum tentu menjamin ibadah tiap orang."
+                    },
+                    {
+                      "label": "E",
+                      "text": "agenda keagamaan setiap hari tidak relevan dengan pekerjaan dan bisa terasa memaksa."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-04",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TWK"
+              },
+              "pertanyaan": "Langkah yang paling tepat untuk meningkatkan kerukunan antarumat beragama sesuai dengan sila pertama Pancasila adalah…",
+              "opsi": {
+                "A": "Mengadakan kegiatan kemanusiaan yang melibatkan berbagai pemeluk agama.",
+                "B": "Mendorong warga untuk aktif dalam kegiatan keagamaan di komunitas masing-masing.",
+                "C": "Mengajak dialog tentang pentingnya saling menghargai dan toleransi antarumat beragama.",
+                "D": "Menunjuk tokoh agama yang dihormati untuk menjadi panutan masyarakat.",
+                "E": "Mengorganisasi pemuda melalui kegiatan sosial kemasyarakatan."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Kata kunci **kerukunan antarumat** dan **sila pertama** → **dialog toleransi antarumat beragama** (**C**), sesuai butir hormat-menghormati dan membina kerukunan."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "A",
+                      "text": "*kegiatan kemanusiaan* adalah kata kunci sila 2."
+                    },
+                    {
+                      "label": "B",
+                      "text": "hanya di komunitas masing-masing, tidak mempertemukan antarumat."
+                    },
+                    {
+                      "label": "D",
+                      "text": "panutan satu tokoh, bukan hubungan antarumat."
+                    },
+                    {
+                      "label": "E",
+                      "text": "kegiatan sosial pemuda tidak menyentuh agama."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-05",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TWK"
+              },
+              "pertanyaan": "Toleransi beragama adalah sikap saling menghormati dan menghargai keyakinan orang lain. Tindakan yang paling tepat dilakukan pemerintah dalam menjaga kerukunan umat beragama adalah…",
+              "opsi": {
+                "A": "Meningkatkan wawasan multikultural melalui jalur pendidikan formal dan nonformal di berbagai jenjang.",
+                "B": "Mencampuri urusan internal agama tertentu demi menjaga ketertiban sosial.",
+                "C": "Membentuk forum kerukunan antarumat beragama untuk menjaga dialog dan komunikasi.",
+                "D": "Memberikan perlindungan khusus kepada agama mayoritas untuk menghindari penyalahgunaan.",
+                "E": "Mengajak umat dari berbagai agama untuk berpartisipasi dalam kegiatan sosial dan lingkungan."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Pelakunya **pemerintah**, tujuannya **kerukunan umat beragama**. Wadah yang tepat adalah **forum kerukunan antarumat beragama** untuk dialog dan komunikasi (**C**)."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "A",
+                      "text": "multikultural mencakup semua budaya, tidak khusus kerukunan agama."
+                    },
+                    {
+                      "label": "B",
+                      "text": "pemerintah tidak boleh mencampuri urusan internal agama."
+                    },
+                    {
+                      "label": "D",
+                      "text": "mengistimewakan mayoritas itu diskriminatif."
+                    },
+                    {
+                      "label": "E",
+                      "text": "kegiatan sosial dan lingkungan tidak menyentuh kerukunan agama secara langsung."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-06",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TWK"
+              },
+              "pertanyaan": "Apa tindakan yang paling tepat ketika sekelompok orang memaksakan agama dan kepercayaan mereka kepada orang lain?",
+              "opsi": {
+                "A": "Mengedukasi kelompok tersebut tentang pentingnya kehidupan beragama yang damai.",
+                "B": "Menghindari interaksi dengan kelompok tersebut untuk menghindari konflik.",
+                "C": "Meminta komunitas mengikuti keyakinan yang sama untuk mengurangi perbedaan.",
+                "D": "Membentuk kelompok tandingan untuk melawan tekanan yang diberikan.",
+                "E": "Mengajak dialog tentang pentingnya toleransi dan kebebasan beragama."
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Masalahnya **pemaksaan agama**, lawan dari butir *tidak memaksakan agama*. Jawabannya **dialog** (dua arah) tentang **toleransi dan kebebasan beragama** (**E**)."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "A",
+                      "text": "mengedukasi itu satu arah, dan \"beragama yang damai\" belum menyentuh inti masalah, yaitu kebebasan beragama."
+                    },
+                    {
+                      "label": "B",
+                      "text": "menghindar, masalah dibiarkan."
+                    },
+                    {
+                      "label": "C",
+                      "text": "ikut memaksakan keyakinan."
+                    },
+                    {
+                      "label": "D",
+                      "text": "tandingan memicu konflik."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-07",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TWK"
+              },
+              "pertanyaan": "Sejumlah umat beragama mengajukan kebutuhan yang berbeda untuk perayaan hari besar masing-masing. Kebijakan yang paling mencerminkan peran pemerintah daerah sebagai fasilitator kehidupan beragama adalah…",
+              "opsi": {
+                "A": "Menyediakan paket fasilitas yang sama untuk setiap perayaan agar seluruh umat memperoleh perlakuan setara.",
+                "B": "Menyesuaikan dukungan fasilitas dengan kebutuhan tiap perayaan dan menyerahkan tata ibadah kepada umat yang merayakan.",
+                "C": "Membentuk panitia daerah untuk mengelola seluruh rangkaian perayaan bersama perwakilan setiap umat.",
+                "D": "Mengalokasikan fasilitas berdasarkan jumlah peserta agar perayaan yang lebih besar memperoleh dukungan lebih banyak.",
+                "E": "Meminta forum lintas agama menyepakati susunan setiap perayaan agar kepentingan semua umat terwakili."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "**Fasilitator** = memfasilitasi sesuai **kebutuhan tiap perayaan**, sedangkan **tata ibadah** tetap urusan umatnya (**B**)."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "A",
+                      "text": "kebutuhannya berbeda, jadi paket yang sama justru tidak pas."
+                    },
+                    {
+                      "label": "C dan E",
+                      "text": "ikut mengatur rangkaian atau susunan ibadah, padahal itu hak umat yang merayakan."
+                    },
+                    {
+                      "label": "D",
+                      "text": "berdasarkan jumlah peserta berarti memihak yang besar."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-08",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TWK"
+              },
+              "pertanyaan": "Panitia kegiatan sedekah mengusulkan agar nama penerima dicantumkan dalam laporan terbuka sebagai bukti penyaluran. Sebagian penerima keberatan jika keadaan ekonomi mereka diketahui warga. Bentuk pertanggungjawaban yang paling mencerminkan pengamalan sila pertama menurut dasar kemanusiaan yang adil dan beradab adalah…",
+              "opsi": {
+                "A": "Mencantumkan nama penerima dalam laporan warga dengan merahasiakan jumlah bantuan masing-masing.",
+                "B": "Mengumumkan jumlah bantuan yang terkumpul dan menyimpan bukti pembelian sebagai dasar pemeriksaan.",
+                "C": "Melaporkan jumlah bantuan yang tersalurkan kepada warga dan menyediakan bukti penerimaan untuk diperiksa secara terbatas.",
+                "D": "Mengganti daftar nama dengan foto penyerahan bantuan agar warga dapat menyaksikan hasil kegiatan.",
+                "E": "Meminta perwakilan penerima mengonfirmasi penyaluran dalam rapat warga agar daftar nama dapat dirahasiakan."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Stem mengutip butir sila 1: percaya dan taqwa *menurut dasar kemanusiaan yang adil dan beradab*. Sedekah harus **dipertanggungjawabkan** tanpa **mempermalukan penerima**."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**C** memenuhi keduanya: jumlah yang **tersalurkan** dilaporkan, buktinya bisa diperiksa, tetapi hanya **secara terbatas**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "A",
+                      "text": "nama penerima tetap terbuka, padahal itulah yang mereka keberatan."
+                    },
+                    {
+                      "label": "B",
+                      "text": "yang dilaporkan jumlah *terkumpul* dan bukti *pembelian*, bukan penyaluran."
+                    },
+                    {
+                      "label": "D",
+                      "text": "foto penyerahan malah lebih membuka identitas penerima."
+                    },
+                    {
+                      "label": "E",
+                      "text": "konfirmasi lisan perwakilan kurang bisa diperiksa."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "soal-sila-2",
+          "judul": "Sila 2: Martabat & Kemanusiaan",
+          "subjudul": "Tenggang rasa, perlakuan setara, bantuan yang manusiawi, dan membela kebenaran",
+          "referensi": [
+            {
+              "judul": "Video kelas TWK: Implementasi Pancasila Part 1 (Al Faiz)",
+              "url": "https://drive.google.com/file/d/1qwoAXOvu9EhI43L2t0MfOf2bCx_X-p6q/view?usp=sharing",
+              "video": true
+            }
+          ],
+          "konten": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Tenggang rasa",
+                  "text": "menimbang perasaan dan keadaan orang lain sebelum bersikap (soal 1 dan 6)."
+                },
+                {
+                  "label": "Bantuan",
+                  "text": "tanpa syarat yang merendahkan penerima dan tepat sasaran (soal 2 dan 7)."
+                },
+                {
+                  "label": "Setara",
+                  "text": "nilai dari kemampuan, bukan jenis kelamin; kuota atau prioritas tetap membedakan (soal 4)."
+                },
+                {
+                  "label": "Bangsa lain",
+                  "text": "nilai bersama pihak setempat demi korban (soal 5)."
+                },
+                {
+                  "label": "Membela kebenaran",
+                  "text": "sampaikan yang benar-benar diketahui, tidak menutupi dan tidak menambah (soal 8)."
+                }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-ip-09",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TWK"
+              },
+              "pertanyaan": "Mengembangkan sikap tenggang rasa dan tepa selira merupakan salah satu butir pengamalan Pancasila. Pasangan sila dan alasan yang paling tepat untuk menjelaskan sikap tersebut adalah…",
+              "opsi": {
+                "A": "Sila ketiga, karena kesediaan menjaga kerukunan dapat memperkuat persatuan di tengah perbedaan.",
+                "B": "Sila kedua, karena seseorang mempertimbangkan perasaan dan keadaan orang lain sebelum bersikap.",
+                "C": "Sila keempat, karena seseorang memberi ruang bagi pendapat yang berbeda sebelum mengambil keputusan bersama.",
+                "D": "Sila kedua, karena kepedulian terhadap sesama mendorong seseorang untuk memberikan bantuan kemanusiaan.",
+                "E": "Sila kelima, karena seseorang memperhatikan keseimbangan antara haknya sendiri dan hak orang lain."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Tenggang rasa dan tepa selira adalah butir **sila 2**. Artinya **menimbang perasaan dan keadaan orang lain** sebelum bersikap, jadi alasan yang tepat ada di **B**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "D",
+                      "text": "silanya benar, tetapi alasannya menjelaskan butir lain (*gemar kegiatan kemanusiaan*)."
+                    },
+                    {
+                      "label": "A, C, dan E",
+                      "text": "silanya salah."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-10",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TWK"
+              },
+              "pertanyaan": "Implementasi sila ke-2 Pancasila dalam bidang kemanusiaan tercermin dalam tindakan berikut ini, kecuali…",
+              "opsi": {
+                "A": "Resti mendahulukan pengungsi yang kesulitan berjalan saat membagikan bantuan dari tenda ke tenda.",
+                "B": "Andi menanyakan kebutuhan keluarga korban kebakaran sebelum membelanjakan dana hasil penggalangan bantuan.",
+                "C": "Sari mengirim lebih banyak selimut ke posko yang menerima tambahan pengungsi.",
+                "D": "Budi menyalurkan bantuan dengan syarat penerima bersedia tampil dalam video penggalangan dana.",
+                "E": "Rina menyalurkan bantuan kepada korban di dua wilayah yang berselisih sesuai kebutuhan masing-masing."
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Soal **kecuali**: cari yang merendahkan martabat. Bantuan **bersyarat tampil dalam video** menjadikan penerima alat promosi (**D**)."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "A, B, C, dan E memperhatikan kebutuhan korban tanpa pamrih dan tanpa memandang pihak, jadi termasuk sila 2."
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-11",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TWK"
+              },
+              "pertanyaan": "Tujuan utama dari menjunjung tinggi nilai-nilai kemanusiaan dalam kehidupan bermasyarakat adalah…",
+              "opsi": {
+                "A": "Meningkatkan kerja sama antarwarga dalam kegiatan sosial.",
+                "B": "Menciptakan lingkungan yang damai dan harmonis tanpa diskriminasi.",
+                "C": "Memastikan semua warga terlibat dalam kegiatan keagamaan bersama.",
+                "D": "Mendorong partisipasi masyarakat dalam acara kebudayaan.",
+                "E": "Membentuk kelompok-kelompok masyarakat berdasarkan minat."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Nilai kemanusiaan (sila 2) menuntut perlakuan setara **tanpa diskriminasi**, sehingga hasilnya lingkungan yang **damai dan harmonis** (**B**)."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "A dan E",
+                      "text": "kerja sama dan berkelompok lebih dekat ke sila 3."
+                    },
+                    {
+                      "label": "C",
+                      "text": "mewajibkan kegiatan keagamaan bersama, salah di sila 1."
+                    },
+                    {
+                      "label": "D",
+                      "text": "acara kebudayaan bukan tujuan utama nilai kemanusiaan."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-12",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TWK"
+              },
+              "pertanyaan": "Dalam seleksi petugas lapangan koperasi desa, pengurus mengutamakan pelamar laki-laki karena tugasnya mencakup kunjungan ke desa lain. Sejumlah pelamar perempuan juga memiliki pengalaman lapangan. Perbaikan seleksi yang paling mencerminkan sila kedua Pancasila adalah…",
+              "opsi": {
+                "A": "Menetapkan jumlah petugas laki-laki dan perempuan yang seimbang agar keduanya terwakili.",
+                "B": "Memprioritaskan pelamar perempuan yang berpengalaman untuk mengimbangi kecenderungan seleksi sebelumnya.",
+                "C": "Menilai kesiapan dan kemampuan setiap pelamar berdasarkan tuntutan tugas yang sama.",
+                "D": "Menawarkan posisi pelayanan kepada pelamar perempuan agar mereka tetap berkesempatan bekerja di koperasi.",
+                "E": "Membagi wilayah penugasan berdasarkan jenis kelamin agar semua pelamar dapat dilibatkan."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Sila 2: persamaan derajat **tanpa membedakan jenis kelamin**. Perbaikannya, semua pelamar dinilai dengan **ukuran yang sama**: kesiapan dan kemampuan sesuai tugas (**C**)."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "A",
+                      "text": "kuota seimbang tetap memakai jenis kelamin sebagai ukuran, bukan kemampuan."
+                    },
+                    {
+                      "label": "B",
+                      "text": "memprioritaskan perempuan adalah diskriminasi ke arah sebaliknya."
+                    },
+                    {
+                      "label": "D dan E",
+                      "text": "masih memisahkan tugas berdasarkan jenis kelamin."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-13",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TWK"
+              },
+              "pertanyaan": "Saat membantu korban banjir di negara tetangga, tim Indonesia mengusulkan pos bantuan di dekat gudang agar pasokan mudah dikirim. Relawan setempat mengusulkan lokasi lain karena jalan dari permukiman warga menuju gudang terendam. Langkah yang paling mencerminkan sila kedua Pancasila dalam kerja sama antarbangsa adalah…",
+              "opsi": {
+                "A": "Mengikuti usulan relawan setempat sebagai bentuk penghormatan terhadap negara penerima bantuan.",
+                "B": "Menggunakan lokasi dekat gudang agar persediaan bantuan dapat segera disiapkan untuk warga.",
+                "C": "Membuka pos di kedua lokasi agar usulan masing-masing tim memperoleh dukungan yang setara.",
+                "D": "Menilai kedua lokasi bersama relawan setempat berdasarkan akses warga dan kelancaran pasokan.",
+                "E": "Memilih lokasi melalui pemungutan suara agar setiap relawan memiliki hak yang sama."
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Butir sila 2: **hormat-menghormati dan bekerja sama dengan bangsa lain**. Kerja sama berarti **menilai bersama**, dengan ukuran yang berpihak pada korban: **akses warga** dan **kelancaran pasokan** (**D**)."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "A",
+                      "text": "menghormati, tetapi menurut tanpa menimbang."
+                    },
+                    {
+                      "label": "B",
+                      "text": "memaksakan usulan sendiri, padahal jalan warga terendam."
+                    },
+                    {
+                      "label": "C",
+                      "text": "membagi pos demi menjaga perasaan kedua tim, bukan kebutuhan korban."
+                    },
+                    {
+                      "label": "E",
+                      "text": "pemungutan suara tidak menimbang fakta di lapangan."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-14",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TWK"
+              },
+              "pertanyaan": "Dini ingin tetap mengerjakan tugas kelompok, meskipun beberapa kali harus pulang lebih awal untuk merawat ibunya. Sikap ketua kelompok yang paling sesuai dengan sila kedua Pancasila adalah…",
+              "opsi": {
+                "A": "Mengalihkan sementara tugas Dini kepada anggota lain agar ia leluasa merawat ibunya.",
+                "B": "Menanyakan kesanggupan Dini sebelum menyepakati pembagian tugas bersama seluruh anggota kelompok.",
+                "C": "Menugaskan Dini mengerjakan bagian paling ringan agar ia tetap terlibat dalam kelompok.",
+                "D": "Mempertahankan tugas Dini seperti semula sebagai bentuk kepercayaan kelompok terhadap kemampuannya.",
+                "E": "Menyepakati pembagian tugas bersama anggota lain sebelum menawarkan bagian yang tersedia kepada Dini."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Tenggang rasa: perhatikan **keadaan Dini** dan **keinginannya** tetap bekerja. Tanyakan kesanggupannya dulu, lalu sepakati bersama semua anggota (**B**)."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "A dan C",
+                      "text": "memutuskan sepihak tanpa bertanya, padahal Dini ingin tetap mengerjakan."
+                    },
+                    {
+                      "label": "D",
+                      "text": "mengabaikan keadaannya."
+                    },
+                    {
+                      "label": "E",
+                      "text": "Dini tidak dilibatkan dan hanya mendapat sisa."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-15",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TWK"
+              },
+              "pertanyaan": "Banyak warga bersedia mendonorkan darah ketika ada seruan darurat, tetapi unit donor darah setempat masih kekurangan pendonor pada pekan-pekan biasa. Kegiatan karang taruna yang paling sesuai dengan kebutuhan kemanusiaan tersebut adalah…",
+              "opsi": {
+                "A": "Mengadakan donor darah massal pada hari jadi desa agar lebih banyak warga berpartisipasi.",
+                "B": "Membentuk jaringan informasi agar permintaan donor darurat segera diketahui oleh warga.",
+                "C": "Mengajak warga mendaftar sebagai pendonor sukarela ketika mengikuti kegiatan desa.",
+                "D": "Mengoordinasikan jadwal donor sukarela sepanjang tahun bersama unit donor darah setempat.",
+                "E": "Menghadirkan petugas unit donor darah untuk menjelaskan pentingnya menjadi pendonor rutin."
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Masalahnya bukan saat darurat, tetapi **pekan-pekan biasa**. Solusinya donor yang **terjadwal sepanjang tahun** bersama unit donor setempat (**D**)."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "A dan C",
+                      "text": "hanya saat acara desa, pola yang sudah terjadi."
+                    },
+                    {
+                      "label": "B",
+                      "text": "menjawab kebutuhan darurat, padahal saat darurat pendonor sudah banyak."
+                    },
+                    {
+                      "label": "E",
+                      "text": "penyuluhan belum menyediakan pendonor yang rutin."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-16",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TWK"
+              },
+              "pertanyaan": "Seorang santri menyaksikan temannya dirundung, tetapi hanya mengenali satu orang yang terlibat. Saat dimintai keterangan oleh pengasuh, sikap yang paling mencerminkan keberanian membela kebenaran dan keadilan adalah…",
+              "opsi": {
+                "A": "Menunggu keterangan saksi lain agar semua pihak yang terlibat dapat dilaporkan sekaligus.",
+                "B": "Menjelaskan tindakan yang ia saksikan dan menyebut orang yang benar-benar ia kenali.",
+                "C": "Menceritakan kejadian tanpa menyebut nama agar tidak ada pihak yang keliru dituduh.",
+                "D": "Menemani korban saat dimintai keterangan agar korban merasa aman untuk berbicara.",
+                "E": "Meminta santri yang ia kenali untuk mengakui perbuatannya terlebih dahulu kepada pengasuh."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "**Berani membela kebenaran** (butir sila 2): sampaikan apa yang **benar-benar disaksikan**, termasuk orang yang **benar-benar dikenali**, tanpa menambah atau menutupi (**B**)."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "A",
+                      "text": "menunda."
+                    },
+                    {
+                      "label": "C",
+                      "text": "menutupi pelaku yang sebenarnya ia kenali."
+                    },
+                    {
+                      "label": "D",
+                      "text": "baik untuk korban, tetapi tidak menjawab saat ia sendiri dimintai keterangan."
+                    },
+                    {
+                      "label": "E",
+                      "text": "melempar tanggung jawab kepada pelaku."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "soal-sila-3",
+          "judul": "Sila 3: Persatuan & Cinta Tanah Air",
+          "subjudul": "Kepentingan umum, keberagaman, cinta tanah air, dan globalisasi",
+          "referensi": [
+            {
+              "judul": "Video kelas TWK: Implementasi Pancasila Part 1 (Al Faiz)",
+              "url": "https://drive.google.com/file/d/1qwoAXOvu9EhI43L2t0MfOf2bCx_X-p6q/view?usp=sharing",
+              "video": true
+            }
+          ],
+          "konten": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Kepentingan umum",
+                  "text": "di atas kepentingan pribadi dan golongan (soal 1)."
+                },
+                {
+                  "label": "Kegiatan budaya bersama",
+                  "text": "tujuan akhirnya persatuan dan kesatuan (soal 2)."
+                },
+                {
+                  "label": "Masyarakat beragam",
+                  "text": "hargai perbedaan dan bekerja sama; libatkan semua, jangan seragamkan atau pisahkan (soal 3 dan 6)."
+                },
+                {
+                  "label": "Cinta tanah air",
+                  "text": "pahami perjuangan dan pengorbanan pahlawan (soal 4)."
+                },
+                {
+                  "label": "Globalisasi",
+                  "text": "manfaatkan peluang global tanpa melepas identitas bangsa (soal 5 dan 7)."
+                }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-ip-17",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TWK"
+              },
+              "pertanyaan": "Hubungan yang baik antara manusia dan masyarakat akan menciptakan kondisi yang selaras, serasi, dan seimbang. Prinsip Pancasila yang paling tepat terkait konsep ini adalah…",
+              "opsi": {
+                "A": "Melepaskan kepentingan umum dan mengutamakan kepentingan pribadi serta golongan.",
+                "B": "Menyamaratakan kepentingan umum dengan kepentingan pribadi tanpa ada yang diutamakan.",
+                "C": "Mengutamakan kepentingan pribadi dan golongan di atas kepentingan umum.",
+                "D": "Menempatkan kepentingan umum di atas kepentingan pribadi dan golongan.",
+                "E": "Mengutamakan kepentingan umum, namun tetap mendahulukan kepentingan pribadi dan golongan."
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Butir **sila 3**: menempatkan **kepentingan umum** (bangsa dan negara) **di atas** kepentingan pribadi dan golongan (**D**)."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "A dan C",
+                      "text": "kebalikannya."
+                    },
+                    {
+                      "label": "B",
+                      "text": "disamaratakan, padahal kepentingan umum harus didahulukan."
+                    },
+                    {
+                      "label": "E",
+                      "text": "kalimatnya bertentangan sendiri."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-18",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TWK"
+              },
+              "pertanyaan": "Sebuah sekolah mengadakan pentas seni budaya yang menampilkan kebudayaan dari berbagai daerah untuk memperkuat rasa cinta tanah air. Nilai Pancasila yang paling tepat tercermin dalam kegiatan tersebut adalah…",
+              "opsi": {
+                "A": "Menghormati hak setiap siswa dalam menampilkan kebudayaan.",
+                "B": "Menjalin kebersamaan antarsiswa melalui kegiatan seni budaya.",
+                "C": "Memperkuat rasa persatuan dan kesatuan di antara para siswa.",
+                "D": "Melibatkan siswa dalam musyawarah untuk menentukan kegiatan.",
+                "E": "Memperlakukan semua siswa secara adil dalam acara tersebut."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Pengajar menggambarkannya sebagai rantai: **A** (tampil) → **B** (kebersamaan) → **C** (persatuan). Soal menyebut tujuannya, *memperkuat rasa cinta tanah air*, jadi pilih ujung rantainya: **persatuan dan kesatuan** (sila 3)."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "A dan B",
+                      "text": "tahap antara, belum tujuan akhir."
+                    },
+                    {
+                      "label": "D",
+                      "text": "musyawarah adalah sila 4."
+                    },
+                    {
+                      "label": "E",
+                      "text": "perlakuan adil adalah sila 2 atau 5."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-19",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TWK"
+              },
+              "pertanyaan": "Salah satu langkah paling tepat dalam menerapkan Pancasila untuk menjaga nilai persatuan di tengah masyarakat yang beragam adalah…",
+              "opsi": {
+                "A": "Mengadakan kegiatan politik untuk mempererat hubungan antarwarga.",
+                "B": "Membentuk kelompok diskusi untuk menilai kebenaran suatu pandangan di masyarakat.",
+                "C": "Mengadakan pelatihan kewarganegaraan agar warga lebih memahami hak dan kewajiban mereka.",
+                "D": "Mengadakan lomba antarkelompok masyarakat untuk meningkatkan semangat kompetisi.",
+                "E": "Menghargai perbedaan pendapat dan bekerja sama untuk mencapai kepentingan bersama."
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Persatuan di tengah keberagaman: **hargai perbedaan** dan **bekerja sama** demi **kepentingan bersama** (**E**)."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "A",
+                      "text": "kegiatan politik rawan memecah."
+                    },
+                    {
+                      "label": "B",
+                      "text": "menilai benar-salah pandangan orang justru memicu gesekan."
+                    },
+                    {
+                      "label": "C",
+                      "text": "hak dan kewajiban bukan inti persatuan."
+                    },
+                    {
+                      "label": "D",
+                      "text": "kompetisi antarkelompok memperuncing perbedaan."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-20",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TWK"
+              },
+              "pertanyaan": "Tindakan yang paling tepat dan efektif untuk menumbuhkan rasa cinta kepada tanah air dan bangsa di kalangan masyarakat adalah…",
+              "opsi": {
+                "A": "Mengikuti pelatihan keterampilan kerja untuk meningkatkan kemampuan individu.",
+                "B": "Mendorong masyarakat untuk aktif berpartisipasi dalam kegiatan sosial di lingkungan mereka.",
+                "C": "Mempelajari sejarah bangsa guna memahami perjuangan dan pengorbanan para pahlawan.",
+                "D": "Menggunakan teknologi digital untuk mempromosikan merek global yang terkenal.",
+                "E": "Mengikuti acara-acara internasional untuk memperluas wawasan dan membangun jaringan global."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Cinta tanah air tumbuh dari **memahami perjuangan dan pengorbanan pahlawan**: mempelajari sejarah bangsa (**C**)."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "B",
+                      "text": "kegiatan sosial menumbuhkan kepedulian dan kebersamaan, belum langsung cinta tanah air."
+                    },
+                    {
+                      "label": "A",
+                      "text": "untuk diri sendiri."
+                    },
+                    {
+                      "label": "D dan E",
+                      "text": "mengarah ke luar negeri."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-21",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TWK"
+              },
+              "pertanyaan": "Di era globalisasi, pentingnya mengembangkan rasa kebanggaan terhadap tanah air Indonesia dapat diwujudkan melalui tindakan…",
+              "opsi": {
+                "A": "Memanfaatkan teknologi digital untuk mempromosikan produk lokal ke pasar internasional.",
+                "B": "Mengikuti tren budaya internasional agar tetap relevan secara global.",
+                "C": "Mempelajari bahasa asing untuk memperluas jaringan internasional.",
+                "D": "Mengadakan acara budaya Indonesia yang melibatkan berbagai komunitas internasional.",
+                "E": "Mengadopsi kebiasaan hidup dari negara lain untuk meningkatkan kualitas hidup."
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Kata kunci **rasa kebanggaan**: bangga berarti tidak malu **menunjukkan dan memperkenalkan** milik bangsa. **A** paling konkret: **produk lokal** dipromosikan ke pasar internasional lewat **teknologi digital**, cocok dengan *era globalisasi*."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "D",
+                      "text": "juga bagus, tetapi *mengadakan acara* belum jelas menunjukkan rasa bangga; bisa saja sekadar menjadi panitia."
+                    },
+                    {
+                      "label": "B, C, dan E",
+                      "text": "mengikuti atau mengambil budaya asing."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-22",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TWK"
+              },
+              "pertanyaan": "Di lingkungan kerja yang beragam, langkah terbaik yang dapat diambil manajemen untuk memperkuat persatuan berdasarkan prinsip Bhinneka Tunggal Ika adalah…",
+              "opsi": {
+                "A": "Menetapkan satu cara perayaan tunggal yang mencerminkan identitas perusahaan.",
+                "B": "Mengadakan perayaan terpisah untuk menghormati setiap tradisi karyawan.",
+                "C": "Mengajak semua karyawan berdiskusi untuk merumuskan perayaan yang menghargai keberagaman.",
+                "D": "Mengutamakan cara perayaan yang paling praktis dan efisien bagi seluruh karyawan.",
+                "E": "Menyediakan opsi perayaan virtual untuk memfasilitasi semua karyawan yang beragam."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Bhinneka Tunggal Ika: **berbeda-beda tetapi tetap satu**. Semua karyawan dilibatkan untuk merumuskan perayaan yang **menghargai keberagaman** (**C**)."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "A",
+                      "text": "menyeragamkan, perbedaan tidak dihargai."
+                    },
+                    {
+                      "label": "B",
+                      "text": "memisahkan, tidak menyatukan."
+                    },
+                    {
+                      "label": "D",
+                      "text": "praktis dan efisien bukan ukuran persatuan."
+                    },
+                    {
+                      "label": "E",
+                      "text": "virtual mengurangi kebersamaan."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-23",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TWK"
+              },
+              "pertanyaan": "Di era globalisasi, generasi muda menghadapi tantangan yang bisa melemahkan persatuan dan kesatuan bangsa. Langkah paling tepat yang dapat diambil untuk menjaga semangat persatuan dalam menghadapi tantangan ini adalah…",
+              "opsi": {
+                "A": "Mengembangkan karier di luar negeri untuk menambah pengalaman.",
+                "B": "Membangun kerja sama global yang tetap menghormati identitas kebangsaan.",
+                "C": "Menggunakan media sosial untuk berbagi informasi positif yang memotivasi.",
+                "D": "Mengadakan kegiatan olahraga internasional antarnegara ASEAN untuk mempererat hubungan.",
+                "E": "Mempelajari budaya asing untuk memperluas pengetahuan."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Globalisasi tidak dihindari, tetapi **identitas kebangsaan** tetap dijaga: kerja sama global yang **menghormati identitas kebangsaan** (**B**)."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "C",
+                      "text": "positif, tetapi \"informasi yang memotivasi\" tidak menyebut persatuan atau identitas bangsa."
+                    },
+                    {
+                      "label": "A dan E",
+                      "text": "untuk diri sendiri dan berorientasi ke luar."
+                    },
+                    {
+                      "label": "D",
+                      "text": "mempererat hubungan antarnegara, bukan persatuan bangsa sendiri."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "soal-sila-4",
+          "judul": "Sila 4: Musyawarah & Pemilu",
+          "subjudul": "Musyawarah mufakat, menghormati hasil, dan hak suara yang sama",
+          "referensi": [
+            {
+              "judul": "Video kelas TWK: Implementasi Pancasila Part 1 (Al Faiz)",
+              "url": "https://drive.google.com/file/d/1qwoAXOvu9EhI43L2t0MfOf2bCx_X-p6q/view?usp=sharing",
+              "video": true
+            }
+          ],
+          "konten": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Musyawarah",
+                  "text": "bahas kendala dan alasan bersama, lalu cari yang diterima semua pihak. Voting, suara terbanyak, atau menyerahkan ke satu orang bukan musyawarah (soal 2, 3, dan 6)."
+                },
+                {
+                  "label": "Daftar butir",
+                  "text": "tandai silanya satu per satu: tidak memaksakan kehendak, menghormati hasil musyawarah, dan mempercayai wakil termasuk sila 4 (soal 4 dan 5)."
+                },
+                {
+                  "label": "Pemilu",
+                  "text": "hak suara sama dan bebas dari paksaan maupun politik uang (soal 1 dan 7)."
+                }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-ip-24",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TWK"
+              },
+              "pertanyaan": "Bentuk penerapan sila ke-4 Pancasila dalam proses pemilihan umum tercermin dalam hal berikut, kecuali…",
+              "opsi": {
+                "A": "Memberikan suvenir bagi pemilih yang menggunakan hak suaranya kepada salah satu kandidat.",
+                "B": "Menyediakan fasilitas tambahan bagi pemilih lansia dan penyandang disabilitas.",
+                "C": "Memastikan seluruh warga negara mendapatkan kesempatan yang adil untuk memilih dan dipilih.",
+                "D": "Mengadakan program sosialisasi tentang teknis pemilu.",
+                "E": "Mengoptimalkan penggunaan teknologi untuk meningkatkan transparansi dalam proses pemilihan."
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Soal **kecuali**. Suvenir bagi pemilih kandidat tertentu adalah **politik uang**: pilihan dibeli, tidak lagi bebas (**A**)."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "B, C, D, dan E menjamin setiap warga bisa memilih secara setara, paham, dan transparan."
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-25",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TWK"
+              },
+              "pertanyaan": "Sebagian besar anggota koperasi desa mengusulkan agar hasil panen diterima hanya pada pagi hari, sedangkan petani dari dusun terjauh baru dapat tiba menjelang siang. Sebelum menetapkan jam layanan, langkah pimpinan rapat yang paling mencerminkan sila keempat Pancasila adalah…",
+              "opsi": {
+                "A": "Meminta seluruh anggota memberikan suara setelah kedua pilihan waktu disampaikan.",
+                "B": "Mencatat keberatan petani dari dusun terjauh sebagai bahan evaluasi layanan.",
+                "C": "Mengajak anggota membahas kendala pengiriman dan menimbang pilihan jadwal bersama.",
+                "D": "Mengusulkan jadwal bergilir agar kedua kelompok memperoleh jumlah hari yang sama.",
+                "E": "Menyerahkan penentuan jadwal kepada pengelola yang memahami kegiatan harian koperasi."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Musyawarah = **membahas kendala bersama**, lalu **menimbang** pilihan sampai mufakat (**C**)."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "A",
+                      "text": "voting langsung; mayoritas pasti menang dan petani dusun terjauh kalah."
+                    },
+                    {
+                      "label": "B",
+                      "text": "keberatan hanya dicatat, keputusan tetap berjalan."
+                    },
+                    {
+                      "label": "D",
+                      "text": "jalan tengah yang diputuskan sendiri, tanpa membahas kendalanya."
+                    },
+                    {
+                      "label": "E",
+                      "text": "diserahkan ke satu pihak, bukan musyawarah."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-26",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TWK"
+              },
+              "pertanyaan": "Menjelang sidang PPKI pada 18 Agustus 1945, Mohammad Hatta dan sejumlah tokoh Islam membahas keberatan terhadap rumusan sila pertama dalam Piagam Jakarta. Dalam pembahasan tersebut, cara menanggapi keberatan yang paling mencerminkan musyawarah untuk mencapai mufakat adalah…",
+              "opsi": {
+                "A": "Meminta pihak yang keberatan menerima rumusan semula demi menjaga persatuan bangsa.",
+                "B": "Menghimpun dukungan setiap golongan untuk menentukan rumusan yang paling banyak diterima.",
+                "C": "Menelaah alasan keberatan bersama dan merumuskan perubahan yang dapat diterima semua pihak.",
+                "D": "Menyerahkan penilaian atas keberatan kepada tokoh yang dipercaya oleh setiap golongan.",
+                "E": "Mencatat keberatan dalam hasil sidang agar pandangan setiap golongan tetap terwakili."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Mufakat = **dibahas bersama** sampai ada rumusan yang **diterima semua pihak** (**C**). Begitulah yang terjadi: tujuh kata tentang syariat dihapus menjadi \"Ketuhanan Yang Maha Esa\"."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "A",
+                      "text": "memaksa pihak yang keberatan."
+                    },
+                    {
+                      "label": "B",
+                      "text": "mengandalkan suara terbanyak."
+                    },
+                    {
+                      "label": "D",
+                      "text": "menyerahkan kepada satu tokoh."
+                    },
+                    {
+                      "label": "E",
+                      "text": "hanya mencatat, keberatannya tidak diselesaikan."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-27",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TWK"
+              },
+              "pertanyaan": [
+                {
+                  "type": "paragraph",
+                  "text": "Perhatikan uraian berikut!"
+                },
+                {
+                  "type": "list",
+                  "ordered": true,
+                  "items": [
+                    "Mengembangkan sikap tidak semena-mena terhadap orang lain.",
+                    "Tidak boleh memaksakan kehendak kepada orang lain.",
+                    "Menghormati dan menjunjung tinggi setiap keputusan yang dicapai sebagai hasil musyawarah.",
+                    "Mengembangkan rasa cinta kepada tanah air dan bangsa.",
+                    "Tidak menggunakan hak milik untuk usaha yang bersifat pemerasan terhadap orang lain.",
+                    "Memberikan kepercayaan kepada wakil-wakil yang dipercayai untuk melaksanakan permusyawaratan."
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Berdasarkan uraian beberapa implementasi Pancasila di atas, yang termasuk pengamalan sila ke-4 adalah…"
+                }
+              ],
+              "opsi": {
+                "A": "1, 2, dan 3",
+                "B": "1, 4, dan 5",
+                "C": "2, 3, dan 6",
+                "D": "2, 3, dan 5",
+                "E": "3, 4, dan 6"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Tandai silanya satu per satu, seperti cara pengajar:"
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "1",
+                      "text": "tidak semena-mena → sila 2."
+                    },
+                    {
+                      "label": "2",
+                      "text": "tidak memaksakan kehendak → **sila 4**."
+                    },
+                    {
+                      "label": "3",
+                      "text": "menghormati hasil musyawarah → **sila 4**."
+                    },
+                    {
+                      "label": "4",
+                      "text": "cinta tanah air → sila 3."
+                    },
+                    {
+                      "label": "5",
+                      "text": "hak milik tidak untuk memeras → sila 5."
+                    },
+                    {
+                      "label": "6",
+                      "text": "percaya kepada wakil → **sila 4**."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Jadi 2, 3, dan 6 (**C**)."
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-28",
+              "sumber": {
+                "jenis": "asli",
+                "tahun": 2025
+              },
+              "pertanyaan": [
+                {
+                  "type": "paragraph",
+                  "text": "Perhatikan pernyataan berikut ini!"
+                },
+                {
+                  "type": "list",
+                  "ordered": true,
+                  "items": [
+                    "Bermusyawarah dengan masyarakat",
+                    "Bergotong royong membersihkan lingkungan",
+                    "Menangkap maling bersama warga",
+                    "Menghormati pemeluk agama lain",
+                    "Ikut berkolaborasi dalam rapat warga",
+                    "Mematuhi keputusan hasil musyawarah"
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Manakah yang merupakan bentuk implementasi nilai Pancasila sila ke-4?"
+                }
+              ],
+              "opsi": {
+                "A": "1, 3, dan 5",
+                "B": "2, 5, dan 6",
+                "C": "3, 4, dan 6",
+                "D": "1, 5, dan 6",
+                "E": "1, 2, dan 3"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Sila 4 = musyawarah dan hasilnya: **1** (bermusyawarah), **5** (berkolaborasi dalam rapat warga), **6** (mematuhi hasil musyawarah). Jawabannya **D**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "2",
+                      "text": "gotong royong → sila 5."
+                    },
+                    {
+                      "label": "3",
+                      "text": "kebersamaan menjaga keamanan, bukan musyawarah."
+                    },
+                    {
+                      "label": "4",
+                      "text": "menghormati pemeluk agama lain → sila 1."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Soal ini berlabel **TWK SKD 2025** di slide pengajar."
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-29",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TWK"
+              },
+              "pertanyaan": "Dalam musyawarah, sikap yang paling tepat untuk mengutamakan kepentingan bersama di atas kepentingan pribadi atau golongan adalah…",
+              "opsi": {
+                "A": "Memutuskan berdasarkan keinginan mayoritas anggota.",
+                "B": "Mengutamakan keputusan yang bermanfaat bagi seluruh anggota.",
+                "C": "Membagi keuntungan secara merata kepada semua pihak.",
+                "D": "Menunda keputusan hingga semua setuju.",
+                "E": "Membiarkan setiap anggota mengambil keputusan sendiri."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Kepentingan bersama = keputusan yang **bermanfaat bagi seluruh anggota** (**B**)."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "A",
+                      "text": "mayoritas belum tentu seluruh anggota."
+                    },
+                    {
+                      "label": "C",
+                      "text": "membagi keuntungan merata itu soal pemerataan (sila 5), bukan cara bermusyawarah."
+                    },
+                    {
+                      "label": "D",
+                      "text": "menunda tanpa batas, keputusan tidak pernah lahir."
+                    },
+                    {
+                      "label": "E",
+                      "text": "tidak ada keputusan bersama."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-30",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TWK"
+              },
+              "pertanyaan": "Dalam Pancasila sila keempat, setiap warga Indonesia memiliki kedudukan, hak, dan kewajiban yang sama dalam pemilu. Implementasi penerapan prinsip ini adalah…",
+              "opsi": {
+                "A": "Mendukung program pemerintah yang bertujuan meningkatkan kesejahteraan.",
+                "B": "Berpartisipasi dalam kampanye politik untuk mendukung calon tertentu.",
+                "C": "Mengikuti kegiatan sosialisasi pemilu yang diadakan setiap tahun.",
+                "D": "Menerima hasil pemilu demi menjaga stabilitas politik nasional.",
+                "E": "Menggunakan hak suara untuk memilih pemimpin tanpa paksaan dari pihak mana pun."
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Kedudukan, hak, dan kewajiban yang sama dalam pemilu: tiap warga memakai **hak suaranya** secara bebas, **tanpa paksaan** (**E**). Ini juga butir *tidak memaksakan kehendak*."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "A",
+                      "text": "kesejahteraan → sila 5."
+                    },
+                    {
+                      "label": "B",
+                      "text": "mendukung calon tertentu tidak menggambarkan kesetaraan hak."
+                    },
+                    {
+                      "label": "C",
+                      "text": "sosialisasi tidak menyentuh hak suara."
+                    },
+                    {
+                      "label": "D",
+                      "text": "menerima hasil itu butir lain dan alasannya stabilitas politik, bukan kesetaraan hak."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "soal-sila-5",
+          "judul": "Sila 5: Keadilan Sosial & Hak Milik",
+          "subjudul": "Pemerataan bantuan, hak milik, menghargai karya, serta keseimbangan hak dan kewajiban",
+          "referensi": [
+            {
+              "judul": "Video kelas TWK: Implementasi Pancasila Part 1 (Al Faiz)",
+              "url": "https://drive.google.com/file/d/1qwoAXOvu9EhI43L2t0MfOf2bCx_X-p6q/view?usp=sharing",
+              "video": true
+            }
+          ],
+          "konten": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "Pemerataan",
+                  "text": "sesuai kebutuhan, bukan sama rata (soal 1)."
+                },
+                {
+                  "label": "Hak milik",
+                  "text": "tidak merugikan kepentingan umum (soal 2)."
+                },
+                {
+                  "label": "Menghormati hak orang lain",
+                  "text": "perlakuan adil tanpa diskriminasi (soal 3)."
+                },
+                {
+                  "label": "Menghargai karya",
+                  "text": "sebut sumbernya (soal 4)."
+                },
+                {
+                  "label": "Hak dan kewajiban",
+                  "text": "jalankan kewajiban agar hak bersama terpenuhi (soal 5)."
+                }
+              ]
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-ip-31",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TWK"
+              },
+              "pertanyaan": "Manfaat utama dari implementasi keadilan sosial dalam pemerataan bantuan sosial bagi warga negara adalah…",
+              "opsi": {
+                "A": "Meningkatkan partisipasi warga dalam program-program pemerintah.",
+                "B": "Mengurangi ketergantungan warga pada bantuan dari pihak luar.",
+                "C": "Memastikan setiap warga negara mendapatkan bantuan yang sesuai dengan kebutuhannya.",
+                "D": "Mendorong warga untuk berperan aktif dalam kegiatan gotong royong.",
+                "E": "Meningkatkan kesadaran warga akan pentingnya mengikuti aturan pemerintah."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "**Pemerataan** dalam sila 5 bukan sama rata, tetapi **sesuai kebutuhan** tiap warga (**C**)."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "A, B, D, dan E bisa menjadi efek samping, bukan manfaat utama pemerataan bantuan."
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-32",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TWK"
+              },
+              "pertanyaan": "Dampak dari tidak menggunakan hak milik secara bertanggung jawab dapat menimbulkan hal berikut ini, kecuali…",
+              "opsi": {
+                "A": "Berkurangnya ruang terbuka hijau yang dapat dinikmati masyarakat.",
+                "B": "Menurunnya kualitas lingkungan sekitar karena pemanfaatan lahan yang tidak bijaksana.",
+                "C": "Terjadinya konflik dengan masyarakat sekitar akibat penggunaan yang tidak adil.",
+                "D": "Meningkatnya solidaritas antarwarga karena pembagian lahan yang adil.",
+                "E": "Terbatasnya akses masyarakat terhadap fasilitas umum yang terhalang oleh hak milik pribadi."
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Soal **kecuali**: cari dampak yang **positif**. Solidaritas karena pembagian lahan yang adil bukan akibat hak milik yang tidak bertanggung jawab (**D**)."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "A, B, C, dan E adalah kerugian bagi kepentingan umum, sesuai butir *tidak menggunakan hak milik untuk merugikan kepentingan umum*."
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-33",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TWK"
+              },
+              "pertanyaan": "Tindakan yang paling tepat untuk menghormati hak orang lain dalam konteks keadilan sosial adalah…",
+              "opsi": {
+                "A": "Mengutamakan kepentingan kelompok tertentu dalam kegiatan sosial.",
+                "B": "Menjaga kebersihan lingkungan pribadi sebagai contoh bagi orang lain.",
+                "C": "Menyuarakan pendapat secara bebas di ruang publik.",
+                "D": "Menggunakan hak suara dalam pemilu untuk memilih pemimpin yang diinginkan.",
+                "E": "Mendukung kebijakan yang memastikan setiap orang diperlakukan secara adil tanpa diskriminasi."
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Konteksnya **keadilan sosial**: hak **setiap orang** dihormati lewat kebijakan yang adil **tanpa diskriminasi** (**E**)."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "A",
+                      "text": "memihak kelompok."
+                    },
+                    {
+                      "label": "B",
+                      "text": "urusan pribadi."
+                    },
+                    {
+                      "label": "C dan D",
+                      "text": "memakai hak sendiri, bukan menghormati hak orang lain."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-34",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TWK"
+              },
+              "pertanyaan": "Contoh implementasi dalam kehidupan sehari-hari dari sikap menghargai hasil karya orang lain yang bermanfaat bagi kemajuan dan kesejahteraan bersama adalah, kecuali…",
+              "opsi": {
+                "A": "Membeli produk lokal dari pengrajin setempat untuk mendukung ekonomi komunitas.",
+                "B": "Mengapresiasi karya seni dengan memberikan pujian dan merekomendasikannya kepada orang lain.",
+                "C": "Menyebarkan hasil penelitian orang lain dengan menyebutkan sumbernya.",
+                "D": "Menggunakan karya inovatif untuk keperluan pribadi tanpa menyebutkan sumber atau asal-usulnya.",
+                "E": "Berpartisipasi dalam kegiatan sosial yang mendukung pengembangan karya kreatif lokal."
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Soal **kecuali**. Memakai karya orang **tanpa menyebut sumbernya** sama dengan tidak menghargai pembuatnya (**D**)."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "A, B, C, dan E menghargai karya: membeli, mengapresiasi, menyebut sumber, dan mendukung."
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-35",
+              "sumber": {
+                "jenis": "model",
+                "subtes": "TWK"
+              },
+              "pertanyaan": "Perwujudan menjaga keseimbangan antara hak dan kewajiban dalam kehidupan bermasyarakat yang berkeadilan dapat dilakukan melalui tindakan…",
+              "opsi": {
+                "A": "Menuntut hak pelayanan publik yang lebih baik melalui forum diskusi masyarakat.",
+                "B": "Mematuhi aturan lalu lintas untuk memastikan keselamatan bersama di jalan raya.",
+                "C": "Menggunakan fasilitas umum dengan tetap memperhatikan kenyamanan pribadi.",
+                "D": "Berpartisipasi aktif dalam pemilihan umum untuk memastikan suara masyarakat didengar.",
+                "E": "Mengikuti program pelatihan keterampilan untuk meningkatkan kemampuan diri."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Keseimbangan: **kewajiban** dijalankan (taat lalu lintas) supaya **hak bersama** terpenuhi (keselamatan semua pengguna jalan). Keduanya ada di **B**."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "A",
+                      "text": "hanya menuntut hak."
+                    },
+                    {
+                      "label": "C",
+                      "text": "mengutamakan kenyamanan pribadi."
+                    },
+                    {
+                      "label": "D",
+                      "text": "pemilu termasuk sila 4."
+                    },
+                    {
+                      "label": "E",
+                      "text": "pengembangan diri, tidak menyangkut hak orang lain."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "amazing-twk",
+          "judul": "Amazing TWK",
+          "subjudul": "10 soal campuran dari lembar tugas kelas untuk menguji diri",
+          "referensi": [
+            {
+              "judul": "Video kelas TWK: Implementasi Pancasila Part 1 (Al Faiz)",
+              "url": "https://drive.google.com/file/d/1qwoAXOvu9EhI43L2t0MfOf2bCx_X-p6q/view?usp=sharing",
+              "video": true
+            }
+          ],
+          "konten": [
+            {
+              "type": "paragraph",
+              "text": "Semua sila tercampur. Tentukan dulu sila yang ditanya, lalu cocokkan kata kunci opsi dengan butirnya. Waspadai butir sila 5 (*adil terhadap sesama*, *menghormati hak orang lain*) yang dipasang sebagai jebakan di soal sila 2 (soal 9 dan 10)."
+            }
+          ],
+          "soal": [
+            {
+              "id": "twk-ip-amazing-01",
+              "pertanyaan": "Sila kedua Pancasila menekankan pentingnya kemanusiaan yang adil dan beradab. Manakah tindakan berikut yang paling mencerminkan nilai kemanusiaan tersebut?",
+              "opsi": {
+                "A": "Mengutamakan kepentingan kelompok tertentu di atas kepentingan bersama.",
+                "B": "Mengabaikan hak asasi seseorang demi mencapai tujuan kelompok.",
+                "C": "Memberikan bantuan kepada korban bencana tanpa memandang latar belakang.",
+                "D": "Menggunakan kekuasaan untuk menekan pihak yang berbeda pendapat.",
+                "E": "Mengedepankan persaingan tanpa memperhatikan kesetaraan."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Hanya **C** yang positif: menolong korban **tanpa memandang latar belakang** (persamaan derajat dan kegiatan kemanusiaan)."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "A, B, D, dan E memihak kelompok, melanggar hak asasi, menekan, atau mengabaikan kesetaraan."
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-amazing-02",
+              "pertanyaan": "Penerapan nilai-nilai Pancasila sangat penting dalam menjaga keutuhan bangsa. Nilai Pancasila manakah yang paling sesuai untuk menghadapi tantangan keberagaman di Indonesia?",
+              "opsi": {
+                "A": "Mewujudkan kebebasan berpendapat dengan mengutamakan kepentingan individu di atas segalanya.",
+                "B": "Menghormati keberagaman suku, agama, dan budaya dengan semangat gotong royong.",
+                "C": "Mengedepankan kepentingan ekonomi nasional dengan mengabaikan aspek sosial.",
+                "D": "Menjadikan hukum sebagai alat untuk menekan kebebasan warga negara demi stabilitas.",
+                "E": "Menetapkan kebijakan internasional yang mengutamakan kerja sama ekonomi."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Tantangan **keberagaman** dijawab dengan **menghormati keberagaman** dan **bekerja sama** (gotong royong), sehingga perbedaan menjadi kekuatan persatuan (**B**)."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "A dan C",
+                      "text": "mengutamakan individu atau ekonomi dengan mengabaikan yang lain."
+                    },
+                    {
+                      "label": "D",
+                      "text": "menekan kebebasan."
+                    },
+                    {
+                      "label": "E",
+                      "text": "tidak menyangkut keberagaman di dalam negeri."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-amazing-03",
+              "pertanyaan": "Bunyi sila kelima Pancasila \"Keadilan Sosial bagi Seluruh Rakyat Indonesia\" menekankan pentingnya keadilan dalam kehidupan bermasyarakat. Sikap mana yang paling mencerminkan implementasi dari nilai tersebut?",
+              "opsi": {
+                "A": "Artis viral menjalani kehidupan mewah sambil meminta bantuan finansial di media sosial.",
+                "B": "Seorang pejabat menggunakan dana publik untuk kepentingan pribadi.",
+                "C": "Presiden membagikan bantuan hanya kepada pendukung politiknya.",
+                "D": "Pak Samsul berlaku adil tanpa membedakan status keluarganya.",
+                "E": "Seorang juri menerima suap untuk memenangkan peserta tertentu."
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Hanya **D** yang mencerminkan sikap **adil terhadap sesama** tanpa membedakan status."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "A",
+                      "text": "gaya hidup mewah, melanggar butir tidak boros."
+                    },
+                    {
+                      "label": "B",
+                      "text": "dana publik untuk pribadi merugikan kepentingan umum."
+                    },
+                    {
+                      "label": "C",
+                      "text": "bantuan hanya untuk pendukung itu diskriminatif."
+                    },
+                    {
+                      "label": "E",
+                      "text": "suap tidak adil."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-amazing-04",
+              "pertanyaan": "Pak Eross diusulkan oleh beberapa warga Lingkungan XI untuk menjadi salah satu kandidat Ketua RT dalam sebuah rapat. Tindakan masyarakat tersebut mencerminkan pengamalan sila ke berapa dalam Pancasila?",
+              "opsi": {
+                "A": "Sila yang menekankan penghargaan terhadap kepercayaan kepada Tuhan.",
+                "B": "Sila yang menekankan keadilan dalam kehidupan berbangsa dan bernegara.",
+                "C": "Sila yang menekankan pentingnya musyawarah untuk mencapai mufakat.",
+                "D": "Sila yang menekankan persatuan dan kesatuan bangsa.",
+                "E": "Sila yang menekankan kesetaraan hak dan kewajiban setiap warga."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Mengusulkan calon pemimpin **dalam rapat** warga adalah demokrasi dan musyawarah: **sila 4** (**C**)."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "A, B, dan D menunjuk sila 1, 5, dan 3. E (kesetaraan hak dan kewajiban) terlalu umum; yang ditonjolkan kasus ini adalah usulan **dalam rapat**."
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-amazing-05",
+              "pertanyaan": "Dalam kehidupan bermasyarakat, setiap warga negara memiliki kedudukan yang sama dan tidak boleh memaksakan kehendaknya kepada orang lain. Implementasi sikap ini yang sesuai dengan Pancasila adalah?",
+              "opsi": {
+                "A": "Mengutamakan keputusan yang menguntungkan golongan tertentu dalam musyawarah.",
+                "B": "Menghargai perbedaan pendapat dalam pengambilan keputusan bersama.",
+                "C": "Memilih untuk tidak berpartisipasi dalam kegiatan sosial karena alasan pribadi.",
+                "D": "Memaksakan pandangan pribadi dalam setiap diskusi komunitas.",
+                "E": "Mengabaikan hak-hak warga lain untuk mendapatkan fasilitas umum."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Stem mengutip butir **sila 4** nomor 1 dan 2 (kedudukan sama, tidak memaksakan kehendak). Wujudnya: **menghargai perbedaan pendapat** saat memutuskan bersama (**B**)."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "A dan D",
+                      "text": "memihak golongan atau memaksakan pandangan."
+                    },
+                    {
+                      "label": "C",
+                      "text": "tidak ikut serta."
+                    },
+                    {
+                      "label": "E",
+                      "text": "mengabaikan hak warga lain."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Lembar jawaban menyebut sila kedua; kuncinya tetap B, tetapi kalimat di soal adalah butir sila keempat."
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-amazing-06",
+              "pertanyaan": "Sebagai bangsa yang beragama, kita menyatakan kepercayaan dan ketaqwaan kepada Tuhan Yang Maha Esa. Pengamalan Pancasila yang tercermin dari pernyataan tersebut adalah?",
+              "opsi": {
+                "A": "Mengakui adanya Tuhan dalam kehidupan sehari-hari.",
+                "B": "Menjaga hubungan baik dengan sesama manusia.",
+                "C": "Mempererat persatuan antarumat beragama di Indonesia.",
+                "D": "Mengambil keputusan melalui musyawarah yang bijaksana.",
+                "E": "Mewujudkan keadilan sosial di semua aspek kehidupan."
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Percaya dan taqwa kepada Tuhan adalah hubungan **manusia → Tuhan** (sila 1): **mengakui adanya Tuhan** dalam kehidupan sehari-hari (**A**)."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "B, C, D, dan E adalah nilai sila lain (hubungan antarmanusia, persatuan, musyawarah, keadilan sosial)."
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-amazing-07",
+              "pertanyaan": "Sila kedua Pancasila mengajarkan agar setiap manusia diperlakukan dengan adil tanpa membedakan suku, agama, atau latar belakang. Implementasi yang paling tepat dari nilai ini adalah?",
+              "opsi": {
+                "A": "Seorang pemimpin proyek memberikan kesempatan yang sama kepada semua anggota timnya tanpa memandang latar belakang mereka.",
+                "B": "Seorang manajer hanya mengajak karyawan dengan posisi tinggi untuk berdiskusi mengenai proyek, mengabaikan pendapat karyawan junior.",
+                "C": "Seorang karyawan lebih memilih bekerja sama dengan rekan yang berasal dari daerah yang sama dengannya.",
+                "D": "Seorang guru memberikan perhatian lebih kepada siswa yang berprestasi dan kurang memperhatikan siswa yang lain.",
+                "E": "Seorang ketua komunitas memilih untuk membantu anggotanya berdasarkan tingkat penghasilan mereka."
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Perlakuan setara **tanpa memandang latar belakang** ada di **A**. Yang ditonjolkan perlakuan kepada tiap orang, jadi sila 2, bukan pemerataan sila 5."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "B, C, D, dan E membedakan orang berdasarkan jabatan, daerah, prestasi, atau penghasilan."
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-amazing-08",
+              "pertanyaan": "Dalam sebuah organisasi, muncul perdebatan mengenai perlakuan khusus bagi anggota baru dengan latar belakang yang berbeda. Tindakan yang paling tepat sesuai dengan prinsip Pancasila adalah…",
+              "opsi": {
+                "A": "Memberikan perlakuan khusus kepada anggota dari suku dan agama yang berbeda.",
+                "B": "Membuat aturan yang membedakan hak dan kewajiban anggota berdasarkan latar belakang mereka.",
+                "C": "Memperlakukan semua anggota secara setara dalam hak dan kewajiban.",
+                "D": "Mengadakan diskusi terbuka untuk menentukan perlakuan khusus bagi anggota tertentu.",
+                "E": "Mengajak anggota untuk lebih aktif dalam kegiatan sosial organisasi."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Sila 2: persamaan derajat, hak, dan kewajiban **tanpa membedakan latar belakang**. Semua anggota diperlakukan **setara** (**C**)."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "A, B, dan D",
+                      "text": "tetap membedakan berdasarkan latar belakang, termasuk lewat diskusi."
+                    },
+                    {
+                      "label": "E",
+                      "text": "tidak menjawab soal perlakuan khusus."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-amazing-09",
+              "pertanyaan": "Seorang dokter puskesmas tetap memeriksa seorang tahanan kasus korupsi dengan standar pelayanan dan sikap yang sama seperti pasien lainnya, meskipun sebagian warga mencibirnya. Sikap dokter tersebut paling tepat mencerminkan nilai…",
+              "opsi": {
+                "A": "Mengembangkan sikap adil terhadap sesama, karena pelayanan publik harus dirasakan secara merata oleh seluruh rakyat.",
+                "B": "Menghormati hak orang lain, karena setiap warga negara berhak memperoleh layanan kesehatan dari negara.",
+                "C": "Menjaga keseimbangan antara hak dan kewajiban, karena status tahanan tidak menggugurkan hak seseorang sebagai pasien.",
+                "D": "Mengakui persamaan derajat setiap manusia tanpa membedakan kedudukan sosialnya, karena martabat seorang tahanan tetap harus dihormati.",
+                "E": "Gemar melakukan kegiatan kemanusiaan, karena merawat orang sakit merupakan bentuk pertolongan kepada sesama."
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Intinya **martabat** pasien yang distigma tetap dihormati: butir sila 2, **persamaan derajat tanpa membedakan kedudukan sosial** (**D**)."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "A, B, dan C",
+                      "text": "jebakan: *adil terhadap sesama*, *menghormati hak orang lain*, dan *keseimbangan hak dan kewajiban* adalah butir sila 5."
+                    },
+                    {
+                      "label": "E",
+                      "text": "butir sila 2, tetapi memeriksa pasien adalah tugas profesi dokter, bukan kegiatan sukarela, dan tidak menyentuh inti stigma."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "twk-ip-amazing-10",
+              "pertanyaan": "Sebuah komunitas warga tidak hanya membagikan sembako kepada para korban PHK, tetapi juga melatih mereka menjahit dan membantu memasarkan hasil jahitannya. Sikap komunitas tersebut paling tepat mencerminkan nilai…",
+              "opsi": {
+                "A": "Gemar melakukan kegiatan kemanusiaan sebagai wujud kepedulian kepada sesama yang sedang tertimpa musibah.",
+                "B": "Suka memberi pertolongan kepada orang lain agar mereka mampu berdiri sendiri dalam memenuhi kebutuhan hidupnya.",
+                "C": "Mengembangkan sikap saling mencintai sesama manusia tanpa memandang latar belakang dan kondisinya.",
+                "D": "Mengembangkan sikap tenggang rasa dan tidak semena-mena terhadap orang yang sedang mengalami kesulitan.",
+                "E": "Mengembangkan perbuatan luhur yang mencerminkan sikap dan suasana kekeluargaan serta kegotongroyongan."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                {
+                  "type": "paragraph",
+                  "text": "Kata kuncinya **melatih dan memasarkan** agar korban PHK bisa mencari nafkah sendiri: butir sila 5, **menolong agar dapat berdiri sendiri** (**B**)."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "label": "A, C, dan D",
+                      "text": "jebakan butir sila 2: kepedulian saat menolong, tanpa menekankan kemandirian."
+                    },
+                    {
+                      "label": "E",
+                      "text": "butir sila 5, tetapi terlalu umum; gotong royong menekankan kerja sama, bukan pemberdayaan."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "uud-1945",
       "judul": "UUD 1945",
       "deskripsi": "Sejarah dan pengertian UUD 1945, makna dan pokok pikiran Pembukaan, amandemen 1999–2002, serta pasal-pasal yang sering muncul beserta latihan soalnya.",
