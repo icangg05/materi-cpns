@@ -578,7 +578,7 @@ body:has(.pemutar[data-mode="kecil"]) .tombol-isi {
   object-fit: contain;
 }
 
-/* Penangkap gerakan kursor dan ketukan saat pengguna diam (useDiam); judul dan tombol tetap di atasnya */
+/* Penangkap klik dan ketukan di atas video (lihat saatKlik di Pemutar.jsx); judul dan tombol tetap di atasnya */
 .pemutar-lapis {
   position: absolute;
   inset: 0;
@@ -768,12 +768,12 @@ body:has(.pemutar[data-mode="kecil"]) .tombol-isi {
   margin: 0;
 }
 
-/* Pengguna diam: hanya video */
+/* Tombol disembunyikan (klik/ketuk video): hanya video, kursor muncul sebentar saat digerakkan */
 .pemutar-kendali {
   transition: translate var(--gerak), opacity var(--gerak), visibility var(--gerak);
 }
 
-.pemutar .pemutar-isi[data-bersih] {
+.pemutar .pemutar-isi[data-bersih]:not([data-kursor]) {
   cursor: none;
 }
 
