@@ -6322,6 +6322,1373 @@
       ]
     },
     {
+      "id": "gagasan-utama-analogi-kalimat",
+      "judul": "Gagasan Utama & Analogi Kalimat",
+      "deskripsi": "Cara cepat menemukan kalimat utama pada paragraf deduktif, induktif, ineratif, dan teks, serta cara memecah unsur kalimat analogi, lengkap dengan latihan dari kelas SKD Bahasa.",
+      "topik": "bahasa-indonesia",
+      "subbab": [
+        {
+          "id": "konsep-gagasan-utama",
+          "judul": "Gagasan Utama: Konsep & Trik",
+          "subjudul": "Cari kalimat utama dulu: dua kalimat awal, kalimat terakhir, lalu bagian tengah",
+          "referensi": [
+            { "judul": "Video kelas Bahasa: Gagasan Utama & Analogi Kalimat (Al Faiz)", "url": "https://drive.google.com/file/d/1twZ_wcfWtgiWoSp8fYfvnahC33lmj1AR/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "*Gagasan utama*, *ide pokok*, dan *pokok pikiran* adalah hal yang sama, dan letaknya di **kalimat utama**. Jadi yang dicari pertama selalu kalimat utamanya. Satu paragraf hanya punya satu kalimat utama yang bersifat **umum**; kalimat lainnya **penjelas** yang lebih khusus." },
+            { "type": "image", "src": "materi/gambar/bahasa/letak-kalimat-utama.svg", "width": 576, "height": 470, "alt": "Empat paragraf berupa lima garis. Deduktif: garis pertama disorot sebagai kalimat utama. Induktif: garis terakhir disorot, dengan penanda jadi atau oleh karena itu. Ineratif: garis tengah disorot, dengan penanda namun, akan tetapi, padahal. Campuran: garis pertama dan terakhir disorot.", "caption": "Letak kalimat utama pada empat jenis paragraf." },
+            { "type": "heading", "level": 2, "text": "Urutan Mencari Kalimat Utama" },
+            {
+              "type": "langkah",
+              "items": [
+                { "label": "Baca dua kalimat awal", "text": "Kalau kalimat kedua merinci atau memberi contoh isi kalimat pertama, kalimat utamanya di **awal** (deduktif)." },
+                { "label": "Langsung ke kalimat terakhir", "text": "Kalau kalimat kedua membawa hal lain, cek kalimat terakhir. Kalau kalimat itu merangkum kalimat-kalimat sebelumnya, kalimat utamanya di **akhir** (induktif)." },
+                { "label": "Cari yang paling umum di tengah", "text": "Kalau kalimat terakhir juga penjelas, baca seluruh paragraf. Kalimat utamanya di **tengah** (ineratif). Ujilah: kalimat-kalimat sesudahnya harus menjelaskannya." },
+                { "label": "Pilih opsi dari kalimat utama", "text": "Opsi yang isinya hanya ada di kalimat penjelas langsung gugur, walaupun isinya benar." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Kata Penanda" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Kalimat utama di akhir", "text": "*jadi*, *oleh karena itu*, *oleh sebab itu*, *dengan demikian*." },
+                { "label": "Kalimat utama di tengah", "text": "*namun*, *akan tetapi*, *padahal*. Penanda ini jarang muncul; kalau ada, langsung uji kalimat itu." },
+                { "label": "Kalimat penjelas", "text": "*misalnya*, *contohnya*, *selain itu*, *bahkan*, *di samping itu*. Kalimat ini menambah rincian pada kalimat sebelumnya; telusuri mundur sampai ketemu kalimat yang ditambahi." }
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Penanda hanya petunjuk",
+              "content": [
+                { "type": "paragraph", "text": "Kalimat utama tetap harus **dijelaskan** oleh kalimat lain. Satu topik belum tentu saling menjelaskan: kalimat tentang pinjaman daring dan kalimat tentang rumah tangga retak sama-sama soal judi daring, tetapi yang kedua tidak merinci yang pertama." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Soal Bentuk Teks" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Gagasan utama teks", "text": "Baca **kalimat pertama tiap paragraf**, lalu pilih opsi yang merangkum semuanya." },
+                { "label": "Satu paragraf saja", "text": "Opsi yang hanya dibahas di satu paragraf **tidak boleh** dipilih, walaupun isinya benar." },
+                { "label": "Paragraf tertentu", "text": "Kalau yang ditanya paragraf kedua atau ketiga, kerjakan paragraf itu seperti soal satu paragraf." },
+                { "label": "Teks berjudul", "text": "Pada teks berita, judulnya biasanya sudah menjadi gagasan utama." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Jebakan Opsi" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Rincian", "text": "isinya benar, tetapi hanya dari satu kalimat penjelas." },
+                { "label": "Info baru", "text": "tempat, pelaku, atau sebab yang tidak ada di teks." },
+                { "label": "Kurang lengkap", "text": "unsur penting hilang, misalnya tempat kejadian." },
+                { "label": "Bertentangan", "text": "kebalikan dari isi paragraf." }
+              ]
+            },
+            {
+              "type": "callout",
+              "title": "Yang sering keluar",
+              "content": [
+                { "type": "paragraph", "text": "Soal satu paragraf jauh lebih sering daripada soal teks. Letak kalimat utama yang sering keluar adalah awal, akhir, dan tengah; paragraf campuran jarang. Soal **simpulan** berbeda: simpulan merangkum isi seluruh paragraf, jadi jangan langsung mengambil kalimat terakhir." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kalimat-utama-awal",
+          "judul": "Kalimat Utama di Awal",
+          "subjudul": "Paragraf deduktif: kalimat kedua merinci kalimat pertama",
+          "referensi": [
+            { "judul": "Video kelas Bahasa: Gagasan Utama & Analogi Kalimat (Al Faiz)", "url": "https://drive.google.com/file/d/1twZ_wcfWtgiWoSp8fYfvnahC33lmj1AR/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Kalimat kedua memberi contoh atau rincian kalimat pertama, sering dengan kata *misalnya*. Pilih opsi yang isinya kalimat pertama." }
+          ],
+          "soal": [
+            {
+              "id": "twk-gu-01",
+              "sumber": { "jenis": "model", "subtes": "TWK" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Cermati paragraf berikut!" },
+                { "type": "paragraph", "text": "(1) Penggunaan transportasi umum massal memberikan manfaat besar dalam mengurangi kepadatan lalu lintas di kota-kota besar. (2) Satu rangkaian kereta komuter, misalnya, mampu mengangkut ribuan penumpang sekaligus yang setara dengan ratusan kendaraan pribadi di jalan raya. (3) Peralihan masyarakat ke bus dan kereta juga menurunkan jumlah kendaraan yang melintas pada jam sibuk sehingga waktu tempuh menjadi lebih singkat. (4) Selain itu, berkurangnya antrean kendaraan di persimpangan membuat arus lalu lintas bergerak lebih lancar dan teratur. (5) Kondisi jalan yang lebih lengang ini pada akhirnya turut menekan tingkat polusi udara serta pemborosan bahan bakar." },
+                { "type": "paragraph", "text": "Ide pokok paragraf di atas adalah …" }
+              ],
+              "opsi": {
+                "A": "Kemampuan kereta komuter mengangkut ribuan penumpang dalam sekali perjalanan.",
+                "B": "Penurunan tingkat polusi udara dan pemborosan bahan bakar di perkotaan.",
+                "C": "Manfaat transportasi umum massal dalam mengurangi kepadatan lalu lintas kota.",
+                "D": "Peralihan masyarakat dari kendaraan pribadi ke bus dan kereta komuter.",
+                "E": "Kelancaran arus lalu lintas di persimpangan jalan pada saat jam sibuk."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** baca dua kalimat awal. Kalimat (2) memberi contoh *manfaat besar* dari kalimat (1), ditandai kata *misalnya*. Paragraf **deduktif**, jadi kalimat utamanya (1)." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "rincian kalimat (2)" },
+                    { "label": "D", "text": "rincian kalimat (3)" },
+                    { "label": "E", "text": "rincian kalimat (4)" },
+                    { "label": "B", "text": "akibat di kalimat (5)" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Ide pokok: **C**." },
+                { "type": "paragraph", "text": "Soal nomor 1 di video, dibahas mulai menit 36.16." }
+              ]
+            },
+            {
+              "id": "twk-gu-20",
+              "sumber": { "jenis": "model", "subtes": "TWK" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Cermati paragraf berikut!" },
+                { "type": "paragraph", "text": "(1) Diversifikasi pangan berbasis potensi lokal menjadi langkah penting untuk memperkuat ketahanan pangan nasional. (2) Masyarakat di Maluku dan Papua, misalnya, telah lama menjadikan sagu sebagai makanan pokok yang kaya karbohidrat. (3) Di Nusa Tenggara Timur, sorgum yang tahan kekeringan mulai dibudidayakan kembali di lahan-lahan kering yang sulit ditanami padi. (4) Umbi-umbian seperti singkong, ubi jalar, dan talas juga dapat tumbuh di berbagai jenis tanah dengan perawatan yang relatif mudah. (5) Selain itu, pengolahan pangan lokal menjadi produk modern seperti mi sagu dan tepung mokaf turut membuka peluang usaha baru di daerah." },
+                { "type": "paragraph", "text": "Gagasan utama paragraf di atas adalah …" }
+              ],
+              "opsi": {
+                "A": "Pentingnya diversifikasi pangan lokal dalam memperkuat ketahanan pangan nasional.",
+                "B": "Kebiasaan masyarakat Maluku dan Papua menjadikan sagu sebagai makanan pokok.",
+                "C": "Budi daya sorgum tahan kekeringan di lahan kering Nusa Tenggara Timur.",
+                "D": "Ragam sumber karbohidrat pengganti beras di berbagai daerah di Indonesia.",
+                "E": "Peluang usaha baru dari pengolahan pangan lokal menjadi produk modern."
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kalimat (2) memakai *misalnya* untuk memberi contoh diversifikasi pangan (sagu di Maluku dan Papua). Kalimat (3)–(5) menambah contoh lain. Paragraf **deduktif**." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "B, C", "text": "masing-masing hanya satu contoh" },
+                    { "label": "E", "text": "rincian kalimat (5)" },
+                    { "label": "D", "text": "rangkuman contohnya saja, tanpa inti *ketahanan pangan*" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Gagasan utama: **A**." },
+                { "type": "paragraph", "text": "Soal nomor 20 di video, dibahas mulai menit 1.46.41." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kalimat-utama-akhir",
+          "judul": "Kalimat Utama di Akhir",
+          "subjudul": "Paragraf induktif: kalimat terakhir merangkum rincian",
+          "referensi": [
+            { "judul": "Video kelas Bahasa: Gagasan Utama & Analogi Kalimat (Al Faiz)", "url": "https://drive.google.com/file/d/1twZ_wcfWtgiWoSp8fYfvnahC33lmj1AR/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Kalimat-kalimat awal sejajar dan tidak saling menjelaskan. Kalimat terakhir merangkumnya, sering dengan *jadi* atau *oleh karena itu*, tetapi bisa juga tanpa penanda." }
+          ],
+          "soal": [
+            {
+              "id": "twk-gu-06",
+              "sumber": { "jenis": "model", "subtes": "TWK" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Cermati paragraf berikut!" },
+                { "type": "paragraph", "text": "Melakukan aktivitas fisik secara teratur dapat membantu menjaga stabilitas berat badan dan mencegah obesitas. Melalui kegiatan ini, tubuh akan melepaskan hormon endorfin yang berperan penting dalam memperbaiki suasana hati serta mereduksi tingkat stres. Dalam kehidupan sehari-hari, olahraga juga terbukti mampu meningkatkan kualitas tidur dan menambah energi untuk beraktivitas. Seorang pekerja kantoran yang rutin berolahraga biasanya memiliki daya tahan tubuh yang lebih kuat terhadap serangan penyakit. Jadi, ada beragam dampak positif yang bisa kita rasakan dengan menjalankan pola hidup aktif melalui olahraga." },
+                { "type": "paragraph", "text": "Gagasan utama paragraf tersebut adalah …" }
+              ],
+              "opsi": {
+                "A": "Olahraga membantu menjaga stabilitas berat badan dan mencegah obesitas.",
+                "B": "Tubuh melepaskan hormon endorfin untuk memperbaiki suasana hati.",
+                "C": "Olahraga meningkatkan kualitas tidur dan energi untuk beraktivitas.",
+                "D": "Pekerja kantoran membutuhkan olahraga agar daya tahan tubuhnya kuat.",
+                "E": "Beragam dampak positif bisa dirasakan dengan rutin berolahraga."
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kalimat (1) membahas berat badan, kalimat (2) membahas hormon endorfin. Keduanya tidak saling menjelaskan, jadi langsung cek kalimat terakhir: diawali *Jadi* dan merangkum *beragam dampak positif*. Paragraf **induktif**." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A, B, C, D", "text": "masing-masing satu dampak (rincian)" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Gagasan utama: **E**." },
+                { "type": "paragraph", "text": "Soal nomor 6 di video, dibahas mulai menit 55.50." }
+              ]
+            },
+            {
+              "id": "twk-gu-12",
+              "sumber": { "jenis": "model", "subtes": "TWK" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Cermati paragraf berikut!" },
+                { "type": "paragraph", "text": "(1) Bunyi gesekan kursi dari lantai atas sering kali memecah aliran pemikiran kita saat sedang menyusun draf laporan yang kompleks. (2) Kilatan cahaya dari layar gawai yang terus menampilkan notifikasi pesan instan pun berisiko menarik perhatian keluar dari fokus utama. (3) Belum lagi interaksi singkat dengan orang-orang di sekitar yang muncul tiba-tiba di tengah alur kerja yang sudah terbangun dengan baik. (4) Segala bentuk gangguan kecil yang tampak sepele tersebut jika dibiarkan akan menghambat penyelesaian tugas dan menurunkan akurasi hasil akhir secara perlahan. (5) Kekondusifan lingkungan sekitar pada akhirnya menjadi faktor penentu bagi seseorang dalam meraih efektivitas kerja yang optimal." },
+                { "type": "paragraph", "text": "Ide pokok paragraf di atas adalah …" }
+              ],
+              "opsi": {
+                "A": "Dampak kebisingan dan gangguan gawai terhadap kualitas hasil laporan.",
+                "B": "Strategi meminimalisasi interaksi sosial saat sedang mengerjakan tugas berat.",
+                "C": "Penurunan akurasi kerja akibat akumulasi distraksi yang tampak sepele.",
+                "D": "Pentingnya lingkungan yang kondusif dalam menunjang efektivitas kerja seseorang.",
+                "E": "Proses pembangunan alur pemikiran yang sering terganggu oleh faktor eksternal."
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kalimat (1) bunyi kursi, kalimat (2) notifikasi gawai: dua gangguan yang sejajar, tidak saling menjelaskan. Kalimat terakhir (*pada akhirnya*) merangkum semuanya menjadi *kekondusifan lingkungan*. Paragraf **induktif** walau tanpa kata *jadi* atau *oleh karena itu*." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "rincian kalimat (1) dan (2)" },
+                    { "label": "C", "text": "akibat di kalimat (4)" },
+                    { "label": "B, E", "text": "tidak dibahas sebagai inti" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Ide pokok: **D**." },
+                { "type": "paragraph", "text": "Soal nomor 12 di video, dibahas mulai menit 1.20.21." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kalimat-utama-tengah",
+          "judul": "Kalimat Utama di Tengah",
+          "subjudul": "Paragraf ineratif: awal dan akhir sama-sama penjelas",
+          "referensi": [
+            { "judul": "Video kelas Bahasa: Gagasan Utama & Analogi Kalimat (Al Faiz)", "url": "https://drive.google.com/file/d/1twZ_wcfWtgiWoSp8fYfvnahC33lmj1AR/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Kalimat awal hanya membuka topik, dan kalimat terakhir sering diawali *selain itu*. Cari kalimat paling umum di tengah, lalu uji apakah kalimat sesudahnya menjelaskannya." }
+          ],
+          "soal": [
+            {
+              "id": "twk-gu-03",
+              "sumber": { "jenis": "model", "subtes": "TWK" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Cermati paragraf berikut!" },
+                { "type": "paragraph", "text": "(1) Angka stunting pada balita di sejumlah daerah masih tergolong tinggi dan berpotensi menurunkan kualitas sumber daya manusia di masa depan. (2) Banyak posyandu di pelosok desa belum berfungsi optimal akibat keterbatasan kader dan sarana pendukung. (3) Padahal, pemberdayaan posyandu merupakan langkah strategis untuk menekan angka stunting sejak dari lingkungan keluarga. (4) Melalui posyandu, tumbuh kembang balita dapat dipantau secara rutin sehingga gangguan pertumbuhan dapat dideteksi sejak dini. (5) Kader posyandu juga memberikan penyuluhan serta makanan tambahan bergizi bagi ibu hamil dan balita di lingkungannya." },
+                { "type": "paragraph", "text": "Pokok pikiran pada paragraf di atas adalah …" }
+              ],
+              "opsi": {
+                "A": "Pemberdayaan posyandu sebagai langkah strategis dalam menekan angka stunting.",
+                "B": "Dampak tingginya angka stunting terhadap kualitas sumber daya manusia.",
+                "C": "Keterbatasan kader dan sarana pendukung posyandu di pelosok desa.",
+                "D": "Pemantauan tumbuh kembang balita secara rutin untuk deteksi dini.",
+                "E": "Pemberian makanan tambahan bergizi bagi ibu hamil dan balita."
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kalimat (3) diawali *padahal*, penanda kalimat utama di tengah. Uji dengan kalimat sesudahnya: pemantauan tumbuh kembang (4) serta penyuluhan dan makanan tambahan (5) adalah contoh *langkah strategis* posyandu. Paragraf **ineratif**." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "B", "text": "kalimat (1), hanya latar" },
+                    { "label": "C", "text": "kalimat (2)" },
+                    { "label": "D", "text": "kalimat (4)" },
+                    { "label": "E", "text": "kalimat (5)" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Pokok pikiran: **A**." },
+                { "type": "paragraph", "text": "Soal nomor 3 di video, dibahas mulai menit 46.47." }
+              ]
+            },
+            {
+              "id": "twk-gu-15",
+              "sumber": { "jenis": "model", "subtes": "TWK" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Cermati paragraf berikut!" },
+                { "type": "paragraph", "text": "(1) Belanja daring kini telah menjadi kebiasaan baru masyarakat Indonesia, terutama di kalangan generasi muda perkotaan. (2) Hanya dengan beberapa sentuhan di layar ponsel, beragam barang dapat dipesan kapan saja dan diantar langsung hingga ke depan rumah. (3) Kemudahan belanja daring ternyata juga membuat banyak konsumen rentan terjebak dalam perilaku konsumtif. (4) Program diskon kilat dan notifikasi promo yang muncul setiap saat kerap mendorong pembelian barang yang sebenarnya tidak dibutuhkan. (5) Selain itu, fasilitas bayar nanti yang ditawarkan aplikasi membuat sebagian pengguna berbelanja melebihi kemampuan finansialnya hingga terlilit utang." },
+                { "type": "paragraph", "text": "Ide pokok paragraf di atas adalah …" }
+              ],
+              "opsi": {
+                "A": "Kerentanan konsumen terjebak perilaku konsumtif di balik kemudahan belanja daring.",
+                "B": "Kemudahan dan kepraktisan belanja daring bagi masyarakat perkotaan modern.",
+                "C": "Peran fasilitas bayar nanti dalam memicu penumpukan utang pengguna aplikasi.",
+                "D": "Efektivitas diskon kilat dan notifikasi promo dalam menarik minat pembeli.",
+                "E": "Pentingnya pengendalian diri konsumen saat berbelanja melalui aplikasi daring."
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kalimat (2) membahas cara memesan, tidak menjelaskan *kebiasaan baru* di kalimat (1). Kalimat (5) diawali *selain itu*, jadi penjelas. Kalimat utama berarti di tengah: (3) *kemudahan belanja daring membuat konsumen rentan konsumtif*. Diskon kilat (4) dan bayar nanti (5) adalah contohnya." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "B", "text": "kalimat (1)–(2), hanya latar" },
+                    { "label": "C", "text": "rincian kalimat (5)" },
+                    { "label": "D", "text": "rincian kalimat (4)" },
+                    { "label": "E", "text": "pengendalian diri tidak dibahas" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Ide pokok: **A**." },
+                { "type": "paragraph", "text": "Soal nomor 15 di video, dibahas mulai menit 1.27.11." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nomor-kalimat-utama",
+          "judul": "Menentukan Nomor Kalimat Utama",
+          "subjudul": "Jawabannya nomor kalimat, cara mencarinya sama",
+          "referensi": [
+            { "judul": "Video kelas Bahasa: Gagasan Utama & Analogi Kalimat (Al Faiz)", "url": "https://drive.google.com/file/d/1twZ_wcfWtgiWoSp8fYfvnahC33lmj1AR/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Urutan ceknya sama: dua kalimat awal, kalimat terakhir, lalu bagian tengah. Bedanya, jawaban berupa nomor kalimat, bukan rumusan gagasan." }
+          ],
+          "soal": [
+            {
+              "id": "twk-gu-07",
+              "sumber": { "jenis": "model", "subtes": "TWK" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Cermati paragraf berikut!" },
+                { "type": "paragraph", "text": "(1) Produk impor dengan harga murah kian membanjiri platform belanja daring di Indonesia. (2) Di sisi lain, sebagian masyarakat masih memandang produk buatan dalam negeri kalah bergengsi dibandingkan merek luar negeri. (3) Gerakan bangga menggunakan produk dalam negeri menjadi kunci untuk menjaga keberlangsungan UMKM sekaligus memperkuat perekonomian nasional. (4) Dengan membeli produk lokal, masyarakat turut membuka lapangan kerja dan menggerakkan rantai pasok di daerah. (5) Selain itu, permintaan yang stabil mendorong pelaku usaha untuk terus berinovasi dalam meningkatkan kualitas produknya." },
+                { "type": "paragraph", "text": "Kalimat utama paragraf di atas adalah nomor …" }
+              ],
+              "opsi": {
+                "A": "(1)",
+                "B": "(2)",
+                "C": "(3)",
+                "D": "(4)",
+                "E": "(5)"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kalimat (2) beralih ke produk dalam negeri, jadi tidak menjelaskan kalimat (1). Kalimat (5) diawali *selain itu*, jadi penjelas. Paragraf **ineratif**: kalimat (1)–(2) hanya pembuka topik." },
+                { "type": "paragraph", "text": "Uji kalimat (3), *gerakan bangga menggunakan produk dalam negeri*. Kalimat (4) membuka lapangan kerja dan kalimat (5) mendorong inovasi; keduanya menjelaskan manfaat gerakan itu." },
+                { "type": "paragraph", "text": "Kalimat utama: **(3)**, jawaban **C**." },
+                { "type": "paragraph", "text": "Soal nomor 7 di video, dibahas mulai menit 59.10." }
+              ]
+            },
+            {
+              "id": "twk-gu-19",
+              "sumber": { "jenis": "model", "subtes": "TWK" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Cermati paragraf berikut!" },
+                { "type": "paragraph", "text": "(1) Petani di banyak desa masih harus menjual hasil panennya kepada tengkulak dengan harga jauh di bawah harga pasar. (2) Kebutuhan pupuk dan bibit pun kerap dibeli secara eceran dengan harga mahal karena tidak ada sistem pembelian bersama. (3) Ketika membutuhkan modal tanam, sebagian warga terpaksa meminjam kepada rentenir yang mematok bunga tinggi. (4) Akibatnya, keuntungan dari hasil bumi lebih banyak dinikmati pihak luar daripada oleh warga desa sendiri. (5) Koperasi desa yang dikelola secara profesional menjadi kebutuhan mendesak agar warga mampu mandiri dalam memasarkan hasil panen, memenuhi kebutuhan produksi, dan memperoleh modal usaha." },
+                { "type": "paragraph", "text": "Kalimat utama paragraf di atas terdapat pada kalimat nomor …" }
+              ],
+              "opsi": {
+                "A": "(1)",
+                "B": "(2)",
+                "C": "(3)",
+                "D": "(4)",
+                "E": "(5)"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kalimat (1) menjual panen ke tengkulak, kalimat (2) membeli pupuk eceran: dua masalah berbeda, tidak saling menjelaskan. Cek kalimat terakhir: koperasi desa menjawab ketiga masalah (memasarkan panen, kebutuhan produksi, modal). Paragraf **induktif**." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "(1)–(3)", "text": "masing-masing satu masalah" },
+                    { "label": "(4)", "text": "*akibatnya* hanya menyimpulkan kerugian, belum inti" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Kalimat utama: **(5)**, jawaban **E**." },
+                { "type": "paragraph", "text": "Soal nomor 19 di video, dibahas mulai menit 1.45.14." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gagasan-utama-teks",
+          "judul": "Gagasan Utama Teks",
+          "subjudul": "Baca kalimat pertama tiap paragraf, pilih yang merangkum semuanya",
+          "referensi": [
+            { "judul": "Video kelas Bahasa: Gagasan Utama & Analogi Kalimat (Al Faiz)", "url": "https://drive.google.com/file/d/1twZ_wcfWtgiWoSp8fYfvnahC33lmj1AR/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Untuk gagasan utama seluruh teks, opsi yang hanya ada di satu paragraf langsung gugur. Kalau yang ditanya satu paragraf tertentu, kerjakan seperti soal satu paragraf." }
+          ],
+          "soal": [
+            {
+              "id": "twk-gu-04",
+              "sumber": { "jenis": "model", "subtes": "TWK" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Cermati teks berikut!" },
+                { "type": "paragraph", "text": "Pemanfaatan kecerdasan buatan (AI) telah membawa transformasi signifikan dalam dunia medis, terutama dalam meningkatkan akurasi diagnosis penyakit. Algoritma pembelajaran mesin kini mampu menganalisis ribuan citra medis, seperti pemindaian sinar-X dan MRI, dengan tingkat ketelitian yang tinggi dalam waktu singkat. Hal ini memungkinkan deteksi dini penyakit kritis sehingga peluang kesembuhan pasien meningkat drastis melalui penanganan yang lebih cepat." },
+                { "type": "paragraph", "text": "Selain aspek diagnosis, AI juga berperan besar dalam pengembangan pengobatan yang dipersonalisasi serta percepatan penemuan obat baru. Dengan menganalisis data genetik pasien secara mendalam, sistem cerdas dapat memberikan rekomendasi terapi yang paling sesuai dengan profil biologis masing-masing individu. Proses penelitian obat yang dulunya memakan waktu bertahun-tahun kini dapat dipersingkat karena kemampuan AI dalam memprediksi reaksi kimia dan efektivitas senyawa obat di laboratorium virtual." },
+                { "type": "paragraph", "text": "Meski menawarkan segudang manfaat, integrasi AI dalam sektor kesehatan tetap menghadapi tantangan serius terkait etika dan perlindungan data pribadi pasien. Keamanan basis data menjadi krusial untuk mencegah penyalahgunaan informasi medis yang bersifat sangat sensitif oleh pihak yang tidak bertanggung jawab. Oleh karena itu, kolaborasi antara kecerdasan buatan dan keahlian klinis tenaga medis tetap diperlukan untuk memastikan bahwa teknologi ini digunakan secara bertanggung jawab." },
+                { "type": "paragraph", "text": "Gagasan utama teks tersebut adalah …" }
+              ],
+              "opsi": {
+                "A": "Keunggulan algoritma kecerdasan buatan dalam menganalisis citra medis dan diagnosis penyakit.",
+                "B": "Transformasi dan manfaat luas kecerdasan buatan di dunia medis serta tantangan dalam integrasinya.",
+                "C": "Peran kecerdasan buatan dalam mempercepat proses penelitian senyawa obat di laboratorium virtual.",
+                "D": "Tantangan etika dan perlindungan privasi data pasien akibat penggunaan teknologi digital di rumah sakit.",
+                "E": "Perlunya kolaborasi antara tenaga medis dan kecerdasan buatan untuk menjaga keamanan data pasien."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** soal teks → baca **kalimat pertama tiap paragraf**: manfaat (diagnosis), manfaat (pengobatan dan obat), lalu tantangan (etika dan data). Pilih opsi yang merangkum ketiganya." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "hanya paragraf 1" },
+                    { "label": "C", "text": "hanya paragraf 2" },
+                    { "label": "D, E", "text": "hanya paragraf 3" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Jangan memilih opsi yang hanya dibahas di satu paragraf. Gagasan utama: **B**." },
+                { "type": "paragraph", "text": "Soal nomor 4 di video, dibahas mulai menit 49.33." }
+              ]
+            },
+            {
+              "id": "twk-gu-14",
+              "sumber": { "jenis": "model", "subtes": "TWK" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Cermati teks berikut!" },
+                { "type": "paragraph", "text": "Arus urbanisasi yang masif selama beberapa dekade terakhir telah mengakibatkan kesenjangan pembangunan yang lebar antara wilayah perkotaan dan perdesaan. Banyak pemuda terdidik meninggalkan kampung halaman mereka untuk mencari peluang ekonomi yang dianggap lebih menjanjikan di kota-kota besar. Akibatnya, wilayah perdesaan sering kali kehilangan sumber daya manusia potensial yang seharusnya menjadi penggerak utama inovasi dalam mengelola kekayaan alam lokal." },
+                { "type": "paragraph", "text": "Untuk menjawab tantangan tersebut, kini mulai marak pengembangan konsep \"Desa Digital\" yang memanfaatkan teknologi informasi dalam berbagai lini kehidupan masyarakat desa. Melalui akses internet yang memadai, para petani dan pelaku UMKM di desa dapat memantau harga komoditas secara *real-time* serta memasarkan produk mereka langsung ke konsumen global. Selain itu, digitalisasi sistem administrasi desa juga mempermudah pelayanan publik dan meningkatkan transparansi tata kelola pemerintahan di tingkat akar rumput." },
+                { "type": "paragraph", "text": "Keberhasilan integrasi teknologi di wilayah perdesaan ini secara bertahap mulai mengubah persepsi masyarakat mengenai potensi ekonomi di daerah asal mereka. Desa kini tidak lagi dipandang sebagai area tertinggal, melainkan sebagai pusat pertumbuhan ekonomi baru yang mampu bersaing di era digital. Dengan dukungan infrastruktur yang berkelanjutan, pemerataan kesejahteraan antara kota dan desa diharapkan dapat terwujud tanpa harus mengandalkan arus perpindahan penduduk ke kota besar." },
+                { "type": "paragraph", "text": "Gagasan utama teks tersebut adalah …" }
+              ],
+              "opsi": {
+                "A": "Dampak negatif arus urbanisasi terhadap hilangnya sumber daya manusia potensial di desa.",
+                "B": "Peran teknologi internet dalam membantu petani desa memantau harga komoditas pasar.",
+                "C": "Digitalisasi administrasi pemerintahan desa untuk meningkatkan transparansi pelayanan publik.",
+                "D": "Perubahan persepsi masyarakat urban terhadap potensi ekonomi yang ada di wilayah perdesaan.",
+                "E": "Pengembangan Desa Digital sebagai solusi atas kesenjangan pembangunan antara desa dan kota."
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kalimat pertama tiap paragraf: urbanisasi menimbulkan kesenjangan → Desa Digital menjawab tantangan itu → keberhasilannya mengubah persepsi. Opsi yang benar memuat masalah dan solusinya." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "hanya paragraf 1" },
+                    { "label": "B, C", "text": "hanya paragraf 2" },
+                    { "label": "D", "text": "hanya paragraf 3" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Gagasan utama: **E**." },
+                { "type": "paragraph", "text": "Soal nomor 14 di video, dibahas mulai menit 1.25.17." }
+              ]
+            },
+            {
+              "id": "twk-gu-09",
+              "sumber": { "jenis": "model", "subtes": "TWK" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Cermati teks berikut!" },
+                { "type": "paragraph", "text": "(1) Pohon kelapa tumbuh subur di sepanjang garis pantai Nusantara, dari Sumatra hingga Papua. (2) Tanaman ini kerap dijuluki \"pohon kehidupan\" karena hampir seluruh bagiannya dapat dimanfaatkan. (3) Daging buahnya diolah menjadi santan dan minyak, batangnya dijadikan bahan bangunan, sedangkan daunnya dianyam menjadi janur untuk upacara adat. (4) Tidak mengherankan jika kelapa begitu lekat dengan kehidupan dan budaya masyarakat pesisir." },
+                { "type": "paragraph", "text": "(5) Selama ini, petani kelapa umumnya hanya menjual buah utuh atau kopra dengan harga yang rendah. (6) Sabut dan tempurung yang dianggap limbah pun kerap dibakar begitu saja di kebun. (7) Kini, sabut kelapa mulai diolah menjadi cocopeat dan serat yang diminati pasar ekspor sebagai media tanam dan bahan jok kendaraan. (8) Tempurungnya diubah menjadi briket arang, sementara airnya dikemas sebagai minuman isotonik alami. (9) Pengolahan bagian-bagian kelapa yang dulu terbuang itu terbukti melipatgandakan pendapatan petani dan pelaku usaha di desa." },
+                { "type": "paragraph", "text": "(10) Meskipun demikian, pengembangan industri kelapa masih menghadapi sejumlah kendala. (11) Banyak pohon kelapa telah berusia tua sehingga produktivitasnya terus menurun, sedangkan harga kopra di tingkat petani kerap berfluktuasi. (12) Program peremajaan kebun dan dukungan hilirisasi dari pemerintah sangat dibutuhkan agar Indonesia tetap menjadi salah satu produsen kelapa terbesar di dunia." },
+                { "type": "paragraph", "text": "Ide pokok dari paragraf kedua teks tersebut adalah …" }
+              ],
+              "opsi": {
+                "A": "Pemanfaatan seluruh bagian pohon kelapa dalam kehidupan masyarakat.",
+                "B": "Rendahnya pendapatan petani akibat penjualan buah kelapa utuh.",
+                "C": "Peluang ekspor produk olahan sabut dan tempurung kelapa.",
+                "D": "Peningkatan nilai ekonomi kelapa melalui pengolahan bagian yang dulu terbuang.",
+                "E": "Penguatan hilirisasi kelapa demi menjaga posisi Indonesia sebagai produsen utama."
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** yang ditanya hanya **paragraf kedua**, jadi kerjakan seperti soal satu paragraf. Kalimat (5) dan (6) adalah masalah, (7) dan (8) contoh olahan. Kalimat (9) merangkum: pengolahan bagian yang dulu terbuang melipatgandakan pendapatan. Kalimat utama di akhir." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "isi paragraf pertama" },
+                    { "label": "B", "text": "rincian kalimat (5)" },
+                    { "label": "C", "text": "rincian kalimat (7)" },
+                    { "label": "E", "text": "isi paragraf ketiga" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Ide pokok: **D**." },
+                { "type": "paragraph", "text": "Soal nomor 9 di video, dibahas mulai menit 1.12.09." }
+              ]
+            },
+            {
+              "id": "twk-gu-18",
+              "sumber": { "jenis": "model", "subtes": "TWK" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Cermati teks berikut!" },
+                { "type": "paragraph", "text": "Indonesia dikenal sebagai salah satu negara dengan keragaman bahasa terbesar di dunia. Badan Bahasa mencatat lebih dari 700 bahasa daerah yang tersebar dari Sabang hingga Merauke. Setiap bahasa tersebut menyimpan kearifan lokal, sejarah, dan cara pandang masyarakat penuturnya sehingga menjadi bagian penting dari identitas budaya bangsa." },
+                { "type": "paragraph", "text": "Sayangnya, kekayaan tersebut kini menghadapi ancaman serius. Banyak orang tua di perkotaan tidak lagi mengajarkan bahasa daerah kepada anak-anaknya karena dianggap kurang bermanfaat bagi masa depan. Generasi muda pun lebih akrab dengan bahasa Indonesia dan bahasa asing sehingga jumlah penutur bahasa daerah terus menyusut dari tahun ke tahun." },
+                { "type": "paragraph", "text": "Pemerintah melalui program Revitalisasi Bahasa Daerah kini melatih guru-guru untuk mengajarkan bahasa ibu secara kreatif di sekolah. Sejumlah komunitas pemuda juga aktif membuat konten video dan lagu berbahasa daerah yang banyak dinikmati warganet. Di beberapa daerah, festival tunas bahasa ibu rutin digelar untuk memacu minat siswa berpidato dan mendongeng dalam bahasa daerah. Berbagai langkah tersebut membuktikan bahwa pelestarian bahasa daerah dapat berhasil apabila melibatkan sinergi pemerintah, sekolah, dan masyarakat." },
+                { "type": "paragraph", "text": "Ide pokok paragraf ketiga teks tersebut adalah …" }
+              ],
+              "opsi": {
+                "A": "Kekayaan bahasa daerah sebagai bagian penting dari identitas budaya bangsa.",
+                "B": "Sinergi berbagai pihak sebagai kunci keberhasilan pelestarian bahasa daerah.",
+                "C": "Menyusutnya jumlah penutur bahasa daerah di kalangan generasi muda.",
+                "D": "Pelatihan guru melalui program Revitalisasi Bahasa Daerah di sekolah.",
+                "E": "Peran konten kreatif pemuda dalam memopulerkan bahasa daerah di media sosial."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** paragraf ketiga saja. Kalimat (1) tentang pemerintah, kalimat (2) tentang komunitas pemuda: pelakunya berbeda, tidak saling menjelaskan. Kalimat terakhir (*berbagai langkah tersebut*) merangkum semuanya menjadi sinergi pemerintah, sekolah, dan masyarakat." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "isi paragraf pertama" },
+                    { "label": "C", "text": "isi paragraf kedua" },
+                    { "label": "D, E", "text": "rincian paragraf ketiga" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Ide pokok: **B**." },
+                { "type": "paragraph", "text": "Soal nomor 18 di video, dibahas mulai menit 1.43.28." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "amazing-gagasan-utama",
+          "judul": "Amazing: Gagasan Utama",
+          "subjudul": "Soal gagasan utama dari lembar tugas Amazing SKD Bahasa",
+          "konten": [
+            { "type": "paragraph", "text": "Nomor 1–10 lembar tugas Amazing Gagasan Utama dan Analogi Kalimat. Pakai urutan cek yang sama: dua kalimat awal, kalimat terakhir, lalu bagian tengah." }
+          ],
+          "soal": [
+            {
+              "id": "twk-gu-amazing-01",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Cermati paragraf berikut!" },
+                { "type": "paragraph", "text": "Pedagang buah dari Bogor dan Bojong Gede sibuk menurunkan keranjang-keranjang yang masih tertutup daun pisang. Begitu juga beberapa pedagang kaus dan sepatu menurunkan bergelondong-gelondong barang jualan mereka. Para kuli panggul asal Banten pun tak kalah sibuk berebut mengangkut berbagai barang yang baru turun dari kereta listrik jurusan Bogor-Stasiun Kota. Kesibukan sudah amat riuh di stasiun kereta api Beos ketika sinar matahari baru nongol dari ufuk timur." },
+                { "type": "paragraph", "text": "Gagasan utama paragraf tersebut adalah …" }
+              ],
+              "opsi": {
+                "A": "Kesibukan para pedagang buah menurunkan keranjang-keranjang.",
+                "B": "Kesibukan para pedagang kaus dan sepatu menurunkan barang.",
+                "C": "Kesibukan di stasiun kereta api Beos pada waktu pagi.",
+                "D": "Kesibukan para kuli panggul berebut mengangkut barang.",
+                "E": "Kesibukan di stasiun kereta api saat matahari baru nongol."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** tiga kalimat awal saling sejajar (pedagang buah, pedagang kaus, kuli panggul), jadi belum ada yang umum. Kalimat terakhir merangkum semuanya: *kesibukan sudah amat riuh di stasiun Beos* saat pagi. Paragraf **induktif**." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A, B, D", "text": "hanya satu rincian dari kalimat penjelas" },
+                    { "label": "E", "text": "tidak menyebut tempatnya (Stasiun Beos), jadi kurang lengkap" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Gagasan utama: **C**." }
+              ]
+            },
+            {
+              "id": "twk-gu-amazing-02",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Cermati teks berikut!" },
+                { "type": "paragraph", "text": "Tradisi lisan sesungguhnya adalah tradisi terbarukan, selalu aktual pada setiap pengulangan. Ia juga sangat dinamis mengikuti perkembangan masyarakat pendukungnya, serta memberikan solusi dan wacana baru pada setiap zamannya. Tradisi lisan senantiasa mengoreksi dirinya, sangat peka terhadap perubahan di sekitarnya, dan selalu memberi respons setiap saat. Karena itulah tidak satu pun ritual dari tradisi lisan yang persis sama dengan ritual sebelumnya. Maksudnya, skenario tradisi lisan selalu berganti mengikuti irama kehidupan manusia pendukungnya." },
+                { "type": "paragraph", "text": "Tradisi lisan merupakan sesuatu yang dinamis, lentur, dan cakupannya hampir tanpa batas karena tradisi lisan bersumber dari berbagai genre. Meskipun akhir-akhir ini muncul berbagai tradisi instrumen mutakhir untuk mengabadikan aktivitas tradisi lisan, seperti direkam di CD atau digital cinema package, bukan berarti tradisi lisan tamat riwayatnya karena yang direkam hanyalah bayang-bayang dari realitas, sedangkan skenarionya selalu berganti. Di dalamnya memuat kearifan lokal yang mewujud di dalam seni pertunjukan, seni, sastra, mantra, upacara adat, pengobatan, dan lain-lain. Dari sinilah peran tradisi lisan sebagai pilar kebudayaan dan peradaban tampil nyata (serta mampu) menjadi solusi bagi berbagai persoalan di masyarakat." },
+                { "type": "paragraph", "text": "Pokok pikiran yang tepat untuk paragraf pertama adalah …" }
+              ],
+              "opsi": {
+                "A": "Tradisi lisan memiliki ritual yang selalu sama dari masa ke masa.",
+                "B": "Tradisi lisan merupakan tradisi yang dapat diperbarui karena selalu mengikuti irama kehidupan manusia pendukungnya.",
+                "C": "Tradisi lisan merupakan tradisi yang peka terhadap perubahan kondisi lingkungan manusia.",
+                "D": "Tradisi lisan selalu mengikuti pergerakan dan perpindahan seluruh manusia",
+                "E": "Tradisi lisan memiliki sifat dinamis namun tidak memberikan solusi dan wacana baru."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** yang ditanya hanya paragraf pertama, jadi abaikan paragraf kedua. Kalimat awal (*tradisi terbarukan*) ditegaskan lagi di kalimat akhir (*skenarionya selalu berganti mengikuti irama kehidupan*). Paragraf **campuran**, dan opsi yang memuat keduanya adalah jawabannya." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A, E", "text": "bertentangan dengan isi paragraf" },
+                    { "label": "C", "text": "hanya rincian dari kalimat ketiga" },
+                    { "label": "D", "text": "perpindahan manusia tidak dibahas" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Pokok pikiran paragraf pertama: **B**." }
+              ]
+            },
+            {
+              "id": "twk-gu-amazing-03",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Cermati teks berikut!" },
+                { "type": "paragraph", "text": "Ruang Penguatan Rupiah Menipis. Mata uang Asia melemah pada perdagangan di awal minggu, namun rupiah masih menguat. Ruang penguatan itu hari ini terlihat mengecil seiring kenaikan indeks dolar AS. Setelah data ekspor China diumumkan memburuk, hampir seluruh mata uang di Asia melemah terhadap dolar AS sampai sore kemarin. Akan tetapi, rupiah yang sempat melemah berganti arah menjadi menguat. Lelang SUN valas yang dilaksanakan kemarin menarik minat investor melihat penawaran yang mencapai dua kali dari target awal. Riset Samuel Sekuritas Indonesia melihat optimisme dari perekonomian domestik masih ada, namun ruang penguatan semakin terbatas. Dolar indeks mulai merangkak naik sampai dini hari tadi walaupun hanya tipis. Rupiah masih melemah 17 persen secara tahunan tetapi membaik dari posisi Desember yang melemah 26 persen secara tahunan akibat perbaikan fundamental. Antara lain inflasi yang turun, defisit transaksi berjalan yang menipis dan pertumbuhan di atas 5,7 persen secara tahunan. Riset Trust Securities menyatakan laju rupiah masih di bawah level resisten di Rp 11.374 per dolar AS. Hari ini diproyeksikan rupiah ada di rentang Rp 11.464-11.374 per dolar AS (kurs tengah BI)" },
+                { "type": "paragraph", "text": "Gagasan utama teks tersebut adalah …" }
+              ],
+              "opsi": {
+                "A": "Rupiah melemah di perdagangan Asia",
+                "B": "Rupiah melemah terhadap dolar AS",
+                "C": "Rupiah mengalami penguatan walaupun tipis",
+                "D": "Ruang penguatan rupiah melampaui target awal",
+                "E": "Ruang penguatan rupiah menipis"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** teks berita yang diawali judul (*Ruang Penguatan Rupiah Menipis*) sudah memberi gagasan utamanya. Sisa teks hanya data pendukung: rupiah masih menguat, tetapi ruangnya *semakin terbatas*." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A, B", "text": "bertentangan, karena teks menyebut rupiah masih menguat" },
+                    { "label": "C", "text": "rincian, bukan inti" },
+                    { "label": "D", "text": "*dua kali target awal* adalah penawaran lelang SUN valas, bukan penguatan rupiah" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Gagasan utama: **E**." }
+              ]
+            },
+            {
+              "id": "twk-gu-amazing-04",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Cermati paragraf berikut!" },
+                { "type": "paragraph", "text": "(1) Selain demam, batuk, dan sesak napas, beberapa pasien yang terinfeksi Covid-19 di rumah sakit di New York tampak sangat bingung sampai-sampai tidak tahu tempat mereka berada atau tahun mereka hidup saat ini. (2) Kadang-kadang, gejala ini berhubungan dengan kadar oksigen yang rendah dalam darah mereka; ada pula pasien tertentu yang terlihat sangat kebingungan dan khawatir dengan nasib paru-paru mereka. (3) Melihat gejala yang dialami sejumlah pasien ini, Jennifer Frontera, seorang ahli saraf di Rumah Sakit NYU Langone Brooklyn, mengatakan bahwa temuan itu meningkatkan kekhawatiran tentang dampak virus Corona pada otak dan sistem saraf. (4) Saat ini, sebagian besar orang mengetahui bahwa penyakit yang telah menginfeksi lebih dari 2,2 juta orang di seluruh dunia ini umumnya menyerang sistem pernapasan. (5) Namun, tanda-tanda yang lebih tidak umum muncul dalam laporan terbaru." },
+                { "type": "paragraph", "text": "Gagasan utama pada paragraf di atas adalah …" }
+              ],
+              "opsi": {
+                "A": "Jumlah kematian akibat virus Corona",
+                "B": "Penelitian atas maraknya kerusakan sistem saraf",
+                "C": "Perlunya bantuan medis bagi pasien virus Corona",
+                "D": "Hipotesis dampak virus Corona terhadap otak dan sistem saraf",
+                "E": "Kerusakan sistem pernapasan pada pasien virus Corona"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kalimat (1)–(2) baru gejala, belum ada yang umum. Kalimat (3) menyimpulkan gejala itu: *meningkatkan kekhawatiran tentang dampak virus Corona pada otak dan sistem saraf*. Kalimat utama di tengah, jadi paragraf **ineratif**. *Kekhawatiran* masih berupa dugaan, sehingga cocok disebut **hipotesis**." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A, C", "text": "tidak dibahas" },
+                    { "label": "B", "text": "tidak ada penelitian tentang *maraknya* kerusakan saraf" },
+                    { "label": "E", "text": "hanya informasi pembanding di kalimat (4)" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Gagasan utama: **D**." }
+              ]
+            },
+            {
+              "id": "twk-gu-amazing-05",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Cermati teks berikut!" },
+                { "type": "paragraph", "text": "Perubahan iklim terjadi di berbagai penjuru dunia, termasuk Indonesia. Perubahan iklim tersebut menyebabkan kemarau panjang hingga hujan yang tidak menentu. Peristiwa alam tersebut berdampak pada keadaan alam daerah tertentu. Misalnya, di daerah dataran tinggi, intensitas hujan yang tinggi menyebabkan tanah terkikis dan rapuh. Keadaan alam tersebut berpotensi menyebabkan bencana tanah longsor." },
+                { "type": "paragraph", "text": "Perubahan iklim terjadi akibat pemanasan global yang merusak lapisan ozon. Pemanasan global dapat terjadi karena penggunaan energi listrik atau bahan bakar kendaraan secara besar-besaran. Aktivitas manusia tersebut dapat menimbulkan emisi gas yang dapat merusak lapisan ozon. Hal terpenting yang dapat dilakukan adalah mengubah gaya hidup menjadi lebih hemat energi. Dengan demikian dampak pemanasan global dapat berkurang." },
+                { "type": "paragraph", "text": "Kalimat utama paragraf pertama teks tersebut adalah …" }
+              ],
+              "opsi": {
+                "A": "Perubahan iklim terjadi di berbagai penjuru dunia, termasuk Indonesia.",
+                "B": "Hal terpenting yang dapat dilakukan adalah mengubah gaya hidup menjadi lebih hemat energi.",
+                "C": "Perubahan iklim menyebabkan cuaca ekstrem, mulai dari kemarau panjang hingga hujan yang tidak menentu.",
+                "D": "Perubahan iklim terjadi akibat pemanasan global yang merusak lapisan ozon. Pemanasan global tidak lain disebabkan oleh ulah manusia sendiri.",
+                "E": "Dampak dari pemanasan global."
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** yang ditanya **kalimat** utama, jadi jawabannya harus kalimat utuh yang benar-benar ada di paragraf pertama. Kalimat kedua (*perubahan iklim tersebut*) menjelaskan kalimat pertama, jadi paragraf **deduktif**." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "B, D", "text": "berasal dari paragraf kedua" },
+                    { "label": "C", "text": "rangkuman kalimat penjelas yang tidak tertulis di teks" },
+                    { "label": "E", "text": "bukan kalimat lengkap" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Kalimat utama: **A**." }
+              ]
+            },
+            {
+              "id": "twk-gu-amazing-06",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Cermati paragraf berikut!" },
+                { "type": "paragraph", "text": "Dampak merebaknya penyebaran virus sindrom pernapasan akut parah (Severe Acute Respiratory Syndrome/SARS) dari negeri Jiran, Singapura, mulai mengancam bisnis perhotelan di Batam. Jumlah tamu, baik dari luar negeri maupun dalam negeri merosot hingga tingkat hunian hotel di Batam berkurang hingga sepuluh persen. Demikian kata Public Relations Manager Goodway Hotel Puri Garden, Budi Purnomo, dan pengusaha Novotel Hotel, Anas, ketika dihubungi Kompas di Batam." },
+                { "type": "paragraph", "text": "Ide pokok paragraf tersebut adalah …" }
+              ],
+              "opsi": {
+                "A": "Dampak penyebaran virus SARS terhadap bisnis perhotelan",
+                "B": "Penyebaran virus SARS dari negeri Jiran (Singapura).",
+                "C": "Virus SARS mengancam bisnis perhotelan di Singapura.",
+                "D": "Dampak virus SARS terhadap penghuni hotel di Batam",
+                "E": "Dampak penyebaran virus SARS dirasakan oleh para pengusaha."
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kalimat kedua merinci *ancaman* di kalimat pertama (tamu merosot, hunian turun), dan kalimat ketiga hanya sumber berita. Paragraf **deduktif**. Cocokkan opsi dengan kata kunci kalimat pertama: *SARS*, *bisnis perhotelan*, *Batam*." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "B", "text": "hanya asal virus" },
+                    { "label": "C", "text": "salah tempat: yang terancam hotel di Batam, bukan Singapura" },
+                    { "label": "D", "text": "yang terdampak bisnisnya, bukan penghuninya" },
+                    { "label": "E", "text": "terlalu umum, tidak menyebut perhotelan" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Ide pokok: **A**." }
+              ]
+            },
+            {
+              "id": "twk-gu-amazing-07",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Cermati paragraf berikut!" },
+                { "type": "paragraph", "text": "(1) Penerapan konsep pariwisata berkelanjutan menjadi solusi vital dalam meminimalisasi dampak negatif industri pelancongan terhadap ekosistem alam lokal. (2) Melalui pembatasan jumlah pengunjung harian, tekanan pada infrastruktur publik dan kerusakan situs bersejarah dapat ditekan secara signifikan. (3) Selain itu, pemberdayaan komunitas lokal sebagai penyedia jasa penginapan memastikan bahwa keuntungan ekonomi tidak hanya mengalir ke perusahaan besar. (4) Strategi pengolahan limbah mandiri di kawasan wisata juga menjadi aspek krusial untuk menjaga kemurnian sumber daya air di wilayah sekitarnya. (5) Keberhasilan sinergi antara aspek lingkungan dan ekonomi ini merupakan fondasi bagi keberlangsungan industri pariwisata di masa depan." },
+                { "type": "paragraph", "text": "Gagasan utama paragraf di atas adalah …" }
+              ],
+              "opsi": {
+                "A": "Strategi pengolahan limbah mandiri untuk menjaga kemurnian sumber daya air.",
+                "B": "Pentingnya pariwisata berkelanjutan bagi pelestarian ekosistem dan ekonomi lokal.",
+                "C": "Pembatasan jumlah pengunjung harian guna menekan kerusakan situs bersejarah.",
+                "D": "Peran komunitas lokal dalam mengelola keuntungan ekonomi di sektor pariwisata.",
+                "E": "Dampak negatif industri pelancongan terhadap infrastruktur publik di daerah."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kalimat (2), (3), dan (4) masing-masing satu strategi, jadi semuanya penjelas. Kalimat (1) menyebut pariwisata berkelanjutan, dan kalimat (5) menegaskannya lagi sebagai sinergi lingkungan dan ekonomi. Paragraf **campuran**." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A, C, D", "text": "masing-masing hanya satu strategi (rincian)" },
+                    { "label": "E", "text": "hanya masalah yang ingin diatasi" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Gagasan utama: **B**." }
+              ]
+            },
+            {
+              "id": "twk-gu-amazing-08",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Cermati paragraf berikut!" },
+                { "type": "paragraph", "text": "Pemanfaatan teknologi digital terbukti mampu meningkatkan daya saing usaha mikro, kecil, dan menengah (UMKM) di Indonesia. Melalui platform lokapasar, pelaku UMKM dapat menjangkau konsumen di luar daerahnya tanpa harus membuka toko fisik. Sistem pembayaran nontunai juga mempermudah transaksi sekaligus membantu pencatatan keuangan secara lebih rapi. Selain itu, media sosial memberikan ruang promosi yang murah dan efektif untuk memperkenalkan produk kepada calon pembeli. Tidak mengherankan apabila jumlah UMKM yang beralih ke ekosistem digital terus bertambah dari tahun ke tahun." },
+                { "type": "paragraph", "text": "Gagasan utama paragraf tersebut adalah …" }
+              ],
+              "opsi": {
+                "A": "Peran platform lokapasar dalam memperluas jangkauan konsumen UMKM.",
+                "B": "Kemudahan transaksi melalui sistem pembayaran nontunai.",
+                "C": "Teknologi digital meningkatkan daya saing UMKM di Indonesia.",
+                "D": "Media sosial sebagai sarana promosi yang murah dan efektif.",
+                "E": "Pertumbuhan jumlah UMKM di Indonesia dari tahun ke tahun."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kalimat kedua (*melalui platform lokapasar*) adalah salah satu contoh teknologi digital dari kalimat pertama. Paragraf **deduktif**, jadi pilih opsi yang isinya kalimat pertama." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A, B, D", "text": "masing-masing satu contoh teknologi (rincian)" },
+                    { "label": "E", "text": "akibat di kalimat terakhir, bukan inti" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Gagasan utama: **C**." }
+              ]
+            },
+            {
+              "id": "twk-gu-amazing-09",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Cermati paragraf berikut!" },
+                { "type": "paragraph", "text": "(1) Banyak siswa menghabiskan lebih dari enam jam sehari untuk menatap layar gawai, baik untuk belajar maupun hiburan. (2) Kebiasaan tersebut membuat waktu tidur mereka berkurang dan kualitas istirahat menurun. (3) Sejumlah penelitian juga menunjukkan bahwa paparan cahaya biru dari layar dapat mengganggu produksi hormon melatonin yang mengatur siklus tidur. (4) Akibatnya, siswa kerap merasa lelah dan sulit berkonsentrasi saat mengikuti pelajaran di kelas. (5) Oleh karena itu, penggunaan gawai yang berlebihan berdampak buruk terhadap kesehatan dan prestasi belajar siswa." },
+                { "type": "paragraph", "text": "Gagasan utama paragraf di atas adalah …" }
+              ],
+              "opsi": {
+                "A": "Siswa menghabiskan lebih dari enam jam sehari untuk menatap layar gawai.",
+                "B": "Berkurangnya waktu tidur siswa akibat kebiasaan begadang.",
+                "C": "Cahaya biru dari layar gawai mengganggu produksi hormon melatonin.",
+                "D": "Dampak buruk penggunaan gawai berlebihan terhadap kesehatan dan prestasi belajar siswa.",
+                "E": "Siswa sulit berkonsentrasi saat mengikuti pelajaran di kelas."
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kalimat terakhir diawali *oleh karena itu*, penanda paragraf **induktif**. Kalimat (1)–(4) hanya rantai sebab-akibat yang disimpulkan di kalimat (5)." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A, C, E", "text": "rincian dari kalimat penjelas" },
+                    { "label": "B", "text": "*begadang* tidak disebut; tidur berkurang karena gawai" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Gagasan utama: **D**." }
+              ]
+            },
+            {
+              "id": "twk-gu-amazing-10",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Cermati paragraf berikut!" },
+                { "type": "paragraph", "text": "Di banyak desa, warga masih rutin bergotong royong membersihkan saluran air, memperbaiki jalan, dan membangun rumah ibadah tanpa mengharapkan imbalan. Ketika ada warga yang tertimpa musibah, tetangga sekitar segera datang membantu dengan tenaga, bahan makanan, maupun uang. Nilai kebersamaan inilah yang menjadi salah satu kekuatan bangsa Indonesia dalam menghadapi berbagai tantangan. Namun, arus modernisasi dan gaya hidup individualistis, terutama di perkotaan, perlahan mengikis tradisi tersebut. Oleh karena itu, budaya gotong royong perlu terus dilestarikan sebagai perekat persatuan bangsa." },
+                { "type": "paragraph", "text": "Gagasan utama paragraf tersebut adalah …" }
+              ],
+              "opsi": {
+                "A": "Kegiatan gotong royong warga desa dalam membangun fasilitas umum.",
+                "B": "Pentingnya melestarikan budaya gotong royong sebagai perekat persatuan bangsa.",
+                "C": "Kepedulian tetangga terhadap warga yang tertimpa musibah.",
+                "D": "Modernisasi menyebabkan gaya hidup individualistis di perkotaan.",
+                "E": "Perbedaan kehidupan masyarakat desa dan kota."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kalimat terakhir diawali *oleh karena itu*, jadi paragraf **induktif**. Jangan terkecoh *namun* di kalimat keempat: kalimat itu hanya menyebut ancaman, lalu simpulannya datang sesudahnya." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A, C, D", "text": "rincian dari kalimat penjelas" },
+                    { "label": "E", "text": "perbandingan desa dan kota tidak dibahas" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Gagasan utama: **B**." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "konsep-analogi-kalimat",
+          "judul": "Analogi Kalimat: Konsep & Trik",
+          "subjudul": "Rumuskan hubungan unsur, lalu uji ke setiap opsi",
+          "referensi": [
+            { "judul": "Video kelas Bahasa: Gagasan Utama & Analogi Kalimat (Al Faiz)", "url": "https://drive.google.com/file/d/1twZ_wcfWtgiWoSp8fYfvnahC33lmj1AR/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Analogi kalimat meminta opsi yang **hubungan antarunsurnya** sama dengan kalimat soal. Tema atau kata yang mirip tidak menentukan." },
+            {
+              "type": "langkah",
+              "items": [
+                { "label": "Tandai unsurnya", "text": "benda, bagian, pelaku, alat, bahan, atau sifat yang dibandingkan." },
+                { "label": "Rumuskan hubungannya", "text": "dalam beberapa kata, misalnya *dua komponen penyusun benda* atau *dua alat pelindung pemakai*." },
+                { "label": "Uji ke setiap opsi", "text": "jenis hubungan, arah, dan peran tiap unsur harus sama. Satu unsur hilang berarti gugur." }
+              ]
+            },
+            { "type": "image", "src": "materi/gambar/bahasa/pecah-unsur.svg", "width": 576, "height": 310, "alt": "Kalimat soal Dokter menggunakan stetoskop untuk memeriksa pasien dipecah menjadi empat kotak: profesi, alat, kegiatan, sasaran. Opsi benar Guru, papan tulis, menjelaskan, siswa mengisi keempat peran. Opsi salah Petani, menanam, padi tidak punya alat sehingga gugur.", "caption": "Pecah kalimat menjadi peran, lalu cocokkan peran demi peran." },
+            { "type": "heading", "level": 2, "text": "Pola yang Sering Keluar" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Bagian dan komponen", "text": "rantai dan pedal pada sepeda. Barang yang disimpan di dalamnya (buku di tas) bukan bagian." },
+                { "label": "Pasangan sifat", "text": "dua kata yang bersinonim (*tenteram dan damai*) atau lazim dipakai bersama untuk menggambarkan satu hal (*asri dan indah*)." },
+                { "label": "Antonim", "text": "dua kata berlawanan: *suka dan duka*, *pasang dan surut*." },
+                { "label": "Alat dan kegunaan", "text": "alat pelindung diri, pasangan alat dan wadah, atau profesi – alat – kegiatan – sasaran." },
+                { "label": "Alat pengolah", "text": "alat yang mengubah bahan menjadi produk baru (penggiling: beras → tepung)." },
+                { "label": "Proses bertahap", "text": "bahan → setengah jadi → produk (tepung → adonan → pai); daur ulang mengembalikan benda bekas menjadi benda yang sama." },
+                { "label": "Tindakan dan tujuan", "text": "ditandai *agar*. Bedakan dengan sebab-akibat (*karena*) dan urutan (*lalu*)." }
+              ]
+            },
+            {
+              "type": "callout",
+              "title": "Analogi kata dan analogi kalimat",
+              "content": [
+                { "type": "paragraph", "text": "Analogi kata dipelajari di kelas TIU. Analogi kalimat adalah bentuk kalimatnya, mulai keluar sejak 2023, dan tahun lalu ada peserta yang mendapat keduanya. Cara menjawabnya sama: temukan hubungannya dulu." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Jebakan" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Tema sama", "text": "pakaian di lemari dan kopi di gelas sama-sama *terdapat*, tetapi isinya bukan komponen." },
+                { "label": "Susunan terbalik", "text": "soal menyebut keseluruhan dulu, opsi menyebut bagian dulu. Yang dicocokkan hubungannya." },
+                { "label": "Kata kerja janggal", "text": "*terlihat dingin* tidak tepat karena dingin dirasakan, bukan dilihat." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bagian-komponen",
+          "judul": "Bagian dan Komponen",
+          "subjudul": "Komponen penyusun, bukan isi yang disimpan",
+          "referensi": [
+            { "judul": "Video kelas Bahasa: Gagasan Utama & Analogi Kalimat (Al Faiz)", "url": "https://drive.google.com/file/d/1twZ_wcfWtgiWoSp8fYfvnahC33lmj1AR/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Bagian tidak bisa dilepas tanpa membuat bendanya berhenti berfungsi. Barang yang ditaruh di dalam wadah bukan bagian." }
+          ],
+          "soal": [
+            {
+              "id": "twk-ak-21",
+              "sumber": { "jenis": "model", "subtes": "SKD" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "**Ponsel pintar memiliki baterai dan layar.**" },
+                { "type": "paragraph", "text": "Hubungan ini sama dengan …" }
+              ],
+              "opsi": {
+                "A": "Lemari kayu terdapat pakaian dan selimut.",
+                "B": "Gelas kaca terdapat kopi dan gula.",
+                "C": "Jam dinding terdapat jarum dan kaca.",
+                "D": "Kotak pensil terdapat pulpen dan penghapus.",
+                "E": "Kamar tidur terdapat kasur dan bantal."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** baterai dan layar adalah **bagian (komponen)** ponsel; tanpa keduanya ponsel tidak berfungsi. Cari pasangan yang juga komponen penyusun benda." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A, B, D, E", "text": "isi yang diletakkan di dalamnya, bisa dikeluarkan" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Jarum dan kaca adalah bagian jam dinding: **C**." },
+                { "type": "paragraph", "text": "Soal nomor 21 di video, dibahas mulai menit 1.48.31." }
+              ]
+            },
+            {
+              "id": "twk-ak-23",
+              "sumber": { "jenis": "model", "subtes": "SKD" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "**Di dalam tubuh manusia terdapat jantung dan paru-paru.**" },
+                { "type": "paragraph", "text": "Hubungan pada kalimat tersebut setara dengan …" }
+              ],
+              "opsi": {
+                "A": "Di dalam lemari terdapat pakaian dan selimut.",
+                "B": "Di dalam mobil terdapat pengemudi dan penumpang.",
+                "C": "Di dalam museum terdapat lukisan dan patung.",
+                "D": "Di dalam komputer terdapat prosesor dan memori.",
+                "E": "Di dalam koper terdapat sepatu dan perlengkapan mandi."
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** jantung dan paru-paru adalah **bagian penting** tubuh. Kata *di dalam … terdapat* sama di semua opsi, jadi yang dibandingkan isinya." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A, C, E", "text": "barang yang disimpan atau dipajang" },
+                    { "label": "B", "text": "orang yang berada di dalam mobil" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Prosesor dan memori adalah bagian penting komputer: **D**." },
+                { "type": "paragraph", "text": "Soal nomor 23 di video, dibahas mulai menit 1.57.21." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pasangan-sifat",
+          "judul": "Pasangan Sifat",
+          "subjudul": "Dua kata sifat yang bersinonim atau lazim dipakai bersama",
+          "referensi": [
+            { "judul": "Video kelas Bahasa: Gagasan Utama & Analogi Kalimat (Al Faiz)", "url": "https://drive.google.com/file/d/1twZ_wcfWtgiWoSp8fYfvnahC33lmj1AR/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Cek dua hal: kedua kata sepaket untuk menggambarkan satu hal, dan kata kerjanya (*tampak*, *terasa*, *terdengar*) cocok dengan keduanya." }
+          ],
+          "soal": [
+            {
+              "id": "twk-ak-22",
+              "sumber": { "jenis": "model", "subtes": "SKD" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "**Pemandangan pegunungan itu tampak asri dan indah.**" },
+                { "type": "paragraph", "text": "Hubungan ini sama dengan …" }
+              ],
+              "opsi": {
+                "A": "Perjalanan jauh itu terasa melelahkan dan mahal.",
+                "B": "Ruangan kantor itu terlihat luas dan dingin.",
+                "C": "Hidangan utama itu terasa lezat dan mahal.",
+                "D": "Pakaian pesta itu tampak mewah dan berat.",
+                "E": "Pidato pemimpin itu terdengar tegas dan lugas."
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** *asri* dan *indah* adalah dua kata yang lazim dipakai bersama untuk menggambarkan pemandangan, dan keduanya cocok dengan kata *tampak*. Cek juga kata kerjanya: kedua sifat harus bisa *tampak*, *terasa*, atau *terdengar*." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A, C", "text": "dua sifat yang tidak sepaket" },
+                    { "label": "B", "text": "*terlihat dingin* janggal, karena dingin dirasakan" },
+                    { "label": "D", "text": "*tampak berat* janggal" }
+                  ]
+                },
+                { "type": "paragraph", "text": "*Tegas* dan *lugas* lazim untuk pidato dan cocok dengan *terdengar*: **E**." },
+                { "type": "paragraph", "text": "Soal nomor 22 di video, dibahas mulai menit 1.49.44." }
+              ]
+            },
+            {
+              "id": "twk-ak-26",
+              "sumber": { "jenis": "model", "subtes": "SKD" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "**Warga menginginkan lingkungan yang tenteram dan damai.**" },
+                { "type": "paragraph", "text": "Hubungan dalam kalimat tersebut setara dengan …" }
+              ],
+              "opsi": {
+                "A": "Siswa menyampaikan jawaban yang singkat dan tepat.",
+                "B": "Petugas memeriksa laporan yang lengkap dan rapi.",
+                "C": "Panitia menyusun kegiatan yang menarik dan bermanfaat.",
+                "D": "Peneliti menggunakan data yang sahih dan valid.",
+                "E": "Pemimpin mengambil keputusan yang tegas dan bijaksana."
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** *tenteram* dan *damai* **bersinonim** (maknanya sama). Cari pasangan kata yang juga bersinonim." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A, B, C, E", "text": "dua sifat baik yang maknanya berbeda" }
+                  ]
+                },
+                { "type": "paragraph", "text": "*Sahih* dan *valid* bersinonim: **D**." },
+                { "type": "paragraph", "text": "Soal nomor 26 di video, dibahas mulai menit 2.00.41." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alat-kegunaan",
+          "judul": "Alat dan Kegunaannya",
+          "subjudul": "Alat pelindung, alat dan wadah, alat pengolah",
+          "referensi": [
+            { "judul": "Video kelas Bahasa: Gagasan Utama & Analogi Kalimat (Al Faiz)", "url": "https://drive.google.com/file/d/1twZ_wcfWtgiWoSp8fYfvnahC33lmj1AR/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Tentukan peran tiap benda: dikenakan untuk melindungi, dipakai bekerja, dipakai menampung hasil, atau mengubah bahan menjadi produk." }
+          ],
+          "soal": [
+            {
+              "id": "twk-ak-24",
+              "sumber": { "jenis": "model", "subtes": "SKD" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "**Penyelam laut mengenakan masker selam dan tabung oksigen.**" },
+                { "type": "paragraph", "text": "Hubungan ini sama dengan …" }
+              ],
+              "opsi": {
+                "A": "Nelayan pesisir membawa jaring dan umpan.",
+                "B": "Pemadam kebakaran mengenakan helm dan jaket tahan api.",
+                "C": "Tukang kebun memakai cangkul dan sabit.",
+                "D": "Pelukis jalanan menyiapkan kuas dan kanvas.",
+                "E": "Koki hotel menggunakan wajan dan spatula."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** masker selam dan tabung oksigen adalah **alat pelindung diri** yang dikenakan agar penyelam selamat saat bekerja. Perhatikan kata *mengenakan*." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "alat dan bahan menangkap ikan" },
+                    { "label": "C, E", "text": "alat kerja, bukan pelindung" },
+                    { "label": "D", "text": "alat dan media melukis" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Helm dan jaket tahan api melindungi pemadam: **B**." },
+                { "type": "paragraph", "text": "Soal nomor 24 di video, dibahas mulai menit 1.58.39." }
+              ]
+            },
+            {
+              "id": "twk-ak-25",
+              "sumber": { "jenis": "model", "subtes": "SKD" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "**Nelayan membawa jaring dan keranjang saat menangkap ikan.**" },
+                { "type": "paragraph", "text": "Hubungan pada kalimat tersebut setara dengan …" }
+              ],
+              "opsi": {
+                "A": "Penjahit membawa gunting dan meteran saat membuat pakaian.",
+                "B": "Fotografer membawa kamera dan tripod saat mengambil gambar.",
+                "C": "Pemetik buah membawa galah dan bakul saat memanen mangga.",
+                "D": "Petani membawa cangkul dan bibit saat menanami lahan.",
+                "E": "Pelukis membawa kuas dan cat saat mengerjakan lukisan."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** jaring adalah **alat** menangkap, keranjang adalah **wadah** hasil tangkapan. Cari pasangan alat + wadah." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A, B, E", "text": "keduanya alat kerja" },
+                    { "label": "D", "text": "cangkul alat, bibit bahan tanam" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Galah alat memetik, bakul wadah mangga: **C**." },
+                { "type": "paragraph", "text": "Soal nomor 25 di video, dibahas mulai menit 1.59.27." }
+              ]
+            },
+            {
+              "id": "twk-ak-28",
+              "sumber": { "jenis": "model", "subtes": "SKD" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "**Raka menggunakan penggiling untuk mengolah beras menjadi tepung.**" },
+                { "type": "paragraph", "text": "Hubungan pada kalimat tersebut setara dengan …" }
+              ],
+              "opsi": {
+                "A": "Sinta menggunakan mesin jahit untuk mengolah kain menjadi pakaian.",
+                "B": "Dina menggunakan timbangan untuk memastikan berat tepung sebelum dikemas.",
+                "C": "Arman menggunakan rak untuk menyimpan roti sebelum dijual.",
+                "D": "Roni menggunakan saringan untuk memisahkan kerikil dari beras.",
+                "E": "Wati menggunakan termometer untuk memeriksa suhu oven sebelum memanggang."
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** penggiling dipakai untuk **mengolah bahan menjadi produk baru** (beras → tepung). Cari alat yang juga mengubah bahan." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "B", "text": "menimbang" },
+                    { "label": "C", "text": "menyimpan" },
+                    { "label": "D", "text": "memisahkan" },
+                    { "label": "E", "text": "memeriksa suhu" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Mesin jahit mengolah kain menjadi pakaian: **A**." },
+                { "type": "paragraph", "text": "Soal nomor 28 di video, dibahas mulai menit 2.02.17." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "proses-perubahan",
+          "judul": "Proses dan Perubahan Bahan",
+          "subjudul": "Tahap bahan menjadi produk dan daur ulang",
+          "referensi": [
+            { "judul": "Video kelas Bahasa: Gagasan Utama & Analogi Kalimat (Al Faiz)", "url": "https://drive.google.com/file/d/1twZ_wcfWtgiWoSp8fYfvnahC33lmj1AR/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Hitung tahap perubahannya dan lihat hasil akhirnya: produk baru, atau benda yang sama dari bahan bekas." }
+          ],
+          "soal": [
+            {
+              "id": "twk-ak-27",
+              "sumber": { "jenis": "model", "subtes": "SKD" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "**Budi mengolah tepung menjadi adonan, lalu memanggangnya menjadi pai.**" },
+                { "type": "paragraph", "text": "Hubungan pada kalimat tersebut setara dengan …" }
+              ],
+              "opsi": {
+                "A": "Rina mengolah susu menjadi yoghurt dan keju untuk dijual.",
+                "B": "Sari memintal kapas menjadi benang, lalu menenunnya menjadi kain.",
+                "C": "Doni memotong kain dan kertas untuk membuat pola pakaian.",
+                "D": "Tono mengemas roti ke dalam kotak, lalu mengirimkannya ke toko.",
+                "E": "Lina mengeringkan biji kopi, lalu menyimpannya di dalam karung."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** ada dua tahap perubahan: **bahan → setengah jadi → produk** (tepung → adonan → pai). Cari opsi dengan dua tahap yang sama." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "susu langsung menjadi produk, tanpa tahap setengah jadi" },
+                    { "label": "C", "text": "memotong untuk pola, belum produk" },
+                    { "label": "D", "text": "mengemas lalu mengirim" },
+                    { "label": "E", "text": "mengeringkan lalu menyimpan" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Kapas → benang → kain: **B**." },
+                { "type": "paragraph", "text": "Soal nomor 27 di video, dibahas mulai menit 2.01.25." }
+              ]
+            },
+            {
+              "id": "twk-ak-29",
+              "sumber": { "jenis": "model", "subtes": "SKD" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "**Rian menghancurkan kertas bekas menjadi bubur, lalu mencetaknya menjadi kertas baru.**" },
+                { "type": "paragraph", "text": "Hubungan pada kalimat tersebut setara dengan …" }
+              ],
+              "opsi": {
+                "A": "Nina memotong botol bekas, lalu menggunakannya sebagai wadah tanaman.",
+                "B": "Tono memilah kardus bekas, lalu menjualnya kepada pengepul.",
+                "C": "Fajar menyambung papan bekas, lalu merakitnya menjadi rak.",
+                "D": "Sari melelehkan sisa lilin, lalu mencetaknya kembali menjadi lilin baru.",
+                "E": "Dina menjahit kain perca, lalu merangkainya menjadi selimut."
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** barang bekas dihancurkan lalu dicetak **kembali menjadi benda yang sama** (kertas bekas → kertas baru)." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "dipakai untuk fungsi lain" },
+                    { "label": "B", "text": "dijual" },
+                    { "label": "C, E", "text": "dirakit menjadi benda lain" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Sisa lilin → lilin baru: **D**." },
+                { "type": "paragraph", "text": "Soal nomor 29 di video, dibahas mulai menit 2.03.09." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "amazing-analogi-kalimat",
+          "judul": "Amazing: Analogi Kalimat",
+          "subjudul": "Soal analogi kalimat dari lembar tugas Amazing SKD Bahasa",
+          "konten": [
+            { "type": "paragraph", "text": "Nomor 11–18 lembar tugas Amazing Gagasan Utama dan Analogi Kalimat. Rumuskan dulu hubungan di kalimat soal sebelum membaca opsi." }
+          ],
+          "soal": [
+            {
+              "id": "twk-ak-amazing-11",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "**Sepeda terdapat rantai dan pedal.**" },
+                { "type": "paragraph", "text": "Hubungan ini sama dengan …" }
+              ],
+              "opsi": {
+                "A": "Pasar terdapat pedagang dan pembeli.",
+                "B": "Tas sekolah terdapat buku dan pensil.",
+                "C": "Kulkas terdapat sayur dan buah.",
+                "D": "Lampu senter terdapat bohlam dan baterai.",
+                "E": "Kelas terdapat guru dan murid."
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** rumuskan dulu: *rantai dan pedal* = **komponen yang terpasang** agar sepeda berfungsi. Kata *terdapat* di semua opsi sama, jadi yang dibandingkan isinya." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A, E", "text": "orang yang berada di suatu tempat" },
+                    { "label": "B, C", "text": "barang yang disimpan di dalamnya, bisa dikeluarkan" },
+                    { "label": "D", "text": "bohlam dan baterai komponen agar senter menyala" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Jawaban: **D**." }
+              ]
+            },
+            {
+              "id": "twk-ak-amazing-12",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "**Suasana perpustakaan itu terasa hening dan sunyi.**" },
+                { "type": "paragraph", "text": "Hubungan ini sama dengan …" }
+              ],
+              "opsi": {
+                "A": "Rumah tua itu tampak kotor dan gelap.",
+                "B": "Sikap pemuda itu terlihat santun dan sopan.",
+                "C": "Air sungai itu terasa dingin dan jernih.",
+                "D": "Jalan desa itu tampak sempit dan berbatu.",
+                "E": "Masakan ibu itu terasa manis dan asin."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** *hening* dan *sunyi* **bersinonim** (maknanya sama). Cari pasangan kata yang juga bersinonim." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A, C, D", "text": "dua sifat yang berbeda makna" },
+                    { "label": "E", "text": "dua rasa yang berlainan" },
+                    { "label": "B", "text": "*santun* dan *sopan* bersinonim" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Jawaban: **B**." }
+              ]
+            },
+            {
+              "id": "twk-ak-amazing-13",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "**Kehidupan manusia selalu diwarnai suka dan duka.**" },
+                { "type": "paragraph", "text": "Hubungan pada kalimat tersebut setara dengan …" }
+              ],
+              "opsi": {
+                "A": "Pedagang itu menjual gula dan kopi.",
+                "B": "Para siswa diajak bekerja keras dan tekun.",
+                "C": "Setiap perjuangan pasti mengalami pasang dan surut.",
+                "D": "Ayah membeli meja dan kursi.",
+                "E": "Petani menanam padi dan jagung."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** *suka* dan *duka* **berantonim** (berlawanan makna). Cari pasangan kata yang juga berlawanan." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A, D, E", "text": "dua benda sejenis atau berpasangan, tidak berlawanan" },
+                    { "label": "B", "text": "*kerja keras* dan *tekun* sejalan, bukan berlawanan" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Jawaban: **C** (*pasang* dan *surut*)." }
+              ]
+            },
+            {
+              "id": "twk-ak-amazing-14",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "**Dokter menggunakan stetoskop untuk memeriksa detak jantung pasien.**" },
+                { "type": "paragraph", "text": "Hubungan pada kalimat tersebut setara dengan …" }
+              ],
+              "opsi": {
+                "A": "Guru menggunakan papan tulis untuk menjelaskan materi kepada siswa.",
+                "B": "Petani pergi ke sawah untuk menanam padi.",
+                "C": "Penulis membeli buku untuk dibaca di rumah.",
+                "D": "Sopir memperbaiki mobil di bengkel.",
+                "E": "Koki mencicipi masakan di restoran."
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** pecah kalimat soal menjadi unsur: **profesi – alat – kegiatan – sasaran** (dokter – stetoskop – memeriksa – pasien). Opsi yang benar harus punya keempat unsur dengan urutan yang sama." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "B, D, E", "text": "tidak ada alat kerja" },
+                    { "label": "C", "text": "buku dibeli untuk dibaca, bukan alat kerja penulis" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Jawaban: **A** (guru – papan tulis – menjelaskan – siswa)." }
+              ]
+            },
+            {
+              "id": "twk-ak-amazing-15",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "**Perajin mengolah tanah liat menjadi adonan, lalu membakarnya menjadi gerabah.**" },
+                { "type": "paragraph", "text": "Hubungan pada kalimat tersebut setara dengan …" }
+              ],
+              "opsi": {
+                "A": "Ibu membeli daging, lalu memasaknya di dapur.",
+                "B": "Ayah memotong kayu menjadi papan, lalu merakitnya menjadi lemari.",
+                "C": "Kakak mencuci baju, lalu menjemurnya di halaman.",
+                "D": "Adik menggambar pemandangan, lalu memajangnya di dinding.",
+                "E": "Nenek memetik daun teh, lalu menyimpannya di toples."
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** soal berpola **bahan mentah → setengah jadi → produk jadi** (tanah liat → adonan → gerabah). Cari opsi yang juga punya dua kata *menjadi*." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A, C, D, E", "text": "bahannya tidak berubah menjadi produk baru" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Jawaban: **B** (kayu → papan → lemari)." }
+              ]
+            },
+            {
+              "id": "twk-ak-amazing-16",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "**Ibu menggunakan blender untuk mengolah buah menjadi jus.**" },
+                { "type": "paragraph", "text": "Hubungan pada kalimat tersebut setara dengan …" }
+              ],
+              "opsi": {
+                "A": "Ayah menggunakan gergaji untuk memotong pohon di kebun.",
+                "B": "Kakak menggunakan sapu untuk membersihkan lantai.",
+                "C": "Petani menggunakan cangkul untuk menggemburkan tanah.",
+                "D": "Pekerja menggunakan mesin pemintal untuk mengolah kapas menjadi benang.",
+                "E": "Nelayan menggunakan perahu untuk mencari ikan di laut."
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** semua opsi memakai *menggunakan … untuk*, jadi pembedanya ada di ujung kalimat: alat **mengolah bahan menjadi produk baru** (buah → jus)." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A, B, C, E", "text": "alat dipakai bekerja, tetapi tidak ada bahan yang berubah menjadi produk" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Jawaban: **D** (kapas → benang)." }
+              ]
+            },
+            {
+              "id": "twk-ak-amazing-17",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "**Buku memiliki bab dan paragraf.**" },
+                { "type": "paragraph", "text": "Hubungan ini sama dengan …" }
+              ],
+              "opsi": {
+                "A": "Kertas dan tinta merupakan bahan pembuat buku.",
+                "B": "Apel dan jeruk merupakan jenis buah.",
+                "C": "Atap dan jendela merupakan bagian dari rumah.",
+                "D": "Pena dan pensil digunakan untuk menulis.",
+                "E": "Meja dan kursi merupakan perabot rumah tangga."
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** *bab dan paragraf* adalah **bagian** yang membentuk buku. Opsi ditulis terbalik (bagian dulu, baru keseluruhan), jadi cocokkan hubungannya, bukan susunan katanya." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "bahan pembuat, bukan bagian" },
+                    { "label": "B, E", "text": "anggota sebuah jenis atau kelompok" },
+                    { "label": "D", "text": "fungsi atau kegunaan" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Jawaban: **C**." }
+              ]
+            },
+            {
+              "id": "twk-ak-amazing-18",
+              "pertanyaan": [
+                { "type": "paragraph", "text": "**Masyarakat menanam pohon di lereng bukit agar tidak terjadi tanah longsor.**" },
+                { "type": "paragraph", "text": "Hubungan dalam kalimat tersebut setara dengan …" }
+              ],
+              "opsi": {
+                "A": "Siswa datang terlambat karena hujan deras.",
+                "B": "Ibu pergi ke pasar, lalu memasak sayur.",
+                "C": "Ayah bekerja di kantor sejak pagi hari.",
+                "D": "Banjir terjadi karena sampah menyumbat selokan.",
+                "E": "Warga membersihkan selokan agar tidak terjadi banjir."
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** lihat kata penghubungnya. *Agar tidak terjadi* berarti **tindakan untuk mencegah** bencana." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A, D", "text": "*karena* menandai sebab-akibat" },
+                    { "label": "B", "text": "*lalu* menandai urutan kegiatan" },
+                    { "label": "C", "text": "hanya keterangan waktu" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Jawaban: **E**." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "strategi-twk",
       "judul": "Strategi Taklukkan TWK",
       "deskripsi": "Teknik belajar dan menjawab soal TWK, pola soal kasus, dan latihan soal berpembahasan. Disusun ulang dari materi Dhedi R Ghazali.",

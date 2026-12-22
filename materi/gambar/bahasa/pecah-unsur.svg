@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 310" width="576" height="310" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="576" height="310" fill="#fff"/>
+<text x="122" y="62" text-anchor="middle" font-size="15" font-weight="700" fill="#475569">profesi</text>
+<text x="248" y="62" text-anchor="middle" font-size="15" font-weight="700" fill="#475569">alat</text>
+<text x="374" y="62" text-anchor="middle" font-size="15" font-weight="700" fill="#475569">kegiatan</text>
+<text x="500" y="62" text-anchor="middle" font-size="15" font-weight="700" fill="#475569">sasaran</text>
+<text x="4" y="99" font-size="14" font-weight="700" fill="#0f172a">Soal</text>
+<rect x="64" y="74" width="116" height="40" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="122" y="100" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">Dokter</text>
+<rect x="190" y="74" width="116" height="40" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="248" y="100" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">stetoskop</text>
+<rect x="316" y="74" width="116" height="40" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="374" y="100" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">memeriksa</text>
+<rect x="442" y="74" width="116" height="40" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="500" y="100" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">pasien</text>
+<path d="M122 116 v14" stroke="#15803d" stroke-width="2"/><path d="M116 130 h12 l-6 9 z" fill="#15803d"/>
+<path d="M248 116 v14" stroke="#15803d" stroke-width="2"/><path d="M242 130 h12 l-6 9 z" fill="#15803d"/>
+<path d="M374 116 v14" stroke="#15803d" stroke-width="2"/><path d="M368 130 h12 l-6 9 z" fill="#15803d"/>
+<path d="M500 116 v14" stroke="#15803d" stroke-width="2"/><path d="M494 130 h12 l-6 9 z" fill="#15803d"/>
+<text x="4" y="167" font-size="14" font-weight="700" fill="#0f172a">Benar</text>
+<rect x="64" y="142" width="116" height="40" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="122" y="168" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">Guru</text>
+<rect x="190" y="142" width="116" height="40" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="248" y="168" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">papan tulis</text>
+<rect x="316" y="142" width="116" height="40" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="374" y="168" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">menjelaskan</text>
+<rect x="442" y="142" width="116" height="40" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="500" y="168" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">siswa</text>
+<text x="288.0" y="206" text-anchor="middle" font-size="14" fill="#475569">Empat peran terisi dengan urutan yang sama → setara.</text>
+<text x="4" y="257" font-size="14" font-weight="700" fill="#0f172a">Salah</text>
+<rect x="64" y="232" width="116" height="40" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="122" y="258" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">Petani</text>
+<rect x="190" y="232" width="116" height="40" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="248" y="258" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">—</text>
+<rect x="316" y="232" width="116" height="40" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="374" y="258" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">menanam</text>
+<rect x="442" y="232" width="116" height="40" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="500" y="258" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">padi</text>
+<text x="288.0" y="296" text-anchor="middle" font-size="14" fill="#475569">Tidak ada alat → hubungannya berbeda, opsi gugur.</text>
+<text x="288.0" y="26" text-anchor="middle" font-size="16" font-style="italic" fill="#0f172a">Dokter menggunakan stetoskop untuk memeriksa pasien.</text>
+</svg>
