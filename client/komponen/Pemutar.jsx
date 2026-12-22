@@ -10,8 +10,8 @@
 // disediakan), jadi ukuran video tidak pernah berubah; di HP mendatar baris judulnya ikut melayang. Seperti
 // YouTube, di layar sentuh sekali ketuk di video langsung menyembunyikan bilahnya dan sekali lagi memunculkannya;
 // dengan tetikus bilahnya muncul saat kursor berada di area bilah di bawah. Bilahnya tidak hilang sendiri karena
-// waktu (diminta pengguna 2026-12-23). Pintasan papan ketik tidak mengubahnya (diminta pengguna 2026-12-11);
-// ketuk dua kali hanya lewat ketukan pertamanya, yang langsung berlaku.
+// waktu (diminta pengguna 2026-12-23). Pintasan papan ketik tidak mengubahnya (diminta pengguna 2026-12-11),
+// ketuk dua kali tidak memunculkannya.
 // Baris judul layar besar punya tombol unduh untuk video Drive dan file proyek (diminta pengguna 2026-12-18,
 // lib/unduhVideo.js).
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -32,7 +32,7 @@ const AWAL = { siap: false, main: false, tunggu: false, selesai: false, t: 0, d:
 const FOKUS = 'focus:outline-hidden focus-visible:ring-2 focus-visible:ring-emas-300';
 const TOMBOL = `grid h-11 w-11 shrink-0 place-items-center rounded-full text-white transition-colors hover:bg-white/15 active:bg-white/25 disabled:pointer-events-none disabled:opacity-40 ${FOKUS}`;
 
-const KETUK_DUA = 350; // ms antarketukan supaya dihitung ketuk dua kali
+const KETUK_DUA = 300; // ms antarketukan supaya dihitung ketuk dua kali (sama dengan Android)
 
 /** Elemen yang membuka pemutar: fokus dikembalikan ke sana saat pemutar ditutup. */
 let pemicu = null;
@@ -187,17 +187,23 @@ function Jendela({ video, besar, onBesar, onKecil, onTutup }) {
   const bersih = bisaDiam && sembunyi;
   const main = st.main && st.siap;
   const jamKursor = useRef(0);
+  const jamKetuk = useRef(0); // ketuk sekali yang memunculkan tombol, menunggu kepastian bukan ketuk dua kali
   // Waktu perintah terakhir yang tidak boleh memunculkan tombol (pintasan papan ketik, ketuk dua kali)
   const senyap = useRef(-Infinity);
   const senyapkan = () => { senyap.current = performance.now(); };
   useEffect(() => {
-    if (!bisaDiam) setSembunyi(false);
+    if (bisaDiam) return;
+    clearTimeout(jamKetuk.current);
+    setSembunyi(false);
   }, [bisaDiam]);
   // Berhenti bukan lewat pintasan atau ketuk dua kali (mis. diklik, tombol media headset): tombolnya tampil
   useEffect(() => {
     if (!main && performance.now() - senyap.current > 1000) setSembunyi(false);
   }, [main]);
-  useEffect(() => () => clearTimeout(jamKursor.current), []);
+  useEffect(() => () => {
+    clearTimeout(jamKursor.current);
+    clearTimeout(jamKetuk.current);
+  }, []);
   useLayoutEffect(() => {
     // Tombol yang sedang fokus ikut hilang: fokus dipindah, supaya papan ketik tetap sampai ke pemutar
     const isi = refIsi.current;
@@ -239,7 +245,7 @@ function Jendela({ video, besar, onBesar, onKecil, onTutup }) {
     if (k === 'tab' || el.closest('.pemutar-kaki')) setSembunyi(false);
     if (k === 'tab' && bersih) return e.preventDefault(); // tombolnya baru muncul: Tab berikutnya yang ke sana
     if (!st.siap || e.ctrlKey || e.metaKey || e.altKey || el.matches('select, [data-suara]')) return;
-    // Lompat dan putar/jeda diberi tanda sekejap di layar, sama dengan ketuk dua kali (diminta pengguna 2026-12-23)
+    // Lompat, putar/jeda, dan suara diberi tanda sekejap di layar, seperti ketuk dua kali (diminta pengguna 2026-12-23)
     if (k === 'arrowleft') {
       ke(st.t - LOMPAT);
       tandai('kiri', e.timeStamp);
@@ -249,7 +255,15 @@ function Jendela({ video, besar, onBesar, onKecil, onTutup }) {
     } else if (k === 'k' || (k === ' ' && !el.closest('button, a'))) {
       gantiPutar();
       tandai('tengah', e.timeStamp);
-    } else if (k === 'm') mesin.current.bisukan(!st.bisu);
+    } else if (k === 'arrowup' || k === 'arrowdown') {
+      // Besar suara naik/turun 5%, tandanya di tengah layar (diminta pengguna 2026-12-23)
+      const v = Math.min(1, Math.max(0, Math.round(((st.bisu ? 0 : st.suara) + (k === 'arrowup' ? 0.05 : -0.05)) * 20) / 20));
+      mesin.current.aturSuara(v);
+      tandai('tengah', e.timeStamp, v === 0 ? 'bisu' : 'suara', `${Math.round(v * 100)}%`);
+    } else if (k === 'm') {
+      mesin.current.bisukan(!st.bisu);
+      tandai('tengah', e.timeStamp, st.bisu ? 'suara' : 'bisu', '');
+    }
     else if (k === 'c' && st.subtitle !== null) gantiSubtitle();
     else if (k === 'f' && besar && bisaPenuh) gantiPenuh();
     else return;
@@ -259,10 +273,11 @@ function Jendela({ video, besar, onBesar, onKecil, onTutup }) {
 
   // ---- Klik dan ketukan di atas video ----
   // Tetikus: klik video = putar/jeda; mulai diputar dengan kursor jauh dari bilah = bilahnya langsung hilang.
-  // Layar sentuh (pemutar besar): sekali ketuk = sembunyikan/munculkan tombol, langsung tanpa menunggu. Ketuk
-  // dua kali di sepertiga kiri/kanan = mundur/maju, di tengah = putar/jeda (diminta pengguna 2026-12-11); ketukan
-  // berikutnya di sisi yang sama melompat lagi. Ketukan pertamanya sudah terlanjur menyembunyikan/memunculkan
-  // tombol dan dibiarkan begitu: dikembalikan berarti bilahnya berkedip (diminta pengguna 2026-12-23).
+  // Layar sentuh (pemutar besar): sekali ketuk = sembunyikan/munculkan tombol. Ketuk dua kali di sepertiga
+  // kiri/kanan = mundur/maju, di tengah = putar/jeda (diminta pengguna 2026-12-11); ketukan berikutnya di sisi yang
+  // sama melompat lagi. Ketuk dua kali tidak boleh memunculkan tombol, dan tombolnya tidak boleh berkedip (diminta
+  // pengguna 2026-12-23): menyembunyikan langsung (bila ternyata ketuk dua kali, tombolnya tetap tersembunyi),
+  // memunculkan menunggu KETUK_DUA dulu dan batal bila ketukan kedua datang.
   // Selama diputar (atau tombolnya tersembunyi) videonya ditutup lapisan bening (.pemutar-lapis), karena klik
   // dan gerakan kursor di dalam iframe YouTube tidak terlihat dari halaman ini; tulisan YouTube di atas video jadi
   // ikut hilang. Video YouTube yang dijeda tidak ditutup: kliknya diurus YouTube sendiri (mis. tombol layar
@@ -270,9 +285,10 @@ function Jendela({ video, besar, onBesar, onKecil, onTutup }) {
   const alat = useRef('');
   const ketukan = useRef({ waktu: 0, sisi: '' });
   const [kilas, setKilas] = useState(null); // tanda sekejap hasil ketuk dua kali dan pintasan: { no, sisi, ikon, teks }
-  function tandai(sisi, no) {
+  /** Tanda sekejap; tanpa `ikon`: tanda lompat (kiri/kanan) atau putar/jeda (tengah). */
+  function tandai(sisi, no, ikon, teks) {
     if (!besar) return;
-    const [ikon, teks] = { kiri: ['mundur10', `${LOMPAT} detik`], kanan: ['maju10', `${LOMPAT} detik`], tengah: [st.main ? 'jeda' : 'putar', ''] }[sisi];
+    [ikon, teks] = ikon ? [ikon, teks] : { kiri: ['mundur10', `${LOMPAT} detik`], kanan: ['maju10', `${LOMPAT} detik`], tengah: [st.main ? 'jeda' : 'putar', ''] }[sisi];
     setKilas({ no, sisi, ikon, teks });
   }
   function saatKlik(e) {
@@ -299,8 +315,11 @@ function Jendela({ video, besar, onBesar, onKecil, onTutup }) {
     const sisi = x < 1 / 3 ? 'kiri' : x > 2 / 3 ? 'kanan' : 'tengah';
     const sebelum = ketukan.current;
     ketukan.current = { waktu: e.timeStamp, sisi };
+    clearTimeout(jamKetuk.current); // ketukan kedua dari ketuk dua kali: tombolnya batal dimunculkan
     if (!st.siap || sebelum.sisi !== sisi || e.timeStamp - sebelum.waktu > KETUK_DUA) {
-      if (bisaDiam) setSembunyi((s) => !s);
+      if (!bisaDiam) return;
+      if (!bersih) setSembunyi(true);
+      else jamKetuk.current = setTimeout(() => setSembunyi(false), KETUK_DUA);
       return;
     }
     senyapkan();
@@ -477,6 +496,7 @@ function KendaliBesar({ st, gantiPutar, ke, mesin, gantiSubtitle, penuh, gantiPe
           onChange={(e) => mesin.current.aturSuara(Number(e.target.value))}
           disabled={!st.siap}
           aria-label="Besar suara"
+          title="Besar suara (↑ ↓)"
           className="geser mr-2 hidden w-20 md:pointer-fine:block"
           style={{ '--isi': `${(st.bisu ? 0 : st.suara) * 100}%`, '--muat': '0%' }}
         />
