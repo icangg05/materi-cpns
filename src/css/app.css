@@ -768,7 +768,7 @@ body:has(.pemutar[data-mode="kecil"]) .tombol-isi {
   margin: 0;
 }
 
-/* Tombol disembunyikan (klik/ketuk video): hanya video, kursor muncul sebentar saat digerakkan */
+/* Tombol disembunyikan (ketuk video, atau kursor jauh dari bilahnya): hanya video, kursor muncul sebentar saat digerakkan */
 .pemutar-kendali {
   transition: translate var(--gerak), opacity var(--gerak), visibility var(--gerak);
 }
