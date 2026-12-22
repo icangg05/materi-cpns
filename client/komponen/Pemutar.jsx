@@ -10,8 +10,8 @@
 // disediakan), jadi ukuran video tidak pernah berubah; di HP mendatar baris judulnya ikut melayang. Seperti
 // YouTube, di layar sentuh sekali ketuk di video langsung menyembunyikan bilahnya dan sekali lagi memunculkannya;
 // dengan tetikus bilahnya muncul saat kursor berada di area bilah di bawah. Bilahnya tidak hilang sendiri karena
-// waktu (diminta pengguna 2026-12-23). Pintasan papan ketik dan ketuk dua kali tidak mengubahnya (diminta
-// pengguna 2026-12-11).
+// waktu (diminta pengguna 2026-12-23). Pintasan papan ketik tidak mengubahnya (diminta pengguna 2026-12-11);
+// ketuk dua kali hanya lewat ketukan pertamanya, yang langsung berlaku.
 // Baris judul layar besar punya tombol unduh untuk video Drive dan file proyek (diminta pengguna 2026-12-18,
 // lib/unduhVideo.js).
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -282,15 +282,15 @@ function Jendela({ video, besar, onBesar, onKecil, onTutup, semu, aturSemu }) {
   // ---- Klik dan ketukan di atas video ----
   // Tetikus: klik video = putar/jeda; mulai diputar dengan kursor jauh dari bilah = bilahnya langsung hilang.
   // Layar sentuh (pemutar besar): sekali ketuk = sembunyikan/munculkan tombol, langsung tanpa menunggu. Ketuk
-  // dua kali di sepertiga kiri/kanan = mundur/maju, di tengah = putar/jeda (diminta pengguna 2026-12-11);
-  // ketukan pertamanya ternyata bagian ketuk dua kali, jadi tampilan tombolnya dikembalikan. Ketukan berikutnya
-  // di sisi yang sama melompat lagi.
+  // dua kali di sepertiga kiri/kanan = mundur/maju, di tengah = putar/jeda (diminta pengguna 2026-12-11); ketukan
+  // berikutnya di sisi yang sama melompat lagi. Ketukan pertamanya sudah terlanjur menyembunyikan/memunculkan
+  // tombol dan dibiarkan begitu: dikembalikan berarti bilahnya berkedip (diminta pengguna 2026-12-23).
   // Selama diputar (atau tombolnya tersembunyi) videonya ditutup lapisan bening (.pemutar-lapis), karena klik
   // dan gerakan kursor di dalam iframe YouTube tidak terlihat dari halaman ini; tulisan YouTube di atas video jadi
   // ikut hilang. Video YouTube yang dijeda tidak ditutup: kliknya diurus YouTube sendiri (mis. tombol layar
   // penuhnya di iPhone, dan putar pertama yang ditahan browser). Pemutar kecil: klik video = putar/jeda.
   const alat = useRef('');
-  const ketukan = useRef({ waktu: 0, sisi: '', balik: false });
+  const ketukan = useRef({ waktu: 0, sisi: '' });
   const [kilas, setKilas] = useState(null); // tanda sekejap hasil ketuk dua kali dan pintasan: { no, sisi, ikon, teks }
   function tandai(sisi, no) {
     if (!besar) return;
@@ -320,16 +320,14 @@ function Jendela({ video, besar, onBesar, onKecil, onTutup, semu, aturSemu }) {
     const x = (e.clientX - left) / width;
     const sisi = x < 1 / 3 ? 'kiri' : x > 2 / 3 ? 'kanan' : 'tengah';
     const sebelum = ketukan.current;
+    ketukan.current = { waktu: e.timeStamp, sisi };
     if (!st.siap || sebelum.sisi !== sisi || e.timeStamp - sebelum.waktu > KETUK_DUA) {
       if (bisaDiam) setSembunyi((s) => !s);
-      ketukan.current = { waktu: e.timeStamp, sisi, balik: bisaDiam };
       return;
     }
-    ketukan.current = { waktu: e.timeStamp, sisi, balik: false };
-    if (sebelum.balik) setSembunyi((s) => !s);
     senyapkan();
     if (sisi === 'tengah') {
-      ketukan.current = { waktu: 0, sisi: '', balik: false }; // ketukan ketiga tidak membaliknya lagi
+      ketukan.current = { waktu: 0, sisi: '' }; // ketukan ketiga tidak membaliknya lagi
       gantiPutar();
     } else ke(st.t + (sisi === 'kiri' ? -LOMPAT : LOMPAT));
     tandai(sisi, e.timeStamp);
