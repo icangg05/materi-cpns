@@ -15,6 +15,7 @@
 // Baris judul layar besar punya tombol unduh untuk video Drive dan file proyek (diminta pengguna 2026-12-18,
 // lib/unduhVideo.js).
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router';
 import { Ikon, IkonYouTube } from './Ikon.jsx';
 import { useDialog } from './Dialog.jsx';
 import { useAwal } from '../data.js';
@@ -52,6 +53,21 @@ export function usePutarVideo() {
 export function Pemutar() {
   const video = useVideo();
   const dialog = useDialog('video');
+  const location = useLocation();
+  const navigate = useNavigate();
+  // Layar penuh semu (HP, lihat gantiPenuh): entri riwayat sendiri di atas entri pemutar besar, jadi tombol/gestur
+  // Kembali hanya keluar dari layar penuhnya, seperti layar penuh browser
+  const semu = dialog.terbuka && Boolean(location.state?.penuhSemu);
+  const idx = () => window.history.state?.idx ?? 0;
+  function aturSemu(ya) {
+    if (ya === semu) return;
+    const di = location.pathname + location.search + location.hash;
+    if (ya) navigate(di, { state: { ...location.state, penuhSemu: true } });
+    else if (idx() > 0) navigate(-1);
+    else navigate(di, { replace: true, state: { ...location.state, penuhSemu: false } });
+  }
+  /** Pemutar besar ditutup/dikecilkan: entri layar penuh semunya ikut dilewati. */
+  const tutupBesar = () => (semu && idx() > 1 ? navigate(-2) : dialog.tutup());
 
   useEffect(() => {
     if (dialog.state?.video) pasangVideo(dialog.state.video);
@@ -66,7 +82,7 @@ export function Pemutar() {
   if (!video) return null;
   function tutup() {
     tutupVideo();
-    dialog.tutup();
+    tutupBesar();
     requestAnimationFrame(() => pemicu?.isConnected && pemicu.focus({ preventScroll: true }));
   }
   return (
@@ -77,14 +93,16 @@ export function Pemutar() {
       onBesar={() => dialog.buka({ video: { url: video.url, judul: video.judul, video: video.info.jenis === 'drive' } })}
       onKecil={() => {
         sudahBesar();
-        dialog.tutup();
+        tutupBesar();
       }}
       onTutup={tutup}
+      semu={semu}
+      aturSemu={aturSemu}
     />
   );
 }
 
-function Jendela({ video, besar, onBesar, onKecil, onTutup }) {
+function Jendela({ video, besar, onBesar, onKecil, onTutup, semu, aturSemu }) {
   const { info, judul } = video;
   const { kunciDrive } = useAwal();
   const pantau = usePantau();
@@ -93,7 +111,8 @@ function Jendela({ video, besar, onBesar, onKecil, onTutup }) {
   const refLayar = useRef(null);
   const mesin = useRef(null);
   const [st, setSt] = useState(AWAL);
-  const [penuh, setPenuh] = useState(false);
+  const [penuhAsli, setPenuhAsli] = useState(false);
+  const penuh = penuhAsli || semu;
   const [percobaan, setPercobaan] = useState(0);
 
   const kini = useRef(AWAL);
@@ -162,16 +181,19 @@ function Jendela({ video, besar, onBesar, onKecil, onTutup }) {
 
   // ---- Layar penuh ----
   useEffect(() => {
-    const ganti = () => setPenuh(Boolean(refIsi.current) && document.fullscreenElement === refIsi.current);
+    const ganti = () => setPenuhAsli(Boolean(refIsi.current) && document.fullscreenElement === refIsi.current);
     document.addEventListener('fullscreenchange', ganti);
     return () => document.removeEventListener('fullscreenchange', ganti);
   }, []);
   const bisaPenuh = BISA_PENUH || Boolean(info.jenis !== 'youtube' && 'webkitEnterFullscreen' in HTMLVideoElement.prototype);
   function gantiPenuh() {
     if (document.fullscreenElement) return document.exitFullscreen();
+    if (semu) return aturSemu(false);
     if (!BISA_PENUH) return mesin.current.penuh?.();
-    // HP: layar ikut mendatar. Hanya Android yang mengizinkannya; di perangkat lain diabaikan
-    refIsi.current.requestFullscreen().then(() => window.screen.orientation?.lock?.('landscape').catch(() => {})).catch(() => {});
+    // HP dan tablet: layar penuh browser selalu disertai pesan Chrome "Tarik dari atas dan geser…", jadi pemutarnya
+    // cukup memenuhi jendela browser (data-penuh), tanpa memutar layar (diminta pengguna 2026-12-23)
+    if (matchMedia('(hover: none) and (pointer: coarse)').matches) return aturSemu(true);
+    refIsi.current.requestFullscreen().catch(() => {});
   }
 
   const gantiPutar = () => (st.main ? mesin.current.jeda() : mesin.current.putar());
@@ -325,7 +347,8 @@ function Jendela({ video, besar, onBesar, onKecil, onTutup }) {
         // setelah halaman dimuat ulang) langsung menutup dialog, jadi diurus onClose saja.
         if (!e.cancelable) return;
         e.preventDefault();
-        onKecil();
+        if (semu) aturSemu(false);
+        else onKecil();
       }}
       onClose={(e) => {
         // Ditutup browser; bukan pergantian ukuran di atas (di sana dialognya langsung terbuka lagi)
@@ -339,6 +362,7 @@ function Jendela({ video, besar, onBesar, onKecil, onTutup }) {
         tabIndex={-1}
         className="pemutar-isi focus:outline-hidden"
         data-bersih={bersih ? '' : undefined}
+        data-penuh={semu && besar ? '' : undefined}
         onPointerDownCapture={(e) => { alat.current = e.pointerType; }}
         onPointerMove={saatGerak}
         onPointerLeave={saatKeluar}
