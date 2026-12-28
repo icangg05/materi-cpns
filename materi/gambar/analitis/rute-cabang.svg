@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 330" width="576" height="330" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="576" height="330" fill="#fff"/>
+<text x="288" y="28" text-anchor="middle" font-size="18" font-weight="700" fill="#475569">Telusuri tiap cabang sampai tujuan</text>
+<path d="M56.0 140.0 L81.0 140.0" stroke="#1d4ed8" stroke-width="2.5"/><path d="M93.0 140.0 L81.0 146.0 L81.0 134.0 z" fill="#1d4ed8"/>
+<path d="M137.2 125.7 L182.3 92.1" stroke="#1d4ed8" stroke-width="2.5"/><path d="M191.9 84.9 L185.9 96.9 L178.7 87.3 z" fill="#1d4ed8"/>
+<path d="M137.2 154.3 L182.3 187.9" stroke="#1d4ed8" stroke-width="2.5"/><path d="M191.9 195.1 L178.7 192.7 L185.9 183.1 z" fill="#1d4ed8"/>
+<path d="M142.0 140.0 L269.0 140.0" stroke="#1d4ed8" stroke-width="2.5"/><path d="M281.0 140.0 L269.0 146.0 L269.0 134.0 z" fill="#1d4ed8"/>
+<path d="M212.0 94.0 L212.0 173.0" stroke="#1d4ed8" stroke-width="2.5"/><path d="M212.0 185.0 L206.0 173.0 L218.0 173.0 z" fill="#1d4ed8"/>
+<path d="M231.2 84.3 L276.3 117.9" stroke="#1d4ed8" stroke-width="2.5"/><path d="M285.9 125.1 L272.7 122.7 L279.9 113.1 z" fill="#1d4ed8"/>
+<path d="M231.2 195.7 L276.3 162.1" stroke="#1d4ed8" stroke-width="2.5"/><path d="M285.9 154.9 L279.9 166.9 L272.7 157.3 z" fill="#1d4ed8"/>
+<circle cx="32" cy="140" r="22" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="32" y="147" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">A</text>
+<circle cx="118" cy="140" r="22" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="118" y="147" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">B</text>
+<circle cx="212" cy="70" r="22" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="212" y="77" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">C</text>
+<circle cx="212" cy="210" r="22" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="212" y="217" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">D</text>
+<circle cx="306" cy="140" r="22" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="306" y="147" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">E</text>
+<text x="32" y="186" text-anchor="middle" font-size="15" font-weight="400" fill="#475569">awal</text>
+<text x="306" y="186" text-anchor="middle" font-size="15" font-weight="400" fill="#475569">tujuan</text>
+<text x="346" y="86" text-anchor="start" font-size="17" font-weight="600" fill="#0f172a">1. A – B – E</text>
+<text x="346" y="116" text-anchor="start" font-size="17" font-weight="600" fill="#0f172a">2. A – B – C – E</text>
+<text x="346" y="146" text-anchor="start" font-size="17" font-weight="600" fill="#0f172a">3. A – B – D – E</text>
+<text x="346" y="176" text-anchor="start" font-size="17" font-weight="600" fill="#0f172a">4. A – B – C – D – E</text>
+<text x="288" y="286" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Ada 4 jalur dari A ke E.</text>
+<text x="288" y="312" text-anchor="middle" font-size="17" font-weight="400" fill="#475569">Cabang yang buntu tidak dihitung.</text>
+</svg>

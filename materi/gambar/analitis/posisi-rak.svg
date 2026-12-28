@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 330" width="576" height="330" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="576" height="330" fill="#fff"/>
+<text x="288" y="28" text-anchor="middle" font-size="18" font-weight="700" fill="#475569">Isi kotak yang pasti dulu</text>
+<text x="70" y="110" text-anchor="middle" font-size="15" font-weight="700" fill="#475569">atas</text>
+<text x="70" y="200" text-anchor="middle" font-size="15" font-weight="700" fill="#475569">bawah</text>
+<rect x="120" y="74" width="116" height="64" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/><text x="178.0" y="112.0" text-anchor="middle" font-size="20" font-weight="600" fill="#0f172a">C</text>
+<rect x="250" y="74" width="116" height="64" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/><text x="308.0" y="112.0" text-anchor="middle" font-size="20" font-weight="600" fill="#0f172a">A</text>
+<rect x="380" y="74" width="116" height="64" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="438.0" y="112.0" text-anchor="middle" font-size="20" font-weight="600" fill="#0f172a">D/K</text>
+<rect x="120" y="164" width="116" height="64" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/><text x="178.0" y="202.0" text-anchor="middle" font-size="20" font-weight="600" fill="#0f172a">B</text>
+<rect x="250" y="164" width="116" height="64" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/><text x="308.0" y="202.0" text-anchor="middle" font-size="20" font-weight="600" fill="#0f172a">L</text>
+<rect x="380" y="164" width="116" height="64" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="438.0" y="202.0" text-anchor="middle" font-size="20" font-weight="600" fill="#0f172a">K/D</text>
+<path d="M120 154 H506" stroke="#475569" stroke-width="3"/><path d="M120 244 H506" stroke="#475569" stroke-width="3"/>
+<text x="288" y="274" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">L tengah bawah, A tidak di pinggir → A tengah atas.</text>
+<text x="288" y="298" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">B tepat di bawah C → satu kolom di pinggir.</text>
+<text x="288" y="322" text-anchor="middle" font-size="16" font-weight="400" fill="#475569">D dan K mengisi kolom sisanya (bisa bertukar).</text>
+</svg>

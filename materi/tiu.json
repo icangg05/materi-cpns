@@ -2275,6 +2275,1157 @@
       ]
     },
     {
+      "id": "penalaran-analitis",
+      "judul": "Penalaran Analitis",
+      "deskripsi": "Soal urutan, rute, dan data dijawab dengan tiga trik kelas: Al Faiz Panah, Menentukan Rute, dan Al Faiz Mendata, lengkap dengan cara membedakan jawaban yang pasti dan yang mungkin.",
+      "topik": "analitis",
+      "subbab": [
+        {
+          "id": "konsep-trik",
+          "judul": "Konsep & Trik Menjawab",
+          "subjudul": "Al Faiz Panah, Menentukan Rute, dan Al Faiz Mendata",
+          "referensi": [
+            { "judul": "Video kelas TIU: Penalaran Analitis Part 1 (Al Faiz)", "url": "https://drive.google.com/file/d/1viX4iEhSxNRZG4DVCn_r-tV_OWUsTaoV/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Penalaran analitis tidak punya rumus. Yang dipakai adalah trik menata data, supaya soal yang panjang cepat terlihat polanya. Di kisi-kisi bentuknya urutan, analisa tabel, dan tempat duduk. Kelas Part 1 memakai tiga metode: **Al Faiz Panah**, **Menentukan Rute**, dan **Al Faiz Mendata**." },
+            {
+              "type": "callout",
+              "variant": "penting",
+              "title": "Tulis sambil membaca",
+              "content": [
+                { "type": "paragraph", "text": "Pindahkan tiap kalimat langsung ke panah, gambar, atau catatan begitu dibaca. Soal tidak perlu dibaca ulang, jadi waktunya hemat." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "1. Al Faiz Panah" },
+            { "type": "paragraph", "text": "Untuk soal urutan: tinggi badan, berat, harga, prestasi, kecepatan, giliran *sebelum–setelah*, dan tumpukan *atas–bawah*." },
+            {
+              "type": "langkah",
+              "items": [
+                { "label": "Tentukan arah panah", "text": "arahnya bebas. Ke atas untuk *lebih mahal* atau *lebih tinggi*, ke kanan untuk *lebih cepat* atau *lebih akhir*. Tulis artinya di ujung panah." },
+                { "label": "Letakkan tiap kalimat", "text": "*A lebih mahal daripada B* berarti A di atas B. *Sama dengan* ditulis sejajar: A = D." },
+                { "label": "Belum tahu letaknya? Buat panah baru", "text": "nama yang belum bisa dihubungkan ke panah yang ada ditulis di panah baru. Kalau kalimat berikutnya menghubungkan keduanya, gabungkan." },
+                { "label": "Jawab yang pasti", "text": "nama dalam satu panah urutannya pasti. Antarpanah urutannya tidak dapat ditentukan, kecuali untuk nama yang menjadi puncak atau dasar semua panah." }
+              ]
+            },
+            { "type": "image", "src": "materi/gambar/analitis/panah-urutan.svg", "width": 576, "height": 380, "alt": "Dua panah ke atas, artinya semakin ke atas semakin mahal. Panah 1 berisi C di puncak, lalu A sama dengan D, lalu B. Panah 2 berisi C di puncak dan E di bawahnya. C di puncak kedua panah, jadi C pasti paling mahal; letak E terhadap A, D, dan B tidak dapat ditentukan.", "caption": "Soal harga motor: nama yang belum bisa dihubungkan ditulis di panah baru." },
+            { "type": "heading", "level": 2, "text": "2. Menentukan Rute" },
+            { "type": "paragraph", "text": "Untuk soal jalur: oper bola, kota, pos, atau titik. Caranya juga dengan panah." },
+            {
+              "type": "langkah",
+              "items": [
+                { "label": "Gambar titik awal dan tujuan", "text": "awal di kiri, tujuan di kanan. Nama baru langsung ditulis begitu muncul." },
+                { "label": "Tarik panah sesuai kalimat", "text": "*dari B ke C atau D* berarti dua panah dari B. Perhatikan larangan (*tidak bisa mengoper ke*, *tidak dapat ditempuh dari*) dan syarat singgah." },
+                { "label": "Telusuri tiap cabang", "text": "hitung hanya cabang yang sampai di tujuan. Cabang buntu tidak dihitung." },
+                { "label": "Baca yang ditanya", "text": "jumlah jalur, jalur yang mungkin, jalur yang melewati titik terbanyak, atau kota keberapa yang dikunjungi." }
+              ]
+            },
+            { "type": "image", "src": "materi/gambar/analitis/rute-cabang.svg", "width": 576, "height": 330, "alt": "Titik A di kiri, panah ke B. Dari B ada panah ke C, D, dan E. Dari C ada panah ke D dan E. Dari D ada panah ke E. Jalur dari A ke E: A–B–E, A–B–C–E, A–B–D–E, dan A–B–C–D–E, jadi 4 jalur.", "caption": "Telusuri tiap cabang dari titik awal sampai tujuan." },
+            { "type": "heading", "level": 2, "text": "3. Al Faiz Mendata" },
+            { "type": "paragraph", "text": "Untuk soal data: siapa menyukai apa, toko yang menjual apa, pilihan yang boleh diambil bersamaan, pengelompokan, dan tempat duduk." },
+            {
+              "type": "langkah",
+              "items": [
+                { "label": "Tulis data yang diketahui", "text": "ringkas per orang atau per toko, misalnya *Novi: futsal, bukan atletik*." },
+                { "label": "Mulai dari yang paling sempit", "text": "orang yang pilihannya hanya satu, posisi yang sudah pasti, atau syarat *harus bersama* yang bisa dijadikan satu blok." },
+                { "label": "Eliminasi jawaban", "text": "uji tiap opsi pada tiap syarat. Melanggar satu syarat saja, opsi gugur." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Pasti atau Mungkin?" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Pasti, paling, adalah", "text": "harus benar di semua susunan yang memenuhi syarat." },
+                { "label": "Mungkin, kemungkinan", "text": "cukup ada satu susunan yang memenuhi. Cari dengan menguji opsi." },
+                { "label": "Tidak dapat ditentukan", "text": "benar hanya kalau datanya memang tidak mengikat, misalnya dua nama yang ada di panah berbeda." }
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Jebakan" },
+            {
+              "type": "list",
+              "items": [
+                { "label": "Urutan tidak ditanya", "text": "*tiga orang terbaik* cukup menyebut kelompoknya. Urutan di dalam kelompok itu boleh tidak pasti." },
+                { "label": "Kata tepat", "text": "*tepat setelah* atau *tepat di bawah* berarti bersebelahan langsung. *Di antara* dalam soal susunan juga dibaca bersebelahan." },
+                { "label": "Bentuk negatif", "text": "pada data yang semuanya berbeda, *tidak lebih ringan* berarti *lebih berat*." },
+                { "label": "Arah jawaban", "text": "cocokkan arah opsi (*dari atas ke bawah*, *terberat hingga teringan*) dengan arah panahmu." },
+                { "label": "Nama yang tidak ada", "text": "opsi yang memuat hal yang tidak disebut di soal, misalnya *lulus kuliah*, langsung gugur." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "urutan-satu-panah",
+          "judul": "Urutan dalam Satu Panah",
+          "subjudul": "Semua nama terhubung, urutannya langsung terbaca",
+          "referensi": [
+            { "judul": "Video kelas TIU: Penalaran Analitis Part 1 (Al Faiz)", "url": "https://drive.google.com/file/d/1viX4iEhSxNRZG4DVCn_r-tV_OWUsTaoV/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Semua nama terhubung dalam satu panah, jadi urutannya bisa dibaca langsung. Arah panah mengikuti kata pembandingnya: *mahal* dan *pintar* ke atas." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-pa-01",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Harga motor A lebih mahal daripada motor B dan lebih murah daripada motor C. Motor C lebih mahal daripada E. Motor D sama harganya dengan A dan lebih mahal daripada B. Motor manakah yang paling mahal?" }
+              ],
+              "opsi": {
+                "A": "A",
+                "B": "B",
+                "C": "C",
+                "D": "D",
+                "E": "E"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** *mahal-mahalan*, jadi panahnya ke atas: semakin ke atas semakin mahal." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "A dan B", "text": "A di atas B" },
+                    { "label": "A dan C", "text": "C di atas A" },
+                    { "label": "C dan E", "text": "E belum bisa dihubungkan ke A atau B, jadi buat panah baru: C di atas E" },
+                    { "label": "D", "text": "sama dengan A, ditulis sejajar: A = D" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Di mana pun letak E, E tetap di bawah C. C ada di puncak kedua panah, jadi yang paling mahal **C**." },
+                { "type": "paragraph", "text": "Soal nomor 1 di video, dibahas mulai menit 6.03." }
+              ]
+            },
+            {
+              "id": "tiu-pa-06",
+              "sumber": { "jenis": "asli", "tahun": 2025 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Dalam sebuah lomba cerdas cermat, terdapat lima peserta yaitu A, B, C, D, dan E. Diketahui bahwa A lebih pintar daripada B dan C. D lebih pintar daripada B, tetapi tidak sepintar A. E lebih pintar daripada D, namun tetap tidak sepintar A. Selain itu, B lebih pintar daripada C. Berdasarkan informasi tersebut, tentukan urutan peringkat dari yang paling pintar hingga yang paling tidak pintar." }
+              ],
+              "opsi": {
+                "A": "A – E – D – B – C",
+                "B": "A – D – E – B – C",
+                "C": "A – E – B – D – C",
+                "D": "E – A – D – B – C",
+                "E": "A – D – B – E – C"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** panah ke atas = semakin pintar. A lebih pintar dari semuanya, jadi A di puncak." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "D", "text": "di bawah A, di atas B" },
+                    { "label": "E", "text": "di bawah A, di atas D" },
+                    { "label": "C", "text": "di bawah B" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Satu panah dari atas: A – E – D – B – C." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "B dan E", "text": "D ditaruh di atas E, padahal E lebih pintar dari D" },
+                    { "label": "C", "text": "B ditaruh di atas D" },
+                    { "label": "D", "text": "E ditaruh di atas A" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Urutannya **A**." },
+                { "type": "paragraph", "text": "Soal nomor 6 di video, dibahas mulai menit 36.43." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "panah-baru",
+          "judul": "Panah Baru & Data yang Tidak Pasti",
+          "subjudul": "Nama yang belum terhubung ditulis di panah lain",
+          "referensi": [
+            { "judul": "Video kelas TIU: Penalaran Analitis Part 1 (Al Faiz)", "url": "https://drive.google.com/file/d/1viX4iEhSxNRZG4DVCn_r-tV_OWUsTaoV/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Kalau ada nama yang belum bisa dihubungkan, buat panah baru. Yang bisa dijawab hanya hal yang sama di semua kemungkinan. Selebihnya *tidak dapat ditentukan*." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-pa-03",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Lima orang pekerja yaitu Andi, Budi, Citra, Dian dan Edo sedang menyelesaikan tugas yang sama. Andi lebih cepat dari Budi. Budi lebih lambat dari Edo. Dian lebih lambat dari Budi tetapi lebih cepat dari Citra. Sedangkan Edo lebih cepat dari Andi. Berdasarkan urutan kecepatan pengerjaan tersebut, siapakah yang menyelesaikan pekerjaan paling akhir?" }
+              ],
+              "opsi": {
+                "A": "Andi",
+                "B": "Budi",
+                "C": "Citra",
+                "D": "Dian",
+                "E": "Edo"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** panah tidak harus ke atas. Di sini panahnya ke kanan: semakin ke kanan semakin cepat." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Andi dan Budi", "text": "Andi di kanan Budi" },
+                    { "label": "Budi dan Edo", "text": "Edo di kanan Budi, tetapi letaknya terhadap Andi belum diketahui, jadi buat panah baru" },
+                    { "label": "Dian dan Citra", "text": "Dian di kiri Budi, Citra di kiri Dian" },
+                    { "label": "Edo dan Andi", "text": "Edo di kanan Andi, jadi kedua panah bergabung: Citra – Dian – Budi – Andi – Edo" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Yang paling lambat, artinya menyelesaikan paling akhir, adalah **C**, Citra." },
+                { "type": "paragraph", "text": "Soal nomor 3 di video, dibahas mulai menit 17.56." }
+              ]
+            },
+            {
+              "id": "tiu-pa-02",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Prestasi belajar Ira lebih tinggi dari Dika dan lebih rendah dari Tita. Prestasi belajar Cania lebih rendah dari Ira tapi lebih tinggi dari Dika. Prestasi belajar Dani lebih tinggi dari Dika dan Cania. Tiga orang berprestasi terbaik adalah …" }
+              ],
+              "opsi": {
+                "A": "Dani, Ira, Tita",
+                "B": "Dani, Dika, Tita",
+                "C": "Ira, Tita, Cania",
+                "D": "Ira, Dani, Cania",
+                "E": "Tita, Cania, Dika"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** yang ditanya hanya *tiga terbaik*, bukan urutannya. Cukup cari dua orang yang pasti paling bawah." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Panah 1", "text": "Tita – Ira – Cania – Dika (dari atas)" },
+                    { "label": "Panah 2", "text": "Dani di atas Cania dan Dika. Letaknya terhadap Ira dan Tita tidak diketahui, jadi Dani ditulis di panah baru" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Cania dan Dika ada di bawah Tita, Ira, dan Dani, jadi keduanya pasti dua terbawah. Tiga terbaik: Tita, Ira, Dani, yaitu **A**. Urutan di antara mereka bertiga tidak dapat ditentukan, dan memang tidak ditanya." },
+                { "type": "paragraph", "text": "Soal nomor 2 di video, dibahas mulai menit 10.41." }
+              ]
+            },
+            {
+              "id": "tiu-pa-07",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Dalam rangka seleksi calon anggota tim Bola Bekel putri dilakukan pengukuran tinggi badan. Aduhaisekali lebih tinggi daripada Bungakubau. Tinggi Centilahkau sama dengan tinggi Ektransi. Fenoptylebnum lebih tinggi daripada Duhlebaynya. Hanya ada dua peserta yang tinggi badannya sama." },
+                { "type": "paragraph", "text": "Jika Centilahkau lebih tinggi dari Aduhaisekali, maka …" }
+              ],
+              "opsi": {
+                "A": "Aduhaisekali lebih tinggi daripada Ektransi",
+                "B": "Ektransi lebih tinggi daripada Bungakubau",
+                "C": "Centilahkau lebih tinggi daripada Duhlebaynya",
+                "D": "Fenoptylebnum lebih tinggi daripada Bungakubau",
+                "E": "Tidak dapat disimpulkan"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** nama yang aneh cukup ditulis singkat (Adu, Bunga, Centi, Ek, Feno, Duh). Datanya membentuk dua panah yang tidak tersambung." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Panah 1", "text": "Centi = Ek, lalu Adu, lalu Bunga (dari atas), karena Centi lebih tinggi dari Adu" },
+                    { "label": "Panah 2", "text": "Feno di atas Duh, tidak terhubung dengan panah 1" }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "terbalik: Ek sama tinggi dengan Centi, jadi lebih tinggi dari Adu" },
+                    { "label": "B", "text": "Ek di atas Adu dan Adu di atas Bunga, jadi pasti benar" },
+                    { "label": "C dan D", "text": "membandingkan nama dari dua panah berbeda, jadi tidak pasti" },
+                    { "label": "E", "text": "salah, karena B bisa disimpulkan" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Jawabannya **B**." },
+                { "type": "paragraph", "text": "Soal nomor 7 di video, dibahas mulai menit 44.24." }
+              ]
+            },
+            {
+              "id": "tiu-pa-35",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Jarak dari kota A ke kota B adalah 200 km. Jarak dari kota A ke kota C adalah 100 km. Pernyataan yang benar adalah …" }
+              ],
+              "opsi": {
+                "A": "Jarak AC 2× lipat jarak BC",
+                "B": "Jarak kota B ke kota C adalah 100 km",
+                "C": "Jarak kota B ke kota C adalah 300 km",
+                "D": "Jarak kota B ke kota C tidak dapat dicari",
+                "E": "Kota C berada di antara kota A dan kota B"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** sama seperti beda panah. Arah kota C dari A tidak disebut, jadi letaknya terhadap B tidak pasti." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "C searah dengan B", "text": "C di antara A dan B, jarak BC 100 km" },
+                    { "label": "C berlawanan arah", "text": "jarak BC 300 km" },
+                    { "label": "C ke arah lain", "text": "jarak BC di antara 100 dan 300 km" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Opsi A, B, C, dan E hanya mungkin, tidak pasti. Yang benar: jarak BC **tidak dapat dicari**, yaitu **D**." },
+                { "type": "paragraph", "text": "Soal nomor 35 di video, dibahas mulai menit 2.23.40." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "urutan-waktu-susunan",
+          "judul": "Urutan Waktu & Susunan",
+          "subjudul": "Sebelum–setelah, depan–belakang, atas–bawah",
+          "referensi": [
+            { "judul": "Video kelas TIU: Penalaran Analitis Part 1 (Al Faiz)", "url": "https://drive.google.com/file/d/1viX4iEhSxNRZG4DVCn_r-tV_OWUsTaoV/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "*Sebelum–setelah* dan *atas–bawah* juga diurutkan dengan panah. Isi dulu posisi yang sudah pasti (*paling depan*, *kedua dari bawah*), lalu cocokkan dengan opsi." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-pa-08",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Mas Duta ingin menikah sebelum memiliki rumah. Ingin bekerja sebelum nikah. Setelah bekerja ingin memiliki usaha sambilan. Ingin memiliki anak setelah memiliki rumah. Ingin menikah setelah memiliki usaha sambilan. Dan ingin memiliki usaha sambilan sebelum memiliki rumah." },
+                { "type": "paragraph", "text": "Apa urutan keinginan Mas Duta setelah memiliki rumah?" }
+              ],
+              "opsi": {
+                "A": "Menikah",
+                "B": "Bekerja",
+                "C": "Memiliki anak",
+                "D": "Usaha sambilan",
+                "E": "Lulus kuliah"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** untuk urutan waktu, panahnya ke kanan: semakin ke kanan semakin ke masa depan." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Menikah dan rumah", "text": "menikah, lalu rumah" },
+                    { "label": "Bekerja", "text": "sebelum menikah" },
+                    { "label": "Usaha sambilan", "text": "setelah bekerja, sebelum menikah" },
+                    { "label": "Anak", "text": "setelah rumah" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Urutannya: bekerja – usaha sambilan – menikah – rumah – anak. *Lulus kuliah* tidak ada di soal, jadi langsung gugur. Setelah rumah: memiliki anak, yaitu **C**." },
+                { "type": "paragraph", "text": "Soal nomor 8 di video, dibahas mulai menit 52.06." }
+              ]
+            },
+            {
+              "id": "tiu-pa-34",
+              "sumber": { "jenis": "asli", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Dalam sebuah acara pentas seni sekolah, lima siswa, yaitu Salma, Zahra, Faras, Raka, dan Dita, akan tampil secara bergantian di atas panggung. Panitia telah menetapkan beberapa ketentuan untuk menentukan urutan penampilan mereka sebagai berikut:\n(1) Salma tampil setelah Zahra.\n(2) Salma tampil sebelum Faras.\n(3) Dita tampil sebelum Raka.\n(4) Raka tampil sebelum Faras.\nBerdasarkan ketentuan tersebut, siapakah yang tampil terakhir?" }
+              ],
+              "opsi": {
+                "A": "Salma",
+                "B": "Zahra",
+                "C": "Faras",
+                "D": "Raka",
+                "E": "Dita"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** buat panah waktu (awal di atas). Datanya membentuk dua panah yang sama-sama berakhir di satu nama." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Panah 1", "text": "Zahra – Salma – Faras" },
+                    { "label": "Panah 2", "text": "Dita – Raka – Faras" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Urutan lengkapnya tidak pasti, tetapi Faras ada di akhir kedua panah. Yang tampil terakhir **C**, Faras." },
+                { "type": "paragraph", "text": "Soal nomor 34 di video, dibahas mulai menit 2.21.55." }
+              ]
+            },
+            {
+              "id": "tiu-pa-12",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Andi sedang menyusun buku pelajaran di dalam tasnya berdasarkan urutan yang sudah ditentukan. Buku IPA harus berada di paling depan karena itu adalah pelajaran pertama. Buku Matematika tidak boleh berdekatan dengan buku Kesenian. Buku Kesenian harus berada di antara buku IPA dan buku Bahasa Inggris. Sedangkan buku Sejarah berada di antara buku Bahasa Inggris dan buku Kimia. Dengan mengikuti aturan-aturan di atas, di mana letak buku Matematika dalam urutan penyusunan buku pelajaran Andi?" }
+              ],
+              "opsi": {
+                "A": "Di depan buku IPA",
+                "B": "Di belakang buku Bahasa Inggris",
+                "C": "Di belakang buku Kimia",
+                "D": "Di depan buku Sejarah",
+                "E": "Di belakang buku Kesenian"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** panah dari depan ke belakang. Isi yang sudah pasti dulu, dan baca *di antara* sebagai bersebelahan langsung." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Depan", "text": "IPA paling depan" },
+                    { "label": "Kesenian", "text": "di antara IPA dan Bahasa Inggris: IPA – Kesenian – Bahasa Inggris" },
+                    { "label": "Sejarah", "text": "di antara Bahasa Inggris dan Kimia: Bahasa Inggris – Sejarah – Kimia" },
+                    { "label": "Matematika", "text": "tidak boleh menyela rangkaian itu (pasangan yang bersebelahan jadi terputus) dan tidak boleh di depan IPA, jadi tempatnya paling belakang, jauh dari Kesenian" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Susunannya IPA – Kesenian – Bahasa Inggris – Sejarah – Kimia – Matematika. Matematika di belakang buku Kimia, yaitu **C**." },
+                { "type": "paragraph", "text": "Soal nomor 12 di video, dibahas mulai menit 1.17.18." }
+              ]
+            },
+            {
+              "id": "tiu-pa-20",
+              "sumber": { "jenis": "asli", "tahun": 2025 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Pak Dana berbelanja 6 jenis barang di toko sembako, ia menyusun belanjaannya di dalam kardus besar. Tepung ia letakkan di bawah beras dan beras berada di posisi kedua dari bawah. Lada berada di atas kopi dan di bawah kecap. Beras berada di bawah gula. Urutkanlah dari yang paling atas ke paling bawah …" }
+              ],
+              "opsi": {
+                "A": "Kecap – Lada – Kopi – Gula – Beras – Tepung",
+                "B": "Kopi – Lada – Kecap – Gula – Beras – Tepung",
+                "C": "Lada – Kecap – Kopi – Gula – Beras – Tepung",
+                "D": "Lada – Kopi – Kecap – Gula – Beras – Tepung",
+                "E": "Kecap – Kopi – Lada – Gula – Beras – Tepung"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** panah ke atas. Mulai dari posisi yang pasti: beras kedua dari bawah, tepung di bawahnya, jadi tepung paling bawah." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Lada", "text": "di bawah kecap dan di atas kopi: kecap – lada – kopi" },
+                    { "label": "Gula", "text": "di atas beras" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Semua opsi sudah sama di bagian Gula – Beras – Tepung. Yang membedakan tinggal urutan kecap – lada – kopi, dan hanya **A** yang sesuai." },
+                { "type": "paragraph", "text": "Soal nomor 20 di video, dibahas mulai menit 1.51.53." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tempat-duduk-posisi",
+          "judul": "Tempat Duduk & Posisi",
+          "subjudul": "Gambar kursinya, isi yang pasti dulu",
+          "referensi": [
+            { "judul": "Video kelas TIU: Penalaran Analitis Part 1 (Al Faiz)", "url": "https://drive.google.com/file/d/1viX4iEhSxNRZG4DVCn_r-tV_OWUsTaoV/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Gambar kursinya dulu: satu baris untuk duduk sejajar, kotak baris × kolom untuk bus atau rak. Isi posisi yang pasti, jadikan syarat *diapit* atau *berpasangan* satu blok, baru isi sisanya." },
+            { "type": "image", "src": "materi/gambar/analitis/posisi-rak.svg", "width": 576, "height": 330, "alt": "Dua rak, masing-masing tiga kotak. Rak atas: C, A, lalu D atau K. Rak bawah: B, L, lalu K atau D. L di tengah bawah dan A di tengah atas sudah pasti; B tepat di bawah C di kolom pinggir; D dan K mengisi kolom sisanya dan bisa bertukar.", "caption": "Isi posisi yang pasti dulu, baru sisanya." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-pa-26",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Di sebuah ruangan, terdapat 5 siswa yang duduk sejajar. Susunan tempat duduk mereka harus mengikuti aturan berikut:\n(1) Wati diapit oleh Budi dan Caca.\n(2) Toni duduk di salah satu ujung barisan.\n(3) Bina ingin duduk di sebelah Caca.\nPertanyaannya adalah, di manakah posisi Budi?" }
+              ],
+              "opsi": {
+                "A": "Di antara Toni dan Bina",
+                "B": "Di sebelah Caca",
+                "C": "Di salah satu ujung barisan",
+                "D": "Di antara Bina dan Caca",
+                "E": "Di sebelah Bina"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** jadikan syarat *diapit* dan *di sebelah* satu blok, lalu letakkan Toni di ujung." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Blok", "text": "Budi – Wati – Caca, dan Bina menempel Caca: Budi – Wati – Caca – Bina" },
+                    { "label": "Toni di ujung", "text": "Toni – Budi – Wati – Caca – Bina, atau Budi – Wati – Caca – Bina – Toni" }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "Budi tidak pernah tepat di antara Toni dan Bina" },
+                    { "label": "B, D, E", "text": "Budi tidak pernah menempel Caca atau Bina" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Pada susunan kedua Budi duduk di ujung. Opsi yang bisa terjadi hanya **C**." },
+                { "type": "paragraph", "text": "Soal nomor 26 di video, dibahas mulai menit 2.03.50." }
+              ]
+            },
+            {
+              "id": "tiu-pa-13",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Di dalam sebuah bus terdapat empat baris kursi masing-masing baris terdiri dari dua kursi yang berurutan. Beberapa penumpang memiliki posisi tempat duduk tertentu berdasarkan ketentuan berikut: A duduk berpasangan dengan C, sementara D duduk tepat di belakang A. Selain itu, E duduk di depan A dan berada setelah B. Sementara G duduk di depan C dan berada setelah H. F duduk di baris kiri setelah C dan berpasangan dengan D. Berdasarkan informasi ini, urutan tempat duduk di baris kanan adalah …" }
+              ],
+              "opsi": {
+                "A": "B – A – C – D",
+                "B": "H – G – C – D",
+                "C": "B – E – A – D",
+                "D": "G – H – C – F",
+                "E": "B – E – A – F"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** gambar 4 baris × 2 kolom (kiri dan kanan), depan di atas. Isi dari kalimat yang menyebut kolom." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "F", "text": "di kolom kiri, tepat di belakang C, dan berpasangan dengan D, jadi C di kiri" },
+                    { "label": "A dan D", "text": "A berpasangan dengan C, D berpasangan dengan F, jadi A dan D di kanan, D tepat di belakang A" },
+                    { "label": "E dan B", "text": "E di depan A, B di depan E: kolom kanan B – E – A – D" },
+                    { "label": "G dan H", "text": "G di depan C, H di depan G: kolom kiri H – G – C – F" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Urutan baris kanan dari depan: B – E – A – D, yaitu **C**." },
+                { "type": "paragraph", "text": "Soal nomor 13 di video, dibahas mulai menit 1.23.14." }
+              ]
+            },
+            {
+              "id": "tiu-pa-29",
+              "sumber": { "jenis": "asli", "tahun": 2025 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Pada sebuah dinding terdapat dua rak, atas dan bawah yang masing-masing berisi tiga pot bunga dengan kode A, B, C, D, K, dan L. Aturannya, pot A tidak boleh diletakkan di pinggir, pot B berada tepat di bawah pot C, dan pot L ditempatkan pada rak bawah bagian tengah. Pertanyaannya, pot apakah yang berada di atas dan di samping pot L?" }
+              ],
+              "opsi": {
+                "A": "Pot A dan Pot C",
+                "B": "Pot C dan Pot K",
+                "C": "Pot D dan Pot A",
+                "D": "Pot A dan Pot K",
+                "E": "Pot B dan Pot D"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** gambar dua rak berisi tiga kotak, isi yang pasti dulu, lalu baca opsi secara berurutan: pot pertama di atas L, pot kedua di samping L." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "L", "text": "tengah bawah" },
+                    { "label": "A", "text": "tidak boleh di pinggir, dan tengah bawah sudah terisi, jadi A di tengah atas, tepat di atas L" },
+                    { "label": "C dan B", "text": "B tepat di bawah C, satu kolom di pinggir" },
+                    { "label": "D dan K", "text": "mengisi kolom pinggir yang lain, bisa bertukar" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Di atas L pasti A. Di samping L ada B dan salah satu dari D atau K. Opsi yang diawali A hanya A dan D. Pada opsi A, C ada di rak atas, jadi tidak mungkin di samping L. Jawabannya **D**." },
+                { "type": "paragraph", "text": "Soal nomor 29 di video, dibahas mulai menit 2.12.07." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "menentukan-rute",
+          "judul": "Menentukan Rute",
+          "subjudul": "Tarik panah, telusuri tiap cabang",
+          "referensi": [
+            { "judul": "Video kelas TIU: Penalaran Analitis Part 1 (Al Faiz)", "url": "https://drive.google.com/file/d/1viX4iEhSxNRZG4DVCn_r-tV_OWUsTaoV/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Tarik panah dari titik awal ke tujuan sesuai kalimat, lalu telusuri tiap cabang. Cabang buntu dan jalur yang melanggar larangan tidak dihitung." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-pa-16",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Perjalanan dari kota A ke kota E dapat dilakukan melalui beberapa jalur yang berbeda. Dimulai dari kota A, seseorang dapat menuju kota B terlebih dahulu. Dari kota B, perjalanan dapat dilanjutkan menuju kota C atau kota D. Jika memilih kota C, perjalanan selanjutnya bisa menuju kota D atau langsung ke kota E. Sementara itu, jika memilih kota D, perjalanan akan langsung berlanjut ke kota E. Selain itu, perjalanan dari kota B juga dapat langsung menuju kota E. Berdasarkan urutan perjalanan yang tersedia berapa jumlah jalur yang dapat ditempuh dari kota A menuju kota E?" }
+              ],
+              "opsi": {
+                "A": "2 jalur",
+                "B": "3 jalur",
+                "C": "4 jalur",
+                "D": "5 jalur",
+                "E": "6 jalur"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** gambar panah tiap kalimat, lalu telusuri semua cabang dari B. Jangan lupa kalimat terakhir: B juga bisa langsung ke E." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "A – B – C – E", "text": "lewat C langsung ke E" },
+                    { "label": "A – B – C – D – E", "text": "lewat C, lalu D" },
+                    { "label": "A – B – D – E", "text": "lewat D" },
+                    { "label": "A – B – E", "text": "langsung dari B" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Ada 4 jalur, yaitu **C**." },
+                { "type": "paragraph", "text": "Soal nomor 16 di video, dibahas mulai menit 1.38.09." }
+              ]
+            },
+            {
+              "id": "tiu-pa-21",
+              "sumber": { "jenis": "asli", "tahun": 2025 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Seorang wisatawan berangkat dari kota A dengan tujuan akhir kota F. Dari kota A, ia memiliki dua pilihan jalur, yaitu menuju kota B atau menuju kota C terlebih dahulu. Jika ia memilih melewati kota B, maka dari kota tersebut ia bisa langsung menuju kota F. Namun, jika ia memilih melewati kota C, maka ia harus singgah di kota G terlebih dahulu sebelum akhirnya sampai di kota F. Berdasarkan kondisi tersebut, berapa banyak rute berbeda yang dapat ditempuh wisatawan untuk sampai dari kota A ke kota F?" }
+              ],
+              "opsi": {
+                "A": "2",
+                "B": "3",
+                "C": "4",
+                "D": "5",
+                "E": "6"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** syarat *harus singgah* tidak menambah cabang, hanya menambah titik di jalur yang sama." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Lewat B", "text": "A – B – F" },
+                    { "label": "Lewat C", "text": "A – C – G – F" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Hanya ada 2 rute, yaitu **A**." },
+                { "type": "paragraph", "text": "Soal nomor 21 di video, dibahas mulai menit 1.56.32." }
+              ]
+            },
+            {
+              "id": "tiu-pa-18",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Pak Lurah akan mengunjungi beberapa proyek mulai dari kota A ke kota G. Dari kota A Pak Lurah bisa ke kota B atau kota C. Dari kota B ada rute ke kota D. Dari kota C ada rute langsung menuju kota G. Rute dari jalan D bisa langsung menuju kota G. Jika Pak Lurah memilih yang melewati lebih banyak kota (tanpa bolak-balik), maka kota ketiga yang ia kunjungi adalah …" }
+              ],
+              "opsi": {
+                "A": "Kota A",
+                "B": "Kota B",
+                "C": "Kota C",
+                "D": "Kota D",
+                "E": "Kota G"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** tulis semua jalurnya, pilih yang paling panjang, lalu hitung kotanya dari awal (kota A dihitung pertama)." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Jalur 1", "text": "A – B – D – G (4 kota)" },
+                    { "label": "Jalur 2", "text": "A – C – G (3 kota)" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Jalur yang melewati lebih banyak kota adalah A – B – D – G. Kota ketiganya D, yaitu **D**." },
+                { "type": "paragraph", "text": "Soal nomor 18 di video, dibahas mulai menit 1.46.00." }
+              ]
+            },
+            {
+              "id": "tiu-pa-19",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebuah perjalanan menunjukkan rute yang dapat ditempuh antara beberapa titik. Berikut adalah aturan perjalanan:\n(1) P hanya dapat ditempuh dari Q atau R.\n(2) Q dapat ditempuh dari S, tetapi tidak dapat ditempuh dari R.\n(3) R dapat ditempuh dari S dan T.\nJika seseorang memulai perjalanan dari S yang terhubung dengan T, titik mana saja yang dapat dicapai hingga mencapai P dalam satu kali perjalanan, dan rute mana yang mencakup titik paling banyak?" }
+              ],
+              "opsi": {
+                "A": "S – R – P",
+                "B": "S – Q – P",
+                "C": "S – R – Q – P",
+                "D": "S – T – R – P",
+                "E": "S – T – Q – P"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** ubah tiap aturan menjadi panah, termasuk larangannya, lalu cari jalur terpanjang ke P." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Ke P", "text": "dari Q atau R" },
+                    { "label": "Ke Q", "text": "hanya dari S (R tidak bisa ke Q)" },
+                    { "label": "Ke R", "text": "dari S atau T" },
+                    { "label": "S dan T", "text": "terhubung, jadi S bisa ke T" }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "C", "text": "R ke Q dilarang" },
+                    { "label": "E", "text": "T tidak terhubung ke Q" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Jalur yang sah: S – Q – P, S – R – P, dan S – T – R – P. Yang paling banyak titiknya **D**." },
+                { "type": "paragraph", "text": "Soal nomor 19 di video, dibahas mulai menit 1.48.13." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mendata-eliminasi",
+          "judul": "Mendata & Eliminasi",
+          "subjudul": "Tulis data, mulai dari yang paling sempit",
+          "referensi": [
+            { "judul": "Video kelas TIU: Penalaran Analitis Part 1 (Al Faiz)", "url": "https://drive.google.com/file/d/1viX4iEhSxNRZG4DVCn_r-tV_OWUsTaoV/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Tulis data per orang atau per toko. Mulai dari yang pilihannya paling sedikit, lalu coret opsi yang melanggar satu syarat saja." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-pa-22",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Dalam satu keluarga, semua anak menyukai olahraga. Novi menyukai olahraga futsal dan tidak menyukai atletik, Rayyan menyukai olahraga bola basket dan futsal, Yorry hanya menyukai olahraga tanpa bola. Sedangkan Bintang menyukai semua olahraga dengan bola. Ardi hanya menyukai olahraga renang. Mereka yang menyukai olahraga futsal adalah …" }
+              ],
+              "opsi": {
+                "A": "Rayyan, Ardi, dan Yorry",
+                "B": "Yorry, Bintang, dan Rayyan",
+                "C": "Ardi, Bintang, dan Novi",
+                "D": "Rayyan, Bintang, dan Novi",
+                "E": "Rayyan, Yorry, dan Novi"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** tulis data tiap anak, lalu centang yang menyukai futsal." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Novi", "text": "futsal ✓" },
+                    { "label": "Rayyan", "text": "basket dan futsal ✓" },
+                    { "label": "Yorry", "text": "hanya tanpa bola, futsal pakai bola ✗" },
+                    { "label": "Bintang", "text": "semua olahraga dengan bola, termasuk futsal ✓" },
+                    { "label": "Ardi", "text": "hanya renang ✗" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Yang menyukai futsal: Novi, Rayyan, Bintang, yaitu **D**." },
+                { "type": "paragraph", "text": "Soal nomor 22 di video, dibahas mulai menit 1.54.38." }
+              ]
+            },
+            {
+              "id": "tiu-pa-30",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Ibu guru membagikan buku untuk lima siswa berprestasi sesuai dengan buku favorit mereka. Hanya tersedia satu buah buku untuk setiap jenis buku. Berikut ini adalah jenis buku favorit setiap siswa. Tita menyukai kamus dan buku agama. Sinta menyukai buku sains, kamus, agama, dan sastra. Reni menyukai buku agama saja. Oila menyukai buku agama dan sastra. Putri menyukai buku sains, agama, sastra, dan sejarah." },
+                { "type": "paragraph", "text": "Buku yang harus diberikan kepada Tita adalah …" }
+              ],
+              "opsi": {
+                "A": "Sains",
+                "B": "Kamus",
+                "C": "Agama",
+                "D": "Sastra",
+                "E": "Sejarah"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** mulai dari siswa yang pilihannya paling sedikit. Tiap jenis buku hanya satu, jadi buku yang sudah terpakai dicoret dari siswa lain." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Reni", "text": "hanya agama, jadi agama untuk Reni" },
+                    { "label": "Tita", "text": "kamus atau agama; agama sudah dipakai, jadi kamus" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Sisanya ikut terisi: Oila sastra, Sinta sains, Putri sejarah. Buku untuk Tita adalah kamus, yaitu **B**." },
+                { "type": "paragraph", "text": "Soal nomor 30 di video, dibahas mulai menit 2.16.40." }
+              ]
+            },
+            {
+              "id": "tiu-pa-31",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Rina ingin membeli beberapa jenis bunga di toko-toko bunga tertentu. Bunga lily hanya tersedia di Toko A dan Toko C. Bunga lavender tersedia di semua toko kecuali A. Bunga mawar hanya tersedia di Toko C. Bunga anggrek hanya tersedia di Toko B dan Toko D. Jika Rina ingin membeli bunga lily dan lavender tetapi hanya ingin membeli di satu toko saja, di toko manakah Rina harus membeli lily dan lavender?" }
+              ],
+              "opsi": {
+                "A": "Toko A",
+                "B": "Toko B",
+                "C": "Toko C",
+                "D": "Toko D",
+                "E": "Tidak dapat disimpulkan"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** tulis hanya data yang ditanya. Mawar dan anggrek tidak ditanya, jadi abaikan." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Lily", "text": "Toko A, Toko C" },
+                    { "label": "Lavender", "text": "semua toko kecuali A: B, C, D" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Toko yang menjual keduanya hanya Toko C, yaitu **C**." },
+                { "type": "paragraph", "text": "Soal nomor 31 di video, dibahas mulai menit 2.18.36." }
+              ]
+            },
+            {
+              "id": "tiu-pa-25",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Seorang siswa menyusun rencana kursus tiga dari lima mata pelajaran yang bisa diambil, yaitu Matematika, Bahasa Inggris, IPS, IPA, dan Kesenian. Peraturan mengambil kursus sebagai berikut:\n(1) Siswa harus mengambil tiga mata pelajaran.\n(2) Jika mengambil Kesenian, ia tidak boleh mengambil Bahasa Inggris.\n(3) Jika mengambil IPA, ia harus mengambil Matematika, demikian pula sebaliknya.\n(4) Jika mengambil Kesenian, ia tidak dapat mengambil IPS." },
+                { "type": "paragraph", "text": "Di antara pilihan di bawah ini yang tepat diambil kursus adalah …" }
+              ],
+              "opsi": {
+                "A": "IPA, Bahasa Inggris, dan Kesenian",
+                "B": "Matematika, Kesenian, dan IPS",
+                "C": "Matematika, IPS, dan Bahasa Inggris",
+                "D": "Bahasa Inggris, IPS, dan Kesenian",
+                "E": "Matematika, IPA, dan Kesenian"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** tulis aturannya singkat, lalu eliminasi tiap opsi: IPA dan Matematika harus berdua, Kesenian tidak boleh bersama Bahasa Inggris atau IPS." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "IPA tanpa Matematika, dan Kesenian bersama Bahasa Inggris" },
+                    { "label": "B", "text": "Kesenian bersama IPS" },
+                    { "label": "C", "text": "Matematika tanpa IPA" },
+                    { "label": "D", "text": "Kesenian bersama Bahasa Inggris dan IPS" },
+                    { "label": "E", "text": "IPA dan Matematika berdua, Kesenian tanpa Bahasa Inggris dan IPS" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Yang memenuhi semua aturan hanya **E**." },
+                { "type": "paragraph", "text": "Soal nomor 25 di video, dibahas mulai menit 2.02.25." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kelompok-bersebelahan",
+          "judul": "Pengelompokan & Syarat Bersebelahan",
+          "subjudul": "Syarat bersama jadi satu blok, larangan untuk mencoret",
+          "referensi": [
+            { "judul": "Video kelas TIU: Penalaran Analitis Part 1 (Al Faiz)", "url": "https://drive.google.com/file/d/1viX4iEhSxNRZG4DVCn_r-tV_OWUsTaoV/view?usp=sharing", "video": true }
+          ],
+          "konten": [
+            { "type": "paragraph", "text": "Syarat *harus bersama* dijadikan satu blok. Syarat *tidak boleh bersama* atau *tidak boleh bersebelahan* dipakai untuk mencoret opsi." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-pa-27",
+              "sumber": { "jenis": "asli", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Akan dibuat 3 kelompok dari 9 anak yang terdiri dari Adi, Beni, Ciko, Dion, Eca, Frizza, Gia, Hadi, dan Ida dengan ketentuan sebagai berikut.\n(1) Adi dan Hadi harus berbeda kelompok.\n(2) Beni dan Ciko harus berada dalam satu kelompok dengan Adi atau Hadi.\n(3) Gia/Frizza harus sekelompok dengan Ida.\n(4) Eca berbeda kelompok dengan Dion.\nDari pernyataan di atas maka siswa yang benar dengan kelompoknya adalah …" }
+              ],
+              "opsi": {
+                "A": "Hadi, Ciko, dan Ida berada di satu kelompok",
+                "B": "Adi, Beni, dan Ciko berada di satu kelompok",
+                "C": "Dion, Eca, dan Frizza berada di satu kelompok",
+                "D": "Adi, Eca, dan Ida berada di satu kelompok",
+                "E": "Beni, Dion, dan Gia berada di satu kelompok"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** 9 anak dibagi 3, jadi tiap kelompok berisi 3. Syarat *harus bersama* dijadikan blok: Beni – Ciko – (Adi atau Hadi), dan Ida – (Gia atau Frizza)." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "Ciko terpisah dari Beni" },
+                    { "label": "B", "text": "sesuai blok Beni – Ciko – Adi" },
+                    { "label": "C", "text": "Eca bersama Dion" },
+                    { "label": "D", "text": "Ida tidak bersama Gia atau Frizza" },
+                    { "label": "E", "text": "Beni terpisah dari Ciko" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Jawabannya **B**." },
+                { "type": "paragraph", "text": "Soal nomor 27 di video, dibahas mulai menit 2.06.52." }
+              ]
+            },
+            {
+              "id": "tiu-pa-23",
+              "sumber": { "jenis": "model" },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Lima orang siswa mengikuti lomba renang antarklub. Mereka adalah Eross yang berasal dari Klub Al Faiz, Mas Matin dan Dony berasal dari Klub Pasifik, serta Ronaldo dan Messi berasal dari Klub Nusantara. Eross bernomor peserta 089; Mas Matin bernomor peserta 121; Dony bernomor peserta 059; Ronaldo bernomor peserta 155; dan Messi bernomor peserta 167. Jika setiap peserta dari klub yang sama tidak boleh tampil pada jalur yang bersebelahan, maka kemungkinan urutan nomor peserta adalah …" }
+              ],
+              "opsi": {
+                "A": "155, 167, 059, 121, 089",
+                "B": "121, 089, 167, 155, 059",
+                "C": "059, 167, 155, 089, 121",
+                "D": "089, 121, 167, 155, 059",
+                "E": "121, 167, 089, 059, 155"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** kelompokkan nomornya per klub, lalu cari pasangan satu klub yang bersebelahan di tiap opsi." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Al Faiz", "text": "089" },
+                    { "label": "Pasifik", "text": "121 dan 059" },
+                    { "label": "Nusantara", "text": "155 dan 167" }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A", "text": "155 dan 167 bersebelahan" },
+                    { "label": "B, C, D", "text": "167 dan 155 bersebelahan" },
+                    { "label": "E", "text": "121, 167, 089, 059, 155: tidak ada nomor satu klub yang bersebelahan" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Jawabannya **E**." },
+                { "type": "paragraph", "text": "Soal nomor 23 di video, dibahas mulai menit 1.57.57." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "amazing-tiu",
+          "judul": "Amazing TIU",
+          "subjudul": "Soal dari lembar Amazing Penalaran Analitis Part 1",
+          "konten": [
+            { "type": "paragraph", "text": "Sepuluh soal lembar tugas Amazing untuk menguji diri: rute (nomor 1), mendata (2), urutan (3, 4, 6–10), dan posisi (5). Kuncinya dari lembar jawaban kelas." }
+          ],
+          "soal": [
+            {
+              "id": "tiu-pa-amazing-01",
+              "sumber": { "jenis": "model", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Sebuah naskah digital berpindah dari satu meja ke meja berikutnya. Dari meja arsip, naskah dapat dikirim ke editor atau penelaah. Editor dapat mengirimnya ke kurator atau langsung ke meja terbit. Penelaah hanya dapat mengirimnya ke kurator. Dari kurator, naskah langsung dikirim ke meja terbit. Berapa banyak jalur berbeda dari meja arsip ke meja terbit?" }
+              ],
+              "opsi": {
+                "A": "1 jalur",
+                "B": "2 jalur",
+                "C": "3 jalur",
+                "D": "4 jalur",
+                "E": "5 jalur"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** Menentukan Rute. Arsip di kiri, meja terbit di kanan, lalu telusuri tiap cabang." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Lewat editor, langsung", "text": "Arsip – Editor – Terbit" },
+                    { "label": "Lewat editor dan kurator", "text": "Arsip – Editor – Kurator – Terbit" },
+                    { "label": "Lewat penelaah", "text": "Arsip – Penelaah – Kurator – Terbit" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Ada 3 jalur, yaitu **C**." }
+              ]
+            },
+            {
+              "id": "tiu-pa-amazing-02",
+              "sumber": { "jenis": "model", "tahun": 2024 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Untuk pentas teater, panitia perlu meminjam layar, lampu, pengeras suara, mikrofon, dan proyektor. Studio P menyediakan layar dan lampu. Studio Q menyediakan layar, pengeras suara, dan mikrofon. Studio R menyediakan lampu dan proyektor. Studio S menyediakan lampu dan pengeras suara. Studio T menyediakan mikrofon dan proyektor. Jika panitia hanya dapat mendatangi dua studio, pasangan studio manakah yang menyediakan seluruh peralatan tersebut?" }
+              ],
+              "opsi": {
+                "A": "P dan Q",
+                "B": "P dan T",
+                "C": "Q dan S",
+                "D": "Q dan R",
+                "E": "R dan T"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** Al Faiz Mendata. Tulis isi tiap studio, lalu cek pasangan di opsi: kelimanya harus tercentang." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "A, P dan Q", "text": "tidak ada proyektor" },
+                    { "label": "B, P dan T", "text": "tidak ada pengeras suara" },
+                    { "label": "C, Q dan S", "text": "tidak ada proyektor" },
+                    { "label": "D, Q dan R", "text": "layar, pengeras suara, mikrofon dari Q; lampu dan proyektor dari R ✓" },
+                    { "label": "E, R dan T", "text": "tidak ada layar dan pengeras suara" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Jawabannya **D**." }
+              ]
+            },
+            {
+              "id": "tiu-pa-amazing-03",
+              "sumber": { "jenis": "model", "tahun": 2025 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Lima tim pemilah sampah, yaitu K, L, M, N, dan R, menimbang hasil kerja mereka. Berat hasil setiap tim berbeda. Hasil tim K lebih berat daripada hasil tim L, tetapi lebih ringan daripada hasil tim N. Hasil tim R lebih ringan daripada hasil tim L dan lebih berat daripada hasil tim M. Bagaimana urutan tim dari hasil terberat hingga teringan?" }
+              ],
+              "opsi": {
+                "A": "N – K – R – L – M",
+                "B": "N – K – L – R – M",
+                "C": "K – N – L – R – M",
+                "D": "N – L – K – R – M",
+                "E": "N – K – L – M – R"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** Al Faiz Panah, ke atas = semakin berat. Semua nama masuk satu panah." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "K", "text": "di bawah N, di atas L" },
+                    { "label": "R", "text": "di bawah L, di atas M" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Dari terberat: N – K – L – R – M, yaitu **B**." }
+              ]
+            },
+            {
+              "id": "tiu-pa-amazing-04",
+              "sumber": { "jenis": "model", "tahun": 2025 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Enam peti berkode K, L, M, N, P, dan R ditumpuk dalam satu kolom. Peti R berada di urutan kedua dari bawah, sedangkan L berada di bawah R. Peti K berada di bawah N, tetapi di atas P. Peti M berada di bawah P. Bagaimana urutan peti dari atas ke bawah?" }
+              ],
+              "opsi": {
+                "A": "N – K – P – M – R – L",
+                "B": "N – P – K – M – R – L",
+                "C": "K – N – P – M – R – L",
+                "D": "N – K – M – P – R – L",
+                "E": "N – K – P – M – L – R"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** isi posisi yang pasti dulu. R kedua dari bawah dan L di bawahnya, jadi L paling bawah." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Bawah", "text": "R – L" },
+                    { "label": "Atas", "text": "N – K – P – M (K di bawah N dan di atas P, M di bawah P)" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Dari atas: N – K – P – M – R – L, yaitu **A**." }
+              ]
+            },
+            {
+              "id": "tiu-pa-amazing-05",
+              "sumber": { "jenis": "model", "tahun": 2025 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Enam foto berkode K, L, M, N, P, dan R dipajang dalam dua baris, masing-masing tiga foto. Foto N berada di tengah baris bawah. Foto K juga berada di kolom tengah. Foto M tepat di bawah L, sedangkan P berada di ujung kanan baris bawah. Foto apa yang berada tepat di atas N dan tepat di sebelah kiri N, secara berurutan?" }
+              ],
+              "opsi": {
+                "A": "K dan L",
+                "B": "L dan M",
+                "C": "R dan M",
+                "D": "K dan P",
+                "E": "K dan M"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** gambar 2 baris × 3 kolom, isi yang pasti dulu." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "N dan K", "text": "N tengah bawah, K di kolom tengah juga, jadi K tengah atas" },
+                    { "label": "P", "text": "kanan bawah" },
+                    { "label": "L dan M", "text": "M tepat di bawah L; kolom yang tersisa hanya kiri, jadi L kiri atas dan M kiri bawah" },
+                    { "label": "R", "text": "kanan atas" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Tepat di atas N: K. Tepat di kiri N: M. Jawabannya **E**." }
+              ]
+            },
+            {
+              "id": "tiu-pa-amazing-06",
+              "sumber": { "jenis": "model", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Lima stan pameran dibuka satu per satu. Stan tenun dibuka setelah stan batik dan sebelum stan ukir. Stan kriya dibuka sebelum stan anyam. Stan ukir baru dibuka setelah stan anyam. Stan manakah yang pasti dibuka terakhir?" }
+              ],
+              "opsi": {
+                "A": "Batik",
+                "B": "Kriya",
+                "C": "Tenun",
+                "D": "Ukir",
+                "E": "Anyam"
+              },
+              "jawaban": "D",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** panah waktu. Datanya membentuk dua panah yang bertemu di satu stan." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Panah 1", "text": "batik – tenun – ukir" },
+                    { "label": "Panah 2", "text": "kriya – anyam – ukir" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Ukir ada di akhir kedua panah, jadi pasti dibuka terakhir: **D**." }
+              ]
+            },
+            {
+              "id": "tiu-pa-amazing-07",
+              "sumber": { "jenis": "model", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Lima penyiar merekam pengumuman secara bergiliran. Rina merekam setelah Damar dan sebelum Saka. Tari merekam setelah Nisa, sedangkan Nisa merekam setelah Damar. Siapakah yang pasti mendapat giliran pertama?" }
+              ],
+              "opsi": {
+                "A": "Rina",
+                "B": "Damar",
+                "C": "Nisa",
+                "D": "Tari",
+                "E": "Saka"
+              },
+              "jawaban": "B",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** panah waktu, lalu cari nama yang menjadi awal semua panah." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Panah 1", "text": "Damar – Rina – Saka" },
+                    { "label": "Panah 2", "text": "Damar – Nisa – Tari" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Kedua panah berawal dari Damar, jadi yang pasti pertama **B**, Damar." }
+              ]
+            },
+            {
+              "id": "tiu-pa-amazing-08",
+              "sumber": { "jenis": "model", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Lima sampel batuan berkode K, L, M, N, dan P diuji satu per satu. Sampel K dan P harus diuji sebelum M. Sampel N baru boleh diuji setelah M, dan M harus diuji sebelum L. Pada urutan ke berapakah sampel M pasti diuji?" }
+              ],
+              "opsi": {
+                "A": "Pertama",
+                "B": "Kedua",
+                "C": "Ketiga",
+                "D": "Keempat",
+                "E": "Kelima"
+              },
+              "jawaban": "C",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** hitung saja berapa sampel yang pasti sebelum dan sesudah M." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Sebelum M", "text": "K dan P, urutannya bisa K – P atau P – K" },
+                    { "label": "Sesudah M", "text": "N dan L" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Dua sampel sebelum M, dua sesudahnya, jadi M pasti diuji ketiga: **C**." }
+              ]
+            },
+            {
+              "id": "tiu-pa-amazing-09",
+              "sumber": { "jenis": "model", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Lima film pendek berkode F, G, H, J, dan K diputar bergiliran. Film H diputar setelah F dan sebelum K. Film G diputar sebelum J, sedangkan J diputar sebelum K. Jika G diputar tepat setelah H, film manakah yang diputar tepat sebelum K?" }
+              ],
+              "opsi": {
+                "A": "F",
+                "B": "G",
+                "C": "H",
+                "D": "K",
+                "E": "J"
+              },
+              "jawaban": "E",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** syarat *tepat setelah* menyambungkan dua panah menjadi satu." },
+                {
+                  "type": "langkah",
+                  "items": [
+                    { "label": "Panah 1", "text": "F – H – K" },
+                    { "label": "Panah 2", "text": "G – J – K" },
+                    { "label": "G tepat setelah H", "text": "F – H – G – J – K" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Film tepat sebelum K adalah J, yaitu **E**." }
+              ]
+            },
+            {
+              "id": "tiu-pa-amazing-10",
+              "sumber": { "jenis": "model", "tahun": 2026 },
+              "pertanyaan": [
+                { "type": "paragraph", "text": "Enam tim mengirimkan laporan secara bergiliran. Aruna mengirim setelah Cipta dan Elok, tetapi sebelum Fajar. Dian mengirim setelah Bayu dan sebelum Fajar. Jika Bayu mendapat giliran tepat setelah Cipta, urutan pengiriman manakah yang mungkin terjadi?" }
+              ],
+              "opsi": {
+                "A": "Elok – Cipta – Bayu – Dian – Aruna – Fajar",
+                "B": "Cipta – Elok – Bayu – Aruna – Dian – Fajar",
+                "C": "Elok – Bayu – Cipta – Dian – Aruna – Fajar",
+                "D": "Cipta – Bayu – Aruna – Elok – Dian – Fajar",
+                "E": "Elok – Cipta – Bayu – Aruna – Fajar – Dian"
+              },
+              "jawaban": "A",
+              "pembahasan": [
+                { "type": "paragraph", "text": "**Trik:** soal *mungkin*: tulis ketentuannya, lalu eliminasi opsi yang melanggar satu ketentuan saja." },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "Ketentuan", "text": "Aruna setelah Cipta dan Elok, Aruna sebelum Fajar, Dian setelah Bayu, Dian sebelum Fajar, Bayu tepat setelah Cipta" }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    { "label": "B", "text": "Bayu tidak tepat setelah Cipta" },
+                    { "label": "C", "text": "Bayu sebelum Cipta" },
+                    { "label": "D", "text": "Aruna sebelum Elok" },
+                    { "label": "E", "text": "Dian setelah Fajar" }
+                  ]
+                },
+                { "type": "paragraph", "text": "Yang memenuhi semua ketentuan hanya **A**." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "persentase-pecahan-desimal",
       "judul": "Persentase, Pecahan & Desimal",
       "deskripsi": "Hitung cepat persen, pecahan, dan desimal: trik coret, urutan operasi, tanda negatif, pecahan campuran, dan taksiran nilai yang mendekati (model SKD 2026), dengan 44 latihan soal dari video kelas dan lembar Amazing TIU yang ditandai soal asli SKD atau model soal.",

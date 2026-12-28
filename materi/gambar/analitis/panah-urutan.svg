@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 380" width="576" height="380" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="576" height="380" fill="#fff"/>
+<text x="288" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#475569">Semakin ke atas, semakin mahal</text>
+<rect x="40" y="48" width="236" height="270" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="300" y="48" width="236" height="270" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="158" y="76" text-anchor="middle" font-size="17" font-weight="700" fill="#475569">Panah 1</text>
+<text x="418" y="76" text-anchor="middle" font-size="17" font-weight="700" fill="#475569">Panah baru</text>
+<path d="M90 300 V104" stroke="#1d4ed8" stroke-width="3"/><path d="M82 106 h16 l-8 -14 z" fill="#1d4ed8"/>
+<path d="M350 300 V104" stroke="#c2410c" stroke-width="3"/><path d="M342 106 h16 l-8 -14 z" fill="#c2410c"/>
+<rect x="120" y="104" width="120" height="40" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/><text x="180.0" y="130.0" text-anchor="middle" font-size="19" font-weight="600" fill="#0f172a">C</text>
+<rect x="120" y="176" width="120" height="40" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/><text x="180.0" y="202.0" text-anchor="middle" font-size="17" font-weight="600" fill="#0f172a">A = D</text>
+<rect x="120" y="248" width="120" height="40" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/><text x="180.0" y="274.0" text-anchor="middle" font-size="17" font-weight="600" fill="#0f172a">B</text>
+<rect x="380" y="104" width="120" height="40" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/><text x="440.0" y="130.0" text-anchor="middle" font-size="19" font-weight="600" fill="#0f172a">C</text>
+<rect x="380" y="212" width="120" height="40" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/><text x="440.0" y="238.0" text-anchor="middle" font-size="17" font-weight="600" fill="#0f172a">E</text>
+<text x="288" y="346" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">C di puncak kedua panah: C pasti paling mahal.</text>
+<text x="288" y="370" text-anchor="middle" font-size="17" font-weight="400" fill="#475569">Letak E terhadap A, D, B tidak dapat ditentukan.</text>
+</svg>
